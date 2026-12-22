@@ -4,11 +4,17 @@
 // fails the test.
 import fengari from "fengari";
 import { readFileSync, readdirSync } from "node:fs";
+import { spawn } from "node:child_process";
 
 const { lua, lauxlib, lualib, to_luastring } = fengari;
 const here = new URL(".", import.meta.url).pathname;
 const addon = here + "../ForeverRP/";
 const locale = process.argv[2] || "frFR";
+if (locale === "all") {
+  const codes = await Promise.all("frFR enUS deDE esES esMX ptBR ruRU koKR zhCN zhTW".split(" ").map((l) =>
+    new Promise((done) => spawn(process.execPath, [here + "run.mjs", l], { stdio: "inherit" }).on("close", done))));
+  process.exit(codes.some((c) => c) ? 1 : 0);
+}
 // The files this locale loads: "Pieces.lua [AllowLoadTextLocale frFR]".
 const files = readFileSync(addon + "ForeverRP.toc", "utf8").split("\n").map((l) => l.trim().match(/^(\S+\.lua)(?: \[AllowLoadTextLocale (.*)\])?$/))
   .filter((m) => m && (!m[2] || m[2].split(/[, ]+/).includes(locale))).map((m) => m[1].replace("\\", "/"));
@@ -33,10 +39,10 @@ let failed = 0;
 for (const test of readdirSync(here).filter((f) => /^test_.*\.lua$/.test(f) && (locale === "frFR" || f === "test_language.lua")).sort()) {
   try {
     runTest(test);
-    console.log("ok  ", test);
+    console.log(locale, "ok  ", test);
   } catch (e) {
     failed++;
-    console.log("FAIL", test, e.message);
+    console.log(locale, "FAIL", test, e.message);
   }
 }
 process.exit(failed ? 1 : 0);

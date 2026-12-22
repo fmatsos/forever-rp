@@ -1,7 +1,8 @@
 # Forever RP
 
 A roleplay addon for **World of Warcraft: Forever** (client 1.60.1). It gives your character a living legend, drawn from
-what you really did in game, and helps you act out your encounters without typing. In English and French.
+what you really did in game, and helps you act out your encounters without typing. In the languages of
+World of Warcraft: Forever: English, French, German, Spanish, Portuguese, Russian, Korean and Chinese.
 
 ## What it does
 
@@ -34,6 +35,8 @@ Download `ForeverRP-x.y.z.zip` from the [releases](https://github.com/fmatsos/fo
 
 First release, played by one person so far.
 
+- Only French has been read in game. The other languages were written and proofread by AI models, against the client's own
+  names and NPC texts: corrections by native speakers are welcome ([how a language is written](dev/LANGUAGES.md)).
 - The reply bubble is tested outside the game only, against the client's own emote texts.
 - Legends stay on your side: other players do not see yours yet. That exchange is the next step.
 - The addon keeps the players you met, the last emotes seen and a short log in its saved variables, on your computer.

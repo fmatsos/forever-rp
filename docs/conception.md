@@ -146,7 +146,7 @@ Un panneau qui propose des gestes adaptés au moment présent. Ce n'est pas une 
 
 ### 3.5 Générateur de phrases
 
-Les gestes ne puisent plus dans des phrases entières mais les composent (`Generator.lua`), en français pour l'instant ; l'anglais garde `Phrases.lua`. Les phrases du joueur restent prioritaires. Les salutations (saluer, se présenter, aborder un PNJ) partagent les listes de `Pieces.lua` ; les six autres gestes ont chacun les leurs dans `PiecesGestures.lua`, pour qu'un bonjour ne se glisse pas dans un adieu.
+Les gestes ne puisent plus dans des phrases entières mais les composent (`Generator.lua`), dans chaque langue du jeu (section 3.7). Les phrases du joueur restent prioritaires. Les salutations (saluer, se présenter, aborder un PNJ) partagent les listes de `Pieces.lua` ; les six autres gestes ont chacun les leurs dans `PiecesGestures.lua`, pour qu'un bonjour ne se glisse pas dans un adieu.
 
 - Une ligne = **un geste**, parfois **une manière**, parfois **une parole**, rarement les trois.
 - Chaque morceau dit dans quelle situation il convient, dans laquelle il ne convient pas, et ce qu'il occupe (main, voix, regard…) : deux morceaux d'une ligne n'occupent jamais la même chose et ne répètent pas un mot voisin.
@@ -184,7 +184,14 @@ Le personnage parle comme les siens (`Voices.lua`), sans que le joueur ait rien 
 
 **D'où viennent ces voix.** De la lecture d'environ 9 700 textes français de PNJ, triés par race (`dev/npc_voices.py`). Seuls les nains et les trolls y avalent leurs mots (3 et 6 % des « je », contre moins de 1 % ailleurs) ; les gnomes s'exclament le plus (27 % des phrases), les elfes et les taurens le moins (10 %) ; les morts-vivants sont secs (« Décevant. »). Les formules rituelles sont celles du jeu. Les Éolides, propres à Forever, n'y figurent pas : leurs phrases suivent les quelques-unes connues en anglais. Rien n'est recopié : on s'imprègne, puis on écrit.
 
-**Une voix par langue.** L'addon sera multilingue, et un accent ne se traduit pas (le nain anglais dit « ye » et « lass »). Pour chaque langue du jeu : lire ses PNJ avec `python3 -I dev/npc_voices.py <langue> <dossier>` (allemand, espagnol, russe, coréen, chinois, anglais, français), écrire ses paroles et ses règles d'accent, puis les faire relire dans cette langue.
+### 3.7 Les langues
+
+Le client de Forever existe en anglais, français, allemand, espagnol (Espagne et Amérique latine), portugais du Brésil, russe, coréen, chinois simplifié et traditionnel ; l'italien y reste en anglais. Chaque langue a son fichier dans `ForeverRP/Languages/`, chargé seulement par le client concerné (l'anglais, langue de repli, toujours).
+
+- **Écrite, pas traduite.** Un accent, une blague ou un juron ne se traduisent pas (le nain anglais dit « ye » et « lass »). On lit d'abord les PNJ de la langue (`python3 -I dev/npc_voices.py <langue> <dossier>`), sauf en portugais, absent de cette base. Les noms de lieux, de peuples et de factions sont ceux du client.
+- **La grammaire est réglable** (`Languages.lua`) : guillemets, ordre du geste et de la manière (coréen, chinois), particules coréennes, cas russes, contractions, dates, répétitions sans espaces entre les mots.
+- **Seuil.** Une langue est retenue quand un lecteur qui ne l'a pas écrite trouve au plus 6 lignes fausses sur 288. Quand l'auteur ne voit plus ses fautes, un éditeur neuf reprend le fichier entier, pas un tirage.
+- Marche à suivre : `dev/LANGUAGES.md`.
 
 ## 4. Règles de rendu RP
 
