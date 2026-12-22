@@ -164,7 +164,7 @@ local function buildIdentity(f)
     tone:SetPoint("TOPLEFT", 0, -140)
     local choice
     local function showTone()
-        tone:SetText(L.TONE .. (choice and FRP.TONE_LABELS[choice][FRP.lang] or L.TONE_AUTO))
+        tone:SetText(L.TONE .. (choice and FRP.tr(FRP.TONE_LABELS[choice]) or L.TONE_AUTO))
     end
     tone:SetScript("OnClick", function() choice = nextIn(TONE_CHOICES, choice) or false showTone() end)
     local save = FRP.textButton(p, 110, 22)
@@ -272,7 +272,7 @@ local function buildReplies(f)
     load = function()
         buildEmoteChecks()
         buildGestureChecks()
-        kindPick:SetText(FRP.RESPONSE_KINDS[kind].label[FRP.lang] .. "  >")
+        kindPick:SetText(FRP.tr(FRP.RESPONSE_KINDS[kind].label) .. "  >")
         tokenPick:SetText((token and FRP.receivedLabel(token) or L.TOKEN_ALL) .. "  >")
         local emotes, level = FRP.replyEmotes(kind, token or nil)
         local names = {}
@@ -348,7 +348,7 @@ local function buildGestures(f)
         check:SetPoint("TOPLEFT", ((i - 1) % 3) * 140, -208 - math.floor((i - 1) / 3) * 19)
         local name = text(check, "GameFontHighlightSmall")
         name:SetPoint("LEFT", check, "RIGHT", 2, 0)
-        name:SetText(FRP.RESPONSE_KINDS[kind].label[FRP.lang])
+        name:SetText(FRP.tr(FRP.RESPONSE_KINDS[kind].label))
         check:SetScript("OnClick", function(self) FRP.setReply(gesture, kind, self:GetChecked() == true) end)
         checks[kind] = check
     end
@@ -360,8 +360,7 @@ local function buildGestures(f)
         label:SetShown(not builtin)
         label:SetText(builtin and "" or FRP.gestureLabel(gesture))
         if builtin then
-            local defaults = builtin.lines[FRP.tone()][FRP.lang]
-            hint:SetText(L.GESTURE_HINT:format(FRP.TONE_LABELS[FRP.tone()][FRP.lang], table.concat(defaults, "\n")))
+            hint:SetText(L.GESTURE_HINT:format(FRP.tr(FRP.TONE_LABELS[FRP.tone()]), table.concat(FRP.exampleLines(gesture, 3), "\n")))
         else
             hint:SetText(L.CUSTOM_HINT)
         end

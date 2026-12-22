@@ -12,7 +12,7 @@ local _, FRP = ...
 -- would be unclear ("eyes X, looking tired"). Same markup as Phrases.lua, plus {moi}: one's own name.
 
 local P = {}
-FRP.PIECES = { fr = P }
+FRP.PIECES.fr = P
 
 ---------------------------------------------------------------- Rustre
 P.rustre = {

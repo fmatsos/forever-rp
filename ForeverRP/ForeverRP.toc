@@ -16,13 +16,30 @@ Comm.lua
 Catalog.lua
 Engine.lua
 Phrases.lua
-Pieces.lua
-PiecesGestures.lua
-Voices.lua
+Languages.lua
+Pieces.lua [AllowLoadTextLocale frFR]
+PiecesGestures.lua [AllowLoadTextLocale frFR]
+Voices.lua [AllowLoadTextLocale frFR]
+Languages\enUS.lua
+Languages\deDE.lua [AllowLoadTextLocale deDE]
+Languages\esES.lua [AllowLoadTextLocale esES, esMX]
+Languages\ptBR.lua [AllowLoadTextLocale ptBR]
+Languages\ruRU.lua [AllowLoadTextLocale ruRU]
+Languages\koKR.lua [AllowLoadTextLocale koKR]
+Languages\zhCN.lua [AllowLoadTextLocale zhCN]
+Languages\zhTW.lua [AllowLoadTextLocale zhTW]
 Generator.lua
 EmoteIcons.lua
-EmoteTexts_frFR.lua [AllowLoadTextLocale frFR]
 EmoteTexts_enUS.lua
+EmoteTexts_frFR.lua [AllowLoadTextLocale frFR]
+EmoteTexts_deDE.lua [AllowLoadTextLocale deDE]
+EmoteTexts_esES.lua [AllowLoadTextLocale esES]
+EmoteTexts_esMX.lua [AllowLoadTextLocale esMX]
+EmoteTexts_ptBR.lua [AllowLoadTextLocale ptBR]
+EmoteTexts_ruRU.lua [AllowLoadTextLocale ruRU]
+EmoteTexts_koKR.lua [AllowLoadTextLocale koKR]
+EmoteTexts_zhCN.lua [AllowLoadTextLocale zhCN]
+EmoteTexts_zhTW.lua [AllowLoadTextLocale zhTW]
 Gestures.lua
 Sheet.lua
 Probe.lua

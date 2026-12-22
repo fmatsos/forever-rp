@@ -1,7 +1,7 @@
 -- Minimal WoW Forever API for Forever RP's offline tests. Lua 5.3 (fengari) stands in for the game's 5.1.
 FRP_NS = {}
 unpack = table.unpack
-function GetLocale() return "frFR" end
+function GetLocale() return LOCALE end -- set by run.mjs and sample.mjs
 C_AddOns = { GetAddOnMetadata = function() return "0.1.0" end }
 function GetBuildInfo() return "1.60.1", "71542", "Dec 2026", 16001 end
 printed = {}
@@ -95,6 +95,9 @@ unitName, unitGUID = "Aldric", "Player-1-0002"
 playerSex, playerRace, playerLevel = 2, "Dwarf", 20
 function UnitSex(unit) if unit == "player" then return playerSex end return 2 end
 targetRace, targetClass, targetLevel, targetReaction, npcTitle = "Human", "WARRIOR", 20, 5, nil
+if LOCALE == "ruRU" then -- a crude declension: a letter per case
+    function DeclineName(name) return name .. "а", name .. "у", name .. "а", name .. "ом", name .. "е" end
+end
 function UnitRace(unit) if unit == "player" then return "Nain", playerRace, 3 end return "x", targetRace, 1 end
 function UnitClass(unit) return "x", unit == "player" and "PALADIN" or targetClass, 2 end
 function UnitReaction() return targetReaction end
@@ -117,6 +120,9 @@ function IsInGroup() return false end
 function InCombatLockdown() return false end
 zoneName = "Dun Morogh"
 function GetZoneText() return zoneName end
+-- French names in every language: only their being the same as the zone's counts.
+local AREAS = { [1537] = "Forgefer", [1519] = "Hurlevent", [1657] = "Darnassus", [1637] = "Orgrimmar", [1638] = "Thunder Bluff", [1497] = "Fossoyeuse", [1] = "Dun Morogh", [618] = "Berceau-de-l’Hiver", [36] = "Montagnes d'Alterac", [2597] = "Vallée d'Alterac", [440] = "Tanaris", [1377] = "Silithus", [14] = "Durotar", [17] = "Les Tarides", [3] = "Terres ingrates", [405] = "Désolace", [46] = "Steppes ardentes", [51] = "Gorge des Vents brûlants", [10] = "Bois de la Pénombre", [85] = "Clairières de Tirisfal", [28] = "Maleterres de l’ouest", [139] = "Maleterres de l'est", [4] = "Terres foudroyées", [8] = "Marais des Chagrins", [141] = "Teldrassil", [148] = "Sombrivage", [331] = "Orneval", [493] = "Reflet-de-Lune", [357] = "Feralas" }
+C_Map = { GetAreaInfo = function(id) return AREAS[id] end }
 instanceType = "none"
 function GetInstanceInfo() return "Eastern Kingdoms", instanceType, 0, "", 5, 0, false, 0 end
 honorKills, sessionDK = 12, 0

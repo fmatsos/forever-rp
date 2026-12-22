@@ -13,7 +13,7 @@ local _, FRP = ...
 -- No phonetic spelling beyond a few elisions: it must stay easy to read in the chat.
 
 local V = {}
-FRP.VOICES = { fr = V }
+FRP.VOICES.fr = V
 
 V.Dwarf = { accent = "worn",
 manners = {
@@ -484,15 +484,9 @@ local UNWORN = { -- the rough tone, in the mouth of a people that never cuts its
     { " Reste pas ", " Ne reste pas " }, { " Touche pas ", " Ne touche pas " }, { " Laisse pas ", " Ne laisse pas " }, { " Traîne pas ", " Ne traîne pas " }, { " Va pas ", " Ne va pas " },
 }
 local CALM = { { " !", "." } }
-local ACCENTS = { isles = ISLES, worn = WORN, light = LIGHT, unworn = UNWORN, calm = CALM }
 -- An accent only bears on these tones: a noble dwarf minds their language, and only the rough tone has words to mend.
-local TONES = { isles = { rustre = true, jovial = true }, worn = { rustre = true, jovial = "light" }, unworn = { rustre = true }, calm = { noble = true, rustre = true, mysterious = true, jovial = true } }
-
-function FRP.accent(race, tone, speech)
-    local kind = V[race] and V[race].accent
-    if not kind or not TONES[kind][tone] then return speech end
-    speech = " " .. speech
-    if TONES[kind][tone] ~= true then kind = TONES[kind][tone] end
-    for _, rule in ipairs(ACCENTS[kind]) do speech = speech:gsub(rule[1], rule[2], rule[3]) end
-    return speech:sub(2)
-end
+FRP.ACCENTS.fr = {
+    rules = { isles = ISLES, worn = WORN, light = LIGHT, unworn = UNWORN, calm = CALM },
+    tones = { isles = { rustre = true, jovial = true }, worn = { rustre = true, jovial = "light" }, unworn = { rustre = true },
+        calm = { noble = true, rustre = true, mysterious = true, jovial = true } },
+}

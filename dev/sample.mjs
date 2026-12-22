@@ -1,4 +1,4 @@
-// Prints lines drawn by the generator in random situations, to be read by a human: node sample.mjs [count] [seed] [gesture,gesture...] [Race]
+// Prints lines drawn by the generator in random situations, to be read by a human: node sample.mjs [count] [seed] [gesture,gesture...] [Race] [locale] ("" keeps the default)
 // Each line: one's race, tone, gesture, target, place, hour, then what the character would do.
 import fengari from "fengari";
 import { readFileSync } from "node:fs";
@@ -6,8 +6,10 @@ import { readFileSync } from "node:fs";
 const { lua, lauxlib, lualib, to_luastring } = fengari;
 const here = new URL(".", import.meta.url).pathname;
 const addon = here + "../ForeverRP/";
-const files = readFileSync(addon + "ForeverRP.toc", "utf8").split("\n")
-  .map((l) => l.replace(/\s*\[.*\]\s*$/, "").trim()).filter((l) => l.endsWith(".lua"));
+const locale = process.argv[6] || "frFR";
+// The files this locale loads: "Pieces.lua [AllowLoadTextLocale frFR]".
+const files = readFileSync(addon + "ForeverRP.toc", "utf8").split("\n").map((l) => l.trim().match(/^(\S+\.lua)(?: \[AllowLoadTextLocale (.*)\])?$/))
+  .filter((m) => m && (!m[2] || m[2].split(/[, ]+/).includes(locale))).map((m) => m[1].replace("\\", "/"));
 const L = lauxlib.luaL_newstate();
 lualib.luaL_openlibs(L);
 const run = (src, name) => {
@@ -15,6 +17,7 @@ const run = (src, name) => {
     throw new Error(lua.lua_tojsstring(L, -1));
   }
 };
+run(`LOCALE = "${locale}"`, "locale");
 run(readFileSync(here + "widget_methods.lua", "utf8"), "widget_methods.lua");
 run(readFileSync(here + "stub.lua", "utf8"), "stub.lua");
 for (const f of files) run(`return (function(...) ${readFileSync(addon + f, "utf8")}\nend)("ForeverRP", FRP_NS)`, f);

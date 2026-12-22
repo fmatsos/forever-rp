@@ -2,7 +2,7 @@ local _, FRP = ...
 
 -- Line generator (docs/conception.md 3.5): puts the pieces of Pieces.lua, PiecesGestures.lua and Voices.lua together
 -- for one situation, which is a set of flags: what one knows of oneself, of the target, of the place and of the hour.
--- Only for the languages that have pieces; the others keep the whole lines of Phrases.lua, and the player's own gestures their own lines.
+-- The player's own gestures keep their own lines.
 
 local GREETINGS = { greet = true, present = true, npc = true } -- the tone's own lists; the other gestures: PiecesGestures.lua
 
@@ -24,31 +24,19 @@ local CLASSES = { WARRIOR = "guerrier", PALADIN = "paladin", HUNTER = "chasseur"
 local HEALERS = { PRIEST = true, PALADIN = true, DRUID = true, SHAMAN = true }
 local PLATED = { WARRIOR = true, PALADIN = true } -- heavy armour at any level
 
--- What an NPC does, from the line under its name in the tooltip ("Aubergiste") or its name ("Garde de Forgefer").
--- Lower-case, both languages; the first match wins.
-local ROLES = {
-    { "aubergiste", "aubergiste", "innkeeper", "tavernier", "barman", "bartender" },
-    { "banquier", "banqu", "banker" },
-    { "ecurie", "écurie", "étable", "stable", "griffon", "gryphon", "hippogriff", "chauve-souris", "wind rider", "wyvern" },
-    { "pecheur", "pêche", "fishing", "fisherman" },
-    { "forgeron", "forge", "armur", "smith", "blacksmith" },
-    { "maitre", "maître", "maitre", "trainer", "instruct", "entraîneur" },
-    { "marchand", "marchand", "vendeu", "fournitur", "négoc", "merchant", "vendor", "supplies", "goods", "trader" },
-    { "garde", "garde", "sentinelle", "montagnard", "patrouill", "guard", "sentinel", "mountaineer", "watch" },
-}
+-- What an NPC does, from the line under its name in the tooltip ("Aubergiste") or its name ("Garde de Forgefer"): the
+-- language's list { role, pattern, ... }, lower case; the first match wins.
 local COUNTER = { aubergiste = true, banquier = true, marchand = true }
 
 function FRP.roleOf(...)
+    local roles = FRP.ROLES[FRP.lang] or FRP.ROLES.en
     for i = 1, select("#", ...) do
         local text = select(i, ...)
         if type(text) == "string" and not FRP.isSecret(text) then
-            text = text:lower():gsub("\195([\128-\158])", function(c) return "\195" .. string.char(c:byte() + 32) end)
-            for _, role in ipairs(ROLES) do
-                for k = 2, #role do
-                    -- At the start of a word: "Forgefer" is a city, not a smith.
-                    if (" " .. text):find("[ '-]" .. role[k]:gsub("%-", "%%-")) and not (role[k] == "forge" and text:find("forgefer")) then
-                        return role[1]
-                    end
+            text = " " .. FRP.lower(text)
+            for _, role in ipairs(roles) do
+                for k = 2, #role do -- at the start of a word, or anywhere in the languages that join their words
+                    if text:find((roles.anywhere and "" or "[ '-]") .. role[k]) then return role[1] end
                 end
             end
         end
@@ -88,16 +76,18 @@ function FRP.describeTarget(unit, target)
     return target
 end
 
-local CITIES = { "Forgefer", "Ironforge", "Hurlevent", "Stormwind", "Stormwind City", "Darnassus", "Orgrimmar",
-    "Les Pitons-du-Tonnerre", "Pitons-du-Tonnerre", "Thunder Bluff", "Fossoyeuse", "Undercity" }
-local COLD = { "Dun Morogh", "Berceau-de-l'Hiver", "Winterspring", "Montagnes d'Alterac", "Alterac Mountains", "Vallée d'Alterac", "Alterac Valley" }
-local HOT = { "Tanaris", "Silithus", "Durotar", "Les Tarides", "The Barrens", "Terres ingrates", "Badlands", "Désolace", "Desolace",
-    "Steppes ardentes", "Burning Steppes", "Gorge des Vents brûlants", "Searing Gorge" }
-local GRIM = { "Bois de la Pénombre", "Duskwood", "Clairières de Tirisfal", "Tirisfal Glades", "Maleterres de l'Ouest", "Western Plaguelands",
-    "Maleterres de l'Est", "Eastern Plaguelands", "Terres foudroyées", "Blasted Lands", "Marais des Chagrins", "Swamp of Sorrows" }
-local ELVEN_WOODS = { "Teldrassil", "Sombrivage", "Darkshore", "Orneval", "Ashenvale", "Reflet-de-Lune", "Moonglade", "Féralas", "Feralas" }
+-- Zones by area id: the client gives their name in its own language.
+local CITIES = { 1537, 1519, 1657, 1637, 1638, 1497 }         -- Ironforge, Stormwind, Darnassus, Orgrimmar, Thunder Bluff, Undercity
+local COLD = { 1, 618, 36, 2597 }                              -- Dun Morogh, Winterspring, Alterac Mountains and Valley
+local HOT = { 440, 1377, 14, 17, 3, 405, 46, 51 }              -- Tanaris, Silithus, Durotar, Barrens, Badlands, Desolace, Burning Steppes, Searing Gorge
+local GRIM = { 10, 85, 28, 139, 4, 8 }                         -- Duskwood, Tirisfal, both Plaguelands, Blasted Lands, Swamp of Sorrows
+local ELVEN_WOODS = { 141, 148, 331, 493, 357 }                -- Teldrassil, Darkshore, Ashenvale, Moonglade, Feralas
 local function isIn(list, name)
-    for _, value in ipairs(list) do if value == name then return true end end
+    for _, id in ipairs(list) do if C_Map.GetAreaInfo(id) == name then return true end end
+    return false
+end
+local function isInn(place)
+    for _, word in ipairs(FRP.grammar().inn) do if place:find(word) then return true end end
     return false
 end
 
@@ -137,10 +127,10 @@ function FRP.situation(gesture, target)
         f.ami = e ~= nil and e.days >= FRP.COMPANION_DAYS
     end
     -- Place and hour
-    local zone, place = read(GetZoneText) or "", (read(GetSubZoneText) or ""):lower()
+    local zone, place = read(GetZoneText) or "", FRP.lower(read(GetSubZoneText) or "")
     local resting = IsResting()
     f.ville = isIn(CITIES, zone)
-    f.auberge = resting and (not f.ville or place:find("auberge") ~= nil or place:find("taverne") ~= nil or place:find("inn$") ~= nil or place:find("tavern") ~= nil)
+    f.auberge = resting and (not f.ville or isInn(place))
     if f.auberge then f.ville = false end
     f.dehors = not resting and not IsIndoors()
     local hour = GetGameTime()
@@ -194,16 +184,23 @@ local function fits(piece, flags, used)
     return true
 end
 
-local COMMON = { avec = true, pour = true, sans = true, dans = true, vous = true, votre = true, plus = true, bien = true, tout = true,
-    comme = true, cible = true, moi = true, elle = true, leur = true, salutation = true }
--- Do two pieces share a word that one would notice ("tend une main..., en frottant ses mains")?
+local CHAR = "[%z\1-\127\194-\244][\128-\191]*" -- one UTF-8 character
+-- Do two pieces share a word that one would notice ("tend une main..., en frottant ses mains")? Two words are the same
+-- to the ear when they begin alike (salue, saluer; long, longue).
 local function echoes(a, b)
+    local grammar = FRP.grammar()
+    if not grammar.echo then return false end
     local seen = {}
     local function each(text, fn)
-        text = text:lower():gsub("\195[\168-\171]", "e") -- tête, tete
+        text = FRP.lower(text):gsub("\194[\128-\191]", " "):gsub("\226\128[\128-\191]", " "):gsub("\195[\168-\171]", "e") -- signs; tête, tete
         for word in text:gmatch("[%a\128-\255]+") do
             word = word:gsub("s$", "")
-            if #word >= 4 and not COMMON[word] and fn(word:sub(1, 4)) then return true end -- salue, saluer; long, longue
+            local start, n = "", 0
+            for char in word:gmatch(CHAR) do
+                n = n + 1
+                if n <= grammar.echo then start = start .. char end
+            end
+            if n >= grammar.echo and not grammar.common[word] and fn(start) then return true end
         end
         return false
     end
@@ -214,7 +211,7 @@ end
 -- "en voyant..., en mâchant", "d'un signe..., d'un air": the manner must not open like something in the act.
 local function stutters(act, manner)
     local opening = manner:match("^d'un[e]? ") or manner:match("^%S+ ")
-    return (" " .. act):find(" " .. opening, 1, true) ~= nil
+    return opening ~= nil and (" " .. act):find(" " .. opening, 1, true) ~= nil
 end
 
 local function takes(piece, thing)
@@ -247,18 +244,35 @@ local function draw(pieces, flags, used, accept, more)
     return piece
 end
 
--- Pieces for a gesture in this tone and language, or nil: the caller then takes a whole line.
+-- Pieces for a gesture in this tone and language, or nil for a gesture of the player's own.
 function FRP.generatorPieces(gesture)
-    local tone = FRP.PIECES[FRP.lang] and FRP.PIECES[FRP.lang][FRP.tone()]
-    if not tone or GREETINGS[gesture] then return tone end
+    local tone = FRP.tr(FRP.PIECES)[FRP.tone()]
+    if not FRP.GESTURES[gesture] or GREETINGS[gesture] then return FRP.GESTURES[gesture] and tone end
     return tone.gestures[gesture]
+end
+
+-- A speech that is one question and nothing else.
+local function asks(speech)
+    speech = speech:gsub("[%.!]", "."):gsub("！", "."):gsub("。", "."):gsub("？", "?")
+    return speech:find("^[^%.%?]+%?$") ~= nil
+end
+
+-- What one's people does to a speech: the rules { pattern, replacement, limit } of its accent, in the tones it bears on.
+function FRP.accent(race, tone, speech)
+    local accents, voice = FRP.tr(FRP.ACCENTS), FRP.tr(FRP.VOICES)[race]
+    local kind = voice and voice.accent
+    local bears = kind and accents.tones[kind][tone]
+    if not bears then return speech end
+    speech = " " .. speech
+    for _, rule in ipairs(accents.rules[bears == true and kind or bears]) do speech = speech:gsub(rule[1], rule[2], rule[3]) end
+    return speech:sub(2)
 end
 
 -- A line (markup still in it) and the pieces it is made of.
 function FRP.generate(gesture, flags)
     local source, used = FRP.generatorPieces(gesture), {}
     local _, race = UnitRace("player")
-    local voice = FRP.VOICES[FRP.lang][race] or NO_VOICE
+    local voice = FRP.tr(FRP.VOICES)[race] or NO_VOICE
     local introducing = flags.present == true
     local roll = math.random()
     -- Restraint: act alone, act and manner, act and speech, seldom all three. An introduction gives a name.
@@ -278,19 +292,22 @@ function FRP.generate(gesture, flags)
         or draw(source.speech, flags, used, suits)) or nil
     local manner = wantsManner and draw(source.manners, flags, used, function(piece)
         if stutters(act[1], piece[1]) or piece.after and not takes(act, piece.after) then return false end
-        if piece.loud and not (speech and speech[1]:find("!")) then return false end
-        return not (speech and piece.mute) and not (piece.voiced and not speech) and not (piece.asks and not speech[1]:find("^[^%.!]+%?$")) and not echoes(act[1], piece[1]) and not (speech and echoes(speech[1], piece[1]))
+        if piece.loud and not (speech and (speech[1]:find("!") or speech[1]:find("！", 1, true))) then return false end
+        return not (speech and piece.mute) and not (piece.voiced and not speech) and not (piece.asks and not asks(speech[1])) and not echoes(act[1], piece[1]) and not (speech and echoes(speech[1], piece[1]))
     end, voice.manners) or nil
-    local line, pieces = act[1], { act }
+    local grammar, pieces = FRP.grammar(), { act }
+    local line = act[1]
     if manner then
-        line = line .. (manner.voiced and " " or ", ") .. manner[1]
         pieces[#pieces + 1] = manner
+        if manner.voiced then line = line .. grammar.voiced .. manner[1]
+        elseif grammar.mannerFirst then line = manner[1] .. grammar.comma .. line
+        else line = line .. grammar.comma .. manner[1] end
     end
     if speech then
-        line = line .. " : « " .. FRP.accent(race, FRP.tone(), speech[1]) .. " »"
+        line = line .. (manner and manner.voiced and grammar.openVoiced or grammar.open) .. FRP.accent(race, FRP.tone(), speech[1]) .. grammar.close
         pieces[#pieces + 1] = speech
     else
-        line = line .. "."
+        line = line .. grammar.stop
     end
     return line, pieces
 end

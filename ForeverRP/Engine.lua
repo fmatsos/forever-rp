@@ -4,7 +4,8 @@ local L = FRP.L
 -- Legend engine (docs/conception.md 3.2, 5): snapshot of what the game shows, facts that hold, dated history, and the
 -- legend as others would read it. Nothing is stored but the history and the player's choices: it is recomputed.
 
-FRP.lang = GetLocale() == "frFR" and "fr" or "en"
+local LANGS = { frFR = "fr", deDE = "de", esES = "es", esMX = "es", ptBR = "pt", ruRU = "ru", koKR = "ko", zhCN = "zh", zhTW = "tw" }
+FRP.lang = LANGS[GetLocale()] or "en" -- English and Italian clients (the game has no Italian text)
 local K = 6                                     -- axis = tanh(sum / K)
 local OLD = 60 * 24 * 3600                      -- a deed older than this is told in the past (rendering rule 6)
 local SHOW_CONFIDENCE, STRONG_CONFIDENCE = 3, 8 -- evidence needed to tell the character, then to assert it
@@ -17,7 +18,7 @@ end
 
 -- Fills "{enemy}" and picks the gender form of every "{masculine|feminine}" (sex 3 = female, else masculine).
 function FRP.render(text, sex, faction)
-    local enemies = FRP.ENEMY[FRP.lang]
+    local enemies = FRP.tr(FRP.ENEMY)
     text = text:gsub("{enemy}", enemies[faction or ""] or enemies.Alliance)
     return (text:gsub("{([^{}|]*)|([^{}|]*)}", function(m, f) if sex == 3 then return f end return m end))
 end
@@ -189,12 +190,12 @@ function FRP.compose(s)
         legend.sumGood, legend.sumLaw = legend.sumGood + (axes.good or 0), legend.sumLaw + (axes.law or 0)
         legend.confidence = legend.confidence + math.abs(axes.good or 0) + math.abs(axes.law or 0)
         local since = char.facts[id] and char.facts[id].since or false
-        local text = FRP.pick(fact[FRP.lang], (s.guid or "") .. id)
-        if fact.past and since and time() - since > OLD then text = fact.past[FRP.lang] end
+        local text = FRP.pick(FRP.tr(fact), (s.guid or "") .. id)
+        if fact.past and since and time() - since > OLD then text = FRP.tr(fact.past) end
         legend.all[#legend.all + 1] = {
             fact = fact, notoriety = notoriety, capped = notoriety > cap, hidden = char.hidden[fact.group] == true,
             since = since, text = FRP.render(text, s.sex, s.faction),
-            epithet = fact.epithet and FRP.render(fact.epithet[FRP.lang], s.sex, s.faction),
+            epithet = fact.epithet and FRP.render(FRP.tr(fact.epithet), s.sex, s.faction),
         }
     end
     table.sort(legend.all, function(a, b)
@@ -213,10 +214,10 @@ function FRP.compose(s)
     local adjective = FRP.CHARACTER[cell(legend.good)][cell(legend.law)]
     if adjective and legend.confidence >= SHOW_CONFIDENCE then
         local strong = legend.confidence >= STRONG_CONFIDENCE and math.max(math.abs(legend.good), math.abs(legend.law)) >= 0.6
-        local frame = FRP.CHARACTER_FRAME[FRP.lang][strong and 2 or 1]
-        legend.character = FRP.render(frame:format(adjective[FRP.lang]), s.sex, s.faction)
+        local frame = FRP.tr(FRP.CHARACTER_FRAME)[strong and 2 or 1]
+        legend.character = FRP.render(frame:format(FRP.tr(adjective)), s.sex, s.faction)
     end
-    if #legend.shown == 0 and not legend.epithet then legend.unknown = FRP.UNKNOWN_FACE[FRP.lang] end
+    if #legend.shown == 0 and not legend.epithet then legend.unknown = FRP.tr(FRP.UNKNOWN_FACE) end
     return legend
 end
 

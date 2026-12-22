@@ -10,6 +10,7 @@ local BUBBLE_TIME = 20
 local KEEP_DAYS, MAX_ENCOUNTERS, COMPANION_DAYS = 60, 500, 3
 FRP.COMPANION_DAYS = COMPANION_DAYS
 local MAX_PANEL = 6
+local CHAT_BYTES = 255 -- a letter takes two in Russian, three in Korean and Chinese
 
 ---------------------------------------------------------------- Identity, status, tone
 
@@ -44,23 +45,38 @@ end
 
 ---------------------------------------------------------------- Lines
 
--- {m|f} agrees with the target, [m|f] with one's own character; then {cible}, {salutation}, {lieu}.
+-- A name in the Russian cases: genitive, dative, accusative, instrumental, prepositional (what the client declines).
+local function declined(name, sex)
+    local forms = { DeclineName(name, sex, 1) }
+    for case = 1, 5 do forms[case] = forms[case] or name end
+    return forms
+end
+
+-- {m|f} agrees with the target, [m|f] with one's own character; then {cible}, {moi}, {salutation}, {lieu}; {cible:2}
+-- is the name in the second of the cases above.
 function FRP.renderGesture(line, targetSex, vars)
     local selfSex = UnitSex("player")
     line = line:gsub("{([^{}|]*)|([^{}|]*)}", function(m, f) if targetSex == 3 then return f end return m end)
     line = line:gsub("%[([^%[%]|]*)|([^%[%]|]*)%]", function(m, f) if selfSex == 3 then return f end return m end)
-    if FRP.lang == "fr" and vars.cible and (vars.cible:find("^[AEIOUaeiou]") or vars.cible:find("^\195[\128-\150\153-\156]")) then
-        line = line:gsub("%f[%a]de {cible}", "d'{cible}"):gsub("%f[%a]que {cible}", "qu'{cible}") -- d'Aldric, qu'Élise
-    end
-    return (line:gsub("{(%a+)}", function(key) return vars[key] or "" end))
+    line = line:gsub("{(%a+):?(%d?)}", function(key, case)
+        if case ~= "" and DeclineName then return declined(vars[key] or "", key == "cible" and targetSex or selfSex)[tonumber(case)] end
+        return vars[key] or ""
+    end)
+    local finish = FRP.grammar().finish
+    return finish and finish(line) or line
 end
 
--- The player's own lines for a gesture, or the library's for the tone.
-function FRP.gestureLines(gesture)
+-- The lines the player wrote for a gesture, if any.
+local function ownLines(gesture)
     local own = ForeverRPCharDB.lines and ForeverRPCharDB.lines[gesture]
-    if own and #own > 0 then return own end
-    local builtin = FRP.GESTURES[gesture]
-    return builtin and builtin.lines[FRP.tone()][FRP.lang] or {}
+    return own and #own > 0 and own or nil
+end
+
+-- A few lines of a gesture of the library, to show what to write: the name stays {cible}.
+function FRP.exampleLines(gesture, count)
+    local flags, lines = FRP.situation(gesture, { name = "", sex = 2, npc = gesture == "npc" or nil }), {}
+    for i = 1, count do lines[i] = FRP.renderGesture(FRP.generate(gesture, flags), 2, { cible = "{cible}", moi = "{moi}", salutation = "{salutation}" }) end
+    return lines
 end
 
 ---------------------------------------------------------------- The player's own gestures
@@ -75,7 +91,7 @@ function FRP.customGestures()
 end
 
 function FRP.gestureLabel(gesture)
-    if FRP.GESTURES[gesture] then return FRP.GESTURES[gesture].label[FRP.lang] end
+    if FRP.GESTURES[gesture] then return FRP.tr(FRP.GESTURES[gesture].label) end
     for _, custom in ipairs(FRP.customGestures()) do
         if custom.id == gesture then return custom.label end
     end
@@ -183,7 +199,7 @@ end
 
 -- Label of a game emote: ours, or the client's slash command ("/signe" -> "Signe").
 function FRP.emoteLabel(token)
-    if FRP.EMOTE_LABELS[token] then return FRP.EMOTE_LABELS[token][FRP.lang] end
+    if FRP.EMOTE_LABELS[token] then return FRP.tr(FRP.EMOTE_LABELS[token]) end
     local command = FRP.EMOTE_COMMANDS and FRP.EMOTE_COMMANDS[token]
     return command and (command:gsub("^/", ""):gsub("^%l", string.upper)) or token
 end
@@ -203,7 +219,7 @@ end
 function FRP.replyGestures(kind, token)
     local list, seen = {}, {}
     local function add(gesture)
-        if gesture and not seen[gesture] and #FRP.gestureLines(gesture) > 0 then
+        if gesture and not seen[gesture] and (FRP.GESTURES[gesture] or ownLines(gesture)) then
             seen[gesture] = true
             list[#list + 1] = gesture
         end
@@ -224,19 +240,19 @@ function FRP.chooseLine(gesture, target)
     local myName = FRP.identity().name
     local vars = { cible = target.name, lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or GetZoneText(),
         moi = myName and myName ~= "" and myName or UnitName("player"),
-        salutation = FRP.SALUTATIONS[FRP.lang][(hour >= 5 and hour < 18) and 1 or 2] }
-    local own = ForeverRPCharDB.lines and ForeverRPCharDB.lines[gesture]
-    if not (own and #own > 0) and FRP.generatorPieces(gesture) then
+        salutation = FRP.tr(FRP.SALUTATIONS)[(hour >= 5 and hour < 18) and 1 or 2] }
+    local lines, fresh = ownLines(gesture), {}
+    if not lines and FRP.generatorPieces(gesture) then
         local flags, line, pieces = FRP.situation(gesture, target), nil, nil
-        for _ = 1, 10 do -- a line already said to this person: another draw
+        for try = 1, 20 do -- a line already said to this person, or too long for the chat: another draw
             line, pieces = FRP.generate(gesture, flags)
             line = FRP.renderGesture(line, target.sex, vars)
             local last = recent[target.name .. "\n" .. line]
-            if not last or time() - last > NO_REPEAT then break end
+            if #line <= CHAT_BYTES and (try > 10 or not last or time() - last > NO_REPEAT) then break end
         end
         return line, pieces
     end
-    local lines, fresh = FRP.gestureLines(gesture), {}
+    lines = lines or {}
     for _, line in ipairs(lines) do
         local last = recent[target.name .. "\n" .. line]
         if not last or time() - last > NO_REPEAT then fresh[#fresh + 1] = line end
@@ -380,15 +396,6 @@ local function fill(f, entries)
     f:SetHeight(38 + math.ceil(#entries / 3) * 26)
 end
 
--- A line as a sentence, for the tooltips: capital first letter, accented ones included (UTF-8 "\195\160" to
--- "\195\190" are the lower case of the characters 32 below). What is said keeps its lower case: the game puts
--- the character's name before it.
-function FRP.sentence(line)
-    local accented = line:match("^\195([\160-\182\184-\190])")
-    if accented then return "\195" .. string.char(accented:byte() - 32) .. line:sub(3) end
-    return (line:gsub("^%l", string.upper))
-end
-
 local function gestureEntry(gesture, target, suffix)
     local entry, line, raw = { FRP.gestureLabel(gesture) .. (suffix or ""), icon = FRP.gestureIcon(gesture) }, nil, nil
     local function choose()
@@ -456,11 +463,28 @@ function FRP.onTextEmote(text, full, guid)
     showBubble(target, text, FRP.EMOTE_KIND[token] or "other", token)
 end
 
--- A custom /e line naming you (first name, as a whole word).
+-- Is this name in the text, as a whole word where words are apart (bytes above 127 are letters), in any Russian case?
+local function namesMe(text, me)
+    local names = { me }
+    if DeclineName then for _, form in ipairs(declined(me, UnitSex("player"))) do names[#names + 1] = form end end
+    for _, name in ipairs(names) do
+        local from, to = text:find(name, 1, true)
+        while from do
+            local before, after = text:sub(from - 1, from - 1), text:sub(to + 1, to + 1)
+            if from == 1 then before = "" end
+            local signs = text:sub(from - 2, from - 1):find("^\194[\171\160]") or text:sub(to + 1, to + 2):find("^\194[\187\160]") -- « Borin », no letter
+            if FRP.grammar().glued or signs or not before:find("[%w\128-\255]") and not after:find("[%w\128-\255]") then return true end
+            from, to = text:find(name, to + 1, true)
+        end
+    end
+    return false
+end
+
+-- A custom /e line naming you.
 function FRP.onEmote(text, full, guid)
     if FRP.isSecret(text) or FRP.isSecret(full) or FRP.isSecret(guid) or not guid or guid == UnitGUID("player") then return end
     local me = UnitName("player")
-    if FRP.isSecret(me) or not text:find("%f[%w]" .. me .. "%f[%W]") then return end
+    if FRP.isSecret(me) or not namesMe(text, me) then return end
     FRP.meet(guid, full)
     if not FRP.inCharacter() or InCombatLockdown() then return end
     showBubble(sender(full, guid), full .. " " .. text, "other")

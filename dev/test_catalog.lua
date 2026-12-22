@@ -40,31 +40,6 @@ local count = 0
 for _ in pairs(ids) do count = count + 1 end
 assert(count > 60, count)
 
--- Gesture lines: every tone, both languages, the four gender pairs (target, self); a verb first (rule 8).
-FRP.lang = "fr"
-for _, id in ipairs(FRP.GESTURE_ORDER) do
-    local gesture = FRP.GESTURES[id]
-    for _, tone in ipairs(FRP.TONES) do -- never a gesture that can only repeat itself
-        assert(#gesture.lines[tone].fr >= 2 and #gesture.lines[tone].fr == #gesture.lines[tone].en, id .. " " .. tone)
-    end
-    assert(gesture.label.fr and gesture.label.en, id)
-    for _, tone in ipairs(FRP.TONES) do
-        for _, lang in ipairs({ "fr", "en" }) do
-            local lines = gesture.lines[tone][lang]
-            assert(#lines >= 1, id .. " " .. tone .. " " .. lang)
-            for _, line in ipairs(lines) do
-                for _, pair in ipairs({ { 2, 2 }, { 2, 3 }, { 3, 2 }, { 3, 3 } }) do
-                    playerSex = pair[2]
-                    local out = FRP.renderGesture(line, pair[1], { cible = "Aldric", salutation = "Bonsoir", lieu = "Forgefer" })
-                    assert(not out:find("[{}%[%]|]"), id .. ": " .. out)
-                    assert(out:find("^%l") or out:find("^\195[\160-\190]"), id .. " must start with a verb: " .. out)
-                    for _, word in ipairs(FORBIDDEN[lang]) do assert(not out:lower():find(word, 1, true), id .. ": " .. word) end
-                end
-            end
-        end
-    end
-end
-playerSex = 2
 -- Every emote the client can aim at you has a kind of reply; every kind is listed, its replies labelled.
 for _, row in ipairs(FRP.EMOTE_AT_ME) do assert(FRP.EMOTE_KIND[row[2]], "no kind for " .. row[2]) end
 local listed = {}

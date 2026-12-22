@@ -69,6 +69,8 @@ local L = {
     SOURCE_DK = "%d dishonorable kills",
 }
 
+FRP.ENGLISH = {}
+for key, text in pairs(L) do FRP.ENGLISH[key] = text end -- for the tests
 if GetLocale() == "frFR" then
     L.HELP = "/frp : fiche du personnage | /frp help : cette aide | probe : sonder ce client | rate : test de débit des messages addon (30 messages à soi-même) | ping [whisper <nom>|yell|party|guild] : demander aux autres clients Forever RP de répondre | click : fenêtre de test du chat (envoie une emote visible) | simulate : restrictions de donjon et de boss, simulées | log : dernières lignes du journal"
     L.PROBE_DONE = "sonde enregistrée (%d/%d API). Faites /reload ou déconnectez-vous, puis lisez-la sur le serveur."

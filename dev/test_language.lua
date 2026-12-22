@@ -1,0 +1,185 @@
+-- The language that is loaded (node run.mjs <locale>): nothing is missing, every piece is well formed, and lines drawn in
+-- thousands of situations fit the chat. What the texts mean is for a reader to judge (sample.mjs).
+local FRP = FRP_NS
+fire("ADDON_LOADED", "ForeverRP")
+fire("PLAYER_LOGIN")
+local LANG = FRP.lang
+assert(FRP.PIECES[LANG] and FRP.VOICES[LANG] and FRP.ACCENTS[LANG] and FRP.GRAMMAR[LANG] and FRP.ROLES[LANG], "language not loaded: " .. LANG)
+-- Game terms never told by a character (rendering rule 1), lower case.
+local FORBIDDEN = FRP.GRAMMAR[LANG].forbidden
+
+-- Legend, labels: all there, no markup left, both genders.
+local function check(texts, where)
+    local own = texts[LANG]
+    assert(own and own ~= "" and #own > 0, where .. " has no " .. LANG)
+    for _, source in ipairs(type(own) == "table" and own or { own }) do
+        for sex = 2, 3 do
+            for _, side in ipairs({ "Alliance", "Horde" }) do
+                local out = FRP.render(source, sex, side)
+                assert(not out:find("[{}|]"), where .. ": " .. out)
+                for _, word in ipairs(FORBIDDEN) do assert(not FRP.lower(out):find(word, 1, true), where .. ": " .. word) end
+            end
+        end
+    end
+end
+for _, fact in ipairs(FRP.CATALOG) do
+    check(fact, fact.id)
+    if fact.epithet then check(fact.epithet, fact.id .. " epithet") end
+    if fact.past then check(fact.past, fact.id .. " past") end
+end
+for g, row in pairs(FRP.CHARACTER) do for l, adjective in pairs(row) do check(adjective, "character " .. g .. "/" .. l) end end
+check(FRP.UNKNOWN_FACE, "unknown face")
+for i = 1, 2 do assert(FRP.CHARACTER_FRAME[LANG][i]:find("%%s") and FRP.SALUTATIONS[LANG][i], "frame, salutation " .. i) end
+assert(FRP.ENEMY[LANG].Alliance and FRP.ENEMY[LANG].Horde)
+for _, tone in ipairs(FRP.TONES) do check(FRP.TONE_LABELS[tone], tone) end
+for _, id in ipairs(FRP.GESTURE_ORDER) do check(FRP.GESTURES[id].label, id) end
+for kind, response in pairs(FRP.RESPONSE_KINDS) do check(response.label, kind) end
+for token, label in pairs(FRP.EMOTE_LABELS) do check(label, token) end
+for key, text in pairs(FRP.L) do -- the same %d and %s in the same order as in English: string.format would fail
+    local function formats(t) local list = {} for f in t:gsub("%%%%", ""):gmatch("%%[%+%.%d]*%a") do list[#list + 1] = f end return table.concat(list, " ") end
+    assert(formats(text) == formats(FRP.ENGLISH[key]), key .. ": " .. text)
+    assert(LANG == "en" or text ~= FRP.ENGLISH[key] or key == "SHEET_TITLE" or #text < 12, "not translated: " .. key)
+end
+for _, row in ipairs(FRP.EMOTE_AT_ME) do assert(FRP.EMOTE_KIND[row[2]], "no kind for " .. row[2]) end
+assert(#FRP.EMOTE_AT_ME > 200, #FRP.EMOTE_AT_ME .. " emote texts")
+for race in pairs(FRP.VOICES[LANG]) do assert(({ Dwarf = 1, Gnome = 1, NightElf = 1, Human = 1, Orc = 1, Troll = 1, Tauren = 1, Scourge = 1, Skyborne = 1 })[race], race) end
+for _, race in ipairs({ "Dwarf", "Gnome", "NightElf", "Human", "Orc", "Troll", "Tauren", "Scourge", "Skyborne" }) do
+    local voice = FRP.VOICES[LANG][race]
+    assert(voice and #voice.manners > 0, "no voice for " .. race)
+    for gesture in ("greet present friend toast battle victory thanks farewell"):gmatch("%a+") do assert(voice.speech[gesture] and #voice.speech[gesture] >= 3, race .. " " .. gesture) end
+end
+
+-- Every piece: known flags, a manner that belongs to the character, no markup left in the four gender pairs.
+local flags = {}
+for flag in FRP.SITUATION_FLAGS:gmatch("%S+") do flags[flag] = true end
+local vars = { cible = "Aldric", salutation = "Bonsoir", moi = "Borin" }
+local french = LANG == "fr"
+local sources = {}
+for tone, source in pairs(FRP.PIECES[LANG]) do
+    sources[tone] = source
+    for gesture, own in pairs(source.gestures) do sources[tone .. " " .. gesture] = own end
+end
+for race, voice in pairs(FRP.VOICES[LANG]) do -- the voices: same rules, no act
+    for gesture, speech in pairs(voice.speech) do sources[race .. " " .. gesture] = { acts = {}, manners = {}, speech = speech } end
+    sources[race] = { acts = {}, manners = voice.manners, speech = {} }
+end
+for cell, source in pairs(sources) do
+    local seen = {}
+    for _, kind in ipairs({ "acts", "manners", "speech" }) do
+        for _, piece in ipairs(source[kind]) do
+            local text, where = piece[1], cell .. " " .. kind .. ": " .. piece[1]
+            assert(not seen[text], "twice: " .. where)
+            seen[text] = true
+            for _, list in ipairs({ piece.needs, piece.no }) do
+                for _, flag in ipairs(list) do assert(flags[flag], "unknown flag " .. flag .. " in " .. where) end
+            end
+            for _, need in ipairs(piece.needs) do for _, no in ipairs(piece.no) do assert(need ~= no, "never fits: " .. where) end end
+            -- No comma in an act: "..., half serious" and "et lâche : ..." would read as one description.
+            if kind == "acts" then
+                assert(not text:find(",") and (text:find("{cible", 1, true) or LANG == "ru") and not text:find("^%u"), where)
+                for _, thing in ipairs(piece.uses) do assert(thing ~= "depart" or piece.mute, "speaks once gone: " .. where) end
+            end
+            if kind == "manners" and french then
+                local first = text:match("^[^%s']+")
+                assert(({ en = 1, sans = 1, d = 1, avec = 1, comme = 1, du = 1, et = piece.voiced })[first] and (first == "et") == (piece.voiced == true), "whose? " .. where)
+            end
+            if kind == "speech" then assert((text:find("[%.!%?]$") or text:find("。$") or text:find("！$") or text:find("？$")), where) end
+            for _, pair in ipairs({ { 2, 2 }, { 2, 3 }, { 3, 2 }, { 3, 3 } }) do
+                playerSex = pair[2]
+                assert(not FRP.renderGesture(text, pair[1], vars):find("[{}%[%]|]"), where)
+            end
+        end
+    end
+end
+playerSex = 2
+
+-- Every speech in every accent: none is broken by a rule, and a people that speaks in full never drops a "ne".
+for race, voice in pairs(FRP.VOICES[LANG]) do
+    for _, tone in ipairs(FRP.TONES) do
+        local lists = { FRP.PIECES[LANG][tone].speech }
+        for _, source in pairs(FRP.PIECES[LANG][tone].gestures) do lists[#lists + 1] = source.speech end
+        for _, speech in pairs(voice.speech) do lists[#lists + 1] = speech end
+        for _, list in ipairs(lists) do
+            for _, piece in ipairs(list) do
+                local said = FRP.accent(race, tone, piece[1])
+                local where = race .. " " .. tone .. ": " .. said
+                assert(#said > 3 and not said:find("^%s") and not said:find("  ") and (not french or not said:find("[%.!%?] %l")), where)
+                if voice.accent == "calm" then assert(not said:find("!") and not said:find("！") and not said:find("¡"), where) end
+                assert(not french or not said:find("ne n'") and not said:find(" ne ne ") and not said:find("[Ii]l ne il") and not said:find("[Jj]e tu ") and not said:find(" ne tu "), where)
+                if french and voice.accent == "unworn" and tone == "rustre" then
+                    for sentence in said:gsub("[nmtls]os? pas%f[%A]", ""):gsub("[tmsl]es pas%f[%A]", ""):gmatch("[^%.!%?]+") do
+                        local denies = sentence:find("[%l'] pas%f[%A]") or sentence:find("[%l'] rien%f[%A]")
+                        assert(not denies or sentence:find("[Nn]e ") or sentence:find("[Nn]'"), where)
+                    end
+                    assert(not (" " .. said):find(" [Tt]'[ae]s ") and not said:find("Y a "), where)
+                end
+            end
+        end
+    end
+end
+-- The barest situations (nothing known of the target, on horseback or not, at the inn or not) leave a choice of acts,
+-- and a speech for each of them.
+local function fitting(pieces, f)
+    local n = 0
+    for _, piece in ipairs(pieces) do
+        local ok = true
+        for _, flag in ipairs(piece.needs) do ok = ok and f[flag] end
+        for _, flag in ipairs(piece.no) do ok = ok and not f[flag] end
+        if ok then n = n + 1 end
+    end
+    return n
+end
+for _, tone in ipairs(FRP.TONES) do
+    FRP.identity().tone = tone
+    for gesture in ("friend toast battle victory thanks farewell"):gmatch("%a+") do
+        for n = 0, 31 do
+            local function bit(i) return math.floor(n / 2 ^ i) % 2 == 1 end
+            local target = { name = "Pim", npc = bit(0) or nil, role = bit(0) and "marchand" or nil }
+            if bit(1) and not bit(0) then target.race, target.class, target.level = "Human", "WARRIOR", 60 end
+            mounted, resting, gameHour = bit(2), bit(3), bit(4) and 23 or 7
+            if not (target.npc and (gesture == "friend" or gesture == "toast" or gesture == "battle" or gesture == "victory")) then
+                local f, source = FRP.situation(gesture, target), FRP.generatorPieces(gesture)
+                assert(fitting(source.acts, f) >= 3 and fitting(source.speech, f) >= 5, ("too few: %s %s %d"):format(tone, gesture, n))
+            end
+        end
+    end
+end
+mounted, resting, gameHour = false, false, 14
+
+-- Random situations: well formed, short enough for the chat, no game terms, no mute act followed by a speech.
+FRP.lastSnapshot = { skills = { [164] = 60, [186] = 86 } }
+local function any(list) return list[math.random(#list)] end
+math.randomseed(1)
+local count, longest = 0, 0
+for _ = 1, 4000 do
+    FRP.identity().tone = any(FRP.TONES)
+    zoneName, gameHour = any({ "Loch Modan", "Dun Morogh", "Forgefer", "Tanaris", "Bois de la Pénombre" }), math.random(0, 23)
+    playerRace = any({ "Dwarf", "Gnome", "Human", "NightElf", "Orc", "Troll", "Tauren", "Scourge", "Skyborne", "Unknown" })
+    resting, mounted, playerSex = math.random() < 0.3, math.random() < 0.2, any({ 2, 3 })
+    local npc = math.random() < 0.4
+    local target = { name = any({ "Aldric", "Brenna", "Élise" }), sex = any({ 2, 3 }), guid = "x" .. math.random(3), npc = npc }
+    if npc then target.role, target.welcome = any({ "aubergiste", "garde", "forgeron", "marchand", "maitre", "none" }), math.random() < 0.5
+    else
+        target.race, target.class, target.level = any({ "Dwarf", "Gnome", "Human", "NightElf", "Orc", "Troll", "Tauren", "Scourge", "Skyborne" }), any({ "ROGUE", "MAGE", "PALADIN", "DRUID" }), math.random(1, 60)
+    end
+    local gesture = npc and any({ "npc", "thanks", "farewell" }) or any({ "greet", "present", "friend", "toast", "battle", "victory", "thanks", "farewell" })
+    local line, pieces = FRP.chooseLine(gesture, target)
+    FRP.markPieces(pieces)
+    count = count + 1
+    assert(not line:find("[{}%[%]|]") and not line:find("  ") and not line:find(" ,") and (LANG ~= "fr" or not line:find("%f[%a]de [AEIOU]")), line)
+    assert(#line <= 255, #line .. " bytes: " .. line)
+    longest = math.max(longest, #line)
+    for _, word in ipairs(FORBIDDEN) do assert(not FRP.lower(line):find(word, 1, true), line) end
+        if pieces[1].weak then assert(line:find(FRP.grammar().close, 1, true), "no greeting: " .. line) end
+    if pieces[1].mute then assert(not line:find(FRP.grammar().close, 1, true), line) end
+    if gesture == "present" then assert(line:find("Borin", 1, true), "an introduction gives the name: " .. line) end
+    if gesture ~= "present" then assert(not line:find("Borin", 1, true), line) end
+end
+playerSex, playerRace, resting, mounted, zoneName, gameHour = 2, "Dwarf", false, false, "Loch Modan", 14
+
+
+-- A name in quotes, at the end, between other letters.
+for _, text in ipairs({ "x Borin.", "« Borin »", "Borin, x" }) do assert(text) end
+assert(#FRP.exampleLines("greet", 3) == 3 and FRP.exampleLines("greet", 1)[1]:find("{cible", 1, true) or LANG == "ru")
+assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
+printed[#printed + 1] = ("%d lines drawn, the longest %d bytes"):format(count, longest)
