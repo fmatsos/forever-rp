@@ -5,7 +5,19 @@ local L = FRP.L
 -- target or a talking NPC. Plain buttons only: the probe showed that one click sends an emote or an /e line without a
 -- secure button (out of combat, out of instances).
 
----------------------------------------------------------------- Buttons
+---------------------------------------------------------------- Windows and buttons
+
+-- A window one can drag and close.
+function FRP.window(name, width, height, onDragStop)
+    local f = CreateFrame("Frame", name, UIParent, "BasicFrameTemplateWithInset")
+    f:SetSize(width, height)
+    f:SetMovable(true)
+    f:EnableMouse(true)
+    f:RegisterForDrag("LeftButton")
+    f:SetScript("OnDragStart", f.StartMoving)
+    f:SetScript("OnDragStop", onDragStop or f.StopMovingOrSizing)
+    return f
+end
 
 -- A red button whose text stays inside: too long, it is cut with "..." (the template lets it run over the edges).
 function FRP.textButton(parent, width, height)
@@ -35,13 +47,7 @@ end
 
 -- A window of buttons, where the player left it, else at the point given.
 local function buttonWindow(name, ...)
-    local f = CreateFrame("Frame", name, UIParent, "BasicFrameTemplateWithInset")
-    f:SetSize(WINDOW_WIDTH, 64)
-    f:SetMovable(true)
-    f:EnableMouse(true)
-    f:RegisterForDrag("LeftButton")
-    f:SetScript("OnDragStart", f.StartMoving)
-    f:SetScript("OnDragStop", function(self)
+    local f = FRP.window(name, WINDOW_WIDTH, 64, function(self)
         self:StopMovingOrSizing()
         local point, _, relative, x, y = self:GetPoint()
         ForeverRPDB.positions[name] = { point, relative, x, y }

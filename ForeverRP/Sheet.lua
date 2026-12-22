@@ -410,14 +410,8 @@ local function buildGestures(f)
 end
 
 local function build()
-    local f = CreateFrame("Frame", "ForeverRPSheet", UIParent, "BasicFrameTemplateWithInset")
-    f:SetSize(WIDTH, 300)
+    local f = FRP.window("ForeverRPSheet", WIDTH, 300)
     f:SetPoint("CENTER")
-    f:SetMovable(true)
-    f:EnableMouse(true)
-    f:RegisterForDrag("LeftButton")
-    f:SetScript("OnDragStart", f.StartMoving)
-    f:SetScript("OnDragStop", f.StopMovingOrSizing)
     if UISpecialFrames then table.insert(UISpecialFrames, "ForeverRPSheet") end -- Escape closes it
 
     local title = text(f, "GameFontHighlight")
