@@ -142,7 +142,6 @@ function FRP.namesMe(text)
         local from, to = text:find(name, 1, true)
         while from do
             local before, after = text:sub(from - 1, from - 1), text:sub(to + 1, to + 1)
-            if from == 1 then before = "" end
             local signs = text:sub(from - 2, from - 1):find("^\194[\171\160]") or text:sub(to + 1, to + 2):find("^\194[\187\160]") -- « Borin », no letter
             if FRP.grammar().glued or signs or not before:find("[%w\128-\255]") and not after:find("[%w\128-\255]") then return true end
             from, to = text:find(name, to + 1, true)
@@ -214,8 +213,8 @@ end
 
 -- Emote tokens used by the replies: checked once against the client's list (EMOTEn_TOKEN), missing ones logged.
 -- FRP.EMOTES: every emote the client can perform, sorted by label (choices offered in the settings).
-FRP.EMOTES, FRP.EMOTE_COMMANDS = {}, {}
-local known
+FRP.EMOTES = {}
+local commands, known = {}, nil
 function FRP.canEmote(token) return known == nil or known[token] == true end
 
 local function checkTokens()
@@ -224,7 +223,7 @@ local function checkTokens()
         local token = _G["EMOTE" .. i .. "_TOKEN"]
         if token and not known[token] then
             known[token] = true
-            FRP.EMOTE_COMMANDS[token] = _G["EMOTE" .. i .. "_CMD1"]
+            commands[token] = _G["EMOTE" .. i .. "_CMD1"]
             FRP.EMOTES[#FRP.EMOTES + 1] = token
         end
     end
@@ -249,7 +248,7 @@ end
 -- Label of a game emote: ours, or the client's slash command ("/signe" -> "Signe").
 function FRP.emoteLabel(token)
     if FRP.EMOTE_LABELS[token] then return FRP.tr(FRP.EMOTE_LABELS[token]) end
-    local command = FRP.EMOTE_COMMANDS[token]
+    local command = commands[token]
     return command and (command:gsub("^/", ""):gsub("^%l", string.upper)) or token
 end
 
