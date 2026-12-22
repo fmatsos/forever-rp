@@ -1,0 +1,335 @@
+# Forever RP : note de conception
+
+Addon RP pour WoW Forever (1.60.1, `## Interface: 16001`), nommé « Forever RP ». La « légende » désigne la couche de récits automatiques (section 3.2).
+
+Rédigée le 21/12/2026 à partir d'un premier récapitulatif d'idées et d'une analyse de faisabilité. MSP, TRP3 et MyRolePlay sont volontairement laissés de côté : l'addon a sa propre identité et son propre protocole. Une passerelle MSP pourra venir plus tard.
+
+Statut des faits techniques : ils viennent des dumps d'API de la branche `forever` (Gethe/wow-ui-source, Ketho/BlizzardInterfaceResources), de la KB `ericosg/wow-forever-addons` et du code de TRP3 et Chomp. Une première sonde en jeu (le 21/12/2026, Forgefer, royaume Normal) a confirmé ou corrigé une partie de ces faits ; la conception en tient compte. La section 11 donne les résultats et ce qui reste à vérifier.
+
+---
+
+## 1. Intention
+
+Donner à chaque personnage une **légende** : ce qu'il dit de lui, ce que ses actes racontent, ce que les autres en disent. Et l'aider à **jouer ses interactions** avec naturel.
+
+L'addon doit :
+- servir le RP sans le remplacer : il suggère, le joueur décide ;
+- marcher sans rien configurer : un personnage qui n'a rien saisi a déjà une légende et des gestes ;
+- rester simple : une info-bulle, une fiche, un panneau de gestes ;
+- s'adresser à tous, du rôliste confirmé au joueur qui veut juste « faire un peu de RP » ;
+- produire un **rendu crédible dans le monde** : aucun chiffre, aucun terme de jeu dans ce qu'on lit en RP (section 4) ;
+- **valoir quelque chose même seul** : sur un royaume Normal, comme celui de la sonde, peu de joueurs autour auront l'addon. La légende de son propre personnage, les gestes et le registre des rencontres doivent suffire à lui donner de l'intérêt ; la couche communautaire est un bonus qui grandit avec le nombre d'utilisateurs.
+
+Hors périmètre : classements, notes chiffrées affichées, texte libre écrit sur autrui, diffusion à tout le royaume.
+
+## 2. Contraintes Forever qui façonnent la conception
+
+| Contrainte | Conséquence |
+|---|---|
+| `SendChatMessage` en SAY, YELL, EMOTE et les emotes exigent un événement matériel hors instance | L'addon ne parle jamais seul : tout geste part d'un clic ou d'une touche. **Mesuré** : un clic sur un bouton simple suffit pour une emote suivie d'une ligne `/e`, sans macro sécurisée (hors combat, hors instance). Une scène plus longue avance d'une étape par clic. |
+| Pas de diffusion globale : les canaux nommés sont coupés en royaumes internes, et TRP3 a abandonné cette voie sur Forever. **Mesuré** : YELL est refusé aux messages addon (`InvalidChatType`) | Aucune diffusion, même de proximité. Transports : WHISPER, PARTY/RAID, GUILD. On découvre les autres en les ciblant ou en les survolant, et en groupe ou en guilde. |
+| Un whisper adressé au prénom seul est accepté mais n'arrive pas (mesuré) | Toujours adresser un whisper à « Prénom Nom », tel que le donnent `UnitNameUnmodified` ou l'émetteur d'un message reçu. Jamais au prénom seul : il pourrait atteindre un homonyme. |
+| Messages addon : 255 octets, préfixe de 16 octets au plus, interdits aux comptes d'essai, bloqués pendant les blocages du chat (`AddOnMessageLockdown`, mesuré en simulation, avec un message en route visiblement perdu). Débit : une rafale de 30 petits messages passe sans refus | Charges utiles courtes, codées. File d'attente pendant les blocages. Toujours lire le code retour de `C_ChatInfo.SendAddonMessage`. Toute demande attend une réponse avec un délai, et se renvoie une fois. |
+| Journal de combat fermé | Aucun suivi fin des combats. La légende se nourrit de réputations, de quêtes, de rencontres et de JcJ. |
+| Valeurs secrètes (santé, auras en combat, texte du chat pendant les blocages). **Mesuré en simulation** : sous la restriction de carte (donjons, raids), le nom et le GUID des autres joueurs deviennent secrets, et `C_Secrets.ShouldUnitIdentityBeSecret(unit)` le prédit | Rien ne se décide sur une valeur secrète. Le panneau de gestes se masque en combat. On interroge `ShouldUnitIdentityBeSecret` avant de lire une identité. Les compagnons de groupe sont enregistrés quand leur identité est lisible (formation du groupe en ville), et ce qui se passe en donjon est traité à la sortie. |
+| Pas de suffixe de royaume (`GetRealmName()` est vide), noms uniques par région avec un nom de famille séparé par une espace. Des joueurs de royaumes internes différents (numéro de royaume différent dans leurs GUID) se croisent dans la même ville | Clé de personnage = **GUID**. Le nom ne sert qu'à l'affichage et à l'adresse des whispers. Le whisper entre royaumes internes reste à vérifier (section 11). |
+| Royaume de la sonde en ruleset Normal | Peu de pairs équipés : l'addon doit valoir seul (section 1). |
+| SavedVariables écrites au `/reload` ou à la déconnexion, perdues si le jeu plante | Garder peu de données, rien d'irremplaçable. Tout ce qui se recalcule est recalculé. |
+
+Outils natifs utilisés : `C_EncodingUtil` (CBOR, compression, Base64) pour les charges utiles. Pour l'envoi : **Chomp** (licence ISC, déclare 16001), qui découpe les messages de plus de 255 octets et embarque ChatThrottleLib. Le débit mesuré laisse de la marge ; Chomp sert surtout au découpage. Pas besoin de LibSerialize ni de LibDeflate.
+
+## 3. Les quatre couches
+
+### 3.1 Identité (ce que le joueur dit de lui)
+
+Trois champs, tous facultatifs :
+- **Nom d'usage** : par défaut, le prénom et le nom de famille du personnage ;
+- **Titre** : « Sergent de la Garde », « Herboriste ambulante » ;
+- **À première vue** : une phrase sur ce qu'on remarque en le croisant (« Un nain massif, la barbe tressée de fils de cuivre »). 120 caractères au plus.
+
+S'y ajoute un **statut** : en RP, hors RP, ou « ouvert aux rencontres ».
+
+L'identité est le seul texte libre de l'addon. Elle n'engage que son auteur.
+
+### 3.2 Légende (ce que ses actes racontent)
+
+Le jeu observe des faits et les écrit sous forme de **rumeurs et de souvenirs**, jamais sous forme de bilan.
+
+**Les faits**
+
+Un fait est une entrée d'un catalogue écrit à la main (section 5.2). Il contient une condition observable, des formulations au masculin et au féminin, une **notoriété** et une contribution aux axes moraux. Exemples :
+
+| Condition observée | Ce qu'on lit |
+|---|---|
+| Exalté auprès de l'Aube d'argent | « On le compte parmi les champions de l'Aube d'argent. » |
+| Haï par Baie-du-Butin, amical avec la Voile sanglante | « Les gens de Baie-du-Butin ne prononcent pas son nom sans cracher. » |
+| Chaîne des Défias terminée | « On raconte qu'il était là quand Van Cleef est tombé. » |
+| Révéré auprès des Grumegueules | « Les Grumegueules le laissent traverser leurs terres. » |
+| En guerre déclarée avec une faction (`atWarWith`) | « Il a choisi de se faire un ennemi des Grumegueules. » |
+| Victoires déshonorantes (PNJ civils tués) | « Certains l'accusent d'avoir levé la main sur des innocents. » |
+| Rang JcJ élevé | « Un vétéran des escarmouches contre la Horde. » |
+| Grand maître d'un métier | « Ses lames se reconnaissent au premier coup d'œil. » |
+
+**La légende affichée** se compose de deux éléments :
+- au plus **trois faits**, choisis parmi les plus marquants : notoriété la plus haute, et les plus rares d'abord ;
+- une **épithète** tirée du fait dominant (« le Défenseur de la Marche », « l'Ami des furbolgs »).
+
+Les faits banals que tout le monde partage (avoir tué Hogger) ne s'affichent jamais.
+
+**Le caractère** (sections 5.3 et 5.4) ne s'affiche jamais comme une position sur une grille. Il colore le ton des phrases : « Un homme de devoir », « Une âme imprévisible », « On le dit sans scrupules ».
+
+**Le joueur garde la main** : il peut masquer n'importe quel fait ou épithète. Il ne peut pas en écrire : la légende reste ce que le monde raconte.
+
+### 3.3 Témoignages (ce que les autres en disent)
+
+Un témoignage est **un trait** choisi dans une liste fermée, donné après une vraie rencontre.
+
+**Les traits** : environ 30, au masculin et au féminin, tous des traits de personnage RP et jamais des jugements sur le joueur.
+- Lumineux : fiable, généreux, honorable, courageux, loyal, bienveillant, drôle, sage, discret, charismatique.
+- Ombreux : inquiétant, imprévisible, froid, rancunier, arrogant, sournois, impulsif, cupide.
+- Neutres : taciturne, curieux, superstitieux, bavard, solitaire, fier.
+
+Pas de « toxique », pas de « nul », pas de note.
+
+**Quand proposer un témoignage**, de façon discrète, avec la possibilité d'ignorer :
+- un groupe qui se sépare après au moins 10 minutes ensemble (pour un groupe de donjon, la proposition attend la sortie de l'instance, où l'identité redevient lisible) ;
+- un échange commercial terminé (`TRADE_CLOSED` avec échange réel) ;
+- des gestes échangés dans les deux sens (section 3.4).
+
+La proposition se formule en RP : « Vous avez fait route avec Aldric. Quel souvenir en gardez-vous ? »
+
+**Règles :**
+- un témoignage actif par auteur et par cible, modifiable et révocable ;
+- au plus 10 témoignages émis par jour ;
+- seuls comptent les témoignages **reçus directement de leur auteur** (l'émetteur fixé par le serveur doit être l'auteur déclaré) ;
+- un trait ne s'affiche qu'au-delà d'un seuil : borne basse de Wilson sur la part des témoins qui le citent, au moins 3 témoins.
+
+**Affichage** : « Ceux qui ont voyagé avec lui le disent fiable et généreux. » Le nombre de témoins devient un mot (« quelques-uns », « beaucoup ») ; le chiffre n'apparaît que dans la vue hors RP.
+
+### 3.4 Gestes (aide aux interactions)
+
+Un panneau qui propose des gestes adaptés au moment présent. Ce n'est pas une palette fixe d'emotes.
+
+**Le contexte**, lu hors combat :
+
+| Élément | Source |
+|---|---|
+| Lien avec la cible : inconnu, déjà croisé, compagnon de route | Registre local des rencontres |
+| Nom d'usage de la cible | Son identité, si elle a l'addon |
+| Genre de la cible, pour les accords | `UnitSex` |
+| Lieu : auberge, ville, nature | `IsResting()`, `GetSubZoneText()` |
+| Heure | `GetGameTime()` |
+| En groupe ensemble | `UnitInParty`, `UnitInRaid` |
+| Faction, race | `UnitFactionGroup`, `UnitRace` |
+| Caractère de son propre personnage | Légende (section 3.2) |
+
+**Quatre usages :**
+
+1. **Aborder.** En ciblant un joueur, le panneau propose 4 à 6 gestes : se présenter à un inconnu, saluer chaleureusement un compagnon de route, lever son verre à l'auberge, se méfier de l'autre camp.
+2. **Répondre.** Quand quelqu'un fait une emote vers vous (`CHAT_MSG_TEXT_EMOTE`) ou écrit votre nom dans un `/e` (`CHAT_MSG_EMOTE`), une suggestion apparaît : « Aldric vous salue — rendre le salut · s'incliner · ignorer ». C'est l'usage le plus important. Elle disparaît seule après 20 secondes. Ces événements donnent l'émetteur en « Prénom Nom » et son GUID, lisibles en monde ouvert (mesuré sur ses propres emotes).
+3. **Jouer une petite scène.** Un enchaînement de gestes et de phrases (emote, puis `/e`, puis `/dire`) : chaque clic joue l'étape suivante.
+4. **Saluer les PNJ.** À `GOSSIP_SHOW` ou `QUEST_DETAIL`, un geste envers l'interlocuteur (« s'incline devant le capitaine »), pour jouer aussi en solo.
+
+**La bibliothèque de phrases :**
+- rangée par **situation** : rencontre, taverne, commerce, avant le combat, après le combat, adieu, remise de quête, PNJ ;
+- quatre **tons de départ** : noble, rustre, mystérieux, jovial. Le joueur choisit un ton, puis modifie ou ajoute ses phrases ;
+- des variables : `{cible}` (prénom de la cible), `{salutation}` (bonjour ou bonsoir selon l'heure du jeu), `{lieu}` ; les accords s'écrivent `{masculin|féminin}` pour la cible et `[masculin|féminin]` pour son propre personnage ;
+- plusieurs phrases par situation, tirées sans répétition : la même phrase n'est pas reproposée à la même personne avant 30 minutes.
+
+**Lien avec les autres couches** : une interaction jouée dans les deux sens enregistre une rencontre, peut ouvrir un témoignage et, à la longue, le lien « compagnon de route ». Les gestes **ne modifient pas** le caractère : ils sont déclaratifs, donc pas une preuve.
+
+**Envoi** : des boutons simples. Un geste est **soit** une emote du jeu (`C_ChatInfo.PerformEmote(jeton, "Prénom Nom")`, dont le texte du jeu suffit), **soit** une ligne `/e` (`C_ChatInfo.SendChatMessage(…, "EMOTE")`), jamais les deux : le chat répéterait deux fois la même action. Les réponses proposent des emotes du jeu et une ligne du ton du joueur.
+
+**Reconnaissance des emotes reçues** : les textes exacts du client (« %s vous fait signe. »), tirés des tables `EmotesText` et `EmotesTextData` de WoW Forever (produit `wowf`, export wago.tools), versions dirigées vers « vous » seulement. `dev/gen_emote_texts.py` les écrit en motifs Lua (`EmoteTexts_frFR.lua`, `EmoteTexts_enUS.lua`).
+
+**Correspondance des réponses** (`Phrases.lua`) : les 238 emotes que le client peut diriger vers vous sont classées en 22 catégories (salutations, respect, adieux, sourires, plaisanteries, moqueries, éloges, remerciements, tendresse, détresse, réconfort, danse, hostilité, grossièretés, peur, regards, discussion, désaccord, demandes, pitreries, boissons, autres). Chaque catégorie propose deux emotes du jeu et, parfois, un geste de la bibliothèque. Dans la fiche (Gestes), le joueur crée ses propres gestes et coche, pour n'importe quel geste, les catégories où il est aussi proposé en réponse. Dans la fiche (Réponses), le joueur choisit les emotes du jeu proposées (6 au plus, parmi toutes celles du client) et les phrases, pour une catégorie entière ou pour une emote reçue précise ; le niveau le plus fin l'emporte, « Rétablir » revient au niveau au-dessus. Les jetons absents du client (`TOAST` sur Forever) sont retirés au chargement. Le registre des rencontres ne garde que des joueurs (GUID `Player-`).
+
+## 4. Règles de rendu RP
+
+C'est ce qui décide de la qualité perçue. Chaque texte produit par l'addon doit les respecter, et les tests le vérifient (section 10).
+
+1. **Le point de vue d'un habitant du monde.** On n'écrit que ce qu'un témoin dans le monde pourrait savoir ou avoir entendu. Jamais de termes de jeu : ni niveau, ni exalté, ni quête, ni donjon, ni points, ni XP, ni « victoire honorable ». Les réputations se disent en rapports humains (« le laissent traverser leurs terres », « le reçoivent comme l'un des leurs »).
+2. **La certitude suit la confiance.** Peu d'indices : modalité prudente (« On murmure que… », « Certains disent… »). Beaucoup d'indices : affirmation (« Tout le monde sait que… »). Pas assez : « On ne sait pas grand-chose de lui par ici. »
+3. **Proportion.** Un personnage débutant n'a pas de légende épique. Les faits ont une notoriété minimale pour être affichés, et l'épithète n'apparaît qu'à partir d'une notoriété suffisante. Sinon : « Un visage encore inconnu. »
+4. **Accords et pronoms justes.** Masculin et féminin pour chaque phrase et chaque trait, selon `UnitSex` ou le genre transmis dans l'identité. Pronoms plutôt que répétition du nom.
+5. **Stabilité.** Pour un même fait et une même personne, la formulation choisie reste la même d'un survol à l'autre (tirage fixé par GUID et fait). La légende ne doit pas « clignoter ».
+6. **Le temps qui passe.** Seuls les **événements** (quêtes, actes) ont une forme au passé (champ `past` du catalogue), racontée quand le fait a plus de deux mois (« On raconte qu'autrefois, il… »). Les **états** (réputations, métiers) restent au présent. Un fait sans date (connu avant l'addon) se raconte sans repère temporel.
+7. **Sobriété.** Trois faits au plus, une épithète, deux traits. Phrases courtes. Pas de superlatifs en série.
+8. **Les gestes commencent par un verbe.** `/e` préfixe le nom du personnage : on écrit « porte deux doigts à son front, l'air las », pas « Borin porte… ». Présent, troisième personne.
+9. **Ton cohérent avec le caractère.** Un personnage au caractère sombre ne se voit pas proposer de gestes niais par défaut. Le ton choisi par le joueur l'emporte toujours.
+10. **Deux vues séparées.** La vue RP (info-bulle, fiche) n'a que du texte. La vue hors RP (bouton « Pourquoi ? » sur la fiche) donne les sources, dates et chiffres, pour l'explicabilité.
+
+Exemple d'info-bulle :
+
+```
+Aldric Ventegris, le Défenseur de la Marche
+« Un homme au regard fatigué, toujours armé. »
+On le compte parmi les champions de l'Aube d'argent.
+Ceux qui ont voyagé avec lui le disent fiable et taciturne.
+```
+
+## 5. Le moteur de légende
+
+### 5.1 Sources
+
+| Source | API | Moment |
+|---|---|---|
+| Réputations : palier, `atWarWith` | `C_Reputation.GetFactionDataByIndex` / `GetFactionDataByID` | Photo à chaque connexion |
+| Reculs et gains de réputation | `FACTION_STANDING_CHANGED`, `CHAT_MSG_COMBAT_FACTION_CHANGE` (non secrets) | En direct |
+| Quêtes rendues | `C_QuestLog.GetAllCompletedQuestIDs` (historique complet, sans dates), `QUEST_TURNED_IN` | Photo et direct |
+| JcJ | `GetPVPLifetimeStats` (victoires honorables, rang), `GetPVPSessionStats` (dont `dishonorableKills`) | Écart de session à chaque déconnexion |
+| Rencontres de boss | `ENCOUNTER_END` | En direct |
+| Métiers | `C_SkillInfo` / API des métiers Forever (à confirmer) | Photo |
+
+À écarter : le journal de combat, `PARTY_KILL` sur les PNJ (GUID de créature brouillés, peut-être secrets en combat), les emotes comme preuve morale.
+
+### 5.2 Catalogue de faits
+
+Un fichier Lua de données, écrit à la main, versionné avec l'addon. Pour chaque fait :
+
+```lua
+{ id = 12, cond = { faction = 529, minReaction = 8 },           -- Aube d'argent, exalté
+  notoriety = 4, axes = { good = 3, law = 2 },
+  m = { "On le compte parmi les champions de l'Aube d'argent." },
+  f = { "On la compte parmi les championnes de l'Aube d'argent." },
+  epithet = { m = "le Champion de l'Aube", f = "la Championne de l'Aube" } }
+```
+
+Ordre de grandeur pour la première version : 30 lignes de factions, 30 à 50 chaînes de quêtes marquantes, une dizaine de faits JcJ, de métiers et de boss. Aucune donnée tirée de Questie, qui est sous GPLv3. Les identifiants de faction et de quête sont à vérifier sur Forever.
+
+### 5.3 Caractère (deux axes internes)
+
+- **Bien ↔ Mal** et **Loyal ↔ Chaotique**, chacun dans [−1, 1] : `tanh(Σ contributions / k)`.
+- Les réputations comptent par **palier atteint**, pas en points bruts, pour qu'un long farm ne domine pas.
+- Les quêtes pèsent surtout sur l'axe Loyal (servir une autorité), peu sur l'axe moral : en Vanilla, presque toutes sont héroïques du point de vue de son camp.
+- Signaux Mal forts : reculs de réputation volontaires, `atWarWith`, victoires déshonorantes.
+- **Confiance** = somme des poids absolus observés. Sous un seuil, le caractère n'est pas affiché.
+
+Repères de départ pour les factions, à caler sur des données réelles :
+
+| Faction | Bien ↔ Mal | Loyal ↔ Chaotique |
+|---|---|---|
+| Aube d'argent | + bien | + loyal |
+| Capitales de son camp | neutre | + loyal |
+| Cercle cénarien, Grumegueules | + bien (léger) | neutre |
+| Cartel Gentepression | neutre | chaotique (léger) |
+| Ravenholdt | mal (léger) | + chaotique |
+| La Voile sanglante | + mal | + chaotique |
+
+### 5.4 Calcul
+
+- Le caractère et la légende **ne sont pas stockés** : on les recalcule à chaque connexion à partir de la photo et du catalogue. Corriger un poids ou une phrase s'applique tout de suite.
+- L'historique enregistré se limite aux **écarts entre deux photos** et aux événements en direct (date, fait, contribution). C'est ce qui permet de dater les faits et d'alimenter la vue « Pourquoi ? ».
+
+## 6. Communication
+
+### 6.1 Transport
+
+- Préfixe addon unique, par exemple `FOREVERRP1`. Le chiffre est la version majeure du protocole.
+- **WHISPER** à la demande, en ciblage ou au survol d'un joueur, adressé à « Prénom Nom ». **PARTY**/**RAID** et **GUILD** pour une annonce de présence légère. Ni canal nommé, ni YELL (refusé).
+- Chomp pour le découpage et le débit. Charges utiles en CBOR, compressées, en Base64 (`C_EncodingUtil`).
+- Avant chaque envoi : `C_ChatInfo.InChatMessagingLockdown()`. Si c'est bloqué, mise en file d'attente pour après.
+- Une demande `Q` sans réponse au bout de 5 secondes est renvoyée une fois, puis abandonnée : un message en route au moment d'un blocage peut être perdu.
+
+### 6.2 Messages
+
+| Code | Sens | Contenu |
+|---|---|---|
+| `Q` | Demande de légende | version du protocole, révision connue de la cible |
+| `L` | Légende | révision, identité (nom d'usage, titre, à première vue, statut, genre), identifiants des faits affichés, épithète, caractère arrondi en tons |
+| `N` | Rien de neuf | révision inchangée |
+| `T` | Témoignage | auteur (= émetteur), cible (GUID), trait, contexte (groupe, commerce, gestes), date, ou révocation |
+| `H` | Présence | version, révision (en groupe ou en guilde) |
+
+On transmet des **identifiants de faits**, pas des phrases : c'est le client qui lit qui les rédige, dans sa langue, avec ses accords. Le catalogue est donc le même partout, et une légende tient en quelques dizaines d'octets.
+
+Limites : au plus une demande `Q` par personnage toutes les 5 minutes. Cache local des légendes reçues, avec leur révision.
+
+### 6.3 Témoignages : propagation
+
+- **Première version** : l'auteur envoie son témoignage directement à la cible (WHISPER). La cible le garde et le joint à sa légende (`L`), avec l'auteur.
+- Côté lecteur, un témoignage relayé par la cible n'a pas la garantie d'origine : la cible pourrait inventer des témoins flatteurs. Il est donc affiché comme « on raconte… », avec une confiance plus faible, et ne compte dans le seuil de Wilson que si le lecteur l'a lui-même reçu directement de son auteur, ou s'il vient de membres de sa guilde.
+- **Plus tard**, éventuellement : réplication entre membres d'une même guilde (`GUILD`), avec inventaire des identifiants et demande des manquants.
+
+C'est une limite connue et assumée : sans autorité centrale, le système réduit les abus, il ne les empêche pas.
+
+## 7. Persistance
+
+- `ForeverRPDB` (compte) : catalogue local de phrases du joueur, réglages, cache des légendes reçues (purgé après 60 jours sans rencontre), registre des rencontres (GUID, dates, nombre de rencontres, dernier contexte).
+- `ForeverRPCharDB` (personnage) : identité, faits masqués, historique daté des faits, témoignages reçus et émis.
+- Volumes visés : quelques centaines de personnages en cache, une centaine de témoignages. Au-delà, on supprime les plus anciens.
+
+## 8. Interface
+
+- **Info-bulle** au survol d'un joueur qui a l'addon : 3 ou 4 lignes (section 4). Pour un joueur qui ne l'a pas, une seule ligne tirée du registre local des rencontres, s'il y en a une (« Vous l'avez croisé à Forgefer il y a trois jours »).
+- **Fiche** (clic droit sur le cadre de cible, ou `/frp`) : identité, légende complète, témoignages, et le bouton « Pourquoi ? » pour la vue hors RP.
+- **Gestes au-dessus du nom de la cible** : une rangée d'icônes, une par geste, au-dessus de la barre du nom du cadre de cible (plus haut si la cible est chef de groupe, sous le cadre si ses améliorations sont affichées en haut) ; une bulle d'aide au survol donne le nom du geste et la phrase qui sera dite. Joueurs et PNJ amicaux ciblés, masqué en combat. Un panneau flottant reste pour un PNJ qui vous parle sans être votre cible, ou si le cadre de cible est remplacé par un autre addon.
+- **Suggestions de réponse** : petite bulle de 20 secondes sous le chat.
+- **Réglages** dans Options > AddOns (pages natives, pas encore faites : tout se règle pour l'instant dans la fiche) : identité, ton, phrases, visibilité, personnes ignorées.
+
+## 9. Consentement, vie privée, abus
+
+- Chaque couche peut être **masquée aux autres** : identité, légende, témoignages. Par défaut, tout est visible sauf les témoignages reçus, que le joueur active lui-même.
+- **Ignorer** quelqu'un : on ne voit plus ses témoignages et on ne lui envoie plus rien.
+- Un joueur peut **effacer** un témoignage reçu de sa propre légende. Il reste chez son auteur, mais n'est plus relayé.
+- Traits négatifs limités à des traits de personnage. Pas de texte libre sur autrui.
+- Statut « hors RP » : aucune suggestion de geste, aucune proposition de témoignage.
+- L'interface le dit clairement : témoignages non vérifiables, système sans autorité centrale.
+
+## 10. Tests
+
+Dans `dev/` : fengari sous Node, faux client strict, `check_globals.py`.
+- **Catalogue** : chaque fait a une version masculine et une féminine. Aucun terme de jeu (liste : niveau, exalté, révéré, quête, donjon, réputation, XP, points, « victoire honorable »… ; le mot « honorable » seul reste permis, c'est un trait de la section 3.3). Les identifiants de faction et de quête existent dans les dumps Forever.
+- **Moteur** : photo de réputations, puis liste de faits et caractère attendus. Stabilité des formulations par GUID.
+- **Protocole** : chaque message codé tient dans le budget prévu. Aller-retour d'encodage. Refus d'un `T` dont l'auteur n'est pas l'émetteur.
+- **Gestes** : substitution des variables et accords. Pas de répétition dans la fenêtre de 30 minutes.
+
+## 11. Hypothèses sondées en jeu
+
+La sonde de l'addon (`/frp probe`, `rate`, `ping`, `click`, `simulate`) a été lancée le 21/12/2026. Questions de départ :
+1. Ruleset du royaume (`C_GameRules`), qui fixe la densité de rôlistes, et `C_ChatInfo.AreOutgoingAddonChatMessagesRestricted()`.
+2. Messages addon en WHISPER entre deux comptes payants (attendu : ça marche, d'après les tickets TRP3), et débit réel avant `AddonMessageThrottle`.
+3. `InChatMessagingLockdown()` en donjon à 5, en dehors des boss.
+4. Le GUID et le nom des autres joueurs deviennent-ils secrets en contexte restreint ?
+
+   Sans accès à un donjon, `/frp simulate` force tour à tour les restrictions Chat, Encounter, Combat et Map (réglages `addon*RestrictionsForced`, non conservés par le client) pour les questions 3 et 4. C'est une approximation : les résultats sont notés comme simulés.
+5. Un clic permet-il une emote puis un `/e`, ou un seul appel par clic ?
+6. Format de `CHAT_MSG_TEXT_EMOTE` et de `CHAT_MSG_EMOTE` depuis la suppression des noms de royaume. Comment reconnaître quelle emote a été reçue (comparaison aux chaînes `EMOTE*` localisées) ?
+7. Les victoires déshonorantes existent-elles sur Forever ?
+8. Identifiants de faction et de quête de Vanilla valides sur Forever.
+9. API des métiers disponible pour le niveau de compétence.
+
+### Résultats de la sonde du 21/12/2026
+
+Un paladin nain de niveau 15 à Forgefer, hors groupe et hors guilde. Les points 3 et 4 sont **simulés** (réglages `addon*RestrictionsForced`).
+
+| Question | Résultat |
+|---|---|
+| 1. Ruleset | Normal (ni RP, ni JcJ, ni Hardcore). `GetRealmName()` est vide. `AreOutgoingAddonChatMessagesRestricted()` vaut vrai, mais le `/e` envoyé au clic passe : son sens reste flou. |
+| 2. WHISPER | À soi-même par « Prénom Nom » : accepté, reçu, aller-retour 480 ms. Par le prénom seul : accepté mais jamais reçu, **ne jamais l'utiliser** (le message peut partir vers un homonyme). Entre deux comptes : pas encore testé. Rafale de 30 messages : tous acceptés et reçus, aucun refus de débit. |
+| YELL | **Refusé** (`InvalidChatType`) en monde ouvert : pas de diffusion de proximité par les messages addon. Restent WHISPER, PARTY/RAID et GUILD. |
+| 3. Blocage du chat (simulé) | Restriction Chat forcée : `InChatMessagingLockdown()` vrai, envoi refusé (`AddOnMessageLockdown`), et un message en route juste avant semble perdu. Restrictions Combat, Encounter et Map forcées seules : envoi et réception normaux. |
+| 4. Identité des autres (simulé) | Restriction Map forcée : GUID et nom de la cible **secrets**, et `C_Secrets.ShouldUnitIdentityBeSecret("target")` le prédit. Combat et Encounter forcées : rien de secret. Vrai combat en monde ouvert : pas encore mesuré. |
+| 5. Un clic | Un **bouton simple** envoie l'emote (`PerformEmote` renvoie `false`, mais l'emote est jouée) puis la ligne `/e`, sans blocage. La macro sécurisée fait de même. Les gestes n'ont pas besoin de boutons sécurisés, du moins hors combat et hors instance. |
+| 6. Emotes reçues | Émetteur au format « Prénom Nom », GUID lisible, cible vide ou « Prénom Nom ». Seules ses propres emotes ont été vues ; celles des autres restent à observer. |
+| 7. Victoires déshonorantes | `GetPVPSessionStats` répond (0, 0) : l'API existe, la valeur n'est pas observée. |
+| 8. Identifiants de faction | 469 (Alliance), 69 (Darnassus), 54 (Gnomeregan), 47 (Forgefer), 72 (Hurlevent) : identiques à Vanilla. 117 quêtes rendues lues. |
+| 9. Métiers | `C_SkillInfo.GetSkillLineInfo` donne nom, rang et rang maximal (Forge 60, Secourisme 57…). |
+
+Autre constat : le GUID d'un joueur croisé porte un autre numéro de royaume que celui du personnage. Des royaumes internes différents cohabitent donc dans la même zone.
+
+### Reste à vérifier
+
+1. Whisper addon vers **un autre joueur** qui a l'addon (`/frp ping`), dont un joueur d'un autre royaume interne.
+2. Identité d'une cible pendant un **vrai combat** en monde ouvert.
+3. **Emotes d'autres joueurs** : format reçu, et comment reconnaître quelle emote a été faite.
+4. Ce que bloque réellement `AreOutgoingAddonChatMessagesRestricted()`, qui vaut vrai sans empêcher le `/e` au clic.
+5. Comportement réel en donjon, si l'occasion se présente : la simulation force les restrictions une par une, alors qu'un donjon les combine.
+
+## 12. Étapes
+
+1. **Légende locale** : catalogue de départ, moteur, info-bulle et fiche sur son propre personnage, vue « Pourquoi ? ». Faite dans la 0.1.0 : `Catalog.lua` (capitales, factions marquantes, métiers, JcJ, deux quêtes ; textes fr et en avec accords `{m|f}`), `Engine.lua`, `Sheet.lua` (`/frp`). Une ville natale honorée est trop banale pour être racontée ; le palier le plus haut d'un même sujet l'emporte. 
+2. **Gestes** : réponses en un clic aux emotes reçues, puis bibliothèque de phrases et tons, puis panneau contextuel. Fait dans la 0.1.0 avec l'identité (3.1), le statut, le registre des rencontres et la fin de l'étape 1 (variantes, passé des événements) ; pas encore les petites scènes (usage 3). À vérifier en jeu : le nom de cible de `PerformEmote`, et les emotes reçues d'autres joueurs.
+3. **Échange entre deux clients** : `/frp ping` avec un second joueur (section 11, « Reste à vérifier »), puis `Q`/`L`/`N` en WHISPER, cache, info-bulle des autres.
+4. **Témoignages** : propositions après rencontre, `T`, seuil de Wilson, consentement.
+5. **Plus tard** : réplication en guilde, liens « compagnon de route », passerelle MSP.

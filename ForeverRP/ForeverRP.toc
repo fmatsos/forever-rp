@@ -1,0 +1,23 @@
+## Interface: 16001
+## Title: Forever RP
+## Notes: The living legend of your character: what you say, what your deeds tell, what others say. /frp
+## Notes-frFR: La légende vivante de votre personnage : ce que vous dites, ce que vos actes racontent, ce qu'on dit de vous. /frp
+## Author: fmatsos
+## Version: 0.1.0
+## X-Website: https://github.com/fmatsos/forever-rp
+## SavedVariables: ForeverRPDB
+## SavedVariablesPerCharacter: ForeverRPCharDB
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+
+Locale.lua
+Core.lua
+Comm.lua
+Catalog.lua
+Engine.lua
+Phrases.lua
+EmoteIcons.lua
+EmoteTexts_frFR.lua [AllowLoadTextLocale frFR]
+EmoteTexts_enUS.lua
+Gestures.lua
+Sheet.lua
+Probe.lua

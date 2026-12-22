@@ -1,0 +1,39 @@
+// Runs Forever RP's Lua files outside the game against a stubbed WoW API (stub.lua), then each test_*.lua.
+// cd dev && npm install && node run.mjs
+// Widgets are strict: a method missing from the Forever client (widget_methods.lua)
+// fails the test.
+import fengari from "fengari";
+import { readFileSync, readdirSync } from "node:fs";
+
+const { lua, lauxlib, lualib, to_luastring } = fengari;
+const here = new URL(".", import.meta.url).pathname;
+const addon = here + "../ForeverRP/";
+const files = readFileSync(addon + "ForeverRP.toc", "utf8").split("\n")
+  .map((l) => l.replace(/\s*\[.*\]\s*$/, "").trim()).filter((l) => l.endsWith(".lua"));
+
+function runTest(test) {
+  const L = lauxlib.luaL_newstate();
+  lualib.luaL_openlibs(L);
+  const run = (src, name) => {
+    if (lauxlib.luaL_loadbuffer(L, to_luastring(src), null, to_luastring(name)) || lua.lua_pcall(L, 0, 0, 0)) {
+      throw new Error(lua.lua_tojsstring(L, -1));
+    }
+  };
+  run(readFileSync(here + "widget_methods.lua", "utf8"), "widget_methods.lua");
+  run(readFileSync(here + "stub.lua", "utf8"), "stub.lua");
+  // The game passes (addon name, namespace) as the file's varargs: emulate it.
+  for (const f of files) run(`return (function(...) ${readFileSync(addon + f, "utf8")}\nend)("ForeverRP", FRP_NS)`, f);
+  run(readFileSync(here + test, "utf8"), test);
+}
+
+let failed = 0;
+for (const test of readdirSync(here).filter((f) => /^test_.*\.lua$/.test(f)).sort()) {
+  try {
+    runTest(test);
+    console.log("ok  ", test);
+  } catch (e) {
+    failed++;
+    console.log("FAIL", test, e.message);
+  }
+}
+process.exit(failed ? 1 : 0);

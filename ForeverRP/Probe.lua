@@ -1,0 +1,332 @@
+local addonName, FRP = ...
+local L = FRP.L
+
+-- Probe of the hypotheses in docs/conception.md section 11, in three parts:
+-- /frp probe (snapshot + whispers to oneself), passive recorders (always on), /frp click (chat test),
+-- /frp simulate (the client's forced-restriction settings stand in for a dungeon or a boss fight).
+
+local APIS = {
+    "C_ChatInfo.SendAddonMessage", "C_ChatInfo.RegisterAddonMessagePrefix", "C_ChatInfo.InChatMessagingLockdown",
+    "C_ChatInfo.AreOutgoingAddonChatMessagesRestricted", "C_ChatInfo.PerformEmote", "C_ChatInfo.SendChatMessage",
+    "C_EncodingUtil.SerializeCBOR", "C_EncodingUtil.DeserializeCBOR", "C_EncodingUtil.CompressString",
+    "C_EncodingUtil.DecompressString", "C_EncodingUtil.EncodeBase64", "C_EncodingUtil.DecodeBase64",
+    "C_Reputation.GetNumFactions", "C_Reputation.GetFactionDataByIndex", "C_Reputation.GetFactionDataByID",
+    "C_Reputation.ExpandAllFactionHeaders", "C_Reputation.CollapseFactionHeader",
+    "C_QuestLog.GetAllCompletedQuestIDs", "GetPVPLifetimeStats", "GetPVPSessionStats",
+    "C_SkillInfo.GetNumSkillLines", "C_SkillInfo.GetSkillLineInfo", "GetProfessions", "GetProfessionInfo",
+    "C_GameRules.IsGameRuleActive", "C_RestrictedActions.IsAddOnRestrictionActive", "RegionalUniqueNamesEnabled",
+    "UnitNameUnmodified", "UnitFullName", "UnitSex", "IsTrialAccount", "IsVeteranTrialAccount", "issecretvalue",
+    "GetTimePreciseSec", "IsResting", "GetSubZoneText", "GetGameTime", "TooltipDataProcessor.AddTooltipPostCall",
+    "Settings.RegisterVerticalLayoutCategory",
+}
+
+local SELF_WAIT = 10
+
+local function call(fn, ...)
+    if not fn then return "missing" end
+    local results = { pcall(fn, ...) }
+    if not results[1] then return "error: " .. tostring(results[2]) end
+    for i = 2, #results do results[i] = FRP.plain(results[i]) end
+    return { unpack(results, 2) }
+end
+
+-- Every faction of the player's list with its id, reaction and war state.
+function FRP.probeFactions()
+    local factions = {}
+    FRP.eachListedFaction(function(d)
+        factions[#factions + 1] = { id = d.factionID, name = d.name, header = d.isHeader or nil,
+            reaction = d.reaction, standing = d.currentStanding, atWar = d.atWarWith or nil,
+            canWar = d.canToggleAtWar or nil, child = d.isChild or nil }
+    end)
+    return factions
+end
+
+function FRP.probeSkills()
+    local skills = {}
+    for i = 1, C_SkillInfo.GetNumSkillLines() do
+        skills[#skills + 1] = C_SkillInfo.GetSkillLineInfo(i)
+    end
+    return skills
+end
+
+function FRP.probe()
+    local rules = {}
+    for _, name in ipairs({ "HardcoreRuleset", "PvPRuleset", "RPRuleset" }) do
+        local value = Enum.GameRule and Enum.GameRule[name]
+        rules[name] = value and call(C_GameRules.IsGameRuleActive, value) or "missing"
+    end
+    local restrictions = {}
+    for name, value in pairs(Enum.AddOnRestrictionType or {}) do
+        restrictions[name] = call(C_RestrictedActions.IsAddOnRestrictionActive, value)
+    end
+    local p = {
+        date = date("%Y-%m-%d %H:%M:%S"),
+        version = FRP.version,
+        build = { GetBuildInfo() },
+        locale = GetLocale(),
+        realm = { GetRealmName(), GetNormalizedRealmName() },
+        regionalNames = call(RegionalUniqueNamesEnabled),
+        names = { unmodified = call(UnitNameUnmodified, "player"), name = call(UnitName, "player"),
+            full = call(UnitFullName, "player"), joined = FRP.fullName("player") },
+        guid = FRP.plain(UnitGUID("player")),
+        sex = UnitSex("player"), race = { UnitRace("player") }, faction = { UnitFactionGroup("player") },
+        level = UnitLevel("player"),
+        rulesets = rules,
+        trial = call(IsTrialAccount), veteranTrial = call(IsVeteranTrialAccount),
+        outgoingRestricted = call(C_ChatInfo.AreOutgoingAddonChatMessagesRestricted),
+        lockdown = C_ChatInfo.InChatMessagingLockdown(),
+        restrictions = restrictions,
+        prefix = FRP.prefixResult,
+        guild = IsInGuild(), group = IsInGroup(),
+        pvpLifetime = call(GetPVPLifetimeStats), pvpSession = call(GetPVPSessionStats),
+        professions = call(GetProfessions),
+        apis = {},
+    }
+    local okF, factions = pcall(FRP.probeFactions)
+    p.factions = okF and factions or ("error: " .. tostring(factions))
+    local okS, skills = pcall(FRP.probeSkills)
+    p.skills = okS and skills or ("error: " .. tostring(skills))
+    local okQ, quests = pcall(C_QuestLog.GetAllCompletedQuestIDs)
+    p.questCount = okQ and #quests or ("error: " .. tostring(quests))
+    ForeverRPCharDB.completedQuests = okQ and quests or nil -- per character, can be long
+
+    local present = 0
+    for _, path in ipairs(APIS) do
+        p.apis[path] = FRP.resolve(path) ~= nil
+        if p.apis[path] then present = present + 1 end
+    end
+
+    -- Addon messages to oneself, by first name and by full name; plus group, guild and yell when they apply.
+    -- The answers (PONG) land in FRP.pending, copied into the probe after SELF_WAIT seconds.
+    p.pings = {}
+    local first = UnitName("player")
+    local targets = { { "WHISPER", FRP.fullName("player") } }
+    if first and not FRP.isSecret(first) and first ~= FRP.fullName("player") then targets[#targets + 1] = { "WHISPER", first } end
+    targets[#targets + 1] = { "YELL" }
+    if IsInGroup() then targets[#targets + 1] = { "PARTY" } end
+    if IsInGuild() then targets[#targets + 1] = { "GUILD" } end
+    for _, t in ipairs(targets) do
+        local id, result = FRP.ping(t[1], t[2])
+        p.pings[id] = { channel = t[1], target = t[2], result = result }
+    end
+    ForeverRPDB.probe = p
+    C_Timer.After(SELF_WAIT, function()
+        for id, ping in pairs(p.pings) do ping.answers = FRP.pending[id] and FRP.pending[id].answers or false end
+        FRP.log("probe pings collected")
+    end)
+    FRP.log("probe: %d/%d APIs", present, #APIS)
+    FRP.print(L.PROBE_DONE, present, #APIS)
+    FRP.print(L.PROBE_WAIT, SELF_WAIT)
+end
+FRP.commands.probe = FRP.probe
+
+---------------------------------------------------------------- Passive recorders
+
+local function place()
+    local name, instanceType, difficulty, _, _, _, _, instanceID = GetInstanceInfo()
+    return { zone = FRP.plain(GetZoneText()), instance = FRP.plain(name), type = instanceType, difficulty = difficulty,
+        instanceID = instanceID, lockdown = C_ChatInfo.InChatMessagingLockdown(), combat = InCombatLockdown() }
+end
+
+FRP.on("ADDON_RESTRICTION_STATE_CHANGED", function(_, kind, state)
+    local record = place()
+    record.at, record.kind, record.state = date("%Y-%m-%d %H:%M:%S"), kind, state
+    FRP.keep("restrictions", record, 50)
+end)
+for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA" }) do
+    FRP.on(event, function()
+        C_Timer.After(3, function() -- the lockdown state settles after the loading screen
+            local record = place()
+            record.at, record.event = date("%Y-%m-%d %H:%M:%S"), event
+            FRP.keep("restrictions", record, 50)
+        end)
+    end)
+end
+
+-- Are other players' GUID, name and sex secret? Counted per context ("party", "none/combat"...).
+function FRP.sampleUnit(unit)
+    local isPlayer = UnitIsPlayer(unit)
+    local _, instanceType = GetInstanceInfo()
+    local context = tostring(instanceType) .. (InCombatLockdown() and "/combat" or "")
+    local stats = ForeverRPDB.targets[context] or { seen = 0, guid = 0, name = 0, sex = 0, isPlayer = 0 }
+    ForeverRPDB.targets[context] = stats
+    if FRP.isSecret(isPlayer) then stats.isPlayer = stats.isPlayer + 1 return end
+    if not isPlayer or UnitIsUnit(unit, "player") then return end
+    stats.seen = stats.seen + 1
+    local guid, name, sex = UnitGUID(unit), UnitName(unit), UnitSex(unit)
+    if FRP.isSecret(guid) then stats.guid = stats.guid + 1 end
+    if FRP.isSecret(name) then stats.name = stats.name + 1 end
+    if FRP.isSecret(sex) then stats.sex = stats.sex + 1 end
+    if not stats.example and not FRP.isSecret(name) then
+        stats.example = { name = { UnitNameUnmodified(unit) }, joined = FRP.fullName(unit), guid = FRP.plain(guid) }
+    end
+end
+FRP.on("PLAYER_TARGET_CHANGED", function() if UnitExists("target") then FRP.sampleUnit("target") end end)
+FRP.on("UPDATE_MOUSEOVER_UNIT", function() if UnitExists("mouseover") then FRP.sampleUnit("mouseover") end end)
+
+-- Received emotes: which fields are secret, and the sender and target formats.
+local function isMine(sender)
+    local me = UnitName("player")
+    return not FRP.isSecret(sender) and not FRP.isSecret(me) and type(sender) == "string" and sender:find(me, 1, true) == 1
+end
+for _, event in ipairs({ "CHAT_MSG_TEXT_EMOTE", "CHAT_MSG_EMOTE" }) do
+    FRP.on(event, function(_, ...)
+        local args, secret = { ... }, {}
+        for i = 1, select("#", ...) do
+            if FRP.isSecret(args[i]) then secret[#secret + 1] = i end
+        end
+        local text = FRP.plain(args[1])
+        if type(text) == "string" then text = text:sub(1, 120) end
+        FRP.keep("emotes", { event = event, at = date("%H:%M:%S"), text = text, sender = FRP.plain(args[2]),
+            target = FRP.plain(args[5]), lineID = FRP.plain(args[11]), guid = FRP.plain(args[12]),
+            secret = table.concat(secret, ","), place = place().type, simulated = FRP.simulating }, 40)
+        if FRP.clickTest and isMine(args[2]) then FRP.clickTest.echoes = FRP.clickTest.echoes + 1 end
+    end)
+end
+
+for _, event in ipairs({ "ADDON_ACTION_BLOCKED", "ADDON_ACTION_FORBIDDEN", "MACRO_ACTION_BLOCKED" }) do
+    FRP.on(event, function(_, who, fn)
+        if event ~= "MACRO_ACTION_BLOCKED" and who ~= addonName then return end
+        FRP.log("%s %s %s", event, tostring(who), tostring(fn))
+        if FRP.clickTest then FRP.clickTest.blocked = FRP.clickTest.blocked + 1 end
+    end)
+end
+
+---------------------------------------------------------------- Click test
+
+-- Can one click send an emote and then an /e line? (a) a plain button calling the API, (b) a secure macro.
+local CLICK_WAIT = 4
+
+local function emoteCommand(token)
+    for i = 1, MAXEMOTEINDEX or 0 do
+        if _G["EMOTE" .. i .. "_TOKEN"] == token then return _G["EMOTE" .. i .. "_CMD1"] end
+    end
+end
+
+local function startClickTest(kind)
+    local test = { kind = kind, at = date("%Y-%m-%d %H:%M:%S"), echoes = 0, blocked = 0, place = place() }
+    FRP.clickTest = test
+    C_Timer.After(CLICK_WAIT, function()
+        FRP.clickTest = nil
+        ForeverRPDB.clicks = ForeverRPDB.clicks or {}
+        ForeverRPDB.clicks[kind] = test
+        FRP.log("click %s: emote %s, chat %s, echoes %d, blocked %d", kind, tostring(test.emote), tostring(test.chat), test.echoes, test.blocked)
+        FRP.print(L.CLICK_RESULT, kind, tostring(test.emote), tostring(test.chat), test.echoes, test.blocked)
+    end)
+    return test
+end
+
+local clickFrame
+FRP.commands.click = function()
+    if clickFrame then return clickFrame:Show() end
+    if InCombatLockdown() then return end -- the secure button cannot be created in combat
+    local f = CreateFrame("Frame", "ForeverRPClickTest", UIParent, "BasicFrameTemplateWithInset")
+    f:SetSize(300, 130)
+    f:SetPoint("CENTER")
+    f:SetMovable(true)
+    f:EnableMouse(true)
+    f:RegisterForDrag("LeftButton")
+    f:SetScript("OnDragStart", f.StartMoving)
+    f:SetScript("OnDragStop", f.StopMovingOrSizing)
+    local title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    title:SetPoint("TOP", 0, -5)
+    title:SetText(L.CLICK_TITLE)
+    local hint = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
+    hint:SetPoint("TOPLEFT", 12, -30)
+    hint:SetPoint("TOPRIGHT", -12, -30)
+    hint:SetText(L.CLICK_HINT)
+
+    local plain = CreateFrame("Button", nil, f, "UIPanelButtonTemplate")
+    plain:SetSize(130, 26)
+    plain:SetPoint("BOTTOMLEFT", 12, 12)
+    plain:SetText(L.CLICK_PLAIN)
+    plain:SetScript("OnClick", function()
+        local test = startClickTest("plain")
+        local ok, result = pcall(C_ChatInfo.PerformEmote, "NOD")
+        test.emote = ok and tostring(result) or ("error: " .. tostring(result))
+        ok, result = pcall(C_ChatInfo.SendChatMessage, L.CLICK_TEXT, "EMOTE")
+        test.chat = ok and "called" or ("error: " .. tostring(result))
+    end)
+
+    local secure = CreateFrame("Button", "ForeverRPClickTestSecure", f, "SecureActionButtonTemplate, UIPanelButtonTemplate")
+    secure:SetSize(130, 26)
+    secure:SetPoint("BOTTOMRIGHT", -12, 12)
+    secure:SetText(L.CLICK_SECURE)
+    secure:RegisterForClicks("AnyUp", "AnyDown")
+    secure:SetAttribute("type", "macro")
+    secure:SetAttribute("macrotext", (emoteCommand("NOD") or "/nod") .. "\n/e " .. L.CLICK_TEXT)
+    secure:HookScript("OnClick", function(_, _, down)
+        if down then return end -- AnyUp and AnyDown: count one test per click
+        local test = startClickTest("secure")
+        test.emote, test.chat = "macro", "macro"
+    end)
+    clickFrame = f
+end
+
+---------------------------------------------------------------- Simulated restrictions
+
+-- Each forced-restriction setting in turn (not saved by the client): restriction state, a raw addon message to
+-- oneself (result and delivery) and the secrecy of the target's identity. An approximation of the real contexts.
+local SIMULATE_KINDS = { "Chat", "Encounter", "Combat", "Map" }
+local SIMULATE_SETTLE, SIMULATE_GAP = 1, 2
+
+local function simulationSample(kind)
+    local restrictions = {}
+    for name, value in pairs(Enum.AddOnRestrictionType or {}) do
+        restrictions[name] = call(C_RestrictedActions.IsAddOnRestrictionActive, value)
+    end
+    -- Raw call, past the addon's own lockdown guard: what does the client answer, and does it arrive?
+    local ok, result = pcall(C_ChatInfo.SendAddonMessage, FRP.PREFIX, "SIM " .. kind, "WHISPER", FRP.fullName("player"))
+    local sample = { lockdown = C_ChatInfo.InChatMessagingLockdown(), restrictions = restrictions,
+        send = ok and FRP.resultName(result) or ("error: " .. tostring(result)), target = false }
+    if UnitExists("target") then
+        local guid, name = UnitGUID("target"), UnitName("target")
+        sample.target = { player = FRP.plain(UnitIsPlayer("target")), guid = FRP.isSecret(guid), name = FRP.isSecret(name),
+            predicted = C_Secrets and call(C_Secrets.ShouldUnitIdentityBeSecret, "target") or "missing" }
+    end
+    return sample
+end
+
+FRP.simReceived = {}
+FRP.commands.simulate = function()
+    if FRP.simulating then return end
+    if InCombatLockdown() then return FRP.print("%s", L.SIMULATE_COMBAT) end
+    FRP.simReceived = {}
+    local run = { at = date("%Y-%m-%d %H:%M:%S"), baseline = simulationSample("none"), phases = {} }
+    FRP.simulating = "none"
+    FRP.print("%s", L.SIMULATE_START)
+    local i = 0
+    local function step()
+        i = i + 1
+        local kind = SIMULATE_KINDS[i]
+        if not kind then
+            FRP.simulating = nil
+            run.baseline.received = FRP.simReceived.none or 0
+            for k, phase in pairs(run.phases) do
+                if type(phase) == "table" then phase.received = FRP.simReceived[k] or 0 end
+            end
+            ForeverRPDB.simulate = run
+            FRP.log("simulate done")
+            return FRP.print("%s", L.SIMULATE_DONE)
+        end
+        local cvar = "addon" .. kind .. "RestrictionsForced"
+        local before = C_CVar.GetCVar(cvar)
+        if before == nil then
+            run.phases[kind] = "missing"
+            return step()
+        end
+        local ok, err = pcall(C_CVar.SetCVar, cvar, "1")
+        if not ok then
+            run.phases[kind] = "error: " .. tostring(err)
+            return step()
+        end
+        FRP.simulating = kind
+        C_Timer.After(SIMULATE_SETTLE, function()
+            run.phases[kind] = simulationSample(kind)
+            pcall(C_CVar.SetCVar, cvar, before)
+            FRP.simulating = "none"
+            C_Timer.After(SIMULATE_GAP, step) -- room for the message to come back before the next setting
+        end)
+    end
+    step()
+end

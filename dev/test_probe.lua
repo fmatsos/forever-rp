@@ -1,0 +1,67 @@
+fire("ADDON_LOADED", "ForeverRP")
+assert(ForeverRPDB and ForeverRPDB.log[1]:find("loaded"))
+
+-- Snapshot: rulesets, factions (collapsed header restored), quests, secrets never saved.
+SlashCmdList.FOREVERRP("probe")
+local p = ForeverRPDB.probe
+assert(p.rulesets.RPRuleset[1] == true and p.rulesets.PvPRuleset[1] == false)
+assert(#p.factions == 4 and p.factions[4].id == 21 and p.factions[4].atWar == true)
+assert(factions[3].isCollapsed == true, "the player's collapsed header must be collapsed again")
+assert(p.questCount == 3 and ForeverRPCharDB.completedQuests[1] == 783)
+assert(p.names.joined == "Borin Stonehand" and p.apis["C_ChatInfo.SendAddonMessage"] == true)
+
+-- Self pings: full name and first name whispers, plus yell; the full-name one is answered.
+local channels = {}
+for _, m in ipairs(sent) do channels[#channels + 1] = m.chatType .. ":" .. tostring(m.target) end
+assert(table.concat(channels, " ") == "WHISPER:Borin Stonehand WHISPER:Borin YELL:nil", table.concat(channels, " "))
+deliver() -- PING to oneself -> PONG queued
+clock = clock + 0.25
+deliver() -- PONG received
+runTimers()
+local answered = 0
+for _, ping in pairs(p.pings) do if ping.answers then answered = answered + 1; assert(ping.answers[1].ms == 250) end end
+assert(answered == 1, "only the full-name whisper comes back in the stub")
+
+-- Rate test stops at the first throttle answer.
+sent, throttleAfter = {}, 5
+SlashCmdList.FOREVERRP("rate")
+assert(#ForeverRPDB.rate.results == 6 and ForeverRPDB.rate.accepted == 5 and ForeverRPDB.rate.firstRefusal == "6 AddonMessageThrottle")
+sent, throttleAfter = {}, 1000
+
+-- Lockdown: nothing is sent.
+lockdown = true
+SlashCmdList.FOREVERRP("ping yell")
+assert(#sent == 0)
+lockdown = false
+
+-- Secret name of a target in a dungeon: counted, never saved.
+instanceType, unitName, unitGUID = "party", secretwrap("Aldric"), secretwrap("Player-1-0002")
+fire("PLAYER_TARGET_CHANGED")
+local t = ForeverRPDB.targets.party
+assert(t.seen == 1 and t.name == 1 and t.guid == 1 and t.example == nil)
+instanceType, unitName, unitGUID = "none", "Aldric", "Player-1-0002"
+fire("PLAYER_TARGET_CHANGED")
+assert(ForeverRPDB.targets.none.example.joined == "Aldric Ventegris")
+
+-- Received emotes: secret fields replaced by a marker.
+fire("CHAT_MSG_TEXT_EMOTE", secretwrap("Aldric vous salue."), "Aldric", "", "", "Borin", "", 0, 0, "", 0, 42, "Player-1-0002")
+local e = ForeverRPDB.emotes[#ForeverRPDB.emotes]
+assert(e.text == "<secret>" and e.secret == "1" and e.sender == "Aldric" and e.lineID == 42)
+
+-- Click test window: both buttons exist, the plain one calls the API and counts its echo.
+SlashCmdList.FOREVERRP("click")
+assert(ForeverRPClickTestSecure:GetAttribute("macrotext"):find("\n/e ", 1, true))
+assert(#FRP_NS.errors == 0, table.concat(FRP_NS.errors, "\n"))
+
+-- Simulated restrictions: one phase per setting, every setting restored, the chat phase locked down.
+sent, timers = {}, {}
+SlashCmdList.FOREVERRP("simulate")
+while #timers > 0 do deliver(); local t = timers; timers = {}; for _, fn in ipairs(t) do fn() end end
+local s = ForeverRPDB.simulate
+assert(s.baseline.send == "Success" and s.baseline.received == 1 and s.baseline.lockdown == false)
+assert(s.phases.Chat.lockdown == true and s.phases.Chat.send == "AddOnMessageLockdown" and s.phases.Chat.received == 0)
+assert(s.phases.Encounter.send == "Success" and s.phases.Encounter.received == 1)
+assert(s.phases.Combat.target.predicted[1] == true and s.phases.Map == "missing")
+for name, value in pairs(cvars) do assert(value == "0", name .. " not restored") end
+assert(FRP_NS.simulating == nil)
+assert(#FRP_NS.errors == 0, table.concat(FRP_NS.errors, "\n"))

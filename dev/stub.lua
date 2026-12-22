@@ -1,0 +1,200 @@
+-- Minimal WoW Forever API for Forever RP's offline tests. Lua 5.3 (fengari) stands in for the game's 5.1.
+FRP_NS = {}
+unpack = table.unpack
+function GetLocale() return "frFR" end
+C_AddOns = { GetAddOnMetadata = function() return "0.1.0" end }
+function GetBuildInfo() return "1.60.1", "71542", "Dec 2026", 16001 end
+printed = {}
+function print(s) printed[#printed + 1] = s end
+function date() return "2026-12-21 12:00:00" end
+function time() return 1797850000 end
+clock = 100
+function GetTimePreciseSec() return clock end
+timers = {}
+C_Timer = { After = function(_, fn) timers[#timers + 1] = fn end }
+function runTimers() while #timers > 0 do local t = timers; timers = {}; for _, fn in ipairs(t) do fn() end end end
+-- Settings: the forced chat restriction acts like a real chat lockdown.
+cvars = { addonChatRestrictionsForced = "0", addonEncounterRestrictionsForced = "0", addonCombatRestrictionsForced = "0" }
+C_CVar = { GetCVar = function(n) return cvars[n] end, SetCVar = function(n, v) cvars[n] = tostring(v) end }
+C_Secrets = { ShouldUnitIdentityBeSecret = function() return cvars.addonCombatRestrictionsForced == "1" end }
+
+-- Secrets: secretwrap(v) boxes a value the addon may store but must not save or compare.
+local secretMeta = {}
+function secretwrap(v) return setmetatable({ v = v }, secretMeta) end
+function issecretvalue(v) return getmetatable(v) == secretMeta end
+
+-- Widgets: a method missing from the Forever client is nil, and calling it fails the test.
+local widget = { __index = function(t, k)
+    if WIDGET_METHODS[k] then return function() return t end end
+end }
+local frames = {}
+function CreateFrame(_, name)
+    local f = setmetatable({ events = {}, attributes = {}, scripts = {}, hooks = {} }, widget)
+    function f:RegisterEvent(e) self.events[e] = true end
+    function f:SetScript(k, h) if k == "OnEvent" then self.handler = h end self.scripts[k] = h end
+    function f:HookScript(k, h) self.hooks[k] = h end
+    function f:SetAttribute(k, v) self.attributes[k] = v end
+    function f:GetAttribute(k) return self.attributes[k] end
+    function f:CreateFontString() return setmetatable({}, widget) end
+    function f:SetText(t) self.text = t end
+    function f:SetPoint(...) self.point = { ... } end
+    function f:SetChecked(v) self.checked = v and true or false end
+    function f:GetChecked() return self.checked == true end
+    function f:Show() self.shown = true end
+    function f:Hide() self.shown = false end
+    function f:SetShown(v) self.shown = v and true or false end
+    function f:IsShown() return self.shown ~= false end
+    function f:GetText() return self.text end
+    if name then _G[name] = f end
+    frames[#frames + 1] = f
+    return f
+end
+UIParent = CreateFrame("Frame")
+function fire(event, ...)
+    for _, f in ipairs(frames) do if f.events[event] and f.handler then f.handler(f, event, ...) end end
+end
+SlashCmdList = {}
+
+Enum = {
+    SendAddonMessageResult = { Success = 0, AddonMessageThrottle = 3, NotInGroup = 5, AddOnMessageLockdown = 11 },
+    GameRule = { HardcoreRuleset = 10, PvPRuleset = 213, RPRuleset = 214 },
+    AddOnRestrictionType = { Combat = 0, Chat = 5 },
+}
+C_GameRules = { IsGameRuleActive = function(rule) return rule == 214 end }
+C_RestrictedActions = { IsAddOnRestrictionActive = function() return false end }
+
+-- Addon messages: every send is recorded; whispers to "Borin Stonehand" come back like the real client.
+sent, lockdown, throttleAfter = {}, false, 1000
+C_ChatInfo = {
+    RegisterAddonMessagePrefix = function() return 0 end,
+    InChatMessagingLockdown = function() return lockdown or cvars.addonChatRestrictionsForced == "1" end,
+    AreOutgoingAddonChatMessagesRestricted = function() return false end,
+    SendAddonMessage = function(prefix, text, chatType, target)
+        if C_ChatInfo.InChatMessagingLockdown() then return 11 end
+        sent[#sent + 1] = { prefix = prefix, text = text, chatType = chatType, target = target }
+        if #sent > throttleAfter then return 3 end
+        return 0
+    end,
+    PerformEmote = function() return true end,
+    SendChatMessage = function() end,
+}
+function deliver() -- loops the queued whispers to oneself back as CHAT_MSG_ADDON
+    local queue = sent; sent = {}
+    for _, m in ipairs(queue) do
+        if m.chatType == "WHISPER" and m.target == "Borin Stonehand" then
+            fire("CHAT_MSG_ADDON", m.prefix, m.text, "WHISPER", "Borin Stonehand", "Borin Stonehand")
+        end
+    end
+end
+
+function UnitNameUnmodified(unit) if unit == "player" then return "Borin", "Stonehand" end return unitName, "Ventegris" end
+function UnitName(unit) if unit == "player" then return "Borin" end return unitName end
+function UnitFullName() return "Borin", "Stonehand" end
+function UnitGUID(unit) if unit == "player" then return "Player-1-0001" end return unitGUID end
+unitName, unitGUID = "Aldric", "Player-1-0002"
+playerSex, playerRace, playerLevel = 2, "Dwarf", 20
+function UnitSex(unit) if unit == "player" then return playerSex end return 2 end
+function UnitRace() return "Nain", playerRace, 3 end
+function UnitFactionGroup() return "Alliance", "Alliance" end
+function UnitLevel() return playerLevel end
+function UnitIsPlayer() return true end
+function UnitIsUnit(a, b) return a == b end
+function UnitExists() return true end
+function GetRealmName() return "Stonehand" end
+function GetNormalizedRealmName() return "Stonehand" end
+function RegionalUniqueNamesEnabled() return true end
+function IsTrialAccount() return false end
+function IsInGuild() return false end
+function IsInGroup() return false end
+function InCombatLockdown() return false end
+function GetZoneText() return "Dun Morogh" end
+instanceType = "none"
+function GetInstanceInfo() return "Eastern Kingdoms", instanceType, 0, "", 5, 0, false, 0 end
+honorKills, sessionDK = 12, 0
+function GetPVPLifetimeStats() return honorKills, 3 end
+function GetPVPSessionStats() return 1, sessionDK end
+function GetProfessions() return 1, 2 end
+
+-- Reputation panel: one collapsed header (Steamwheedle) hiding Booty Bay.
+unlistedFactions = {}
+factions = {
+    { factionID = 469, name = "Alliance", isHeader = true },
+    { factionID = 72, name = "Stormwind", reaction = 5, currentStanding = 3000 },
+    { factionID = 169, name = "Steamwheedle Cartel", isHeader = true, isCollapsed = true },
+    { factionID = 21, name = "Booty Bay", reaction = 2, currentStanding = -5000, atWarWith = true, isChild = true },
+}
+local function visible()
+    local rows, hidden = {}, false
+    for _, f in ipairs(factions) do
+        if f.isHeader then hidden = false end
+        if not hidden or f.isHeader then rows[#rows + 1] = f end
+        if f.isHeader and f.isCollapsed then hidden = true end
+    end
+    return rows
+end
+C_Reputation = {
+    GetNumFactions = function() return #visible() end,
+    GetFactionDataByIndex = function(i) return visible()[i] end,
+    ExpandAllFactionHeaders = function() for _, f in ipairs(factions) do f.isCollapsed = false end end,
+    CollapseFactionHeader = function(i) visible()[i].isCollapsed = true end,
+    -- Like the client: also answers for factions the player never met, with a default reaction.
+    GetFactionDataByID = function(id)
+        for _, f in ipairs(factions) do if f.factionID == id then return f end end
+        return unlistedFactions[id]
+    end,
+}
+completedQuests = { 783, 7, 33 }
+C_QuestLog = { GetAllCompletedQuestIDs = function() return completedQuests end,
+    GetTitleForQuestID = function(id) return id == 6661 and "Rassemblement des rats" or nil end }
+C_SkillInfo = {
+    GetNumSkillLines = function() return 1 end,
+    GetSkillLineInfo = function() return { skillName = "Forge", skillRank = 75 } end,
+    GetSkillLineInfoByID = function(id) return skillsByID[id] end,
+}
+skillsByID = {}
+
+-- Tooltips: post-call hooks recorded; GameTooltip collects its added lines.
+Enum.TooltipDataType = { Unit = 2 }
+tooltipHooks = {}
+TooltipDataProcessor = { AddTooltipPostCall = function(kind, fn) tooltipHooks[kind] = fn end }
+GameTooltip = { lines = {}, unit = "player" }
+function GameTooltip:GetUnit() return "Borin", self.unit end
+function GameTooltip:AddLine(text) self.lines[#self.lines + 1] = text end
+UISpecialFrames = {}
+FACTION_STANDING_LABEL6 = "Honoré"
+
+-- Gestures: place, time, group, emote tokens (a few of the client's EMOTEn_TOKEN), chat sends recorded.
+resting, gameHour, inParty = false, 21, false
+function IsResting() return resting end
+function GetGameTime() return gameHour, 0 end
+function GetSubZoneText() return "Le Puits de la forge" end
+function UnitInParty() return inParty end
+function UnitInRaid() return nil end
+function IsInRaid() return false end
+function GetNumGroupMembers() return inParty and 2 or 0 end
+function GetPlayerInfoByGUID() return "Paladin", "PALADIN", "Humain", "Human", 3, "Aldric" end
+ChatFontNormal = {}
+-- No TOAST: missing on Forever, as the 0.4.0 log showed.
+local TOKENS = { "WAVE", "BOW", "SALUTE", "SMILE", "BLUSH", "LAUGH", "GRIN", "ROLLEYES", "SHRUG", "THANK", "WELCOME",
+    "COMFORT", "PAT", "DANCE", "GLARE", "CALM", "NOD", "AGREE", "SIGH", "NO", "CONFUSED", "CHEER", "KNEEL", "HUG" }
+MAXEMOTEINDEX = #TOKENS
+for i, token in ipairs(TOKENS) do
+    _G["EMOTE" .. i .. "_TOKEN"] = token
+    _G["EMOTE" .. i .. "_CMD1"] = "/" .. token:lower()
+end
+EMOTE_CMD_FR = { CHEER = "/acclamer" }
+for i, token in ipairs(TOKENS) do if EMOTE_CMD_FR[token] then _G["EMOTE" .. i .. "_CMD1"] = EMOTE_CMD_FR[token] end end
+chatSent, emotesDone = {}, {}
+C_ChatInfo.SendChatMessage = function(text, kind) chatSent[#chatSent + 1] = { text = text, kind = kind } end
+C_ChatInfo.PerformEmote = function(token, target) emotesDone[#emotesDone + 1] = { token = token, target = target } return false end
+
+-- Target frame of Forever (Blizzard_UnitFrame/Mainline/TargetFrame.xml): name bar and mana bar. The points given
+-- to SetPoint are recorded.
+friendly = true
+function UnitIsFriend() return friendly end
+leader = false
+function UnitIsGroupLeader() return leader end
+TargetFrame = CreateFrame("Button", "TargetFrame")
+function TargetFrame:GetFrameLevel() return 5 end
+nameBar, manaBar = CreateFrame("Frame"), CreateFrame("Frame")
+TargetFrame.TargetFrameContent = { TargetFrameContentMain = { ReputationColor = nameBar, ManaBar = manaBar } }

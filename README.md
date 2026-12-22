@@ -1,0 +1,55 @@
+# Forever RP
+
+A roleplay addon for **World of Warcraft: Forever** (client 1.60.1). It gives your character a living legend, drawn from
+what you really did in game, and helps you act out your encounters without typing. In English and French.
+
+## What it does
+
+- **Your legend.** The addon reads your reputations, crafts, deeds and honour, and tells them the way people of the world
+  would: "He is often heard at the anvil", never "Blacksmithing 60". A newcomer has a modest legend; an epithet and a
+  character come with time. *Why?* shows where each line comes from, and lets you hide it.
+- **Gestures.** Target a friendly player or NPC: a row of icons above their name offers what suits the moment
+  (introduce yourself, greet, raise a glass at the inn, thank, take leave). Hover to read the line, click to say it with
+  `/e`. Four tones: noble, rough, mysterious, jovial, or your own lines.
+- **Replies.** When someone aims an emote at you, a small bubble offers fitting answers, one click each. The replies can be
+  changed for a whole kind of emote or for a single one.
+- **Encounters.** The tooltip of a player reminds you where and when you last met.
+- **Identity.** A name, a title and a "first sight" line, and an *out of character* status that turns the suggestions off.
+
+Nothing is ever said without a click.
+
+## Install
+
+Download `ForeverRP-x.y.z.zip` from the [releases](https://github.com/fmatsos/forever-rp/releases), extract it into
+`World of Warcraft/_forever_/Interface/AddOns/`, then restart the game.
+
+## Use
+
+| Command | |
+|---|---|
+| `/frp` | Character sheet: legend, identity, gestures, replies |
+| `/frp help` | All commands, including the diagnostic ones (`probe`, `rate`, `ping`, `click`, `simulate`, `log`) |
+
+## State of this version
+
+First release, played by one person so far.
+
+- The reply bubble is tested outside the game only, against the client's own emote texts.
+- Legends stay on your side: other players do not see yours yet. That exchange is the next step.
+- The addon keeps the players you met, the last emotes seen and a short log in its saved variables, on your computer.
+  It only sends addon messages when you run a diagnostic command (`probe`, `rate`, `ping`, `simulate`), or to answer
+  another player's `ping` with its version and your faction.
+
+## Development
+
+`ForeverRP/` is the addon, `dev/` its tests, which run outside the game against a fake client (Node.js):
+
+```sh
+cd dev && npm install && npm test
+```
+
+The design, the rules the texts follow and what was measured on the Forever client are in
+[docs/conception.md](docs/conception.md) (in French).
+
+The emote texts in `ForeverRP/EmoteTexts_*.lua` come from the game's data and belong to Blizzard Entertainment. This
+project is not affiliated with Blizzard Entertainment.

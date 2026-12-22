@@ -1,0 +1,115 @@
+-- Borin as the probe saw him on 21/12/2026: dwarf paladin level 15, capitals friendly, Ironforge honoured,
+-- Smithing 60, Mining 86, First Aid 57, 117 quests done.
+local QUESTS = { 170,179,182,183,218,224,233,234,237,267,282,287,291,307,310,311,312,313,314,315,317,318,319,320,353,384,400,413,414,416,418,420,432,433,1338,1339,1646,1647,1648,1778,1779,2160,2997,2999,3000,3107,3361,3364,3365,5541,6387,6388,6391,6392,6661,6662,7022,7023,7062,7063,86667,95212,95213,95214,95217,95998,96044,96046,96101,96390,96391,96392,96408,96604,96605,96606,96607,96608,96626,96627,96628,96629,96630,96634,96638,96646,96652,96655,96656,96658,96659,96661,97277,97900,97907,97916,97923,97928,97935,97939,97948,97952,97959,97964,97970,98289,98319,98321,98322,98323,98326,99158,99159,99160,99161,99162,99582 }
+factions = {
+    { factionID = 469, name = "Alliance", isHeader = true, reaction = 5 },
+    { factionID = 69, name = "Darnassus", reaction = 5 },
+    { factionID = 54, name = "Exilés de Gnomeregan", reaction = 5 },
+    { factionID = 47, name = "Forgefer", reaction = 6 },
+    { factionID = 72, name = "Stormwind", reaction = 5 },
+}
+skillsByID = { [164] = { name = "Forge", rank = 60 }, [186] = { name = "Minage", rank = 86 },
+    [129] = { name = "Secourisme", rank = 57 }, [185] = { name = "Cuisine", rank = 15 }, [356] = { name = "Pêche", rank = 1 } }
+completedQuests, playerLevel, playerRace, playerSex, honorKills = QUESTS, 15, "Dwarf", 2, 0
+-- Never met, but answered by GetFactionDataByID with a reaction that would make a fact hold.
+unlistedFactions = { [576] = { factionID = 576, name = "Grumegueules", reaction = 1 } }
+assert(#completedQuests == 117)
+local FRP = FRP_NS
+-- The wording told for a fact: one of its variants, always the same for this character (rendering rule 5).
+local function told(id, sex)
+    for _, fact in ipairs(FRP.CATALOG) do
+        if fact.id == id then return FRP.render(FRP.pick(fact[FRP.lang], "Player-1-0001" .. id), sex or 2, "Alliance") end
+    end
+end
+
+fire("ADDON_LOADED", "ForeverRP")
+-- Just after login the client has not sent the quests yet: shown, but nothing written in the history.
+completedQuests = {}
+fire("PLAYER_ENTERING_WORLD")
+timers[1]()
+timers = {}
+assert(FRP.lastSnapshot.complete == false and ForeverRPCharDB.legendSince == nil and ForeverRPCharDB.facts.smith_1 == nil)
+completedQuests = QUESTS
+FRP.refresh()
+local l = FRP.legend
+assert(table.concat(l.shown, " / ") == told("smith_1") .. " / " .. told("mining_1") .. " / " .. told("firstaid_1"),
+    table.concat(l.shown, " / "))
+FRP.refresh()
+assert(FRP.legend.shown[1] == l.shown[1], "the same wording on every refresh")
+assert(l.epithet == nil and l.character == nil and l.unknown == nil)
+-- Honoured in his own city: known, but too common to be told.
+local home
+for _, e in ipairs(l.all) do if e.fact.id == "city47_honored" then home = e end end
+assert(home and home.notoriety == 0)
+assert(ForeverRPCharDB.facts.smith_1.since == false, "facts true at the first run have no date")
+assert(ForeverRPCharDB.facts.timbermaw_hated == nil, "a faction outside the player's list tells nothing")
+
+-- A night elf woman honoured in Ironforge: notable, and told in the feminine.
+playerRace, playerSex = "NightElf", 3
+FRP.refresh()
+assert(FRP.legend.shown[1] == "Les nains de Forgefer la saluent volontiers.", FRP.legend.shown[1])
+assert(FRP.legend.shown[3] == told("mining_1", 3))
+playerRace, playerSex = "Dwarf", 2
+FRP.refresh()
+
+-- Hidden subject: no longer told, the next one takes its place.
+FRP.setHidden("s164", true)
+assert(FRP.legend.shown[1] == told("mining_1") and FRP.legend.shown[3] == "On raconte qu'il a chassé les rats du tram des profondeurs.")
+assert(ForeverRPCharDB.hidden.s164 == true)
+-- Master smith later: the subject stays hidden.
+skillsByID[164].rank = 230
+FRP.refresh()
+for _, e in ipairs(FRP.legend.all) do if e.fact.group == "s164" then assert(e.fact.id == "smith_2" and e.hidden) end end
+assert(FRP.legend.epithet == nil, "a hidden master smith gets no epithet")
+skillsByID[164].rank = 60
+FRP.setHidden("s164", false)
+
+-- A new deed is dated; a champion's renown waits for the level to carry it.
+table.insert(factions, { factionID = 529, name = "Aube d'argent", reaction = 8 })
+fire("CHAT_MSG_COMBAT_FACTION_CHANGE") -- a newly met faction enters the list
+completedQuests = { 166 }
+FRP.refresh()
+assert(type(ForeverRPCharDB.facts.q_vancleef.since) == "number" and ForeverRPCharDB.facts.q_deeprun_rats.active == false)
+-- A fact that comes back keeps its first date (here: none, it was known before the addon).
+completedQuests = { 166, 6661 }
+FRP.refresh()
+assert(ForeverRPCharDB.facts.q_deeprun_rats.active == true and ForeverRPCharDB.facts.q_deeprun_rats.since == false)
+assert(FRP.legend.epithet == nil, "level 15 cannot carry a champion's epithet")
+playerLevel = 60
+FRP.refresh()
+assert(FRP.legend.epithet == "le Champion de l'Aube" and FRP.legend.shown[1] == "On le compte parmi les champions de l'Aube d'argent.")
+-- Champion of the Dawn and Van Cleef's fall: enough evidence to assert it.
+assert(FRP.legend.character == "Nul ne doute qu'il soit droit et loyal.", tostring(FRP.legend.character))
+-- Two months later, the deed is told in the past; a state (the Dawn's trust) stays in the present.
+ForeverRPCharDB.facts.q_vancleef.since = time() - 61 * 24 * 3600
+FRP.refresh()
+local past
+for _, e in ipairs(FRP.legend.all) do if e.fact.id == "q_vancleef" then past = e.text end end
+assert(past == "On raconte qu'autrefois, il était là quand Van Cleef est tombé.", past)
+assert(FRP.legend.shown[1] == "On le compte parmi les champions de l'Aube d'argent.")
+
+-- A pirate and Booty Bay's enemy, who also saw Van Cleef fall: dark, but the evidence is mixed, so only said.
+factions[6] = { factionID = 87, name = "La Voile sanglante", reaction = 6 }
+table.insert(factions, { factionID = 21, name = "Baie-du-Butin", reaction = 1 })
+fire("CHAT_MSG_COMBAT_FACTION_CHANGE")
+FRP.refresh()
+assert(FRP.legend.epithet == "le Frère de la Voile")
+assert(FRP.legend.character == "On le dit dangereux et sans foi ni loi.", tostring(FRP.legend.character))
+
+-- Dishonourable kills add up per session.
+sessionDK = 2
+fire("PLAYER_PVP_KILLS_CHANGED")
+assert(ForeverRPCharDB.dishonorable == 2)
+
+-- Own tooltip: epithet first; another unit or a secret GUID adds nothing.
+tooltipHooks[2](GameTooltip)
+assert(GameTooltip.lines[1] == "le Frère de la Voile")
+GameTooltip.lines, GameTooltip.unit = {}, "target"
+unitGUID = secretwrap("Player-1-0002")
+tooltipHooks[2](GameTooltip)
+assert(#GameTooltip.lines == 0)
+
+-- Sheet and its "Why?" rows build without error.
+FRP.toggleSheet()
+assert(ForeverRPSheet)
+assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
