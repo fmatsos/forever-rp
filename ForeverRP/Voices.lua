@@ -26,7 +26,7 @@ speech = {
         { "Par la barbe de mon père, quelle journée !", "jour", "mysterious" }, { "Solide comme la pierre, à ce que je vois.", nil, "pnj" }, { "Il fait soif, par ici, non ?", nil, "noble" },
         { "Voilà quelqu'un qui a les pieds sur terre.", nil, "pnj mysterious" }, { "Du roc, du feu et de la bonne compagnie, que demander de plus ?", nil, "mysterious" }, { "Les tunnels me manquent, pas les courants d'air.", "dehors" },
         { "Ho ho, bien le bonjour !", "jour", "mysterious" }, { "Bah, encore des têtes connues !", "connu", "mysterious noble pnj" }, { "Par la barbe de Muradin, quelle rencontre !", nil, "mysterious pnj" },
-        { "Une bière naine, ou à défaut, une bière.", "aubergiste" }, { "Ce fer-là a été bien battu.", "forgeron" }, { "Par mes ancêtres, il fait bon poser son sac." },
+        { "Une bière naine, ou à défaut, une bière.", "aubergiste" }, { "Ce fer-là a été bien battu.", "forgeron" }, { "Par mes ancêtres, il fait bon poser son sac.", nil, "pluie neige sable monte" },
     },
     present = {
         { "{moi}, de Khaz Modan. Et fier[|e] de l'être." }, { "{moi}, du peuple de la montagne." }, { "{moi}. Tête dure et parole solide." }, { "{moi}. Un nom taillé dans la roche." },
@@ -68,7 +68,7 @@ speech = {
 
 V.Gnome = {
 manners = {
-    { "et débite à toute vitesse", nil, "noble mysterious", "voix", voiced = true }, { "et dit d'une petite voix claire", nil, nil, "voix", voiced = true }, { "et précise d'un ton savant", nil, nil, "voix", voiced = true },
+    { "et débite à toute vitesse", nil, "noble mysterious", "voix", voiced = true }, { "et dit d'une petite voix claire", nil, nil, "voix", voiced = true }, { "et déclare d'un ton savant", nil, nil, "voix", voiced = true },
     { "et explique d'un ton pressé", nil, "mysterious", "voix", voiced = true }, { "et dit en comptant sur ses doigts", nil, "noble mysterious", "voix main", voiced = true },
 },
 speech = {
@@ -417,7 +417,7 @@ manners = {
 },
 speech = {
     greet = {
-        { "Bon vent et ciel clair." }, { "L'air est bien lourd, ici-bas." }, { "Le vent m'avait parlé de cette rencontre.", "dehors", "pnj" }, { "Enfin quelqu'un qui garde les pieds sur terre.", nil, "mysterious" }, { "Je m'habitue doucement aux escaliers.", nil, "mysterious" }, { "On m'avait dit que les gens d'en bas étaient aimables.", nil, "mysterious" },
+        { "Bon vent et ciel clair.", nil, "pluie neige sable" }, { "L'air est bien lourd, ici-bas." }, { "Le vent m'avait parlé de cette rencontre.", "dehors", "pnj" }, { "Enfin quelqu'un qui garde les pieds sur terre.", nil, "mysterious" }, { "Je m'habitue doucement aux escaliers.", nil, "mysterious" }, { "On m'avait dit que les gens d'en bas étaient aimables.", nil, "mysterious" },
         { "Le ciel est d'humeur changeante.", "dehors" }, { "La marche, quelle drôle d'invention.", nil, "mysterious monte" }, { "Les vents vous saluent.", nil, "rustre" },
         { "Le sol est dur, mais les gens sont doux.", nil, "pnj mysterious" }, { "Une fenêtre ouverte, et tout ira bien.", "auberge" },
         { "Un lit près des toits, s'il en reste.", "aubergiste" }, { "Les esprits du vent soufflent dans le bon sens." },
@@ -429,7 +429,7 @@ speech = {
     },
     friend = {
         { "Le vent a tourné du bon côté." }, { "Les vents ramènent toujours ceux qu'on attend." }, { "Même au-dessus des nuages, on parlait de ce retour." },
-        { "Le ciel s'est éclairci d'un coup." }, { "J'ai demandé au vent des nouvelles. Il en a donné de bonnes." }, { "Une brise de chez moi ne ferait pas plus de bien." },
+        { "Le ciel s'est éclairci d'un coup.", nil, "pluie neige sable" }, { "J'ai demandé au vent des nouvelles. Il en a donné de bonnes." }, { "Une brise de chez moi ne ferait pas plus de bien." },
         { "Même les nuages se séparent, puis se retrouvent." },
     },
     toast = {

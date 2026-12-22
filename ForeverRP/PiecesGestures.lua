@@ -58,7 +58,7 @@ speech = {
 battle = {
 acts = {
     { "fait craquer ses jointures en regardant {cible}", nil, nil, "main yeux" }, { "donne un coup de coude à {cible}", nil, "monte trophaut", "corps contact", weak = true },
-    { "crache dans ses mains et fait signe à {cible}", nil, nil, "main" }, { "empoigne son arme et se place devant {cible}", "arme", "monte", "main corps" },
+    { "crache dans ses mains et fait signe à {cible}", nil, nil, "main voix" }, { "empoigne son arme et se place devant {cible}", "arme", "monte", "main corps" },
     { "fait signe à {cible} de rester derrière", nil, "aguerri", "main" }, { "désigne l'ennemi à {cible} d'un coup de menton", nil, nil, "tete" },
     { "serre les dents et jette un œil à {cible}", nil, nil, "mine yeux" }, { "cogne son poing contre celui de {cible}", nil, "monte", "main contact" },
 },
