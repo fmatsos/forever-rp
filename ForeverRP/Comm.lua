@@ -25,8 +25,7 @@ function FRP.send(text, chatType, target)
 end
 
 FRP.pending = {} -- ping id -> { sent, channel, target }
-FRP.rateReceived = 0
-local nextID = 0
+local nextID, rateReceived = 0, 0
 function FRP.ping(chatType, target)
     nextID = nextID + 1
     local id = ("%d%03d"):format(time() % 100000, nextID)
@@ -60,7 +59,7 @@ FRP.on("CHAT_MSG_ADDON", function(_, prefix, text, channel, sender, target)
     elseif kind == "SIM" then
         FRP.simReceived[id] = (FRP.simReceived[id] or 0) + 1
     elseif kind == "RATE" then
-        FRP.rateReceived = FRP.rateReceived + 1
+        rateReceived = rateReceived + 1
     end
 end)
 
@@ -92,8 +91,8 @@ end
 local RATE_MAX, RATE_WAIT = 30, 10
 FRP.commands.rate = function()
     local me = FRP.fullName("player")
-    FRP.rateReceived = 0
-    local test = { at = date("%Y-%m-%d %H:%M:%S"), results = {}, accepted = 0 }
+    rateReceived = 0
+    local test = { at = FRP.now(), results = {}, accepted = 0 }
     for i = 1, RATE_MAX do
         local result = FRP.send("RATE " .. i, "WHISPER", me)
         test.results[i] = result
@@ -106,7 +105,7 @@ FRP.commands.rate = function()
     end
     ForeverRPDB.rate = test
     C_Timer.After(RATE_WAIT, function()
-        test.received = FRP.rateReceived
+        test.received = rateReceived
         FRP.log("rate: %d sent, %d accepted, %d received, %s", #test.results, test.accepted, test.received, tostring(test.firstRefusal))
         FRP.print(L.RATE_DONE, #test.results, test.accepted, test.received, test.firstRefusal or "-")
     end)

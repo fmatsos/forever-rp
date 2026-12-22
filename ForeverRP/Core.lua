@@ -37,10 +37,12 @@ function FRP.fullName(unit)
     return name
 end
 
+function FRP.now() return date("%Y-%m-%d %H:%M:%S") end
+
 -- Ring buffer saved in the SavedVariables, written by the game on /reload or logout.
 function FRP.log(message, ...)
     local log = ForeverRPDB.log
-    log[#log + 1] = date("%Y-%m-%d %H:%M:%S ") .. message:format(...)
+    log[#log + 1] = FRP.now() .. " " .. message:format(...)
     if #log > LOG_SIZE then table.remove(log, 1) end
 end
 
