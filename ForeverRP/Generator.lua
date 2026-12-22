@@ -281,12 +281,13 @@ end
 
 -- The three texts in the order and between the signs of the language.
 local function assemble(act, manner, speech)
-    local grammar, line, voiced = FRP.grammar(), act[1], manner and manner.voiced
-    if voiced then line = line .. grammar.voiced .. manner[1]
-    elseif manner and grammar.mannerFirst then line = manner[1] .. grammar.comma .. line
-    elseif manner then line = line .. grammar.comma .. manner[1] end
-    if not speech then return line .. grammar.stop end
-    return line .. (voiced and grammar.openVoiced or grammar.open) .. speech .. grammar.close
+    local grammar, line = FRP.grammar(), act[1]
+    if manner then
+        if manner.voiced then line = line .. grammar.voiced .. manner[1]
+        elseif grammar.mannerFirst then line = manner[1] .. grammar.comma .. line
+        else line = line .. grammar.comma .. manner[1] end
+    end
+    return speech and line .. grammar.open .. speech .. grammar.close or line .. grammar.stop
 end
 
 -- A line (markup still in it) and the pieces it is made of.
