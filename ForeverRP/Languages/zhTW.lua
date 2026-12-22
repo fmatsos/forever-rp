@@ -1292,7 +1292,7 @@ FRP.addLanguage("tw", {
     gestures = { present = "自我介紹", greet = "問候", friend = "重逢", toast = "敬酒", battle = "戰前", victory = "戰後",
         thanks = "道謝", farewell = "道別", npc = "搭話" },
     emotes = { WAVE = "揮手", BOW = "鞠躬", SALUTE = "敬禮", SMILE = "微笑", BLUSH = "臉紅", LAUGH = "大笑",
-        GRIN = "咧嘴笑", ROLLEYES = "翻白眼", SHRUG = "聳肩", THANK = "道謝", WELCOME = "不客氣", COMFORT = "安慰",
+        GRIN = "咧嘴笑", ROLLEYES = "翻白眼", SHRUG = "聳肩", THANK = "道謝", YW = "不客氣", COMFORT = "安慰",
         PAT = "輕拍", DANCE = "跳舞", GLARE = "瞪視", CALM = "安撫", NOD = "點頭", AGREE = "贊同", SIGH = "嘆氣",
         NO = "拒絕", CONFUSED = "一頭霧水" },
     kinds = { greeting = "問候", respect = "敬意", farewell = "道別", kindness = "笑意", joke = "玩笑", mockery = "嘲弄",

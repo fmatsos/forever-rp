@@ -1138,7 +1138,7 @@ FRP.addLanguage("de", {
     gestures = { present = "Sich vorstellen", greet = "Grüßen", friend = "Wiedersehen", toast = "Anstoßen", battle = "Vor dem Kampf",
         victory = "Nach dem Kampf", thanks = "Danken", farewell = "Abschied nehmen", npc = "Grüßen" },
     emotes = { WAVE = "Winken", BOW = "Verbeugen", SALUTE = "Salutieren", SMILE = "Lächeln", BLUSH = "Erröten", LAUGH = "Lachen",
-        GRIN = "Grinsen", ROLLEYES = "Augen verdrehen", SHRUG = "Achselzucken", THANK = "Danken", WELCOME = "Gern geschehen", COMFORT = "Trösten",
+        GRIN = "Grinsen", ROLLEYES = "Augen verdrehen", SHRUG = "Achselzucken", THANK = "Danken", YW = "Gern geschehen", COMFORT = "Trösten",
         PAT = "Tätscheln", DANCE = "Tanzen", GLARE = "Finster anstarren", CALM = "Beruhigen", NOD = "Nicken", AGREE = "Zustimmen", SIGH = "Seufzen",
         NO = "Ablehnen", CONFUSED = "Verwirrt schauen" },
     kinds = { greeting = "Grüße", respect = "Respekt", farewell = "Abschiede", kindness = "Lächeln", joke = "Scherze", mockery = "Spott",

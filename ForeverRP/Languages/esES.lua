@@ -1340,7 +1340,7 @@ FRP.addLanguage("es", {
         victory = "Tras el combate", thanks = "Dar las gracias", farewell = "Despedirse", npc = "Saludar" },
     emotes = { WAVE = "Saludar con la mano", BOW = "Hacer una reverencia", SALUTE = "Saludo militar", SMILE = "Sonreír", BLUSH = "Sonrojarse",
         LAUGH = "Reír", GRIN = "Sonreír con picardía", ROLLEYES = "Poner los ojos en blanco", SHRUG = "Encogerse de hombros",
-        THANK = "Dar las gracias", WELCOME = either("Dar la bienvenida", "No hay de qué"), COMFORT = "Consolar", PAT = "Dar una palmadita", DANCE = "Bailar",
+        THANK = "Dar las gracias", YW = "No hay de qué", COMFORT = "Consolar", PAT = "Dar una palmadita", DANCE = "Bailar",
         GLARE = "Fulminar con la mirada", CALM = "Calmar", NOD = "Asentir", AGREE = "Estar de acuerdo", SIGH = "Suspirar", NO = "Negarse",
         CONFUSED = "Quedarse perplejo" },
     kinds = { greeting = "Saludos", respect = "Respeto", farewell = "Despedidas", kindness = "Sonrisas", joke = "Bromas",
