@@ -33,7 +33,7 @@ local ui = {
     BACK = "Voltar",
     IDENTITY = "Identidade",
     GESTURES = "Gestos",
-    STATUS_RP = "No personagem",
+    STATUS_RP = "Dentro do personagem",
     STATUS_OPEN = "Aberto a encontros",
     STATUS_HRP = "Fora do personagem",
     ID_NAME = "Nome usado (vazio: o nome do personagem)",
@@ -96,7 +96,7 @@ local cities = { -- people, "of the city", agreement of the three verbs
 }
 for id, city in pairs(cities) do
     local people, of = capital(city[1]), city[2]
-    tell("city" .. id .. "_honored", people .. " {o|a} " .. city[3] .. " de bom grado.")
+    tell("city" .. id .. "_honored", people .. " {o|a} " .. city[3] .. " de braços abertos.")
     tell("city" .. id .. "_revered", people .. " " .. city[4] .. " {nele|nela}.")
     tell("city" .. id .. "_exalted", people .. " {o|a} " .. city[5] .. " gente de casa.", "{o Amigo|a Amiga} " .. of)
 end
@@ -113,7 +113,7 @@ tell("bloodsail_honored", "Dizem que {ele|ela} jurou lealdade à Vela Sangrenta.
 tell("bootybay_hated", "Na Angra do Butim, ninguém diz o nome {dele|dela} sem cuspir no chão.")
 tell("bootybay_exalted", "Na Angra do Butim, {ele|ela} compra fiado.")
 tell("ravenholdt_honored", "Corre o boato de que {ele|ela} é bem-{vindo|vinda} em Corvoforte.")
-tell("ravenholdt_exalted", "Dizem que Corvoforte não guarda segredos {dele|dela}.", "a Sombra de Corvoforte")
+tell("ravenholdt_exalted", "Dizem que Corvoforte não tem segredos para {ele|ela}.", "a Sombra de Corvoforte")
 tell("thorium_honored", "A Irmandade do Tório aprecia o trabalho {dele|dela}.")
 tell("thorium_exalted", "A Irmandade do Tório {o|a} recebeu em suas fileiras.", "{o Irmão|a Irmã} do Tório")
 tell("hydraxian_revered", "Dizem que os Senhores das Águas Hidraxianos lhe confiam segredos.")
@@ -131,17 +131,17 @@ tell("smith_2", "As lâminas que {ele|ela} forja são reconhecidas de longe.", "
 tell("mining_1", { "As mãos {dele|dela} trazem o pó das minas.", "Muita gente {o|a} vê voltar das galerias com a picareta no ombro." })
 tell("mining_2", "Dizem que {ele|ela} acha um veio de olhos fechados.")
 tell("herbs_1", "{Ele|Ela} conhece as ervas que crescem à beira dos caminhos.")
-tell("herbs_2", "Nenhuma planta guarda segredo para {ele|ela}.")
+tell("herbs_2", "Nenhuma planta tem segredos para {ele|ela}.")
 tell("skinning_1", "{Ele|Ela} sabe esfolar um bicho sem estragar o couro.")
 tell("skinning_2", "Os caçadores de peles falam com respeito da faca {dele|dela}.")
-tell("alchemy_1", "As roupas {dele|dela} cheiram a enxofre e a frascos.")
+tell("alchemy_1", "As roupas {dele|dela} cheiram a enxofre e reagentes.")
 tell("alchemy_2", "Os elixires {dele|dela} valem o peso em ouro.", "{o Alquimista|a Alquimista}")
 tell("enchanting_1", "Os dedos {dele|dela} ainda guardam o brilho das runas.")
 tell("enchanting_2", "Dizem que {ele|ela} consegue prender a magia ao aço.")
 tell("engineering_1", "{Ele|Ela} anda sempre com uma ferramenta na mão e uma ideia na cabeça.")
 tell("engineering_2", "Falam das invenções {dele|dela} até em Geringontzan.")
 tell("leather_1", "As mãos {dele|dela} cheiram a couro curtido.")
-tell("leather_2", "Os couros {dele|dela} não ficam atrás dos das melhores oficinas.")
+tell("leather_2", "Os couros {dele|dela} não devem nada aos das melhores oficinas.")
 tell("tailoring_1", "{Ele|Ela} sabe manejar uma agulha.")
 tell("tailoring_2", "Os tecidos {dele|dela} são procurados até nas cortes.")
 tell("cooking_1", "A comida {dele|dela} é sempre bem-vinda ao pé da fogueira.")
@@ -179,7 +179,7 @@ P.rustre.acts = {
     { "se planta na frente de {cible}", nil, "monte", "corps", weak = true },
     { "diminui o passo ao lado de {cible}", nil, "auberge monte pnj", "corps", weak = true },
     { "dá um tapa no ombro de {cible}", "connu", "monte trophaut", "main contact" },
-    { "toca a testa com dois dedos para {cible}", nil, nil, "main" },
+    { "cumprimenta {cible} levando dois dedos à testa", nil, nil, "main" },
     { "acena para {cible}", nil, nil, "main" },
     { "mede {cible} de cima a baixo", nil, "connu pnj", "yeux", weak = true },
     { "bate no peito em saudação a {cible}", nil, nil, "main" },
@@ -286,7 +286,7 @@ P.rustre.speech = {
 P.rustre.gestures = {
 friend = {
 acts = {
-    { "puxa {cible} num abraço bruto", nil, "monte trophaut", "main contact" }, { "dá um encontrão de ombro em {cible}", nil, "monte trophaut petit", "corps contact", weak = true },
+    { "puxa {cible} para um abraço de quebrar os ossos", nil, "monte trophaut", "main contact" }, { "dá um encontrão de ombro em {cible}", nil, "monte trophaut petit", "corps contact", weak = true },
     { "dá um tapão nas costas de {cible}", nil, "monte trophaut", "main contact" }, { "grunhe de gosto ao ver {cible}", nil, nil, "voix yeux", mute = true },
     { "vai até {cible} de braços abertos", nil, "monte", "corps main" }, { "balança a cabeça ao reconhecer {cible}", nil, nil, "tete yeux", weak = true },
     { "faz sinal para {cible} chegar mais", nil, nil, "main", weak = true }, { "quase esmaga os dedos de {cible} num aperto de mão", nil, "monte", "main contact" },
@@ -302,7 +302,7 @@ speech = {
     { "Anda, conta: em quem andou batendo?" }, { "Senta, que você tá um bagaço.", "auberge", "monte", nil, w = 2 },
     { "Pelo visto, não cresceu nada.", "petit", "moipetit", nil, w = 2 }, { "Cresceu mais ainda, foi?", "grand moipetit", nil, nil, w = 2 },
     { "Os demônios ainda não te comeram?", "demoniste", nil, nil, w = 2 }, { "E essa sua fera, como vai?", "chasseur", nil, nil, w = 2 },
-    { "Devolve minha bolsa que eu te dou um abraço.", "voleur", nil, nil, w = 2 }, { "O clã andou perguntando de você.", "nain moinain", nil, nil, w = 2 },
+    { "Devolve minha bolsa que eu te dou um abraço.", "voleur", nil, nil, w = 2 }, { "O clã andou perguntando por você.", "nain moinain", nil, nil, w = 2 },
     { "Chega aqui, que eu tenho um causo pra te contar." }, { "Fiquei remoendo aquelas suas histórias." }, { "Cansou de bater perna?" }, { "A mesma cara de sempre. Ainda bem." },
     { "Quanta estrada desde a última vez." }, { "Não tinha com quem resmungar." }, { "Tem muito assunto pra botar em dia, hein?" }, { "Eu sabia que você era cabeça-dura demais pra sumir." },
     { "Seu lugar continua guardado." },
@@ -368,7 +368,7 @@ speech = {
     { "Você bateu bonito." }, { "Quando quiser, a gente repete." }, { "Tá doendo tudo. Bom sinal.", nil, "moimort" }, { "Não conta pra ninguém, mas eu quase escorreguei." },
     { "Tá cheirando a chamuscado. Bom trabalho.", "mage", nil, nil, w = 2 }, { "Sem você eu tava [estirado|estirada] no chão.", "soigneur", nil, nil, w = 2 }, { "Você bate que nem árvore caindo.", "guerrier", nil, nil, w = 2 },
     { "Essa sua fera mereceu um osso.", "chasseur", nil, nil, w = 2 }, { "Nem vi a sua lâmina se mexer.", "voleur", nil, nil, w = 2 }, { "O seu demônio fez a parte dele.", "demoniste", nil, nil, w = 2 },
-    { "Até que você se virou bem.", "jeune", nil, nil, w = 2 }, { "O pesado ficou com você, tenho que admitir.", "aguerri", nil, nil, w = 2 }, { "Vai dar martelada pra desamassar isso tudo.", "forge", nil, "metier" },
+    { "Até que você se virou bem.", "jeune", nil, nil, w = 2 }, { "O pesado sobrou para você, tenho que admitir.", "aguerri", nil, nil, w = 2 }, { "Vai dar martelada pra desamassar isso tudo.", "forge", nil, "metier" },
     { "Quem ainda tem todos os dentes?" }, { "Pronto, acabou." }, { "A gente tá uma beleza, hein?" }, { "Já tirei cochilo mais sossegado que isso.", nil, "moimort" },
     { "Você não perdeu a cabeça. Boa." }, { "Certo. Vamos comer?", nil, "moimort" }, { "Pra eles aprenderem." }, { "Tô [moído|moída], mas faria de novo.", nil, "moimort" },
     { "Essa a gente ainda vai contar muito." },
@@ -392,7 +392,7 @@ speech = {
     { "Valeu por montar guarda. O povo dorme melhor.", "garde", nil, nil, w = 4 }, { "Valeu por cuidar dos bichos.", "ecurie", nil, nil, w = 4 }, { "Valeu pela lição.", "maitre", nil, nil, w = 4 },
     { "Valeu. Continua guardando aquilo tudo pra mim.", "banquier", nil, nil, w = 4 }, { "Valeu. Guarda um dos gordos pra mim.", "pecheur", nil, nil, w = 4 },
     { "Isso foi decente. Valeu." }, { "Valeu. Você é legal, mas não vai se achar.", nil, "pnj" }, { "Vou retribuir, dou minha palavra." }, { "Bom... [obrigado|obrigada], é isso." },
-    { "Valeu. Tenho boa memória pra essas coisas." }, { "Você foi direito comigo. Valeu." }, { "Valeu. Um dia é a minha vez." }, { "Valeu. Tirou um peso das minhas costas." },
+    { "Valeu. Tenho boa memória pra essas coisas." }, { "Você foi direito comigo. Valeu." }, { "Valeu. Um dia eu devolvo." }, { "Valeu. Tirou um peso das minhas costas." },
 } },
 farewell = {
 acts = {
@@ -424,8 +424,8 @@ speech = {
 ---------------------------------------------------------------- Dwarves
 V.Dwarf = { accent = "tu",
 manners = {
-    { "e diz com o vozeirão das montanhas", nil, nil, "voix", voiced = true }, { "e troveja", nil, "mysterious", "voix", voiced = true },
-    { "e resmunga dentro da barba", "barbe", "jovial", "voix", voiced = true },
+    { "e diz com o vozeirão das montanhas", nil, nil, "voix", voiced = true }, { "e troveja", nil, "mysterious", "voix", voiced = true, loud = true },
+    { "e resmunga por entre a barba", "barbe", "jovial", "voix", voiced = true },
 },
 speech = {
     greet = {
@@ -468,7 +468,7 @@ speech = {
     thanks = {
         { "Você é gente boa, {guri|guria}. [Obrigado|Obrigada].", nil, "noble mysterious pnj" },
         { "Palavra de [anão|anã]: vou retribuir." }, { "[Anão|Anã] nunca esquece uma dívida. [Obrigado|Obrigada]." }, { "[Obrigado|Obrigada]. Essa fica gravada na pedra." }, { "Pela minha barba, [obrigado|obrigada]!", "barbe", "mysterious" },
-        { "Meus agradecimentos. Isso vale uma caneca cheia.", nil, "aubergiste" }, { "[Obrigado|Obrigada]. A montanha tem memória longa, e eu também." }, { "[Obrigado|Obrigada]. Esse gesto vale o peso em mithril." },
+        { "Meus agradecimentos. Isso vale uma caneca cheia.", nil, "aubergiste" }, { "[Obrigado|Obrigada]. A montanha tem memória longa, e eu também." }, { "[Obrigado|Obrigada]. Um gesto desses vale mais que mithril." },
         { "Pelos antepassados, [obrigado|obrigada]." },
     },
     farewell = {
@@ -482,7 +482,7 @@ speech = {
 ---------------------------------------------------------------- Trolls
 V.Troll = { accent = "tu",
 manners = {
-    { "e diz arrastando as palavras", nil, nil, "voix", voiced = true }, { "e ri baixinho antes de dizer", nil, "noble", "voix", voiced = true },
+    { "e diz arrastando as palavras", nil, nil, "voix", voiced = true }, { "e ri baixinho antes de dizer", nil, "noble", "voix", voiced = true, quiet = true },
     { "e diz num tom cantado", nil, "moihomme", "voix", voiced = true },
 },
 speech = {
@@ -566,12 +566,12 @@ P.noble.acts = {
     { "saúda {cible} do alto da sela", "monte", nil, "corps main", w = 3 },
     { "descalça a luva e oferece a mão a {cible}", "present", "monte", "main contact" },
     { "se apresenta diante de {cible}", "present", "monte", "corps", weak = true },
-    { "devolve em boa forma a continência de {cible}", "garde", nil, "main", w = 3 },
+    { "retribui com todo o aprumo a continência de {cible}", "garde", nil, "main", w = 3 },
     { "espera que {cible} erga os olhos do trabalho", "comptoir", "monte", "yeux", w = 2 },
 }
 P.noble.manners = {
     { "sem pressa", nil, nil, "mine", after = "corps" }, { "com ar solene", nil, "ami", "mine" }, { "com certa reserva", "inconnu", nil, "mine" },
-    { "sustentando o olhar", nil, "pnj", "yeux" }, { "de porte ereto", nil, "monte", "corps" },
+    { "sustentando o olhar", nil, "pnj", "yeux" }, { "de postura ereta", nil, "monte", "corps" },
     { "com um sorriso sereno", "connu", nil, "mine" }, { "sem esconder o contentamento", "ami", nil, "mine", w = 2 },
     { "aconchegando o manto contra o frio", "froid", "moimort", "main froid", w = 2 }, { "enxugando discretamente a fronte", "chaud", "moimort", "chaud main", w = 2 },
     { "disfarçando o cansaço", "soir", nil, "mine" }, { "e fala baixo para não acordar ninguém", "nuit auberge", nil, "voix", w = 2, voiced = true, quiet = true },
@@ -692,7 +692,7 @@ manners = {
 },
 speech = {
     { "Bela luta." }, { "Foi uma honra lutar ao seu lado." }, { "Você está bem?" }, { "Podemos nos orgulhar desta luta." }, { "Agradeço pela sua coragem." },
-    { "Você não vacilou." }, { "Recupere o fôlego. Você merece.", nil, "mort" }, { "Acabou, por ora." }, { "Lembremos dos que caíram." }, { "Um combate duro, vencido com honra." },
+    { "Você não vacilou." }, { "Recupere o fôlego. Você merece.", nil, "mort" }, { "Acabou, por ora." }, { "Lembremos os que caíram." }, { "Um combate duro, vencido com honra." },
     { "Melhor companhia eu não poderia desejar." }, { "Sua perícia é digna de louvor." }, { "A Luz esteve conosco.", "paladin moipaladin", nil, nil, w = 3 },
     { "Eluna sorriu para nós.", "moielfe", nil, nil, w = 2 }, { "Sua cura nos manteve de pé.", "soigneur", nil, nil, w = 2 }, { "Sua lâmina não teve descanso.", "guerrier", nil, nil, w = 2 },
     { "Você se portou com nobreza.", "jeune", nil, nil, w = 2 }, { "Aprendi muito observando você.", "aguerri", nil, nil, w = 2 }, { "Seu companheiro lutou com bravura.", "chasseur", nil, nil, w = 2 },
@@ -703,7 +703,7 @@ thanks = {
 acts = {
     { "agradece a {cible} inclinando a cabeça", nil, nil, "tete" }, { "pousa a mão no coração diante de {cible}", nil, nil, "main", weak = true },
     { "toma gravemente a mão de {cible}", nil, "monte", "main contact mine", weak = true }, { "se curva profundamente diante de {cible}", nil, "monte", "corps", weak = true },
-    { "faz a {cible} uma reverência de gratidão", nil, "monte", "corps" }, { "agradece a {cible} com sincera gratidão", nil, nil, "mine" },
+    { "faz a {cible} uma reverência de gratidão", nil, "monte", "corps" }, { "agradece a {cible} do fundo do coração", nil, "moimort", "mine" },
     { "agradece a {cible} com toda a cortesia", nil, nil, "mine" },
 },
 manners = {
@@ -752,7 +752,7 @@ P.mysterious.acts = {
     { "indica a {cible} uma cadeira vazia", "auberge", "pnj monte", "main chope", w = 2 }, { "empurra um copo na direção de {cible}", "auberge", "pnj monte", "main chope", w = 2 },
     { "atravessa a montaria no caminho de {cible}", "monte", "pnj", "corps", weak = true, w = 2 }, { "deixa que {cible} fale primeiro", "comptoir", nil, "voix", mute = true, w = 2 },
     { "faz a {cible} um sinal quase imperceptível", "garde", nil, "main", w = 2 }, { "baixa o capuz diante de {cible}", "present", nil, "main mine" },
-    { "resolve se dirigir a {cible}", "present", nil, "voix", weak = true },
+    { "por fim dirige a palavra a {cible}", "present", nil, "voix", weak = true },
 }
 P.mysterious.manners = {
     { "sem dizer palavra", nil, nil, "voix", mute = true }, { "sem deixar transparecer nada", nil, nil, "mine" }, { "com um sorriso indecifrável", nil, nil, "mine" },
@@ -781,7 +781,7 @@ P.mysterious.speech = {
     { "O arcano deixa marcas em quem o toca.", "mage", nil, nil, w = 3 }, { "Sua sombra tem uma sombra própria.", "demoniste", nil, nil, w = 3 },
     { "Somos do mesmo ofício, creio eu.", "voleur inconnu", nil, nil, w = 2 }, { "Sua fera me notou.", "chasseur", nil, nil, w = 3 },
     { "Vi um grande pássaro ontem à noite. Era você?", "druide", "monte", nil, w = 3 }, { "A Luz vê muito. Não tudo.", "paladin", "moipaladin", nil, w = 2 },
-    { "Cure, mas lembre-se do que viu.", "soigneur connu", nil, nil, w = 2 }, { "Cedo demais para carregar um olhar desses.", "jeune", nil, nil, w = 2 },
+    { "Cure, mas lembre-se do que viu.", "soigneur connu", nil, nil, w = 2 }, { "Um olhar desses, tão cedo na vida.", "jeune", nil, nil, w = 2 },
     { "Você sabe coisas que não diz.", "aguerri", nil, nil, w = 2 }, { "Entre os nossos, podemos falar. Um pouco.", "guilde", nil, nil, w = 2 },
     { "Você ouve de tudo. O que ouviu?", "aubergiste", nil, nil, w = 4 }, { "Uma boa lâmina não conta histórias. As suas são boas?", "forgeron", nil, nil, w = 4 },
     { "Tem alguma coisa que você não deixa à mostra?", "marchand", nil, nil, w = 4 }, { "Quem passou por aqui esta noite?", "garde nuit", nil, nil, w = 4 },
@@ -815,10 +815,10 @@ manners = {
     { "com algo próximo de ternura", nil, nil, "mine" }, { "sem parecer [surpreso|surpresa]", nil, nil, "mine yeux" }, { "baixando o capuz", nil, nil, "main" }, { "olhando em volta", nil, nil, "yeux" },
 },
 speech = {
-    { "Eu sabia que você voltaria." }, { "Aí está você. Acabou a espera." }, { "Muita coisa se moveu desde a última conversa." }, { "Sentiram sua falta. Não repita isso." },
+    { "Eu sabia que você voltaria." }, { "Aí está você. Acabou a espera." }, { "Muita coisa mudou desde a última conversa." }, { "Sentiram sua falta. Não repita isso." },
     { "Guardei uma coisa para você ouvir." }, { "Seu silêncio começava a me inquietar." }, { "A estrada devolve o que toma emprestado." }, { "Ainda entre os vivos. Ótimo.", nil, "mort" },
-    { "Certos rostos não se esquecem." }, { "Sente-se perto. Tenho novidades.", "auberge", "monte", nil, w = 2 }, { "Temos fios a atar, você e eu." },
-    { "Perguntei de você às sombras. Foram vagas." }, { "Menos olhos sobre nós do que da última vez. Bom." }, { "Você tem ar de quem traz histórias." }, { "Nunca duvidei. Quase nunca." },
+    { "Certos rostos não se esquecem." }, { "Sente-se perto. Tenho novidades.", "auberge", "monte", nil, w = 2 }, { "Temos assuntos pendentes, você e eu." },
+    { "Perguntei por você às sombras. Foram vagas." }, { "Menos olhos sobre nós do que da última vez. Bom." }, { "Você tem ar de quem traz histórias." }, { "Nunca duvidei. Quase nunca." },
     { "Sua fera me reconheceu antes de você.", "chasseur", nil, nil, w = 2 }, { "Suas cartas seguem escondidas, espero.", "voleur", nil, nil, w = 2 }, { "Seus demônios ainda não vieram cobrar.", "demoniste", nil, nil, w = 2 },
     { "O clã fala de você, aos sussurros.", "nain moinain", nil, nil, w = 2 }, { "{Um amigo|Uma amiga} vale mais que cem informantes." },
 } },
@@ -826,8 +826,8 @@ toast = {
 acts = {
     { "ergue o copo para {cible} sem desviar os olhos", nil, nil, "main chope yeux" }, { "encosta a borda da taça na de {cible}", nil, "monte", "main chope" },
     { "gira a taça uma vez antes de levantá-la para {cible}", nil, nil, "main chope" }, { "faz uma taça cheia deslizar até {cible}", "auberge", "monte", "main chope", w = 2 },
-    { "inclina o cantil na direção de {cible}", nil, "auberge", "main chope" }, { "bebe em silêncio a {cible}", nil, nil, "main chope voix", mute = true },
-    { "levanta o copo um dedo na direção de {cible}", nil, nil, "main chope" },
+    { "inclina o cantil na direção de {cible}", nil, "auberge", "main chope" }, { "bebe em silêncio à saúde de {cible}", nil, nil, "main chope voix", mute = true },
+    { "ergue de leve o copo na direção de {cible}", nil, nil, "main chope" },
 },
 manners = {
     { "com um meio sorriso", nil, nil, "mine" }, { "sem {o|a} perder de vista", nil, nil, "yeux" }, { "com uma olhada para a porta", "auberge", nil, "yeux" }, { "sem pressa", nil, nil, "corps mine" },
@@ -853,7 +853,7 @@ speech = {
     { "Ainda não nos viram." }, { "Ataque quando eu me mover." }, { "Em silêncio. Depois, tudo de uma vez." }, { "Desconfie do que cair fácil demais." }, { "Já vi como isso termina. Quase tudo." },
     { "Fique onde eu possa encontrar você." }, { "Que venham até nós." }, { "Um de nós sabe o que fazer. Fique perto." }, { "O medo é útil. Guarde um pouco." }, { "Sem heroísmos. Só resultados." },
     { "Respire. Espere. Agora.", nil, "moimort" }, { "A sorte deles acabou." }, { "Vigie a esquerda. A direita é minha." }, { "Você traz o fogo, eu trago a surpresa.", "mage", nil, nil, w = 2 },
-    { "Mantenha meu fôlego, e talvez ganhe meus segredos.", "soigneur", nil, nil, w = 2 }, { "Faça barulho. Prefiro que olhem para você.", "guerrier", nil, nil, w = 2 }, { "Você sabe onde enfiar a lâmina.", "voleur", nil, nil, w = 2 },
+    { "Mantenha meu fôlego, e talvez ganhe meus segredos.", "soigneur", nil, nil, w = 2 }, { "Faça barulho. Prefiro que olhem para você.", "guerrier", nil, nil, w = 2 }, { "Você sabe onde ferir.", "voleur", nil, nil, w = 2 },
     { "Mande sua fera pelas costas deles.", "chasseur", nil, nil, w = 2 }, { "Faça como eu, e nada além.", "jeune", nil, nil, w = 2 }, { "Vá na frente. Eu vejo o que lhe escapar.", "aguerri", nil, nil, w = 2 },
     { "Ouça o que ouvir, não volte atrás." },
 } },
@@ -869,7 +869,7 @@ manners = {
 },
 speech = {
     { "Está feito." }, { "Nenhuma testemunha além de nós." }, { "Como eu previ. Quase." }, { "Você esconde bem os seus talentos." }, { "Não nos demoremos." },
-    { "Isso podia ter acabado de outro jeito." }, { "Você não viu nada de estranho? Ótimo." }, { "Eles não contarão histórias." }, { "A sorte olhou para o nosso lado." }, { "Vou me lembrar de como você luta." },
+    { "Isso podia ter acabado de outro jeito." }, { "Você não viu nada de estranho? Ótimo." }, { "Esses não vão contar história." }, { "A sorte esteve do nosso lado." }, { "Vou me lembrar de como você luta." },
     { "Agora, silêncio. Foi bem merecido." }, { "Formamos uma boa dupla." }, { "Algo me diz que foi só o começo." }, { "Olhe as sombras antes de descansar." }, { "Você não fugiu. Anotei." },
     { "Com as suas artes não se brinca.", "mage", nil, nil, w = 2 }, { "Você manteve a morte longe de nós.", "soigneur", nil, nil, w = 2 }, { "Seu demônio gostou disso até demais.", "demoniste", nil, nil, w = 2 },
     { "Mais do que eu esperava de alguém tão jovem.", "jeune", nil, nil, w = 2 }, { "Agora entendo por que falam de você.", "aguerri", nil, nil, w = 2 },
@@ -878,8 +878,8 @@ thanks = {
 acts = {
     { "inclina a cabeça para {cible}", nil, nil, "tete", weak = true }, { "murmura um agradecimento a {cible}", nil, nil, "voix", mute = true },
     { "pousa a mão no peito diante de {cible}", nil, nil, "main", weak = true }, { "sustenta o olhar de {cible}", nil, nil, "yeux", weak = true },
-    { "agradece a {cible} com um lento aceno", nil, nil, "tete" }, { "toca o capuz para {cible} em agradecimento", nil, nil, "main" },
-    { "agradece a {cible} num fio de voz", nil, nil, "voix mine", mute = true }, { "aperta a mão de {cible} em muda gratidão", nil, "monte", "main contact" },
+    { "agradece a {cible} com um lento aceno", nil, nil, "tete" }, { "toca a borda do capuz em agradecimento a {cible}", nil, nil, "main" },
+    { "agradece a {cible} num fio de voz", nil, nil, "voix mine", mute = true }, { "aperta a mão de {cible} com gratidão", nil, "monte", "main contact" },
 },
 manners = {
     { "com rara franqueza", nil, nil, "mine" }, { "com um meio sorriso", nil, nil, "mine" }, { "e diz depois de uma longa pausa", nil, nil, "voix", voiced = true }, { "de modo que ninguém mais veja", nil, nil, "corps" },
@@ -896,16 +896,16 @@ farewell = {
 acts = {
     { "se esgueira para longe com um último olhar a {cible}", nil, "monte", "corps yeux depart", mute = true }, { "puxa o capuz e faz um aceno a {cible}", nil, nil, "main tete" },
     { "recua um passo com uma leve mesura a {cible}", nil, "monte", "corps", weak = true }, { "ergue dois dedos para {cible} em despedida", nil, nil, "main" },
-    { "inclina a cabeça em sinal de adeus a {cible}", nil, nil, "tete" }, { "se despede de {cible} com um único olhar", nil, nil, "yeux" },
+    { "inclina a cabeça em sinal de adeus a {cible}", nil, nil, "tete" }, { "se despede de {cible} com um único olhar", nil, nil, "yeux", mute = true },
     { "deixa uma moeda na mesa e faz um aceno a {cible}", "auberge", "pnj monte", "main", w = 2 }, { "faz um sinal a {cible} e some com a montaria no crepúsculo", "monte soir", nil, "corps main depart", mute = true, w = 2 },
     { "murmura palavras de despedida a {cible}", nil, nil, "voix", mute = true }, { "ergue a mão para {cible} e recua", nil, "monte", "main corps" },
 },
 manners = {
-    { "sem olhar para trás", nil, nil, "yeux", mute = true, after = "depart" }, { "sem deixar transparecer nada", nil, nil, "mine" }, { "tão em silêncio quanto chegou", nil, nil, "corps" }, { "com uma última olhada em volta", nil, nil, "yeux" },
+    { "sem olhar para trás", nil, nil, "yeux", mute = true, after = "depart" }, { "sem deixar transparecer nada", nil, nil, "mine" }, { "tão em silêncio quanto chegou", nil, nil, "corps", mute = true }, { "com uma última olhada em volta", nil, nil, "yeux" },
 },
 speech = {
     { "Ainda nos veremos." }, { "Até a estrada cruzar a nossa outra vez." }, { "Eu nunca estive aqui. Adeus." }, { "Cuidado com as costas. Adeus." }, { "Vá sem que vejam você." },
-    { "Adeus. Ouvirei falar de você." }, { "Até a próxima. Sempre há uma próxima." }, { "Que seus segredos se conservem." }, { "Cuidado com quem você confia. Adeus." }, { "Preciso ir. Não pergunte para onde." },
+    { "Adeus. Ouvirei falar de você." }, { "Até a próxima. Sempre há uma próxima." }, { "Que seus segredos continuem guardados." }, { "Cuidado com quem você confia. Adeus." }, { "Preciso ir. Não pergunte para onde." },
     { "Durma um sono leve. Adeus.", "nuit", "pnj mort" }, { "A noite me chama a outro lugar. Adeus.", "soir" }, { "Não fique {sozinho|sozinha} por aqui. Adeus.", "sombre", "pnj", nil, w = 3 },
     { "Adeus. A neve há de cobrir meus rastros.", "froid dehors", nil, "froid", w = 2 }, { "Que sua forja guarde seus segredos. Adeus.", "forgeron", nil, nil, w = 3 },
     { "Se perguntarem, você não me viu. Adeus.", "pnj" }, { "Boa vigília. Adeus.", "garde", nil, nil, w = 3 },
@@ -922,12 +922,12 @@ P.jovial.acts = {
     { "recebe {cible} de braços escancarados", "connu", "monte", "main" }, { "envolve {cible} num abraço apertado", "ami", "monte trophaut", "main contact", w = 2 }, { "assobia para chamar a atenção de {cible}", nil, "pnj", "voix mine" },
     { "dá uma piscadela para {cible}", nil, nil, "yeux" }, { "oferece a {cible} o melhor dos seus sorrisos", nil, nil, "mine" }, { "vai dando pulinhos ao encontro de {cible}", nil, "monte comptoir moitauren moimort moiorc", "corps", weak = true },
     { "levanta a caneca nas alturas para {cible}", "auberge", "pnj", "main chope", w = 2 }, { "chega para o canto do banco e abre lugar a {cible}", "auberge", "pnj monte", "corps chope", w = 2 },
-    { "faz a montaria dar uma volta em torno de {cible}", "monte dehors", "pnj", "corps", w = 3 }, { "agarra a mão de {cible} e sacode sem parar", "present", "monte", "main contact" }, { "estende a mão cheia de animação a {cible}", "present", "monte", "main mine" },
+    { "faz a montaria dar uma volta em torno de {cible}", "monte dehors", "pnj", "corps", w = 3 }, { "agarra a mão de {cible} e sacode sem parar", "present", "monte", "main contact" }, { "estende a mão a {cible} [todo animado|toda animada]", "present", "monte", "main mine" },
     { "tamborila uma musiquinha no balcão de {cible}", "comptoir", "monte", "main", w = 2 }, { "bate uma continência de brincadeira para {cible}", "garde", "monte", "main corps", w = 3 },
 }
 P.jovial.manners = {
     { "com um sorrisão", nil, nil, "mine" }, { "rindo", nil, nil, "voix mine" }, { "cantarolando", nil, nil, "voix", mute = true }, { "sem conseguir parar [quieto|quieta]", nil, "monte auberge moitauren moimort", "corps mine" },
-    { "quase tropeçando nos próprios pés", nil, "monte auberge moitauren", "corps" }, { "e solta a voz", nil, "moitauren moimort", "voix", voiced = true }, { "e exclama", nil, "moitauren moimort", "voix", voiced = true, loud = true },
+    { "quase tropeçando nos próprios pés", nil, "monte auberge moitauren", "corps" }, { "e anuncia bem alto", nil, "moitauren moimort", "voix", voiced = true, loud = true }, { "e exclama", nil, "moitauren moimort", "voix", voiced = true, loud = true },
     { "se espreguiçando feito gato", "matin", "monte moimort moinain moiorc moitauren", "main corps", w = 2 }, { "e sussurra alto demais", "nuit auberge", nil, "voix", w = 2, voiced = true },
     { "soprando os dedos gelados", "froid", "moimort", "main froid voix", w = 2 }, { "se abanando com a mão", "chaud", "moimort", "main chaud", w = 2 }, { "derramando um tantinho de cerveja", "auberge", nil, "chope main", w = 2 },
     { "abrindo caminho aos cotovelos na multidão", "ville", "monte comptoir", "corps main" }, { "limpando as mãos cheias de fuligem", "forge", nil, "main metier", w = 2 }, { "de picareta ainda no ombro", "mine dehors", nil, "metier main" },
@@ -951,7 +951,7 @@ P.jovial.speech = {
     { "Pode me tentar, que hoje estou de bom humor!", "marchand", "mysterious", w = 4 }, { "Descansar, soldado!", "garde", "mysterious", w = 4 }, { "Tudo sossegado? Esplêndido!", "garde", "mysterious", w = 3 }, { "Que belezuras você tem aí!", "ecurie", "mysterious", w = 4 },
     { "Voltei! [Seu|Sua] pior aprendiz!", "maitre", "mysterious", w = 4 }, { "E aí, estão mordendo?", "pecheur", nil, nil, w = 4 }, { "Vim ver se minhas moedas tiveram filhotes!", "banquier", "mysterious", w = 4 },
     { "Belo dia para um dedo de prosa, não?", "pnj jour" }, { "Minha manhã já melhorou!", "pnj bienvu matin", "mysterious", w = 2 }, { "Sempre firme no seu posto!", "pnj", "mysterious" },
-    { "Ah, justo quem eu queria ver!", nil, "pnj mysterious" }, { "Que alegria ver gente!", nil, "pnj mysterious" }, { "Esse sorriso pega?", nil, "pnj" }, { "Adivinhe quem está de ótimo humor!", nil, "pnj mysterious" },
+    { "Ah, justo quem eu queria ver!", "connu", "pnj mysterious" }, { "Que alegria ver gente!", nil, "pnj mysterious" }, { "Esse sorriso pega?", nil, "pnj" }, { "Adivinhe quem está de ótimo humor!", nil, "pnj mysterious" },
     { "Pode chegar, eu só mordo pão!", nil, "pnj mysterious" }, { "Soube da última? Nem eu!", nil, "pnj mysterious" }, { "Aposto que você ia mesmo dizer oi!", nil, "pnj mysterious" }, { "Ora, é a minha estrela da sorte em pessoa!", nil, "pnj mysterious" },
     { "E então, como vai a grande aventura?", "connu" }, { "Eu reconheceria você no meio de mil!", "connu", "mysterious" }, { "Preciso dos seus talentos, e de um pouco de paciência!", "pnj", "mysterious" }, { "Tem cinco minutos? Digamos dez!", "pnj", "mysterious" },
     { "É aqui que se encontra a gente simpática?", "pnj" }, { "Voltei, e não tem para onde fugir!", "pnj bienvu", "mysterious" }, { "Nem se mexa, você está {perfeito|perfeita} aí!", "pnj", "mysterious" },
@@ -1084,7 +1084,7 @@ manners = {
 },
 speech = {
     greet = {
-        { "Alô, aí em cima!", "grand", "noble mysterious" }, { "Saudações! Tudo em perfeito funcionamento.", nil, "mysterious" }, { "Esplêndido, uma cobaia! Brincadeirinha.", nil, "noble mysterious pnj" }, { "Ora, não é uma feliz coincidência?" },
+        { "Alô, aí em cima!", "grand", "noble mysterious" }, { "Saudações! Tudo em perfeito funcionamento?", nil, "mysterious" }, { "Esplêndido, uma cobaia! Brincadeirinha.", nil, "noble mysterious pnj" }, { "Ora, não é uma feliz coincidência?" },
         { "Pelos meus cálculos, é hora de dizer olá." }, { "Não ligue para a fumaça, costuma ser inofensiva.", nil, "noble mysterious" }, { "Ah! Justo a variável que faltava.", nil, "mysterious" },
         { "Cuidado com os fios aí.", "rustre" }, { "Já tenho uma teoria a seu respeito." }, { "Tem um momento, e quem sabe uma engrenagem sobrando?" },
     },
@@ -1118,7 +1118,7 @@ speech = {
 V.NightElf = { accent = "formal",
 manners = {
     { "e diz com voz melodiosa", nil, "rustre", "voix", voiced = true }, { "e diz como quem recita um antigo poema", nil, "rustre jovial", "voix", voiced = true },
-    { "e diz suavemente", nil, nil, "voix", voiced = true },
+    { "e diz suavemente", nil, nil, "voix", voiced = true, quiet = true },
 },
 speech = {
     greet = {
@@ -1138,7 +1138,7 @@ speech = {
         { "A Eluna." }, { "A Teldrassil e a todos os seus ramos." }, { "Aos longos anos, e a quem os partilha." }, { "Que as estrelas velem por este brinde." }, { "Aos lugares selvagens." }, { "Aos que dormem no Sonho." },
     },
     battle = {
-        { "Que Eluna guie nossas flechas." }, { "Por Teldrassil!", nil, "mysterious" }, { "Os ermos não perdoarão essa gente." }, { "Agora, em silêncio, como o cair da noite." }, { "Que Eluna ilumine nosso caminho." }, { "Já esperamos passar coisa pior." },
+        { "Que Eluna guie nossas flechas." }, { "Por Teldrassil!", nil, "mysterious" }, { "Os ermos não perdoarão essa gente." }, { "Agora, em silêncio, como o cair da noite." }, { "Que Eluna ilumine nosso caminho." }, { "Já sobrevivemos a coisa pior." },
     },
     victory = {
         { "Eluna estava olhando." }, { "O equilíbrio foi restaurado." }, { "A noite protege os seus." }, { "Que a floresta retome este lugar." }, { "Mais uma história para os longos anos." }, { "As estrelas viram." },
@@ -1154,7 +1154,7 @@ speech = {
 
 V.Human = {
 manners = {
-    { "e diz em voz clara", nil, "mysterious", "voix", voiced = true }, { "e diz com sotaque da roça", "rustre", nil, "voix", voiced = true },
+    { "e diz em voz clara", nil, "mysterious", "voix", voiced = true }, { "e diz sem firulas", "rustre", nil, "voix", voiced = true },
     { "e diz calorosamente", nil, "mysterious", "voix", voiced = true },
 },
 speech = {
@@ -1231,7 +1231,7 @@ speech = {
         { "Eu sou {moi}." }, { "Chamam-me {moi}, da prole da Mãe Terra." }, { "{moi}, do povo tauren." }, { "Minha mãe me chamou de {moi}." }, { "{moi}. Que este encontro seja bom." },
     },
     friend = {
-        { "A Mãe Terra trouxe você de volta." }, { "Meu coração se alegra." }, { "Sente comigo. Temos estações de assunto." }, { "Perguntei de você ao vento." }, { "Velhos amigos são como velhas árvores." }, { "Você está bem. Isso é bom." },
+        { "A Mãe Terra trouxe você de volta." }, { "Meu coração se alegra." }, { "Sente comigo. Temos muitas estações de conversa pela frente." }, { "Perguntei por você ao vento." }, { "Velhos amigos são como velhas árvores." }, { "Você está bem. Isso é bom." },
     },
     toast = {
         { "À Mãe Terra." }, { "A Mulgore e suas planícies verdes." }, { "Aos ancestrais, que caminharam antes de nós." }, { "Ao equilíbrio de todas as coisas." }, { "Que sua caçada seja farta." }, { "Ao Penhasco do Trovão." },
@@ -1256,14 +1256,14 @@ manners = {
 },
 speech = {
     greet = {
-        { "Que a Dama Sombria vele por você." }, { "Ah. Gente viva.", nil, "mort" }, { "Sim? O que foi?", nil, "noble jovial" }, { "Você parece... {fresco|fresca}.", nil, "mort noble" }, { "Eu sorriria, mas as coisas caem." },
-        { "Não repare no cheiro. Eu não reparo." }, { "Que ótimo. Companhia." }, { "Ainda respirando, pelo que vejo.", "inconnu", "mort" }, { "Mais um dia. Como se arrasta.", "jour" }, { "A cova era um tédio. Você pode ser melhor.", nil, "noble" },
+        { "Que a Dama Sombria vele por você." }, { "Ah. Gente viva.", nil, "mort" }, { "Sim? O que foi?", nil, "noble jovial" }, { "Eu sorriria, mas as coisas caem." },
+        { "Não repare no cheiro. Eu não reparo." }, { "Que ótimo. Companhia." }, { "Ainda respirando, pelo que vejo.", "inconnu", "mort" }, { "Mais um dia. E como ele se arrasta.", "jour" }, { "A cova era um tédio. Você pode ser melhor.", nil, "noble" },
     },
     present = {
         { "Sou {moi}. Fui, e continuo sendo." }, { "{moi}, dos Renegados." }, { "{moi}. É o que resta de mim." }, { "Me enterraram como {moi}. Fiquei com o nome." }, { "Sou {moi}. Não encare." },
     },
     friend = {
-        { "Ainda não morreu? Que persistência.", nil, "mort" }, { "Achei que os vermes já tinham ficado com você." }, { "Algo se mexe em mim. Alegria, acho." }, { "Você voltou. Poucos voltam. Eu voltei." }, { "Aí está você. Já começava a estranhar." }, { "Guardei seu lugar. Só mofou um pouco." },
+        { "Ainda não morreu? Que persistência.", nil, "mort" }, { "Achei que os vermes já tivessem levado você." }, { "Algo se mexe em mim. Alegria, acho." }, { "Você voltou. Poucos voltam. Eu voltei." }, { "Aí está você. Já começava a estranhar." }, { "Guardei seu lugar. Só mofou um pouco." },
     },
     toast = {
         { "À Dama Sombria." }, { "Aos Renegados." }, { "À sua saúde. A minha não tem mais conserto." }, { "À cova. Ela que espere." }, { "Beba. Em mim passa direto." }, { "Aos que não se levantaram outra vez.", nil, "jovial" },
@@ -1296,7 +1296,7 @@ speech = {
         { "Sou {moi}, do povo celonato." }, { "{moi}. O vento conhece o nome." }, { "Chamam-me {moi}, e nasci acima das nuvens." }, { "{moi}, da Ilha de Zefras." }, { "Sou {moi}. Desci para ver o mundo." },
     },
     friend = {
-        { "Aí está você, até que enfim." }, { "Os ventos sempre trazem de volta quem esperamos." }, { "Entre os nossos, falávamos da sua volta." }, { "Guardei muitas perguntas para você." },
+        { "Aí está você, até que enfim." }, { "Os ventos sempre trazem de volta quem esperamos." }, { "Entre os meus, falávamos da sua volta." }, { "Guardei muitas perguntas para você." },
         { "Pedi notícias ao vento. Ele trouxe boas." }, { "As nuvens se separam e tornam a se encontrar." },
     },
     toast = {
@@ -1321,12 +1321,12 @@ speech = {
 
 FRP.addLanguage("pt", {
     ui = ui,
-    tones = { noble = "Nobre", rustre = "Rude", mysterious = "Misterioso", jovial = "Jovial" },
+    tones = { noble = "Nobre", rustre = "Rústico", mysterious = "Misterioso", jovial = "Jovial" },
     gestures = { present = "Apresentar-se", greet = "Cumprimentar", friend = "Reencontro", toast = "Brindar", battle = "Antes da luta",
         victory = "Depois da luta", thanks = "Agradecer", farewell = "Despedir-se", npc = "Cumprimentar" },
     emotes = { WAVE = "Acenar", BOW = "Fazer reverência", SALUTE = "Prestar continência", SMILE = "Sorrir", BLUSH = "Corar", LAUGH = "Rir",
-        GRIN = "Sorriso maroto", ROLLEYES = "Revirar os olhos", SHRUG = "Dar de ombros", THANK = "Agradecer", WELCOME = "De nada",
-        COMFORT = "Consolar", PAT = "Dar tapinha", DANCE = "Dançar", GLARE = "Encarar", CALM = "Acalmar", NOD = "Assentir",
+        GRIN = "Dar um sorriso maroto", ROLLEYES = "Revirar os olhos", SHRUG = "Dar de ombros", THANK = "Agradecer", WELCOME = "De nada",
+        COMFORT = "Consolar", PAT = "Dar um tapinha", DANCE = "Dançar", GLARE = "Encarar", CALM = "Acalmar", NOD = "Assentir",
         AGREE = "Concordar", SIGH = "Suspirar", NO = "Recusar", CONFUSED = "Ficar confuso" },
     kinds = { greeting = "Cumprimentos", respect = "Respeito", farewell = "Despedidas", kindness = "Sorrisos", joke = "Brincadeiras",
         mockery = "Zombarias", praise = "Elogios", thanks = "Agradecimentos", affection = "Afeto", distress = "Aflição",
