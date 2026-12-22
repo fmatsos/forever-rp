@@ -54,6 +54,8 @@ local flags = {}
 for flag in FRP.SITUATION_FLAGS:gmatch("%S+") do flags[flag] = true end
 local vars = { cible = "Aldric", salutation = "Bonsoir", moi = "Borin" }
 local french = LANG == "fr"
+local NEVER_TOGETHER = { { "nuit", "soir" }, { "nuit", "jour" }, { "nuit", "matin" }, { "soir", "jour" }, { "soir", "matin" }, { "jour", "matin" },
+    { "chaud", "froid" }, { "chaud", "nuit" }, { "chaud", "auberge" }, { "froid", "auberge" }, { "dehors", "auberge" }, { "ville", "auberge" }, { "petit", "grand" }, { "homme", "femme" } }
 local sources = {}
 for tone, source in pairs(FRP.PIECES[LANG]) do
     sources[tone] = source
@@ -74,6 +76,11 @@ for cell, source in pairs(sources) do
                 for _, flag in ipairs(list) do assert(flags[flag], "unknown flag " .. flag .. " in " .. where) end
             end
             for _, need in ipairs(piece.needs) do for _, no in ipairs(piece.no) do assert(need ~= no, "never fits: " .. where) end end
+            local function has(list, flag) for _, f in ipairs(list) do if f == flag then return true end end end
+            for _, pair in ipairs(NEVER_TOGETHER) do
+                assert(not (has(piece.needs, pair[1]) and has(piece.needs, pair[2])), "never fits: " .. where)
+            end
+            assert(not (has(piece.no, "petit") and has(piece.no, "grand")) or has(piece.needs, "pnj"), "never fits a player: " .. where)
             -- No comma in an act: "..., half serious" and "et lâche : ..." would read as one description.
             if kind == "acts" then
                 assert(not text:find(",") and (text:find("{cible", 1, true) or LANG == "ru") and not text:find("^%u"), where)
@@ -177,6 +184,12 @@ for _ = 1, 4000 do
 end
 playerSex, playerRace, resting, mounted, zoneName, gameHour = 2, "Dwarf", false, false, "Loch Modan", 14
 
+
+if LANG == "ru" then -- the preposition grows before two consonants
+    local finish = FRP.grammar().finish
+    assert(finish("чокается с стражником") == "чокается со стражником" and finish("чокается с Стефаном") == "чокается со Стефаном")
+    assert(finish("чокается с Семеном") == "чокается с Семеном" and finish("чокается с Борином") == "чокается с Борином")
+end
 
 -- A name in quotes, at the end, between other letters.
 for _, text in ipairs({ "x Borin.", "« Borin »", "Borin, x" }) do assert(text) end

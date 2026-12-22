@@ -80,8 +80,8 @@ speech = {
 victory = {
 acts = {
     { "donne une bourrade à {cible}", nil, "monte", "corps contact" }, { "s'essuie le front et regarde {cible}", nil, nil, "main yeux", weak = true },
-    { "reprend son souffle à côté de {cible}", nil, nil, "corps", weak = true }, { "brandit un poing victorieux vers {cible}", nil, nil, "main" },
-    { "compte ses bleus devant {cible}", nil, nil, "mine", weak = true }, { "range son arme et hoche la tête vers {cible}", nil, nil, "main tete" },
+    { "reprend son souffle à côté de {cible}", nil, "moimort", "corps", weak = true }, { "brandit un poing victorieux vers {cible}", nil, nil, "main" },
+    { "fait craquer ses épaules devant {cible}", nil, nil, "corps", weak = true }, { "range son arme et hoche la tête vers {cible}", nil, nil, "main tete" },
     { "tape dans la main de {cible}", nil, "monte", "main contact" }, { "adresse un sourire fatigué à {cible}", nil, nil, "mine" },
 },
 manners = {
@@ -215,7 +215,7 @@ acts = {
     { "tend la main à {cible}", nil, "monte", "main contact", weak = true },
 },
 manners = {
-    { "en reprenant son souffle", nil, nil, "voix" }, { "avec respect", nil, nil, "mine" }, { "sans triompher", nil, nil, "mine" }, { "en s'essuyant le front", nil, nil, "main" },
+    { "en reprenant son souffle", nil, "moimort", "voix" }, { "avec respect", nil, nil, "mine" }, { "sans triompher", nil, nil, "mine" }, { "en s'essuyant le front", nil, nil, "main" },
 },
 speech = {
     { "Bien combattu." }, { "Ce fut un honneur de lutter à vos côtés." }, { "Nous pouvons être fiers." }, { "Votre courage a fait la différence." }, { "Reposez-vous, vous l'avez mérité." },
@@ -283,7 +283,7 @@ manners = {
 },
 speech = {
     { "Je savais que nos chemins se recroiseraient." }, { "Vous êtes en retard. Ou moi en avance." }, { "J'ai suivi vos traces quelque temps." }, { "On vous disait {perdu|perdue}. On se trompait." }, { "J'ai gardé ce que vous savez." },
-    { "Vous n'avez posé de questions à personne. J'aime cela." }, { "Personne ne vous a {suivi|suivie} ?" }, { "Avec vous, même le silence est agréable." }, { "J'avais rêvé de cette rencontre." }, { "Il s'est passé des choses, en votre absence." },
+    { "Vous ne posez pas de questions. J'aime cela." }, { "Personne ne vous a {suivi|suivie} ?" }, { "Avec vous, même le silence est agréable." }, { "J'avais rêvé de cette rencontre." }, { "Il s'est passé des choses, en votre absence." },
     { "Je ne vous ai pas {entendu|entendue} venir. Bravo.", "voleur", nil, nil, w = 2 }, { "Votre magie vous annonce de loin.", "mage", nil, nil, w = 2 }, { "Cette fois, vous avez gardé votre vrai visage.", "druide", nil, nil, w = 2 },
     { "Votre bête se souvient de moi.", "chasseur", nil, nil, w = 2 }, { "La nuit vous va bien.", "nuit" }, { "J'ai demandé la table du fond.", "auberge", nil, nil, w = 2 },
     { "J'ai compté les jours. Sans le vouloir." }, { "Vous n'avez pas été suivi{|e}. J'ai regardé." }, { "Les cartes ne mentaient pas." }, { "Il reste peu de gens à qui je tourne le dos." },
@@ -312,11 +312,11 @@ speech = {
 battle = {
 acts = {
     { "se fond dans l'ombre près de {cible}", nil, "monte", "corps", mute = true }, { "fait signe à {cible} de se taire", nil, nil, "main" }, { "tend l'oreille et retient {cible} d'un geste", nil, nil, "main" },
-    { "ferme les yeux un instant puis les rouvre sur {cible}", nil, nil, "yeux", weak = true }, { "échange un regard avec {cible} avant l'assaut", nil, nil, "yeux" }, { "trace un signe dans l'air devant {cible}", nil, nil, "main" },
+    { "rouvre lentement les yeux sur {cible}", nil, nil, "yeux", weak = true }, { "échange un regard avec {cible} avant l'assaut", nil, nil, "yeux" }, { "trace un signe dans l'air devant {cible}", nil, nil, "main" },
     { "glisse un dernier conseil à l'oreille de {cible}", nil, "monte trophaut", "voix corps contact", mute = true }, { "montre à {cible} par où passer", nil, nil, "main" },
 },
 manners = {
-    { "sans un bruit", nil, nil, "voix", mute = true }, { "sans respirer", nil, nil, "voix", mute = true }, { "avec un calme inquiétant", nil, nil, "mine" }, { "en effleurant son arme", nil, nil, "main" },
+    { "sans un bruit", nil, nil, "voix", mute = true }, { "en retenant son souffle", nil, "moimort", "voix", mute = true }, { "avec un calme inquiétant", nil, nil, "mine" }, { "en effleurant son arme", nil, nil, "main" },
 },
 speech = {
     { "Ils sont proches." }, { "Attendez mon signal." }, { "Ils ne savent pas encore que nous sommes là." }, { "J'ai vu comment cela finit. Avancez." }, { "Laissez-les venir." }, { "La peur est déjà dans leur camp." },
@@ -332,7 +332,7 @@ victory = {
 acts = {
     { "range son arme et adresse un long regard à {cible}", nil, nil, "main yeux mine" }, { "contemple la scène aux côtés de {cible}", nil, nil, "yeux corps mine" }, { "réapparaît derrière {cible}", nil, "monte", "corps", weak = true },
     { "fait disparaître toute trace du combat devant {cible}", nil, "auberge monte", "main" }, { "adresse un fin sourire à {cible}", nil, nil, "mine" }, { "incline la tête vers {cible}", nil, nil, "tete", weak = true },
-    { "glisse quelque chose dans sa manche sous le regard de {cible}", nil, nil, "main", mute = true },
+    { "époussette sa manche sous le regard de {cible}", nil, nil, "main", mute = true },
 },
 manners = {
     { "sans un mot", nil, nil, "voix", mute = true }, { "sans paraître [essoufflé|essoufflée]", nil, nil, "voix" }, { "en rajustant sa capuche", nil, nil, "main" }, { "comme si de rien n'était", nil, nil, "mine" },
@@ -455,7 +455,7 @@ acts = {
     { "tape dans les mains de {cible}", nil, "monte", "main contact" }, { "salue l'exploit de {cible} d'une grande révérence", nil, "monte", "corps" }, { "félicite {cible} avec entrain", nil, nil, "mine" },
 },
 manners = {
-    { "en s'époussetant", nil, nil, "main" }, { "en riant", nil, nil, "voix mine" }, { "avec un grand sourire", nil, nil, "mine" }, { "en cherchant son souffle", nil, nil, "voix" },
+    { "en s'époussetant", nil, nil, "main" }, { "en riant", nil, nil, "voix mine" }, { "avec un grand sourire", nil, nil, "mine" }, { "en cherchant son souffle", nil, "moimort", "voix" },
 },
 speech = {
     { "Encore une victoire !" }, { "Et pas une égratignure ! Ou presque." }, { "Voilà qui mérite une chanson !" }, { "Quelle bagarre ! J'en tremble encore !" }, { "On fait une belle équipe !" }, { "J'ai fermé les yeux à la fin. On a gagné ?" },
@@ -474,7 +474,7 @@ acts = {
     { "remercie {cible} d'un grand geste", nil, nil, "main" },
 },
 manners = {
-    { "en rougissant un peu", nil, nil, "mine" }, { "en sautillant", nil, "monte auberge moitauren", "corps" }, { "avec un large sourire", nil, nil, "mine" }, { "en cherchant quoi offrir en retour", nil, "pnj", "yeux" },
+    { "en rougissant un peu", nil, "moimort", "mine" }, { "en sautillant", nil, "monte auberge moitauren", "corps" }, { "avec un large sourire", nil, nil, "mine" }, { "en cherchant quoi offrir en retour", nil, "pnj", "yeux" },
 },
 speech = {
     { "Mille mercis !" }, { "Vous êtes une perle !" }, { "Je vous revaudrai ça, en mieux !" }, { "Vous venez d'illuminer ma journée !", nil, "nuit" }, { "Merci, merci, et encore merci !" }, { "Si j'écris mes mémoires, vous y serez !" },

@@ -38,7 +38,7 @@ local ui = {
     IDENTITY = "Identidad",
     GESTURES = "Gestos",
     STATUS_RP = "En personaje",
-    STATUS_OPEN = "Abierto a encuentros",
+    STATUS_OPEN = "Abierto a conversar",
     STATUS_HRP = "Fuera de personaje",
     ID_NAME = "Nombre de uso (vacío: el nombre del personaje)",
     ID_TITLE = "Título",
@@ -360,7 +360,7 @@ manners = {
     { "haciéndose crujir el cuello", nil, nil, "tete" },
 },
 speech = {
-    { "No ha estado mal, ¿eh?" }, { "Las he visto peores." }, { "Trabajo hecho." }, { "Sigues de una pieza, algo es algo." }, { "¿Queda alguno más?" }, { "Esto me ha dado sed." },
+    { "No ha estado mal, ¿eh?" }, { "He visto cosas peores." }, { "Trabajo hecho." }, { "Sigues de una pieza, algo es algo." }, { "¿Queda alguno más?" }, { "Esto me ha dado sed." },
     { "Les has dado bien." }, { "Cuando quieras repetimos." }, { "Me duele todo. Buena señal.", nil, "moimort" }, { "No lo cuentes, pero casi me resbalo." },
     { "Huele a chamusquina. Buen trabajo.", "mage", nil, nil, w = 2 }, { "Sin ti no lo cuento.", "soigneur", nil, nil, w = 2 }, { "Pegas como un árbol que se cae.", "guerrier", nil, nil, w = 2 },
     { "Esa fiera tuya se ha ganado un hueso.", "chasseur", nil, nil, w = 2 }, { "Ni he visto moverse tu hoja.", "voleur", nil, nil, w = 2 }, { "Tu demonio ha arrimado el hombro.", "demoniste", nil, nil, w = 2 },
@@ -703,7 +703,7 @@ speech = {
     { "Por lo que no se puede nombrar." }, { "Por los secretos bien guardados." }, { "Por los que miran sin ser vistos." }, { "Que lo que se diga aquí, aquí se quede." },
     { "Por las deudas que nadie ha escrito." }, { "Por los ausentes. Algunos escuchan." }, { "Bebe. Hay preguntas que sobran." }, { "Por la puerta que aún no hemos abierto." },
     { "Por el próximo encuentro, sea donde sea." }, { "Que la mala suerte mire hacia otro lado." }, { "Por lo que vendrá." }, { "Salud, mientras dure." },
-    { "Por los nombres que ya no se pronuncian." }, { "Al apurar el trago llegan las respuestas." }, { "Por la noche, que todo lo tapa.", "nuit soir" },
+    { "Por los nombres que ya no se pronuncian." }, { "Al apurar el trago llegan las respuestas." }, { "Por la noche, que todo lo tapa.", "nuit" },
     { "Contra el frío, y contra otras cosas.", "froid", nil, "froid", w = 2 }, { "Este vino desata lenguas. Cuidado.", "auberge" }, { "Por el emblema que nos une.", "guilde", nil, nil, w = 2 },
 } },
 battle = {
@@ -775,7 +775,7 @@ manners = {
 speech = {
     { "Nos veremos antes de lo que crees." }, { "Cuidado con lo que persigues." }, { "No me busques. Ya te encontraré." }, { "Hasta que nuestros hilos vuelvan a cruzarse." },
     { "No estuve aquí." }, { "Guarda bien lo que sabes." }, { "El camino me reclama." }, { "Mira atrás de vez en cuando.", "dehors", "pnj" },
-    { "La noche tiene oídos. Adiós.", "nuit" }, { "Algo me espera. Adiós." }, { "Que tus sueños sean tranquilos. Si puedes.", "nuit soir", "mort" }, { "Volveré cuando haga falta." },
+    { "La noche tiene oídos. Adiós.", "nuit" }, { "Algo me espera. Adiós." }, { "Que tus sueños sean tranquilos. Si puedes.", "nuit", "mort" }, { "Volveré cuando haga falta." },
     { "Lo dicho, dicho está." }, { "Que las sombras te ignoren." }, { "Desconfía de los atajos.", "dehors", "pnj" }, { "Adiós. O algo parecido." },
     { "No te quedes mucho por aquí.", "sombre", "pnj", nil, w = 3 }, { "Vigila lo que se te confía.", "comptoir" }, { "Que tu guardia sea aburrida.", "garde", nil, nil, w = 3 },
 } },
@@ -881,7 +881,7 @@ speech = {
     { "¡De un trago, que se calienta!" }, { "Por los amigos, y por los que aún no lo son." }, { "¡Que nunca falte la risa!" }, { "Por mi salud, que de la tuya ya te ocupas tú." },
     { "¡Arriba, abajo, al centro y adentro!" }, { "Por los tropiezos, que dan buenas historias." }, { "La primera quita la sed. La segunda, ya veremos." },
     { "¡Por las canciones mal cantadas!" }, { "Por el camino, y por las posadas que hay en él." }, { "¡Que rebose!" },
-    { "Para entrar en calor.", "froid", nil, "froid", w = 2 }, { "Fresquita, como debe ser.", "chaud auberge", nil, "chaud", w = 2 },
+    { "Para entrar en calor.", "froid", nil, "froid", w = 2 }, { "Fresquita, como debe ser.", "chaud", nil, "chaud", w = 2 },
     { "¡Por la hermandad!", "guilde", nil, nil, w = 2 }, { "La penúltima, que la última trae mala suerte.", "nuit" },
 } },
 battle = {
@@ -1257,7 +1257,7 @@ speech = {
     },
     friend = {
         { "¿Aún sin morirte? Qué tesón.", nil, "mort" }, { "Creí que ya te tenían los gusanos." }, { "Algo se me remueve dentro. Alegría, creo." },
-        { "Has vuelto. Pocos lo hacen. Yo lo hice." }, { "Ahí estás. Empezaba a preguntármelo." }, { "Te guardé el asiento. Apenas tiene moho." },
+        { "Has vuelto. Pocos lo hacen. Yo lo hice." }, { "Ahí estás. Ya empezaba a preocuparme." }, { "Te guardé el asiento. Apenas tiene moho." },
     },
     toast = {
         { "Por la Dama Oscura." }, { "Por los Renegados." }, { "A tu salud. La mía ya no tiene arreglo." }, { "Por la tumba. Puede esperar." }, { "Bebe. A mí se me escapa todo." }, { "Por quienes no volvieron a levantarse." },
@@ -1339,9 +1339,9 @@ FRP.addLanguage("es", {
     gestures = { present = "Presentarse", greet = "Saludar", friend = "Reencuentro", toast = "Brindar", battle = "Antes del combate",
         victory = "Tras el combate", thanks = "Dar las gracias", farewell = "Despedirse", npc = "Saludar" },
     emotes = { WAVE = "Saludar con la mano", BOW = "Hacer una reverencia", SALUTE = "Saludo militar", SMILE = "Sonreír", BLUSH = "Sonrojarse",
-        LAUGH = "Reír", GRIN = "Sonreír con picardía", ROLLEYES = "Poner los ojos en blanco", SHRUG = "Encogerse de hombros",
+        LAUGH = "Reír", GRIN = "Sonreír con picardía", ROLLEYES = "Ojos en blanco", SHRUG = "Encogerse de hombros",
         THANK = "Dar las gracias", YW = "No hay de qué", COMFORT = "Consolar", PAT = "Dar una palmadita", DANCE = "Bailar",
-        GLARE = "Fulminar con la mirada", CALM = "Calmar", NOD = "Asentir", AGREE = "Estar de acuerdo", SIGH = "Suspirar", NO = "Negarse",
+        GLARE = "Mirar con furia", CALM = "Calmar", NOD = "Asentir", AGREE = "Estar de acuerdo", SIGH = "Suspirar", NO = "Negarse",
         CONFUSED = "Quedarse perplejo" },
     kinds = { greeting = "Saludos", respect = "Respeto", farewell = "Despedidas", kindness = "Sonrisas", joke = "Bromas",
         mockery = "Burlas", praise = "Elogios", thanks = "Agradecimientos", affection = "Cariño", distress = "Angustia",

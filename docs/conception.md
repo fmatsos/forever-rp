@@ -47,7 +47,7 @@ Trois champs, tous facultatifs :
 - **Titre** : « Sergent de la Garde », « Herboriste ambulante » ;
 - **À première vue** : une phrase sur ce qu'on remarque en le croisant (« Un nain massif, la barbe tressée de fils de cuivre »). 120 caractères au plus.
 
-S'y ajoute un **statut** : en RP, hors RP, ou « ouvert aux rencontres ».
+S'y ajoute un **statut** : en RP, hors RP, ou « ouvert à la conversation ».
 
 L'identité est le seul texte libre de l'addon. Elle n'engage que son auteur.
 

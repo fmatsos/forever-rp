@@ -8,10 +8,18 @@ local _, FRP = ...
 
 ---------------------------------------------------------------- Grammar
 
+local HISSING, VOWEL = FRP.wordSet("с з ш ж"), FRP.wordSet("а е ё и о у ы э ю я ь")
 local grammar = {
     open = ": «", close = "»", date = "%d.%m.%Y", stop = ".", comma = ", ", voiced = " ",
-    -- The full stop goes after the closing quote; "?", "!" and "…" stay inside.
-    finish = function(line) return (line:gsub("([^%.])%.»$", "%1».")) end,
+    -- The full stop goes after the closing quote; "?", "!" and "…" stay inside. "со" before с, з, ш or ж and a consonant, and
+    -- before щ: со стражником, со Стефаном.
+    finish = function(line)
+        line = line:gsub(" с (([\208\209][\128-\191])([\208\209][\128-\191]))", function(start, first, second)
+            first, second = FRP.lower(first), FRP.lower(second)
+            if first == "щ" or HISSING[first] and not VOWEL[second] then return " со " .. start end
+        end)
+        return (line:gsub("([^%.])%.»$", "%1»."))
+    end,
     guard = { "стражник", "стражница" },
     inn = { "таверн", "трактир", "постоял" },
     forbidden = { "уровень", "уровня", "квест", "задание", "подземель", "репутац", "игрок", "персонаж", "нпс", "рейд", "очки чести", "почетная победа" },
@@ -58,7 +66,7 @@ local ui = {
     IDENTITY = "Личность",
     GESTURES = "Жесты",
     STATUS_RP = "В образе",
-    STATUS_OPEN = "Ищу встреч",
+    STATUS_OPEN = "Не прочь поговорить",
     STATUS_HRP = "Вне образа",
     ID_NAME = "Как вас называть (если пусто — имя персонажа)",
     ID_TITLE = "Звание",
@@ -332,7 +340,7 @@ acts = {
     { "машет {cible:2} и зовет к себе", nil, nil, "main", weak = true },
     { "стискивает {cible:2} ладонь до хруста", nil, "monte", "main contact corps" },
     { "толкает {cible:3} плечом", nil, "monte trophaut petit", "corps contact", weak = true },
-    { "идет навстречу и раскрывает руки", nil, "monte", "corps main", weak = true },
+    { "идет навстречу и раскрывает объятия", nil, "monte", "corps main", weak = true },
     { "расплывается в ухмылке", nil, nil, "mine", weak = true },
     { "довольно крякает и качает головой", nil, nil, "voix tete", weak = true },
     { "выдвигает еще один табурет", "auberge", "monte", "main", weak = true, w = 2 },

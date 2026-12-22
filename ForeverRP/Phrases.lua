@@ -33,7 +33,7 @@ FRP.EMOTE_LABELS = {
     SALUTE = { fr = "Saluer", en = "Salute" },
     SMILE = { fr = "Sourire", en = "Smile" }, BLUSH = { fr = "Rougir", en = "Blush" },
     LAUGH = { fr = "Rire", en = "Laugh" }, GRIN = { fr = "Sourire en coin", en = "Grin" },
-    ROLLEYES = { fr = "Lever les yeux au ciel", en = "Roll eyes" }, SHRUG = { fr = "Hausser les épaules", en = "Shrug" },
+    ROLLEYES = { fr = "Rouler des yeux", en = "Roll eyes" }, SHRUG = { fr = "Hausser les épaules", en = "Shrug" },
     THANK = { fr = "Remercier", en = "Thank" }, YW = { fr = "Ce n'était rien", en = "You're welcome" },
     COMFORT = { fr = "Consoler", en = "Comfort" }, PAT = { fr = "Tapoter l'épaule", en = "Pat" },
     DANCE = { fr = "Danser", en = "Dance" }, GLARE = { fr = "Toiser", en = "Glare" },

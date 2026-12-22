@@ -160,8 +160,8 @@ ForeverRPCharDB.lines = { thanks = { "remercie {cible} d'un clin d'œil." } }
 assert(FRP.chooseLine("thanks", { name = "Brenna", sex = 3 }) == "remercie Brenna d'un clin d'œil.")
 
 -- Other players' tooltip: where and when you met them.
-assert(FRP.encounterLine(ALDRIC, 3) == "Vous l'avez croisée à Dun Morogh, aujourd'hui.", FRP.encounterLine(ALDRIC, 3))
-assert(FRP.encounterLine("Player-1-0005", 2) == "Un compagnon de route. Vous l'avez croisé à Dun Morogh, aujourd'hui.")
+assert(FRP.encounterLine(ALDRIC, 3) == "Déjà rencontrée : Dun Morogh, aujourd'hui.", FRP.encounterLine(ALDRIC, 3))
+assert(FRP.encounterLine("Player-1-0005", 2) == "Un compagnon de route. Déjà rencontré : Dun Morogh, aujourd'hui.")
 
 -- Player text: no "|", whole characters only.
 assert(FRP.cleanText("  un |cffff0000rouge|r  ", 120) == "un cffff0000rouger")

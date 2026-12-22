@@ -714,7 +714,7 @@ acts = {
     { "thanks {cible} under [his|her] breath", nil, nil, "voix mine", mute = true }, { "presses {cible}'s hand in quiet thanks", nil, "monte", "main contact" },
 },
 manners = {
-    { "with rare candor", nil, nil, "mine" }, { "with a half smile", nil, nil, "mine" }, { "and says after a long pause", nil, nil, "voix", voiced = true }, { "so that no one else may notice", nil, nil, "corps" },
+    { "with rare candor", nil, nil, "mine" }, { "with a half smile", nil, nil, "mine" }, { "and says after a long pause", nil, nil, "voix", voiced = true }, { "discreetly", nil, nil, "corps" },
 },
 speech = {
     { "I owe you. I seldom say so." }, { "One day I shall repay this." }, { "Thank you. I will remember who was there." }, { "A kindness. Those are scarce. Thank you." }, { "You have my thanks, and my silence." },

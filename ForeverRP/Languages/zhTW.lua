@@ -478,7 +478,7 @@ speech = {
     { "我們一步也不退。" }, { "您的後背由我守護。", nil, "petit" }, { "請鼓起勇氣。" }, { "並肩上吧。" },
     { "願勝利與我們同在。" }, { "您準備好了嗎？" }, { "請讓我打頭陣。", nil, "aguerri" }, { "堂堂正正地一戰吧。" },
     { "切莫輕身犯險。" }, { "務必一同歸來。" }, { "我信得過您。" }, { "莫忘了我們要守護的人。" },
-    { "時候到了。" }, { "請退到我身後。", nil, "aguerri petit grand" }, { "療傷之事，有勞您了。", "soigneur", nil, nil, w = 2 },
+    { "時候到了。" }, { "請退到我身後。", nil, "aguerri" }, { "療傷之事，有勞您了。", "soigneur", nil, nil, w = 2 },
     { "後方就仰仗您的法術了。", "mage", nil, nil, w = 2 }, { "請與我並肩擋住敵鋒。", "guerrier", nil, nil, w = 2 },
     { "照平日所學去做便是。", "jeune", nil, nil, w = 2 }, { "我聽候您的號令。", "aguerri", nil, nil, w = 2 },
 } },
@@ -651,7 +651,7 @@ manners = {
 speech = {
     { "別出聲。" }, { "今天不是你的死期。大概。", nil, "mort" }, { "看清楚再動手。" }, { "暗處的動靜，我看著。" },
     { "倒下的不會是我們。" }, { "敵人不只眼前這些。" }, { "信我，就跟緊。" }, { "一擊就夠了。" },
-    { "讓他們先露出破綻。" }, { "該了結了。" }, { "恐懼是好事，它讓人清醒。" }, { "後面有我。", nil, "aguerri petit grand" },
+    { "讓他們先露出破綻。" }, { "該了結了。" }, { "恐懼是好事，它讓人清醒。" }, { "後面有我。", nil, "aguerri" },
     { "記住退路在哪裡。" }, { "影子站在我們這邊。" }, { "你的傷藥與禱詞，備著吧。", "soigneur", nil, nil, w = 2 },
     { "法術留到最要緊的時候。", "mage", nil, nil, w = 2 }, { "別急著逞勇，年輕人。", "jeune", nil, nil, w = 2 },
     { "你見過的場面多，你先請。", "aguerri", nil, nil, w = 2 },
@@ -782,7 +782,7 @@ speech = {
 gestures = {
 friend = {
 acts = {
-    { "張開雙臂朝{cible}撲過去", nil, "monte trophaut", "main contact corps" }, { "一把抱住{cible}轉了半圈", nil, "monte trophaut petit grand", "main contact" },
+    { "張開雙臂朝{cible}撲過去", nil, "monte trophaut", "main contact corps" }, { "一把抱住{cible}轉了半圈", nil, "monte trophaut moipetit", "main contact" },
     { "朝{cible}直揮手", nil, nil, "main" }, { "跟{cible}響亮地擊了個掌", nil, "monte trophaut", "main contact" },
     { "一見{cible}就笑開了花", nil, nil, "mine" }, { "蹦到{cible}面前", nil, "monte", "corps", weak = true },
     { "朝{cible}大呼小叫地招手", nil, "moitauren moimort", "main voix", weak = true }, { "把{cible}拉到桌邊坐下", "auberge", "monte trophaut", "main contact", w = 2 },
@@ -854,7 +854,7 @@ speech = {
     { "贏啦！" }, { "看到沒？看到沒！" }, { "我就說我們很強吧！" }, { "剛剛那招，我練了很久。騙你的。" },
     { "活著真好，肚子還會餓。", nil, "moimort" }, { "走走走，慶功去！" }, { "好險好險，腿都嚇軟了。" }, { "你太神啦！" },
     { "這件事我要吹一輩子。" }, { "下次讓敵人排好隊。" }, { "沒受傷吧？有的話別嚇我。" }, { "默契滿分！" },
-    { "我閉著眼都能贏。剛才就閉了。" }, { "快扶我一下啦。" },
+    { "我閉著眼都能贏。剛才就閉了。" }, { "我得先坐一下啦。" },
     { "神醫！受我一拜！", "soigneur", nil, nil, w = 2 }, { "法師好猛，下次烤肉找你。", "mage", nil, nil, w = 2 },
     { "初生之犢不怕虎，讚喔！", "jeune", nil, nil, w = 2 }, { "薑果然是老的辣！", "aguerri", nil, nil, w = 2 },
 } },
@@ -965,7 +965,7 @@ manners = {
     { "用道地的王國腔調說", nil, nil, "voix", voiced = true },
 },
 speech = {
-    greet = { { "願聖光與你同在。", nil, "noble" }, { "願聖光與您同在。", "noble" }, { "聖光在上，幸會。", "inconnu" }, { "暴風城歡迎來客。" }, { "願今日平安無事。" }, { "嘿，朋友！", "rustre" } },
+    greet = { { "願聖光與你同在。", nil, "noble" }, { "願聖光與您同在。", "noble" }, { "聖光在上，幸會。", "inconnu" }, { "暴風城向你問好。", nil, "noble" }, { "願今日平安無事。" }, { "嘿，朋友！", "rustre" } },
     present = { { "暴風城的{moi}。" }, { "{moi}，暴風王國的子民。" }, { "在下{moi}，聯盟的一份子。" }, { "{moi}，艾爾文森林邊長大的。" },
         { "{moi}。父母取的，將就著叫。" } },
     friend = { { "聖光保佑，又見面了！" }, { "好久不見，老朋友。" }, { "看到熟面孔，心就定了。" }, { "好久好久，總算又見到面了。" },
@@ -1178,7 +1178,6 @@ says("Tauren", "mysterious", "greet", "大地早告訴我，你會來。")
 says("Tauren", "mysterious", "friend", "夢裡見過你回來。")
 says("Tauren", "mysterious", "thanks", "先祖聽見了這份善意。")
 says("Tauren", "mysterious", "farewell", "大地在低語，我去聽聽。")
-says("Tauren", "jovial", "greet", "哞。開玩笑的，你好。")
 says("Tauren", "jovial", "friend", "抱一下，我會輕一點。")
 says("Tauren", "jovial", "thanks", "你的好心，比我的個頭還大。")
 says("Tauren", "jovial", "farewell", { "走了，出門幫我看著點，別撞上門框。", "auberge" })

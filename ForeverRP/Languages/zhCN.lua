@@ -944,9 +944,9 @@ manners = {
     { "连珠炮似的说道", nil, "noble mysterious", "voix", voiced = true }, { "兴致勃勃地说道", nil, "mysterious", "voix mine", voiced = true },
 },
 speech = {
-    greet = { { "愿齿轮永远顺滑！", nil, nil, "hush" }, { "嗨！今天什么都还没爆炸！", nil, nil, "hush" }, { "根据我的计算，这次相遇纯属幸运！", nil, nil, "hush" }, { "诺莫瑞根向你问好！", nil, "noble", "hush" }, { "哎呀，差点踩着我！", "rustre", "grand", "hush" },
+    greet = { { "愿齿轮永远顺滑！", nil, nil, "hush" }, { "嗨！今天什么都还没爆炸！", nil, nil, "hush" }, { "根据我的计算，这次相遇纯属幸运！", nil, nil, "hush" }, { "诺莫瑞根向你问好！", nil, "noble", "hush" }, { "哎呀，差点踩着我！", "rustre grand", nil, "hush" },
         { "你这身高，很有研究价值！", "grand", "noble" } },
-    present = { { "{moi}，诺莫瑞根出身！", nil, nil, "hush" }, { "{moi}，发明家，偶尔成功。" }, { "敝人{moi}，个头小，主意多！", nil, nil, "hush" }, { "{moi}！请记下来，要考的。" },
+    present = { { "{moi}，诺莫瑞根出身！", nil, nil, "hush" }, { "{moi}，发明家，偶尔成功。" }, { "敝人{moi}，个头小，主意多！", nil, nil, "hush" }, { "{moi}！请记下来。" },
         { "我叫{moi}，别踩着我！", "rustre", nil, "hush" } },
     friend = { { "太好了！零件全都在！", nil, nil, "hush" }, { "概率那么低，居然又遇上了！", nil, nil, "hush" }, { "我的记忆装置运转良好，认得你！", nil, "noble", "hush" }, { "这下机器和心情都运转正常了！", nil, nil, "hush" },
         { "嘿！你还没散架啊！", "rustre", nil, "hush" } },

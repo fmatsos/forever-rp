@@ -111,7 +111,7 @@ speech = {
     farewell = {
         { "Je file, j'ai laissé quelque chose sur le feu !" }, { "Mon horloge dit qu'il est l'heure." }, { "À la prochaine, sauf explosion." }, { "Il me reste trois inventions à finir avant ce soir.", "matin" },
         { "Euh… voilà. Au revoir, alors !", nil, "noble mysterious" }, { "Fin de l'échange. Très satisfaisant." }, { "Je pars à l'heure, avec trois secondes de retard." },
-        { "Si quelque chose fait tic-tac, mieux vaut courir." }, { "Une idée m'attend, et elles n'aiment pas attendre." },
+        { "Si quelque chose fait tic-tac, mieux vaut courir." }, { "Une idée m'attend, et les idées n'aiment pas attendre." },
     },
 } }
 
@@ -271,7 +271,7 @@ speech = {
     greet = {
         { "Ça va bien, mec ?", "homme", "noble pnj" }, { "Taz'dingo !", nil, "mysterious" }, { "Les loas ont l'œil sur nous." }, { "Les esprits sont de bonne humeur, aujourd'hui.", nil, "nuit" }, { "Tout doux. On a le temps.", nil, "noble" },
         { "Le gris-gris a chauffé, ça veut dire bonne rencontre.", nil, "noble" }, { "Hé, salut, mec.", "homme", "noble" }, { "Hé, l'ami, ça roule ?", "homme", "noble pnj" },
-        { "Alors, quoi de neuf par ici ?" }, { "Il fait un temps à parler aux esprits." }, { "Pas de presse, mec. Jamais de presse.", "homme", "noble" },
+        { "Alors, quoi de neuf par ici ?" }, { "Il fait un temps à parler aux esprits." }, { "Rien ne presse, mec. Rien ne presse jamais.", "homme", "noble" },
         { "Quelque chose qui pique, et beaucoup.", "aubergiste", "noble" }, { "Une belle tête à porter bonheur, ça.", nil, "noble pnj" }, { "Les tambours disent du bien de cet endroit.", nil, "sombre" },
     },
     present = {
@@ -350,14 +350,14 @@ speech = {
         { "La force ne sert qu'à protéger." }, { "Respirons. C'est fini." },
     },
     thanks = {
-        { "La Terre-mère n'oublie pas la bonté. Merci." }, { "Merci. Les anciens sauront ce geste." }, { "La bonté revient toujours, comme les saisons. Merci." },
+        { "La Terre-mère n'oublie pas la bonté. Merci." }, { "Merci. Les anciens entendront parler de ce geste." }, { "La bonté revient toujours, comme les saisons. Merci." },
         { "Merci. Ce geste a planté une graine." }, { "Merci. La terre porte mieux ceux qui s'entraident." }, { "Que la Terre-mère rende cette bonté." },
         { "Merci. Mon cœur est grand, il a de la place pour ce souvenir." },
     },
     farewell = {
         { "Que la plaine soit douce sous nos sabots.", "tauren" }, { "Que la Terre-mère veille sur cette route.", nil, "pnj" }, { "Les sentiers se recroisent toujours." }, { "Que l'herbe soit douce sous nos pas." },
         { "Que les pas soient légers, et le cœur aussi." }, { "La plaine est grande, mais on s'y retrouve." }, { "Que la Terre-mère nous réunisse." },
-        { "Il est temps de reprendre le sentier." }, { "An'she montrera la route.", "jour matin" },
+        { "Il est temps de reprendre le sentier." }, { "An'she montrera la route.", "jour" },
     },
 } }
 
@@ -369,7 +369,7 @@ manners = {
 speech = {
     greet = {
         { "La Dame noire observe." }, { "J'ai connu des tombes plus animées.", nil, "noble comptoir" }, { "Ne faites pas attention à l'odeur.", nil, "rustre" }, { "Tiens, un vivant. Ça se fait rare.", "homme", "mort pnj connu" }, { "Belle journée pour ne pas être mort. Pour certains.", "jour", "noble" },
-        { "Encore debout. Moi aussi, contre toute attente." }, { "Ah. Très bien." }, { "Merveilleux. De la compagnie." },
+        { "Encore debout. Moi aussi, contre toute attente." }, { "Ah. De la visite." }, { "Merveilleux. De la compagnie." },
         { "Qu'est-ce que c'est, encore ?", "rustre", "connu ami" }, { "Il paraît que l'air est frais. Ou chaud. Je ne sais plus.", "dehors" }, { "J'ai mis ma plus belle mâchoire pour sortir.", nil, "noble" },
         { "Une chambre sans soleil, et sans prêtre.", "aubergiste", "noble" }, { "On dort mieux à Fossoyeuse. Beaucoup mieux.", nil, "ville" }, { "Rien de tel qu'une promenade, quand on a encore ses jambes.", "dehors" },
     },
@@ -482,6 +482,7 @@ local UNWORN = { -- the rough tone, in the mouth of a people that never cuts its
     { " qu'il me morde pas", " qu'il ne me morde pas" }, { " de pas ", " de ne pas " }, { " ([MT])e fais pas ", function(who) return " Ne " .. who:lower() .. "e fais pas " end },
     { " Mais va pas ", " Mais ne va pas " }, { " Et joue pas ", " Et ne joue pas " }, { " Dis rien ", " Ne dis rien " }, { " Touche à rien ", " Ne touche à rien " },
     { " Reste pas ", " Ne reste pas " }, { " Touche pas ", " Ne touche pas " }, { " Laisse pas ", " Ne laisse pas " }, { " Traîne pas ", " Ne traîne pas " }, { " Va pas ", " Ne va pas " },
+    { " T'aurais ", " Tu aurais " }, { " T'en as ", " Tu en as " }, { " t'étais ", " tu étais " }, { " T'inquiète,", " Ne t'inquiète pas," },
 }
 local CALM = { { " !", "." } }
 -- An accent only bears on these tones: a noble dwarf minds their language, and only the rough tone has words to mend.
