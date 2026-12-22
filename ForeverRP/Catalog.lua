@@ -86,7 +86,7 @@ add({ id = "bootybay_hated", cond = { faction = 21, max = 1 }, notoriety = 2, ax
 add({ id = "bootybay_exalted", cond = { faction = 21, min = 8 }, notoriety = 2, axes = { law = -1 },
     fr = "À Baie-du-Butin, on lui fait crédit.", en = "In Booty Bay, {his|her} credit is good." })
 add({ id = "ravenholdt_honored", cond = { faction = 349, min = 6 }, notoriety = 2, axes = { good = -1, law = -2 },
-    fr = "On murmure qu'{il|elle} a ses entrées à Ravenholdt.", en = "Rumour has it {he|she} is welcome at Ravenholdt." })
+    fr = "On murmure qu'{il|elle} a ses entrées à Ravenholdt.", en = "Rumor has it {he|she} is welcome at Ravenholdt." })
 add({ id = "ravenholdt_exalted", cond = { faction = 349, min = 8 }, notoriety = 3, axes = { good = -1, law = -3 },
     fr = "On dit que Ravenholdt n'a plus de secrets pour {lui|elle}.", en = "They say Ravenholdt keeps no secrets from {him|her}.",
     epithet = { fr = "l'Ombre de Ravenholdt", en = "Shadow of Ravenholdt" } })
@@ -100,7 +100,7 @@ add({ id = "hydraxian_revered", cond = { faction = 749, min = 7 }, notoriety = 3
     fr = "On dit que les Hydraxiens lui confient leurs secrets.",
     en = "They say the Hydraxian Waterlords trust {him|her} with their secrets." })
 add({ id = "zandalar_honored", cond = { faction = 270, min = 6 }, notoriety = 3, axes = { good = 1 },
-    fr = "Les Zandalari reconnaissent sa valeur.", en = "The Zandalar recognise {his|her} worth." })
+    fr = "Les Zandalari reconnaissent sa valeur.", en = "The Zandalar recognize {his|her} worth." })
 add({ id = "darkmoon_exalted", cond = { faction = 909, min = 8 }, notoriety = 2, axes = { law = -1 },
     fr = "{Il|Elle} a ses habitudes à la foire de Sombrelune.", en = "{He|She} is a regular at the Darkmoon Faire." })
 add({ id = "nozdormu_honored", cond = { faction = 910, min = 6 }, notoriety = 4,
@@ -143,7 +143,7 @@ local CRAFTS = {
       en = { "{He|She} can skin a beast without spoiling the hide.", "Trappers speak of {his|her} knife with respect." } },
     { skill = 171, key = "alchemy",
       fr = { "Ses vêtements sentent le soufre et les fioles.", "Ses élixirs se paient à prix d'or." },
-      en = { "{His|Her} clothes smell of sulphur and vials.", "{His|Her} elixirs fetch their weight in gold." },
+      en = { "{His|Her} clothes smell of sulfur and vials.", "{His|Her} elixirs fetch their weight in gold." },
       epithet = { fr = "l'Alchimiste", en = "the Alchemist" } },
     { skill = 333, key = "enchanting",
       fr = { "Ses doigts gardent l'éclat des runes.", "On {le|la} dit capable de lier la magie à l'acier." },

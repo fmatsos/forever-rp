@@ -24,7 +24,7 @@ FRP.GESTURES = {
 }
 FRP.GESTURE_ORDER = { "present", "greet", "friend", "toast", "battle", "victory", "thanks", "farewell", "npc" }
 
-FRP.SALUTATIONS = { fr = { "Bonjour", "Bonsoir" }, en = { "Good morning", "Good evening" } }
+FRP.SALUTATIONS = { fr = { "Bonjour", "Bonsoir" }, en = { "Good day", "Good evening" } }
 
 -- Replies with a game emote, aimed at whoever made the emote (its own text is the game's, already natural).
 -- Only tokens the client has: checked at login against EMOTEn_TOKEN (TOAST, for one, is missing on Forever).

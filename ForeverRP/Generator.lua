@@ -68,6 +68,7 @@ function FRP.describeTarget(unit, target)
         local lines = data and data.lines or {}
         local title = lines[2] and lines[2].leftText
         target.role = FRP.roleOf(title, target.full)
+        target.guard = target.role == "garde" and FRP.roleOf(title) == nil -- "Ironforge Guard" is no name: "salutes the guard"
         if not target.role and type(title) == "string" and not FRP.isSecret(title) and not title:find("%d") and not unknownTitles[title] then
             unknownTitles[title] = true
             FRP.log("npc without a role: %s, %s", target.full, title) -- to complete ROLES
@@ -189,10 +190,24 @@ local CHAR = "[%z\1-\127\194-\244][\128-\191]*" -- one UTF-8 character
 -- to the ear when they begin alike (salue, saluer; long, longue).
 local function echoes(a, b)
     local grammar = FRP.grammar()
+    if grammar.pairs then -- no spaces between the words: two signs in a row found in both
+        local function pairsOf(text, fn)
+            local last
+            for char in text:gsub("{.-}", " "):gmatch(CHAR) do
+                local signs = #char > 2 and not char:find("^\227\128") and not char:find("^\239\188") and not char:find("^\226\128") -- 。，！“
+                if signs and last and not grammar.common[last .. char] and fn(last .. char) then return true end
+                last = signs and char or nil
+            end
+            return false
+        end
+        local seen = {}
+        pairsOf(a, function(pair) seen[pair] = true end)
+        return pairsOf(b, function(pair) return seen[pair] end)
+    end
     if not grammar.echo then return false end
     local seen = {}
     local function each(text, fn)
-        text = FRP.lower(text):gsub("\194[\128-\191]", " "):gsub("\226\128[\128-\191]", " "):gsub("\195[\168-\171]", "e") -- signs; tête, tete
+        text = FRP.fold(FRP.lower(text):gsub("\194[\128-\191]", " "):gsub("\226\128[\128-\191]", " ")) -- without signs
         for word in text:gmatch("[%a\128-\255]+") do
             word = word:gsub("s$", "")
             local start, n = "", 0
@@ -290,9 +305,11 @@ function FRP.generate(gesture, flags)
     local own = voice.speech[gesture == "npc" and "greet" or gesture]
     local speech = wantsSpeech and (own and math.random() < VOICE_SHARE and draw(own, flags, used, suits)
         or draw(source.speech, flags, used, suits)) or nil
+    local said = speech and FRP.accent(race, FRP.tone(), speech[1])
     local manner = wantsManner and draw(source.manners, flags, used, function(piece)
         if stutters(act[1], piece[1]) or piece.after and not takes(act, piece.after) then return false end
-        if piece.loud and not (speech and (speech[1]:find("!") or speech[1]:find("！", 1, true))) then return false end
+        local exclaims = said and (said:find("!") or said:find("！", 1, true))
+        if piece.loud and not exclaims or piece.quiet and exclaims then return false end
         return not (speech and piece.mute) and not (piece.voiced and not speech) and not (piece.asks and not asks(speech[1])) and not echoes(act[1], piece[1]) and not (speech and echoes(speech[1], piece[1]))
     end, voice.manners) or nil
     local grammar, pieces = FRP.grammar(), { act }
@@ -304,7 +321,7 @@ function FRP.generate(gesture, flags)
         else line = line .. grammar.comma .. manner[1] end
     end
     if speech then
-        line = line .. (manner and manner.voiced and grammar.openVoiced or grammar.open) .. FRP.accent(race, FRP.tone(), speech[1]) .. grammar.close
+        line = line .. (manner and manner.voiced and grammar.openVoiced or grammar.open) .. said .. grammar.close
         pieces[#pieces + 1] = speech
     else
         line = line .. grammar.stop

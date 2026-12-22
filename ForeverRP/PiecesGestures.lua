@@ -279,7 +279,7 @@ acts = {
     { "effleure le bras de {cible}", nil, "monte", "main contact", weak = true }, { "ôte sa capuche en voyant {cible}", nil, nil, "main yeux" }, { "désigne à {cible} la place restée libre", "auberge", "monte", "main", w = 2 },
 },
 manners = {
-    { "avec une chaleur inattendue", nil, nil, "mine" }, { "en oubliant presque sa réserve", nil, nil, "mine" }, { "et baisse la voix", nil, nil, "voix", voiced = true },
+    { "avec une chaleur inattendue", nil, nil, "mine" }, { "en oubliant presque sa réserve", nil, nil, "mine" }, { "et baisse la voix", nil, nil, "voix", voiced = true, quiet = true },
 },
 speech = {
     { "Je savais que nos chemins se recroiseraient." }, { "Vous êtes en retard. Ou moi en avance." }, { "J'ai suivi vos traces quelque temps." }, { "On vous disait {perdu|perdue}. On se trompait." }, { "J'ai gardé ce que vous savez." },

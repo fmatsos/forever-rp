@@ -7,7 +7,7 @@ local _, FRP = ...
 --   uses         what the piece takes up (hand, voice, look...): two pieces of a line never share one
 --   weak         an act that is no greeting by itself: always with a speech; mute: an act or a manner that no speech can follow;
 --                voiced: a manner of speaking ("et souffle"), only with a speech; after: only with an act that takes this up;
---                asks: only before a question; loud: only before an exclamation
+--                asks: only before a question; loud: only before an exclamation; quiet: never before one
 -- Manners are built on the character ("en ...", "sans ...", "d'un air ...", "et ..."): never a loose noun phrase, whose owner
 -- would be unclear ("eyes X, looking tired"). Same markup as Phrases.lua, plus {moi}: one's own name.
 
@@ -154,7 +154,7 @@ manners = {
     { "en soutenant son regard", nil, "pnj", "yeux" }, { "en se tenant bien droit[|e]", nil, "monte", "corps" },
     { "avec un sourire discret", "connu", nil, "mine" }, { "sans cacher son plaisir", "ami", nil, "mine", w = 2 },
     { "en rajustant sa cape contre le froid", "froid", nil, "main froid", w = 2 }, { "en essuyant discrètement son front", "chaud", nil, "chaud main", w = 2 },
-    { "en masquant sa fatigue", "soir", nil, "mine" }, { "et parle bas, pour ne réveiller personne", "nuit auberge", nil, "voix", w = 2, voiced = true },
+    { "en masquant sa fatigue", "soir", nil, "mine" }, { "et parle bas, pour ne réveiller personne", "nuit auberge", nil, "voix", w = 2, voiced = true, quiet = true },
     { "en posant sa coupe", "auberge", nil, "main chope", w = 2 }, { "en essuyant une trace de suie sur sa manche", "forge", nil, "main metier", w = 2 },
     { "et dit d'une voix posée", nil, nil, "voix", voiced = true }, { "et demande courtoisement", nil, nil, "voix", voiced = true, asks = true }, { "en flattant l'encolure de sa monture", "monte", nil, "main", w = 2 },
     { "en inclinant la tête pour mieux {le|la} voir", "petit", "moipetit pnj", "tete", w = 2 },
@@ -214,7 +214,7 @@ acts = {
 manners = {
     { "sans un mot", nil, nil, "voix", mute = true }, { "sans rien laisser paraître", nil, nil, "mine" }, { "avec un sourire énigmatique", nil, nil, "mine" },
     { "en restant dans l'ombre", nil, "jour monte", "corps" }, { "en jetant un œil par-dessus son épaule", nil, nil, "yeux" },
-    { "et souffle", nil, nil, "voix", voiced = true }, { "et murmure", nil, nil, "voix", voiced = true }, { "et dit tout bas", nil, nil, "voix", voiced = true }, { "en comptant les sorties du regard", "auberge", nil, "yeux", w = 2 }, { "en faisant tourner une pièce entre ses doigts", nil, nil, "main" },
+    { "et souffle", nil, nil, "voix", voiced = true, quiet = true }, { "et murmure", nil, nil, "voix", voiced = true, quiet = true }, { "et dit tout bas", nil, nil, "voix", voiced = true, quiet = true }, { "en comptant les sorties du regard", "auberge", nil, "yeux", w = 2 }, { "en faisant tourner une pièce entre ses doigts", nil, nil, "main" },
     { "sans paraître sentir le froid", "froid", nil, "froid mine", w = 2 }, { "sans une goutte de sueur malgré la chaleur", "chaud", nil, "chaud mine", w = 2 },
     { "en se fondant dans la foule", "ville", "monte comptoir present", "corps", mute = true }, { "en levant les yeux vers les étoiles", "nuit dehors", nil, "yeux", w = 2 },
     { "en froissant une herbe entre ses doigts", "herbes", nil, "main metier", w = 2 },

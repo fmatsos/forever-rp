@@ -45,6 +45,15 @@ UnitIsPlayer = function() return false end
 unitName, npcTitle, targetReaction = "Yanni", "Aubergiste", 6
 local yanni = FRP.unitTarget("target")
 assert(yanni.npc and yanni.role == "aubergiste" and yanni.welcome)
+-- A guard has a function for a name.
+unitName, npcTitle = "Garde de Forgefer", nil
+local guard = FRP.unitTarget("target")
+assert(guard.role == "garde" and guard.guard and not yanni.guard)
+for _ = 1, 60 do
+    local line = FRP.chooseLine("npc", guard)
+    assert(not line:find("Forgefer.", 1, true) or not line:find("Garde de"), line)
+    assert(not line:find("de le ") and not line:find("à le "), line)
+end
 UnitIsPlayer = function() return true end
 
 -- Clicks in a row: never the same act twice running, nor the same line.

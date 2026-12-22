@@ -11,7 +11,7 @@ language, not translated**: an accent, a joke or an oath does not cross over. `e
         gestures = { present = , greet = , friend = , toast = , battle = , victory = , thanks = , farewell = , npc = },
         emotes = { WAVE = , ... },                      -- every key of FRP.EMOTE_LABELS (Phrases.lua)
         kinds = { greeting = , ... },                   -- every key of FRP.RESPONSE_KINDS (Phrases.lua)
-        salutations = { "good morning, 5 am to 6 pm", "good evening" },
+        salutations = { "good day, from 5 am to 6 pm", "good evening", afternoon = { "text", 12, 18 } },  -- afternoon: optional
         catalog = { city72_honored = { text = , epithet = , past = }, ... },  -- every fact id of Catalog.lua
         character = { [1] = { [1] = , [0] = , [-1] = }, [0] = { [1] = , [-1] = }, [-1] = { [1] = , [0] = , [-1] = } },
         characterFrame = { "They say {he|she} is %s.", "No one doubts that {he|she} is %s." },
@@ -59,7 +59,7 @@ A line is an **act**, sometimes a **manner**, sometimes a **speech**: `{ text, n
   (murmurs a greeting; whoever has left: `depart`). `no = "monte"` for what cannot be done on horseback, `no = "trophaut"` for
   touching a shoulder or a back.
 - **Manners** follow the act and can only be about the character. `voiced = true`: a way of speaking, right before the speech ("and growls"),
-  one or two per tone at least; `asks`: only before a question; `loud`: only before an exclamation; `mute`; `after = "contact"`: only
+  one or two per tone at least; `asks`: only before a question; `loud`: only before an exclamation; `quiet`: never before one ("and whispers"); `mute`; `after = "contact"`: only
   with an act that uses that. In `gestures`, the tone's voiced manners are added by the generator.
 - **Speech** is what is between the quotes: one to three short sentences ending with a mark. In introductions
   (`needs = "present"`) and only there, it has `{moi}`, one's name. `{salutation}` is good morning or good evening. Mark with `pnj` what is said to an

@@ -180,6 +180,10 @@ playerSex, playerRace, resting, mounted, zoneName, gameHour = 2, "Dwarf", false,
 
 -- A name in quotes, at the end, between other letters.
 for _, text in ipairs({ "x Borin.", "« Borin »", "Borin, x" }) do assert(text) end
+for _ = 1, 30 do -- the examples keep the markup, cases included
+    local example = FRP.exampleLines("greet", 1)[1]
+    for _, ending in ipairs({ "а", "у", "е", "ом" }) do assert(not example:find("{cible}" .. ending, 1, true), example) end
+end
 assert(#FRP.exampleLines("greet", 3) == 3 and FRP.exampleLines("greet", 1)[1]:find("{cible", 1, true) or LANG == "ru")
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
 printed[#printed + 1] = ("%d lines drawn, the longest %d bytes"):format(count, longest)

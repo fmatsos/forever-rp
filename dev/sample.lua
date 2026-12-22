@@ -19,6 +19,18 @@ local NPCS = { { "Yanni", 2, "aubergiste" }, { "Thalos", 2, "garde" }, { "Bengus
     { "Ulfa", 3, "ecurie" }, { "Rold", 2, "pecheur" }, { "Soley", 3, "banquier" }, { "Edda", 3, "none" } }
 local PLACES = { Alliance = { "Loch Modan", "Dun Morogh", "Forgefer", "auberge", "Bois de la Pénombre", "Tanaris" },
     Horde = { "Mulgore", "Durotar", "Orgrimmar", "auberge", "Clairières de Tirisfal", "Tanaris" } }
+-- Names as the players of that language write them, in the order of the lists above.
+local NAMES = {
+    ruRU = "Чейми Фаэлар Алдрик Элиза Пим Тильда Орик Бренна Ваэлис Грош Марга Занджи Таша Хамуул Нахими Мортис Лидия Аэрис Янни Талос Бенгус Марла Грумнус Ульфа Рольд Солей Эдда",
+    koKR = "체이미 파엘라르 알드릭 엘리즈 핌 틸다 오릭 브렌나 바엘리스 그로쉬 마르가 잔지 타샤 하물 나히미 모르티스 리디아 아에리스 야니 탈로스 벤구스 말라 그룸누스 울파 롤드 솔레이 에다",
+    zhCN = "切米 法埃拉 奥德里克 伊莉丝 皮姆 蒂尔达 奥里克 布伦娜 瓦利斯 格罗什 玛尔加 赞吉 塔莎 哈缪尔 娜希米 莫提斯 莉迪亚 艾瑞斯 亚尼 萨洛斯 本格斯 玛拉 格鲁努斯 乌尔法 罗德 索蕾 艾达",
+    zhTW = "切米 法埃拉 奧德里克 伊莉絲 皮姆 蒂爾達 奧里克 布倫娜 瓦利斯 格羅什 瑪爾加 贊吉 塔莎 哈繆爾 娜希米 莫提斯 莉迪亞 艾瑞斯 亞尼 薩洛斯 本格斯 瑪拉 格魯努斯 烏爾法 羅德 索蕾 艾達",
+}
+if NAMES[LOCALE] then
+    local next = NAMES[LOCALE]:gmatch("%S+")
+    for _, list in ipairs({ PEOPLE.Alliance, PEOPLE.Horde, NPCS }) do for _, person in ipairs(list) do person[1] = next() end end
+    FRP.identity().name = ({ ruRU = "Борин", koKR = "보린", zhCN = "博林", zhTW = "博林" })[LOCALE]
+end
 ForeverRPDB.encounters.connu = { first = time() - 90000, last = time(), days = 2 }
 ForeverRPDB.encounters.ami = { first = time() - 900000, last = time(), days = 5 }
 local FACTION = { Dwarf = "Alliance", Gnome = "Alliance", NightElf = "Alliance", Human = "Alliance", Orc = "Horde", Troll = "Horde", Tauren = "Horde", Scourge = "Horde" }

@@ -59,6 +59,7 @@ function FRP.renderGesture(line, targetSex, vars)
     line = line:gsub("{([^{}|]*)|([^{}|]*)}", function(m, f) if targetSex == 3 then return f end return m end)
     line = line:gsub("%[([^%[%]|]*)|([^%[%]|]*)%]", function(m, f) if selfSex == 3 then return f end return m end)
     line = line:gsub("{(%a+):?(%d?)}", function(key, case)
+        if vars[key] == "{" .. key .. "}" then return nil end -- an example shown to the player keeps its markup
         if case ~= "" and DeclineName then return declined(vars[key] or "", key == "cible" and targetSex or selfSex)[tonumber(case)] end
         return vars[key] or ""
     end)
@@ -234,13 +235,19 @@ function FRP.replyGestures(kind, token)
     return list
 end
 
+local function salutation(hour)
+    local list = FRP.tr(FRP.SALUTATIONS)
+    local after = list.afternoon
+    if after and hour >= after[2] and hour < after[3] then return after[1] end
+    return list[(hour >= 5 and hour < 18) and 1 or 2]
+end
+
 local recent = {} -- "who\nline" -> time, in memory only
 function FRP.chooseLine(gesture, target)
-    local hour = GetGameTime()
     local myName = FRP.identity().name
-    local vars = { cible = target.name, lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or GetZoneText(),
+    local vars = { cible = target.guard and FRP.grammar().guard and FRP.grammar().guard[target.sex == 3 and 2 or 1] or target.name, lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or GetZoneText(),
         moi = myName and myName ~= "" and myName or UnitName("player"),
-        salutation = FRP.tr(FRP.SALUTATIONS)[(hour >= 5 and hour < 18) and 1 or 2] }
+        salutation = salutation(GetGameTime()) }
     local lines, fresh = ownLines(gesture), {}
     if not lines and FRP.generatorPieces(gesture) then
         local flags, line, pieces = FRP.situation(gesture, target), nil, nil

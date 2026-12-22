@@ -55,7 +55,7 @@ end
 
 local function dateText(since)
     if not since then return L.BEFORE_INSTALL end
-    return L.SINCE:format(date("%d/%m/%Y", since))
+    return L.SINCE:format(date(FRP.grammar().date or "%d/%m/%Y", since))
 end
 
 local function statusText(entry)
@@ -277,7 +277,7 @@ local function buildReplies(f)
         local emotes, level = FRP.replyEmotes(kind, token or nil)
         local names = {}
         for _, e in ipairs(emotes) do names[#names + 1] = FRP.emoteLabel(e) end
-        current:SetText(L.REPLY_CURRENT:format(table.concat(names, ", "), L["REPLY_FROM_" .. level:upper()]))
+        current:SetText(L.REPLY_CURRENT:format(table.concat(names, FRP.grammar().list or ", "), L["REPLY_FROM_" .. level:upper()]))
         local chosen = {}
         for _, e in ipairs(emotes) do chosen[e] = true end
         for emote, check in pairs(emoteChecks) do check:SetChecked(chosen[emote] == true) end

@@ -55,14 +55,23 @@ end
 --   comma, voiced       between the act and a manner, and before a manner of speaking
 --   mannerFirst         the manner goes before the act (Korean, Chinese)
 --   echo                length of the beginning two words share when one hears a repetition; nil: not looked at
---   common              words that may be repeated
+--   pairs               without spaces (Chinese): two signs in a row are looked at instead
+--   common              words, or pairs of signs, that may be repeated
+--   guard               what a guard without a name is called, man and woman ("the guard"); absent: the name the game gives
 --   finish(line)        last touch once the names are in (elisions, particles)
 --   glued               no spaces around a name (Korean, Chinese)
 --   forbidden           game terms a character never says, lower case (tests)
+--   date                day, month and year as the language writes them, "%d/%m/%Y" when absent
+--   list                between the items of a list, ", " when absent
 --   inn                 words that name an inn in a place's name, lower case
+-- Without Latin accents: tête and tete, saúda and saudação begin alike.
+function FRP.fold(text)
+    return (text:gsub("\195[\160-\165]", "a"):gsub("\195\167", "c"):gsub("\195[\168-\171]", "e"):gsub("\195[\172-\175]", "i"):gsub("\195\177", "n")
+        :gsub("\195[\178-\182]", "o"):gsub("\195[\185-\188]", "u"))
+end
 local function set(text)
     local words = {}
-    for word in text:gmatch("%S+") do words[word] = true end
+    for word in FRP.fold(text):gmatch("%S+") do words[word] = true end
     return words
 end
 FRP.wordSet = set
@@ -72,9 +81,10 @@ FRP.GRAMMAR.fr = {
     open = " : « ", close = " »", stop = ".", comma = ", ", voiced = " ", echo = 4, inn = { "auberge", "taverne" },
     common = set("avec pour sans dans vous votre plus bien tout comme cible moi elle leur salutation"),
     forbidden = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation :", "points", "pnj", "joueur", "victoire honorable" },
-    finish = function(line) -- d'Aldric, qu'Élise
+    guard = { "le garde", "la garde" },
+    finish = function(line) -- d'Aldric, qu'Élise, du garde
         for _, vowel in ipairs(VOWEL) do line = line:gsub("%f[%a]de (" .. vowel .. ")", "d'%1"):gsub("%f[%a]que (" .. vowel .. ")", "qu'%1") end
-        return line
+        return (line:gsub("%f[%a]de le garde", "du garde"):gsub("%f[%a\195]à le garde", "au garde"))
     end,
 }
 FRP.ROLES.fr = {
