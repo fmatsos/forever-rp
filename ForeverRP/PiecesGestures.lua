@@ -85,7 +85,7 @@ acts = {
     { "tape dans la main de {cible}", nil, "monte", "main contact" }, { "adresse un sourire fatigué à {cible}", nil, nil, "mine" },
 },
 manners = {
-    { "en se massant l'épaule", nil, nil, "main" }, { "sans cacher sa satisfaction", nil, nil, "mine" }, { "en soufflant comme un bœuf", nil, nil, "voix", mute = true },
+    { "en se massant l'épaule", nil, nil, "main" }, { "sans cacher sa satisfaction", nil, nil, "mine" }, { "en soufflant comme un bœuf", nil, "moimort", "voix", mute = true },
 },
 speech = {
     { "Pas mal, hein ?" }, { "J'ai connu pire." }, { "Et voilà le travail." }, { "T'es encore en un morceau, c'est déjà ça." }, { "Y en a d'autres ?" }, { "Ça m'a donné soif." },
@@ -312,11 +312,11 @@ speech = {
 battle = {
 acts = {
     { "se fond dans l'ombre près de {cible}", nil, "monte", "corps", mute = true }, { "fait signe à {cible} de se taire", nil, nil, "main" }, { "tend l'oreille et retient {cible} d'un geste", nil, nil, "main" },
-    { "rouvre lentement les yeux sur {cible}", nil, nil, "yeux", weak = true }, { "échange un regard avec {cible} avant l'assaut", nil, nil, "yeux" }, { "trace un signe dans l'air devant {cible}", nil, nil, "main" },
+    { "lève lentement les yeux vers {cible}", nil, nil, "yeux", weak = true }, { "échange un regard avec {cible} avant l'assaut", nil, nil, "yeux" }, { "trace un signe dans l'air devant {cible}", nil, nil, "main" },
     { "glisse un dernier conseil à l'oreille de {cible}", nil, "monte trophaut", "voix corps contact", mute = true }, { "montre à {cible} par où passer", nil, nil, "main" },
 },
 manners = {
-    { "sans un bruit", nil, nil, "voix", mute = true }, { "en retenant son souffle", nil, "moimort", "voix", mute = true }, { "avec un calme inquiétant", nil, nil, "mine" }, { "en effleurant son arme", nil, nil, "main" },
+    { "sans un bruit", nil, nil, "voix", mute = true }, { "en suspendant son souffle", nil, "moimort", "voix", mute = true }, { "avec un calme inquiétant", nil, nil, "mine" }, { "en effleurant son arme", nil, nil, "main" },
 },
 speech = {
     { "Ils sont proches." }, { "Attendez mon signal." }, { "Ils ne savent pas encore que nous sommes là." }, { "J'ai vu comment cela finit. Avancez." }, { "Laissez-les venir." }, { "La peur est déjà dans leur camp." },

@@ -12,11 +12,11 @@ local HISSING, VOWEL = FRP.wordSet("с з ш ж"), FRP.wordSet("а е ё и о �
 local grammar = {
     open = ": «", close = "»", date = "%d.%m.%Y", stop = ".", comma = ", ", voiced = " ",
     -- The full stop goes after the closing quote; "?", "!" and "…" stay inside. "со" before с, з, ш or ж and a consonant, and
-    -- before щ: со стражником, со Стефаном.
+    -- before щ and вс: со стражником, со Стефаном, со Всеволодом.
     finish = function(line)
         line = line:gsub(" с (([\208\209][\128-\191])([\208\209][\128-\191]))", function(start, first, second)
             first, second = FRP.lower(first), FRP.lower(second)
-            if first == "щ" or HISSING[first] and not VOWEL[second] then return " со " .. start end
+            if first == "щ" or first == "в" and second == "с" or HISSING[first] and not VOWEL[second] then return " со " .. start end
         end)
         return (line:gsub("([^%.])%.»$", "%1»."))
     end,

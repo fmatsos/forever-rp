@@ -55,7 +55,7 @@ local ui = {
     IDENTITY = "Identität",
     GESTURES = "Gesten",
     STATUS_RP = "Im Rollenspiel",
-    STATUS_OPEN = "Offen für Begegnungen",
+    STATUS_OPEN = "Offen für Gespräche",
     STATUS_HRP = "Außerhalb der Rolle",
     ID_NAME = "Rufname (leer: der Name des Charakters)",
     ID_TITLE = "Titel",
@@ -726,7 +726,7 @@ battle = {
 acts = {
     { "wirft {cible} einen wissenden Blick zu", nil, nil, "yeux" }, { "zieht die Kapuze tief ins Gesicht und nickt {cible} zu", nil, nil, "main tete" },
     { "tritt lautlos an die Seite von {cible}", nil, "monte", "corps voix", weak = true }, { "prüft die Klinge und sieht dann zu {cible}", nil, nil, "main yeux", weak = true },
-    { "gibt {cible} ein stummes Zeichen", nil, nil, "main voix" }, { "legt mit Blick auf {cible} mahnend einen Finger an die Lippen", nil, nil, "main yeux" },
+    { "gibt {cible} ein stummes Zeichen", nil, nil, "main", mute = true }, { "legt mit Blick auf {cible} mahnend einen Finger an die Lippen", nil, nil, "main yeux" },
     { "zeigt {cible} die Flanke des Feindes", nil, nil, "main" }, { "neigt kurz den Kopf in Richtung {cible}", nil, nil, "tete" },
 },
 manners = {
@@ -1123,8 +1123,10 @@ local WORN = { { " ist([ %.,!%?])", " is'%1" }, { " nicht([ %.,!%?])", " nich'%1
 local LIGHT = { { " ist([ %.,!%?])", " is'%1", 1 } }
 local UNWORN = { -- the rough tone in the mouth of a people that never cuts its words short
     { " Dacht ich", " Dachte ich" }, { " Wusst ich", " Wusste ich" }, { " hätt ich", " hätte ich" }, { " ich würd ", " ich würde " }, { " ich würd's ", " ich würde es " },
+    { " Ich sag([ ,])", " Ich sage%1" }, { " ich wär", " ich wäre" }, { " Ich komm ", " Ich komme " }, { " ich geh ", " ich gehe " }, { " läg ich", " läge ich" }, { " tu%.", " tue." },
     { "([%a\128-\255]+) sich's ", "%1 es sich " }, { "(%a)'s([ %.,!%?])", "%1 es%2" },
     { " hab([ %.,!%?])", " habe%1" }, { " Hab([ %.,!%?])", " Habe%1" }, { " red nicht", " rede nicht" }, { " ich sag([ %.,!%?])", " ich sage%1" },
+    { " Mach es gut", " Mach's gut" }, -- the set phrase
 }
 local CALM = { { "!", "." } }
 local accents = {

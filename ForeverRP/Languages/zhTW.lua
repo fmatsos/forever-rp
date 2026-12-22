@@ -782,7 +782,7 @@ speech = {
 gestures = {
 friend = {
 acts = {
-    { "張開雙臂朝{cible}撲過去", nil, "monte trophaut", "main contact corps" }, { "一把抱住{cible}轉了半圈", nil, "monte trophaut moipetit", "main contact" },
+    { "張開雙臂朝{cible}撲過去", nil, "monte trophaut", "main contact corps" }, { "一把抱住{cible}轉了半圈", nil, "monte trophaut moipetit tauren", "main contact" },
     { "朝{cible}直揮手", nil, nil, "main" }, { "跟{cible}響亮地擊了個掌", nil, "monte trophaut", "main contact" },
     { "一見{cible}就笑開了花", nil, nil, "mine" }, { "蹦到{cible}面前", nil, "monte", "corps", weak = true },
     { "朝{cible}大呼小叫地招手", nil, "moitauren moimort", "main voix", weak = true }, { "把{cible}拉到桌邊坐下", "auberge", "monte trophaut", "main contact", w = 2 },
@@ -854,7 +854,7 @@ speech = {
     { "贏啦！" }, { "看到沒？看到沒！" }, { "我就說我們很強吧！" }, { "剛剛那招，我練了很久。騙你的。" },
     { "活著真好，肚子還會餓。", nil, "moimort" }, { "走走走，慶功去！" }, { "好險好險，腿都嚇軟了。" }, { "你太神啦！" },
     { "這件事我要吹一輩子。" }, { "下次讓敵人排好隊。" }, { "沒受傷吧？有的話別嚇我。" }, { "默契滿分！" },
-    { "我閉著眼都能贏。剛才就閉了。" }, { "我得先坐一下啦。" },
+    { "我閉著眼都能贏。剛才就閉了。" }, { "讓我喘口氣啦。", nil, "moimort" },
     { "神醫！受我一拜！", "soigneur", nil, nil, w = 2 }, { "法師好猛，下次烤肉找你。", "mage", nil, nil, w = 2 },
     { "初生之犢不怕虎，讚喔！", "jeune", nil, nil, w = 2 }, { "薑果然是老的辣！", "aguerri", nil, nil, w = 2 },
 } },

@@ -189,6 +189,7 @@ if LANG == "ru" then -- the preposition grows before two consonants
     local finish = FRP.grammar().finish
     assert(finish("чокается с стражником") == "чокается со стражником" and finish("чокается с Стефаном") == "чокается со Стефаном")
     assert(finish("чокается с Семеном") == "чокается с Семеном" and finish("чокается с Борином") == "чокается с Борином")
+    assert(finish("чокается с Всеволодом") == "чокается со Всеволодом" and finish("чокается с Виктором") == "чокается с Виктором")
 end
 
 for _ = 1, 30 do -- the examples keep the markup, cases included

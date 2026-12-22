@@ -357,7 +357,7 @@ speech = {
     farewell = {
         { "Que la plaine soit douce sous nos sabots.", "tauren" }, { "Que la Terre-mère veille sur cette route.", nil, "pnj" }, { "Les sentiers se recroisent toujours." }, { "Que l'herbe soit douce sous nos pas." },
         { "Que les pas soient légers, et le cœur aussi." }, { "La plaine est grande, mais on s'y retrouve." }, { "Que la Terre-mère nous réunisse." },
-        { "Il est temps de reprendre le sentier." }, { "An'she montrera la route.", "jour" },
+        { "Il est temps de reprendre le sentier." }, { "An'she montrera la route.", nil, "soir nuit" },
     },
 } }
 
@@ -369,7 +369,7 @@ manners = {
 speech = {
     greet = {
         { "La Dame noire observe." }, { "J'ai connu des tombes plus animées.", nil, "noble comptoir" }, { "Ne faites pas attention à l'odeur.", nil, "rustre" }, { "Tiens, un vivant. Ça se fait rare.", "homme", "mort pnj connu" }, { "Belle journée pour ne pas être mort. Pour certains.", "jour", "noble" },
-        { "Encore debout. Moi aussi, contre toute attente." }, { "Ah. De la visite." }, { "Merveilleux. De la compagnie." },
+        { "Encore debout. Moi aussi, contre toute attente." }, { "Ah. Quelqu'un." }, { "Merveilleux. De la compagnie." },
         { "Qu'est-ce que c'est, encore ?", "rustre", "connu ami" }, { "Il paraît que l'air est frais. Ou chaud. Je ne sais plus.", "dehors" }, { "J'ai mis ma plus belle mâchoire pour sortir.", nil, "noble" },
         { "Une chambre sans soleil, et sans prêtre.", "aubergiste", "noble" }, { "On dort mieux à Fossoyeuse. Beaucoup mieux.", nil, "ville" }, { "Rien de tel qu'une promenade, quand on a encore ses jambes.", "dehors" },
     },
@@ -467,7 +467,7 @@ speech = {
 local ISLES = { -- the "ne" goes; only the first "je" wears down, all of them would be tiring to read
     { " ([Jj])e ne ", " %1e " }, { " ([Jj])e n'", " %1'" }, { " ([Vv]ous) ne ", " %1 " }, { " ([Vv]ous) n'", " %1 " }, { " ([Oo]n) n'", " %1 " }, { " ([Ii]ls) ne ", " %1 " }, { " ([Ii]ls) n'", " %1 " },
     { " Vous avez ", " Z'avez " }, { " Vous êtes ", " Z'êtes " }, { " ne changez ", " changez " }, { " n'oubliez ", " oubliez " }, { " que ça ne s'est ", " que ça s'est " },
-    { " ([Jj])e ([bcdfglmpqrstv][^'])", " %1'%2", 1 }, { " Cela ", " Ça " }, { " cela%f[%A]", " ça" }, { " Il y a ", " Y a " }, { " Il faut ", " Faut " },
+    { " ([Jj])e ([bcdfglmpqrstv][^'])", " %1'%2", 1 }, { " Cela ", " Ça " }, { " cela%f[%A]", " ça" }, { " Il y a ", " Y a " }, { " Il faut ", " Faut " }, { " Rien ne ", " Rien " },
 }
 local WORN = { { " petit", " p'tit" }, { " peut%-être", " p't-être" }, { " Voilà ", " V'là " }, { " voilà ", " v'là " } } -- the dwarves go further
 for i, rule in ipairs(ISLES) do if not rule[2]:find("Z'") then table.insert(WORN, #WORN - 3, rule) end end
@@ -483,6 +483,7 @@ local UNWORN = { -- the rough tone, in the mouth of a people that never cuts its
     { " Mais va pas ", " Mais ne va pas " }, { " Et joue pas ", " Et ne joue pas " }, { " Dis rien ", " Ne dis rien " }, { " Touche à rien ", " Ne touche à rien " },
     { " Reste pas ", " Ne reste pas " }, { " Touche pas ", " Ne touche pas " }, { " Laisse pas ", " Ne laisse pas " }, { " Traîne pas ", " Ne traîne pas " }, { " Va pas ", " Ne va pas " },
     { " T'aurais ", " Tu aurais " }, { " T'en as ", " Tu en as " }, { " t'étais ", " tu étais " }, { " T'inquiète,", " Ne t'inquiète pas," },
+    { ", y a ", ", il y a " }, { " soit jamais ", " ne soit jamais " },
 }
 local CALM = { { " !", "." } }
 -- An accent only bears on these tones: a noble dwarf minds their language, and only the rough tone has words to mend.
