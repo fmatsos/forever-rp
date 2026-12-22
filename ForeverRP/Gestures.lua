@@ -43,6 +43,9 @@ function FRP.cleanText(text, max)
     return text
 end
 
+-- A text the player may have left empty, else nil.
+function FRP.filled(text) return text ~= "" and text or nil end
+
 ---------------------------------------------------------------- Lines
 
 -- A name in the Russian cases: genitive, dative, accusative, instrumental, prepositional (what the client declines).
@@ -56,8 +59,7 @@ end
 -- is the name in the second of the cases above.
 function FRP.renderGesture(line, targetSex, vars)
     local selfSex = UnitSex("player")
-    line = line:gsub("{([^{}|]*)|([^{}|]*)}", function(m, f) if targetSex == 3 then return f end return m end)
-    line = line:gsub("%[([^%[%]|]*)|([^%[%]|]*)%]", function(m, f) if selfSex == 3 then return f end return m end)
+    line = FRP.agree(line, targetSex):gsub("%[([^%[%]|]*)|([^%[%]|]*)%]", selfSex == 3 and "%2" or "%1")
     line = line:gsub("{(%a+):?(%d?)}", function(key, case)
         if vars[key] == "{" .. key .. "}" then return nil end -- an example shown to the player keeps its markup
         if case ~= "" and DeclineName then return declined(vars[key] or "", key == "cible" and targetSex or selfSex)[tonumber(case)] end
@@ -86,9 +88,14 @@ end
 -- ForeverRPCharDB.lines[id], like the library's). ForeverRPCharDB.replies[gesture][kind] = true: a gesture, the
 -- library's or the player's, also offered in reply to that kind of received emote.
 local MAX_CUSTOM = 8
-function FRP.customGestures()
-    ForeverRPCharDB.custom = ForeverRPCharDB.custom or {}
-    return ForeverRPCharDB.custom
+function FRP.customGestures() return FRP.charTable("custom") end
+
+-- Ids of every gesture: the library's, then the player's.
+function FRP.allGestures()
+    local list = {}
+    for _, id in ipairs(FRP.GESTURE_ORDER) do list[#list + 1] = id end
+    for _, custom in ipairs(FRP.customGestures()) do list[#list + 1] = custom.id end
+    return list
 end
 
 function FRP.gestureLabel(gesture)
@@ -123,10 +130,10 @@ function FRP.removeCustomGesture(gesture)
 end
 
 function FRP.setReply(gesture, kind, on)
-    ForeverRPCharDB.replies = ForeverRPCharDB.replies or {}
-    local kinds = ForeverRPCharDB.replies[gesture] or {}
+    local replies = FRP.charTable("replies")
+    local kinds = replies[gesture] or {}
     kinds[kind] = on or nil
-    ForeverRPCharDB.replies[gesture] = next(kinds) and kinds or nil
+    replies[gesture] = next(kinds) and kinds or nil
 end
 
 function FRP.isReply(gesture, kind)
@@ -142,13 +149,9 @@ end
 FRP.MAX_REPLY_EMOTES = 6
 
 local function tokenReplies(token, create)
-    ForeverRPCharDB.emoteReplies = ForeverRPCharDB.emoteReplies or {}
-    local replies = token and ForeverRPCharDB.emoteReplies[token]
-    if not replies and create then
-        replies = {}
-        ForeverRPCharDB.emoteReplies[token] = replies
-    end
-    return replies
+    local byToken = FRP.charTable("emoteReplies")
+    if create then byToken[token] = byToken[token] or {} end
+    return token and byToken[token]
 end
 
 -- Reply emotes for a received emote (token may be nil: the kind as a whole), and the level they come from.
@@ -172,8 +175,7 @@ function FRP.setReplyEmote(kind, token, emote, on)
     if token then
         tokenReplies(token, true).emotes = list
     else
-        ForeverRPCharDB.replyEmotes = ForeverRPCharDB.replyEmotes or {}
-        ForeverRPCharDB.replyEmotes[kind] = list
+        FRP.charTable("replyEmotes")[kind] = list
     end
     return true
 end
@@ -195,7 +197,7 @@ end
 
 function FRP.isTokenGesture(token, gesture)
     local replies = tokenReplies(token)
-    return replies ~= nil and replies.gestures ~= nil and replies.gestures[gesture] == true
+    return replies and replies.gestures and replies.gestures[gesture] or false
 end
 
 -- Label of a game emote: ours, or the client's slash command ("/signe" -> "Signe").
@@ -226,12 +228,9 @@ function FRP.replyGestures(kind, token)
         end
     end
     add(FRP.RESPONSE_KINDS[kind].gesture)
-    for _, gesture in ipairs(FRP.GESTURE_ORDER) do if FRP.isReply(gesture, kind) then add(gesture) end end
-    for _, custom in ipairs(FRP.customGestures()) do if FRP.isReply(custom.id, kind) then add(custom.id) end end
-    if token then
-        for _, gesture in ipairs(FRP.GESTURE_ORDER) do if FRP.isTokenGesture(token, gesture) then add(gesture) end end
-        for _, custom in ipairs(FRP.customGestures()) do if FRP.isTokenGesture(token, custom.id) then add(custom.id) end end
-    end
+    local all = FRP.allGestures()
+    for _, gesture in ipairs(all) do if FRP.isReply(gesture, kind) then add(gesture) end end
+    for _, gesture in ipairs(all) do if FRP.isTokenGesture(token, gesture) then add(gesture) end end
     return list
 end
 
@@ -242,31 +241,38 @@ local function salutation(hour)
     return list[(hour >= 5 and hour < 18) and 1 or 2]
 end
 
-local recent = {} -- "who\nline" -> time, in memory only
-function FRP.chooseLine(gesture, target)
-    local myName = FRP.identity().name
-    local vars = { cible = target.guard and FRP.grammar().guard and FRP.grammar().guard[target.sex == 3 and 2 or 1] or target.name, lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or GetZoneText(),
-        moi = myName and myName ~= "" and myName or UnitName("player"),
+-- What {cible}, {moi}... stand for in a line said to this target, here and now.
+local function variables(target)
+    local guard = target.guard and FRP.grammar().guard
+    return { cible = guard and guard[target.sex == 3 and 2 or 1] or target.name,
+        moi = FRP.filled(FRP.identity().name) or UnitName("player"),
+        lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or GetZoneText(),
         salutation = salutation(GetGameTime()) }
-    local lines, fresh = ownLines(gesture), {}
-    if not lines and FRP.generatorPieces(gesture) then
-        local flags, line, pieces = FRP.situation(gesture, target), nil, nil
-        for try = 1, 20 do -- a line already said to this person, or too long for the chat: another draw
-            line, pieces = FRP.generate(gesture, flags)
-            line = FRP.renderGesture(line, target.sex, vars)
-            local last = recent[target.name .. "\n" .. line]
-            if #line <= CHAT_BYTES and (try > 10 or not last or time() - last > NO_REPEAT) then break end
-        end
-        return line, pieces
+end
+
+local saidAt = {} -- "who\nline" -> time, in memory only
+local function justSaid(target, line)
+    local last = saidAt[target.name .. "\n" .. line]
+    return last and time() - last <= NO_REPEAT
+end
+
+-- A line for this gesture, and what it comes from: the player's own line, or the pieces the generator put together.
+function FRP.chooseLine(gesture, target)
+    local vars, own = variables(target), ownLines(gesture)
+    if own then
+        local fresh = {}
+        for _, line in ipairs(own) do if not justSaid(target, line) then fresh[#fresh + 1] = line end end
+        local pool = #fresh > 0 and fresh or own
+        local raw = pool[math.random(#pool)]
+        return FRP.renderGesture(raw, target.sex, vars), raw
     end
-    lines = lines or {}
-    for _, line in ipairs(lines) do
-        local last = recent[target.name .. "\n" .. line]
-        if not last or time() - last > NO_REPEAT then fresh[#fresh + 1] = line end
+    local flags, line, pieces = FRP.situation(gesture, target), nil, nil
+    for try = 1, 20 do -- a line already said to this person, or too long for the chat: another draw
+        line, pieces = FRP.generate(gesture, flags)
+        line = FRP.renderGesture(line, target.sex, vars)
+        if #line <= CHAT_BYTES and (try > 10 or not justSaid(target, line)) then break end
     end
-    local pool = #fresh > 0 and fresh or lines
-    local raw = pool[math.random(#pool)]
-    return FRP.renderGesture(raw, target.sex, vars), raw
+    return line, pieces
 end
 
 -- target = { name = first name, sex, guid, full = "Name Surname" }; line chosen beforehand (shown on hover).
@@ -277,7 +283,7 @@ function FRP.sendGesture(target, line, raw)
         FRP.markPieces(raw)
         raw = line
     end
-    recent[target.name .. "\n" .. raw] = time()
+    saidAt[target.name .. "\n" .. raw] = time()
     FRP.meet(target.guid, target.full)
 end
 

@@ -51,6 +51,12 @@ function FRP.keep(listName, record, size)
     if #list > size then table.remove(list, 1) end
 end
 
+-- A table of the character's SavedVariables, created when first needed.
+function FRP.charTable(name)
+    ForeverRPCharDB[name] = ForeverRPCharDB[name] or {}
+    return ForeverRPCharDB[name]
+end
+
 local loggedErrors = {}
 FRP.errors = {}
 function FRP.logError(where, err)

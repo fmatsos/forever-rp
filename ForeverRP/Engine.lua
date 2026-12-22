@@ -16,11 +16,15 @@ local function tanh(x)
     return (e - 1) / (e + 1)
 end
 
--- Fills "{enemy}" and picks the gender form of every "{masculine|feminine}" (sex 3 = female, else masculine).
+-- Picks the gender form of every "{masculine|feminine}" (sex 3 = female, else masculine).
+function FRP.agree(text, sex)
+    return (text:gsub("{([^{}|]*)|([^{}|]*)}", sex == 3 and "%2" or "%1"))
+end
+
+-- A text of the legend: "{enemy}" filled, then agreement.
 function FRP.render(text, sex, faction)
     local enemies = FRP.tr(FRP.ENEMY)
-    text = text:gsub("{enemy}", enemies[faction or ""] or enemies.Alliance)
-    return (text:gsub("{([^{}|]*)|([^{}|]*)}", function(m, f) if sex == 3 then return f end return m end))
+    return FRP.agree(text:gsub("{enemy}", enemies[faction or ""] or enemies.Alliance), sex)
 end
 
 -- Stable variant (rendering rule 5): the same character always gets the same wording of a fact.
@@ -264,8 +268,7 @@ end
 
 -- Hiding applies to a subject (one faction, one craft...), so a higher tier stays hidden too.
 function FRP.setHidden(subject, hidden)
-    ForeverRPCharDB.hidden = ForeverRPCharDB.hidden or {}
-    ForeverRPCharDB.hidden[subject] = hidden or nil
+    FRP.charTable("hidden")[subject] = hidden or nil
     if FRP.lastSnapshot then
         FRP.legend = FRP.compose(FRP.lastSnapshot)
         if FRP.onLegend then FRP.onLegend() end
