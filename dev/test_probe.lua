@@ -10,6 +10,18 @@ assert(factions[3].isCollapsed == true, "the player's collapsed header must be c
 assert(p.questCount == 3 and ForeverRPCharDB.completedQuests[1] == 783)
 assert(p.names.joined == "Borin Stonehand" and p.apis["C_ChatInfo.SendAddonMessage"] == true)
 
+-- Gear, weather, maps, statistics; a secret health is never saved.
+assert(p.gear.back[7] == 1 and p.gear.head == false and p.gear.cloakShown[1] == false and p.weather[1].type == 1)
+assert(p.maps[1].uncovered == 2 and p.maps[2].uncovered == 0 and p.statistics[1].value == "7" and #p.instances == 0)
+assert(p.health.secret == true and p.health.value == "<secret>" and p.health.max == 200)
+-- Recorded while playing; an event this client does not know is told, not registered.
+fire("WEATHER_CHANGED")
+fire("ENCOUNTER_END", 1, "Edwin VanCleef", 1, 5, 1, {})
+fire("PLAYER_REGEN_ENABLED")
+local w = ForeverRPDB.world
+assert(#w == 3 and w[1].data[1].type == 1 and w[2].data[2] == "Edwin VanCleef" and w[2].data[6] == "table" and w[3].data.secret == true)
+assert(table.concat(ForeverRPDB.log, " "):find("event unknown: BOSS_KILL", 1, true))
+
 -- Self pings: full name and first name whispers, plus yell; the full-name one is answered.
 local channels = {}
 for _, m in ipairs(sent) do channels[#channels + 1] = m.chatType .. ":" .. tostring(m.target) end

@@ -71,7 +71,7 @@ Un fait est une entrée d'un catalogue écrit à la main (section 5.2). Il conti
 | Grand maître d'un métier | « Ses lames se reconnaissent au premier coup d'œil. » |
 
 **La légende affichée** se compose de deux éléments :
-- au plus **trois faits**, choisis parmi les plus marquants : notoriété la plus haute, et les plus rares d'abord ;
+- au plus **trois faits**, choisis parmi les plus marquants : notoriété la plus haute, et les plus rares d'abord (règle remplacée dans la prochaine version, section 13) ;
 - une **épithète** tirée du fait dominant (« le Défenseur de la Marche », « l'Ami des furbolgs »).
 
 Les faits banals que tout le monde partage (avoir tué Hogger) ne s'affichent jamais.
@@ -379,6 +379,42 @@ Autre constat : le GUID d'un joueur croisé porte un autre numéro de royaume qu
 
 1. **Légende locale** : catalogue de départ, moteur, info-bulle et fiche sur son propre personnage, vue « Pourquoi ? ». Faite dans la 0.1.0 : `Catalog.lua` (capitales, factions marquantes, métiers, JcJ, deux quêtes ; textes fr et en avec accords `{m|f}`), `Engine.lua`, `Sheet.lua` (`/frp`). Une ville natale honorée est trop banale pour être racontée ; le palier le plus haut d'un même sujet l'emporte. 
 2. **Gestes** : réponses en un clic aux emotes reçues, puis bibliothèque de phrases et tons, puis panneau contextuel. Fait dans la 0.1.0 avec l'identité (3.1), le statut, le registre des rencontres et la fin de l'étape 1 (variantes, passé des événements) ; pas encore les petites scènes (usage 3). À vérifier en jeu : le nom de cible de `PerformEmote`, et les emotes reçues d'autres joueurs.
-3. **Échange entre deux clients** : `/frp ping` avec un second joueur (section 11, « Reste à vérifier »), puis `Q`/`L`/`N` en WHISPER, cache, info-bulle des autres.
-4. **Témoignages** : propositions après rencontre, `T`, seuil de Wilson, consentement.
-5. **Plus tard** : réplication en guilde, liens « compagnon de route », passerelle MSP.
+3. **Légende enrichie et gestes situés** (prochaine version publiée) : section 13.
+4. **Échange entre deux clients** (repoussé : pas de second joueur pour l'essai) : `/frp ping` avec un second joueur (section 11, « Reste à vérifier »), puis `Q`/`L`/`N` en WHISPER, cache, info-bulle des autres.
+5. **Témoignages** : propositions après rencontre, `T`, seuil de Wilson, consentement.
+6. **Plus tard** : réplication en guilde, liens « compagnon de route », passerelle MSP.
+
+## 13. Prochaine version : légende enrichie et gestes situés
+
+Décidé le 22/12/2026. L'addon s'adresse à des inconnus et doit intéresser un joueur seul à l'avoir ; l'échange et les témoignages attendent.
+
+**Légende** : plus de 200 faits, contre une quarantaine. Si la portée est trop grande, c'est ce nombre qui cède (100 à 150 faits bien écrits).
+- Grandes quêtes des deux camps, y compris à bas niveau ; quêtes de classe et de peuple ; factions ; paliers de métiers.
+- Voyages : lieux lointains ou dangereux, capitales ennemies, coins reculés, palier de grand voyageur. Pas les zones de départ.
+- Donjons, raids et boss : d'abord par les quêtes rendues, et par les statistiques du jeu si la sonde les trouve. La victoire enregistrée en direct s'y ajoute, signalée comme non essayée.
+- Trois faits montrés : le plus renommé, le plus récent, puis un sujet différent des deux autres. Remplace la règle de la section 3.2.
+
+**Gestes** : ils tiennent compte
+- de l'équipement : capuche, cape, gants, arme ou bouclier ne sont cités que portés et affichés ;
+- de la météo ;
+- de l'état du personnage : blessé, sortant d'un combat, revenant d'entre les morts ;
+- de sa propre légende : environ une parole sur dix, jamais un fait masqué.
+
+**Ordre** : sonde ; gestes situés ; quêtes et factions ; métiers, voyages et donjons ; allusions à la légende. Chaque lot est essayé en jeu en français. Les neuf autres langues ne sont écrites qu'une fois le contenu figé.
+
+**Relecture** : chaque fait est lu par un relecteur indépendant, dans chaque langue. Les gestes gardent le seuil de 6 lignes fausses au plus sur 288.
+
+**Publication** : après quelques soirées de jeu en français sans erreur au journal, sur GitHub et CurseForge, à la main. Les langues non relues par des natifs sont signalées.
+
+### À sonder
+
+`/frp probe` lit d'un coup l'équipement, la météo, les cartes découvertes, les statistiques et les instances enregistrées. En jouant, la sonde note les changements de temps, les boss, la mort et la lisibilité de la santé.
+
+| Question | D'après la documentation du client |
+|---|---|
+| Équipement porté, heaume et cape affichés | Fonctions présentes |
+| Météo | `C_Weather.GetCurrentWeather()` : type (clair, pluie, neige, tempête de sable, divers) et intensité ; événement `WEATHER_CHANGED` |
+| Lieux découverts avant l'addon | `C_MapExplorationInfo.GetExploredMapTextures(carte)` : les voyages passés pourraient compter |
+| Boss vaincus avant l'addon | Statistiques présentes, contenu inconnu |
+| Boss vaincus en direct | `ENCOUNTER_END`, avec identifiant et succès ; à essayer en donjon |
+| Santé | Annoncée secrète : « blessé » risque d'être impossible à savoir |

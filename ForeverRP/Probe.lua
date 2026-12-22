@@ -18,6 +18,9 @@ local APIS = {
     "UnitNameUnmodified", "UnitFullName", "UnitSex", "IsTrialAccount", "IsVeteranTrialAccount", "issecretvalue",
     "GetTimePreciseSec", "IsResting", "GetSubZoneText", "GetGameTime", "TooltipDataProcessor.AddTooltipPostCall",
     "Settings.RegisterVerticalLayoutCategory",
+    "C_Weather.GetCurrentWeather", "C_Item.GetItemInfoInstant", "GetInventoryItemID", "ShowingHelm", "ShowingCloak",
+    "C_MapExplorationInfo.GetExploredMapTextures", "C_Map.GetMapChildrenInfo", "GetStatisticsCategoryList", "GetStatistic",
+    "GetSavedInstanceInfo", "GetSavedInstanceEncounterInfo", "UnitIsDeadOrGhost",
 }
 
 local SELF_WAIT = 10
@@ -57,6 +60,61 @@ local function restrictions()
     return states
 end
 
+-- What gestures and legend could also draw on (docs/conception.md 13): gear worn, weather, health, maps uncovered,
+-- the game's statistics, instances. Nothing in the addon uses it before a real client has answered.
+local SLOTS = { head = 1, shoulder = 3, chest = 5, hands = 10, back = 15, mainHand = 16, offHand = 17, ranged = 18 }
+local MAX_STATISTICS = 1500
+
+local function listGear()
+    local gear = { helmShown = call(ShowingHelm), cloakShown = call(ShowingCloak), sheath = call(GetSheathState) }
+    for name, slot in pairs(SLOTS) do
+        local item = GetInventoryItemID("player", slot)
+        gear[name] = item and call(C_Item.GetItemInfoInstant, item) or false
+    end
+    return gear
+end
+
+-- Zones of the world map, with the number of pieces of map uncovered: also those seen before the addon.
+local function listMaps()
+    local maps = {}
+    for _, map in ipairs(C_Map.GetMapChildrenInfo(C_Map.GetFallbackWorldMapID(), nil, true) or {}) do
+        local pieces = C_MapExplorationInfo.GetExploredMapTextures(map.mapID)
+        maps[#maps + 1] = { id = map.mapID, name = map.name, type = map.mapType, uncovered = pieces and #pieces or 0 }
+    end
+    return maps
+end
+
+-- Every statistic with its value: does the client count dungeon bosses, deaths...?
+local function listStatistics()
+    local list = {}
+    for _, category in ipairs(GetStatisticsCategoryList()) do
+        for i = 1, GetCategoryNumAchievements(category) do
+            local id, name = GetAchievementInfo(category, i)
+            if id and #list < MAX_STATISTICS then
+                list[#list + 1] = { id = id, name = name, category = category, value = FRP.plain((GetStatistic(id))) }
+            end
+        end
+    end
+    return list
+end
+
+local function listInstances()
+    local list = {}
+    for i = 1, GetNumSavedInstances() do list[i] = call(GetSavedInstanceInfo, i) end
+    return list
+end
+
+local function health()
+    local now = UnitHealth("player")
+    return { secret = FRP.isSecret(now), value = FRP.plain(now), max = FRP.plain(UnitHealthMax("player")),
+        dead = FRP.plain(UnitIsDeadOrGhost("player")) }
+end
+
+local function listOr(fn) -- a list, or why there is none
+    local ok, result = pcall(fn)
+    return ok and result or ("error: " .. tostring(result))
+end
+
 FRP.commands.probe = function()
     local rules = {}
     for _, name in ipairs({ "HardcoreRuleset", "PvPRuleset", "RPRuleset" }) do
@@ -85,11 +143,10 @@ FRP.commands.probe = function()
         pvpLifetime = call(GetPVPLifetimeStats), pvpSession = call(GetPVPSessionStats),
         professions = call(GetProfessions),
         apis = {},
+        gear = listOr(listGear), weather = call(C_Weather and C_Weather.GetCurrentWeather), health = listOr(health),
+        maps = listOr(listMaps), statistics = listOr(listStatistics), instances = listOr(listInstances),
     }
-    local okF, factions = pcall(listFactions)
-    p.factions = okF and factions or ("error: " .. tostring(factions))
-    local okS, skills = pcall(listSkills)
-    p.skills = okS and skills or ("error: " .. tostring(skills))
+    p.factions, p.skills = listOr(listFactions), listOr(listSkills)
     local okQ, quests = pcall(C_QuestLog.GetAllCompletedQuestIDs)
     p.questCount = okQ and #quests or ("error: " .. tostring(quests))
     ForeverRPCharDB.completedQuests = okQ and quests or nil -- per character, can be long
@@ -145,6 +202,28 @@ for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA" }) do
         end)
     end)
 end
+
+-- Weather, bosses, death, health in and out of a fight. An event this client does not know would be an error.
+local function watch(event, read)
+    if not C_EventUtils.IsEventValid(event) then return FRP.log("event unknown: %s", event) end
+    FRP.on(event, function(_, ...)
+        local record = place()
+        record.at, record.event, record.data = FRP.now(), event, read(...)
+        FRP.keep("world", record, 100)
+    end)
+end
+FRP.on("ADDON_LOADED", function(_, name)
+    if name ~= addonName then return end
+    local function weather() return call(C_Weather and C_Weather.GetCurrentWeather) end
+    for _, event in ipairs({ "WEATHER_CHANGED", "ZONE_CHANGED_NEW_AREA" }) do watch(event, weather) end
+    local function values(...)
+        local list = { ... }
+        for i = 1, #list do list[i] = type(list[i]) ~= "table" and FRP.plain(list[i]) or "table" end
+        return list
+    end
+    for _, event in ipairs({ "ENCOUNTER_START", "ENCOUNTER_END", "BOSS_KILL" }) do watch(event, values) end
+    for _, event in ipairs({ "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do watch(event, health) end
+end)
 
 -- Are other players' GUID, name and sex secret? Counted per context ("party", "none/combat"...).
 local function sampleUnit(unit)

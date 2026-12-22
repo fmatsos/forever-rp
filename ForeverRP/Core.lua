@@ -110,7 +110,7 @@ FRP.on("ADDON_LOADED", function(_, name)
     if name ~= addonName then return end
     ForeverRPDB = ForeverRPDB or {}
     ForeverRPCharDB = ForeverRPCharDB or {}
-    for _, key in ipairs({ "log", "restrictions", "targets", "emotes", "received", "encounters", "positions" }) do
+    for _, key in ipairs({ "log", "restrictions", "targets", "emotes", "received", "encounters", "positions", "world" }) do
         ForeverRPDB[key] = ForeverRPDB[key] or {}
     end
     FRP.log("loaded %s", FRP.version)

@@ -213,3 +213,25 @@ TargetFrame = CreateFrame("Button", "TargetFrame")
 function TargetFrame:GetFrameLevel() return 5 end
 nameBar, manaBar = CreateFrame("Frame"), CreateFrame("Frame")
 TargetFrame.TargetFrameContent = { TargetFrameContentMain = { ReputationColor = nameBar, ManaBar = manaBar } }
+
+-- What the probe looks at: gear, weather, maps uncovered, statistics, instances. Health is secret, as documented.
+function GetInventoryItemID(_, slot) return slot == 15 and 2059 or nil end
+C_Item = { GetItemInfoInstant = function(id) return id, "Armor", "Cloth", "INVTYPE_CLOAK", 1, 4, 1 end }
+function ShowingHelm() return true end
+function ShowingCloak() return false end
+function GetSheathState() return 1 end
+weather = { type = 1, intensity = 0.5 }
+C_Weather = { GetCurrentWeather = function() return weather end }
+function UnitHealth() return secretwrap(100) end
+function UnitHealthMax() return 200 end
+function UnitIsDeadOrGhost() return false end
+C_Map.GetFallbackWorldMapID = function() return 947 end
+C_Map.GetMapChildrenInfo = function() return { { mapID = 1426, name = "Dun Morogh", mapType = 3 }, { mapID = 1446, name = "Tanaris", mapType = 3 } } end
+C_MapExplorationInfo = { GetExploredMapTextures = function(id) return id == 1426 and { {}, {} } or nil end }
+function GetStatisticsCategoryList() return { 130 } end
+function GetCategoryNumAchievements() return 1 end
+function GetAchievementInfo() return 60, "Total deaths" end
+function GetStatistic() return "7" end
+function GetNumSavedInstances() return 0 end
+function GetSavedInstanceInfo() end
+C_EventUtils = { IsEventValid = function(event) return event ~= "BOSS_KILL" end }
