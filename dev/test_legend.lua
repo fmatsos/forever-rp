@@ -29,7 +29,14 @@ fire("PLAYER_ENTERING_WORLD")
 timers[1]()
 timers = {}
 assert(FRP.lastSnapshot.complete == false and ForeverRPCharDB.legendSince == nil and ForeverRPCharDB.facts.smith_1 == nil)
-completedQuests = QUESTS
+-- Quests there, but the reputations still on their way: read again a little later, without any message.
+local late
+completedQuests, factions, late = QUESTS, {}, factions
+FRP.refresh()
+assert(FRP.lastSnapshot.complete == false and ForeverRPCharDB.legendSince == nil)
+factions = late
+runTimers()
+assert(FRP.lastSnapshot.complete and ForeverRPCharDB.legendSince)
 FRP.refresh()
 local l = FRP.legend
 assert(table.concat(l.shown, " / ") == told("smith_1") .. " / " .. told("mining_1") .. " / " .. told("firstaid_1"),

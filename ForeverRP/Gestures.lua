@@ -48,7 +48,7 @@ function FRP.filled(text) return text ~= "" and text or nil end
 -- A name in the Russian cases: genitive, dative, accusative, instrumental, prepositional (what the client declines).
 local function declined(name, sex)
     local forms = { DeclineName(name, sex, 1) }
-    for case = 1, 5 do forms[case] = forms[case] or name end
+    for case = 1, 5 do forms[case] = FRP.filled(forms[case]) or name end
     return forms
 end
 
@@ -102,6 +102,7 @@ local function justSaid(target, line)
 end
 
 -- A line for this gesture, and what it comes from: the player's own line, or the pieces the generator put together.
+-- Nothing for a gesture of the player's that lost its lines or was deleted while its button was shown.
 function FRP.chooseLine(gesture, target)
     local vars, own = variables(target), ownLines(gesture)
     if own then
@@ -109,8 +110,9 @@ function FRP.chooseLine(gesture, target)
         for _, line in ipairs(own) do if not justSaid(target, line) then fresh[#fresh + 1] = line end end
         local pool = #fresh > 0 and fresh or own
         local raw = pool[math.random(#pool)]
-        return FRP.renderGesture(raw, target.sex, vars), raw
+        return FRP.cleanText(FRP.renderGesture(raw, target.sex, vars), CHAT_BYTES), raw
     end
+    if not FRP.GESTURES[gesture] then return nil end
     local flags, line, pieces = FRP.situation(gesture, target), nil, nil
     for try = 1, 20 do -- a line already said to this person, or too long for the chat: another draw
         line, pieces = FRP.generate(gesture, flags)
@@ -132,18 +134,19 @@ function FRP.sendGesture(target, line, raw)
     FRP.meet(target.guid, target.full)
 end
 
--- Is your name in the text, as a whole word where words are apart (bytes above 127 are letters), in any Russian case?
+-- Is your name in the text, as a whole word where words are apart, in any Russian case? Signs outside ASCII (« “ ¡ …) are
+-- made spaces first: any other byte above 127 is a letter.
 function FRP.namesMe(text)
     local me = UnitName("player")
     if FRP.isSecret(me) then return false end
+    text = text:gsub("\194[\128-\191]", " "):gsub("\226\128[\128-\191]", " ")
     local names = { me }
-    if DeclineName then for _, form in ipairs(declined(me, UnitSex("player"))) do names[#names + 1] = form end end
+    if FRP.lang == "ru" and DeclineName then for _, form in ipairs(declined(me, UnitSex("player"))) do names[#names + 1] = form end end
     for _, name in ipairs(names) do
         local from, to = text:find(name, 1, true)
         while from do
             local before, after = text:sub(from - 1, from - 1), text:sub(to + 1, to + 1)
-            local signs = text:sub(from - 2, from - 1):find("^\194[\171\160]") or text:sub(to + 1, to + 2):find("^\194[\187\160]") -- « Borin », no letter
-            if FRP.grammar().glued or signs or not before:find("[%w\128-\255]") and not after:find("[%w\128-\255]") then return true end
+            if FRP.grammar().glued or not before:find("[%w\128-\255]") and not after:find("[%w\128-\255]") then return true end
             from, to = text:find(name, to + 1, true)
         end
     end
@@ -183,8 +186,9 @@ end
 function FRP.addCustomGesture(label)
     local list = FRP.customGestures()
     if #list >= MAX_CUSTOM then return nil end
-    local n = 1
-    while FRP.gestureLabel("c" .. n) ~= "c" .. n do n = n + 1 end
+    local n, taken = 1, {}
+    for _, custom in ipairs(list) do taken[custom.id] = true end
+    while taken["c" .. n] do n = n + 1 end
     list[#list + 1] = { id = "c" .. n, label = FRP.cleanText(label, 40) }
     return "c" .. n
 end
@@ -195,6 +199,9 @@ function FRP.removeCustomGesture(gesture)
     end
     if ForeverRPCharDB.lines then ForeverRPCharDB.lines[gesture] = nil end
     if ForeverRPCharDB.replies then ForeverRPCharDB.replies[gesture] = nil end
+    for _, own in pairs(FRP.charTable("emoteReplies")) do -- the next gesture created takes the same id
+        if own.gestures then own.gestures[gesture] = nil end
+    end
 end
 
 function FRP.setReply(gesture, kind, on)

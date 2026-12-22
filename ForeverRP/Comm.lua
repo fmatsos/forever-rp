@@ -35,28 +35,38 @@ function FRP.ping(chatType, target)
     return id, result
 end
 
+-- Answers to pings, whoever asks: a few at a time.
+local ANSWERS_MAX, ANSWERS_TIME = 10, 10
+local answers, answersSince = 0, 0
+local function mayAnswer()
+    local now = GetTimePreciseSec()
+    if now - answersSince > ANSWERS_TIME then answers, answersSince = 0, now end
+    answers = answers + 1
+    return answers <= ANSWERS_MAX
+end
+
 FRP.on("CHAT_MSG_ADDON", function(_, prefix, text, channel, sender, target)
     if prefix ~= FRP.PREFIX then return end
     if FRP.isSecret(text) or FRP.isSecret(sender) then
         FRP.log("addon message with secret fields on %s", tostring(channel))
         return
     end
-    local kind, id, payload = text:match("^(%u+) (%S+) ?(.*)$")
+    local kind, id, payload = text:gsub("|", ""):match("^(%u+) (%S+) ?(.*)$")
     if not kind then return end
     FRP.keep("received", { kind = kind, channel = channel, sender = sender, target = FRP.plain(target), at = date("%H:%M:%S") }, 50)
     if kind == "PING" then
+        if not mayAnswer() then return end
         -- Always answer in a whisper: it also tells whether a whisper reaches the sender string as given.
         FRP.send(("PONG %s %s %s"):format(id, FRP.version, UnitFactionGroup("player") or "?"), "WHISPER", sender)
     elseif kind == "PONG" then
         local ping = FRP.pending[id]
-        local ms = ping and math.floor((GetTimePreciseSec() - ping.sent) * 1000) or -1
-        if ping then
-            ping.answers = ping.answers or {}
-            ping.answers[#ping.answers + 1] = { sender = sender, channel = channel, ms = ms, payload = payload }
-        end
+        if not ping then return end -- never asked
+        local ms = math.floor((GetTimePreciseSec() - ping.sent) * 1000)
+        ping.answers = ping.answers or {}
+        ping.answers[#ping.answers + 1] = { sender = sender, channel = channel, ms = ms, payload = payload }
         FRP.log("pong %s from %s on %s, %d ms, %s", id, sender, channel, ms, payload)
         FRP.print(L.PONG, sender, channel, ms, payload)
-    elseif kind == "SIM" then
+    elseif kind == "SIM" and FRP.simulating then
         FRP.simReceived[id] = (FRP.simReceived[id] or 0) + 1
     elseif kind == "RATE" then
         rateReceived = rateReceived + 1

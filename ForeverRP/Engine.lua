@@ -234,7 +234,7 @@ function FRP.source(fact, s)
         local reaction, name = factionReaction(c.faction)
         local label = reaction and (s.sex == 3 and _G["FACTION_STANDING_LABEL" .. reaction .. "_FEMALE"]
             or _G["FACTION_STANDING_LABEL" .. reaction]) or "?"
-        return ("%s : %s"):format(name or c.faction, label)
+        return (FRP.lang == "fr" and "%s : %s" or "%s: %s"):format(name or c.faction, label)
     elseif c.skill then
         local rank, name = skillLine(c.skill)
         return ("%s %d"):format(name or c.skill, rank or 0)
@@ -267,6 +267,7 @@ function FRP.refresh()
         retries = 0
     elseif retries < 6 then -- data still arriving: look again shortly
         retries = retries + 1
+        listed = nil -- read too early, it may have been empty
         C_Timer.After(5, FRP.refresh)
     end
     recompose()
@@ -299,6 +300,7 @@ FRP.on("PLAYER_PVP_KILLS_CHANGED", function()
 end)
 FRP.on("PLAYER_ENTERING_WORLD", function()
     if sessionKills == nil then sessionKills = select(2, GetPVPSessionStats()) or 0 end
+    retries = 0
     FRP.scheduleRefresh()
 end)
 for _, event in ipairs({ "UPDATE_FACTION", "QUEST_TURNED_IN", "SKILL_LINES_CHANGED", "PLAYER_PVP_KILLS_CHANGED", "PLAYER_LEVEL_UP" }) do

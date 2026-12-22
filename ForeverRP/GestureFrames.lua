@@ -87,9 +87,10 @@ local function gestureEntry(gesture, target)
     local entry, line, raw = { label = FRP.gestureLabel(gesture), icon = FRP.gestureIcon(gesture) }, nil, nil
     local function choose()
         line, raw = FRP.chooseLine(gesture, target)
-        entry.preview = FRP.sentence(line)
+        entry.preview = line and FRP.sentence(line)
     end
     entry.click = function()
+        if not line then return end
         FRP.sendGesture(target, line, raw)
         choose() -- the button stays: another line for the next click
     end
@@ -200,7 +201,7 @@ end
 local function showLine(b)
     GameTooltip:SetOwner(b, "ANCHOR_RIGHT")
     GameTooltip:AddLine(b.label, 1, 0.82, 0)
-    GameTooltip:AddLine(b.preview, 1, 1, 1, true)
+    if b.preview then GameTooltip:AddLine(b.preview, 1, 1, 1, true) end
     GameTooltip:Show()
 end
 

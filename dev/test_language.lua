@@ -163,6 +163,7 @@ for _ = 1, 4000 do
     zoneName, gameHour = any({ "Loch Modan", "Dun Morogh", "Forgefer", "Tanaris", "Bois de la Pénombre" }), math.random(0, 23)
     playerRace = any({ "Dwarf", "Gnome", "Human", "NightElf", "Orc", "Troll", "Tauren", "Scourge", "Skyborne", "Unknown" })
     resting, mounted, playerSex = math.random() < 0.3, math.random() < 0.2, any({ 2, 3 })
+    playerClass = any({ "PALADIN", "WARRIOR", "MAGE" })
     local npc = math.random() < 0.4
     local target = { name = any({ "Aldric", "Brenna", "Élise" }), sex = any({ 2, 3 }), guid = "x" .. math.random(3), npc = npc }
     if npc then target.role, target.welcome = any({ "aubergiste", "garde", "forgeron", "marchand", "maitre", "none" }), math.random() < 0.5
@@ -182,7 +183,7 @@ for _ = 1, 4000 do
     if gesture == "present" then assert(line:find("Borin", 1, true), "an introduction gives the name: " .. line) end
     if gesture ~= "present" then assert(not line:find("Borin", 1, true), line) end
 end
-playerSex, playerRace, resting, mounted, zoneName, gameHour = 2, "Dwarf", false, false, "Loch Modan", 14
+playerSex, playerRace, playerClass, resting, mounted, zoneName, gameHour = 2, "Dwarf", "PALADIN", false, false, "Loch Modan", 14
 
 if LANG == "ru" then -- the preposition grows before two consonants
     local finish = FRP.grammar().finish
@@ -195,5 +196,29 @@ for _ = 1, 30 do -- the examples keep the markup, cases included
     for _, ending in ipairs({ "а", "у", "е", "ом" }) do assert(not example:find("{cible}" .. ending, 1, true), example) end
 end
 assert(#FRP.exampleLines("greet", 3) == 3 and FRP.exampleLines("greet", 1)[1]:find("{cible", 1, true) or LANG == "ru")
+-- One's name in someone's /e line, whatever the signs around it.
+for _, text in ipairs({ "x Borin.", "Borin", "« Borin »", "«Borin»", "„Borin“", "“Borin”", "¡Borin!", "¿Borin?", "x Borin…", "l’ami—Borin" }) do assert(FRP.namesMe(text), text) end
+for _, text in ipairs({ "x", "Borinette", "«Borinette»", "éBorin", "Boring!" }) do assert(FRP.namesMe(text) == (FRP.grammar().glued == true and text:find("Borin", 1, true) ~= nil), text) end
+local decline = DeclineName
+function DeclineName() return "", "", "", "", "" end -- a client that declines nothing: no endless search, the name as it is
+assert(not FRP.namesMe("x") and FRP.renderGesture("{cible:4}", 2, { cible = "Aldric" }) == "Aldric")
+DeclineName = decline
+
+-- The windows in this language: every emote text of the client opens the bubble, the row and the sheet hold.
+for _, emote in ipairs(FRP.EMOTE_AT_ME) do
+    local text = emote[1]:gsub("^%^", ""):gsub("%$$", ""):gsub("%(%.%-%)", "Aldric"):gsub("%.%-", "Aldric"):gsub("%%(.)", "%1")
+    if ForeverRPBubble then ForeverRPBubble:Hide() end
+    fire("CHAT_MSG_TEXT_EMOTE", text, "Aldric Ventegris", "", "", "", "", 0, 0, "", 0, 42, "Player-1-0002")
+    assert(ForeverRPBubble:IsShown(), text)
+end
+fire("PLAYER_TARGET_CHANGED")
+assert(ForeverRPRow.buttons[1].preview:find("Aldric", 1, true) or LANG == "ru", ForeverRPRow.buttons[1].preview)
+FRP.refresh()
+FRP.toggleSheet()
+for _, mode in ipairs({ "identityButton", "gesturesButton", "repliesButton", "whyButton" }) do ForeverRPSheet[mode].scripts.OnClick() end
+FRP.identity().look = "Aldric"
+local look = FRP.tooltipLines()[1][1]
+assert(look:find("Aldric", 1, true) and #look > 7 and not look:find("^[ :%.]") and not look:find("^："), look)
+FRP.identity().look = nil
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
 printed[#printed + 1] = ("%d lines drawn, the longest %d bytes"):format(count, longest)

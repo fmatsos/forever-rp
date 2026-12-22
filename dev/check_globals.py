@@ -79,7 +79,7 @@ def main(dumps):
     known = names(dumps / "GlobalAPI.lua") | names(dumps / "FrameXML.lua")
     frames = names(dumps / "Frames.lua")
     problems = 0
-    for path in sorted(ADDON.glob("*.lua")):
+    for path in sorted(ADDON.rglob("*.lua")):
         for name in sorted(unknown_calls(path.read_text(encoding="utf-8"), known, frames)):
             print(f"{path.name}: {name} is not a Forever global")
             problems += 1

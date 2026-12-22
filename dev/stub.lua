@@ -92,14 +92,14 @@ function UnitName(unit) if unit == "player" then return "Borin" end return unitN
 function UnitFullName() return "Borin", "Stonehand" end
 function UnitGUID(unit) if unit == "player" then return "Player-1-0001" end return unitGUID end
 unitName, unitGUID = "Aldric", "Player-1-0002"
-playerSex, playerRace, playerLevel = 2, "Dwarf", 20
+playerSex, playerRace, playerLevel, playerClass = 2, "Dwarf", 20, "PALADIN"
 function UnitSex(unit) if unit == "player" then return playerSex end return 2 end
 targetRace, targetClass, targetLevel, targetReaction, npcTitle = "Human", "WARRIOR", 20, 5, nil
 if LOCALE == "ruRU" then -- a crude declension: a letter per case
     function DeclineName(name) return name .. "а", name .. "у", name .. "а", name .. "ом", name .. "е" end
 end
 function UnitRace(unit) if unit == "player" then return "Nain", playerRace, 3 end return "x", targetRace, 1 end
-function UnitClass(unit) return "x", unit == "player" and "PALADIN" or targetClass, 2 end
+function UnitClass(unit) return "x", unit == "player" and playerClass or targetClass, 2 end
 function UnitReaction() return targetReaction end
 function UnitIsInMyGuild() return false end
 mounted, indoors = false, false

@@ -220,4 +220,41 @@ g:SetChecked(true)
 g.scripts.OnClick(g)
 r.reset.scripts.OnClick()
 r.kindPick.scripts.OnClick()
+-- Going through the replies makes no new checkbox.
+local boxes = r.gestureChecks().thanks
+for _ = 1, 5 do r.kindPick.scripts.OnClick() end
+assert(r.gestureChecks().thanks == boxes)
+
+-- A gesture of one's own deleted while the bubble shows it: its line is said once, then nothing, and the next gesture
+-- does not inherit its replies.
+ForeverRPCharDB.lines = {}
+local gone = FRP.addCustomGesture("Clin d'œil")
+ForeverRPCharDB.lines[gone] = { "cligne de l'œil vers {cible}." }
+FRP.setTokenGesture("WAVE", gone, true)
+wave()
+local winks
+for _, b in ipairs(ForeverRPBubble.buttons) do if b.text == "Clin d'œil …" then winks = b end end
+FRP.removeCustomGesture(gone)
+local before = #chatSent
+winks.scripts.OnClick()
+winks.scripts.OnClick()
+assert(#chatSent == before + 1 and not ForeverRPBubble:IsShown())
+assert(FRP.addCustomGesture("Autre") == gone and not FRP.isTokenGesture("WAVE", gone))
+-- A gesture named like an id does not lend it.
+FRP.customGestures()[1].label = gone
+assert(FRP.addCustomGesture("Encore") ~= gone)
+while FRP.customGestures()[1] do FRP.removeCustomGesture(FRP.customGestures()[1].id) end
+
+-- One's own line, longer than the chat allows once the place is in.
+ForeverRPCharDB.lines = { thanks = { ("é"):rep(60) .. " {lieu} {lieu} {lieu} {lieu} {lieu} {lieu} {lieu}" } }
+assert(#FRP.chooseLine("thanks", { name = "Brenna", sex = 3 }) <= 255)
+
+-- A new line saved in the sheet is on the row at once.
+ForeverRPSheet.gesturesButton.scripts.OnClick()
+while c.pick.text ~= FRP.gestureLabel("thanks") .. "  >" do c.pick.scripts.OnClick() end
+c.box:SetText("remercie {cible} tout bas.")
+c.save.scripts.OnClick()
+local shown
+for _, b in ipairs(ForeverRPRow.buttons) do if b:IsShown() and b.label == "Remercier" then shown = b.preview end end
+assert(shown == "Remercie Brenna tout bas.", shown)
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

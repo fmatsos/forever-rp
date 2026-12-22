@@ -8,7 +8,8 @@ local GOLD, TEXT, GREY = { 1, 0.82, 0 }, { 0.9, 0.9, 0.9 }, { 0.7, 0.7, 0.7 }
 local WIDTH, ROW_HEIGHT = 560, 46
 
 local function quoted(look)
-    return FRP.filled(look) and "« " .. look .. " »"
+    local grammar = FRP.grammar()
+    return FRP.filled(look) and grammar.open:gsub("^[ :%.]+", ""):gsub("^：", "") .. look .. grammar.close
 end
 
 -- Lines for the tooltip: title, epithet, first sight, at most two facts, character.
@@ -224,6 +225,7 @@ local function buildIdentity(f)
         identity.name, identity.title = FRP.cleanText(name:GetText(), 40), FRP.cleanText(title:GetText(), 60)
         identity.look, identity.tone = FRP.cleanText(look:GetText(), 120), choice or nil
         setMode(nil)
+        FRP.updatePanel("target")
     end)
     p.load = function()
         local identity = FRP.identity()
@@ -242,10 +244,12 @@ local function buildReplies(f)
     local p = part(f)
     local kind, token = FRP.RESPONSE_ORDER[1], nil -- no token: the whole kind
     local function tokensOf(k)
-        local list = { false }
+        local list, texts = { false }, {}
         for _, row in ipairs(FRP.EMOTE_AT_ME) do
             local t = row[2]
-            if FRP.EMOTE_KIND[t] == k and not list[t] then list[t], list[#list + 1] = true, t end
+            -- Two emotes may have the same text: only the first is ever recognised.
+            if FRP.EMOTE_KIND[t] == k and not list[t] and not texts[row[1]] then list[t], list[#list + 1] = true, t end
+            texts[row[1]] = true
         end
         return list
     end
@@ -261,7 +265,7 @@ local function buildReplies(f)
     scroll:SetScrollChild(child)
     caption(p, -254, L.REPLY_GESTURES)
 
-    local emoteChecks, gestureChecks, load = {}, {}, nil
+    local emoteChecks, gestureChecks, built, load = {}, {}, nil, nil
     local function buildEmoteChecks()
         if next(emoteChecks) then return end
         emoteChecks = grid(child, FRP.EMOTES, 0, 150, function(emote, checked)
@@ -272,7 +276,10 @@ local function buildReplies(f)
         for emote, check in pairs(emoteChecks) do check.label:SetText(FRP.emoteLabel(emote)) end
         child:SetHeight(20 + math.ceil(#FRP.EMOTES / 3) * 19)
     end
-    local function buildGestureChecks()
+    local function buildGestureChecks() -- again only when the player's gestures have changed
+        local ids = table.concat(FRP.allGestures(), " ")
+        if ids == built then return end
+        built = ids
         for _, check in pairs(gestureChecks) do check:Hide() end
         gestureChecks = grid(p, FRP.allGestures(), -270, 170, function(gesture, checked)
             if token then FRP.setTokenGesture(token, gesture, checked) else FRP.setReply(gesture, kind, checked) end
@@ -360,6 +367,7 @@ local function buildGestures(f)
         FRP.removeCustomGesture(gesture)
         gesture = FRP.GESTURE_ORDER[1]
         load()
+        FRP.updatePanel("target")
     end)
     local save = FRP.textButton(p, 110)
     save:SetPoint("BOTTOMLEFT", 0, 0)
@@ -377,6 +385,7 @@ local function buildGestures(f)
         box:ClearFocus()
         label:ClearFocus()
         load()
+        FRP.updatePanel("target")
     end)
     p.load = load
     f.gestureControls = { pick = pick, add = add, remove = remove, label = label, box = box, save = save, checks = checks }

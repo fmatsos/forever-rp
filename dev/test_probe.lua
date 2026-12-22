@@ -64,4 +64,19 @@ assert(s.phases.Encounter.send == "Success" and s.phases.Encounter.received == 1
 assert(s.phases.Combat.target.predicted[1] == true and s.phases.Map == "missing")
 for name, value in pairs(cvars) do assert(value == "0", name .. " not restored") end
 assert(FRP_NS.simulating == nil)
+
+-- Strangers' messages: an answer never asked for is not shown, codes are taken out, pings are answered a few at a time.
+local shown = #printed
+fire("CHAT_MSG_ADDON", "FOREVERRP1", "PONG 9 |cffff0000|Hx|hfaux|h", "WHISPER", "Zed", "Borin")
+fire("CHAT_MSG_ADDON", "FOREVERRP1", "SIM 9", "WHISPER", "Zed", "Borin")
+assert(#printed == shown and FRP_NS.simReceived["9"] == nil)
+local id = FRP_NS.ping("YELL")
+fire("CHAT_MSG_ADDON", "FOREVERRP1", "PONG " .. id .. " |cffff0000|Hx|hfaux|h", "WHISPER", "Zed", "Borin")
+assert(#printed == shown + 1 and not printed[#printed]:find("|Hx", 1, true), printed[#printed])
+sent, clock = {}, clock + 60
+for i = 1, 200 do fire("CHAT_MSG_ADDON", "FOREVERRP1", "PING " .. i .. " x", "WHISPER", "Zed", "Borin") end
+assert(#sent == 10, #sent)
+clock = clock + 60
+fire("CHAT_MSG_ADDON", "FOREVERRP1", "PING 201 x", "WHISPER", "Zed", "Borin")
+assert(#sent == 11)
 assert(#FRP_NS.errors == 0, table.concat(FRP_NS.errors, "\n"))
