@@ -22,12 +22,15 @@ manners = {
     { "en reniflant un bon coup", nil, nil, "voix", mute = true },
 },
 speech = {
-    { "Te revoilà !" }, { "Toujours en vie, toi ?" }, { "T'en as mis, du temps." }, { "J'ai failli m'inquiéter." }, { "[Content|Contente] de revoir ta trogne." },
+    { "Te revoilà !" }, { "Toujours en vie, toi ?", nil, "mort" }, { "T'en as mis, du temps." }, { "J'ai failli m'inquiéter." }, { "[Content|Contente] de revoir ta trogne." },
     { "C'est pas trop tôt." }, { "J'avais parié que tu reviendrais." }, { "Sans toi, on s'ennuie ferme." }, { "On en était où, déjà ?" }, { "T'as pas changé. Dommage." },
     { "Alors, raconte. T'as cogné qui ?" }, { "Assieds-toi, t'as l'air {crevé|crevée}.", "auberge", "monte", nil, w = 2 },
     { "Toujours aussi {petit|petite}, à ce que je vois.", "petit", "moipetit", nil, w = 2 }, { "T'as encore grandi, ou quoi ?", "grand moipetit", nil, nil, w = 2 },
     { "Tes démons t'ont pas encore {bouffé|bouffée} ?", "demoniste", nil, nil, w = 2 }, { "Et ta bestiole, elle va ?", "chasseur", nil, nil, w = 2 },
     { "Rends-moi ma bourse, et on s'embrasse.", "voleur", nil, nil, w = 2 }, { "Le clan demandait après toi.", "nain moinain", nil, nil, w = 2 },
+    { "Approche, que je te raconte la dernière." }, { "J'ai gardé tes histoires en tête, tu sais." }, { "Alors, t'as fini de vadrouiller ?" }, { "Toi, au moins, t'as gardé la même tête." },
+    { "Y en a eu, du chemin, depuis." }, { "Ça manquait de quelqu'un pour râler avec moi." }, { "On rattrape le temps perdu ?" }, { "Je savais que t'étais trop {têtu|têtue} pour disparaître." },
+    { "Ta place est toujours là." },
 } },
 toast = {
 acts = {
@@ -47,6 +50,10 @@ speech = {
     { "Voyons si les elfes tiennent la bière.", "elfe", "moielfe", nil, w = 2 }, { "Elle est plus grosse que toi, cette chope.", "gnome", "moipetit", nil, w = 2 },
     { "Pas de tour de magie dans mon verre, hein.", "mage", nil, nil, w = 2 }, { "Y a rien de mieux contre le froid.", "froid", nil, "froid", w = 2 },
     { "Par cette chaleur, ça se refuse pas.", "chaud", nil, "chaud", w = 2 }, { "C'est la dernière. Enfin, l'avant-dernière.", "nuit" }, { "À nos couleurs !", "guilde", nil, nil, w = 2 },
+    { "À ta santé, et à la mienne après." }, { "Vide-moi ça, qu'on recommence." }, { "À nos pieds, et au chemin qu'ils ont fait." }, { "À ceux qui paient leurs dettes." },
+    { "Au toit, au feu et au fût.", "auberge" }, { "À la tienne, et tant pis pour demain." }, { "Que ton gosier reste au frais." }, { "À ceux qui nous ont donné du fil à retordre." },
+    { "Une pour la soif, une pour le plaisir." }, { "Trinque plus fort, je deviens sourd[|e]." }, { "Au premier qui roule sous la table.", "auberge" }, { "À nos mères, qui regardent ailleurs." },
+    { "Bois, avant que je le fasse pour toi." }, { "À la vie, tant qu'elle dure." }, { "T'as le coude souple, c'est bon signe." },
 } },
 battle = {
 acts = {
@@ -66,6 +73,9 @@ speech = {
     { "Toi et moi, devant.", "guerrier", nil, nil, w = 2 }, { "Ta bête et moi, on passe en premier.", "chasseur", nil, nil, w = 2 }, { "Je les occupe, tu les plantes.", "voleur", nil, nil, w = 2 },
     { "Tiens ton démon, qu'il me morde pas.", "demoniste", nil, nil, w = 2 }, { "Fais l'ours, ça les calmera.", "druide", nil, nil, w = 2 }, { "Regarde faire, et apprends.", "jeune", nil, nil, w = 2 },
     { "Après toi. C'est toi qui sais faire.", "aguerri", nil, nil, w = 2 }, { "Vise les genoux, c'est à ta hauteur.", "gnome", "moipetit", nil, w = 2 }, { "Moi, je m'occupe des genoux.", "moipetit" },
+    { "Garde ton souffle, on criera après." }, { "Reste sur le côté, je tape large." }, { "On entre, on cogne, on sort." }, { "J'ai les poings qui me démangent." },
+    { "Au signal, on fonce. C'est moi, le signal." }, { "Reste dans mon ombre, elle est large.", nil, "petit" }, { "Qu'on me laisse de la place." }, { "T'inquiète, j'ai un plan. Taper." },
+    { "Ça sent la castagne." },
 } },
 victory = {
 acts = {
@@ -82,7 +92,10 @@ speech = {
     { "T'as bien cogné." }, { "On remet ça quand tu veux." }, { "J'ai mal partout. C'est bon signe." }, { "Dis rien à personne, mais j'ai failli glisser." },
     { "Ça sent le roussi. Beau travail.", "mage", nil, nil, w = 2 }, { "Sans toi, j'y restais.", "soigneur", nil, nil, w = 2 }, { "Tu cognes dur, toi.", "guerrier", nil, nil, w = 2 },
     { "Elle a mérité un os, ta bête.", "chasseur", nil, nil, w = 2 }, { "J'ai même pas vu ton coup partir.", "voleur", nil, nil, w = 2 }, { "Ton démon a bien bossé.", "demoniste", nil, nil, w = 2 },
-    { "Tu t'en sortiras, toi.", "jeune", nil, nil, w = 2 }, { "T'as fait le plus gros, faut le reconnaître.", "aguerri", nil, nil, w = 2 }, { "Va falloir redresser tout ça au marteau.", "forge", nil, "metier" },
+    { "Tu t'en es bien {tiré|tirée}, toi.", "jeune", nil, nil, w = 2 }, { "T'as fait le plus gros, faut le reconnaître.", "aguerri", nil, nil, w = 2 }, { "Va falloir redresser tout ça au marteau.", "forge", nil, "metier" },
+    { "Qui a encore ses dents ?" }, { "Voilà, ça, c'est fait." }, { "On a l'air de quoi, maintenant ?" }, { "J'ai connu des siestes plus reposantes." },
+    { "T'as gardé ton sang-froid. Bien." }, { "Bon. On mange ?" }, { "Ça leur apprendra." }, { "J'en ai plein les bottes, mais je recommencerais." },
+    { "Faudra la raconter, celle-là." },
 } },
 thanks = {
 acts = {
@@ -101,6 +114,8 @@ speech = {
     { "Merci. On est bien, chez toi.", "aubergiste", nil, nil, w = 4 }, { "Merci. C'est du bon travail.", "forgeron", nil, nil, w = 4 }, { "Merci. Tu m'as pas trop [volé|volée], cette fois.", "marchand", nil, nil, w = 4 },
     { "Merci de veiller. On dort mieux.", "garde", nil, nil, w = 4 }, { "Merci de t'occuper des bêtes.", "ecurie", nil, nil, w = 4 }, { "Merci pour la leçon.", "maitre", nil, nil, w = 4 },
     { "Merci. Garde-moi bien tout ça.", "banquier", nil, nil, w = 4 }, { "Merci. Et garde-moi un beau poisson.", "pecheur", nil, nil, w = 4 },
+    { "Ça, c'est un beau geste. Merci." }, { "Merci. T'es quelqu'un de bien, garde ça pour toi.", nil, "pnj" }, { "Je te revaudrai ça, parole." }, { "Eh ben… merci, quoi." },
+    { "Merci. J'ai la mémoire longue pour ces choses-là." }, { "T'as fait ça bien. Merci." }, { "Merci. Un jour, ce sera mon tour." }, { "Merci. Tu m'enlèves une épine du pied." },
 } },
 farewell = {
 acts = {
@@ -122,6 +137,10 @@ speech = {
     { "Garde-moi un tonneau au frais.", "aubergiste", nil, nil, w = 4 }, { "Bonne garde. T'endors pas.", "garde", nil, nil, w = 4 }, { "Laisse pas refroidir la forge.", "forgeron", nil, nil, w = 4 },
     { "Je reviendrai quand j'aurai des sous.", "marchand", nil, nil, w = 4 }, { "Donne-leur à manger de ma part.", "ecurie", nil, nil, w = 3 }, { "Je m'en vais répéter tout ça.", "maitre", nil, nil, w = 4 },
     { "Touche pas à mes sous.", "banquier", nil, nil, w = 4 }, { "Allez, bonne pêche.", "pecheur", nil, nil, w = 4 },
+    { "Bon, la route m'attend.", nil, "pnj" }, { "Allez, prends soin de ta carcasse." }, { "Je m'en vais, avant de m'enraciner." }, { "À un de ces jours." },
+    { "Si on te cherche des noises, dis que tu me connais." }, { "Salue les tiens de ma part." }, { "Bon. J'y vais, et sans me retourner." }, { "Mange un peu, tu vas t'envoler.", nil, "pnj tauren orc nain" },
+    { "On remet ça quand tu veux.", nil, "pnj" }, { "Garde l'œil ouvert et le ventre plein." }, { "Allez, je file, j'ai de la route.", "dehors", "pnj" }, { "J'ai connu pire compagnie." },
+    { "Je te laisse, mes bottes s'impatientent." }, { "Tiens-toi {droit|droite}, et cogne juste.", nil, "pnj" }, { "À la prochaine, si les routes le veulent." },
 } },
 }
 
@@ -145,6 +164,9 @@ speech = {
     { "Rien ne pouvait me faire plus plaisir." }, { "Prenez place, je vous en prie.", "auberge", "monte", nil, w = 2 }, { "Vos prières ont dû veiller sur moi.", "pretre", nil, nil, w = 2 },
     { "La Lumière nous réunit de nouveau.", "paladin moipaladin", nil, nil, w = 3 }, { "Votre fidèle compagnon se porte bien, je vois.", "chasseur", nil, nil, w = 2 },
     { "Votre bras a-t-il pris un peu de repos ?", "guerrier", nil, nil, w = 2 }, { "Les miens demandent souvent de vos nouvelles.", "nain moinain", nil, nil, w = 2 }, { "Cette soirée finira mieux qu'elle n'a commencé.", "soir" },
+    { "Je n'espérais plus ce bonheur." }, { "Mes pensées vous ont suivi{|e} sur la route." }, { "Il me tardait de vous revoir." }, { "Vous êtes ici chez vous.", "auberge", nil },
+    { "Le temps n'a rien effacé." }, { "Racontez-moi tout, je vous prie." }, { "Votre place à mes côtés est restée vide." }, { "Que de choses à nous dire." },
+    { "L'amitié est le plus sûr des remparts." },
 } },
 toast = {
 acts = {
@@ -161,6 +183,10 @@ speech = {
     { "Rien ne vaut une bière naine, dit-on.", "nain", "moinain", nil, w = 2 }, { "À nos montagnes.", "nain moinain", nil, nil, w = 3 }, { "À notre bannière.", "guilde", nil, nil, w = 2 },
     { "À la Lumière, qui nous garde.", "paladin moipaladin", nil, nil, w = 2 }, { "Voici de quoi oublier le froid.", "froid", nil, "froid", w = 2 }, { "Que cette soirée vous soit légère.", "soir" },
     { "À vos premiers pas sur la route.", "jeune", nil, nil, w = 2 }, { "À vos hauts faits, dont on parle jusqu'ici.", "aguerri", nil, nil, w = 2 },
+    { "À vos projets, et à leur réussite." }, { "À la mémoire des justes." }, { "À l'amitié, qui se passe de serments." }, { "Que ce verre scelle notre bonne entente." },
+    { "À la parole donnée." }, { "Aux foyers que nous avons laissés derrière nous." }, { "À l'espoir, même mince." }, { "Puissions-nous trinquer encore dans dix ans." },
+    { "À votre bonne étoile." }, { "Aux heures paisibles, si rares." }, { "À ceux qui veillent pendant que nous buvons." }, { "Je bois à votre bonheur." },
+    { "À la sagesse, que ce verre ne nous ôtera pas." }, { "À tous ceux qui n'ont personne pour trinquer." }, { "Que votre nom soit toujours prononcé avec respect." },
 } },
 battle = {
 acts = {
@@ -178,6 +204,9 @@ speech = {
     { "Que vos tirs soient sûrs.", "chasseur", nil, nil, w = 2 }, { "Frappez où ils ne regardent pas.", "voleur", nil, nil, w = 2 }, { "La Lumière est avec nous.", "paladin moipaladin", nil, nil, w = 2 },
     { "Que la nature combatte avec nous.", "druide", nil, nil, w = 2 }, { "Faites ce qu'il faut. J'en répondrai.", "demoniste", nil, nil, w = 2 }, { "Restez près de moi, et tout ira bien.", "jeune", nil, nil, w = 2 },
     { "Je suivrai votre exemple.", "aguerri", nil, nil, w = 2 }, { "Pour notre bannière !", "guilde", nil, nil, w = 2 },
+    { "Gardons notre honneur, quoi qu'il en coûte." }, { "Je n'aurais voulu personne d'autre à mes côtés." }, { "Que chacun fasse son devoir." }, { "Point de haine. Seulement de la fermeté." },
+    { "Haut les cœurs, le moment est venu." }, { "Ma vie répond de la vôtre." }, { "Avançons d'un même pas." }, { "Que nos peurs restent derrière nous." },
+    { "Pour ceux qui ne peuvent se défendre." },
 } },
 victory = {
 acts = {
@@ -194,6 +223,9 @@ speech = {
     { "Sans vous, je ne serais plus debout.", "soigneur", nil, nil, w = 2 }, { "Votre maîtrise est admirable.", "mage", nil, nil, w = 2 }, { "Votre bras n'a pas faibli.", "guerrier", nil, nil, w = 2 },
     { "Je ne vous ai pas {vu|vue} frapper. Eux non plus.", "voleur", nil, nil, w = 2 }, { "Votre compagnon s'est montré vaillant.", "chasseur", nil, nil, w = 2 }, { "La Lumière a guidé nos coups.", "paladin moipaladin", nil, nil, w = 2 },
     { "Vous avez fait vos preuves.", "jeune", nil, nil, w = 2 }, { "J'ai beaucoup appris en vous regardant.", "aguerri", nil, nil, w = 2 }, { "Notre bannière peut être fière.", "guilde", nil, nil, w = 2 },
+    { "L'épreuve est passée. Respirons." }, { "Vous avez tenu bon, et je vous admire." }, { "Que cette victoire serve la paix." }, { "Soyons dignes de cette victoire." },
+    { "J'ai craint pour vous un instant." }, { "Voilà une journée dont on parlera.", nil, "nuit" }, { "Sans votre sang-froid, tout était perdu." }, { "Pas de gloire, mais le devoir accompli." },
+    { "Rentrons, si vous le voulez bien." },
 } },
 thanks = {
 acts = {
@@ -211,6 +243,8 @@ speech = {
     { "Merci. On se sent chez soi, ici.", "aubergiste", nil, nil, w = 4 }, { "Merci. Votre ouvrage vous fait honneur.", "forgeron", nil, nil, w = 4 }, { "Merci. Vous êtes honnête en affaires.", "marchand", nil, nil, w = 4 },
     { "Merci de votre vigilance.", "garde", nil, nil, w = 4 }, { "Merci de prendre soin de ces bêtes.", "ecurie", nil, nil, w = 4 }, { "Merci de votre enseignement.", "maitre", nil, nil, w = 4 },
     { "Merci. Votre rigueur me rassure.", "banquier", nil, nil, w = 4 }, { "Merci de m'avoir accordé un peu de votre temps.", "pecheur", nil, nil, w = 3 },
+    { "Je mesure ce que je vous dois." }, { "Votre geste me touche profondément." }, { "Merci. Vous me redonnez foi en ce monde." }, { "Je saurai m'en montrer digne." },
+    { "Merci. Puisse la vie vous être aussi généreuse." }, { "Vous avez droit à toute mon estime." }, { "Merci. Les mots me manquent, une fois n'est pas coutume." }, { "Merci. Je parlerai de vous en bien." },
 } },
 farewell = {
 acts = {
@@ -229,6 +263,10 @@ speech = {
     { "Portez haut nos couleurs.", "guilde", nil, nil, w = 2 }, { "Merci de votre accueil. Je reviendrai.", "aubergiste", nil, nil, w = 4 }, { "Je vous laisse à votre garde.", "garde", nil, nil, w = 4 },
     { "Que votre forge ne s'éteigne jamais.", "forgeron", nil, nil, w = 4 }, { "Que vos affaires prospèrent.", "marchand", nil, nil, w = 4 }, { "Je mettrai vos leçons à profit.", "maitre", nil, nil, w = 4 },
     { "Vos bêtes ont de la chance de vous avoir.", "ecurie", nil, nil, w = 4 }, { "Je vous confie mes biens sans crainte.", "banquier", nil, nil, w = 4 }, { "Que la pêche vous soit bonne.", "pecheur", nil, nil, w = 4 },
+    { "Je garderai un bon souvenir de cette rencontre." }, { "Puisse votre chemin être sans embûches.", nil, "pnj" }, { "Je vous rends à vos occupations." }, { "Que vos proches se portent bien." },
+    { "Je pars le cœur plus léger." }, { "Il me faut hélas vous quitter." }, { "Que la paix demeure sur vous." }, { "À bientôt, si le sort le permet." },
+    { "Que rien ne trouble votre repos.", "nuit" }, { "Gardez courage en toutes choses." }, { "Je reprends la route avec regret.", "dehors" }, { "Permettez que je me retire." },
+    { "Vous serez toujours en bonne place dans mes pensées.", nil, "pnj" }, { "Restez {tel|telle} que vous êtes." }, { "Mes vœux vous accompagnent." },
 } },
 }
 
@@ -248,6 +286,9 @@ speech = {
     { "Vous n'avez posé de questions à personne. J'aime cela." }, { "Personne ne vous a {suivi|suivie} ?" }, { "Avec vous, même le silence est agréable." }, { "J'avais rêvé de cette rencontre." }, { "Il s'est passé des choses, en votre absence." },
     { "Je ne vous ai pas {entendu|entendue} venir. Bravo.", "voleur", nil, nil, w = 2 }, { "Votre magie vous annonce de loin.", "mage", nil, nil, w = 2 }, { "Cette fois, vous avez gardé votre vrai visage.", "druide", nil, nil, w = 2 },
     { "Votre bête se souvient de moi.", "chasseur", nil, nil, w = 2 }, { "La nuit vous va bien.", "nuit" }, { "J'ai demandé la table du fond.", "auberge", nil, nil, w = 2 },
+    { "J'ai compté les jours. Sans le vouloir." }, { "Vous n'avez pas été suivi{|e}. J'ai regardé." }, { "Les cartes ne mentaient pas." }, { "Il reste peu de gens à qui je tourne le dos." },
+    { "J'ai gardé un souvenir de vous. Un seul." }, { "Vous revenez toujours quand la lune change.", "nuit" }, { "Ne dites pas où vous étiez. Je le sais." }, { "Ma porte n'a pas de serrure, pour vous." },
+    { "Entre nous, les noms sont inutiles." },
 } },
 toast = {
 acts = {
@@ -263,6 +304,10 @@ speech = {
     { "Aux portes qu'on a bien fait de fermer." }, { "Que personne ne se souvienne de ce verre." }, { "À la nuit, qui ne juge pas.", "nuit", nil, nil, w = 2 }, { "Aux étoiles, qui en ont vu d'autres.", "elfe", nil, nil, w = 2 },
     { "À nos mains discrètes.", "voleur", nil, nil, w = 2 }, { "Votre démon boit-il, lui aussi ?", "demoniste", nil, nil, w = 2 }, { "À notre bannière, et à ce qu'elle cache.", "guilde", nil, nil, w = 2 },
     { "À ce qui dort sous la montagne.", "nain", nil, nil, w = 2 }, { "Le feu de ce verre vaut bien un manteau.", "froid", nil, "froid", w = 2 },
+    { "À la dernière gorgée, la plus honnête." }, { "À celui qui paiera sans le savoir." }, { "Buvez lentement. On croit que nous n'écoutons pas." }, { "À ce qui s'est passé ici, et qu'on taira." },
+    { "Au silence, ce vieil ami." }, { "Aux ombres, qui boivent avec nous." }, { "À la vérité. Une autre fois." }, { "Aux promesses qu'on tient dans le noir." },
+    { "À la clef, et à celui qui l'a perdue." }, { "Que ce verre reste entre nous." }, { "Aux visages qu'on ne reverra pas." }, { "À la chance, cette menteuse." },
+    { "Ce goût d'amande est normal. Je plaisante." }, { "À vos secrets. Je garde les miens." },
 } },
 battle = {
 acts = {
@@ -271,7 +316,7 @@ acts = {
     { "glisse un dernier conseil à l'oreille de {cible}", nil, "monte trophaut", "voix corps contact", mute = true }, { "montre à {cible} par où passer", nil, nil, "main" },
 },
 manners = {
-    { "sans un bruit", nil, nil, "voix", mute = true }, { "en retenant son souffle", nil, nil, "voix", mute = true }, { "avec un calme inquiétant", nil, nil, "mine" }, { "en effleurant son arme", nil, nil, "main" },
+    { "sans un bruit", nil, nil, "voix", mute = true }, { "sans respirer", nil, nil, "voix", mute = true }, { "avec un calme inquiétant", nil, nil, "mine" }, { "en effleurant son arme", nil, nil, "main" },
 },
 speech = {
     { "Ils sont proches." }, { "Attendez mon signal." }, { "Ils ne savent pas encore que nous sommes là." }, { "J'ai vu comment cela finit. Avancez." }, { "Laissez-les venir." }, { "La peur est déjà dans leur camp." },
@@ -279,10 +324,13 @@ speech = {
     { "Ne me perdez pas de vue. Si vous pouvez.", "soigneur", nil, nil, w = 2 }, { "Lâchez votre démon. Juste un peu.", "demoniste", nil, nil, w = 2 }, { "Votre bête les a sentis avant nous.", "chasseur", nil, nil, w = 2 },
     { "Faites du bruit. Je ferai le reste.", "guerrier", nil, nil, w = 2 }, { "Choisissez bien votre visage.", "druide", nil, nil, w = 2 }, { "La nuit est de notre côté.", "nuit", nil, nil, w = 2 },
     { "Observez. Ceci ne s'apprend pas dans les livres.", "jeune", nil, nil, w = 2 }, { "Vous connaissez déjà la fin, n'est-ce pas ?", "aguerri", nil, nil, w = 2 },
+    { "Souvenez-vous : nous n'étions pas là." }, { "Ils cherchent la lame. Regardez ma main." }, { "Un seul bruit, et tout commence." }, { "Je connais leur point faible. Eux aussi, bientôt." },
+    { "Marchez dans mes pas. Exactement." }, { "Comptez jusqu'à trois. Je serai dans leur dos." }, { "L'instant approche. Il a un goût de fer." }, { "Je prends ceux que vous ne voyez pas." },
+    { "S'ils vous parlent, ne répondez pas." },
 } },
 victory = {
 acts = {
-    { "range son arme et adresse un long regard à {cible}", nil, nil, "main yeux" }, { "contemple la scène aux côtés de {cible}", nil, nil, "yeux corps mine" }, { "réapparaît derrière {cible}", nil, "monte", "corps", weak = true },
+    { "range son arme et adresse un long regard à {cible}", nil, nil, "main yeux mine" }, { "contemple la scène aux côtés de {cible}", nil, nil, "yeux corps mine" }, { "réapparaît derrière {cible}", nil, "monte", "corps", weak = true },
     { "fait disparaître toute trace du combat devant {cible}", nil, "auberge monte", "main" }, { "adresse un fin sourire à {cible}", nil, nil, "mine" }, { "incline la tête vers {cible}", nil, nil, "tete", weak = true },
     { "glisse quelque chose dans sa manche sous le regard de {cible}", nil, nil, "main", mute = true },
 },
@@ -295,12 +343,15 @@ speech = {
     { "Vous n'avez pas tout montré, je crois.", "mage", nil, nil, w = 2 }, { "J'ai senti que vous veilliez sur moi.", "soigneur", nil, nil, w = 2 }, { "Votre démon a l'air rassasié.", "demoniste", nil, nil, w = 2 },
     { "Votre bête n'a pas tout dit.", "chasseur", nil, nil, w = 2 }, { "Vous frappez sans haine. C'est plus inquiétant.", "guerrier", nil, nil, w = 2 }, { "Vous dormirez mal, ce soir. C'est normal.", "jeune", nil, nil, w = 2 },
     { "Vous avez retenu vos coups. Pourquoi ?", "aguerri", nil, nil, w = 2 }, { "La nuit effacera le reste.", "nuit", nil, nil, w = 2 },
+    { "Il manque quelqu'un à l'appel. Dans leur camp." }, { "Ne touchez à rien. Pas encore." }, { "Ils nous attendaient. Demandez-vous pourquoi." }, { "Voilà un témoin qui ne parlera plus." },
+    { "Tout s'est passé comme prévu. C'est inquiétant." }, { "Gardez cela pour vous." }, { "J'avais vu cette fin en rêve." }, { "Partons. Ce lieu a trop d'yeux." },
+    { "Le plus dur reste à cacher." },
 } },
 thanks = {
 acts = {
     { "murmure un remerciement à {cible}", nil, nil, "voix", mute = true }, { "croise le regard de {cible}", nil, nil, "yeux", weak = true }, { "incline la tête devant {cible}", nil, nil, "tete", weak = true },
     { "remercie {cible} d'un signe discret", nil, nil, "main" }, { "glisse une pièce dans la main de {cible}", nil, "monte", "main contact", weak = true }, { "pose la main sur sa poitrine en regardant {cible}", nil, nil, "main yeux", weak = true },
-    { "remercie {cible} d'un simple regard", nil, nil, "yeux" },
+    { "remercie {cible} d'un simple regard", nil, nil, "yeux", mute = true },
 },
 manners = {
     { "sans un mot", nil, nil, "voix", mute = true }, { "comme on scelle un pacte", nil, nil, "mine" }, { "sans s'expliquer", nil, nil, "voix", mute = true }, { "avec un sourire énigmatique", nil, nil, "mine" },
@@ -311,6 +362,8 @@ speech = {
     { "Merci. À cette table, on entend bien des choses.", "aubergiste", nil, nil, w = 4 }, { "Merci. Ce métal gardera le silence.", "forgeron", nil, nil, w = 4 }, { "Merci. Et vous ne m'avez rien vendu.", "marchand", nil, nil, w = 4 },
     { "Merci d'avoir regardé ailleurs.", "garde", nil, nil, w = 4 }, { "Merci. Je garderai cela pour moi.", "maitre", nil, nil, w = 4 }, { "Merci. Personne d'autre n'a la clef ?", "banquier", nil, nil, w = 4 },
     { "Merci. Les bêtes savent à qui se fier.", "ecurie", nil, nil, w = 4 }, { "Merci. L'eau n'en dira rien.", "pecheur", nil, nil, w = 4 },
+    { "Merci. Une ombre veillera sur vous." }, { "Merci. Oubliez-le, je m'en souviendrai pour deux." }, { "Merci. Vous aurez une réponse, le jour où vous poserez la question." }, { "Merci. Rares sont ceux qui ne demandent rien.", nil, "pnj" },
+    { "Merci. Votre nom vient de changer de liste. C'est la bonne." }, { "Merci. Si l'on vous interroge, vous n'avez rien fait." }, { "Merci. Cela valait plus que de l'or." }, { "Je note. Et je n'écris jamais rien." },
 } },
 farewell = {
 acts = {
@@ -329,6 +382,10 @@ speech = {
     { "Gardez ma bourse. Elle était vide.", "voleur", nil, nil, w = 2 }, { "Surveillez ce qui marche derrière vous.", "demoniste", nil, nil, w = 2 }, { "Si on me demande, je n'ai pas dormi ici.", "aubergiste", nil, nil, w = 4 },
     { "Je suis [passé|passée] par une autre porte, bien sûr.", "garde", nil, nil, w = 4 }, { "Gardez-moi ce que vous savez.", "marchand", nil, nil, w = 4 }, { "Oubliez la lame, et le client.", "forgeron", nil, nil, w = 4 },
     { "J'en sais assez, désormais.", "maitre", nil, nil, w = 4 }, { "N'ouvrez ce coffre à personne.", "banquier", nil, nil, w = 4 }, { "Tenez-les prêtes. On ne sait jamais.", "ecurie", nil, nil, w = 4 }, { "Si l'eau se trouble, partez.", "pecheur", nil, nil, w = 4 },
+    { "Si je ne reviens pas, brûlez tout." }, { "Fermez les yeux. Voilà, je suis parti[|e]." }, { "Le reste vous parviendra autrement." }, { "Nous n'avons jamais parlé." },
+    { "Ne m'attendez pas. J'arrive toujours." }, { "On vous donnera de mes nouvelles. Ne les croyez pas." }, { "Prenez l'autre chemin, ce soir.", "soir", "pnj" }, { "Je laisse une question derrière moi." },
+    { "Quand vous entendrez trois coups, ce sera moi." }, { "Votre secret voyage bien avec moi." }, { "Changez vos habitudes. C'est un conseil.", nil, "pnj" }, { "Cherchez-moi où l'on ne cherche pas." },
+    { "Le vent tourne. Je le suis." }, { "Gardez ma place. Et surveillez vos arrières.", nil, "pnj" },
 } },
 }
 
@@ -349,6 +406,9 @@ speech = {
     { "Je vous ai gardé la meilleure place !", "auberge", nil, nil, w = 2 }, { "Et comment va la bête ?", "chasseur", nil, nil, w = 2 }, { "Je surveille ma bourse, et je vous embrasse !", "voleur", nil, nil, w = 2 },
     { "J'ai failli ne pas vous voir, là en bas !", "petit", "moipetit", nil, w = 2 }, { "Baissez-vous, que je vous embrasse !", "grand moipetit", nil, nil, w = 2 }, { "{Mon nain préféré|Ma naine préférée} !", "nain", nil, nil, w = 2 },
     { "Vous voyez, on ne m'a pas encore changé[|e] en grenouille !", "mage", nil, nil, w = 2 },
+    { "Je le savais, mon petit doigt me l'avait dit !" }, { "Vite, une chaise et des nouvelles fraîches !", "auberge", "monte" }, { "Vous êtes le meilleur moment de ma journée !" }, { "J'ai gardé toutes mes blagues pour vous !" },
+    { "On reprend là où on en était ?" }, { "Ah, voilà enfin quelqu'un qui rit à mes histoires !" }, { "Mon cœur a fait un bond, et moi aussi !" }, { "C'est vous, c'est bien vous !" },
+    { "La fine équipe est de retour !" },
 } },
 toast = {
 acts = {
@@ -365,6 +425,10 @@ speech = {
     { "Montrons-leur comment on boit, chez nous !", "nain moinain", nil, nil, w = 3 }, { "Ça vous changera de la rosée !", "elfe", "moielfe", nil, w = 2 }, { "Un grand verre pour un petit gabarit !", "petit", "moipetit", nil, w = 2 },
     { "Vous pourriez la rafraîchir d'un geste, non ?", "mage", nil, nil, w = 2 }, { "Vous la bénissez, ou on boit tout de suite ?", "pretre", nil, nil, w = 2 }, { "Et pour l'ours, une deuxième chope ?", "druide", nil, nil, w = 2 },
     { "Trop tôt ? C'est toujours l'heure quelque part !", "matin" }, { "Rien de tel pour se réchauffer le nez !", "froid", nil, "froid", w = 2 }, { "Enfin quelque chose de frais !", "chaud", nil, "chaud", w = 2 }, { "À nous, et à nos belles couleurs !", "guilde", nil, nil, w = 2 },
+    { "À vos beaux yeux, et à la patience du tavernier !", "auberge" }, { "À tout ce qui se mange et se boit !" }, { "À la bonne compagnie, donc à nous !" }, { "Je bois à tout, commencez la liste !" },
+    { "À demain matin, qu'on regrettera !" }, { "À ma tante, qui m'a tout appris !" }, { "Au rire, le seul trésor qu'on garde !" }, { "À vos amours, et aux miennes perdues !" },
+    { "Trinquons, avant que je me mette à chanter !" }, { "Aux verres pleins et aux soucis vides !" }, { "À celui qui trouvera le chemin du lit !", "auberge" }, { "Aux jours de fête, et aux autres aussi !" },
+    { "Encore une, pour l'équilibre !" }, { "À la vôtre, et tant pis pour ma chemise !" },
 } },
 battle = {
 acts = {
@@ -381,6 +445,9 @@ speech = {
     { "Vous avez de quoi me recoudre, j'espère !", "soigneur", nil, nil, w = 2 }, { "Après vous, j'insiste !", "guerrier", nil, nil, w = 2 }, { "Votre bête d'abord, elle a l'air plus courageuse que moi !", "chasseur", nil, nil, w = 2 },
     { "Laissez-m'en un peu !", "voleur", nil, nil, w = 2 }, { "Votre démon sait que je suis de son côté, hein ?", "demoniste", nil, nil, w = 2 }, { "Faites l'ours, j'adore l'ours !", "druide", nil, nil, w = 2 },
     { "Faites comme moi ! Enfin, en mieux !", "jeune", nil, nil, w = 2 }, { "Je me mets derrière vous, pour mieux admirer !", "aguerri", nil, nil, w = 2 }, { "Passez-leur entre les jambes !", "petit", "moipetit", nil, w = 2 },
+    { "Souriez, ça les perturbe !" }, { "J'ai pris mon caillou porte-bonheur !" }, { "On leur demande gentiment d'abord ?" }, { "Celui qui rate son entrée fait la vaisselle !" },
+    { "Je tremble, mais c'est d'impatience !" }, { "Je passe devant ! Enfin, juste derrière !" }, { "Que le spectacle commence !" }, { "Et n'oubliez pas de vous amuser !" },
+    { "Un pour tous, et tous à table ensuite !" },
 } },
 victory = {
 acts = {
@@ -396,6 +463,9 @@ speech = {
     { "Toujours en un morceau, et c'est grâce à vous !", "soigneur", nil, nil, w = 2 }, { "Rappelez-moi de ne jamais vous fâcher !", "guerrier", nil, nil, w = 2 }, { "Une caresse pour la bête, elle l'a bien méritée !", "chasseur", nil, nil, w = 2 },
     { "Vous étiez là ? Je ne vous avais pas {vu|vue} !", "voleur", nil, nil, w = 2 }, { "Même votre démon a souri, je crois !", "demoniste", nil, nil, w = 2 }, { "Les griffes, c'est quand même pratique !", "druide", nil, nil, w = 2 },
     { "Vous apprenez plus vite que moi !", "jeune", nil, nil, w = 2 }, { "Vous ne m'avez rien laissé !", "aguerri", nil, nil, w = 2 }, { "Nos couleurs sont encore plus belles, d'un coup !", "guilde", nil, nil, w = 2 },
+    { "Ah, on a fière allure, après ça !" }, { "J'ai mal aux côtes à force de rire !" }, { "Mes genoux applaudissent encore !" }, { "C'était moins une ! J'adore quand c'est moins une !" },
+    { "On devrait faire payer l'entrée !" }, { "Bravo nous ! Surtout vous !" }, { "Mon caillou porte-bonheur a encore frappé !" }, { "Je propose un gâteau ! Un gros !" },
+    { "Vite, un barde, avant que j'oublie les détails !" },
 } },
 thanks = {
 acts = {
@@ -412,6 +482,8 @@ speech = {
     { "Merci ! Ça brille presque autant que moi !", "forgeron", nil, nil, w = 4 }, { "Merci ! Ma bourse est vide, mais mon cœur est plein !", "marchand", nil, nil, w = 4 }, { "Merci ! Je dormirai sur mes deux oreilles !", "garde", nil, nil, w = 4 },
     { "Merci ! Et une caresse à toutes vos bêtes !", "ecurie", nil, nil, w = 4 }, { "Merci ! J'ai presque tout compris !", "maitre", nil, nil, w = 4 }, { "Merci ! Dites bonjour à mes pièces !", "banquier", nil, nil, w = 4 },
     { "Merci ! Le prochain poisson portera votre nom !", "pecheur", nil, nil, w = 4 }, { "Merci ! Quel accueil, comme toujours !", "pnj bienvu", nil, nil, w = 2 },
+    { "Vous méritez une statue ! Une petite, pour commencer !" }, { "Merci ! Je vous embrasserais, si j'étais mieux coiffé[|e] !" }, { "Merci ! Vous avez un cœur en or !" }, { "Oh, il ne fallait pas ! Mais merci quand même !" },
+    { "Merci ! C'est ma fête, ou quoi ?" }, { "Merci ! Je vais le raconter à tout le monde !" }, { "Merci ! Vous êtes un rayon de soleil !", nil, "nuit" }, { "Merci ! Je vous dois une chanson et un bon repas !" },
 } },
 farewell = {
 acts = {
@@ -423,11 +495,15 @@ manners = {
     { "en manquant de trébucher", nil, "monte", "corps" }, { "sans cesser de sourire", nil, nil, "mine" }, { "en riant", nil, nil, "voix mine" }, { "sans regarder où [il|elle] va", nil, nil, "yeux", after = "depart", mute = true },
 },
 speech = {
-    { "Bonne route, et que la chance vous sourie !", nil, "pnj" }, { "Et tâchez de rester en un seul morceau !", nil, "pnj" }, { "On se revoit vite, j'y compte !" }, { "Je file, on m'attend à table !" }, { "À bientôt ! Vous me manquez déjà !" },
+    { "Bonne route, et que la chance vous sourie !", nil, "pnj" }, { "Tâchez de rester en un seul morceau !", nil, "pnj" }, { "On se revoit vite, j'y compte !" }, { "Je file, on m'attend à table !" }, { "À bientôt ! Vous me manquez déjà !" },
     { "Mangez bien, dormez bien, et riez beaucoup !" }, { "Pensez à moi, mais pas trop fort !" }, { "Je me sauve avant de pleurer !" }, { "Si on vous demande, c'était une belle rencontre !", nil, "connu pnj" }, { "Faites de beaux rêves !", "nuit", "garde" },
     { "Bonne soirée, et gardez-moi une part de dessert !", "soir" }, { "Passez une merveilleuse journée !", "matin" }, { "Rentrez vite au chaud !", "froid", "pnj", "froid", w = 2 }, { "Je file, cet endroit me donne la chair de poule !", "sombre", nil, nil, w = 3 },
     { "Et ne mettez le feu à rien !", "mage", nil, nil, w = 2 }, { "Tiens, j'ai encore ma bourse ! Vous baissez !", "voleur", nil, nil, w = 2 }, { "Une caresse à votre bête !", "chasseur", nil, nil, w = 2 }, { "Ne videz pas tous les tonneaux sans moi !", "aubergiste", nil, nil, w = 4 },
     { "Bon courage ! L'uniforme vous va à ravir !", "garde", nil, nil, w = 4 }, { "Ne tapez pas trop fort sans moi !", "forgeron", nil, nil, w = 4 }, { "Je reviendrai avec de l'or, promis !", "marchand", nil, nil, w = 4 }, { "Je pars m'entraîner ! Demain, peut-être !", "maitre", nil, nil, w = 4 },
     { "Tenez compagnie à mes pièces !", "banquier", nil, nil, w = 4 }, { "Donnez-leur une friandise de ma part !", "ecurie", nil, nil, w = 4 }, { "Laissez quelques poissons pour les autres !", "pecheur", nil, nil, w = 4 },
+    { "Gardez-moi une place dans vos bons souvenirs !" }, { "Je m'en vais, retenez vos larmes !" }, { "À la prochaine, et pas de bêtises sans moi !" }, { "C'était un plaisir, pour vous surtout !" },
+    { "Je pars devant, suivez si vous pouvez !" }, { "Que vos poches soient pleines et vos soucis légers !" }, { "Riez souvent, ça tient chaud !" }, { "Gardez ce sourire, il vous va bien !", nil, "pnj" },
+    { "Allez, j'y vais ! J'y vais vraiment ! Au revoir !" }, { "On remet ça très vite, c'est un ordre !" }, { "Embrassez tout le monde de ma part !" }, { "Bon vent, bonne mer et bonne soupe !" },
+    { "Si vous vous ennuyez, pensez à ma tête !" }, { "Je reviendrai, c'est une menace !" },
 } },
 }

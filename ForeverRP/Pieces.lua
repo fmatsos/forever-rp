@@ -116,6 +116,11 @@ speech = {
     { "{moi}, forgeron[|ne]. Si ça casse, je répare.", "present forge", nil, "metier", w = 2 }, { "{moi}. Je creuse, je cogne, je bois.", "present mine", nil, "metier", w = 2 },
     { "{moi}. Assieds-toi, on va pas causer debout.", "present auberge", nil, "chope", w = 2 },
     { "{moi}. Un magicien, hein ? On verra bien.", "present mage homme", nil, nil, w = 2 }, { "{moi}. T'as l'air de savoir tenir une arme, c'est déjà ça.", "present guerrier", nil, nil, w = 2 },
+    { "Pose-toi deux minutes.", nil, "pnj" }, { "Fais comme chez toi.", "auberge", "pnj" }, { "On se serre un peu, y a de la place.", "auberge", "pnj monte" }, { "Quel bon vent t'amène ?", nil, "pnj" },
+    { "Tiens, de la compagnie.", nil, "pnj" }, { "Je cherchais justement quelqu'un à qui causer.", nil, "pnj" }, { "T'as une bonne tête. Ça change.", "inconnu" }, { "Tu fais quoi de beau ?", nil, "pnj" },
+    { "Encore à courir les routes ?", "connu dehors" }, { "Toujours les mêmes qui traînent, hein ?", "connu" }, { "J'ai deux questions, et peu de patience.", "pnj" }, { "C'est encore ouvert, au moins ?", "comptoir" },
+    { "T'aurais un coup de main à donner ?", "pnj" }, { "C'est toi qu'on vient voir, ici ?", "pnj", "bienvu" }, { "Ça a l'air calme, chez toi.", "pnj" }, { "{moi}. Tâche de t'en souvenir.", "present" },
+    { "Moi, {moi}. Le reste, ça se discute autour d'une chope.", "present" }, { "{moi}. Je dis ce que je pense, tant pis pour les oreilles.", "present" }, { "Appelle-moi {moi}. Ou crie, ça marche aussi.", "present" }, { "{moi}. Et je parle fort, je préviens.", "present" },
 } }
 
 ---------------------------------------------------------------- Noble
@@ -158,7 +163,7 @@ speech = {
     { "{salutation} à vous.", nil, "present" }, { "{salutation}. Je ne vous dérange pas, j'espère ?" }, { "Que la route vous soit douce.", "dehors", "pnj" },
     { "Puis-je vous être utile ?", "inconnu" }, { "Vous semblez chercher votre chemin.", "inconnu dehors" }, { "Il est bon de croiser un visage honnête.", "inconnu" },
     { "Nos chemins se croisent de nouveau.", "connu" }, { "Vous voilà donc. Comment vous portez-vous ?", "connu" }, { "J'avais gardé un bon souvenir de vous.", "connu" },
-    { "Votre absence s'est fait sentir.", "ami", nil, nil, w = 2 }, { "Je suis [heureux|heureuse] de vous savoir en vie.", "ami", nil, nil, w = 2 },
+    { "Votre absence s'est fait sentir.", "ami", nil, nil, w = 2 }, { "Je suis [heureux|heureuse] de vous savoir en vie.", "ami", "mort", nil, w = 2 },
     { "La journée s'annonce longue.", "matin" }, { "Il est tard. Prenez un peu de repos.", "nuit", "pnj" }, { "Le soir est tombé vite.", "soir" },
     { "Prenez garde au froid, il ne pardonne pas.", "froid", "pnj", "froid", w = 2 }, { "Ménagez votre eau, sous ce soleil.", "chaud jour", "pnj", "chaud", w = 2 },
     { "Ces terres sont maudites. Restez sur vos gardes.", "sombre", nil, nil, w = 3 }, { "Partagerez-vous ma table ?", "auberge", "pnj", "chope", w = 2 },
@@ -183,6 +188,11 @@ speech = {
     { "On me nomme {moi}. Vous n'avez rien à craindre de moi.", "present", "aguerri" }, { "Mon nom est {moi}. Si vous avez besoin d'aide, demandez-moi.", "present" },
     { "{moi}. Mon marteau est à votre disposition.", "present forge", nil, "metier", w = 2 }, { "{moi}. Me ferez-vous le plaisir de vous asseoir ?", "present auberge", nil, "chope", w = 2 },
     { "{moi}, serviteur de la Lumière.", "present moipaladin moihomme", nil, nil, w = 2 }, { "{moi}, servante de la Lumière.", "present moipaladin moifemme", nil, nil, w = 2 },
+    { "Quelle heureuse rencontre.", nil, "pnj" }, { "Puis-je faire quelques pas avec vous ?", "dehors", "pnj monte" }, { "Je vous salue bien bas." }, { "Votre compagnie est un honneur.", nil, "pnj" },
+    { "J'espère que ce jour vous est clément.", "jour" }, { "On m'avait dit du bien de cet endroit. Je comprends pourquoi.", "auberge", "connu" }, { "Parlons un moment, si vous le voulez." }, { "Le hasard fait parfois bien les choses.", nil, "pnj" },
+    { "Comment se présente la route, par ici ?", "dehors" }, { "J'aurais besoin de vos lumières.", "pnj" }, { "Pardonnez mon intrusion.", "pnj" }, { "Accordez-moi un instant, je vous prie.", "pnj" },
+    { "On m'a recommandé de m'adresser à vous.", "pnj", "bienvu" }, { "Je n'abuserai pas de votre temps.", "pnj" }, { "{moi}. C'est un plaisir de faire votre connaissance.", "present" }, { "Je me nomme {moi}, et je suis à votre écoute.", "present" },
+    { "{moi}. Très honoré[|e] de vous rencontrer.", "present" }, { "{moi}. J'espère que nous deviendrons amis.", "present" }, { "On m'appelle {moi}. Puis-je connaître votre nom ?", "present" },
 } }
 
 ---------------------------------------------------------------- Mystérieux
@@ -233,6 +243,11 @@ speech = {
     { "On m'appelle {moi}. Parfois.", "present" }, { "{moi}. Oubliez ce nom.", "present" }, { "Mon nom ? {moi}, pour aujourd'hui.", "present" }, { "{moi}. Le reste viendra en son temps.", "present" },
     { "Un nom ? Disons {moi}.", "present" }, { "{moi}. Votre nom, je le connais déjà.", "present" }, { "{moi}. Buvez, et ne posez pas de question.", "present auberge", nil, "chope", w = 2 },
     { "{moi}. J'ai forgé des choses qu'il vaut mieux oublier.", "present forge", nil, "metier", w = 2 },
+    { "Tiens. Vous.", "connu", "pnj" }, { "Il fallait que ce soit vous.", "connu", "pnj" }, { "Vous m'avez vu[|e]. C'est rare.", nil, "pnj" }, { "Restez calme. Marchons.", nil, "pnj auberge monte" },
+    { "Votre visage me dit quelque chose. Le mien ne vous dit rien.", "inconnu" }, { "Il est des rencontres qu'on ne choisit pas.", nil, "pnj" }, { "Un signe de plus. Je les compte." }, { "Ne parlez pas trop fort de moi." },
+    { "On vous a placé{|e} là, ou c'est un hasard ?", "inconnu" }, { "Les murs écoutent. Saluons-les aussi.", "auberge" }, { "On m'a parlé de vous. À voix basse.", "pnj" }, { "Quelqu'un est-il passé avant moi ?", "pnj" },
+    { "Je ne suis pas là pour ce que vous croyez.", "pnj" }, { "Répondez comme si de rien n'était.", "pnj" }, { "Vous en savez plus que vous n'en dites.", "pnj" }, { "{moi}. Un nom parmi d'autres.", "present" },
+    { "Vous pouvez dire {moi}. D'autres le murmurent.", "present" }, { "{moi}. Ne l'écrivez nulle part.", "present" }, { "Je réponds au nom de {moi}, quand je réponds.", "present" }, { "{moi}. Voilà déjà un secret de moins.", "present" },
 } }
 
 ---------------------------------------------------------------- Jovial
@@ -275,4 +290,9 @@ speech = {
     { "Moi, c'est {moi} ! Et vous ?", "present" }, { "{moi} ! [Ravi|Ravie] de vous connaître !", "present" }, { "{moi} ! Vous avez faim ? Moi, toujours !", "present auberge", nil, nil, w = 2 }, { "Appelez-moi {moi}, tout le monde le fait !", "present" },
     { "{moi} ! Retenez bien ce nom, on en fera des chansons !", "present" }, { "{moi}, et je ne mords pas !", "present" }, { "{moi} ! Vous prendrez bien quelque chose ?", "present auberge", nil, "chope", w = 2 },
     { "{moi}, forgeron[|ne] et bon[|ne] vivant[|e] !", "present forge", nil, "metier", w = 2 },
+    { "Ah, vous tombez à pic !", nil, "pnj" }, { "Quel plaisir de voir du monde !", nil, "pnj" }, { "Ce sourire, il est contagieux ?", nil, "pnj" }, { "Devinez qui est de bonne humeur ?", nil, "pnj" },
+    { "Approchez, approchez, je ne mords que le pain !", nil, "pnj" }, { "Vous connaissez la dernière ? Moi non plus !", nil, "pnj" }, { "Je parie que vous alliez dire bonjour !", nil, "pnj" }, { "Tiens, ma bonne étoile en personne !", nil, "pnj" },
+    { "Alors, cette aventure, elle avance ?", "connu" }, { "Je vous aurais reconnu{|e} entre mille !", "connu" }, { "J'ai besoin de vos talents, et d'un peu d'indulgence !", "pnj" }, { "Vous avez cinq minutes ? Disons dix !", "pnj" },
+    { "C'est ici qu'on trouve les gens charmants ?", "pnj" }, { "Me revoilà, vous n'y échapperez pas !", "pnj bienvu" }, { "Ne bougez pas, vous êtes parfait{|e} !", "pnj" }, { "{moi} ! À partir de maintenant, on se connaît !", "present" },
+    { "{moi} ! C'est facile à retenir, et difficile à oublier !", "present" }, { "On m'appelle {moi}, surtout à l'heure du repas !", "present" }, { "{moi}, pour vous servir et vous distraire !", "present" }, { "Enchanté[|e] ! Moi, c'est {moi} !", "present" },
 } }

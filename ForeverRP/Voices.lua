@@ -26,7 +26,7 @@ speech = {
         { "Par la barbe de mon père, quelle journée !", "jour", "mysterious" }, { "Solide comme la pierre, à ce que je vois.", nil, "pnj" }, { "Il fait soif, par ici, non ?", nil, "noble" },
         { "Voilà quelqu'un qui a les pieds sur terre.", nil, "pnj mysterious" }, { "Du roc, du feu et de la bonne compagnie, que demander de plus ?", nil, "mysterious" }, { "Les tunnels me manquent, pas les courants d'air.", "dehors" },
         { "Ho ho, bien le bonjour !", "jour", "mysterious" }, { "Bah, encore des têtes connues !", "connu", "mysterious noble pnj" }, { "Par la barbe de Muradin, quelle rencontre !", nil, "mysterious pnj" },
-        { "Une bière naine, ou à défaut, une bière.", "aubergiste" }, { "Ce fer-là a été bien battu.", "forgeron" }, { "Par mes ancêtres, il fait bon marcher sur du solide." },
+        { "Une bière naine, ou à défaut, une bière.", "aubergiste" }, { "Ce fer-là a été bien battu.", "forgeron" }, { "Par mes ancêtres, il fait bon poser son sac." },
     },
     present = {
         { "{moi}, de Khaz Modan. Et fier[|e] de l'être." }, { "{moi}, du peuple de la montagne." }, { "{moi}. Tête dure et parole solide." }, { "{moi}. Un nom taillé dans la roche." },
@@ -35,7 +35,7 @@ speech = {
     },
     friend = {
         { "Par ma barbe, enfin !", "barbe" }, { "La montagne était bien vide, ces temps-ci." }, { "J'ai gardé un tonneau rien que pour ce jour." }, { "Dans mes bras, et gare aux côtes !", nil, "noble mysterious monte" }, { "L'amitié, c'est comme le bon fer. Ça tient." },
-        { "Par le marteau de mes pères, quelle joie !", nil, "mysterious" }, { "Le feu est encore chaud, et la place aussi." }, { "Ah, ça fait du bien, une bonne trogne !", nil, "noble mysterious" },
+        { "Par le marteau de mes pères, quelle joie !", nil, "mysterious" }, { "Le feu est encore chaud, et la place aussi." }, { "Ah, ça fait du bien, une bonne bouille !", nil, "noble mysterious" },
         { "Bah ! J'étais même pas [inquiet|inquiète].", "rustre" }, { "Un vrai compagnon, c'est plus rare que le mithril." },
     },
     toast = {
@@ -57,7 +57,7 @@ speech = {
     thanks = {
         { "Parole de [nain|naine], ce sera rendu." }, { "Chez les nains, on n'oublie jamais une dette." }, { "Merci. C'est gravé dans la pierre." }, { "Par ma barbe, merci !", "barbe", "mysterious" }, { "Merci. Ça vaut bien une chope pleine.", nil, "aubergiste" },
         { "Merci. La montagne a bonne mémoire, et moi aussi." }, { "Merci. Ce geste vaut son pesant de mithril." }, { "Par mes ancêtres, merci." },
-        { "Merci. Chez nous, ça s'appelle avoir du cœur à l'ouvrage." },
+        { "Merci. Chez nous, ça s'appelle avoir bon cœur." },
     },
     farewell = {
         { "Que la route soit solide comme la pierre.", nil, "pnj" }, { "Il y a toujours un feu et une chope, à Forgefer.", nil, "ville" }, { "Que le fer soit chaud et la bière fraîche !" }, { "La montagne m'appelle." }, { "Barbe au vent, et droit devant !", "barbe", "noble mysterious" },
@@ -69,11 +69,11 @@ speech = {
 V.Gnome = {
 manners = {
     { "et débite à toute vitesse", nil, "noble mysterious", "voix", voiced = true }, { "et dit d'une petite voix claire", nil, nil, "voix", voiced = true }, { "et précise d'un ton savant", nil, nil, "voix", voiced = true },
-    { "et calcule à voix haute", nil, nil, "voix", voiced = true }, { "et dit en comptant sur ses doigts", nil, "noble", "voix", voiced = true },
+    { "et explique d'un ton pressé", nil, "mysterious", "voix", voiced = true }, { "et dit en comptant sur ses doigts", nil, "noble mysterious", "voix main", voiced = true },
 },
 speech = {
     greet = {
-        { "Par tous les boulons, quelle rencontre !", nil, "pnj mysterious" }, { "{salutation}. Si mon horloge est juste." }, { "Rien n'a explosé, aujourd'hui. C'est suspect.", nil, "matin" }, { "Fascinant. Vraiment fascinant." }, { "Rencontre prévue, à une minute près.", nil, "pnj" },
+        { "Par tous les boulons, quelle rencontre !", nil, "pnj mysterious" }, { "{salutation}, si mon horloge dit vrai." }, { "Rien n'a explosé, aujourd'hui. C'est suspect.", nil, "matin" }, { "Fascinant. Vraiment fascinant." }, { "Rencontre prévue, à une minute près.", nil, "pnj" },
         { "Stupéfiant ! Vraiment stupéfiant !", nil, "mysterious noble rustre" }, { "Hé ! Oui, là, plus bas !", "grand", "noble mysterious" }, { "Euh… {salutation}. Voilà, c'est dit.", nil, "noble" },
         { "Une chance sur douze de se croiser ici. Remarquable.", nil, "pnj" }, { "Ne pas toucher au bouton rouge. C'est une règle générale.", nil, "noble" }, { "Hauteur du plafond correcte. Bon début.", "auberge" },
         { "Il me faudrait trois ressorts et une idée.", "marchand" }, { "Cette forge gagnerait à avoir un piston de plus.", "forgeron" }, { "Tiens, une variable que je n'avais pas prévue.", nil, "pnj" },
@@ -178,7 +178,7 @@ speech = {
     },
     present = {
         { "{moi}, de Hurlevent." }, { "{moi}. Un nom simple, pour une vie qui l'est moins." }, { "{moi}, au service de l'Alliance.", nil, "mysterious" },
-        { "{moi}, d'une famille de la forêt d'Elwynn." }, { "{moi}. Mon père portait déjà ce nom." }, { "{moi}. Ni lord ni héros, mais toujours debout." },
+        { "{moi}, d'une famille de la forêt d'Elwynn." }, { "{moi}. Mon père portait déjà ce nom." }, { "{moi}. Ni seigneur ni héros, mais toujours debout." },
         { "{moi}, de Hurlevent. J'ai vu ses murs rebâtis." },
     },
     friend = {
@@ -216,7 +216,7 @@ speech = {
 V.Orc = {
 manners = {
     { "et gronde", nil, nil, "voix", voiced = true }, { "et lâche d'une voix rauque", nil, nil, "voix", voiced = true },
-    { "et dit en montrant les crocs", nil, "noble", "voix", voiced = true }, { "et tranche", nil, nil, "voix", voiced = true },
+    { "et dit en montrant les crocs", nil, "noble", "voix", voiced = true }, { "et tranche", nil, "greet pnj", "voix", voiced = true },
 },
 speech = {
     greet = {
@@ -269,7 +269,7 @@ manners = {
 },
 speech = {
     greet = {
-        { "Ça va bien, mec ?", "homme", "noble pnj" }, { "Taz'dingo !", nil, "mysterious" }, { "Les loas ont l'œil sur nous." }, { "Les esprits sont de bonne humeur, aujourd'hui.", nil, "nuit" }, { "Tout doux. On a le temps." },
+        { "Ça va bien, mec ?", "homme", "noble pnj" }, { "Taz'dingo !", nil, "mysterious" }, { "Les loas ont l'œil sur nous." }, { "Les esprits sont de bonne humeur, aujourd'hui.", nil, "nuit" }, { "Tout doux. On a le temps.", nil, "noble" },
         { "Le gris-gris a chauffé, ça veut dire bonne rencontre.", nil, "noble" }, { "Hé, salut, mec.", "homme", "noble" }, { "Hé, l'ami, ça roule ?", "homme", "noble pnj" },
         { "Alors, quoi de neuf par ici ?" }, { "Il fait un temps à parler aux esprits." }, { "Pas de presse, mec. Jamais de presse.", "homme", "noble" },
         { "Quelque chose qui pique, et beaucoup.", "aubergiste", "noble" }, { "Une belle tête à porter bonheur, ça.", nil, "noble pnj" }, { "Les tambours disent du bien de cet endroit.", nil, "sombre" },
@@ -281,7 +281,7 @@ speech = {
     },
     friend = {
         { "Taz'dingo ! Quelle surprise !", nil, "mysterious" }, { "Les loas me l'avaient dit." }, { "Ça fait plaisir, mec !", "homme", "noble" }, { "Les esprits t'aiment bien, on dirait.", "rustre" }, { "Les esprits vous aiment bien, on dirait.", nil, "rustre" },
-        { "Les os l'avaient dit, et les os se trompent jamais." }, { "Les tambours vont jouer, ce soir.", "soir" }, { "Ah ouais ! Ça, c'est un bon présage.", nil, "noble mysterious" },
+        { "Les os l'avaient dit. Les os ont toujours raison." }, { "Les tambours vont jouer, ce soir.", "soir" }, { "Ah ouais ! Ça, c'est un bon présage.", nil, "noble mysterious" },
         { "Ça fait plaisir de voir un visage ami." }, { "On est de la même tribu, maintenant." },
     },
     toast = {
@@ -413,7 +413,7 @@ speech = {
 V.Skyborne = { accent = "unworn",
 manners = {
     { "et dit d'une voix aérienne", nil, "rustre", "voix", voiced = true }, { "et dit avec l'accent des hauteurs", nil, nil, "voix", voiced = true },
-    { "et dit en levant les yeux au ciel", nil, "mysterious", "voix", voiced = true }, { "et dit comme on parle au vent", nil, "rustre", "voix", voiced = true },
+    { "et dit en cherchant un nuage du regard", nil, "mysterious", "voix", voiced = true }, { "et dit comme on parle au vent", nil, "rustre", "voix", voiced = true },
 },
 speech = {
     greet = {
