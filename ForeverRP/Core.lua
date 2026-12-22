@@ -37,10 +37,12 @@ function FRP.fullName(unit)
     return name
 end
 
+function FRP.now() return date("%Y-%m-%d %H:%M:%S") end
+
 -- Ring buffer saved in the SavedVariables, written by the game on /reload or logout.
 function FRP.log(message, ...)
     local log = ForeverRPDB.log
-    log[#log + 1] = date("%Y-%m-%d %H:%M:%S ") .. message:format(...)
+    log[#log + 1] = FRP.now() .. " " .. message:format(...)
     if #log > LOG_SIZE then table.remove(log, 1) end
 end
 
@@ -49,6 +51,12 @@ function FRP.keep(listName, record, size)
     local list = ForeverRPDB[listName]
     list[#list + 1] = record
     if #list > size then table.remove(list, 1) end
+end
+
+-- A table of the character's SavedVariables, created when first needed.
+function FRP.charTable(name)
+    ForeverRPCharDB[name] = ForeverRPCharDB[name] or {}
+    return ForeverRPCharDB[name]
 end
 
 local loggedErrors = {}

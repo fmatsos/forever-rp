@@ -39,6 +39,11 @@ function FRP.lower(text) -- Latin and Cyrillic
     return (text:lower():gsub("\195([\128-\150\152-\158])", shift("\195", 32)):gsub("\208([\144-\159])", shift("\208", 32))
         :gsub("\208([\160-\175])", shift("\209", -32)):gsub("\208\129", "\209\145"))
 end
+-- Without Latin accents: tête and tete, saúda and saudação begin alike.
+function FRP.fold(text)
+    return (text:gsub("\195[\160-\165]", "a"):gsub("\195\167", "c"):gsub("\195[\168-\171]", "e"):gsub("\195[\172-\175]", "i"):gsub("\195\177", "n")
+        :gsub("\195[\178-\182]", "o"):gsub("\195[\185-\188]", "u"))
+end
 -- A line as a sentence, for the tooltips: capital first letter. What is said keeps its lower case: the game puts the
 -- character's name before it.
 function FRP.sentence(line)
@@ -64,22 +69,18 @@ end
 --   date                day, month and year as the language writes them, "%d/%m/%Y" when absent
 --   list                between the items of a list, ", " when absent
 --   inn                 words that name an inn in a place's name, lower case
--- Without Latin accents: tête and tete, saúda and saudação begin alike.
-function FRP.fold(text)
-    return (text:gsub("\195[\160-\165]", "a"):gsub("\195\167", "c"):gsub("\195[\168-\171]", "e"):gsub("\195[\172-\175]", "i"):gsub("\195\177", "n")
-        :gsub("\195[\178-\182]", "o"):gsub("\195[\185-\188]", "u"))
-end
-local function set(text)
+
+-- "a b" -> { a = true, b = true }, for the words that may be repeated.
+function FRP.wordSet(text)
     local words = {}
     for word in FRP.fold(text):gmatch("%S+") do words[word] = true end
     return words
 end
-FRP.wordSet = set
 
 local VOWEL = { "[AEIOU]", "\195[\128-\150\153-\156]" }
 FRP.GRAMMAR.fr = {
     open = " : « ", close = " »", stop = ".", comma = ", ", voiced = " ", echo = 4, inn = { "auberge", "taverne" },
-    common = set("avec pour sans dans vous votre plus bien tout comme cible moi elle leur salutation"),
+    common = FRP.wordSet("avec pour sans dans vous votre plus bien tout comme cible moi elle leur salutation"),
     forbidden = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation :", "points", "pnj", "joueur", "victoire honorable" },
     guard = { "le garde", "la garde" },
     finish = function(line) -- d'Aldric, qu'Élise, du garde

@@ -16,11 +16,15 @@ local function tanh(x)
     return (e - 1) / (e + 1)
 end
 
--- Fills "{enemy}" and picks the gender form of every "{masculine|feminine}" (sex 3 = female, else masculine).
+-- Picks the gender form of every "{masculine|feminine}" (sex 3 = female, else masculine).
+function FRP.agree(text, sex)
+    return (text:gsub("{([^{}|]*)|([^{}|]*)}", sex == 3 and "%2" or "%1"))
+end
+
+-- A text of the legend: "{enemy}" filled, then agreement.
 function FRP.render(text, sex, faction)
     local enemies = FRP.tr(FRP.ENEMY)
-    text = text:gsub("{enemy}", enemies[faction or ""] or enemies.Alliance)
-    return (text:gsub("{([^{}|]*)|([^{}|]*)}", function(m, f) if sex == 3 then return f end return m end))
+    return FRP.agree(text:gsub("{enemy}", enemies[faction or ""] or enemies.Alliance), sex)
 end
 
 -- Stable variant (rendering rule 5): the same character always gets the same wording of a fact.
@@ -43,8 +47,6 @@ local function group(fact)
 end
 
 local factionIDs, skillIDs = {}, {}
-FRP.HOME_FACTION_IDS = {}
-for _, id in pairs(FRP.HOME_FACTION) do FRP.HOME_FACTION_IDS[id] = true end
 for index, fact in ipairs(FRP.CATALOG) do
     fact.index, fact.group = index, group(fact)
     if fact.cond.faction then factionIDs[fact.cond.faction] = true end
@@ -113,11 +115,9 @@ function FRP.snapshot()
     for _, id in ipairs(quests) do s.quests[id] = true end
     -- Right after login the client may not have sent quests, skills or reputations yet: such a snapshot is
     -- shown but never written into the history, or every fact would get today's date.
-    s.complete = C_SkillInfo.GetNumSkillLines() > 0 and (#quests > 0 or (s.level or 1) <= 2)
-    for id in pairs(FRP.HOME_FACTION_IDS) do
-        if s.factions[id] then s.capitalAnswered = true end
-    end
-    s.complete = s.complete and s.capitalAnswered == true
+    local capital = false
+    for _, id in pairs(FRP.HOME_FACTION) do capital = capital or s.factions[id] ~= nil end
+    s.complete = capital and C_SkillInfo.GetNumSkillLines() > 0 and (#quests > 0 or (s.level or 1) <= 2)
     if not missingLogged then -- factions never met, or unknown to this client: told once, to check the ids
         missingLogged = true
         table.sort(missing)
@@ -146,54 +146,60 @@ end
 
 ---------------------------------------------------------------- Legend
 
-function FRP.compose(s)
-    local char = ForeverRPCharDB
-    char.facts, char.hidden = char.facts or {}, char.hidden or {}
-    -- Highest tier per subject.
-    local best = {}
+-- Fact id -> fact, for the highest tier that holds of each subject.
+local function activeFacts(s)
+    local best, active = {}, {}
     for _, fact in ipairs(FRP.CATALOG) do
         if holds(fact.cond, s) then
             local current = best[fact.group]
             if not current or fact.notoriety >= current.notoriety then best[fact.group] = fact end
         end
     end
-    -- History: facts already true at the first complete snapshot have no date (rendering rule 6). A fact that
-    -- stops holding is kept inactive with its date, so that it gets it back if it returns.
-    local active = {}
     for _, fact in pairs(best) do active[fact.id] = fact end
-    if s.complete then
-        local first = not char.legendSince
-        for id in pairs(active) do
-            local known = char.facts[id]
-            if not known then
-                char.facts[id] = { since = not first and time() or false, active = true }
-                if not first then FRP.log("fact %s", id) end
-            elseif not known.active then
-                known.active = true
-            end
+    return active
+end
+
+-- Facts already true at the first complete snapshot have no date (rendering rule 6). A fact that stops holding is
+-- kept inactive with its date, so that it gets it back if it returns.
+local function recordHistory(history, active)
+    local char = ForeverRPCharDB
+    local first = not char.legendSince
+    for id in pairs(active) do
+        if history[id] then
+            history[id].active = true
+        else
+            history[id] = { since = not first and time() or false, active = true }
+            if not first then FRP.log("fact %s", id) end
         end
-        for id, known in pairs(char.facts) do
-            if known.active and not active[id] then
-                known.active = false
-                FRP.log("fact inactive %s", id)
-            end
-        end
-        char.legendSince = char.legendSince or time()
     end
+    for id, known in pairs(history) do
+        if known.active and not active[id] then
+            known.active = false
+            FRP.log("fact inactive %s", id)
+        end
+    end
+    char.legendSince = char.legendSince or time()
+end
+
+function FRP.compose(s)
+    local history, hidden = FRP.charTable("facts"), FRP.charTable("hidden")
+    local active = activeFacts(s)
+    if s.complete then recordHistory(history, active) end
 
     local cap, home = notorietyCap(s.level or 1), FRP.HOME_FACTION[s.race or ""]
-    local legend = { guid = s.guid, sex = s.sex, all = {}, shown = {}, sumGood = 0, sumLaw = 0, confidence = 0 }
+    local legend = { guid = s.guid, all = {}, shown = {}, confidence = 0 }
+    local good, law = 0, 0
     for id, fact in pairs(active) do
         local notoriety = fact.notoriety
         if fact.homeNotoriety and fact.cond.faction == home then notoriety = fact.homeNotoriety end
         local axes = fact.axes or {}
-        legend.sumGood, legend.sumLaw = legend.sumGood + (axes.good or 0), legend.sumLaw + (axes.law or 0)
+        good, law = good + (axes.good or 0), law + (axes.law or 0)
         legend.confidence = legend.confidence + math.abs(axes.good or 0) + math.abs(axes.law or 0)
-        local since = char.facts[id] and char.facts[id].since or false
+        local since = history[id] and history[id].since or false
         local text = FRP.pick(FRP.tr(fact), (s.guid or "") .. id)
         if fact.past and since and time() - since > OLD then text = FRP.tr(fact.past) end
         legend.all[#legend.all + 1] = {
-            fact = fact, notoriety = notoriety, capped = notoriety > cap, hidden = char.hidden[fact.group] == true,
+            fact = fact, notoriety = notoriety, capped = notoriety > cap, hidden = hidden[fact.group] == true,
             since = since, text = FRP.render(text, s.sex, s.faction),
             epithet = fact.epithet and FRP.render(FRP.tr(fact.epithet), s.sex, s.faction),
         }
@@ -209,7 +215,7 @@ function FRP.compose(s)
     end
 
     -- Character: hidden facts still count, the player chooses what is told, not what was done.
-    legend.good, legend.law = tanh(legend.sumGood / K), tanh(legend.sumLaw / K)
+    legend.good, legend.law = tanh(good / K), tanh(law / K)
     local function cell(v) if v >= 0.3 then return 1 elseif v <= -0.3 then return -1 end return 0 end
     local adjective = FRP.CHARACTER[cell(legend.good)][cell(legend.law)]
     if adjective and legend.confidence >= SHOW_CONFIDENCE then
@@ -245,10 +251,15 @@ end
 
 ---------------------------------------------------------------- Refresh
 
-local retries = 0
+local function recompose()
+    FRP.legend = FRP.compose(FRP.lastSnapshot)
+    if FRP.onLegend then FRP.onLegend() end
+end
+
+local retries, afterCombat = 0, false
 function FRP.refresh()
     if InCombatLockdown() then
-        FRP.refreshAfterCombat = true
+        afterCombat = true
         return
     end
     FRP.lastSnapshot = FRP.snapshot()
@@ -258,18 +269,13 @@ function FRP.refresh()
         retries = retries + 1
         C_Timer.After(5, FRP.refresh)
     end
-    FRP.legend = FRP.compose(FRP.lastSnapshot)
-    if FRP.onLegend then FRP.onLegend() end
+    recompose()
 end
 
 -- Hiding applies to a subject (one faction, one craft...), so a higher tier stays hidden too.
 function FRP.setHidden(subject, hidden)
-    ForeverRPCharDB.hidden = ForeverRPCharDB.hidden or {}
-    ForeverRPCharDB.hidden[subject] = hidden or nil
-    if FRP.lastSnapshot then
-        FRP.legend = FRP.compose(FRP.lastSnapshot)
-        if FRP.onLegend then FRP.onLegend() end
-    end
+    FRP.charTable("hidden")[subject] = hidden or nil
+    if FRP.lastSnapshot then recompose() end
 end
 
 local scheduled
@@ -283,23 +289,24 @@ function FRP.scheduleRefresh()
 end
 
 -- Dishonourable kills: the game only counts them per session, the addon adds up the session's increases.
+local sessionKills
 FRP.on("PLAYER_PVP_KILLS_CHANGED", function()
-    local _, dk = GetPVPSessionStats()
-    if FRP.sessionDK and dk and dk > FRP.sessionDK then
-        ForeverRPCharDB.dishonorable = (ForeverRPCharDB.dishonorable or 0) + dk - FRP.sessionDK
+    local _, kills = GetPVPSessionStats()
+    if sessionKills and kills and kills > sessionKills then
+        ForeverRPCharDB.dishonorable = (ForeverRPCharDB.dishonorable or 0) + kills - sessionKills
     end
-    FRP.sessionDK = dk
+    sessionKills = kills
 end)
 FRP.on("PLAYER_ENTERING_WORLD", function()
-    if FRP.sessionDK == nil then FRP.sessionDK = select(2, GetPVPSessionStats()) or 0 end
+    if sessionKills == nil then sessionKills = select(2, GetPVPSessionStats()) or 0 end
     FRP.scheduleRefresh()
 end)
 for _, event in ipairs({ "UPDATE_FACTION", "QUEST_TURNED_IN", "SKILL_LINES_CHANGED", "PLAYER_PVP_KILLS_CHANGED", "PLAYER_LEVEL_UP" }) do
     FRP.on(event, FRP.scheduleRefresh)
 end
 FRP.on("PLAYER_REGEN_ENABLED", function()
-    if FRP.refreshAfterCombat then
-        FRP.refreshAfterCombat = nil
+    if afterCombat then
+        afterCombat = false
         FRP.refresh()
     end
 end)

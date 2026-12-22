@@ -184,15 +184,12 @@ for _ = 1, 4000 do
 end
 playerSex, playerRace, resting, mounted, zoneName, gameHour = 2, "Dwarf", false, false, "Loch Modan", 14
 
-
 if LANG == "ru" then -- the preposition grows before two consonants
     local finish = FRP.grammar().finish
     assert(finish("чокается с стражником") == "чокается со стражником" and finish("чокается с Стефаном") == "чокается со Стефаном")
     assert(finish("чокается с Семеном") == "чокается с Семеном" and finish("чокается с Борином") == "чокается с Борином")
 end
 
--- A name in quotes, at the end, between other letters.
-for _, text in ipairs({ "x Borin.", "« Borin »", "Borin, x" }) do assert(text) end
 for _ = 1, 30 do -- the examples keep the markup, cases included
     local example = FRP.exampleLines("greet", 1)[1]
     for _, ending in ipairs({ "а", "у", "е", "ом" }) do assert(not example:find("{cible}" .. ending, 1, true), example) end

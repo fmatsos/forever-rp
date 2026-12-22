@@ -150,16 +150,16 @@ local function words(text)
     return list
 end
 -- The flag lists are written as text in the pieces: split once.
-local function split(source)
-    for _, kind in ipairs({ "acts", "manners", "speech" }) do
-        for _, piece in ipairs(source[kind]) do piece.needs, piece.no, piece.uses = words(piece[2]), words(piece[3]), words(piece[4]) end
+local function split(...)
+    for _, list in ipairs({ ... }) do
+        for _, piece in ipairs(list) do piece.needs, piece.no, piece.uses = words(piece[2]), words(piece[3]), words(piece[4]) end
     end
 end
 for _, tones in pairs(FRP.PIECES) do
     for _, tone in pairs(tones) do
-        split(tone)
+        split(tone.acts, tone.manners, tone.speech)
         for gesture, source in pairs(tone.gestures) do
-            split(source)
+            split(source.acts, source.manners, source.speech)
             for _, manner in ipairs(tone.manners) do -- the tone's manners of speaking go with any gesture
                 if manner.voiced then source.manners[#source.manners + 1] = manner end
             end
@@ -169,13 +169,13 @@ for _, tones in pairs(FRP.PIECES) do
         end
     end
 end
-local NO_VOICE = { speech = {}, manners = {} }
 for _, voices in pairs(FRP.VOICES) do
     for _, voice in pairs(voices) do
-        split({ acts = {}, manners = voice.manners, speech = {} })
-        for _, pieces in pairs(voice.speech) do split({ acts = {}, manners = {}, speech = pieces }) end
+        split(voice.manners)
+        for _, speech in pairs(voice.speech) do split(speech) end
     end
 end
+local NO_VOICE = { speech = {}, manners = {} }
 local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 
 local function fits(piece, flags, used)
@@ -186,41 +186,38 @@ local function fits(piece, flags, used)
 end
 
 local CHAR = "[%z\1-\127\194-\244][\128-\191]*" -- one UTF-8 character
--- Do two pieces share a word that one would notice ("tend une main..., en frottant ses mains")? Two words are the same
--- to the ear when they begin alike (salue, saluer; long, longue).
+-- What the ear keeps of a text: the beginnings of its words (salue, saluer; long, longue), or its pairs of signs in a
+-- language without spaces.
+local function sounds(text, grammar)
+    local set = {}
+    if grammar.pairs then
+        local last
+        for char in text:gsub("{.-}", " "):gmatch(CHAR) do
+            local sign = #char > 2 and not char:find("^\227\128") and not char:find("^\239\188") and not char:find("^\226\128") -- 。，！“
+            if sign and last and not grammar.common[last .. char] then set[last .. char] = true end
+            last = sign and char or nil
+        end
+        return set
+    end
+    text = FRP.fold(FRP.lower(text):gsub("\194[\128-\191]", " "):gsub("\226\128[\128-\191]", " ")) -- without signs
+    for word in text:gmatch("[%a\128-\255]+") do
+        word = word:gsub("s$", "")
+        local start, n = "", 0
+        for char in word:gmatch(CHAR) do
+            n = n + 1
+            if n <= grammar.echo then start = start .. char end
+        end
+        if n >= grammar.echo and not grammar.common[word] then set[start] = true end
+    end
+    return set
+end
+-- Do two pieces share a word that one would notice ("tend une main..., en frottant ses mains")?
 local function echoes(a, b)
     local grammar = FRP.grammar()
-    if grammar.pairs then -- no spaces between the words: two signs in a row found in both
-        local function pairsOf(text, fn)
-            local last
-            for char in text:gsub("{.-}", " "):gmatch(CHAR) do
-                local signs = #char > 2 and not char:find("^\227\128") and not char:find("^\239\188") and not char:find("^\226\128") -- 。，！“
-                if signs and last and not grammar.common[last .. char] and fn(last .. char) then return true end
-                last = signs and char or nil
-            end
-            return false
-        end
-        local seen = {}
-        pairsOf(a, function(pair) seen[pair] = true end)
-        return pairsOf(b, function(pair) return seen[pair] end)
-    end
-    if not grammar.echo then return false end
-    local seen = {}
-    local function each(text, fn)
-        text = FRP.fold(FRP.lower(text):gsub("\194[\128-\191]", " "):gsub("\226\128[\128-\191]", " ")) -- without signs
-        for word in text:gmatch("[%a\128-\255]+") do
-            word = word:gsub("s$", "")
-            local start, n = "", 0
-            for char in word:gmatch(CHAR) do
-                n = n + 1
-                if n <= grammar.echo then start = start .. char end
-            end
-            if n >= grammar.echo and not grammar.common[word] and fn(start) then return true end
-        end
-        return false
-    end
-    each(a, function(word) seen[word] = true end)
-    return each(b, function(word) return seen[word] end)
+    if not grammar.pairs and not grammar.echo then return false end
+    local heard = sounds(a, grammar)
+    for sound in pairs(sounds(b, grammar)) do if heard[sound] then return true end end
+    return false
 end
 
 -- "en voyant..., en mâchant", "d'un signe..., d'un air": the manner must not open like something in the act.
@@ -259,11 +256,10 @@ local function draw(pieces, flags, used, accept, more)
     return piece
 end
 
--- Pieces for a gesture in this tone and language, or nil for a gesture of the player's own.
+-- Pieces for a gesture of the library, in the character's tone and language.
 function FRP.generatorPieces(gesture)
     local tone = FRP.tr(FRP.PIECES)[FRP.tone()]
-    if not FRP.GESTURES[gesture] or GREETINGS[gesture] then return FRP.GESTURES[gesture] and tone end
-    return tone.gestures[gesture]
+    return GREETINGS[gesture] and tone or tone.gestures[gesture]
 end
 
 -- A speech that is one question and nothing else.
@@ -283,6 +279,17 @@ function FRP.accent(race, tone, speech)
     return speech:sub(2)
 end
 
+-- The three texts in the order and between the signs of the language.
+local function assemble(act, manner, speech)
+    local grammar, line = FRP.grammar(), act[1]
+    if manner then
+        if manner.voiced then line = line .. grammar.voiced .. manner[1]
+        elseif grammar.mannerFirst then line = manner[1] .. grammar.comma .. line
+        else line = line .. grammar.comma .. manner[1] end
+    end
+    return speech and line .. grammar.open .. speech .. grammar.close or line .. grammar.stop
+end
+
 -- A line (markup still in it) and the pieces it is made of.
 function FRP.generate(gesture, flags)
     local source, used = FRP.generatorPieces(gesture), {}
@@ -295,36 +302,31 @@ function FRP.generate(gesture, flags)
     local quiet, silent = flags.pnj and 0.2 or 0.3, flags.pnj and 0.4 or 0.58
     local wantsSpeech = introducing or roll > silent
     local wantsManner = introducing and roll > 0.7 or not introducing and (roll > quiet and roll <= silent or roll > 0.93)
+
     local act = draw(source.acts, flags, used, function(piece) return not (introducing and piece.mute) end)
     if act.weak then wantsSpeech = true end
     if act.mute then wantsSpeech = false end
-    local function suits(piece)
+
+    local function answers(piece) -- a speech that suits the act
         local introduction = piece[1]:find("{moi}", 1, true) ~= nil
         return introduction == introducing and not echoes(act[1], piece[1])
     end
     local own = voice.speech[gesture == "npc" and "greet" or gesture]
-    local speech = wantsSpeech and (own and math.random() < VOICE_SHARE and draw(own, flags, used, suits)
-        or draw(source.speech, flags, used, suits)) or nil
-    local said = speech and FRP.accent(race, FRP.tone(), speech[1])
-    local manner = wantsManner and draw(source.manners, flags, used, function(piece)
-        if stutters(act[1], piece[1]) or piece.after and not takes(act, piece.after) then return false end
-        local exclaims = said and (said:find("!") or said:find("！", 1, true))
-        if piece.loud and not exclaims or piece.quiet and exclaims then return false end
-        return not (speech and piece.mute) and not (piece.voiced and not speech) and not (piece.asks and not asks(speech[1])) and not echoes(act[1], piece[1]) and not (speech and echoes(speech[1], piece[1]))
-    end, voice.manners) or nil
-    local grammar, pieces = FRP.grammar(), { act }
-    local line = act[1]
-    if manner then
-        pieces[#pieces + 1] = manner
-        if manner.voiced then line = line .. grammar.voiced .. manner[1]
-        elseif grammar.mannerFirst then line = manner[1] .. grammar.comma .. line
-        else line = line .. grammar.comma .. manner[1] end
+    local speech = wantsSpeech and (own and math.random() < VOICE_SHARE and draw(own, flags, used, answers)
+        or draw(source.speech, flags, used, answers)) or nil
+    local spoken = speech and FRP.accent(race, FRP.tone(), speech[1])
+
+    local function follows(piece) -- a manner that suits the act and the speech
+        if stutters(act[1], piece[1]) or echoes(act[1], piece[1]) or piece.after and not takes(act, piece.after) then return false end
+        if not speech then return not (piece.voiced or piece.loud or piece.asks) end
+        local exclaims = spoken:find("!") or spoken:find("！", 1, true)
+        return not (piece.mute or piece.loud and not exclaims or piece.quiet and exclaims
+            or piece.asks and not asks(speech[1]) or echoes(speech[1], piece[1]))
     end
-    if speech then
-        line = line .. (manner and manner.voiced and grammar.openVoiced or grammar.open) .. said .. grammar.close
-        pieces[#pieces + 1] = speech
-    else
-        line = line .. grammar.stop
-    end
-    return line, pieces
+    local manner = wantsManner and draw(source.manners, flags, used, follows, voice.manners) or nil
+
+    local pieces = { act }
+    pieces[#pieces + 1] = manner
+    pieces[#pieces + 1] = speech
+    return assemble(act, manner, spoken), pieces
 end
