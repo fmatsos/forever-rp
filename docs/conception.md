@@ -310,7 +310,7 @@ C'est une limite connue et assumée : sans autorité centrale, le système rédu
 
 ## 8. Interface
 
-- **Info-bulle** au survol d'un joueur qui a l'addon : 3 ou 4 lignes (section 4). Pour un joueur qui ne l'a pas, une seule ligne tirée du registre local des rencontres, s'il y en a une (« Vous l'avez croisé à Forgefer il y a trois jours »).
+- **Info-bulle** au survol d'un joueur qui a l'addon : 3 ou 4 lignes (section 4). Pour un joueur qui ne l'a pas, une seule ligne tirée du registre local des rencontres, s'il y en a une (« Déjà rencontré : Forgefer, il y a 3 jours. »).
 - **Fiche** (clic droit sur le cadre de cible, ou `/frp`) : identité, légende complète, témoignages, et le bouton « Pourquoi ? » pour la vue hors RP.
 - **Gestes au-dessus du nom de la cible** : une rangée d'icônes, une par geste, au-dessus de la barre du nom du cadre de cible (plus haut si la cible est chef de groupe, sous le cadre si ses améliorations sont affichées en haut) ; une bulle d'aide au survol donne le nom du geste et la phrase qui sera dite. Joueurs et PNJ amicaux ciblés, masqué en combat. Un panneau flottant reste pour un PNJ qui vous parle sans être votre cible, ou si le cadre de cible est remplacé par un autre addon.
 - **Suggestions de réponse** : petite bulle de 20 secondes sous le chat.
