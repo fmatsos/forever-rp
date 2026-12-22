@@ -177,9 +177,6 @@ for _ = 1, 4000 do
 end
 playerSex, playerRace, resting, mounted, zoneName, gameHour = 2, "Dwarf", false, false, "Loch Modan", 14
 
-
--- A name in quotes, at the end, between other letters.
-for _, text in ipairs({ "x Borin.", "« Borin »", "Borin, x" }) do assert(text) end
 for _ = 1, 30 do -- the examples keep the markup, cases included
     local example = FRP.exampleLines("greet", 1)[1]
     for _, ending in ipairs({ "а", "у", "е", "ом" }) do assert(not example:find("{cible}" .. ending, 1, true), example) end
