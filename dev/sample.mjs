@@ -1,5 +1,5 @@
-// Prints lines drawn by the generator in random situations, to be read by a human: node sample.mjs [count] [seed]
-// Each line: tone, gesture, target, place, hour, then what the character would do.
+// Prints lines drawn by the generator in random situations, to be read by a human: node sample.mjs [count] [seed] [gesture,gesture...] [Race]
+// Each line: one's race, tone, gesture, target, place, hour, then what the character would do.
 import fengari from "fengari";
 import { readFileSync } from "node:fs";
 
@@ -18,7 +18,9 @@ const run = (src, name) => {
 run(readFileSync(here + "widget_methods.lua", "utf8"), "widget_methods.lua");
 run(readFileSync(here + "stub.lua", "utf8"), "stub.lua");
 for (const f of files) run(`return (function(...) ${readFileSync(addon + f, "utf8")}\nend)("ForeverRP", FRP_NS)`, f);
-run(`COUNT, SEED = ${Number(process.argv[2]) || 40}, ${Number(process.argv[3]) || 1}`, "arguments");
+run(`COUNT, SEED = ${Number(process.argv[2]) || 40}, ${Number(process.argv[3]) || 1}
+ONLY = "${(process.argv[4] || "greet,present,npc,friend,toast,battle,victory,thanks,farewell").replace(/[^a-z,]/g, "")}"
+RACE = "${(process.argv[5] || "").replace(/[^A-Za-z]/g, "")}"`, "arguments");
 run(readFileSync(here + "sample.lua", "utf8"), "sample.lua");
 lua.lua_getglobal(L, to_luastring("OUTPUT"));
 console.log(lua.lua_tojsstring(L, -1));

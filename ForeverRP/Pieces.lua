@@ -7,7 +7,7 @@ local _, FRP = ...
 --   uses         what the piece takes up (hand, voice, look...): two pieces of a line never share one
 --   weak         an act that is no greeting by itself: always with a speech; mute: an act or a manner that no speech can follow;
 --                voiced: a manner of speaking ("et souffle"), only with a speech; after: only with an act that takes this up;
---                asks: only before a question
+--                asks: only before a question; loud: only before an exclamation
 -- Manners are built on the character ("en ...", "sans ...", "d'un air ...", "et ..."): never a loose noun phrase, whose owner
 -- would be unclear ("eyes X, looking tired"). Same markup as Phrases.lua, plus {moi}: one's own name.
 
@@ -54,7 +54,7 @@ manners = {
     { "sans même ralentir", "greet", "auberge monte pnj", "corps mine", mute = true },
     { "en se grattant la nuque", nil, nil, "main" },
     { "en réprimant un bâillement", nil, "jour", "voix mine" },
-    { "en clignant des yeux, mal réveillé[|e]", "matin", nil, "yeux mine" },
+    { "en clignant des yeux, mal réveillé[|e]", "matin", "moimort", "yeux mine" },
     { "en ravalant un sourire", "connu", nil, "mine" },
     { "en plissant les yeux, méfiant[|e]", "inconnu", nil, "yeux mine" },
     { "sans décroiser les bras", nil, "monte", "main" },
@@ -91,6 +91,8 @@ speech = {
     { "Touche à rien qui explose, d'accord ?", "gnome", "pnj", nil, w = 2 },
     { "T'es loin de tes arbres, dis donc.", "elfe dehors", "pnj foret", nil, w = 2 },
     { "Pour {un|une} humain{|e}, t'as l'air solide.", "humain", "pnj moihumain" },
+    { "T'as une tête à cogner d'abord. Ça me va.", "orc", "moiorc pnj", nil, w = 2 }, { "Tu dors comment, avec des défenses pareilles ?", "troll", "moitroll pnj", nil, w = 2 }, { "Regarde où tu poses tes sabots.", "tauren", "moitauren pnj", nil, w = 2 },
+    { "T'as perdu un bout, là. Non, je plaisante.", "mort", "moimort pnj", nil, w = 2 }, { "Ça fait quoi, de marcher par terre ?", "eolide", "moieolide pnj", nil, w = 2 },
     -- The target's class
     { "Joli tas de ferraille que t'as sur le dos.", "maille", "pnj" }, { "Toi, t'as l'air de savoir cogner.", "guerrier", nil, nil, w = 2 },
     { "Garde tes mains loin de ma bourse, hein.", "voleur", "ami", nil, w = 3 },
@@ -163,7 +165,9 @@ speech = {
     { "Cette ville ne dort jamais.", "ville nuit" }, { "Votre armure mériterait un coup de marteau. Venez me voir.", "forge maille", "pnj", "metier", w = 2 },
     { "J'ai toujours admiré l'ouvrage des nains.", "nain", "moinain pnj", nil, w = 2 }, { "Que nos ancêtres veillent sur vous.", "nain moinain", nil, nil, w = 3 },
     { "Votre peuple a bâti des merveilles.", "gnome", "moignome pnj", nil, w = 2 }, { "Que la lune éclaire vos pas.", "elfe", nil, nil, w = 2 },
-    { "Les humains ont le courage de ceux qui vivent peu.", "humain", "moihumain pnj" }, { "Votre bras sera précieux, si les ennuis viennent.", "guerrier", nil, nil, w = 2 },
+    { "Les humains ont le courage de ceux qui vivent peu.", "humain", "moihumain pnj" }, { "L'honneur des orcs n'est plus à prouver.", "orc", "moiorc pnj", nil, w = 2 }, { "Que vos loas vous soient favorables.", "troll", "moitroll", nil, w = 2 },
+    { "Votre calme est un exemple pour nous.", "tauren", "moitauren pnj", nil, w = 2 }, { "La mort ne vous a pas ôté vos manières.", "mort", "moimort pnj", nil, w = 2 }, { "Vos yeux ont vu le monde de plus haut que nous.", "eolide", "moieolide pnj", nil, w = 2 },
+    { "Votre bras sera précieux, si les ennuis viennent.", "guerrier", nil, nil, w = 2 },
     { "La Lumière vous garde, mon frère.", "paladin homme moipaladin", nil, nil, w = 3 }, { "La Lumière vous garde, ma sœur.", "paladin femme moipaladin", nil, nil, w = 3 },
     { "Vos prières valent bien des lames.", "pretre", nil, nil, w = 3 }, { "Usez de votre savoir avec sagesse.", "mage", nil, nil, w = 2 },
     { "Je ne juge pas votre art, mais je le surveille.", "demoniste", nil, nil, w = 3 }, { "Votre compagnon a fière allure.", "chasseur", nil, nil, w = 2 },
@@ -199,7 +203,7 @@ acts = {
 },
 manners = {
     { "sans un mot", nil, nil, "voix", mute = true }, { "sans rien laisser paraître", nil, nil, "mine" }, { "avec un sourire énigmatique", nil, nil, "mine" },
-    { "en restant dans l'ombre", nil, "jour monte", "corps" }, { "en vérifiant que personne ne [le|la] suit", nil, nil, "yeux" },
+    { "en restant dans l'ombre", nil, "jour monte", "corps" }, { "en jetant un œil par-dessus son épaule", nil, nil, "yeux" },
     { "et souffle", nil, nil, "voix", voiced = true }, { "et murmure", nil, nil, "voix", voiced = true }, { "et dit tout bas", nil, nil, "voix", voiced = true }, { "en comptant les sorties du regard", "auberge", nil, "yeux", w = 2 }, { "en faisant tourner une pièce entre ses doigts", nil, nil, "main" },
     { "sans paraître sentir le froid", "froid", nil, "froid mine", w = 2 }, { "sans une goutte de sueur malgré la chaleur", "chaud", nil, "chaud mine", w = 2 },
     { "en se fondant dans la foule", "ville", "monte comptoir present", "corps", mute = true }, { "en levant les yeux vers les étoiles", "nuit dehors", nil, "yeux", w = 2 },
@@ -216,6 +220,8 @@ speech = {
     { "Ne vous retournez pas.", "dehors", "present pnj" }, { "On apprend beaucoup, dans les auberges.", "auberge", nil, nil, w = 2 }, { "Une foule est la meilleure des cachettes.", "ville", "comptoir" },
     { "La pierre se souvient, vous le savez mieux que moi.", "nain", "moinain", nil, w = 2 }, { "Nos pères ont scellé des portes qu'il ne faut pas rouvrir.", "nain moinain", nil, nil, w = 2 },
     { "Vos engrenages finiront par vous trahir.", "gnome", nil, nil, w = 2 }, { "Vous avez vu naître des forêts. Moi, des secrets.", "elfe", "moielfe", nil, w = 2 }, { "Les humains oublient vite. Pas moi.", "humain", "moihumain" },
+    { "Votre sang se souvient. Méfiez-vous de lui.", "orc", nil, nil, w = 2 }, { "Vos esprits me parlent aussi.", "troll", "moitroll", nil, w = 2 }, { "La terre m'avait annoncé vos pas.", "tauren", "moitauren", nil, w = 2 },
+    { "Vous avez vu ce qu'il y a derrière. Ne dites rien.", "mort", "moimort", nil, w = 2 }, { "Le vent m'a répété vos secrets.", "eolide", nil, nil, w = 2 },
     { "Nous marchons dans les mêmes ombres.", "voleur", nil, nil, w = 3 }, { "La magie laisse une odeur. Vous la portez.", "mage", nil, nil, w = 3 }, { "Ce qui vous suit n'est pas qu'une ombre.", "demoniste", nil, nil, w = 3 },
     { "Votre lumière se voit de loin. Trop loin.", "soigneur", "druide", nil, w = 2 }, { "Votre bête m'a senti[|e] avant vous.", "chasseur", nil, nil, w = 3 }, { "Combien de visages portez-vous ?", "druide", nil, nil, w = 3 },
     { "Le fer ne protège pas de tout.", "maille", nil, nil, w = 2 }, { "Vous ignorez encore ce qui vous attend.", "jeune", "pnj", nil, w = 2 }, { "Vos cicatrices racontent une longue histoire.", "aguerri", "pnj", nil, w = 2 },
@@ -233,17 +239,17 @@ speech = {
 P.jovial = {
 acts = {
     { "fait de grands signes à {cible}", nil, "comptoir", "main" }, { "salue {cible} avec entrain", nil, nil, "mine" }, { "s'illumine en apercevant {cible}", "connu", nil, "mine yeux" },
-    { "agite son couvre-chef vers {cible}", nil, nil, "main" }, { "exécute une révérence exagérée devant {cible}", nil, "monte", "corps" }, { "sautille jusqu'à {cible}", nil, "monte auberge comptoir", "corps" },
+    { "agite son couvre-chef vers {cible}", nil, nil, "main" }, { "exécute une révérence exagérée devant {cible}", nil, "monte", "corps" }, { "sautille jusqu'à {cible}", nil, "monte auberge comptoir moitauren", "corps" },
     { "s'approche de {cible}", nil, "monte", "corps", weak = true }, { "interpelle joyeusement {cible}", nil, nil, "voix", weak = true }, { "tape dans ses mains en voyant {cible}", nil, nil, "main yeux" },
     { "accueille {cible} les bras grands ouverts", "connu", "monte", "main" }, { "serre {cible} dans ses bras", "ami", "monte", "main contact", w = 2 }, { "siffle pour attirer l'attention de {cible}", nil, "pnj", "voix" },
     { "adresse un clin d'œil à {cible}", nil, nil, "yeux" }, { "offre son plus beau sourire à {cible}", nil, nil, "mine" }, { "rejoint {cible} d'un pas léger", nil, "monte comptoir", "corps", weak = true },
     { "lève bien haut sa chope en l'honneur de {cible}", "auberge", "pnj", "main chope", w = 2 }, { "se pousse sur le banc pour faire de la place à {cible}", "auberge", "pnj monte", "corps chope", w = 2 },
     { "fait caracoler sa monture autour de {cible}", "monte dehors", "pnj", "corps", w = 3 }, { "attrape la main de {cible} et la secoue", "present", "monte", "main contact" }, { "tend la main à {cible} avec enthousiasme", "present", "monte", "main mine" },
-    { "tambourine sur le comptoir de {cible}", "comptoir", "monte", "main", w = 2 }, { "imite le garde-à-vous devant {cible}", "garde", "monte", "corps", w = 3 },
+    { "tambourine sur le comptoir de {cible}", "comptoir", "monte", "main", w = 2 }, { "mime un garde-à-vous devant {cible}", "garde", "monte", "corps", w = 3 },
 },
 manners = {
-    { "avec un large sourire", nil, nil, "mine" }, { "en riant", nil, nil, "voix mine" }, { "en fredonnant", nil, nil, "voix", mute = true }, { "sans pouvoir tenir en place", nil, "monte auberge", "corps mine" },
-    { "en manquant de trébucher", nil, "monte auberge", "corps" }, { "et lance d'un ton chantant", nil, nil, "voix", voiced = true }, { "et s'exclame", nil, nil, "voix", voiced = true }, { "en s'étirant comme un chat", "matin", "monte", "main corps", w = 2 }, { "et chuchote beaucoup trop fort", "nuit auberge", nil, "voix", w = 2, voiced = true },
+    { "avec un large sourire", nil, nil, "mine" }, { "en riant", nil, nil, "voix mine" }, { "en fredonnant", nil, nil, "voix", mute = true }, { "sans pouvoir tenir en place", nil, "monte auberge moitauren moimort", "corps mine" },
+    { "en manquant de trébucher", nil, "monte auberge", "corps" }, { "et lance d'un ton chantant", nil, "moitauren moimort", "voix", voiced = true }, { "et s'exclame", nil, "moitauren moimort", "voix", voiced = true, loud = true }, { "en s'étirant comme un chat", "matin", "monte moimort moinain", "main corps", w = 2 }, { "et chuchote beaucoup trop fort", "nuit auberge", nil, "voix", w = 2, voiced = true },
     { "en soufflant sur ses doigts gelés", "froid", nil, "main froid voix", w = 2 }, { "en s'éventant de la main", "chaud", nil, "main chaud", w = 2 }, { "en renversant un peu de bière", "auberge", nil, "chope main", w = 2 },
     { "en jouant des coudes dans la foule", "ville", "monte comptoir", "corps main" }, { "en essuyant ses mains pleines de suie", "forge", nil, "main metier", w = 2 }, { "sans lâcher sa pioche", "mine dehors", nil, "metier main" },
     { "en brandissant sa canne à pêche", "peche dehors", nil, "metier main", w = 2 }, { "du haut de sa selle", "monte", nil, "corps", w = 2 },
@@ -255,7 +261,9 @@ speech = {
     { "Un temps à rester sous la couette !", "froid", nil, "froid", w = 2 }, { "On pourrait cuire un œuf sur les pierres !", "chaud jour", nil, "chaud", w = 2 }, { "Charmant endroit. Un peu mort, peut-être ?", "sombre", nil, nil, w = 3 },
     { "La première tournée est pour moi !", "auberge", "pnj", "chope", w = 2 }, { "Belle journée pour une promenade !", "dehors jour", "pnj sombre" }, { "On s'y perdrait, dans cette ville !", "ville" },
     { "Un nain ! La soirée est sauvée !", "nain soir", "moinain pnj", nil, w = 3 }, { "Entre barbus, on se comprend !", "nain homme barbe", nil, nil, w = 3 }, { "Rassurez-moi, rien ne va exploser ?", "gnome", nil, nil, w = 3 },
-    { "Vous ne vieillissez donc jamais, vous autres ?", "elfe", "moielfe pnj", nil, w = 2 }, { "Ah, les humains ! Toujours pressés !", "humain", "moihumain pnj", nil, w = 2 }, { "Quelle carrure ! Rappelez-moi de rester derrière vous !", "guerrier", "petit", nil, w = 2 },
+    { "Vous ne vieillissez donc jamais, vous autres ?", "elfe", "moielfe pnj", nil, w = 2 }, { "Ah, les humains ! Toujours pressés !", "humain", "moihumain pnj", nil, w = 2 }, { "Allez, un sourire ! Rien qu'un petit !", "orc", "pnj", nil, w = 2 },
+    { "J'adore votre coiffure !", "troll", "pnj", nil, w = 2 }, { "À côté de vous, on est toujours à l'ombre !", "tauren", "moitauren pnj", nil, w = 2 }, { "Vous avez une mine superbe ! Si, si, je vous assure !", "mort", "pnj", nil, w = 2 }, { "Alors, il fait beau, là-haut ?", "eolide", "moieolide pnj", nil, w = 2 },
+    { "Quelle carrure ! Rappelez-moi de rester derrière vous !", "guerrier", "petit", nil, w = 2 },
     { "Un petit tour de magie, pour la route ?", "mage", nil, nil, w = 3 }, { "Vous n'auriez pas vu ma bourse, par hasard ?", "voleur", nil, nil, w = 3 }, { "Je peux la caresser, votre bête ?", "chasseur", nil, nil, w = 3 },
     { "Votre démon fait la tête, ou c'est son air normal ?", "demoniste", nil, nil, w = 3 }, { "Un ours, un chat… on ne sait jamais à qui on parle !", "druide", nil, nil, w = 3 }, { "Avec vous dans les parages, je suis tranquille !", "soigneur", "druide", nil, w = 2 },
     { "Quelle armure ! On vous voit de loin !", "maille", "pnj" }, { "Premier voyage ? Vous allez adorer !", "jeune", "pnj", nil, w = 2 }, { "Vous devez en avoir, des histoires à raconter !", "aguerri", "pnj", nil, w = 2 },

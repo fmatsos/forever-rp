@@ -1,22 +1,23 @@
 local _, FRP = ...
 
--- Line generator (docs/conception.md 3.5): puts the pieces of Pieces.lua together for one situation, which is a set
--- of flags: what one knows of oneself, of the target, of the place and of the hour. Only for the gestures below and
--- the languages that have pieces; everything else keeps the whole lines of Phrases.lua.
+-- Line generator (docs/conception.md 3.5): puts the pieces of Pieces.lua, PiecesGestures.lua and Voices.lua together for one situation, which is a set
+-- of flags: what one knows of oneself, of the target, of the place and of the hour. Only for the languages that have
+-- pieces; the others keep the whole lines of Phrases.lua, and the player's own gestures their own lines.
 
-local GENERATED = { greet = true, present = true, npc = true }
+local GREETINGS = { greet = true, present = true, npc = true } -- the tone's own lists; the other gestures: PiecesGestures.lua
 
 -- Every flag a piece may ask for (checked by the tests).
 FRP.SITUATION_FLAGS = [[
-greet present pnj inconnu connu ami guilde jeune aguerri bienvu homme femme
-nain gnome elfe humain petit grand memepeuple guerrier paladin chasseur voleur pretre chaman mage demoniste druide soigneur maille
+greet present friend toast battle victory thanks farewell pnj inconnu connu ami guilde jeune aguerri bienvu homme femme
+noble rustre mysterious jovial nain gnome elfe humain orc troll tauren mort eolide petit grand memepeuple guerrier paladin chasseur voleur pretre chaman mage demoniste druide soigneur maille
 aubergiste forgeron marchand garde ecurie maitre pecheur banquier comptoir
-moinain moignome moielfe moihumain moipetit trophaut moipaladin moihomme moifemme barbe forge mine peche herbes monte
+moinain moignome moielfe moihumain moiorc moitroll moitauren moimort moieolide moipetit trophaut moipaladin moihomme moifemme barbe forge mine peche herbes monte
 auberge ville dehors froid chaud sombre foret matin jour soir nuit]]
 
 ---------------------------------------------------------------- What can be read
 
-local RACES = { Dwarf = "nain", Gnome = "gnome", NightElf = "elfe", Human = "humain" }
+local RACES = { Dwarf = "nain", Gnome = "gnome", NightElf = "elfe", Human = "humain",
+    Orc = "orc", Troll = "troll", Tauren = "tauren", Scourge = "mort", Skyborne = "eolide" }
 local SMALL = { Dwarf = true, Gnome = true }
 local CLASSES = { WARRIOR = "guerrier", PALADIN = "paladin", HUNTER = "chasseur", ROGUE = "voleur", PRIEST = "pretre",
     SHAMAN = "chaman", MAGE = "mage", WARLOCK = "demoniste", DRUID = "druide" }
@@ -104,6 +105,7 @@ end
 function FRP.situation(gesture, target)
     local f = { [gesture == "npc" and "pnj" or gesture] = true }
     if target.npc then f.pnj = true end
+    f[FRP.tone()] = true
     -- Oneself
     local skills = FRP.lastSnapshot and FRP.lastSnapshot.skills or {}
     local function knows(skill) return (skills[skill] or 0) >= FRP.CRAFT_FIRST end
@@ -156,14 +158,34 @@ local function words(text)
     for word in (text or ""):gmatch("%S+") do list[#list + 1] = word end
     return list
 end
--- The flag lists are written as text in Pieces.lua: split once.
+-- The flag lists are written as text in the pieces: split once.
+local function split(source)
+    for _, kind in ipairs({ "acts", "manners", "speech" }) do
+        for _, piece in ipairs(source[kind]) do piece.needs, piece.no, piece.uses = words(piece[2]), words(piece[3]), words(piece[4]) end
+    end
+end
 for _, tones in pairs(FRP.PIECES) do
     for _, tone in pairs(tones) do
-        for _, pieces in pairs(tone) do
-            for _, piece in ipairs(pieces) do piece.needs, piece.no, piece.uses = words(piece[2]), words(piece[3]), words(piece[4]) end
+        split(tone)
+        for gesture, source in pairs(tone.gestures) do
+            split(source)
+            for _, manner in ipairs(tone.manners) do -- the tone's manners of speaking go with any gesture
+                if manner.voiced then source.manners[#source.manners + 1] = manner end
+            end
+            if gesture == "friend" then -- so do the greetings kept for a friend
+                for _, piece in ipairs(tone.speech) do if piece.needs[1] == "ami" then source.speech[#source.speech + 1] = piece end end
+            end
         end
     end
 end
+local NO_VOICE = { speech = {}, manners = {} }
+for _, voices in pairs(FRP.VOICES) do
+    for _, voice in pairs(voices) do
+        split({ acts = {}, manners = voice.manners, speech = {} })
+        for _, pieces in pairs(voice.speech) do split({ acts = {}, manners = {}, speech = pieces }) end
+    end
+end
+local VOICE_SHARE = 0.3 -- of the speeches are those of one's own people: more would be a catchphrase
 
 local function fits(piece, flags, used)
     for _, flag in ipairs(piece.needs) do if not flags[flag] then return false end end
@@ -207,10 +229,12 @@ function FRP.markPieces(pieces)
     for _, piece in ipairs(pieces) do said[piece] = clock end
 end
 
-local function draw(pieces, flags, used, accept)
+local function draw(pieces, flags, used, accept, more)
     local fitting = {}
-    for _, piece in ipairs(pieces) do
-        if fits(piece, flags, used) and (not accept or accept(piece)) then fitting[#fitting + 1] = piece end
+    for _, list in ipairs({ pieces, more }) do
+        for _, piece in ipairs(list) do
+            if fits(piece, flags, used) and (not accept or accept(piece)) then fitting[#fitting + 1] = piece end
+        end
     end
     table.sort(fitting, function(a, b) return (said[a] or 0) < (said[b] or 0) end)
     local pool, keep = {}, math.ceil(#fitting / 2)
@@ -225,13 +249,16 @@ end
 
 -- Pieces for a gesture in this tone and language, or nil: the caller then takes a whole line.
 function FRP.generatorPieces(gesture)
-    local tones = GENERATED[gesture] and FRP.PIECES[FRP.lang]
-    return tones and tones[FRP.tone()] or nil
+    local tone = FRP.PIECES[FRP.lang] and FRP.PIECES[FRP.lang][FRP.tone()]
+    if not tone or GREETINGS[gesture] then return tone end
+    return tone.gestures[gesture]
 end
 
 -- A line (markup still in it) and the pieces it is made of.
 function FRP.generate(gesture, flags)
     local source, used = FRP.generatorPieces(gesture), {}
+    local _, race = UnitRace("player")
+    local voice = FRP.VOICES[FRP.lang][race] or NO_VOICE
     local introducing = flags.present == true
     local roll = math.random()
     -- Restraint: act alone, act and manner, act and speech, seldom all three. An introduction gives a name.
@@ -242,21 +269,25 @@ function FRP.generate(gesture, flags)
     local act = draw(source.acts, flags, used, function(piece) return not (introducing and piece.mute) end)
     if act.weak then wantsSpeech = true end
     if act.mute then wantsSpeech = false end
-    local speech = wantsSpeech and draw(source.speech, flags, used, function(piece)
+    local function suits(piece)
         local introduction = piece[1]:find("{moi}", 1, true) ~= nil
         return introduction == introducing and not echoes(act[1], piece[1])
-    end) or nil
+    end
+    local own = voice.speech[gesture == "npc" and "greet" or gesture]
+    local speech = wantsSpeech and (own and math.random() < VOICE_SHARE and draw(own, flags, used, suits)
+        or draw(source.speech, flags, used, suits)) or nil
     local manner = wantsManner and draw(source.manners, flags, used, function(piece)
         if stutters(act[1], piece[1]) or piece.after and not takes(act, piece.after) then return false end
+        if piece.loud and not (speech and speech[1]:find("!")) then return false end
         return not (speech and piece.mute) and not (piece.voiced and not speech) and not (piece.asks and not speech[1]:find("^[^%.!]+%?$")) and not echoes(act[1], piece[1]) and not (speech and echoes(speech[1], piece[1]))
-    end) or nil
+    end, voice.manners) or nil
     local line, pieces = act[1], { act }
     if manner then
         line = line .. (manner.voiced and " " or ", ") .. manner[1]
         pieces[#pieces + 1] = manner
     end
     if speech then
-        line = line .. " : « " .. speech[1] .. " »"
+        line = line .. " : « " .. FRP.accent(race, FRP.tone(), speech[1]) .. " »"
         pieces[#pieces + 1] = speech
     else
         line = line .. "."

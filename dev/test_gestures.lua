@@ -143,9 +143,9 @@ unitName, unitGUID = "Brenna", "Player-1-0005"
 
 -- Tone chosen by the player; agreement with one's own gender.
 FRP.identity().tone = "noble"
-local noble = FRP.chooseLine("thanks", { name = "Brenna", sex = 3 })
+local noble, pieces = FRP.chooseLine("thanks", { name = "Brenna", sex = 3 })
 local isNoble = false
-for _, l in ipairs(FRP.GESTURES.thanks.lines.noble.fr) do isNoble = isNoble or FRP.renderGesture(l, 3, { cible = "Brenna" }) == noble end
+for _, act in ipairs(FRP.PIECES.fr.noble.gestures.thanks.acts) do isNoble = isNoble or act == pieces[1] end
 assert(isNoble, noble)
 -- Elision before a vowel, accented or not; not before a consonant.
 local function say(line, name) return FRP.renderGesture(line, 2, { cible = name }) end

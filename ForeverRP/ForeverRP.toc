@@ -17,6 +17,8 @@ Catalog.lua
 Engine.lua
 Phrases.lua
 Pieces.lua
+PiecesGestures.lua
+Voices.lua
 Generator.lua
 EmoteIcons.lua
 EmoteTexts_frFR.lua [AllowLoadTextLocale frFR]

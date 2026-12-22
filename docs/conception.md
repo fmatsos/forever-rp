@@ -146,16 +146,17 @@ Un panneau qui propose des gestes adaptés au moment présent. Ce n'est pas une 
 
 ### 3.5 Générateur de phrases
 
-« Saluer », « Se présenter » et le salut aux PNJ ne puisent plus dans des phrases entières mais les composent (`Pieces.lua`, `Generator.lua`), en français pour l'instant ; les autres gestes et l'anglais gardent `Phrases.lua`. Les phrases du joueur restent prioritaires.
+Les gestes ne puisent plus dans des phrases entières mais les composent (`Generator.lua`), en français pour l'instant ; l'anglais garde `Phrases.lua`. Les phrases du joueur restent prioritaires. Les salutations (saluer, se présenter, aborder un PNJ) partagent les listes de `Pieces.lua` ; les six autres gestes ont chacun les leurs dans `PiecesGestures.lua`, pour qu'un bonjour ne se glisse pas dans un adieu.
 
 - Une ligne = **un geste**, parfois **une manière**, parfois **une parole**, rarement les trois.
 - Chaque morceau dit dans quelle situation il convient, dans laquelle il ne convient pas, et ce qu'il occupe (main, voix, regard…) : deux morceaux d'une ligne n'occupent jamais la même chose et ne répètent pas un mot voisin.
 - Une manière a toujours le personnage pour sujet (« en bâillant », « sans lâcher sa pioche »), jamais un groupe nominal ambigu.
 - Un morceau déjà dit laisse la place aux autres ; une même ligne ne revient pas à la même personne avant 30 minutes.
 
-- Un geste qui ne salue pas par lui-même (« s'arrête devant… ») est toujours suivi d'une parole.
+- Un geste qui ne dit pas tout par lui-même (« s'arrête devant… » pour saluer, « incline la tête » pour remercier) est toujours suivi d'une parole ; un geste de départ (« tourne les talons ») ne l'est jamais.
+- Rien n'affirme ce que l'addon ne peut pas savoir : ni butin, ni blessure, ni raison du remerciement.
 
-**Relecture.** Les tests ne voient que la forme ; le sens se relit. `node dev/sample.mjs 200 <graine>` tire des lignes dans des situations variées. Seuil retenu avant de publier une nouvelle série de morceaux : au plus 3 lignes fausses sur 200, jugées par quelqu'un d'autre que leur auteur (borne basse de Wilson à 95 %).
+**Relecture.** Les tests ne voient que la forme ; le sens se relit. `node dev/sample.mjs 288 <graine> [gestes] [race]` tire des lignes dans des situations variées, chaque ton, chaque geste et chaque peuple à tour de rôle. Seuil retenu avant de publier une nouvelle série de morceaux : au plus 3 lignes fausses sur 200, jugées par quelqu'un d'autre que leur auteur (borne basse de Wilson à 95 %).
 
 La situation tient compte :
 - **de soi** : race, sexe, classe, métiers appris, monture, nom d'usage ;
@@ -164,6 +165,23 @@ La situation tient compte :
 - **du lieu et de l'heure** : auberge, ville, nature, froid, chaleur, terres maudites, matin, jour, soir, nuit.
 
 Les métiers et les réputations d'un **autre joueur** ne sont pas lisibles par un addon : ils ne pourront servir qu'avec l'échange de légendes entre joueurs équipés (section 6).
+
+### 3.6 La voix des peuples
+
+Le personnage parle comme les siens (`Voices.lua`), sans que le joueur ait rien à régler. La voix ne touche que ce qui est entre guillemets, jamais le geste, les noms ni les phrases du joueur.
+
+- **Des paroles du peuple**, pour chaque geste : jurons, saluts et images (« Ishnu-alah », « Throm-Ka », « Que la Terre-Mère vous garde », « Khaz Modan »). Elles font trois paroles sur dix : au-delà, cela tournerait au tic.
+- **Une façon de parler que l'on entend** : « et dit en roulant les r », « et gronde », « et dit d'une voix caverneuse ».
+- **Un accent**, léger, qui doit rester lisible :
+
+| Peuple | Accent |
+|---|---|
+| Nains, trolls | aux tons rustre et jovial : plus de « ne », premier « je » mangé (« J'vous dois une chope ») ; les nains ajoutent « v'là » et « p'tit » |
+| Elfes de la nuit, Éolides | rien d'élidé, même au ton rustre : « Tu n'es pas du coin, toi. » |
+| Taurens, morts-vivants | jamais d'exclamation, même au ton jovial |
+| Humains, gnomes, orcs | vocabulaire et images seulement |
+
+Appuis dans les textes français du jeu : « mec » et « J'viens » pour les trolls, « Throm-Ka » et « Lok'tar ogar » pour les orcs, « Terre-Mère ». Les formules des Éolides sont inventées, faute d'avoir trouvé les leurs en français. Les parlers sont rendus par les mots et les images plus que par l'orthographe, pour ne pas tourner à la moquerie.
 
 ## 4. Règles de rendu RP
 
