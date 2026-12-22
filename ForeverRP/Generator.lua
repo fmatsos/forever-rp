@@ -12,7 +12,9 @@ greet present friend toast battle victory thanks farewell pnj inconnu connu ami 
 noble rustre mysterious jovial nain gnome elfe humain orc troll tauren mort eolide petit grand memepeuple guerrier paladin chasseur voleur pretre chaman mage demoniste druide soigneur maille
 aubergiste forgeron marchand garde ecurie maitre pecheur banquier comptoir
 moinain moignome moielfe moihumain moiorc moitroll moitauren moimort moieolide moipetit trophaut moipaladin moihomme moifemme barbe forge mine peche herbes monte
-auberge ville dehors froid chaud sombre foret matin jour soir nuit]]
+auberge ville dehors froid chaud sombre foret matin jour soir nuit pluie neige sable
+aprescombat revenant
+cape capuche casque coiffe gants ceinture bottes metal arme epee hache masse dague baton bouclier]]
 
 ---------------------------------------------------------------- What can be read
 
@@ -92,6 +94,47 @@ local function isInn(place)
     return false
 end
 
+-- Gear worn, by item class and subclass. What the client says of a hidden helm or cloak is wrong on Forever: not asked.
+local WEAPONS = { [0] = "hache", "hache", nil, nil, "masse", "masse", nil, "epee", "epee", nil, "baton", [15] = "dague" }
+local ARMOR, WEAPON, SHIELD, FISHING_POLE = 4, 2, 6, 20
+local function worn(slot)
+    local item = read(GetInventoryItemID, "player", slot)
+    if not item then return nil end
+    return select(6, C_Item.GetItemInfoInstant(item))
+end
+local function gearFlags(f)
+    local headClass, head = worn(1)
+    f.coiffe = headClass ~= nil
+    f.capuche, f.casque = f.coiffe and (head == 1 or head == 2), f.coiffe and (head == 3 or head == 4)
+    f.cape, f.gants, f.ceinture, f.bottes = worn(15) ~= nil, worn(10) ~= nil, worn(6) ~= nil, worn(8) ~= nil
+    local chest = select(2, worn(5))
+    f.metal = chest == 3 or chest == 4
+    local class, weapon = worn(16)
+    f.arme = class == WEAPON and weapon ~= FISHING_POLE
+    if f.arme and WEAPONS[weapon] then f[WEAPONS[weapon]] = true end
+    local offClass, off = worn(17)
+    f.bouclier = offClass == ARMOR and off == SHIELD
+end
+
+-- Weather, out of doors.
+local WEATHER = { "pluie", "neige", "sable" } -- Enum.WeatherType: Rain, Snow, Sandstorm
+local function weatherFlag()
+    local weather = C_Weather and read(C_Weather.GetCurrentWeather)
+    return weather and (weather.intensity or 0) > 0 and WEATHER[weather.type] or nil
+end
+
+-- A fight just over, a return from the dead.
+local AFTER_FIGHT, AFTER_DEATH = 60, 10 * 60
+local foughtAt, returnedAt, wasDead = nil, nil, false
+FRP.on("PLAYER_REGEN_ENABLED", function() if not wasDead then foughtAt = GetTime() end end)
+FRP.on("PLAYER_DEAD", function() wasDead, foughtAt = true, nil end)
+for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
+    FRP.on(event, function() -- PLAYER_ALIVE also comes when the spirit is released
+        if wasDead and not UnitIsDeadOrGhost("player") then wasDead, returnedAt = false, GetTime() end
+    end)
+end
+local function since(moment, limit) return moment ~= nil and GetTime() - moment <= limit end
+
 -- The flags of a gesture toward a target, here and now.
 function FRP.situation(gesture, target)
     local f = { [gesture == "npc" and "pnj" or gesture] = true }
@@ -138,6 +181,10 @@ function FRP.situation(gesture, target)
     local day = hour >= 5 and hour < 22
     f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and day and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
     f.foret = isIn(ELVEN_WOODS, zone)
+    local weather = f.dehors and weatherFlag()
+    if weather then f[weather], f.chaud = true, f.chaud and weather == "sable" end
+    f.aprescombat, f.revenant = since(foughtAt, AFTER_FIGHT), since(returnedAt, AFTER_DEATH)
+    gearFlags(f)
     f[hour >= 5 and hour < 9 and "matin" or hour >= 9 and hour < 18 and "jour" or hour >= 18 and hour < 22 and "soir" or "nuit"] = true
     return f
 end

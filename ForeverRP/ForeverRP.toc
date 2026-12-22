@@ -20,6 +20,7 @@ Languages.lua
 Pieces.lua [AllowLoadTextLocale frFR]
 PiecesGestures.lua [AllowLoadTextLocale frFR]
 Voices.lua [AllowLoadTextLocale frFR]
+PiecesSituation.lua [AllowLoadTextLocale frFR]
 Languages\enUS.lua
 Languages\deDE.lua [AllowLoadTextLocale deDE]
 Languages\esES.lua [AllowLoadTextLocale esES, esMX]

@@ -74,4 +74,31 @@ ForeverRPCharDB.lines = nil
 -- Never a line the chat would refuse: a very long name leaves only the short ones.
 local long = ("Élise"):rep(12)
 for _ = 1, 100 do assert(#FRP.chooseLine("greet", { name = long, sex = 3 }) <= 255) end
+-- What is worn, the weather, a fight just over, a return from the dead.
+local function now_(flags) local f = FRP.situation("greet", { name = "Aldric" }) for flag, value in pairs(flags) do assert((f[flag] or false) == value, flag) end end
+gear, resting, indoors = { 402, [5] = 403, [15] = 401, [16] = 205 }, false, false
+now_({ cape = true, capuche = true, casque = false, coiffe = true, metal = true, arme = true, masse = true, epee = false, bouclier = false, gants = false })
+gear = { 404, [16] = 220, [17] = 406 }
+now_({ cape = false, capuche = false, casque = true, arme = false, bouclier = true })
+weather = { type = 1, intensity = 0.3 }
+now_({ pluie = true, neige = false })
+indoors = true
+now_({ pluie = false })
+indoors, weather = false, { type = 2, intensity = 0 }
+now_({ neige = false, aprescombat = false, revenant = false })
+fire("PLAYER_REGEN_ENABLED")
+now_({ aprescombat = true })
+now = now + 61
+now_({ aprescombat = false })
+dead = true
+fire("PLAYER_DEAD")
+fire("PLAYER_REGEN_ENABLED") -- the fight ends with one's death
+fire("PLAYER_ALIVE") -- the spirit is released
+now_({ aprescombat = false, revenant = false })
+dead = false
+fire("PLAYER_UNGHOST")
+now_({ revenant = true })
+now = now + 601
+now_({ revenant = false })
+
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

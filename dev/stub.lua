@@ -215,16 +215,21 @@ nameBar, manaBar = CreateFrame("Frame"), CreateFrame("Frame")
 TargetFrame.TargetFrameContent = { TargetFrameContentMain = { ReputationColor = nameBar, ManaBar = manaBar } }
 
 -- What the probe looks at: gear, weather, maps uncovered, statistics, instances. Health is secret, as documented.
-function GetInventoryItemID(_, slot) return slot == 15 and 2059 or nil end
-C_Item = { GetItemInfoInstant = function(id) return id, "Armor", "Cloth", "INVTYPE_CLOAK", 1, 4, 1 end }
+-- gear[slot] = class * 100 + subclass, which also stands for the item's id: 401 is made of cloth, 205 a two-handed mace.
+gear = { [15] = 401 }
+function GetInventoryItemID(_, slot) return gear[slot] end
+C_Item = { GetItemInfoInstant = function(id) return id, "x", "x", "x", 1, math.floor(id / 100), id % 100 end }
+now = 1000
+function GetTime() return now end
 function ShowingHelm() return true end
 function ShowingCloak() return false end
 function GetSheathState() return 1 end
-weather = { type = 1, intensity = 0.5 }
+weather = { type = 0, intensity = 0 }
 C_Weather = { GetCurrentWeather = function() return weather end }
 function UnitHealth() return secretwrap(100) end
 function UnitHealthMax() return 200 end
-function UnitIsDeadOrGhost() return false end
+dead = false
+function UnitIsDeadOrGhost() return dead end
 C_Map.GetFallbackWorldMapID = function() return 947 end
 C_Map.GetMapChildrenInfo = function() return { { mapID = 1426, name = "Dun Morogh", mapType = 3 }, { mapID = 1446, name = "Tanaris", mapType = 3 } } end
 C_MapExplorationInfo = { GetExploredMapTextures = function(id) return id == 1426 and { {}, {} } or nil end }

@@ -406,6 +406,15 @@ Décidé le 22/12/2026. L'addon s'adresse à des inconnus et doit intéresser un
 
 **Publication** : après quelques soirées de jeu en français sans erreur au journal, sur GitHub et CurseForge, à la main. Les langues non relues par des natifs sont signalées.
 
+### Lot 1, gestes situés (français)
+
+`PiecesSituation.lua` ajoute aux gestes des actes, des manières et des paroles liés au moment ; `Generator.lua` fournit les drapeaux :
+- **temps**, dehors seulement : `pluie`, `neige`, `sable` ;
+- **moment** : `aprescombat` (une minute), `revenant` (dix minutes après le retour à la vie) ;
+- **équipement porté** : `cape`, `capuche` (coiffe de tissu ou de cuir), `casque` (mailles ou plaques), `coiffe`, `gants`, `ceinture`, `bottes`, `metal` (torse), `arme`, `epee`, `hache`, `masse`, `dague`, `baton`, `bouclier`.
+
+Un acte ou une manière qui cite une pièce d'équipement exige son drapeau, et un test le vérifie en français. Les autres langues gardent leurs morceaux sans cette condition jusqu'à leur tour.
+
 ### Résultats de la sonde du 23/12/2026
 
 Paladin nain de niveau 16, Loch Modan. `/frp probe` et une demi-heure de jeu, sans erreur au journal.
@@ -413,7 +422,7 @@ Paladin nain de niveau 16, Loch Modan. `/frp probe` et une demi-heure de jeu, sa
 | Question | Résultat |
 |---|---|
 | Équipement porté | Lisible : objet, matière (tissu, mailles…) et type d'arme de chaque emplacement. |
-| Heaume et cape affichés | `ShowingHelm()` et `ShowingCloak()` répondent faux tous les deux, cape portée : à comparer avec ce qui se voit à l'écran. |
+| Heaume et cape affichés | `ShowingHelm()` et `ShowingCloak()` répondent faux tous les deux, alors que la cape portée se voit à l'écran : réponse fausse, l'addon s'en tient à ce qui est porté. |
 | Météo | `WEATHER_CHANGED` se déclenche, type et intensité lisibles. Seul un retour au temps clair a été vu ; pluie et neige restent à observer. |
 | Lieux découverts avant l'addon | Lisibles par zone (Dun Morogh 18 morceaux de carte, Loch Modan 11). Quatre zones donnent 1, dont Reflet-de-Lune, sans doute jamais visitée : un seul morceau ne prouve rien. Les capitales donnent toujours 0. |
 | Boss vaincus avant l'addon | **Oui** : une statistique par donjon, celle de son dernier boss (VanCleef 63570, Arugal 1092, Archaedas 6142, Drakkisath 1096, Onyxia 1098…), et les nouveaux donjons de Forever. `--` tant qu'il n'est pas vaincu. |

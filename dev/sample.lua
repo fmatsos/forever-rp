@@ -48,6 +48,17 @@ for i = 1, COUNT do
     local place = any(PLACES[faction])
     if place == "auberge" then resting, indoors, zoneName = true, true, "Loch Modan" else resting, indoors, zoneName = place == "Forgefer" or place == "Orgrimmar", false, place end
     mounted = not resting and math.random() < 0.12
+    local gearName = any({ "nu", "tissu", "plaques", "mailles", "cuir" })
+    gear = ({ nu = {}, tissu = { 401, [5] = 401, [8] = 401, [15] = 401, [16] = 210 }, plaques = { 404, [5] = 404, [6] = 404, [15] = 401, [16] = 207, [17] = 406 },
+        mailles = { [5] = 403, [10] = 403, [15] = 401, [16] = 205 }, cuir = { 402, [5] = 402, [8] = 402, [16] = 215 } })[gearName]
+    local sky = place == "Dun Morogh" and any({ 0, 2 }) or place == "Tanaris" and any({ 0, 3 }) or any({ 0, 0, 1 })
+    weather = { type = sky, intensity = 1 }
+    dead, now = true, now + 10000
+    fire("PLAYER_DEAD")
+    dead = false
+    local back, fought = math.random() < 0.15, math.random() < 0.15
+    if back then fire("PLAYER_UNGHOST") else fire("PLAYER_ALIVE") now = now + 1000 end
+    if fought then fire("PLAYER_REGEN_ENABLED") end
     gameHour = any({ 7, 13, 20, 23 })
     -- Each tone, then each gesture in turn: no pair is left out by chance.
     local gesture, target, who = GESTURES[math.floor((i - 1) / 4) % #GESTURES + 1], nil, nil
@@ -64,6 +75,6 @@ for i = 1, COUNT do
     local line, pieces = FRP.chooseLine(gesture, target)
     FRP.markPieces(pieces)
     lines[i] = ("%d %s %s/%s%s [%s; %s %dh%s] %s"):format(i, playerRace, FRP.identity().tone:sub(1, 3), gesture:sub(1, 5), playerSex == 3 and "/F" or "", who, place, gameHour,
-        mounted and " monté" or "", line)
+        " " .. gearName .. ({ [0] = "", " pluie", " neige", " sable" })[resting and 0 or sky] .. (back and " revenant" or "") .. (fought and " après combat" or "") .. (mounted and " monté" or ""), line)
 end
 OUTPUT = table.concat(lines, "\n")

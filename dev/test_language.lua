@@ -55,7 +55,7 @@ for flag in FRP.SITUATION_FLAGS:gmatch("%S+") do flags[flag] = true end
 local vars = { cible = "Aldric", salutation = "Bonsoir", moi = "Borin" }
 local french = LANG == "fr"
 local NEVER_TOGETHER = { { "nuit", "soir" }, { "nuit", "jour" }, { "nuit", "matin" }, { "soir", "jour" }, { "soir", "matin" }, { "jour", "matin" },
-    { "chaud", "froid" }, { "chaud", "nuit" }, { "chaud", "auberge" }, { "froid", "auberge" }, { "dehors", "auberge" }, { "ville", "auberge" }, { "petit", "grand" }, { "homme", "femme" } }
+    { "chaud", "froid" }, { "chaud", "nuit" }, { "chaud", "auberge" }, { "froid", "auberge" }, { "dehors", "auberge" }, { "ville", "auberge" }, { "petit", "grand" }, { "homme", "femme" }, { "capuche", "casque" }, { "epee", "masse" }, { "pluie", "neige" }, { "pluie", "auberge" }, { "neige", "auberge" }, { "neige", "chaud" } }
 local sources = {}
 for tone, source in pairs(FRP.PIECES[LANG]) do
     sources[tone] = source
@@ -85,6 +85,12 @@ for cell, source in pairs(sources) do
             if kind == "acts" then
                 assert(not text:find(",") and (text:find("{cible", 1, true) or LANG == "ru") and not text:find("^%u"), where)
                 for _, thing in ipairs(piece.uses) do assert(thing ~= "depart" or piece.mute, "speaks once gone: " .. where) end
+            end
+            if kind ~= "speech" and french then -- gear is only named when it is worn
+                for word, flag in pairs({ [" cape"] = "cape", capuche = "capuche", casque = "casque", ["couvre%-chef"] = "coiffe", ["%f[%a]gants?%f[%A]"] = "gants", ["ses bottes"] = "bottes", ceinture = "ceinture",
+                    [" son arme"] = "arme", bouclier = "bouclier", [" sa hache"] = "hache", [" sa masse"] = "masse", [" sa lame"] = "epee", [" sa dague"] = "dague", [" son bâton"] = "baton" }) do
+                    assert(not text:find(word) or has(piece.needs, flag), "worn? " .. where)
+                end
             end
             if kind == "manners" and french then
                 local first = text:match("^[^%s']+")
@@ -164,6 +170,14 @@ for _ = 1, 4000 do
     playerRace = any({ "Dwarf", "Gnome", "Human", "NightElf", "Orc", "Troll", "Tauren", "Scourge", "Skyborne", "Unknown" })
     resting, mounted, playerSex = math.random() < 0.3, math.random() < 0.2, any({ 2, 3 })
     playerClass = any({ "PALADIN", "WARRIOR", "MAGE" })
+    gear = any({ {}, { 401, [5] = 401, [6] = 401, [8] = 402, [10] = 401, [15] = 401, [16] = 210 }, { 404, [5] = 404, [15] = 401, [16] = 207, [17] = 406 }, { 403, [5] = 403, [16] = 205 },
+        { [16] = 200 }, { 402, [16] = 215, [17] = 215 } })
+    weather = { type = math.random(0, 4), intensity = any({ 0, 0.5 }) }
+    dead = true
+    fire("PLAYER_DEAD")
+    dead, now = false, now + 10000
+    if math.random() < 0.3 then fire("PLAYER_UNGHOST") end
+    if math.random() < 0.3 then fire("PLAYER_REGEN_ENABLED") end
     local npc = math.random() < 0.4
     local target = { name = any({ "Aldric", "Brenna", "Élise" }), sex = any({ 2, 3 }), guid = "x" .. math.random(3), npc = npc }
     if npc then target.role, target.welcome = any({ "aubergiste", "garde", "forgeron", "marchand", "maitre", "none" }), math.random() < 0.5
@@ -184,6 +198,7 @@ for _ = 1, 4000 do
     if gesture ~= "present" then assert(not line:find("Borin", 1, true), line) end
 end
 playerSex, playerRace, playerClass, resting, mounted, zoneName, gameHour = 2, "Dwarf", "PALADIN", false, false, "Loch Modan", 14
+gear, weather = { [15] = 401 }, { type = 0, intensity = 0 }
 
 if LANG == "ru" then -- the preposition grows before two consonants
     local finish = FRP.grammar().finish

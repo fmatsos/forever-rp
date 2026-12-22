@@ -476,6 +476,7 @@ local UNWORN = { -- the rough tone, in the mouth of a people that never cuts its
     { ", hein ?%?", ", n'est-ce pas ?" }, { ", hein%.", "." },
     { " Je t'avais pas ", " Je ne t'avais pas " }, { " T'endors pas", " Ne t'endors pas" }, { " t'ont pas ", " ne t'ont pas " }, { " Tu m'as pas ", " Tu ne m'as pas " },
     { " T'([aeé]%S*) pas ", " Tu n'%1 pas " }, { ", t'([aeé]%S*) pas ", ", tu n'%1 pas " }, { " T'([ae]s) ", " Tu %1 " }, { " t'([ae]s) ", " tu %1 " },
+    { " Y a que ", " Il n'y a que " }, { ", y a que ", ", il n'y a que " }, { " mort a pas ", " mort n'a pas " }, { " on y voit rien", " on n'y voit rien" }, { " T'arrives ", " Tu arrives " },
     { " Y a rien ", " Il n'y a rien " }, { " Y a ", " Il y a " }, { " Y en a ", " Il y en a " }, { " faut ", " il faut " }, { "([Ii]l) il faut ", "%1 faut " }, { " Faut pas ", " Il ne faut pas " }, { " Va falloir ", " Il va falloir " },
     { " Fait pas ", " Il ne fait pas " }, { " ([Jj])e (%S+) pas", " %1e ne %2 pas" }, { " J'suis pas ", " Je ne suis pas " }, { " J'(%S+) pas ", " Je n'%1 pas " }, { " J'ai même pas ", " Je n'ai même pas " }, { " j'ai qu'", " je n'ai qu'" },
     { " ([Cc])'est pas ", " %1e n'est pas " }, { " on va pas ", " on ne va pas " }, { " sont plus là", " ne sont plus là" }, { " se refuse pas", " ne se refuse pas" },

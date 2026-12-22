@@ -58,12 +58,12 @@ speech = {
 battle = {
 acts = {
     { "fait craquer ses jointures en regardant {cible}", nil, nil, "main yeux" }, { "donne un coup de coude à {cible}", nil, "monte trophaut", "corps contact", weak = true },
-    { "crache dans ses mains et fait signe à {cible}", nil, nil, "main" }, { "empoigne son arme et se place devant {cible}", nil, "monte", "main corps" },
+    { "crache dans ses mains et fait signe à {cible}", nil, nil, "main" }, { "empoigne son arme et se place devant {cible}", "arme", "monte", "main corps" },
     { "fait signe à {cible} de rester derrière", nil, "aguerri", "main" }, { "désigne l'ennemi à {cible} d'un coup de menton", nil, nil, "tete" },
     { "serre les dents et jette un œil à {cible}", nil, nil, "mine yeux" }, { "cogne son poing contre celui de {cible}", nil, "monte", "main contact" },
 },
 manners = {
-    { "en resserrant sa ceinture", nil, nil, "main" }, { "en roulant des épaules", nil, nil, "corps" }, { "avec un sourire mauvais", nil, nil, "mine" },
+    { "en resserrant sa ceinture", "ceinture", nil, "main" }, { "en roulant des épaules", nil, nil, "corps" }, { "avec un sourire mauvais", nil, nil, "mine" },
     { "sans quitter l'ennemi des yeux", nil, nil, "yeux" },
 },
 speech = {
@@ -81,7 +81,7 @@ victory = {
 acts = {
     { "donne une bourrade à {cible}", nil, "monte", "corps contact" }, { "s'essuie le front et regarde {cible}", nil, nil, "main yeux", weak = true },
     { "reprend son souffle à côté de {cible}", nil, "moimort", "corps", weak = true }, { "brandit un poing victorieux vers {cible}", nil, nil, "main" },
-    { "fait craquer ses épaules devant {cible}", nil, nil, "corps", weak = true }, { "range son arme et hoche la tête vers {cible}", nil, nil, "main tete" },
+    { "fait craquer ses épaules devant {cible}", nil, nil, "corps", weak = true }, { "range son arme et hoche la tête vers {cible}", "arme", nil, "main tete" },
     { "tape dans la main de {cible}", nil, "monte", "main contact" }, { "adresse un sourire fatigué à {cible}", nil, nil, "mine" },
 },
 manners = {
@@ -102,7 +102,7 @@ acts = {
     { "tape sur l'épaule de {cible}", nil, "monte trophaut pnj", "main contact", weak = true }, { "se gratte la nuque devant {cible}", nil, nil, "main", weak = true },
     { "marmonne un merci à {cible}", nil, nil, "voix", mute = true }, { "hoche la tête pour remercier {cible}", nil, nil, "tete" }, { "remercie {cible} d'un grognement", nil, nil, "voix", mute = true },
     { "serre la main de {cible} un peu trop fort", nil, "monte", "main contact", weak = true }, { "remercie {cible} d'une bourrade", nil, "pnj monte", "corps contact" },
-    { "remercie {cible} d'un geste de la main", nil, nil, "main" }, { "regarde ses bottes devant {cible}", nil, "monte", "yeux", weak = true },
+    { "remercie {cible} d'un geste de la main", nil, nil, "main" }, { "regarde ses bottes devant {cible}", "bottes", "monte", "yeux", weak = true },
 },
 manners = {
     { "en évitant son regard", nil, nil, "yeux" }, { "d'un air gêné", nil, nil, "mine" }, { "sans trouver ses mots", nil, nil, "voix", mute = true }, { "en se raclant la gorge", nil, nil, "voix" },
@@ -126,7 +126,7 @@ acts = {
     { "fait faire demi-tour à sa monture et salue {cible}", "monte", nil, "corps main", w = 3 },
 },
 manners = {
-    { "en rajustant sa ceinture", nil, nil, "main" }, { "sans faire de manières", nil, nil, "mine" }, { "en bâillant", "soir", nil, "voix", mute = true }, { "sans se retourner", nil, nil, "yeux", mute = true, after = "depart" },
+    { "en rajustant sa ceinture", "ceinture", nil, "main" }, { "sans faire de manières", nil, nil, "mine" }, { "en bâillant", "soir", nil, "voix", mute = true }, { "sans se retourner", nil, nil, "yeux", mute = true, after = "depart" },
 },
 speech = {
     { "Allez, à la revoyure !" }, { "Bon, c'est pas tout ça, mais j'ai à faire." }, { "Fais gaffe à toi." }, { "Tâche de rester en vie.", nil, "pnj" }, { "On se recroisera bien." }, { "Va pas mourir bêtement.", nil, "pnj" },
@@ -140,7 +140,7 @@ speech = {
     { "Bon, la route m'attend.", nil, "pnj" }, { "Allez, prends soin de ta carcasse." }, { "Je m'en vais, avant de m'enraciner." }, { "À un de ces jours." },
     { "Si on te cherche des noises, dis que tu me connais." }, { "Salue les tiens de ma part." }, { "Bon. J'y vais, et sans me retourner." }, { "Mange un peu, tu vas t'envoler.", nil, "pnj tauren orc nain" },
     { "On remet ça quand tu veux.", nil, "pnj" }, { "Garde l'œil ouvert et le ventre plein." }, { "Allez, je file, j'ai de la route.", "dehors", "pnj" }, { "J'ai connu pire compagnie." },
-    { "Je te laisse, mes bottes s'impatientent." }, { "Tiens-toi {droit|droite}, et cogne juste.", nil, "pnj" }, { "À la prochaine, si les routes le veulent." },
+    { "Je te laisse, mes bottes s'impatientent.", "bottes" }, { "Tiens-toi {droit|droite}, et cogne juste.", nil, "pnj" }, { "À la prochaine, si les routes le veulent." },
 } },
 }
 
@@ -190,12 +190,12 @@ speech = {
 } },
 battle = {
 acts = {
-    { "se place aux côtés de {cible}", nil, "monte", "corps" }, { "lève son arme et adresse un signe à {cible}", nil, nil, "main" }, { "regarde {cible} droit dans les yeux", nil, nil, "yeux", weak = true },
-    { "salue {cible} de son arme", nil, nil, "main" }, { "incline la tête vers {cible} avant l'assaut", nil, nil, "tete" }, { "se recueille un instant aux côtés de {cible}", nil, nil, "corps mine", mute = true },
+    { "se place aux côtés de {cible}", nil, "monte", "corps" }, { "lève son arme et adresse un signe à {cible}", "arme", nil, "main" }, { "regarde {cible} droit dans les yeux", nil, nil, "yeux", weak = true },
+    { "salue {cible} de son arme", "arme", nil, "main" }, { "incline la tête vers {cible} avant l'assaut", nil, nil, "tete" }, { "se recueille un instant aux côtés de {cible}", nil, nil, "corps mine", mute = true },
     { "serre l'avant-bras de {cible}", nil, "monte", "main contact", weak = true },
 },
 manners = {
-    { "en rajustant ses gants", nil, nil, "main" }, { "avec un calme absolu", nil, nil, "mine" }, { "sans trembler", nil, nil, "mine" }, { "en priant à voix basse", "moipaladin", nil, "voix", mute = true },
+    { "en rajustant ses gants", "gants", nil, "main" }, { "avec un calme absolu", nil, nil, "mine" }, { "sans trembler", nil, nil, "mine" }, { "en priant à voix basse", "moipaladin", nil, "voix", mute = true },
 },
 speech = {
     { "Restons ensemble." }, { "Quoi qu'il advienne, tenez bon." }, { "C'est un honneur de combattre à vos côtés." }, { "Ne cédons pas un pouce de terrain." }, { "Que notre cause nous donne de la force." },
@@ -210,8 +210,8 @@ speech = {
 } },
 victory = {
 acts = {
-    { "salue {cible} de son arme", nil, nil, "main" }, { "s'incline devant {cible}", nil, "monte", "corps", weak = true }, { "s'assure que {cible} n'est pas {blessé|blessée}", nil, nil, "yeux" },
-    { "abaisse son arme et se tourne vers {cible}", nil, nil, "main corps", weak = true }, { "félicite {cible} d'un signe de tête", nil, nil, "tete" }, { "rend hommage au courage de {cible}", nil, nil, "voix" },
+    { "salue {cible} de son arme", "arme", nil, "main" }, { "s'incline devant {cible}", nil, "monte", "corps", weak = true }, { "s'assure que {cible} n'est pas {blessé|blessée}", nil, nil, "yeux" },
+    { "abaisse son arme et se tourne vers {cible}", "arme", nil, "main corps", weak = true }, { "félicite {cible} d'un signe de tête", nil, nil, "tete" }, { "rend hommage au courage de {cible}", nil, nil, "voix" },
     { "tend la main à {cible}", nil, "monte", "main contact", weak = true },
 },
 manners = {
@@ -253,7 +253,7 @@ acts = {
     { "raccompagne {cible} jusqu'à la porte", "auberge", "monte pnj", "corps", w = 2 }, { "salue {cible} du haut de sa selle avant de repartir", "monte", nil, "corps", w = 3 },
 },
 manners = {
-    { "avec un léger regret", nil, nil, "mine" }, { "en rajustant sa cape", nil, nil, "main" }, { "sans hâte", nil, nil, "mine", after = "depart" }, { "avec un sourire discret", nil, nil, "mine" },
+    { "avec un léger regret", nil, nil, "mine" }, { "en rajustant sa cape", "cape", nil, "main" }, { "sans hâte", nil, nil, "mine", after = "depart" }, { "avec un sourire discret", nil, nil, "mine" },
 },
 speech = {
     { "Que la route vous soit douce.", nil, "pnj" }, { "Nos routes se séparent ici. Portez-vous bien.", nil, "pnj" }, { "Au plaisir de vous revoir." }, { "Prenez soin de vous." }, { "Ma porte vous reste ouverte.", nil, "pnj" },
@@ -276,7 +276,7 @@ friend = {
 acts = {
     { "esquisse un rare sourire en reconnaissant {cible}", nil, nil, "mine yeux" }, { "s'approche de {cible} sans bruit", nil, "monte", "corps", weak = true }, { "adresse à {cible} un regard entendu", nil, nil, "yeux" },
     { "sort de l'ombre pour rejoindre {cible}", nil, "monte jour", "corps", weak = true }, { "incline la tête vers {cible} avec une douceur inhabituelle", nil, nil, "tete mine" },
-    { "effleure le bras de {cible}", nil, "monte", "main contact", weak = true }, { "ôte sa capuche en voyant {cible}", nil, nil, "main yeux" }, { "désigne à {cible} la place restée libre", "auberge", "monte", "main", w = 2 },
+    { "effleure le bras de {cible}", nil, "monte", "main contact", weak = true }, { "ôte sa capuche en voyant {cible}", "capuche", nil, "main yeux" }, { "désigne à {cible} la place restée libre", "auberge", "monte", "main", w = 2 },
 },
 manners = {
     { "avec une chaleur inattendue", nil, nil, "mine" }, { "en oubliant presque sa réserve", nil, nil, "mine" }, { "et baisse la voix", nil, nil, "voix", voiced = true, quiet = true },
@@ -316,7 +316,7 @@ acts = {
     { "glisse un dernier conseil à l'oreille de {cible}", nil, "monte trophaut", "voix corps contact", mute = true }, { "montre à {cible} par où passer", nil, nil, "main" },
 },
 manners = {
-    { "sans un bruit", nil, nil, "voix", mute = true }, { "en suspendant son souffle", nil, "moimort", "voix", mute = true }, { "avec un calme inquiétant", nil, nil, "mine" }, { "en effleurant son arme", nil, nil, "main" },
+    { "sans un bruit", nil, nil, "voix", mute = true }, { "en suspendant son souffle", nil, "moimort", "voix", mute = true }, { "avec un calme inquiétant", nil, nil, "mine" }, { "en effleurant son arme", "arme", nil, "main" },
 },
 speech = {
     { "Ils sont proches." }, { "Attendez mon signal." }, { "Ils ne savent pas encore que nous sommes là." }, { "J'ai vu comment cela finit. Avancez." }, { "Laissez-les venir." }, { "La peur est déjà dans leur camp." },
@@ -330,12 +330,12 @@ speech = {
 } },
 victory = {
 acts = {
-    { "range son arme et adresse un long regard à {cible}", nil, nil, "main yeux mine" }, { "contemple la scène aux côtés de {cible}", nil, nil, "yeux corps mine" }, { "réapparaît derrière {cible}", nil, "monte", "corps", weak = true },
+    { "range son arme et adresse un long regard à {cible}", "arme", nil, "main yeux mine" }, { "contemple la scène aux côtés de {cible}", nil, nil, "yeux corps mine" }, { "réapparaît derrière {cible}", nil, "monte", "corps", weak = true },
     { "fait disparaître toute trace du combat devant {cible}", nil, "auberge monte", "main" }, { "adresse un fin sourire à {cible}", nil, nil, "mine" }, { "incline la tête vers {cible}", nil, nil, "tete", weak = true },
     { "époussette sa manche sous le regard de {cible}", nil, nil, "main", mute = true },
 },
 manners = {
-    { "sans un mot", nil, nil, "voix", mute = true }, { "sans paraître [essoufflé|essoufflée]", nil, nil, "voix" }, { "en rajustant sa capuche", nil, nil, "main" }, { "comme si de rien n'était", nil, nil, "mine" },
+    { "sans un mot", nil, nil, "voix", mute = true }, { "sans paraître [essoufflé|essoufflée]", nil, nil, "voix" }, { "en rajustant sa capuche", "capuche", nil, "main" }, { "comme si de rien n'était", nil, nil, "mine" },
 },
 speech = {
     { "Ne traînons pas. D'autres viendront." }, { "C'était trop facile." }, { "Personne ne doit savoir." }, { "Un nom de moins sur ma liste." }, { "Vous voyez. C'était écrit." }, { "Le silence est revenu. J'aime mieux." },
@@ -367,7 +367,7 @@ speech = {
 } },
 farewell = {
 acts = {
-    { "s'éloigne de {cible} sans bruit", nil, "monte", "corps depart voix", mute = true }, { "rabat sa capuche et salue {cible}", nil, nil, "main" }, { "recule d'un pas en saluant {cible}", nil, "monte", "corps" },
+    { "s'éloigne de {cible} sans bruit", nil, "monte", "corps depart voix", mute = true }, { "rabat sa capuche et salue {cible}", "capuche", nil, "main" }, { "recule d'un pas en saluant {cible}", nil, "monte", "corps" },
     { "disparaît avant que {cible} ait pu dire un mot", nil, "monte", "corps depart mine", mute = true }, { "adresse un dernier regard à {cible}", nil, nil, "yeux" }, { "s'attarde un instant près de {cible} avant de partir", nil, nil, "corps", weak = true },
     { "laisse une pièce sur le comptoir de {cible}", "comptoir", "monte banquier", "main", weak = true, w = 2 }, { "tourne bride après un signe à {cible}", "monte", nil, "corps main depart", mute = true, w = 2 },
     { "prend congé de {cible} d'un signe à peine visible", nil, nil, "main" },
@@ -432,7 +432,7 @@ speech = {
 } },
 battle = {
 acts = {
-    { "adresse un clin d'œil à {cible} avant l'assaut", nil, nil, "yeux" }, { "fait tournoyer son arme à côté de {cible}", nil, nil, "main" }, { "sifflote en regardant {cible}", nil, nil, "voix mine", mute = true },
+    { "adresse un clin d'œil à {cible} avant l'assaut", nil, nil, "yeux" }, { "fait tournoyer son arme à côté de {cible}", "arme", nil, "main" }, { "sifflote en regardant {cible}", nil, nil, "voix mine", mute = true },
     { "sautille sur place à côté de {cible}", nil, "monte moitauren", "corps", weak = true }, { "tape dans la main de {cible}", nil, "monte", "main contact" }, { "s'échauffe les bras à côté de {cible}", nil, nil, "corps main" },
     { "salue l'ennemi de loin et se tourne vers {cible}", nil, nil, "corps main" },
 },
