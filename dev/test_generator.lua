@@ -19,10 +19,11 @@ for tone, source in pairs(FRP.PIECES.fr) do
                 for _, flag in ipairs(list) do assert(flags[flag], "unknown flag " .. flag .. " in " .. where) end
             end
             for _, need in ipairs(piece.needs) do for _, no in ipairs(piece.no) do assert(need ~= no, "never fits: " .. where) end end
-            if kind == "acts" then assert(text:find("{cible}", 1, true) and (text:find("^%l") or text:find("^\195")), where) end
+            -- No comma in an act: "..., half serious" and "et lâche : ..." would read as one description.
+            if kind == "acts" then assert(not text:find(",") and text:find("{cible}", 1, true) and (text:find("^%l") or text:find("^\195")), where) end
             if kind == "manners" then
                 local first = text:match("^[^%s']+")
-                assert(({ en = 1, sans = 1, d = 1, avec = 1, comme = 1, du = 1, ["à"] = 1 })[first], "whose? " .. where)
+                assert(({ en = 1, sans = 1, d = 1, avec = 1, comme = 1, du = 1, et = piece.voiced })[first] and (first == "et") == (piece.voiced == true), "whose? " .. where)
             end
             if kind == "speech" then assert(text:find("[%.!%?]$"), where) end
             for _, pair in ipairs({ { 2, 2 }, { 2, 3 }, { 3, 2 }, { 3, 3 } }) do
@@ -56,6 +57,8 @@ for _ = 1, 2500 do
     assert(not line:find("[{}%[%]|]") and not line:find("  ") and not line:find(" ,") and not line:find("de [AEIOU]"), line)
     assert((line:find("^%l") or line:find("^\195")) and line:find("[%.»]$") and #line <= 200, line)
     for _, word in ipairs(FORBIDDEN) do assert(not line:lower():find(word, 1, true), line) end
+    assert(not (line:find("lève") and line:find("levant")), "echo: " .. line)
+    if pieces[1].weak then assert(line:find("«"), "no greeting: " .. line) end
     if pieces[1].mute then assert(not line:find("«"), line) end
     if gesture == "present" then assert(line:find("Borin", 1, true), "an introduction gives the name: " .. line) end
     if gesture ~= "present" then assert(not line:find("Borin", 1, true), line) end

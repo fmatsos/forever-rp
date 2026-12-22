@@ -11,8 +11,8 @@ FRP.SITUATION_FLAGS = [[
 greet present pnj inconnu connu ami guilde jeune aguerri bienvu homme femme
 nain gnome elfe humain petit grand memepeuple guerrier paladin chasseur voleur pretre chaman mage demoniste druide soigneur maille
 aubergiste forgeron marchand garde ecurie maitre pecheur banquier comptoir
-moinain moignome moielfe moihumain moipetit moipaladin moihomme moifemme barbe forge mine peche herbes monte
-auberge ville dehors froid chaud sombre matin jour soir nuit]]
+moinain moignome moielfe moihumain moipetit trophaut moipaladin moihomme moifemme barbe forge mine peche herbes monte
+auberge ville dehors froid chaud sombre foret matin jour soir nuit]]
 
 ---------------------------------------------------------------- What can be read
 
@@ -94,6 +94,7 @@ local HOT = { "Tanaris", "Silithus", "Durotar", "Les Tarides", "The Barrens", "T
     "Steppes ardentes", "Burning Steppes", "Gorge des Vents brûlants", "Searing Gorge" }
 local GRIM = { "Bois de la Pénombre", "Duskwood", "Clairières de Tirisfal", "Tirisfal Glades", "Maleterres de l'Ouest", "Western Plaguelands",
     "Maleterres de l'Est", "Eastern Plaguelands", "Terres foudroyées", "Blasted Lands", "Marais des Chagrins", "Swamp of Sorrows" }
+local ELVEN_WOODS = { "Teldrassil", "Sombrivage", "Darkshore", "Orneval", "Ashenvale", "Reflet-de-Lune", "Moonglade", "Féralas", "Feralas" }
 local function isIn(list, name)
     for _, value in ipairs(list) do if value == name then return true end end
     return false
@@ -117,6 +118,7 @@ function FRP.situation(gesture, target)
     f.homme, f.femme = target.sex == 2, target.sex == 3
     if RACES[target.race] then f[RACES[target.race]] = true end
     if target.race then f.petit, f.grand = SMALL[target.race], not SMALL[target.race] and not target.npc end
+    f.trophaut = f.moipetit and f.grand -- out of arm's reach
     f.memepeuple = target.race ~= nil and target.race == myRace
     if CLASSES[target.class] then f[CLASSES[target.class]] = true end
     f.soigneur, f.maille, f.guilde = HEALERS[target.class], PLATED[target.class], target.guild
@@ -139,8 +141,10 @@ function FRP.situation(gesture, target)
     f.auberge = resting and (not f.ville or place:find("auberge") ~= nil or place:find("taverne") ~= nil or place:find("inn$") ~= nil or place:find("tavern") ~= nil)
     if f.auberge then f.ville = false end
     f.dehors = not resting and not IsIndoors()
-    f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
     local hour = GetGameTime()
+    local day = hour >= 5 and hour < 22
+    f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and day and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
+    f.foret = isIn(ELVEN_WOODS, zone)
     f[hour >= 5 and hour < 9 and "matin" or hour >= 9 and hour < 18 and "jour" or hour >= 18 and hour < 22 and "soir" or "nuit"] = true
     return f
 end
@@ -174,14 +178,26 @@ local COMMON = { avec = true, pour = true, sans = true, dans = true, vous = true
 local function echoes(a, b)
     local seen = {}
     local function each(text, fn)
-        for word in text:lower():gmatch("[%a\128-\255]+") do
+        text = text:lower():gsub("\195[\168-\171]", "e") -- tête, tete
+        for word in text:gmatch("[%a\128-\255]+") do
             word = word:gsub("s$", "")
-            if #word >= 4 and not COMMON[word] and fn(word:sub(1, 5)) then return true end -- salue, saluer
+            if #word >= 4 and not COMMON[word] and fn(word:sub(1, 4)) then return true end -- salue, saluer; long, longue
         end
         return false
     end
     each(a, function(word) seen[word] = true end)
     return each(b, function(word) return seen[word] end)
+end
+
+-- "en voyant..., en mâchant", "d'un signe..., d'un air": the manner must not open like something in the act.
+local function stutters(act, manner)
+    local opening = manner:match("^d'un[e]? ") or manner:match("^%S+ ")
+    return (" " .. act):find(" " .. opening, 1, true) ~= nil
+end
+
+local function takes(piece, thing)
+    for _, used in ipairs(piece.uses) do if used == thing then return true end end
+    return false
 end
 
 -- Pieces already said are left out until half of those that fit have been used.
@@ -224,21 +240,19 @@ function FRP.generate(gesture, flags)
     local wantsSpeech = introducing or roll > silent
     local wantsManner = introducing and roll > 0.7 or not introducing and (roll > quiet and roll <= silent or roll > 0.93)
     local act = draw(source.acts, flags, used, function(piece) return not (introducing and piece.mute) end)
-    if act.weak and not wantsSpeech and not wantsManner then
-        wantsSpeech = roll < 0.18
-        wantsManner = not wantsSpeech
-    end
+    if act.weak then wantsSpeech = true end
     if act.mute then wantsSpeech = false end
     local speech = wantsSpeech and draw(source.speech, flags, used, function(piece)
         local introduction = piece[1]:find("{moi}", 1, true) ~= nil
         return introduction == introducing and not echoes(act[1], piece[1])
     end) or nil
-    local manner = (wantsManner or act.weak and not speech) and draw(source.manners, flags, used, function(piece)
-        return not (speech and piece.mute) and not (piece.voiced and not speech) and not echoes(act[1], piece[1]) and not (speech and echoes(speech[1], piece[1]))
+    local manner = wantsManner and draw(source.manners, flags, used, function(piece)
+        if stutters(act[1], piece[1]) or piece.after and not takes(act, piece.after) then return false end
+        return not (speech and piece.mute) and not (piece.voiced and not speech) and not (piece.asks and not speech[1]:find("^[^%.!]+%?$")) and not echoes(act[1], piece[1]) and not (speech and echoes(speech[1], piece[1]))
     end) or nil
     local line, pieces = act[1], { act }
     if manner then
-        line = line .. ", " .. manner[1]
+        line = line .. (manner.voiced and " " or ", ") .. manner[1]
         pieces[#pieces + 1] = manner
     end
     if speech then

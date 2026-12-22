@@ -153,6 +153,10 @@ Un panneau qui propose des gestes adaptés au moment présent. Ce n'est pas une 
 - Une manière a toujours le personnage pour sujet (« en bâillant », « sans lâcher sa pioche »), jamais un groupe nominal ambigu.
 - Un morceau déjà dit laisse la place aux autres ; une même ligne ne revient pas à la même personne avant 30 minutes.
 
+- Un geste qui ne salue pas par lui-même (« s'arrête devant… ») est toujours suivi d'une parole.
+
+**Relecture.** Les tests ne voient que la forme ; le sens se relit. `node dev/sample.mjs 200 <graine>` tire des lignes dans des situations variées. Seuil retenu avant de publier une nouvelle série de morceaux : au plus 3 lignes fausses sur 200, jugées par quelqu'un d'autre que leur auteur (borne basse de Wilson à 95 %).
+
 La situation tient compte :
 - **de soi** : race, sexe, classe, métiers appris, monture, nom d'usage ;
 - **du joueur ciblé** : race, sexe, classe, écart de niveau, même guilde, rencontres passées ;
