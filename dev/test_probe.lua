@@ -17,7 +17,7 @@ assert(p.health.secret == true and p.health.value == "<secret>" and p.health.max
 -- Recorded while playing; an event this client does not know is told, not registered.
 fire("WEATHER_CHANGED")
 fire("ENCOUNTER_END", 1, "Edwin VanCleef", 1, 5, 1, {})
-fire("PLAYER_REGEN_ENABLED")
+fire("PLAYER_DEAD")
 local w = ForeverRPDB.world
 assert(#w == 3 and w[1].data[1].type == 1 and w[2].data[2] == "Edwin VanCleef" and w[2].data[6] == "table" and w[3].data.secret == true)
 assert(table.concat(ForeverRPDB.log, " "):find("event unknown: BOSS_KILL", 1, true))

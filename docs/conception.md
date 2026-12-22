@@ -391,13 +391,13 @@ Décidé le 22/12/2026. L'addon s'adresse à des inconnus et doit intéresser un
 **Légende** : plus de 200 faits, contre une quarantaine. Si la portée est trop grande, c'est ce nombre qui cède (100 à 150 faits bien écrits).
 - Grandes quêtes des deux camps, y compris à bas niveau ; quêtes de classe et de peuple ; factions ; paliers de métiers.
 - Voyages : lieux lointains ou dangereux, capitales ennemies, coins reculés, palier de grand voyageur. Pas les zones de départ.
-- Donjons, raids et boss : d'abord par les quêtes rendues, et par les statistiques du jeu si la sonde les trouve. La victoire enregistrée en direct s'y ajoute, signalée comme non essayée.
+- Donjons, raids et boss : par les statistiques du jeu (dernier boss de chaque donjon, victoires passées comprises) et par les quêtes rendues. La victoire enregistrée en direct s'y ajoute, signalée comme non essayée.
 - Trois faits montrés : le plus renommé, le plus récent, puis un sujet différent des deux autres. Remplace la règle de la section 3.2.
 
 **Gestes** : ils tiennent compte
 - de l'équipement : capuche, cape, gants, arme ou bouclier ne sont cités que portés et affichés ;
 - de la météo ;
-- de l'état du personnage : blessé, sortant d'un combat, revenant d'entre les morts ;
+- de l'état du personnage : sortant d'un combat, revenant d'entre les morts (la santé est secrète) ;
 - de sa propre légende : environ une parole sur dix, jamais un fait masqué.
 
 **Ordre** : sonde ; gestes situés ; quêtes et factions ; métiers, voyages et donjons ; allusions à la légende. Chaque lot est essayé en jeu en français. Les neuf autres langues ne sont écrites qu'une fois le contenu figé.
@@ -406,15 +406,18 @@ Décidé le 22/12/2026. L'addon s'adresse à des inconnus et doit intéresser un
 
 **Publication** : après quelques soirées de jeu en français sans erreur au journal, sur GitHub et CurseForge, à la main. Les langues non relues par des natifs sont signalées.
 
-### À sonder
+### Résultats de la sonde du 23/12/2026
 
-`/frp probe` lit d'un coup l'équipement, la météo, les cartes découvertes, les statistiques et les instances enregistrées. En jouant, la sonde note les changements de temps, les boss, la mort et la lisibilité de la santé.
+Paladin nain de niveau 16, Loch Modan. `/frp probe` et une demi-heure de jeu, sans erreur au journal.
 
-| Question | D'après la documentation du client |
+| Question | Résultat |
 |---|---|
-| Équipement porté, heaume et cape affichés | Fonctions présentes |
-| Météo | `C_Weather.GetCurrentWeather()` : type (clair, pluie, neige, tempête de sable, divers) et intensité ; événement `WEATHER_CHANGED` |
-| Lieux découverts avant l'addon | `C_MapExplorationInfo.GetExploredMapTextures(carte)` : les voyages passés pourraient compter |
-| Boss vaincus avant l'addon | Statistiques présentes, contenu inconnu |
-| Boss vaincus en direct | `ENCOUNTER_END`, avec identifiant et succès ; à essayer en donjon |
-| Santé | Annoncée secrète : « blessé » risque d'être impossible à savoir |
+| Équipement porté | Lisible : objet, matière (tissu, mailles…) et type d'arme de chaque emplacement. |
+| Heaume et cape affichés | `ShowingHelm()` et `ShowingCloak()` répondent faux tous les deux, cape portée : à comparer avec ce qui se voit à l'écran. |
+| Météo | `WEATHER_CHANGED` se déclenche, type et intensité lisibles. Seul un retour au temps clair a été vu ; pluie et neige restent à observer. |
+| Lieux découverts avant l'addon | Lisibles par zone (Dun Morogh 18 morceaux de carte, Loch Modan 11). Quatre zones donnent 1, dont Reflet-de-Lune, sans doute jamais visitée : un seul morceau ne prouve rien. Les capitales donnent toujours 0. |
+| Boss vaincus avant l'addon | **Oui** : une statistique par donjon, celle de son dernier boss (VanCleef 63570, Arugal 1092, Archaedas 6142, Drakkisath 1096, Onyxia 1098…), et les nouveaux donjons de Forever. `--` tant qu'il n'est pas vaincu. |
+| Autres statistiques | 197 en tout : morts, quêtes, trajets aériens, coups fatals, duels, poissons pêchés, métiers, champs de bataille… |
+| Santé | Toujours secrète, même hors combat : **« blessé » est abandonné**. |
+| Mort et résurrection | `PLAYER_DEAD`, `PLAYER_UNGHOST` et l'état mort sont lisibles. |
+| Boss vaincus en direct | Pas essayé (aucun donjon). |

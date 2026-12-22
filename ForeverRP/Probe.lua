@@ -203,7 +203,7 @@ for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA" }) do
     end)
 end
 
--- Weather, bosses, death, health in and out of a fight. An event this client does not know would be an error.
+-- Weather, bosses, death. An event this client does not know would be an error.
 local function watch(event, read)
     if not C_EventUtils.IsEventValid(event) then return FRP.log("event unknown: %s", event) end
     FRP.on(event, function(_, ...)
@@ -222,7 +222,7 @@ FRP.on("ADDON_LOADED", function(_, name)
         return list
     end
     for _, event in ipairs({ "ENCOUNTER_START", "ENCOUNTER_END", "BOSS_KILL" }) do watch(event, values) end
-    for _, event in ipairs({ "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED", "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do watch(event, health) end
+    for _, event in ipairs({ "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do watch(event, health) end
 end)
 
 -- Are other players' GUID, name and sex secret? Counted per context ("party", "none/combat"...).
