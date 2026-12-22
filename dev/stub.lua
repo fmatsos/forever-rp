@@ -1,7 +1,7 @@
 -- Minimal WoW Forever API for Forever RP's offline tests. Lua 5.3 (fengari) stands in for the game's 5.1.
 FRP_NS = {}
 unpack = table.unpack
-function GetLocale() return LOCALE end -- set by run.mjs and sample.mjs
+function GetLocale() return LOCALE end -- set by addon.mjs
 C_AddOns = { GetAddOnMetadata = function() return "0.1.0" end }
 function GetBuildInfo() return "1.60.1", "71542", "Dec 2026", 16001 end
 printed = {}
