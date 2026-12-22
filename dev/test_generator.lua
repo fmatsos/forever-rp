@@ -61,7 +61,7 @@ for race, voice in pairs(FRP.VOICES.fr) do
                 if voice.accent == "calm" then assert(not said:find("!"), where) end
                 assert(not said:find("ne n'") and not said:find(" ne ne ") and not said:find("[Ii]l ne il") and not said:find("[Jj]e tu ") and not said:find(" ne tu "), where)
                 if voice.accent == "unworn" and tone == "rustre" then
-                    for sentence in said:gmatch("[^%.!%?]+") do
+                    for sentence in said:gsub("[nmtls]os? pas%f[%A]", ""):gsub("[tmsl]es pas%f[%A]", ""):gmatch("[^%.!%?]+") do
                         local denies = sentence:find("[%l'] pas%f[%A]") or sentence:find("[%l'] rien%f[%A]")
                         assert(not denies or sentence:find("[Nn]e ") or sentence:find("[Nn]'"), where)
                     end

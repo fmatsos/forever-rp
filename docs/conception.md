@@ -170,18 +170,21 @@ Les métiers et les réputations d'un **autre joueur** ne sont pas lisibles par 
 
 Le personnage parle comme les siens (`Voices.lua`), sans que le joueur ait rien à régler. La voix ne touche que ce qui est entre guillemets, jamais le geste, les noms ni les phrases du joueur.
 
-- **Des paroles du peuple**, pour chaque geste : jurons, saluts et images (« Ishnu-alah », « Throm-Ka », « Que la Terre-Mère vous garde », « Khaz Modan »). Elles font trois paroles sur dix : au-delà, cela tournerait au tic.
+- **Des paroles du peuple**, pour chaque geste : jurons, saluts et images (« Ishnu-alah », « Throm-Ka », « Que la Terre-mère vous garde », « Khaz Modan »). Elles font une parole sur deux (trois sur dix à l'essai, et l'on n'entendait pas les peuples), une dizaine de choix par geste pour ne pas tourner au tic.
 - **Une façon de parler que l'on entend** : « et dit en roulant les r », « et gronde », « et dit d'une voix caverneuse ».
 - **Un accent**, léger, qui doit rester lisible :
 
 | Peuple | Accent |
 |---|---|
-| Nains, trolls | aux tons rustre et jovial : plus de « ne », premier « je » mangé (« J'vous dois une chope ») ; les nains ajoutent « v'là » et « p'tit » |
+| Trolls | aux tons rustre et jovial : « Z'avez », « j' », plus de « ne » |
+| Nains | au ton rustre : plus de « ne », « j' », « v'là », « p'tit » ; au ton jovial, seulement un « j' » |
 | Elfes de la nuit, Éolides | rien d'élidé, même au ton rustre : « Tu n'es pas du coin, toi. » |
 | Taurens, morts-vivants | jamais d'exclamation, même au ton jovial |
 | Humains, gnomes, orcs | vocabulaire et images seulement |
 
-Appuis dans les textes français du jeu : « mec » et « J'viens » pour les trolls, « Throm-Ka » et « Lok'tar ogar » pour les orcs, « Terre-Mère ». Les autres formules (« Ishnu-alah », « Aka'magosh », « An'she », « Dame noire »…) viennent de la culture Warcraft et n'ont pas été vérifiées dans le client français ; celles des Éolides sont inventées. Les parlers sont rendus par les mots et les images plus que par l'orthographe, pour ne pas tourner à la moquerie.
+**D'où viennent ces voix.** De la lecture d'environ 9 700 textes français de PNJ, triés par race (`dev/npc_voices.py`). Seuls les nains et les trolls y avalent leurs mots (3 et 6 % des « je », contre moins de 1 % ailleurs) ; les gnomes s'exclament le plus (27 % des phrases), les elfes et les taurens le moins (10 %) ; les morts-vivants sont secs (« Décevant. »). Les formules rituelles sont celles du jeu. Les Éolides, propres à Forever, n'y figurent pas : leurs phrases suivent les quelques-unes connues en anglais. Rien n'est recopié : on s'imprègne, puis on écrit.
+
+**Une voix par langue.** L'addon sera multilingue, et un accent ne se traduit pas (le nain anglais dit « ye » et « lass »). Pour chaque langue du jeu : lire ses PNJ avec `python3 -I dev/npc_voices.py <langue> <dossier>` (allemand, espagnol, russe, coréen, chinois, anglais, français), écrire ses paroles et ses règles d'accent, puis les faire relire dans cette langue.
 
 ## 4. Règles de rendu RP
 

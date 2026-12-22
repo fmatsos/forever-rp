@@ -292,7 +292,7 @@ manners = {
 speech = {
     { "Ne traînons pas. D'autres viendront." }, { "C'était trop facile." }, { "Personne ne doit savoir." }, { "Un nom de moins sur ma liste." }, { "Vous voyez. C'était écrit." }, { "Le silence est revenu. J'aime mieux." },
     { "Vous avez hésité. Cela passera.", nil, "aguerri" }, { "Quelqu'un les a envoyés." }, { "Retenez ce lieu. Nous y reviendrons." }, { "Je n'ai vu que votre ombre. Eux aussi.", "voleur", nil, nil, w = 2 },
-    { "Vous n'avez pas tout montré, je crois.", "mage", nil, nil, w = 2 }, { "J'ai senti votre main me retenir ici.", "soigneur", nil, nil, w = 2 }, { "Votre démon a l'air rassasié.", "demoniste", nil, nil, w = 2 },
+    { "Vous n'avez pas tout montré, je crois.", "mage", nil, nil, w = 2 }, { "J'ai senti que vous veilliez sur moi.", "soigneur", nil, nil, w = 2 }, { "Votre démon a l'air rassasié.", "demoniste", nil, nil, w = 2 },
     { "Votre bête n'a pas tout dit.", "chasseur", nil, nil, w = 2 }, { "Vous frappez sans haine. C'est plus inquiétant.", "guerrier", nil, nil, w = 2 }, { "Vous dormirez mal, ce soir. C'est normal.", "jeune", nil, nil, w = 2 },
     { "Vous avez retenu vos coups. Pourquoi ?", "aguerri", nil, nil, w = 2 }, { "La nuit effacera le reste.", "nuit", nil, nil, w = 2 },
 } },
@@ -400,7 +400,7 @@ speech = {
 thanks = {
 acts = {
     { "remercie chaleureusement {cible}", nil, nil, "mine" }, { "secoue la main de {cible} avec enthousiasme", nil, "monte", "main contact mine", weak = true }, { "fait une révérence à {cible}", nil, "monte", "corps", weak = true },
-    { "adresse à {cible} un sourire jusqu'aux oreilles", nil, nil, "mine", weak = true }, { "remercie {cible} dix fois de suite", nil, nil, "voix", mute = true }, { "serre {cible} contre son cœur", nil, "pnj monte trophaut", "main contact", weak = true },
+    { "adresse à {cible} un sourire jusqu'aux oreilles", nil, nil, "mine", weak = true }, { "remercie {cible} dix fois de suite", nil, nil, "voix", mute = true }, { "serre {cible} contre son cœur", "ami", "pnj monte trophaut", "main contact", weak = true },
     { "remercie {cible} d'un grand geste", nil, nil, "main" },
 },
 manners = {
@@ -408,7 +408,7 @@ manners = {
 },
 speech = {
     { "Mille mercis !" }, { "Vous êtes une perle !" }, { "Je vous revaudrai ça, en mieux !" }, { "Vous venez d'illuminer ma journée !", nil, "nuit" }, { "Merci, merci, et encore merci !" }, { "Si j'écris mes mémoires, vous y serez !" },
-    { "Vous êtes trop {bon|bonne} ! Surtout, ne changez rien !" }, { "Je ne sais plus quoi dire. Et c'est rare !" }, { "Merci ! Je vous chanterai quelque chose, un jour !" }, { "Merci ! Je ne repars plus d'ici !", "aubergiste", nil, nil, w = 4 },
+    { "Vous êtes trop aimable ! Surtout, ne changez rien !" }, { "Je ne sais plus quoi dire. Et c'est rare !" }, { "Merci ! Je vous chanterai quelque chose, un jour !" }, { "Merci ! Je ne repars plus d'ici !", "aubergiste", nil, nil, w = 4 },
     { "Merci ! Ça brille presque autant que moi !", "forgeron", nil, nil, w = 4 }, { "Merci ! Ma bourse est vide, mais mon cœur est plein !", "marchand", nil, nil, w = 4 }, { "Merci ! Je dormirai sur mes deux oreilles !", "garde", nil, nil, w = 4 },
     { "Merci ! Et une caresse à toutes vos bêtes !", "ecurie", nil, nil, w = 4 }, { "Merci ! J'ai presque tout compris !", "maitre", nil, nil, w = 4 }, { "Merci ! Dites bonjour à mes pièces !", "banquier", nil, nil, w = 4 },
     { "Merci ! Le prochain poisson portera votre nom !", "pecheur", nil, nil, w = 4 }, { "Merci ! Quel accueil, comme toujours !", "pnj bienvu", nil, nil, w = 2 },

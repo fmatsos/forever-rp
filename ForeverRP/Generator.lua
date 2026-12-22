@@ -185,7 +185,7 @@ for _, voices in pairs(FRP.VOICES) do
         for _, pieces in pairs(voice.speech) do split({ acts = {}, manners = {}, speech = pieces }) end
     end
 end
-local VOICE_SHARE = 0.3 -- of the speeches are those of one's own people: more would be a catchphrase
+local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 
 local function fits(piece, flags, used)
     for _, flag in ipairs(piece.needs) do if not flags[flag] then return false end end
