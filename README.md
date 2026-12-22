@@ -51,5 +51,11 @@ cd dev && npm install && npm test
 The design, the rules the texts follow and what was measured on the Forever client are in
 [docs/conception.md](docs/conception.md) (in French).
 
+## Licence
+
+Copyright © 2026 Franck Matsos. Licensed under the [EUPL 1.2](LICENSE), the European Union Public Licence, which is
+[equally valid in 23 languages](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12). You may use,
+change and share the addon; a changed version that you distribute stays under the EUPL, or a licence it lists as compatible.
+
 The emote texts in `ForeverRP/EmoteTexts_*.lua` come from the game's data and belong to Blizzard Entertainment. This
 project is not affiliated with Blizzard Entertainment.

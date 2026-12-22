@@ -4,6 +4,7 @@
 ## Notes-frFR: La légende vivante de votre personnage : ce que vous dites, ce que vos actes racontent, ce qu'on dit de vous. /frp
 ## Author: fmatsos
 ## Version: 0.1.0
+## X-License: EUPL-1.2
 ## X-Website: https://github.com/fmatsos/forever-rp
 ## SavedVariables: ForeverRPDB
 ## SavedVariablesPerCharacter: ForeverRPCharDB
