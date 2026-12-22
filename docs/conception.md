@@ -415,6 +415,8 @@ Décidé le 22/12/2026. L'addon s'adresse à des inconnus et doit intéresser un
 
 Un acte ou une manière qui cite une pièce d'équipement exige son drapeau, et un test le vérifie en français. Les autres langues gardent leurs morceaux sans cette condition jusqu'à leur tour.
 
+Relu par deux agents indépendants : 12 lignes fausses sur 288, puis 6 sur 288 après corrections ; les dernières remarques ont été appliquées. Pas encore essayé en jeu.
+
 ### Résultats de la sonde du 23/12/2026
 
 Paladin nain de niveau 16, Loch Modan. `/frp probe` et une demi-heure de jeu, sans erreur au journal.

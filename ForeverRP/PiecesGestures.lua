@@ -60,7 +60,7 @@ acts = {
     { "fait craquer ses jointures en regardant {cible}", nil, nil, "main yeux" }, { "donne un coup de coude à {cible}", nil, "monte trophaut", "corps contact", weak = true },
     { "crache dans ses mains et fait signe à {cible}", nil, nil, "main voix" }, { "empoigne son arme et se place devant {cible}", "arme", "monte", "main corps" },
     { "fait signe à {cible} de rester derrière", nil, "aguerri", "main" }, { "désigne l'ennemi à {cible} d'un coup de menton", nil, nil, "tete" },
-    { "serre les dents et jette un œil à {cible}", nil, nil, "mine yeux" }, { "cogne son poing contre celui de {cible}", nil, "monte", "main contact" },
+    { "serre les dents et jette un œil à {cible}", nil, nil, "mine yeux voix" }, { "cogne son poing contre celui de {cible}", nil, "monte", "main contact" },
 },
 manners = {
     { "en resserrant sa ceinture", "ceinture", nil, "main" }, { "en roulant des épaules", nil, nil, "corps" }, { "avec un sourire mauvais", nil, nil, "mine" },
@@ -162,7 +162,7 @@ speech = {
     { "Votre présence me réjouit." }, { "Les jours étaient longs, sans vous." }, { "Voilà un visage que j'espérais revoir." }, { "Vous m'avez manqué, je l'avoue." },
     { "J'espère que la route vous a {épargné|épargnée}." }, { "Je vous dois encore une longue conversation." }, { "Comment se portent les vôtres ?" }, { "J'ai pensé à vous plus d'une fois." },
     { "Rien ne pouvait me faire plus plaisir." }, { "Prenez place, je vous en prie.", "auberge", "monte", nil, w = 2 }, { "Vos prières ont dû veiller sur moi.", "pretre", nil, nil, w = 2 },
-    { "La Lumière nous réunit de nouveau.", "paladin moipaladin", nil, nil, w = 3 }, { "Votre fidèle compagnon se porte bien, je vois.", "chasseur", nil, nil, w = 2 },
+    { "La Lumière nous réunit de nouveau.", "paladin moipaladin", nil, nil, w = 3 }, { "Votre fidèle compagnon se porte bien, j'espère ?", "chasseur", nil, nil, w = 2 },
     { "Votre bras a-t-il pris un peu de repos ?", "guerrier", nil, nil, w = 2 }, { "Les miens demandent souvent de vos nouvelles.", "nain moinain", nil, nil, w = 2 }, { "Cette soirée finira mieux qu'elle n'a commencé.", "soir" },
     { "Je n'espérais plus ce bonheur." }, { "Mes pensées vous ont suivi{|e} sur la route." }, { "Il me tardait de vous revoir." }, { "Vous êtes ici chez vous.", "auberge", nil },
     { "Le temps n'a rien effacé." }, { "Racontez-moi tout, je vous prie." }, { "Votre place à mes côtés est restée vide." }, { "Que de choses à nous dire." },

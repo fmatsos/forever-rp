@@ -42,7 +42,7 @@ add("rustre", ALL, "manners", {
     { "en dégoulinant de partout", "pluie", nil, "corps", w = 3 }, { "sans se soucier de la pluie", "pluie", nil, "mine", w = 3 },
     { "en soufflant dans ses mains", "neige", "moimort", "main voix", w = 3 }, { "en chassant la neige de sa barbe", "neige barbe", nil, "main", w = 3 },
     { "en se frottant les yeux", "sable", nil, "main yeux", w = 3 }, { "en recrachant du sable", "sable", nil, "voix", w = 3 },
-    { "en essuyant la sueur de son front", "aprescombat", "moimort pluie", "main", w = 2 }, { "en se tâtant les côtes", "revenant", nil, "main", w = 2 },
+    { "en essuyant la sueur de son front", "aprescombat", "moimort pluie casque", "main", w = 2 }, { "en se tâtant les côtes", "revenant", nil, "main", w = 2 },
 })
 add("rustre", MEET, "speech", {
     { "Sale temps, hein ?", "pluie", nil, nil, w = 3 }, { "Je suis trempé[|e] jusqu'aux os.", "pluie", nil, nil, w = 3 }, { "Y a que les canards de contents.", "pluie", nil, nil, w = 3 },
@@ -67,11 +67,11 @@ add("rustre", "victory", "speech", {
     { "Ma masse a bien travaillé.", "masse" }, { "Ma hache a bien mordu.", "hache" }, { "Mon bouclier a connu pire.", "bouclier" },
 })
 add("rustre", "thanks", "speech", {
-    { "Merci. Et par ce temps, en plus.", "pluie", nil, nil, w = 3 }, { "Merci. J'avais déjà un pied dans la tombe.", "revenant", "moimort", nil, w = 2 },
+    { "Merci. Et par ce temps, en plus.", "pluie", nil, nil, w = 3 }, { "Merci. J'avais déjà un pied dans la tombe.", "revenant", "moimort pnj", nil, w = 2 },
 })
 add("rustre", "farewell", "speech", {
     { "Mets-toi à l'abri, ça tombe.", "pluie", nil, nil, w = 3 }, { "Rentre, avant de rouiller sur place.", "pluie maille", "pnj", nil, w = 3 }, { "Couvre-toi, ça tombe dru.", "neige", nil, nil, w = 3 },
-    { "Garde les yeux plissés, avec ce sable.", "sable", nil, nil, w = 3 }, { "J'ai assez cogné pour aujourd'hui.", "aprescombat", nil, nil, w = 2 },
+    { "Garde les yeux plissés, avec ce sable.", "sable", "aubergiste", nil, w = 3 }, { "J'ai assez cogné pour aujourd'hui.", "aprescombat", nil, nil, w = 2 },
     { "Tâche de pas mourir. C'est long, le retour.", "revenant", "pnj mort", nil, w = 2 },
 })
 
@@ -83,11 +83,11 @@ add("noble", MEET, "acts", {
     { "remet sa lame au fourreau et salue {cible}", "epee aprescombat", nil, "main", w = 3 }, { "abaisse sa masse et salue {cible}", "masse aprescombat", nil, "main", w = 3 },
     { "ôte son casque pour saluer {cible}", "casque", nil, "main", w = 2 }, { "porte son bouclier à sa poitrine et salue {cible}", "bouclier", nil, "main" },
 })
-add("noble", LEAVE, "acts", {
+add("noble", MEET, "acts", {
     { "abrite {cible} de la pluie sous un pan de sa cape", "pluie cape", "monte pnj moipetit present", "main contact", weak = true, w = 3 },
 })
 add("noble", "battle", "acts", {
-    { "couvre {cible} de son bouclier", "bouclier", "monte", "main corps", w = 2 }, { "tire sa lame et salue {cible}", "epee", nil, "main" }, { "lève sa masse et adresse un signe à {cible}", "masse", nil, "main" },
+    { "couvre {cible} de son bouclier", "bouclier", "monte trophaut", "main corps", w = 2 }, { "tire sa lame et salue {cible}", "epee", nil, "main" }, { "lève sa masse et adresse un signe à {cible}", "masse", nil, "main" },
 })
 add("noble", ALL, "manners", {
     { "en rabattant sa cape contre la pluie", "pluie cape", nil, "main", w = 3 }, { "sans se plaindre de la pluie", "pluie", nil, "mine", w = 3 },
@@ -120,13 +120,13 @@ add("noble", "thanks", "speech", {
 })
 add("noble", "farewell", "speech", {
     { "Puisse la pluie cesser bientôt.", "pluie", nil, nil, w = 3 }, { "Que la neige vous épargne.", "neige", nil, nil, w = 3 }, { "Couvrez votre visage, ce sable est sans pitié.", "sable", nil, nil, w = 3 },
-    { "Chérissez chaque jour. Je sais ce qu'il vaut.", "revenant", nil, nil, w = 2 },
+    { "Chérissez chaque jour. Je sais ce qu'il vaut.", "revenant", "mort", nil, w = 2 },
 })
 
 ---------------------------------------------------------------- Mystérieux
 add("mysterious", MEET, "acts", {
     { "surgit de la pluie devant {cible}", "pluie", nil, "corps", weak = true, w = 3 }, { "laisse la pluie couler sur son visage en observant {cible}", "pluie", "coiffe", "mine yeux", weak = true, w = 3 },
-    { "s'arrête dans la neige à quelques pas de {cible}", "neige", nil, "corps", weak = true, w = 3 }, { "laisse un flocon fondre dans sa paume et regarde {cible}", "neige", "moimort", "main yeux", weak = true, w = 3 },
+    { "s'arrête dans la neige à quelques pas de {cible}", "neige", nil, "corps", weak = true, w = 3 }, { "laisse un flocon fondre dans sa paume et regarde {cible}", "neige", "moimort gants", "main yeux", weak = true, w = 3 },
     { "sort du nuage de sable devant {cible}", "sable", nil, "corps", weak = true, w = 3 }, { "essuie lentement sa lame sous le regard de {cible}", "epee aprescombat", nil, "main", weak = true, w = 3 },
     { "fait tourner sa dague entre ses doigts en observant {cible}", "dague", nil, "main yeux", weak = true, w = 2 }, { "incline son bâton vers {cible}", "baton", nil, "main", w = 2 },
     { "salue {cible} sans ôter sa capuche", "capuche", nil, "tete" },
@@ -140,7 +140,7 @@ add("mysterious", ALL, "manners", {
     { "sans craindre le sable", "sable", nil, "mine", w = 3 }, { "en jouant avec sa dague", "dague", nil, "main" }, { "en passant un doigt sur sa lame", "epee", nil, "main" },
     { "d'un air encore lointain", "revenant", nil, "mine", w = 2 },
 })
-add("mysterious", LEAVE, "manners", { { "sans un regard en arrière", "aprescombat", nil, "yeux", w = 2 } })
+add("mysterious", "farewell", "manners", { { "sans un regard en arrière", "aprescombat", nil, "yeux", w = 2 } })
 add("mysterious", MEET, "speech", {
     { "La pluie efface les traces. C'est commode.", "pluie", nil, nil, w = 3 }, { "Écoutez la pluie. Elle en sait long.", "pluie", nil, nil, w = 3 },
     { "La neige garde les empreintes. Prenez garde.", "neige", nil, nil, w = 3 }, { "Tout se tait, sous la neige.", "neige", nil, nil, w = 3 }, { "Ce sable cherche quelqu'un.", "sable", nil, nil, w = 3 },
@@ -170,7 +170,7 @@ add("jovial", MEET, "acts", {
     { "lance une boule de neige aux pieds de {cible}", "neige", "monte pnj", "main", weak = true, w = 3 }, { "dessine un sourire dans la neige devant {cible}", "neige", "monte", "main", weak = true, w = 3 },
     { "vide ses bottes pleines de sable devant {cible}", "sable bottes", "monte", "main", weak = true, w = 3 }, { "lève les bras devant {cible} comme après un beau spectacle", "aprescombat", nil, "main", weak = true },
     { "soulève son casque pour saluer {cible}", "casque", nil, "main", w = 2 }, { "tambourine sur son bouclier en voyant {cible}", "bouclier", nil, "main yeux" },
-    { "jongle avec sa dague devant {cible}", "dague", nil, "main", weak = true }, { "fait voler sa cape et salue {cible}", "cape", nil, "main" }, { "fait des moulinets avec son bâton devant {cible}", "baton", nil, "main", weak = true },
+    { "jongle avec sa dague devant {cible}", "dague", "monte", "main", weak = true }, { "fait voler sa cape et salue {cible}", "cape", nil, "main" }, { "fait des moulinets avec son bâton devant {cible}", "baton", nil, "main", weak = true },
 })
 add("jovial", "battle", "acts", {
     { "tambourine sur son bouclier et fait signe à {cible}", "bouclier", nil, "main" }, { "fait des moulinets avec sa lame devant {cible}", "epee", nil, "main", weak = true },

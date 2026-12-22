@@ -122,7 +122,7 @@ manners = {
 },
 speech = {
     greet = {
-        { "Ishnu-alah." }, { "Élune-adore." }, { "Ishnu-dal-dieb." }, { "Élune-adore. Les étoiles sont claires.", "nuit dehors", "sombre", nil, w = 2 }, { "La forêt salue ceux qui marchent sans bruit.", "foret" }, { "Ishnu-alah. Le siècle a été long." },
+        { "Ishnu-alah." }, { "Élune-adore." }, { "Ishnu-dal-dieb." }, { "Élune-adore. Les étoiles sont claires.", "nuit dehors", "sombre pluie neige sable", nil, w = 2 }, { "La forêt salue ceux qui marchent sans bruit.", "foret" }, { "Ishnu-alah. Le siècle a été long." },
         { "Qu'Élune soit avec vous.", nil, "rustre" }, { "Qu'Élune soit avec toi.", "rustre" }, { "Par les étoiles, une âme amie.", "connu" },
         { "Que la paix règne ici." }, { "J'ai vu tomber des chênes plus jeunes que moi.", nil, "noble pnj" }, { "Ishnu-alah. Les feuilles parlent de vous.", nil, "rustre pnj" },
         { "Ishnu-alah. Rien ne presse sous les arbres.", "foret" }, { "De l'eau de lune, si la maison en a.", "aubergiste" }, { "Élune-adore. Le vent vient de la forêt.", "foret dehors" },
@@ -346,7 +346,7 @@ speech = {
     },
     victory = {
         { "Que la terre reprenne ce qui est à elle." }, { "Honorons ce combat, puis oublions-le." }, { "Le calme est revenu. Écoutons-le." }, { "La Terre-mère nous a gardés debout." },
-        { "Rendons grâce à la Terre-mère." }, { "Que leurs esprits trouvent la paix." }, { "Le vent emporte déjà la poussière.", "dehors" },
+        { "Rendons grâce à la Terre-mère." }, { "Que leurs esprits trouvent la paix." }, { "Le vent emporte déjà la poussière.", "dehors", "pluie neige sable" },
         { "La force ne sert qu'à protéger." }, { "Respirons. C'est fini." },
     },
     thanks = {
@@ -368,8 +368,8 @@ manners = {
 },
 speech = {
     greet = {
-        { "La Dame noire observe." }, { "J'ai connu des tombes plus animées.", nil, "noble comptoir" }, { "Ne faites pas attention à l'odeur.", nil, "rustre" }, { "Tiens, un vivant. Ça se fait rare.", "homme", "mort pnj connu" }, { "Belle journée pour ne pas être mort. Pour certains.", "jour", "noble" },
-        { "Encore debout. Moi aussi, contre toute attente." }, { "Ah. Quelqu'un." }, { "Merveilleux. De la compagnie." },
+        { "La Dame noire observe." }, { "J'ai connu des tombes plus animées.", nil, "noble comptoir" }, { "Ne faites pas attention à l'odeur.", nil, "rustre" }, { "Tiens, un vivant. Ça se fait rare.", "homme", "mort pnj connu" }, { "Belle journée pour ne pas être mort. Pour certains.", "jour", "noble pluie neige sable" },
+        { "Encore debout. Moi aussi, contre toute attente." }, { "Ah. Quelqu'un.", nil, "connu ami" }, { "Merveilleux. De la compagnie." },
         { "Qu'est-ce que c'est, encore ?", "rustre", "connu ami" }, { "Il paraît que l'air est frais. Ou chaud. Je ne sais plus.", "dehors" }, { "J'ai mis ma plus belle mâchoire pour sortir.", nil, "noble" },
         { "Une chambre sans soleil, et sans prêtre.", "aubergiste", "noble" }, { "On dort mieux à Fossoyeuse. Beaucoup mieux.", nil, "ville" }, { "Rien de tel qu'une promenade, quand on a encore ses jambes.", "dehors" },
     },
@@ -404,7 +404,7 @@ speech = {
         { "Merci. Ce sera gravé sur ma prochaine pierre." }, { "Merci. Il fait moins froid, tout à coup." },
     },
     farewell = {
-        { "À bientôt. D'un côté ou de l'autre." }, { "Que la Dame noire veille sur nous." }, { "La tombe attendra." }, { "Je retourne à l'ombre. Le soleil m'abîme le teint.", "jour dehors", "sombre" },
+        { "À bientôt. D'un côté ou de l'autre." }, { "Que la Dame noire veille sur nous." }, { "La tombe attendra." }, { "Je retourne à l'ombre. Le soleil m'abîme le teint.", "jour dehors", "sombre pluie neige sable" },
         { "Je m'en vais. En un seul morceau, si possible." }, { "On finit toujours par se retrouver. Six pieds plus bas." }, { "Que les vers patientent.", nil, "noble" },
         { "J'ai l'éternité devant moi, mais pas ce soir.", "soir" }, { "Fossoyeuse m'attend. Elle attend tout le monde." },
     },
@@ -413,7 +413,7 @@ speech = {
 V.Skyborne = { accent = "unworn",
 manners = {
     { "et dit d'une voix aérienne", nil, "rustre", "voix", voiced = true }, { "et dit avec l'accent des hauteurs", nil, nil, "voix", voiced = true },
-    { "et dit en cherchant un nuage du regard", nil, "mysterious", "voix", voiced = true }, { "et dit comme on parle au vent", nil, "rustre", "voix", voiced = true },
+    { "et dit en cherchant un nuage du regard", nil, "mysterious pluie neige sable", "voix", voiced = true }, { "et dit comme on parle au vent", nil, "rustre", "voix", voiced = true },
 },
 speech = {
     greet = {
@@ -424,7 +424,7 @@ speech = {
     },
     present = {
         { "{moi}, de l'île de Zéphras." }, { "{moi}. Je viens de plus haut que les nuages." }, { "{moi}, du peuple du ciel." },
-        { "{moi}. Le vent a porté ce nom jusqu'ici." }, { "{moi}. J'apprends encore à marcher sur la terre ferme." }, { "{moi}, de Zéphras. Il faut lever la tête pour la voir." },
+        { "{moi}. Le vent a porté ce nom jusqu'ici." }, { "{moi}. J'apprends encore à marcher sur la terre ferme." }, { "{moi}, de Zéphras. Il faut lever la tête pour voir mon île." },
         { "{moi}. Mes ancêtres ont signé un pacte avec le vent." },
     },
     friend = {
