@@ -144,6 +144,23 @@ Un panneau qui propose des gestes adaptés au moment présent. Ce n'est pas une 
 
 **Correspondance des réponses** (`Phrases.lua`) : les 238 emotes que le client peut diriger vers vous sont classées en 22 catégories (salutations, respect, adieux, sourires, plaisanteries, moqueries, éloges, remerciements, tendresse, détresse, réconfort, danse, hostilité, grossièretés, peur, regards, discussion, désaccord, demandes, pitreries, boissons, autres). Chaque catégorie propose deux emotes du jeu et, parfois, un geste de la bibliothèque. Dans la fiche (Gestes), le joueur crée ses propres gestes et coche, pour n'importe quel geste, les catégories où il est aussi proposé en réponse. Dans la fiche (Réponses), le joueur choisit les emotes du jeu proposées (6 au plus, parmi toutes celles du client) et les phrases, pour une catégorie entière ou pour une emote reçue précise ; le niveau le plus fin l'emporte, « Rétablir » revient au niveau au-dessus. Les jetons absents du client (`TOAST` sur Forever) sont retirés au chargement. Le registre des rencontres ne garde que des joueurs (GUID `Player-`).
 
+### 3.5 Générateur de phrases
+
+« Saluer », « Se présenter » et le salut aux PNJ ne puisent plus dans des phrases entières mais les composent (`Pieces.lua`, `Generator.lua`), en français pour l'instant ; les autres gestes et l'anglais gardent `Phrases.lua`. Les phrases du joueur restent prioritaires.
+
+- Une ligne = **un geste**, parfois **une manière**, parfois **une parole**, rarement les trois.
+- Chaque morceau dit dans quelle situation il convient, dans laquelle il ne convient pas, et ce qu'il occupe (main, voix, regard…) : deux morceaux d'une ligne n'occupent jamais la même chose et ne répètent pas un mot voisin.
+- Une manière a toujours le personnage pour sujet (« en bâillant », « sans lâcher sa pioche »), jamais un groupe nominal ambigu.
+- Un morceau déjà dit laisse la place aux autres ; une même ligne ne revient pas à la même personne avant 30 minutes.
+
+La situation tient compte :
+- **de soi** : race, sexe, classe, métiers appris, monture, nom d'usage ;
+- **du joueur ciblé** : race, sexe, classe, écart de niveau, même guilde, rencontres passées ;
+- **du PNJ ciblé** : sa fonction (ligne sous son nom : aubergiste, forgeron, marchand, garde, écuries, maître, pêcheur, banquier) et l'accueil qu'il réserve au personnage (réputation) ;
+- **du lieu et de l'heure** : auberge, ville, nature, froid, chaleur, terres maudites, matin, jour, soir, nuit.
+
+Les métiers et les réputations d'un **autre joueur** ne sont pas lisibles par un addon : ils ne pourront servir qu'avec l'échange de légendes entre joueurs équipés (section 6).
+
 ## 4. Règles de rendu RP
 
 C'est ce qui décide de la qualité perçue. Chaque texte produit par l'addon doit les respecter, et les tests le vérifient (section 10).

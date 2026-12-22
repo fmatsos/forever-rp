@@ -94,9 +94,17 @@ function UnitGUID(unit) if unit == "player" then return "Player-1-0001" end retu
 unitName, unitGUID = "Aldric", "Player-1-0002"
 playerSex, playerRace, playerLevel = 2, "Dwarf", 20
 function UnitSex(unit) if unit == "player" then return playerSex end return 2 end
-function UnitRace() return "Nain", playerRace, 3 end
+targetRace, targetClass, targetLevel, targetReaction, npcTitle = "Human", "WARRIOR", 20, 5, nil
+function UnitRace(unit) if unit == "player" then return "Nain", playerRace, 3 end return "x", targetRace, 1 end
+function UnitClass(unit) return "x", unit == "player" and "PALADIN" or targetClass, 2 end
+function UnitReaction() return targetReaction end
+function UnitIsInMyGuild() return false end
+mounted, indoors = false, false
+function IsMounted() return mounted end
+function IsIndoors() return indoors end
+C_TooltipInfo = { GetUnit = function() return { lines = { { leftText = unitName }, { leftText = npcTitle or "Niveau 20" } } } end }
 function UnitFactionGroup() return "Alliance", "Alliance" end
-function UnitLevel() return playerLevel end
+function UnitLevel(unit) if unit == "player" then return playerLevel end return targetLevel end
 function UnitIsPlayer() return true end
 function UnitIsUnit(a, b) return a == b end
 function UnitExists() return true end
@@ -107,7 +115,8 @@ function IsTrialAccount() return false end
 function IsInGuild() return false end
 function IsInGroup() return false end
 function InCombatLockdown() return false end
-function GetZoneText() return "Dun Morogh" end
+zoneName = "Dun Morogh"
+function GetZoneText() return zoneName end
 instanceType = "none"
 function GetInstanceInfo() return "Eastern Kingdoms", instanceType, 0, "", 5, 0, false, 0 end
 honorKills, sessionDK = 12, 0

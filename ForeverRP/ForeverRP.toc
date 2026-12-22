@@ -3,7 +3,7 @@
 ## Notes: The living legend of your character: what you say, what your deeds tell, what others say. /frp
 ## Notes-frFR: La légende vivante de votre personnage : ce que vous dites, ce que vos actes racontent, ce qu'on dit de vous. /frp
 ## Author: fmatsos
-## Version: 0.1.0
+## Version: 0.2.0
 ## X-License: EUPL-1.2
 ## X-Website: https://github.com/fmatsos/forever-rp
 ## SavedVariables: ForeverRPDB
@@ -16,6 +16,8 @@ Comm.lua
 Catalog.lua
 Engine.lua
 Phrases.lua
+Pieces.lua
+Generator.lua
 EmoteIcons.lua
 EmoteTexts_frFR.lua [AllowLoadTextLocale frFR]
 EmoteTexts_enUS.lua

@@ -23,11 +23,11 @@ assert(labels(ForeverRPBubble) == "Faire signe, S'incliner, Saluer …, Ignorer"
 assert(ForeverRPDB.encounters[ALDRIC].name == "Aldric Ventegris" and ForeverRPDB.encounters[ALDRIC].days == 1)
 ForeverRPBubble.buttons[1].scripts.OnClick()
 assert(emotesDone[1].token == "WAVE" and emotesDone[1].target == "Aldric Ventegris", "reply aimed at the sender by name")
--- The gesture line: jovial tone (no character yet), Aldric is a woman, evening.
+-- The gesture line, put together by the generator (test_generator.lua).
 local preview = ForeverRPBubble.buttons[3].preview
 assert(preview:find("^%u"), "the tooltip reads as a sentence: " .. preview)
 local line = preview:sub(1, 1):lower() .. preview:sub(2) -- what is said stays in lower case, after the name
-assert(line == "fait de grands signes à Aldric : « Bonsoir ! »" or line == "salue Aldric avec entrain.", line)
+assert(line:find("Aldric", 1, true) and not line:find("[{}%[%]|]"), line)
 ForeverRPBubble.buttons[3].scripts.OnClick()
 assert(chatSent[#chatSent].text == line and chatSent[#chatSent].kind == "EMOTE")
 -- Not offered again to her within 30 minutes.

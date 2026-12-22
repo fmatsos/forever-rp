@@ -8,6 +8,7 @@ local L = FRP.L
 local NO_REPEAT = 30 * 60            -- the same line is not offered again to the same person within 30 minutes
 local BUBBLE_TIME = 20
 local KEEP_DAYS, MAX_ENCOUNTERS, COMPANION_DAYS = 60, 500, 3
+FRP.COMPANION_DAYS = COMPANION_DAYS
 local MAX_PANEL = 6
 
 ---------------------------------------------------------------- Identity, status, tone
@@ -219,15 +220,28 @@ end
 
 local recent = {} -- "who\nline" -> time, in memory only
 function FRP.chooseLine(gesture, target)
+    local hour = GetGameTime()
+    local myName = FRP.identity().name
+    local vars = { cible = target.name, lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or GetZoneText(),
+        moi = myName and myName ~= "" and myName or UnitName("player"),
+        salutation = FRP.SALUTATIONS[FRP.lang][(hour >= 5 and hour < 18) and 1 or 2] }
+    local own = ForeverRPCharDB.lines and ForeverRPCharDB.lines[gesture]
+    if not (own and #own > 0) and FRP.generatorPieces(gesture) then
+        local flags, line, pieces = FRP.situation(gesture, target), nil, nil
+        for _ = 1, 10 do -- a line already said to this person: another draw
+            line, pieces = FRP.generate(gesture, flags)
+            line = FRP.renderGesture(line, target.sex, vars)
+            local last = recent[target.name .. "\n" .. line]
+            if not last or time() - last > NO_REPEAT then break end
+        end
+        return line, pieces
+    end
     local lines, fresh = FRP.gestureLines(gesture), {}
     for _, line in ipairs(lines) do
         local last = recent[target.name .. "\n" .. line]
         if not last or time() - last > NO_REPEAT then fresh[#fresh + 1] = line end
     end
     local pool = #fresh > 0 and fresh or lines
-    local hour = GetGameTime()
-    local vars = { cible = target.name, lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or GetZoneText(),
-        salutation = FRP.SALUTATIONS[FRP.lang][(hour >= 5 and hour < 18) and 1 or 2] }
     local raw = pool[math.random(#pool)]
     return FRP.renderGesture(raw, target.sex, vars), raw
 end
@@ -236,6 +250,10 @@ end
 function FRP.sendGesture(target, line, raw)
     if InCombatLockdown() then return end
     C_ChatInfo.SendChatMessage(line, "EMOTE")
+    if type(raw) == "table" then -- generated: the pieces it is made of
+        FRP.markPieces(raw)
+        raw = line
+    end
     recent[target.name .. "\n" .. raw] = time()
     FRP.meet(target.guid, target.full)
 end
@@ -278,7 +296,7 @@ function FRP.unitTarget(unit)
     if C_Secrets and C_Secrets.ShouldUnitIdentityBeSecret and C_Secrets.ShouldUnitIdentityBeSecret(unit) then return nil end
     local name, guid = UnitName(unit), UnitGUID(unit)
     if not name or FRP.isSecret(name) or FRP.isSecret(guid) then return nil end
-    return { name = name, full = FRP.fullName(unit) or name, sex = UnitSex(unit), guid = guid }
+    return FRP.describeTarget(unit, { name = name, full = FRP.fullName(unit) or name, sex = UnitSex(unit), guid = guid })
 end
 
 -- One line for another player's tooltip: when and where you last met (docs/conception.md 8).
@@ -416,8 +434,8 @@ end
 
 -- Who made the emote: name and sex from the GUID (the chat event gives "Name Surname" and the GUID).
 local function sender(full, guid)
-    local _, _, _, _, sex = GetPlayerInfoByGUID(guid)
-    return { name = (full:match("^(%S+)")) or full, full = full, sex = sex, guid = guid }
+    local _, class, _, race, sex = GetPlayerInfoByGUID(guid)
+    return { name = (full:match("^(%S+)")) or full, full = full, sex = sex, guid = guid, class = class, race = race }
 end
 
 local unknownLogged = {}
