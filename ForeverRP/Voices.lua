@@ -7,7 +7,8 @@ local _, FRP = ...
 --   manners  the ways of speaking one hears: "et dit en roulant les r"
 --   accent   what the people does to any speech: worn (dwarves), isles (trolls), unworn (elves), calm (no exclamation)
 -- Sources: the client's French texts for the trolls ("mec", "J'viens vous aider"), the orcs ("Throm-Ka", "Lok'tar ogar")
--- and "Terre-Mère"; the skyborne phrases are ours, the game's own were not found in French.
+-- and "Terre-Mère". The other phrases ("Ishnu-alah", "Aka'magosh", "An'she", "Dame noire"...) come from what is known of
+-- Warcraft, not checked against the French client; those of the skyborne are ours.
 -- No phonetic spelling beyond a few elisions: it must stay easy to read in the chat.
 
 local V = {}
@@ -26,7 +27,7 @@ speech = {
         { "{moi}, de Khaz Modan. Et fier[|e] de l'être." }, { "{moi}, du peuple de la montagne." }, { "{moi}. Tête dure et parole solide." }, { "{moi}. Un nom taillé dans la roche." },
     },
     friend = {
-        { "Par ma barbe, enfin !", "barbe" }, { "La montagne était bien vide, sans {cible}." }, { "J'ai gardé un tonneau rien que pour ce jour." }, { "Dans mes bras, et gare aux côtes !", nil, "noble mysterious monte" }, { "L'amitié, c'est comme le bon fer. Ça tient." },
+        { "Par ma barbe, enfin !", "barbe" }, { "La montagne était bien vide, ces temps-ci." }, { "J'ai gardé un tonneau rien que pour ce jour." }, { "Dans mes bras, et gare aux côtes !", nil, "noble mysterious monte" }, { "L'amitié, c'est comme le bon fer. Ça tient." },
     },
     toast = {
         { "À Khaz Modan !" }, { "À la barbe de nos pères !" }, { "Que le tonneau soit sans fond !" }, { "Une chope vide, c'est une injure aux ancêtres." }, { "Au feu, au fer et à la bière !" },
@@ -181,13 +182,13 @@ speech = {
         { "{moi}. Les Sombrelances, c'est ma famille." }, { "Moi, c'est {moi}. Les loas me connaissent bien." }, { "Moi, c'est {moi}, mec.", "homme", "noble" },
     },
     friend = {
-        { "Taz'dingo ! C'est bien {cible} !" }, { "Les loas me l'avaient dit." }, { "Ça fait plaisir, mec !", "homme", "noble" }, { "Les esprits t'aiment bien, on dirait.", "rustre" }, { "Les esprits vous aiment bien, on dirait.", nil, "rustre" },
+        { "Taz'dingo ! Quelle surprise !", nil, "mysterious" }, { "Les loas me l'avaient dit." }, { "Ça fait plaisir, mec !", "homme", "noble" }, { "Les esprits t'aiment bien, on dirait.", "rustre" }, { "Les esprits vous aiment bien, on dirait.", nil, "rustre" },
     },
     toast = {
         { "Aux loas !" }, { "Une goutte pour les esprits, le reste pour nous." }, { "Ça, c'est du bon vaudou." }, { "Bois un coup, mec !", "homme rustre" },
     },
     battle = {
-        { "Taz'dingo !" }, { "On va leur montrer du vaudou, du vrai." }, { "Les loas ont faim." }, { "Doucement, doucement… Et là, on frappe." },
+        { "Taz'dingo !", nil, "mysterious" }, { "On va leur montrer du vaudou, du vrai." }, { "Les loas ont faim." }, { "Doucement, doucement… Et là, on frappe." },
     },
     victory = {
         { "Taz'dingo ! Bien combattu !", nil, "mysterious" }, { "Le vaudou est avec nous." }, { "Les loas sont contents." }, { "Bien combattu, mec.", "homme", "noble" },

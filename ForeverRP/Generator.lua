@@ -1,8 +1,8 @@
 local _, FRP = ...
 
--- Line generator (docs/conception.md 3.5): puts the pieces of Pieces.lua, PiecesGestures.lua and Voices.lua together for one situation, which is a set
--- of flags: what one knows of oneself, of the target, of the place and of the hour. Only for the languages that have
--- pieces; the others keep the whole lines of Phrases.lua, and the player's own gestures their own lines.
+-- Line generator (docs/conception.md 3.5): puts the pieces of Pieces.lua, PiecesGestures.lua and Voices.lua together
+-- for one situation, which is a set of flags: what one knows of oneself, of the target, of the place and of the hour.
+-- Only for the languages that have pieces; the others keep the whole lines of Phrases.lua, and the player's own gestures their own lines.
 
 local GREETINGS = { greet = true, present = true, npc = true } -- the tone's own lists; the other gestures: PiecesGestures.lua
 

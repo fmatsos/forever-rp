@@ -70,7 +70,7 @@ speech = {
 victory = {
 acts = {
     { "donne une bourrade à {cible}", nil, "monte", "corps contact" }, { "s'essuie le front et regarde {cible}", nil, nil, "main yeux", weak = true },
-    { "reprend son souffle à côté de {cible}", nil, nil, "corps", weak = true }, { "adresse à {cible} un poing levé en signe de victoire", nil, nil, "main" },
+    { "reprend son souffle à côté de {cible}", nil, nil, "corps", weak = true }, { "brandit un poing victorieux vers {cible}", nil, nil, "main" },
     { "compte ses bleus devant {cible}", nil, nil, "mine", weak = true }, { "range son arme et hoche la tête vers {cible}", nil, nil, "main tete" },
     { "tape dans la main de {cible}", nil, "monte", "main contact" }, { "adresse un sourire fatigué à {cible}", nil, nil, "mine" },
 },

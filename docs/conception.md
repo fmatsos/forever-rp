@@ -156,7 +156,7 @@ Les gestes ne puisent plus dans des phrases entières mais les composent (`Gener
 - Un geste qui ne dit pas tout par lui-même (« s'arrête devant… » pour saluer, « incline la tête » pour remercier) est toujours suivi d'une parole ; un geste de départ (« tourne les talons ») ne l'est jamais.
 - Rien n'affirme ce que l'addon ne peut pas savoir : ni butin, ni blessure, ni raison du remerciement.
 
-**Relecture.** Les tests ne voient que la forme ; le sens se relit. `node dev/sample.mjs 288 <graine> [gestes] [race]` tire des lignes dans des situations variées, chaque ton, chaque geste et chaque peuple à tour de rôle. Seuil retenu avant de publier une nouvelle série de morceaux : au plus 3 lignes fausses sur 200, jugées par quelqu'un d'autre que leur auteur (borne basse de Wilson à 95 %).
+**Relecture.** Les tests ne voient que la forme ; le sens se relit. `node dev/sample.mjs 288 <graine> [gestes] [race]` tire des lignes dans des situations variées, chaque ton, chaque geste et chaque peuple à tour de rôle. Seuil retenu avant de publier une nouvelle série de morceaux : au plus 3 lignes fausses sur 200 (ou 6 sur 288), jugées par quelqu'un d'autre que leur auteur (borne basse de Wilson à 95 %).
 
 La situation tient compte :
 - **de soi** : race, sexe, classe, métiers appris, monture, nom d'usage ;
@@ -181,7 +181,7 @@ Le personnage parle comme les siens (`Voices.lua`), sans que le joueur ait rien 
 | Taurens, morts-vivants | jamais d'exclamation, même au ton jovial |
 | Humains, gnomes, orcs | vocabulaire et images seulement |
 
-Appuis dans les textes français du jeu : « mec » et « J'viens » pour les trolls, « Throm-Ka » et « Lok'tar ogar » pour les orcs, « Terre-Mère ». Les formules des Éolides sont inventées, faute d'avoir trouvé les leurs en français. Les parlers sont rendus par les mots et les images plus que par l'orthographe, pour ne pas tourner à la moquerie.
+Appuis dans les textes français du jeu : « mec » et « J'viens » pour les trolls, « Throm-Ka » et « Lok'tar ogar » pour les orcs, « Terre-Mère ». Les autres formules (« Ishnu-alah », « Aka'magosh », « An'she », « Dame noire »…) viennent de la culture Warcraft et n'ont pas été vérifiées dans le client français ; celles des Éolides sont inventées. Les parlers sont rendus par les mots et les images plus que par l'orthographe, pour ne pas tourner à la moquerie.
 
 ## 4. Règles de rendu RP
 

@@ -241,7 +241,7 @@ acts = {
     { "fait de grands signes à {cible}", nil, "comptoir", "main" }, { "salue {cible} avec entrain", nil, nil, "mine" }, { "s'illumine en apercevant {cible}", "connu", nil, "mine yeux" },
     { "agite son couvre-chef vers {cible}", nil, nil, "main" }, { "exécute une révérence exagérée devant {cible}", nil, "monte", "corps" }, { "sautille jusqu'à {cible}", nil, "monte auberge comptoir moitauren", "corps" },
     { "s'approche de {cible}", nil, "monte", "corps", weak = true }, { "interpelle joyeusement {cible}", nil, nil, "voix", weak = true }, { "tape dans ses mains en voyant {cible}", nil, nil, "main yeux" },
-    { "accueille {cible} les bras grands ouverts", "connu", "monte", "main" }, { "serre {cible} dans ses bras", "ami", "monte", "main contact", w = 2 }, { "siffle pour attirer l'attention de {cible}", nil, "pnj", "voix" },
+    { "accueille {cible} les bras grands ouverts", "connu", "monte", "main" }, { "serre {cible} dans ses bras", "ami", "monte trophaut", "main contact", w = 2 }, { "siffle pour attirer l'attention de {cible}", nil, "pnj", "voix" },
     { "adresse un clin d'œil à {cible}", nil, nil, "yeux" }, { "offre son plus beau sourire à {cible}", nil, nil, "mine" }, { "rejoint {cible} d'un pas léger", nil, "monte comptoir", "corps", weak = true },
     { "lève bien haut sa chope en l'honneur de {cible}", "auberge", "pnj", "main chope", w = 2 }, { "se pousse sur le banc pour faire de la place à {cible}", "auberge", "pnj monte", "corps chope", w = 2 },
     { "fait caracoler sa monture autour de {cible}", "monte dehors", "pnj", "corps", w = 3 }, { "attrape la main de {cible} et la secoue", "present", "monte", "main contact" }, { "tend la main à {cible} avec enthousiasme", "present", "monte", "main mine" },
