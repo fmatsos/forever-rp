@@ -49,7 +49,7 @@ def strip(code):
 
 def unknown_calls(code, known, frames):
     code = strip(code)
-    local = {"FE", "L", "self"} | set(GLOBAL_DEF.findall(code))
+    local = {"self"} | set(GLOBAL_DEF.findall(code))
     for group in LOCAL.findall(code):
         local |= {n.strip() for n in group.split(",")}
     for group in FOR_VARS.findall(code):
