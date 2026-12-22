@@ -7,9 +7,8 @@ local L = FRP.L
 
 local NO_REPEAT = 30 * 60            -- the same line is not offered again to the same person within 30 minutes
 local BUBBLE_TIME = 20
-local KEEP_DAYS, MAX_ENCOUNTERS, COMPANION_DAYS = 60, 500, 3
-FRP.COMPANION_DAYS = COMPANION_DAYS
-local MAX_PANEL = 6
+local KEEP_DAYS, MAX_ENCOUNTERS = 60, 500
+FRP.COMPANION_DAYS = 3
 local CHAT_BYTES = 255 -- a letter takes two in Russian, three in Korean and Chinese
 
 ---------------------------------------------------------------- Identity, status, tone
@@ -203,13 +202,13 @@ end
 -- Label of a game emote: ours, or the client's slash command ("/signe" -> "Signe").
 function FRP.emoteLabel(token)
     if FRP.EMOTE_LABELS[token] then return FRP.tr(FRP.EMOTE_LABELS[token]) end
-    local command = FRP.EMOTE_COMMANDS and FRP.EMOTE_COMMANDS[token]
+    local command = FRP.EMOTE_COMMANDS[token]
     return command and (command:gsub("^/", ""):gsub("^%l", string.upper)) or token
 end
 
 -- What a received emote looks like, for the settings: the client's text without the sender ("vous fait signe").
 function FRP.receivedLabel(token)
-    for _, row in ipairs(FRP.EMOTE_AT_ME or {}) do
+    for _, row in ipairs(FRP.EMOTE_AT_ME) do
         if row[2] == token then
             return (row[1]:gsub("^%^", ""):gsub("%$$", ""):gsub("%(%.%-%)", "…"):gsub("%.%-", ""):gsub("%%(.)", "%1"))
         end
@@ -328,6 +327,11 @@ function FRP.unitTarget(unit)
     return FRP.describeTarget(unit, { name = name, full = FRP.fullName(unit) or name, sex = UnitSex(unit), guid = guid })
 end
 
+function FRP.meetUnit(unit)
+    local target = FRP.unitTarget(unit)
+    if target then FRP.meet(target.guid, target.full) end
+end
+
 -- One line for another player's tooltip: when and where you last met (docs/conception.md 8).
 function FRP.encounterLine(guid, sex)
     local e = FRP.encounter(guid)
@@ -335,7 +339,7 @@ function FRP.encounterLine(guid, sex)
     local days = math.floor((time() - e.last) / 86400)
     local when = days == 0 and L.TODAY or days == 1 and L.YESTERDAY or L.DAYS_AGO:format(days)
     local line = (sex == 3 and L.MET_F or L.MET_M):format(e.zone or "?", when)
-    if e.days >= COMPANION_DAYS then line = (sex == 3 and L.COMPANION_F or L.COMPANION_M) .. " " .. line end
+    if e.days >= FRP.COMPANION_DAYS then line = (sex == 3 and L.COMPANION_F or L.COMPANION_M) .. " " .. line end
     return line
 end
 
@@ -353,10 +357,10 @@ function FRP.textButton(parent, width, height)
 end
 
 local BUTTON_WIDTH, COLUMN = 160, 164 -- three columns
-local PANEL_WIDTH = 16 + 3 * COLUMN
+local WINDOW_WIDTH = 16 + 3 * COLUMN
 
-local function button(parent, width)
-    local b = FRP.textButton(parent, width)
+local function button(parent)
+    local b = FRP.textButton(parent, BUTTON_WIDTH)
     b:SetScript("OnEnter", function(self)
         if not self.preview then return end
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
@@ -367,9 +371,10 @@ local function button(parent, width)
     return b
 end
 
-local function frame(name, width, height)
+-- A window of buttons, where the player left it, else at the point given.
+local function buttonWindow(name, ...)
     local f = CreateFrame("Frame", name, UIParent, "BasicFrameTemplateWithInset")
-    f:SetSize(width, height)
+    f:SetSize(WINDOW_WIDTH, 64)
     f:SetMovable(true)
     f:EnableMouse(true)
     f:RegisterForDrag("LeftButton")
@@ -379,28 +384,29 @@ local function frame(name, width, height)
         local point, _, relative, x, y = self:GetPoint()
         ForeverRPDB.positions[name] = { point, relative, x, y }
     end)
-    local saved = ForeverRPDB.positions[name]
     f.title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     f.title:SetPoint("TOP", 0, -5)
-    f.title:SetWidth(width - 60) -- clear of the close button
+    f.title:SetWidth(WINDOW_WIDTH - 60) -- clear of the close button
     f.title:SetWordWrap(false)
     f.buttons = {}
     f:Hide()
-    return f, saved
+    local saved = ForeverRPDB.positions[name]
+    if saved then f:SetPoint(saved[1], UIParent, saved[2], saved[3], saved[4]) else f:SetPoint(...) end
+    return f
 end
 
--- Fills a frame's buttons: entries = { { label, preview, onClick } }, laid out in rows of three.
+-- Fills a window's buttons, in rows of three. An entry: { label, preview = the line it will say, click, icon }.
 local function fill(f, entries)
     for i, entry in ipairs(entries) do
-        local b = f.buttons[i] or button(f, BUTTON_WIDTH)
+        local b = f.buttons[i] or button(f)
         f.buttons[i] = b
         b:ClearAllPoints()
         b:SetPoint("TOPLEFT", 10 + ((i - 1) % 3) * COLUMN, -28 - math.floor((i - 1) / 3) * 26)
-        b:SetText(entry[1])
-        b.preview = entry[2]
+        b:SetText(entry.label)
+        b.preview = entry.preview
         b:SetScript("OnClick", function()
-            entry[3]()
-            b.preview = entry[2]
+            entry.click()
+            b.preview = entry.preview
             if f.closeOnClick then f:Hide() end
         end)
         b:Show()
@@ -409,13 +415,13 @@ local function fill(f, entries)
     f:SetHeight(38 + math.ceil(#entries / 3) * 26)
 end
 
-local function gestureEntry(gesture, target, suffix)
-    local entry, line, raw = { FRP.gestureLabel(gesture) .. (suffix or ""), icon = FRP.gestureIcon(gesture) }, nil, nil
+local function gestureEntry(gesture, target)
+    local entry, line, raw = { label = FRP.gestureLabel(gesture), icon = FRP.gestureIcon(gesture) }, nil, nil
     local function choose()
         line, raw = FRP.chooseLine(gesture, target)
-        entry[2] = FRP.sentence(line)
+        entry.preview = FRP.sentence(line)
     end
-    entry[3] = function()
+    entry.click = function()
         FRP.sendGesture(target, line, raw)
         choose() -- the button stays: another line for the next click
     end
@@ -429,21 +435,21 @@ local bubble, bubbleID = nil, 0
 
 local function showBubble(target, text, kind, token)
     if not bubble then
-        local saved
-        bubble, saved = frame("ForeverRPBubble", PANEL_WIDTH, 64)
-        if saved then bubble:SetPoint(saved[1], UIParent, saved[2], saved[3], saved[4])
-        else bubble:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", 40, 260) end
+        bubble = buttonWindow("ForeverRPBubble", "BOTTOMLEFT", UIParent, "BOTTOMLEFT", 40, 260)
         bubble.closeOnClick = true
     end
     local entries = {}
     for _, emote in ipairs((FRP.replyEmotes(kind, token))) do
         if FRP.canEmote(emote) then
-            entries[#entries + 1] = { FRP.emoteLabel(emote), nil, function() FRP.sendEmote(emote, target) end }
+            entries[#entries + 1] = { label = FRP.emoteLabel(emote), click = function() FRP.sendEmote(emote, target) end }
         end
     end
-    -- Lines (said with /e) end with an ellipsis, to tell them from the game emotes of the same name.
-    for _, gesture in ipairs(FRP.replyGestures(kind, token)) do entries[#entries + 1] = gestureEntry(gesture, target, " …") end
-    entries[#entries + 1] = { L.IGNORE, nil, function() end }
+    for _, gesture in ipairs(FRP.replyGestures(kind, token)) do
+        local entry = gestureEntry(gesture, target)
+        entry.label = entry.label .. " …" -- a line said with /e, not the game emote of the same name
+        entries[#entries + 1] = entry
+    end
+    entries[#entries + 1] = { label = L.IGNORE, click = function() end }
     bubble.title:SetText(text)
     fill(bubble, entries)
     bubble:Show()
@@ -458,26 +464,10 @@ local function sender(full, guid)
     return { name = (full:match("^(%S+)")) or full, full = full, sex = sex, guid = guid, class = class, race = race }
 end
 
-local unknownLogged = {}
-function FRP.onTextEmote(text, full, guid)
-    if FRP.isSecret(text) or FRP.isSecret(full) or FRP.isSecret(guid) or not guid or guid == UnitGUID("player") then return end
-    local token
-    for _, row in ipairs(FRP.EMOTE_AT_ME or {}) do
-        if text:match(row[1]) then token = row[2] break end
-    end
-    if not token then return end -- not aimed at you
-    local target = sender(full, guid)
-    FRP.meet(guid, full)
-    if not FRP.inCharacter() or InCombatLockdown() then return end
-    if not FRP.EMOTE_KIND[token] and not unknownLogged[token] then
-        unknownLogged[token] = true
-        FRP.log("emote without a kind: %s", token)
-    end
-    showBubble(target, text, FRP.EMOTE_KIND[token] or "other", token)
-end
-
--- Is this name in the text, as a whole word where words are apart (bytes above 127 are letters), in any Russian case?
-local function namesMe(text, me)
+-- Is your name in the text, as a whole word where words are apart (bytes above 127 are letters), in any Russian case?
+local function namesMe(text)
+    local me = UnitName("player")
+    if FRP.isSecret(me) then return false end
     local names = { me }
     if DeclineName then for _, form in ipairs(declined(me, UnitSex("player"))) do names[#names + 1] = form end end
     for _, name in ipairs(names) do
@@ -493,28 +483,39 @@ local function namesMe(text, me)
     return false
 end
 
--- A custom /e line naming you.
-function FRP.onEmote(text, full, guid)
-    if FRP.isSecret(text) or FRP.isSecret(full) or FRP.isSecret(guid) or not guid or guid == UnitGUID("player") then return end
-    local me = UnitName("player")
-    if FRP.isSecret(me) or not namesMe(text, me) then return end
+-- Someone addressed you: recorded, and the bubble offers replies when the moment allows.
+local function addressed(full, guid, title, token)
     FRP.meet(guid, full)
     if not FRP.inCharacter() or InCombatLockdown() then return end
-    showBubble(sender(full, guid), full .. " " .. text, "other")
+    showBubble(sender(full, guid), title, FRP.EMOTE_KIND[token] or "other", token)
 end
 
-FRP.on("CHAT_MSG_TEXT_EMOTE", function(_, text, full, ...) FRP.onTextEmote(text, full, (select(10, ...))) end)
-FRP.on("CHAT_MSG_EMOTE", function(_, text, full, ...) FRP.onEmote(text, full, (select(10, ...))) end)
+-- fn(text, "Name Surname", guid) for someone else's emotes, when they can be read.
+local function onOthersEmote(event, fn)
+    FRP.on(event, function(_, text, full, ...)
+        local guid = select(10, ...)
+        if FRP.isSecret(text) or FRP.isSecret(full) or FRP.isSecret(guid) or not guid or guid == UnitGUID("player") then return end
+        fn(text, full, guid)
+    end)
+end
+onOthersEmote("CHAT_MSG_TEXT_EMOTE", function(text, full, guid)
+    for _, row in ipairs(FRP.EMOTE_AT_ME) do
+        if text:match(row[1]) then return addressed(full, guid, text, row[2]) end
+    end
+end)
+onOthersEmote("CHAT_MSG_EMOTE", function(text, full, guid)
+    if namesMe(text) then addressed(full, guid, full .. " " .. text) end
+end)
 
 ---------------------------------------------------------------- Gesture panel (usages 1 and 4)
 
 local panel
 
 -- Gestures that suit the moment: how well you know the target, the inn, the group (docs/conception.md 3.4).
-function FRP.panelGestures(unit, target)
+local function panelGestures(unit, target)
     if unit == "npc" or not UnitIsPlayer(unit) then return { "npc", "thanks", "farewell" } end
-    local e, list = FRP.encounter(target.guid), {}
-    list[#list + 1] = not e and "present" or (e.days >= COMPANION_DAYS and "friend" or "greet")
+    local e = FRP.encounter(target.guid)
+    local list = { not e and "present" or e.days >= FRP.COMPANION_DAYS and "friend" or "greet" }
     if IsResting() then list[#list + 1] = "toast" end
     if UnitInParty(unit) or UnitInRaid(unit) then
         list[#list + 1] = "battle"
@@ -522,7 +523,6 @@ function FRP.panelGestures(unit, target)
     end
     list[#list + 1] = "thanks"
     list[#list + 1] = "farewell"
-    while #list > MAX_PANEL do table.remove(list) end
     return list
 end
 
@@ -531,7 +531,7 @@ end
 -- One icon per gesture, left to right, above the name bar of Blizzard's target frame, with a tooltip giving the
 -- line it will say. The floating panel stays for what the row cannot show: an NPC talking to you that is not your
 -- target, or replaced unit frames.
-local ROW_ICON, ROW_GAP = 20, 3 -- six icons (MAX_PANEL) end before the raid target icon, on top of the portrait
+local ROW_ICON, ROW_GAP = 20, 3 -- six icons, the most there can be, end before the raid target icon, on top of the portrait
 -- The bars' textures start left of the edge one sees: offsets to line up with the buffs, 25 from the frame's left.
 local NAME_BAR_INSET, MANA_BAR_INSET = 10, 8
 local row
@@ -601,10 +601,10 @@ local function showRow(entries)
         b:SetPoint("LEFT", row, "LEFT", (i - 1) * (ROW_ICON + ROW_GAP), 0)
         b.icon:SetTexture(entry.icon)
         b.glow:SetTexture(entry.icon)
-        b.label, b.preview = entry[1], entry[2]
+        b.label, b.preview = entry.label, entry.preview
         b:SetScript("OnClick", function(self)
-            entry[3]()
-            self.preview = entry[2]
+            entry.click()
+            self.preview = entry.preview
             showLine(self)
         end)
         b:Show()
@@ -626,17 +626,12 @@ function FRP.updatePanel(unit)
         return
     end
     local entries = {}
-    for _, gesture in ipairs(FRP.panelGestures(unit, target)) do entries[#entries + 1] = gestureEntry(gesture, target) end
+    for _, gesture in ipairs(panelGestures(unit, target)) do entries[#entries + 1] = gestureEntry(gesture, target) end
     if unit == "target" and showRow(entries) then
         if panel then panel:Hide() end
         return
     end
-    if not panel then
-        local saved
-        panel, saved = frame("ForeverRPGestures", PANEL_WIDTH, 64)
-        if saved then panel:SetPoint(saved[1], UIParent, saved[2], saved[3], saved[4])
-        else panel:SetPoint("TOP", UIParent, "TOP", 0, -150) end
-    end
+    panel = panel or buttonWindow("ForeverRPGestures", "TOP", UIParent, "TOP", 0, -150)
     panel.unit = unit
     panel.title:SetText(target.name)
     fill(panel, entries)
@@ -645,10 +640,7 @@ end
 
 FRP.on("PLAYER_TARGET_CHANGED", function()
     FRP.updatePanel("target") -- before recording the encounter, so that a first meeting is offered "Introduce"
-    if UnitExists("target") and UnitIsPlayer("target") then
-        local target = FRP.unitTarget("target")
-        if target then FRP.meet(target.guid, target.full) end
-    end
+    if UnitExists("target") and UnitIsPlayer("target") then FRP.meetUnit("target") end
 end)
 for _, event in ipairs({ "GOSSIP_SHOW", "QUEST_DETAIL", "QUEST_GREETING" }) do
     FRP.on(event, function() FRP.updatePanel("npc") end)
@@ -666,10 +658,7 @@ FRP.on("PLAYER_REGEN_ENABLED", function() FRP.updatePanel("target") end)
 -- Group members met: recorded when their identity can be read (in town, before the dungeon).
 FRP.on("GROUP_ROSTER_UPDATE", function()
     local prefix, count = IsInRaid() and "raid" or "party", IsInRaid() and GetNumGroupMembers() or GetNumGroupMembers() - 1
-    for i = 1, count do
-        local target = FRP.unitTarget(prefix .. i)
-        if target then FRP.meet(target.guid, target.full) end
-    end
+    for i = 1, count do FRP.meetUnit(prefix .. i) end
 end)
 
 ---------------------------------------------------------------- Load
