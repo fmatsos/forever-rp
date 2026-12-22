@@ -240,3 +240,31 @@ function GetStatistic() return "7" end
 function GetNumSavedInstances() return 0 end
 function GetSavedInstanceInfo() end
 C_EventUtils = { IsEventValid = function(event) return event ~= "BOSS_KILL" end }
+
+-- Options panel: the settings registered, by variable, and the rows of the page.
+optionSettings, optionRows = {}, {}
+Settings = {
+    VarType = { Boolean = "boolean", Number = "number", String = "string" },
+    RegisterVerticalLayoutCategory = function(name) return { name = name, GetID = function() return 7 end } end,
+    RegisterAddOnCategory = function(category) optionCategory = category end,
+    OpenToCategory = function(id) openedCategory = id end,
+    RegisterProxySetting = function(_, variable, kind, name, default, get, set)
+        assert(type(default) == kind and type(get()) == kind and type(name) == "string", variable)
+        optionSettings[variable] = { name = name, default = default, get = get, set = set }
+        return optionSettings[variable]
+    end,
+    CreateControlTextContainer = function()
+        local data = {}
+        return { Add = function(_, value, label) data[#data + 1] = { value = value, label = label } end, GetData = function() return data end }
+    end,
+    CreateSliderOptions = function() return { SetLabelFormatter = function(_, _, format) assert(format(20) == "20") end } end,
+}
+for _, kind in ipairs({ "Checkbox", "Dropdown", "Slider" }) do
+    Settings["Create" .. kind] = function(_, setting, options) setting.options = options optionRows[#optionRows + 1] = setting.name end
+end
+MinimalSliderWithSteppersMixin = { Label = { Right = 2 } }
+function CreateSettingsListSectionHeaderInitializer(name) return { name = name } end
+function CreateSettingsButtonInitializer(name, text, click) return { name = name, text = text, click = click } end
+SettingsPanel = CreateFrame("Frame")
+function SettingsPanel:GetLayout() return { AddInitializer = function(_, row) optionRows[#optionRows + 1] = row end } end
+function HideUIPanel(f) f:Hide() end

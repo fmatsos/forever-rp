@@ -29,6 +29,7 @@ Download `ForeverRP-x.y.z.zip` from the [releases](https://github.com/fmatsos/fo
 | Command | |
 |---|---|
 | `/frp` | Character sheet: legend, identity, gestures, replies |
+| `/frp options` | Settings, also in Options > AddOns > Forever RP: status, tone, what is shown on screen and in tooltips |
 | `/frp help` | All commands, including the diagnostic ones (`probe`, `rate`, `ping`, `click`, `simulate`, `log`) |
 
 ## State of this version

@@ -44,4 +44,5 @@ EmoteTexts_zhTW.lua [AllowLoadTextLocale zhTW]
 Gestures.lua
 GestureFrames.lua
 Sheet.lua
+Options.lua
 Probe.lua

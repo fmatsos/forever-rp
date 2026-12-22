@@ -34,10 +34,11 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum.Too
         local guid = UnitGUID(unit)
         if FRP.isSecret(guid) then return end
         if guid ~= FRP.legend.guid then
-            local line = UnitIsPlayer(unit) and FRP.encounterLine(guid, UnitSex(unit))
+            local line = FRP.setting("metTooltip") and UnitIsPlayer(unit) and FRP.encounterLine(guid, UnitSex(unit))
             if line then tooltip:AddLine(line, GREY[1], GREY[2], GREY[3], true) end
             return
         end
+        if not FRP.setting("legendTooltip") then return end
         for _, line in ipairs(FRP.tooltipLines()) do
             tooltip:AddLine(line[1], line[2][1], line[2][2], line[2][3], true)
         end

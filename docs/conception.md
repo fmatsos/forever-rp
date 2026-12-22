@@ -305,6 +305,7 @@ C'est une limite connue et assumée : sans autorité centrale, le système rédu
 ## 7. Persistance
 
 - `ForeverRPDB` (compte) : catalogue local de phrases du joueur, réglages, cache des légendes reçues (purgé après 60 jours sans rencontre), registre des rencontres (GUID, dates, nombre de rencontres, dernier contexte).
+- `ForeverRPDB.settings` : réglages de la page Options > AddOns > Forever RP (`Options.lua`, contrôles natifs du jeu), seulement ceux que le joueur a changés. Statut et ton restent propres au personnage.
 - `ForeverRPCharDB` (personnage) : identité, faits masqués, historique daté des faits, témoignages reçus et émis.
 - Volumes visés : quelques centaines de personnages en cache, une centaine de témoignages. Au-delà, on supprime les plus anciens.
 

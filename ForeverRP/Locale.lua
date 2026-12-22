@@ -2,7 +2,7 @@ local _, FRP = ...
 
 -- English is the reference; other languages only override what they translate.
 local L = {
-    HELP = "/frp: character sheet | /frp help: this help | probe: probe this client | rate: addon message rate test (30 messages to yourself) | ping [whisper <name>|yell|party|guild]: ask other Forever RP clients to answer | click: chat test window (sends a visible emote) | simulate: dungeon and boss restrictions, simulated | log: last log lines",
+    HELP = "/frp: character sheet | /frp options: settings | /frp help: this help | probe: probe this client | rate: addon message rate test (30 messages to yourself) | ping [whisper <name>|yell|party|guild]: ask other Forever RP clients to answer | click: chat test window (sends a visible emote) | simulate: dungeon and boss restrictions, simulated | log: last log lines",
     PROBE_DONE = "probe saved (%d/%d APIs). Reload or log out, then read it on the server.",
     PROBE_WAIT = "self messages sent, answers are recorded for %d seconds.",
     RATE_DONE = "rate test: %d sent, %d accepted, %d received, first refusal: %s.",
@@ -67,12 +67,30 @@ local L = {
     NOTORIETY = "renown %d",
     SOURCE_HK = "%d honorable kills",
     SOURCE_DK = "%d dishonorable kills",
+    OPT_CHARACTER = "Your character",
+    OPT_STATUS = "Status",
+    OPT_STATUS_TIP = "Out of character: no gestures and no replies are offered.",
+    OPT_TONE = "Tone",
+    OPT_TONE_TIP = "How your gestures are worded.",
+    OPT_SHEET = "Character sheet",
+    OPT_OPEN = "Open",
+    OPT_SCREEN = "On screen",
+    OPT_ROW = "Gestures above the target's name",
+    OPT_PANEL = "Gestures when an NPC talks to you",
+    OPT_PANEL_TIP = "In their own window, when the NPC is not your target.",
+    OPT_BUBBLE = "Reply bubble",
+    OPT_BUBBLE_TIP = "Offers replies when a player aims an emote at you.",
+    OPT_BUBBLE_TIME = "Seconds the bubble stays",
+    OPT_WINDOWS = "Place of the windows",
+    OPT_TOOLTIPS = "Tooltips",
+    OPT_LEGEND = "Your legend, in your own tooltip",
+    OPT_MET = "Where you met other players",
 }
 
 FRP.ENGLISH = {}
 for key, text in pairs(L) do FRP.ENGLISH[key] = text end -- for the tests
 if GetLocale() == "frFR" then
-    L.HELP = "/frp : fiche du personnage | /frp help : cette aide | probe : sonder ce client | rate : test de débit des messages addon (30 messages à soi-même) | ping [whisper <nom>|yell|party|guild] : demander aux autres clients Forever RP de répondre | click : fenêtre de test du chat (envoie une emote visible) | simulate : restrictions de donjon et de boss, simulées | log : dernières lignes du journal"
+    L.HELP = "/frp : fiche du personnage | /frp options : réglages | /frp help : cette aide | probe : sonder ce client | rate : test de débit des messages addon (30 messages à soi-même) | ping [whisper <nom>|yell|party|guild] : demander aux autres clients Forever RP de répondre | click : fenêtre de test du chat (envoie une emote visible) | simulate : restrictions de donjon et de boss, simulées | log : dernières lignes du journal"
     L.PROBE_DONE = "sonde enregistrée (%d/%d API). Faites /reload ou déconnectez-vous, puis lisez-la sur le serveur."
     L.PROBE_WAIT = "messages à soi-même envoyés, les réponses sont notées pendant %d secondes."
     L.RATE_DONE = "test de débit : %d envoyés, %d acceptés, %d reçus, premier refus : %s."
@@ -136,6 +154,24 @@ if GetLocale() == "frFR" then
     L.NOTORIETY = "notoriété %d"
     L.SOURCE_HK = "%d victoires honorables"
     L.SOURCE_DK = "%d victoires déshonorantes"
+    L.OPT_CHARACTER = "Votre personnage"
+    L.OPT_STATUS = "Statut"
+    L.OPT_STATUS_TIP = "Hors RP : aucun geste ni aucune réponse n'est proposé."
+    L.OPT_TONE = "Ton"
+    L.OPT_TONE_TIP = "La façon dont vos gestes sont écrits."
+    L.OPT_SHEET = "Fiche du personnage"
+    L.OPT_OPEN = "Ouvrir"
+    L.OPT_SCREEN = "À l'écran"
+    L.OPT_ROW = "Gestes au-dessus du nom de la cible"
+    L.OPT_PANEL = "Gestes quand un PNJ vous parle"
+    L.OPT_PANEL_TIP = "Dans leur propre fenêtre, quand ce PNJ n'est pas votre cible."
+    L.OPT_BUBBLE = "Bulle de réponse"
+    L.OPT_BUBBLE_TIP = "Propose des réponses quand un joueur vous adresse une emote."
+    L.OPT_BUBBLE_TIME = "Durée de la bulle, en secondes"
+    L.OPT_WINDOWS = "Place des fenêtres"
+    L.OPT_TOOLTIPS = "Infobulles"
+    L.OPT_LEGEND = "Votre légende, dans votre propre infobulle"
+    L.OPT_MET = "Où vous avez rencontré les autres joueurs"
 end
 
 FRP.L = L

@@ -46,6 +46,7 @@ local function button(parent)
 end
 
 -- A window of buttons, where the player left it, else at the point given.
+local windows = {}
 local function buttonWindow(name, ...)
     local f = FRP.window(name, WINDOW_WIDTH, 64, function(self)
         self:StopMovingOrSizing()
@@ -58,9 +59,20 @@ local function buttonWindow(name, ...)
     f.title:SetWordWrap(false)
     f.buttons = {}
     f:Hide()
+    f.place = { ... }
+    windows[#windows + 1] = f
     local saved = ForeverRPDB.positions[name]
     if saved then f:SetPoint(saved[1], UIParent, saved[2], saved[3], saved[4]) else f:SetPoint(...) end
     return f
+end
+
+-- Every window back where it first opens.
+function FRP.resetWindows()
+    ForeverRPDB.positions = {}
+    for _, f in ipairs(windows) do
+        f:ClearAllPoints()
+        f:SetPoint(unpack(f.place))
+    end
 end
 
 -- Fills a window's buttons, in rows of three. An entry: { label, preview = the line it will say, click, icon }.
@@ -100,7 +112,6 @@ end
 
 ---------------------------------------------------------------- Reply bubble (usage 2)
 
-local BUBBLE_TIME = 20
 local bubble, bubbleID = nil, 0
 
 local function showBubble(target, text, kind, token)
@@ -125,7 +136,7 @@ local function showBubble(target, text, kind, token)
     bubble:Show()
     bubbleID = bubbleID + 1
     local id = bubbleID
-    C_Timer.After(BUBBLE_TIME, function() if bubbleID == id then bubble:Hide() end end)
+    C_Timer.After(FRP.setting("bubbleTime"), function() if bubbleID == id then bubble:Hide() end end)
 end
 
 -- Who made the emote: name and sex from the GUID (the chat event gives "Name Surname" and the GUID).
@@ -137,7 +148,7 @@ end
 -- Someone addressed you: recorded, and the bubble offers replies when the moment allows.
 local function addressed(full, guid, title, token)
     FRP.meet(guid, full)
-    if not FRP.inCharacter() or InCombatLockdown() then return end
+    if not FRP.inCharacter() or not FRP.setting("bubble") or InCombatLockdown() then return end
     showBubble(sender(full, guid), title, FRP.EMOTE_KIND[token] or "other", token)
 end
 
@@ -268,8 +279,8 @@ end
 -- Gestures for a unit: above its name when it is the target, else in the floating panel.
 function FRP.updatePanel(unit)
     if InCombatLockdown() then return end -- hidden when the fight starts; nothing touched during it
-    if unit == "npc" and UnitIsUnit("npc", "target") then unit = "target" end
-    local target = UnitExists(unit) and FRP.inCharacter() and UnitIsFriend("player", unit)
+    if unit == "npc" and FRP.setting("row") and UnitIsUnit("npc", "target") then unit = "target" end
+    local target = FRP.setting(unit == "npc" and "npcPanel" or "row") and UnitExists(unit) and FRP.inCharacter() and UnitIsFriend("player", unit)
         and not UnitIsUnit(unit, "player") and FRP.unitTarget(unit)
     if not target then
         if unit == "target" and row then row:Hide() end
