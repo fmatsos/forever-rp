@@ -14,16 +14,7 @@ local writing   -- { day, entry } being changed, { moment } for a new one, nil w
 local reading   -- { lines, next, channel }
 local show
 
-local function ink(parent, colour, width)
-    local fs = parent:CreateFontString(nil, "OVERLAY", "QuestFont")
-    fs:SetTextColor(colour[1], colour[2], colour[3])
-    fs:SetJustifyH("LEFT")
-    if width then
-        fs:SetWidth(width)
-        fs:SetWordWrap(true)
-    end
-    return fs
-end
+local function ink(parent, colour, width) return FRP.text(parent, "QuestFont", width, colour) end
 
 local function button(parent, width, label, onClick)
     local b = FRP.textButton(parent, width)
@@ -120,11 +111,6 @@ local function showPage()
     book.list:SetHeight(math.max(top, 1))
 end
 
-local function turn(by)
-    page = page + by
-    showPage()
-end
-
 local function pageButton(parent, side, x, by)
     local b, art = CreateFrame("Button", nil, parent), "Interface\\Buttons\\UI-SpellbookIcon-" .. (by < 0 and "Prev" or "Next") .. "Page-"
     b:SetSize(28, 28)
@@ -132,7 +118,10 @@ local function pageButton(parent, side, x, by)
     b:SetNormalTexture(art .. "Up")
     b:SetPushedTexture(art .. "Down")
     b:SetDisabledTexture(art .. "Disabled")
-    b:SetScript("OnClick", function() turn(by) end)
+    b:SetScript("OnClick", function()
+        page = page + by
+        showPage()
+    end)
     return b
 end
 

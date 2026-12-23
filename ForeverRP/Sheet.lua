@@ -48,16 +48,7 @@ end
 ---------------------------------------------------------------- Sheet
 
 local sheet
-
-local function text(parent, font, width)
-    local fs = parent:CreateFontString(nil, "OVERLAY", font)
-    fs:SetJustifyH("LEFT")
-    if width then
-        fs:SetWidth(width)
-        fs:SetWordWrap(true)
-    end
-    return fs
-end
+local text = FRP.text
 
 local function dateText(since)
     if not since then return L.BEFORE_INSTALL end
