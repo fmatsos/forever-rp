@@ -7,9 +7,11 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | File | Gives |
 |---|---|
 | `Interface.lua` | `ui`, `tones`, `gestures`, `emotes`, `kinds`, `salutations`, `grammar`, `roles`, `moves` |
-| `Legend.lua` | `catalog`, `character`, `characterFrame`, `enemy`, `unknownFace` |
+| `Legend.lua` | `catalog` (first edition), `character`, `characterFrame`, `enemy`, `unknownFace` |
+| `Deeds.lua` | `catalog`: the deeds of the second and third editions, each with its `matter`, the name the character gives it |
 | `Pieces.lua` | `pieces`, `voices`, `accents` (French has more files: gestures, situations and voices apart) |
-| `Journal.lua` | `drafts`, `allusions`; optional, French only for now |
+| `Journal.lua` | `drafts`, by event and tone, and `allusions` |
+| `Places.lua` | `places`: drafts that belong to a region or a capital, by map id |
 | `EmoteTexts.lua` | the client's own emote texts, written by `gen_emote_texts.py`; never by hand |
 
 Each file ends with `FRP.addLanguage("de", { ... })` and what it gives; add the files to `ForeverRP.toc`, with
@@ -23,7 +25,7 @@ Each file ends with `FRP.addLanguage("de", { ... })` and what it gives; add the 
         kinds = { greeting = , ... },                   -- every key of FRP.RESPONSE_KINDS (Phrases.lua)
         salutations = { "good day, from 5 am to 6 pm", "good evening", afternoon = { "text", 12, 18 } },  -- afternoon: optional
         catalog = { city72_honored = { text = , epithet = , past = , matter = }, ... },  -- every fact id of Catalog.lua; those of
-                                                        -- Deeds.lua when the language has them (a fact without text is left out)
+                                                        -- Deeds.lua too: an edition is told whole or not at all
         character = { [1] = { [1] = , [0] = , [-1] = }, [0] = { [1] = , [-1] = }, [-1] = { [1] = , [0] = , [-1] = } },
         characterFrame = { "They say {he|she} is %s.", "No one doubts that {he|she} is %s." },
         enemy = { Alliance = "the Horde", Horde = "the Alliance" }, unknownFace = "...",
@@ -32,7 +34,7 @@ Each file ends with `FRP.addLanguage("de", { ... })` and what it gives; add the 
         pieces = { noble = TONE, rustre = TONE, mysterious = TONE, jovial = TONE },
         voices = { Dwarf = VOICE, Gnome = , NightElf = , Human = , Orc = , Troll = , Tauren = , Scourge = , Skyborne = },
         accents = { rules = { worn = { { "pattern", "replacement", limit }, ... } }, tones = { worn = { rustre = true } } },
-        drafts = { ... }, allusions = { ... },          -- see frFR/Journal.lua
+        drafts = { ... }, allusions = { ... }, places = { ... },    -- see enUS/Journal.lua and enUS/Places.lua
     })
 
 The chunk is Lua 5.1 with at most 200 local variables: keep the tables literal, or fill `local P = {}` cell by cell.

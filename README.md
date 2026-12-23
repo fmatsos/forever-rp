@@ -16,11 +16,11 @@ what you really did in game, and helps you act out your encounters without typin
 
 | | |
 |---|---|
-| **Legend** | Your reputations, crafts, deeds and honour, told the way people of the world would: "He is often heard at the anvil", never "Blacksmithing 60". A newcomer has a modest legend; an epithet and a character come with time. *Why?* shows where each line comes from. |
+| **Legend** | Your reputations, crafts, deeds and honour, told the way people of the world would: "He is often heard at the anvil", never "Blacksmithing 60". More than 550 facts, from every land and both sides. A newcomer has a modest legend; an epithet and a character come with time. *Why?* shows where each line comes from. |
 | **Gestures** | Target a friendly player or NPC: a small bar offers what suits the moment, such as introducing yourself, greeting, raising a glass or taking leave. Hover to read the line, click to play it. |
 | **Movements** | Each gesture comes with a game emote that moves your character: a nod, a bow, a wave, a raised glass. |
 | **Replies** | When someone aims an emote at you, the same bar offers fitting answers, one click each. |
-| **Journal** | A book with a page for each day you play: write in it, read it aloud, copy it. In French, the addon drafts what happens to you, for you to keep, change or discard. [More](#the-journal). |
+| **Journal** | A book with a page for each day you play: write in it, read it aloud, copy it. The addon drafts what happens to you, for you to keep, change or discard. [More](#the-journal). |
 | **Encounters** | The tooltip of a player reminds you where and when you last met. |
 | **Identity** | A name, a title and a "first sight" line, and an *out of character* status that turns the suggestions off. |
 
@@ -78,8 +78,8 @@ flowchart LR
   suit any occasion.
 - **What goes together.** The pieces of a line are checked against each other: a silent act gets no speech, the same hand does
   not do two things, a word is not repeated.
-- **Your legend.** In French, about one speech in ten, in a greeting, a reunion or a toast, alludes to something you really
-  did. Never to a fact you have hidden.
+- **Your legend.** About one speech in ten, in a greeting, a reunion or a toast, alludes to something you really did. Never to a
+  fact you have hidden.
 - **The movement** follows the words: a nod if the line speaks of the head, a bow if it bows, a raised glass for a toast.
 
 ### Few repeats
@@ -101,7 +101,7 @@ English.
 |---|---|
 | Another tone, or the one that suits your character | Options > Forever RP |
 | To speak more, less, or never | Gestures |
-| More or fewer allusions to your legend (French) | Gestures |
+| More or fewer allusions to your legend | Gestures |
 | Your own lines: one of them is drawn each time, instead of the addon's | Lines |
 | Your own gestures, with their name and their lines | Lines |
 | Your own movements: with several, one is drawn each time | Movements |
@@ -109,7 +109,7 @@ English.
 ## The journal
 
 A book that belongs to your character, opened with `/frp journal`, with the *Journal* button of the sheet, or with a key. You
-write in it; in French, the addon also notes what happens to you.
+write in it, and the addon also notes what happens to you.
 
 ### Pages
 
@@ -120,7 +120,7 @@ write in it; in French, the addon also notes what happens to you.
 - **Yours to change.** Click an entry to rewrite or delete it. Deleting an entry, or leaving a text you have changed without
   saving it, asks for a second click.
 
-### Drafts (French for now)
+### Drafts
 
 The addon writes what it saw happen, in the first person and in your character's tone, in **pale ink**:
 
@@ -130,7 +130,10 @@ The addon writes what it saw happen, in the first person and in your character's
 | Deaths | One per day, completed if you die again |
 | Regions and cities | The first time you set foot in a region you had not explored, or in a capital with the addon; never from the back of a griffon |
 | People met | When gestures went both ways with another player; one per day, with every name |
-| Deeds, crafts and factions | When a new fact enters your legend |
+| Deeds, crafts and factions | When a new fact enters your legend; three small deeds a day at most, the great ones always |
+
+Each language has about a thousand texts for them, spread over the four tones. Two times in three, the text for a region or a
+capital is one written for that very place: 44 regions and six capitals, seen by a visitor, by an enemy or by one of their own.
 
 Each one waits for you: **keep** it, **change** it or **discard** it. Once you have, the addon does not touch it again. A draft
 only states what the addon knows: never how you died, nor what others said or did. Nothing is noted out of character, and each kind
@@ -190,7 +193,7 @@ Everything is set in *Options > AddOns > Forever RP*, never in the sheet or the 
 | Replies | The answers offered, for a whole kind of emote or for a single one |
 | Legend | The facts that may be told |
 | Tooltips | Your legend, the players you met |
-| Journal | The drafts (French), the channel for reading aloud |
+| Journal | The drafts, the channel for reading aloud |
 
 </details>
 
@@ -200,8 +203,8 @@ Played by one person so far, in French.
 
 - [x] French read in game
 - [ ] Movements tried in game
-- [ ] Full legend, lines that suit the moment and journal drafts in the other languages, which have the first set of facts and
-  gestures for now
+- [x] Full legend, allusions and journal drafts in every language
+- [ ] Lines that suit the weather, the gear and the moment in the other languages (French for now)
 - [ ] Legends shown to other players: yours stays on your side for now
 
 The other languages were written and proofread by AI models, against the client's own names and NPC texts. Corrections by

@@ -137,6 +137,20 @@ do
     assert(FRP.tone() == "jovial")
 end
 
+-- Three small deeds a day at most; the great ones always. The page is put back as it was.
+do
+    local page = FRP.todaysPage()
+    local before = #page.entries
+    local function deed(id, notoriety) FRP.onDeed({ id = id, kind = "deed", notoriety = notoriety, matter = "le croc", cond = { quest = 1 } }) end
+    for i = 1, 5 do deed("small" .. i, 1) end
+    local told = 0
+    for _, entry in ipairs(page.entries) do if entry.draft and entry.draft.kind == "deed" then told = told + 1 end end
+    assert(told == 3, told)
+    deed("great", 3)
+    assert(#page.entries == before + 3, #page.entries - before)
+    while #page.entries > before do table.remove(page.entries) end
+end
+
 -- Another day, another page.
 day_ = "2026-12-22"
 die()

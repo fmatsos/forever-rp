@@ -435,9 +435,16 @@ Relu par deux agents indépendants : 12 lignes fausses sur 288, puis 6 sur 288 a
 
 **Trois faits racontés** : le plus renommé, le dernier daté, puis un d'un autre genre (`kind`). À renom égal, l'ordre est propre au personnage et stable.
 
-**Allusions** (`Languages/frFR/Journal.lua`, `Generator.lua`) : une parole sur dix dans les saluts, retrouvailles et toasts cite un acte racontable (`matter`), jamais un fait masqué ni trop grand pour le personnage.
+**Allusions** (`Journal.lua` de chaque langue, `Generator.lua`) : une parole sur dix dans les saluts, retrouvailles et toasts cite un acte racontable (`matter`), jamais un fait masqué ni trop grand pour le personnage.
 
-Les autres packs n'ont pas encore ces textes : leurs langues gardent la première édition, sans brouillon ni allusion, jusqu'à leur tour. Il suffira d'ajouter les textes au pack ; un fait sans texte n'existe pas pour la langue.
+### Troisième édition et autres langues (23/12/2026)
+
+À la demande de l'utilisateur, sans attendre la validation complète du français : le plus de variété possible, tirée de tout le contenu du jeu.
+
+- **258 histoires de plus** (`edition = 3`), réparties par région et par camp, plus les classes et les métiers. Chacune vient du texte de sa quête, présente dans `QuestV2` ; ni quête répétable, ni simple course. L'édition 3 évite qu'un acte ancien, inconnu de l'édition 2, soit pris pour un acte du jour.
+- **Toutes les langues** racontent les trois éditions, ont leurs brouillons et leurs allusions. Un test refuse une langue incomplète (`FRP.untold`). Seuls les gestes situés restent en français.
+- **Noms** : tables du client (`AreaTable`, `Faction`, `Achievement` pour les maîtres de donjon), puis textes des quêtes (AzerothCore), puis Wowhead pour le portugais, le coréen et une partie du chinois traditionnel. En allemand, le client de Forever mêle noms traduits et noms anglais : certains noms de personnages peuvent différer de ceux du jeu.
+- **Limite** : les quêtes propres à Forever n'ont pas de texte dans ces sources ; seuls les noms et les lieux connus sont cités.
 
 ### Résultats de la sonde du 23/12/2026
 
@@ -464,11 +471,11 @@ Décidé le 23/12/2026. Un livre à part (`/frp journal`, bouton de la fiche et 
 - **Sorties** : tout copier en texte ; lire une entrée aux autres, une ligne par clic, en /dire par défaut (précédé d'un geste), en /e, au groupe ou à la guilde selon l'option ; sans groupe ni guilde, rien n'est dit ailleurs.
 - **Pertes** : le jeu n'enregistre qu'au `/reload` ou à la déconnexion. Le livre le rappelle tant que des pages ne sont pas enregistrées, avec un bouton, et propose de recharger l'interface quand on le ferme (option). Le texte en cours de frappe est gardé à la déconnexion. Supprimer, ou quitter un texte modifié, demande un second clic.
 
-**Brouillons** (`Drafts.lua`, textes dans `Languages/frFR/Journal.lua`) :
+**Brouillons** (`Drafts.lua`, textes dans `Journal.lua` et `Places.lua` de chaque langue) :
 - mort et retour : un seul brouillon par jour, complété tant qu'on n'y a pas touché ;
-- région parcourue pour la première fois, sauf en vol ; capitale de son camp, sans prétendre que c'est la première fois, et celle de son propre peuple, où l'on est chez soi ; capitale ennemie ;
+- région parcourue pour la première fois, sauf en vol ; capitale de son camp, sans prétendre que c'est la première fois, et celle de son propre peuple, où l'on est chez soi ; capitale ennemie. Deux fois sur trois, un texte écrit pour ce lieu, s'il en a ;
 - joueurs avec qui les gestes sont allés dans les deux sens : un seul brouillon par jour, avec tous les prénoms ; compagnon de route, une fois ;
-- fait de légende daté (acte, métier, faction, guerre) ;
+- fait de légende daté (acte, métier, faction, guerre) : trois petits actes par jour au plus, les grands toujours ;
 - prologue, une fois, sur un journal vierge, quand la légende est connue.
 
 Un brouillon gardé, changé ou jeté appartient au joueur : l'addon n'y revient pas. Les brouillons ne sont ni copiés ni lus à voix haute, et ne font pas proposer d'enregistrer. Une option les coupe, une autre par sujet.
