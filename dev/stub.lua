@@ -105,8 +105,6 @@ C_ChatInfo = {
         if #sent > throttleAfter then return 3 end
         return 0
     end,
-    PerformEmote = function() return true end,
-    SendChatMessage = function() end,
 }
 function deliver() -- loops the queued whispers to oneself back as CHAT_MSG_ADDON
     local queue = sent; sent = {}
@@ -228,10 +226,8 @@ local TOKENS = { "WAVE", "BOW", "SALUTE", "SMILE", "BLUSH", "LAUGH", "GRIN", "RO
 MAXEMOTEINDEX = #TOKENS
 for i, token in ipairs(TOKENS) do
     _G["EMOTE" .. i .. "_TOKEN"] = token
-    _G["EMOTE" .. i .. "_CMD1"] = "/" .. token:lower()
+    _G["EMOTE" .. i .. "_CMD1"] = token == "CHEER" and "/acclamer" or "/" .. token:lower() -- one in French
 end
-EMOTE_CMD_FR = { CHEER = "/acclamer" }
-for i, token in ipairs(TOKENS) do if EMOTE_CMD_FR[token] then _G["EMOTE" .. i .. "_CMD1"] = EMOTE_CMD_FR[token] end end
 chatSent, emotesDone = {}, {}
 C_ChatInfo.SendChatMessage = function(text, kind) chatSent[#chatSent + 1] = { text = text, kind = kind } end
 C_ChatInfo.PerformEmote = function(token, target) emotesDone[#emotesDone + 1] = { token = token, target = target } return false end
@@ -286,7 +282,6 @@ local function page(name, parent, frame)
     return optionPages[#optionPages]
 end
 Settings = {
-    VarType = { Boolean = "boolean", Number = "number", String = "string" },
     RegisterVerticalLayoutCategory = function(name) return page(name) end,
     RegisterVerticalLayoutSubcategory = function(parent, name) assert(parent.name and name) return page(name, parent) end,
     RegisterCanvasLayoutSubcategory = function(parent, frame, name) assert(parent.name and frame and name) return page(name, parent, frame) end,
