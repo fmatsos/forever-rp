@@ -226,8 +226,9 @@ local function lookedFor(fact, seen, s)
     end)
     return before, ready
 end
+-- Returns the deeds done since.
 local function recordHistory(history, active, s)
-    local char = ForeverRPCharDB
+    local char, done = ForeverRPCharDB, {}
     local seen = char.lookedFor or {}
     if char.legendSince and not char.lookedFor then -- a character known before the second edition
         for _, source in ipairs({ "faction", "skill", "quest", "honorKills", "dishonorable" }) do seen[source] = 1 end
@@ -240,7 +241,7 @@ local function recordHistory(history, active, s)
             history[id] = { since = before and time() or false, active = true }
             if before then
                 FRP.log("fact %s", id)
-                if FRP.onDeed then FRP.onDeed(fact) end
+                done[#done + 1] = fact
             end
         end
     end
@@ -253,6 +254,7 @@ local function recordHistory(history, active, s)
         end
     end
     char.legendSince = char.legendSince or time()
+    return done
 end
 
 -- The three facts told: the most renowned, the latest one with a date, then one of another kind.
@@ -279,10 +281,10 @@ end
 function FRP.compose(s)
     local history, hidden = FRP.charTable("facts"), FRP.charTable("hidden")
     local active = activeFacts(s)
-    if s.complete then recordHistory(history, active, s) end
+    local done = s.complete and recordHistory(history, active, s) or {}
 
     local cap, home = notorietyCap(s.level or 1), FRP.HOME_FACTION[s.race or ""]
-    local legend = { guid = s.guid, all = {}, shown = {}, confidence = 0 }
+    local legend = { guid = s.guid, all = {}, shown = {}, confidence = 0, done = done }
     local good, law = 0, 0
     for id, fact in pairs(active) do
         local notoriety = fact.notoriety
@@ -366,6 +368,7 @@ end
 local function recompose()
     FRP.legend = FRP.compose(FRP.lastSnapshot)
     if FRP.onLegend then FRP.onLegend() end
+    for _, fact in ipairs(FRP.legend.done) do if FRP.onDeed then FRP.onDeed(fact) end end -- in the tone of that legend
     if FRP.prologue then FRP.prologue() end
 end
 

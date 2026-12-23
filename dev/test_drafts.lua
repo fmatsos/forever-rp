@@ -96,6 +96,21 @@ completedQuests = { 314, 287, 783, 256 }
 FRP.refresh()
 assert(count() == 9 and last().draft.kind == "deed" and last().text:lower():find("ogre chok'sul", 1, true), last().text)
 
+-- One found at login is told in the character's tone, which comes from a legend not computed yet.
+do
+    local onDeed, tone = FRP.onDeed, nil
+    FRP.legend, FRP.onDeed = nil, function() tone = FRP.tone() end
+    table.insert(factions, { factionID = 529, name = "Aube d'argent", reaction = 8 })
+    fire("CHAT_MSG_COMBAT_FACTION_CHANGE")
+    FRP.refresh()
+    assert(tone == "noble" and FRP.tone() == "noble", tone)
+    table.remove(factions)
+    fire("CHAT_MSG_COMBAT_FACTION_CHANGE")
+    FRP.onDeed = onDeed
+    FRP.refresh()
+    assert(FRP.tone() == "jovial")
+end
+
 -- Another day, another page.
 day_ = "2026-12-22"
 die()
