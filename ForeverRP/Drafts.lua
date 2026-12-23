@@ -1,9 +1,9 @@
 local _, FRP = ...
 
 -- Drafts of the journal (docs/conception.md 14): what the addon saw happen, told by the character in their own tone
--- (FRP.DRAFTS, from the language packs), on today's page, in pale ink until the player keeps or discards it. None out of
--- character, none in a -- language that has no texts for them. A draft one has not touched may still change during the day (one more death, one more
--- name); once kept, changed or discarded, it is the player's.
+-- (FRP.DRAFTS and FRP.PLACES, from the language packs), on today's page, in pale ink until the player keeps or discards it.
+-- None out of character. A draft one has not touched may still change during the day (one more death, one more name); once
+-- kept, changed or discarded, it is the player's.
 -- entry.draft = { kind, names (of the people met), count (of the deaths), fact (id of the deed) }
 
 local function texts() return FRP.DRAFTS and FRP.DRAFTS[FRP.lang] end
@@ -27,11 +27,16 @@ local function write(source, vars)
     return FRP.renderGesture(source, 2, vars)
 end
 
-local function tell(kind, vars) return write(any(texts()[kind][FRP.tone()]), vars) end
+-- place: the texts that only suit where one has just arrived (FRP.PLACES), told twice as often as the general ones.
+local function tell(kind, vars, place)
+    local source = place and math.random(3) > 1 and place or texts()[kind]
+    return write(any(source[FRP.tone()]), vars)
+end
 
 local function listed(names)
     if #names == 1 then return names[1] end
-    return table.concat(names, ", ", 1, #names - 1) .. (FRP.grammar()["and"] or ", ") .. names[#names]
+    local comma = FRP.grammar().list or ", "
+    return table.concat(names, comma, 1, #names - 1) .. (FRP.grammar()["and"] or comma) .. names[#names]
 end
 
 -- topic: the setting of what it tells (Options > Journal).
@@ -44,11 +49,11 @@ local function todays(kind)
     for _, entry in ipairs(day and day.entries or {}) do if entry.draft and entry.draft.kind == kind then return entry end end
 end
 
-local function draft(kind, vars, moment, about)
+local function draft(kind, vars, moment, about, place)
     if not wanted(TOPICS[kind] or "Deeds") then return end
     about = about or {}
     about.kind = kind
-    FRP.addDraft(tell(kind, vars), moment or FRP.journalMoment(), about)
+    FRP.addDraft(tell(kind, vars, place), moment or FRP.journalMoment(), about)
 end
 
 ---------------------------------------------------------------- Deaths: one draft a day
@@ -84,7 +89,10 @@ local function arrived()
     if FRP.walkedZones()[map] then return end
     local side, mine = FRP.CAPITALS[map], UnitFactionGroup("player")
     local _, race = UnitRace("player")
-    draft(not side and "travel" or HOMES[race] == map and "home" or side ~= mine and FRP.ENEMY.en[mine] and "enemy" or "capital", { lieu = info.name })
+    local kind = not side and "travel" or HOMES[race] == map and "home" or side ~= mine and FRP.ENEMY.en[mine] and "enemy" or "capital"
+    local places = FRP.PLACES[FRP.lang]
+    places = places and side and places[kind] or places
+    draft(kind, { lieu = info.name }, nil, nil, places and places[map])
 end
 FRP.on("PLAYER_ENTERING_WORLD", arrived)
 FRP.on("ZONE_CHANGED_NEW_AREA", arrived)
@@ -122,12 +130,19 @@ end
 
 ---------------------------------------------------------------- Deeds of the legend, as they happen (Engine.lua)
 
+local DEEDS_A_DAY = 3 -- the greatest are always told
+local function countToday(kind)
+    local day, n = FRP.todaysPage(), 0
+    for _, entry in ipairs(day and day.entries or {}) do if entry.draft and entry.draft.kind == kind then n = n + 1 end end
+    return n
+end
 local TEXTS = { deed = "deed", calling = "deed", craft = "craft", faction = "faction", war = "war" } -- the others are told otherwise, or not at all
 function FRP.onDeed(fact)
     if fact.cond.max or fact.cond.dishonorable then return end -- hatred earned, innocents killed: not what these texts tell
     local kind = TEXTS[fact.kind]
     if not kind or kind == "deed" and not fact.matter then return end
     if kind ~= "deed" and todays(kind) then return end -- once a day is enough
+    if kind == "deed" and fact.notoriety < 3 and countToday(kind) >= DEEDS_A_DAY then return end
     draft(kind, { affaire = fact.matter })
 end
 
@@ -160,6 +175,6 @@ function FRP.prologue()
     end
     if #matters > 0 then parts[#parts + 1] = any(T.done[tone]) end
     parts[#parts + 1] = any(T.closing[tone])
-    FRP.addDraft(write(table.concat(parts, " "), { affaires = #matters > 0 and listed(matters) or "" }), moment, { kind = "prologue" }, true)
+    FRP.addDraft(write(table.concat(parts, FRP.grammar().pairs and "" or " "), { affaires = #matters > 0 and listed(matters) or "" }), moment, { kind = "prologue" }, true)
 end
 FRP.on("ZONE_CHANGED_NEW_AREA", function() FRP.prologue() end)

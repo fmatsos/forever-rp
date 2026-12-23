@@ -212,7 +212,7 @@ FRP.addLanguage("en", {
         disagree = "Disagreement", requests = "Requests", silly = "Antics", drinks = "Drinks", other = "Other" },
     salutations = { "Good day", "Good evening" },
     grammar = {
-        open = ": \"", close = "\"", date = "%m/%d/%Y", stop = ".", comma = ", ", voiced = " ", echo = 4, guard = { "the guard", "the guard" }, inn = { "%f[%a]inn%f[%A]", "tavern" },
+        open = ": \"", close = "\"", date = "%m/%d/%Y", stop = ".", comma = ", ", voiced = " ", echo = 4, ["and"] = " and ", guard = { "the guard", "the guard" }, inn = { "%f[%a]inn%f[%A]", "tavern" },
         common = FRP.wordSet([[with without into onto from over under about toward after before again still just very much more than then
             here there this thi that what when where which while will would could should have been were your their them they
             some other like well good only even also back down himself herself yourself cible salutation]]),

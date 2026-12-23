@@ -80,6 +80,9 @@ tell("dk_1", "Há quem {o|a} acuse de ter erguido a mão contra inocentes.", nil
 tell("dk_2", "Dizem que {ele|ela} tem sangue inocente nas mãos.", nil, "Dizem que {ele|ela} já derramou sangue inocente.")
 tell("q_deeprun_rats", "Contam que {ele|ela} expulsou os ratos do Metrô Correfundo.", nil, "Contam que, há muito tempo, {ele|ela} expulsou os ratos do Metrô Correfundo.")
 tell("q_vancleef", "Contam que {ele|ela} estava lá quando VanCleef caiu.", nil, "Contam que, há muito tempo, {ele|ela} estava lá quando VanCleef caiu.")
+-- The deed as the character names it, in the journal.
+catalog.q_deeprun_rats.matter = "os ratos do Metrô Correfundo"
+catalog.q_vancleef.matter = "a queda de VanCleef"
 
 local character = {
     [1] = { [1] = "{íntegro e leal|íntegra e leal}", [0] = "{bondoso e generoso|bondosa e generosa}", [-1] = "{generoso, mas indomável|generosa, mas indomável}" },

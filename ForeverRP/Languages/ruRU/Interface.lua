@@ -7,7 +7,7 @@ local _, FRP = ...
 local HISSING, VOWEL = FRP.wordSet("с з ш ж"), FRP.wordSet("а е ё и о у ы э ю я ь")
 local grammar = {
     declines = true,
-    open = ": «", close = "»", date = "%d.%m.%Y", stop = ".", comma = ", ", voiced = " ",
+    open = ": «", close = "»", date = "%d.%m.%Y", stop = ".", comma = ", ", voiced = " ", ["and"] = " и ",
     -- The full stop goes after the closing quote; "?", "!" and "…" stay inside. "со" before с, з, ш or ж and a consonant, and
     -- before щ and вс: со стражником, со Стефаном, со Всеволодом.
     finish = function(line)

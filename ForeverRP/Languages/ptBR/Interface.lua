@@ -216,7 +216,7 @@ FRP.addLanguage("pt", {
     -- The engine has one word from 5 am to 6 pm: "Bom dia" would be wrong all afternoon.
     salutations = { "Bom dia", "Boa noite", afternoon = { "Boa tarde", 12, 18 } },
     grammar = {
-        open = ": “", close = "”", stop = ".", comma = ", ", voiced = " ", echo = 4,
+        open = ": “", close = "”", stop = ".", comma = ", ", voiced = " ", echo = 4, ["and"] = " e ",
         guard = { "o guarda", "a guarda" },
         finish = function(line) -- ao guarda, da guarda
             for from, to in pairs({ ["a o"] = "ao", ["a a"] = "à", ["de o"] = "do", ["de a"] = "da", ["em o"] = "no", ["em a"] = "na", ["por o"] = "pelo", ["por a"] = "pela" }) do

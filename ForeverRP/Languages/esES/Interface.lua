@@ -216,7 +216,7 @@ FRP.addLanguage("es", {
         drinks = "Bebidas", other = "Otros" },
     salutations = { "Buenos días", "Buenas noches", afternoon = { "Buenas tardes", 12, 20 } },
     grammar = {
-        open = ": «", close = "»", stop = ".", comma = ", ", voiced = " ", echo = 4, inn = { "posada", "taberna" },
+        open = ": «", close = "»", stop = ".", comma = ", ", voiced = " ", echo = 4, ["and"] = " y ", inn = { "posada", "taberna" },
         guard = { "el guardia", "la guardia" },
         finish = function(line) return (line:gsub("%f[%a]a el guardia", "al guardia"):gsub("%f[%a]de el guardia", "del guardia")) end,
         -- As the generator compares them: "é" written "e", no final "s".

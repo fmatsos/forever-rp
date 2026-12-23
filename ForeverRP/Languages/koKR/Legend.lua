@@ -79,6 +79,9 @@ tell("q_deeprun_rats", "깊은굴 지하철의 쥐를 몰아냈다고들 한다.
     "예전에 깊은굴 지하철의 쥐를 몰아냈다고들 한다.")
 tell("q_vancleef", "밴클리프가 쓰러질 때 이 사람도 그 자리에 있었다고들 한다.", nil,
     "예전에 밴클리프가 쓰러질 때 이 사람도 그 자리에 있었다고들 한다.")
+-- The deed as the character names it, in the journal.
+catalog.q_deeprun_rats.matter = "깊은굴 지하철의 쥐 떼"
+catalog.q_vancleef.matter = "밴클리프의 최후"
 
 local character = {
     [1] = { [1] = "올곧고 충직한", [0] = "선하고 너그러운", [-1] = "너그럽지만 굽힐 줄 모르는" },

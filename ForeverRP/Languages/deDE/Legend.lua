@@ -80,6 +80,9 @@ tell("q_deeprun_rats", "Man erzählt, {er|sie} habe die Ratten aus der Tiefenbah
     "Man erzählt, {er|sie} habe einst die Ratten aus der Tiefenbahn vertrieben.")
 tell("q_vancleef", "Man erzählt, {er|sie} sei dabei gewesen, als VanCleef fiel.", nil,
     "Man erzählt, {er|sie} sei einst dabei gewesen, als VanCleef fiel.")
+-- The deed as the character names it, in the journal.
+catalog.q_deeprun_rats.matter = "die Ratten der Tiefenbahn"
+catalog.q_vancleef.matter = "der Fall VanCleefs"
 
 local character = {
     [1] = { [1] = "aufrecht und treu", [0] = "gütig und großherzig", [-1] = "großherzig, aber aufsässig" },

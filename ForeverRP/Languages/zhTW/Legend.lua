@@ -75,6 +75,9 @@ tell("dk_1", "有人指控{他|她}對無辜之人下過手。", nil, "有人指
 tell("dk_2", "聽說{他|她}手上沾著無辜者的血。", nil, "聽說{他|她}從前讓無辜者流過血。")
 tell("q_deeprun_rats", "聽說{他|她}替礦道地鐵趕走了鼠群。", nil, "聽說很久以前，{他|她}替礦道地鐵趕走了鼠群。")
 tell("q_vancleef", "聽說范克里夫倒下的時候，{他|她}就在現場。", nil, "聽說很久以前，范克里夫倒下的時候，{他|她}就在現場。")
+-- The deed as the character names it, in the journal.
+catalog.q_deeprun_rats.matter = "礦道地鐵的鼠群"
+catalog.q_vancleef.matter = "范克里夫的末日"
 
 local character = {
     [1] = { [1] = "正直忠義", [0] = "善良大方", [-1] = "慷慨卻不受拘束" },

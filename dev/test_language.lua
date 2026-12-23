@@ -49,6 +49,70 @@ for _, race in ipairs({ "Dwarf", "Gnome", "NightElf", "Human", "Orc", "Troll", "
     for gesture in ("greet present friend toast battle victory thanks farewell"):gmatch("%a+") do assert(voice.speech[gesture] and #voice.speech[gesture] >= 3, race .. " " .. gesture) end
 end
 
+-- The journal: enough drafts of each kind in every tone, none twice, nothing left of the markup for a man or a woman. A place
+-- or a deed stands alone between two marks: the client gives any article, gender or number, and nothing can agree with it.
+local DRAFTS = { travel = 16, deed = 16, death = 12, met = 10, deaths = 8, capital = 8, home = 6, enemy = 6, met_many = 6, companion = 6, craft = 6,
+    faction = 6, war = 6, opening = 5, closing = 5, done = 4 }
+local NEEDED = { travel = "lieu", capital = "lieu", home = "lieu", enemy = "lieu", death = "lieu", deaths = "lieu", met = "noms", met_many = "noms",
+    companion = "noms", deed = "affaire", opening = "moi", done = "affaires" }
+local MARKS = { ".", "!", "?", "…", "。", "！", "？" }
+local function ends(text, marks) for _, mark in ipairs(marks) do if text:sub(-#mark) == mark then return true end end end
+local told, journalVars = {}, { lieu = "Tanaris", moi = "Borin", noms = "Aldric, Brenna", affaire = "le croc", Affaire = "Le croc", affaires = "le croc" }
+local function checkDraft(source, where, key, free)
+    where = where .. ": " .. source
+    assert(not told[source], "twice, " .. where)
+    told[source] = true
+    local keys = 0
+    for before, found, after in source:gmatch("()({%a+})()") do
+        found, before, after = found:sub(2, -2), source:sub(1, before - 1):gsub("%s+$", ""), source:sub(after):gsub("^%s+", "")
+        assert(found:lower() == key, "{" .. found .. "}, " .. where)
+        keys = keys + 1
+        if not free and (key == "lieu" or key == "affaire") then
+            local colon = ends(before, { ":", "：" })
+            assert(before == "" or colon or ends(before, MARKS), "before {" .. found .. "}, " .. where)
+            local stop
+            for _, mark in ipairs(MARKS) do stop = stop or after:sub(1, #mark) == mark end
+            assert(stop, "after {" .. found .. "}, " .. where)
+            assert(key == "lieu" or (found == "affaire") == (colon or false), "capital, " .. where)
+        end
+    end
+    assert((keys > 0) == (key ~= nil), "{" .. tostring(key) .. "}, " .. where)
+    for sex = 2, 3 do
+        playerSex = sex
+        local out = FRP.renderGesture(source, 2, journalVars)
+        assert(not out:find("[{}%[%]|]") and ends(out, MARKS), out)
+        for _, word in ipairs(FORBIDDEN) do assert(not FRP.lower(out):find(word, 1, true), word .. ", " .. where) end
+    end
+    playerSex = 2
+end
+do
+    local drafts = FRP.DRAFTS[LANG]
+    for kind, least in pairs(DRAFTS) do
+        for _, tone in ipairs(FRP.TONES) do
+            local list = drafts[kind][tone]
+            assert(#list >= least, kind .. " " .. tone .. ": " .. #list .. " texts, " .. least .. " wanted")
+            for _, source in ipairs(list) do checkDraft(source, kind .. " " .. tone, NEEDED[kind]) end
+        end
+    end
+    for race in pairs(FRP.VOICES[LANG]) do
+        assert(#drafts.people[race] >= 3, "people " .. race)
+        for _, source in ipairs(drafts.people[race]) do checkDraft(source, "people " .. race) end
+    end
+    for _, skill in ipairs({ 164, 186, 182, 393, 171, 333, 202, 165, 197, 185, 129, 356 }) do
+        assert(#drafts.trade[skill] >= 3, "trade " .. skill)
+        for _, source in ipairs(drafts.trade[skill]) do checkDraft(source, "trade " .. skill) end
+    end
+    for kind, lists in pairs(FRP.ALLUSIONS[LANG] or {}) do
+        for tone, list in pairs(lists) do
+            assert(#list > 0, kind .. " " .. tone)
+            for _, source in ipairs(list) do checkDraft(source, "allusion " .. kind .. " " .. tone, "affaire", true) end
+        end
+    end
+    local matters = 0
+    for _, fact in ipairs(FRP.CATALOG) do if fact.matter then matters = matters + 1 end end
+    assert(matters >= 2, "no deed has a matter") -- else the drafts of the deeds are never told
+end
+
 -- Every piece: known flags, a manner that belongs to the character, no markup left in the four gender pairs.
 local flags = {}
 for flag in FRP.SITUATION_FLAGS:gmatch("%S+") do flags[flag] = true end

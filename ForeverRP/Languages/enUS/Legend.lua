@@ -94,6 +94,9 @@ tell("dk_1", "Some accuse {him|her} of raising a hand against innocents.", nil, 
 tell("dk_2", "They say {he|she} has innocent blood on {his|her} hands.", nil, "They say {he|she} once shed innocent blood.")
 tell("q_deeprun_rats", "They say {he|she} chased the rats out of the Deeprun Tram.", nil, "They say that long ago {he|she} chased the rats out of the Deeprun Tram.")
 tell("q_vancleef", "They say {he|she} was there when VanCleef fell.", nil, "They say that long ago {he|she} was there when VanCleef fell.")
+-- The deed as the character names it, in the journal.
+catalog.q_deeprun_rats.matter = "the rats of the Deeprun Tram"
+catalog.q_vancleef.matter = "the fall of VanCleef"
 
 FRP.addLanguage("en", {
     catalog = catalog,

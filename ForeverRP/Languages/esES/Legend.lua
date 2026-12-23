@@ -84,6 +84,9 @@ tell("dk_2", "Dicen que tiene las manos manchadas de sangre inocente.", nil, "Di
 tell("q_deeprun_rats", "Cuentan que expulsó a las ratas del Tranvía Subterráneo.", nil,
     "Cuentan que tiempo atrás expulsó a las ratas del Tranvía Subterráneo.")
 tell("q_vancleef", "Cuentan que estaba allí cuando cayó VanCleef.", nil, "Cuentan que antaño estuvo presente en la caída de VanCleef.")
+-- The deed as the character names it, in the journal.
+catalog.q_deeprun_rats.matter = "las ratas del Tranvía Subterráneo"
+catalog.q_vancleef.matter = "la caída de VanCleef"
 
 local character = {
     [1] = { [1] = "{recto y leal|recta y leal}", [0] = "{bueno y generoso|buena y generosa}", [-1] = "{generoso, pero indómito|generosa, pero indómita}" },

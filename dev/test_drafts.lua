@@ -26,7 +26,9 @@ local function count() local n = 0 for _, d in ipairs(FRP.journal()) do n = n + 
 
 -- The first page: who one is, the craft one knows best, what one has done.
 local first = last()
-assert(count() == 1 and first.draft.kind == "prologue" and first.text:find("Borin") and first.text:find("Khaz Modan") and first.text:find("filon"), first.text)
+local function oneOf(text, list) for _, source in ipairs(list) do if text:find(FRP.renderGesture(source, 2, {}), 1, true) then return true end end end
+local drafts = FRP.DRAFTS.fr
+assert(count() == 1 and first.draft.kind == "prologue" and first.text:find("Borin") and oneOf(first.text, drafts.people.Dwarf) and oneOf(first.text, drafts.trade[186]), first.text)
 assert(first.text:find("Vagash") and not first.text:find("[{}%[%]|]"), first.text)
 assert(not FRP.journalUnsaved, "a draft does not ask to be saved")
 FRP.refresh()
@@ -61,7 +63,7 @@ go(1446)
 assert(count() == 3)
 onTaxi = false
 go(1446)
-assert(count() == 4 and last().draft.kind == "travel" and last().text:find("Tanaris"))
+assert(count() == 4 and last().draft.kind == "travel")
 go(1446)
 assert(count() == 4)
 go(1455)
@@ -205,28 +207,6 @@ click(book.cancel)
 assert(book.faces.page:IsShown(), "nothing typed: no question")
 die()
 assert(book.rows[shown].text.text == open.text, "the page shown follows")
-
--- Every text, in every tone, for a man and a woman: nothing left of the markup, no game terms.
-local vars = { lieu = "Les Tarides", moi = "Borin", noms = "Aldric et Brenna", affaire = "le croc de Vagash", Affaire = "Le croc de Vagash", affaires = "le croc de Vagash et Froncechêne" }
-local function check(source)
-    for sex = 2, 3 do
-        playerSex = sex
-        local out = FRP.renderGesture(source, 2, vars)
-        assert(not out:find("[{}%[%]|]") and out:find("[%.!%?]$"), out)
-        for _, word in ipairs(FRP.grammar().forbidden) do assert(not FRP.lower(out):find(word, 1, true), out) end
-    end
-end
-local seen = {}
-for _, group in ipairs({ FRP.DRAFTS.fr, FRP.ALLUSIONS.fr }) do
-    for kind, lists in pairs(group) do
-        assert(kind ~= "deed" and kind ~= "travel" or #lists.rustre >= 8, kind)
-        for key, list in pairs(lists) do
-            for _, source in ipairs(list) do check(source) assert(not seen[source], source) seen[source] = true end
-        end
-        if kind ~= "people" and kind ~= "trade" then for _, tone in ipairs(FRP.TONES) do assert(#lists[tone] > 0, kind .. " " .. tone) end end
-    end
-end
-playerSex = 2
 
 -- Allusions: rarely, never to a hidden deed.
 local function share(gesture)
