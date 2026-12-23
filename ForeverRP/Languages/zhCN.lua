@@ -20,7 +20,7 @@ local grammar = {
 -- Client titles, anywhere in them; the first match wins: a fishing or smithing trainer counts for the craft.
 local roles = {
     anywhere = true,
-    { "aubergiste", "旅店老板", "调酒师", "酒吧招待", "女招待", "招待员" },
+    { "aubergiste", "旅店老板", "调酒师", "酒吧招待", "女招待", "招待员", "服务生" },
     { "banquier", "银行" },
     { "ecurie", "兽栏", "狮鹫管理员", "双足飞龙管理员", "角鹰兽管理员", "蝙蝠管理员" },
     { "pecheur", "钓鱼", "渔具" },

@@ -42,6 +42,12 @@ capital = { -- one's own side's
     mysterious = { "{lieu}. Dans une foule, personne ne regarde personne. C'est reposant.", "{lieu}. J'ai compté les portes. On ne sait jamais.", "{lieu}. Mille voix, et pas une qui dise la même chose." },
     jovial = { "{lieu} ! Des lumières, des marchands, et ma bourse qui tremble déjà.", "{lieu}. Je vais demander mon chemin à tout le monde. C'est ainsi qu'on se fait des amis !", "La grande ville ! {lieu}. J'ai mis ma chemise propre." },
 },
+home = { -- that of one's own people; it may not be the first time, nor where one was born
+    rustre = { "{lieu}. Ici, on me regarde pas de travers. C'est reposant.", "{lieu}. Ça sent comme chez moi. Je dirai pas quoi.", "{lieu}. J'ai croisé dix têtes qui ressemblaient à la mienne. Pauvres d'elles." },
+    noble = { "{lieu}. Je marche parmi les miens, et je me tiens plus droit[|e].", "{lieu}. Tout ce que je défends au loin a ici un visage.", "{lieu}. On y parle comme ceux qui m'ont élevé[|e]. J'ai ralenti le pas." },
+    mysterious = { "{lieu}. Les miens croient me connaître. Je les laisse croire.", "{lieu}. Je sais où mènent ces rues, et ce qu'on y tait.", "{lieu}. Être parmi les siens, c'est encore une façon de passer [inaperçu|inaperçue]." },
+    jovial = { "{lieu} ! Les miens, le bruit, les odeurs : tout y est.", "{lieu}. J'ai salué tout le monde, au cas où ce serait un cousin.", "{lieu} ! On m'y sert sans que j'aie à montrer du doigt." },
+},
 enemy = { -- a capital of the other side
     rustre = { "{lieu}. Je suis entré[|e] chez eux. J'ai pas l'air d'ici.", "{lieu}. J'ai vu leur ville de près. Je vais pas traîner." },
     noble = { "{lieu}. J'ai marché chez l'ennemi. Il y a là des gens qui vivent, qui achètent, qui se parlent.", "{lieu}. J'ai vu leur cité de mes yeux. Je les combattrai sans plus les croire si différents." },

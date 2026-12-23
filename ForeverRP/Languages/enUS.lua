@@ -1188,7 +1188,7 @@ FRP.addLanguage("en", {
     -- The first match wins, at the start of a word: flight and stable masters before the trainers.
     roles = {
         { "ecurie", "stable", "flight master", "gryphon", "hippogryph", "wind rider", "bat handler" },
-        { "aubergiste", "innkeeper", "bartender", "barkeep", "barmaid" }, { "banquier", "banker" }, { "pecheur", "fish" },
+        { "aubergiste", "innkeeper", "bartender", "barkeep", "barmaid", "waitress", "waiter" }, { "banquier", "banker" }, { "pecheur", "fish" },
         { "forgeron", "blacksmith", "weaponsmith", "armorsmith", "armorer", "forge%f[%A]" },
         { "maitre", "trainer", "instructor", "weapon master" },
         { "marchand", "merchant", "vendor", "supplies", "supplier", "goods", "trader" },

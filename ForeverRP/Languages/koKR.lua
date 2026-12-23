@@ -48,7 +48,7 @@ local grammar = {
 -- Client names of the trades, anywhere in the title; the first match wins.
 local roles = {
     anywhere = true,
-    { "aubergiste", "여관주인", "여관 주인", "바텐더" },
+    { "aubergiste", "여관주인", "여관 주인", "바텐더", "종업원" },
     { "banquier", "은행원" },
     { "ecurie", "그리핀 조련사", "와이번 조련사", "히포그리프 조련사", "박쥐 조련사", "야수 관리인" },
     { "pecheur", "낚시" },

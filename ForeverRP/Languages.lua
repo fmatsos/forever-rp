@@ -101,7 +101,7 @@ FRP.GRAMMAR.fr = {
     end,
 }
 FRP.ROLES.fr = {
-    { "aubergiste", "aubergiste", "tavernier", "barman" }, { "banquier", "banqu" }, { "ecurie", "écurie", "étable", "griffon", "hippogriff", "chauve%-souris" },
+    { "aubergiste", "aubergiste", "tavernier", "barman", "serveuse", "serveur" }, { "banquier", "banqu" }, { "ecurie", "écurie", "étable", "griffon", "hippogriff", "chauve%-souris" },
     { "pecheur", "pêche" }, { "forgeron", "forgeron", "forge%f[%A]", "armur" }, { "maitre", "maître", "maitre", "instruct", "entraîneur" },
     { "marchand", "marchand", "vendeu", "fournitur", "négoc", "fabricant" }, { "garde", "garde", "sentinelle", "montagnard", "patrouill" },
 }

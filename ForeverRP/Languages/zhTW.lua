@@ -16,7 +16,7 @@ local grammar = {
 -- Client titles, anywhere in the line under the name; the first match wins: a 供應商 or a 訓練師 of a trade is not a smith.
 local roles = {
     anywhere = true,
-    { "aubergiste", "旅店老闆", "旅館老闆", "酒保", "酒吧" },
+    { "aubergiste", "旅店老闆", "旅館老闆", "酒保", "酒吧", "服務生" },
     { "banquier", "銀行" },
     { "ecurie", "管理員" },
     { "garde", "守衛", "衛兵", "衛士", "哨兵", "巡山人", "蠻兵", "守夜人" },

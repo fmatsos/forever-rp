@@ -19,7 +19,7 @@ local grammar = {
 -- "Gebirgsjäger von Eisenschmiede" smiths nothing.
 local roles = {
     anywhere = true,
-    { "aubergiste", "gastwirt", "schankkellner", "barkeeper", "bardame", "schankmaid" },
+    { "aubergiste", "gastwirt", "kellner", "barkeeper", "bardame", "schankmaid" },
     { "banquier", "bankier" },
     { "ecurie", "stallmeister", "greifenmeister", "windreitermeister", "hippogryphenmeister", "fledermausführer" },
     { "pecheur", " angell", "angelbedarf", " angler" },

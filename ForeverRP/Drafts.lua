@@ -35,7 +35,7 @@ local function listed(names)
 end
 
 -- topic: the setting of what it tells (Options > Journal).
-local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", enemy = "Regions", met = "People", companion = "People" }
+local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", home = "Regions", enemy = "Regions", met = "People", companion = "People" }
 local function wanted(topic) return texts() and FRP.inCharacter() and FRP.setting("drafts") and FRP.setting("drafts" .. topic) end
 
 -- Today's draft of a kind that the player has not touched.
@@ -75,6 +75,7 @@ end)
 -- Where one stands after a login or a reload is no news: the first map the client gives, at PLAYER_ENTERING_WORLD or, when
 -- it knows none yet, at the ZONE_CHANGED_NEW_AREA that follows. A boat or a portal goes through a loading screen too.
 local placed = false
+local HOMES = { Human = 1453, Dwarf = 1455, Gnome = 1455, NightElf = 1457, Orc = 1454, Troll = 1454, Tauren = 1456, Scourge = 1458 }
 local function arrived()
     local map, regions = FRP.currentMap(), FRP.charTable("regions")
     if not map or IsInInstance() then return end
@@ -84,7 +85,8 @@ local function arrived()
     regions[map] = true
     if FRP.walkedZones()[map] then return end
     local side, mine = FRP.CAPITALS[map], UnitFactionGroup("player")
-    draft(not side and "travel" or side ~= mine and FRP.ENEMY.fr[mine] and "enemy" or "capital", { lieu = info.name })
+    local _, race = UnitRace("player")
+    draft(not side and "travel" or HOMES[race] == map and "home" or side ~= mine and FRP.ENEMY.fr[mine] and "enemy" or "capital", { lieu = info.name })
 end
 FRP.on("PLAYER_ENTERING_WORLD", arrived)
 FRP.on("ZONE_CHANGED_NEW_AREA", arrived)
@@ -139,6 +141,8 @@ end
 function FRP.prologue()
     local char, legend = ForeverRPCharDB, FRP.legend
     if char.prologue or not legend or not FRP.lastSnapshot.complete or FRP.lastSnapshot.answered.stat == false or not wanted("Prologue") then return end
+    local moment = FRP.journalMoment()
+    if not FRP.filled(moment.place) then return end -- just logged in: the client does not know where yet
     char.prologue = true
     for _, day in ipairs(FRP.journal()) do
         for _, entry in ipairs(day.entries) do if not entry.draft then return end end
@@ -159,5 +163,6 @@ function FRP.prologue()
     end
     if #matters > 0 then parts[#parts + 1] = any(T.done[tone]) end
     parts[#parts + 1] = any(T.closing[tone])
-    FRP.addDraft(write(table.concat(parts, " "), { affaires = #matters > 0 and listed(matters) or "" }), FRP.journalMoment(), { kind = "prologue" }, true)
+    FRP.addDraft(write(table.concat(parts, " "), { affaires = #matters > 0 and listed(matters) or "" }), moment, { kind = "prologue" }, true)
 end
+FRP.on("ZONE_CHANGED_NEW_AREA", function() FRP.prologue() end)

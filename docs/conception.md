@@ -465,7 +465,7 @@ Décidé le 23/12/2026. Un livre à part (`/frp journal`, bouton de la fiche et 
 
 **Brouillons** (`Drafts.lua`, textes dans `Memories.lua`, français) :
 - mort et retour : un seul brouillon par jour, complété tant qu'on n'y a pas touché ;
-- région parcourue pour la première fois, sauf en vol ; capitale de son camp, sans prétendre que c'est la première fois ; capitale ennemie ;
+- région parcourue pour la première fois, sauf en vol ; capitale de son camp, sans prétendre que c'est la première fois, et celle de son propre peuple, où l'on est chez soi ; capitale ennemie ;
 - joueurs avec qui les gestes sont allés dans les deux sens : un seul brouillon par jour, avec tous les prénoms ; compagnon de route, une fois ;
 - fait de légende daté (acte, métier, faction, guerre) ;
 - prologue, une fois, sur un journal vierge, quand la légende est connue.

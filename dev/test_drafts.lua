@@ -11,6 +11,12 @@ fire("PLAYER_LOGIN")
 currentMap = nil -- nor does the client know at once where one stands: in a capital, here
 fire("PLAYER_ENTERING_WORLD", true, false)
 currentMap = 1453
+local zoneOf, subZoneOf = GetZoneText, GetSubZoneText
+function GetZoneText() return "" end
+GetSubZoneText = GetZoneText
+runTimers()
+assert(ForeverRPCharDB.prologue == nil, "no first page from nowhere")
+GetZoneText, GetSubZoneText = zoneOf, subZoneOf
 fire("ZONE_CHANGED_NEW_AREA")
 explored = { [1425] = { {}, {}, {} }, [1426] = { {}, {}, {} }, [1446] = { {} } }
 runTimers()
@@ -59,7 +65,12 @@ assert(count() == 4 and last().draft.kind == "travel" and last().text:find("Tana
 go(1446)
 assert(count() == 4)
 go(1455)
+assert(last().draft.kind == "home", "a dwarf in Ironforge")
+playerRace, ForeverRPCharDB.regions[1455] = "Human", nil
+FRP.removeEntry(FRP.journal()[#FRP.journal()], last())
+go(1455)
 assert(last().draft.kind == "capital")
+playerRace = "Dwarf"
 go(1454)
 assert(last().draft.kind == "enemy" and count() == 6)
 

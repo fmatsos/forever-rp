@@ -40,6 +40,7 @@ resting, zoneName = false, "Loch Modan"
 -- NPC: role from the line under the name, else from the name; a city's name is not a trade.
 assert(FRP.roleOf("Aubergiste") == "aubergiste" and FRP.roleOf("Maître des griffons") == "ecurie" and FRP.roleOf("Fournitures de pêche") == "pecheur")
 assert(FRP.roleOf("Niveau 30", "Garde de Forgefer") == "garde" and FRP.roleOf("Fournitures de forge") == "forgeron" and FRP.roleOf("Marchande de pain") == "marchand")
+assert(FRP.roleOf("Serveuse") == "aubergiste")
 assert(FRP.roleOf("Écuries") == "ecurie" and FRP.roleOf("Citoyen de Forgefer") == nil and FRP.roleOf(secretwrap("Aubergiste")) == nil and FRP.roleOf(nil) == nil)
 UnitIsPlayer = function() return false end
 unitName, npcTitle, targetReaction = "Yanni", "Aubergiste", 6
