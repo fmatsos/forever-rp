@@ -28,7 +28,7 @@ tell("argent_exalted", "{Ele|Ela} é {contado|contada} entre os campeões da Aur
 tell("cenarion_honored", "Os druidas do Círculo Cenariano falam {dele|dela} com respeito.")
 tell("cenarion_exalted", "O Círculo Cenariano {o|a} tem como {um guardião|uma guardiã} das terras selvagens.", "{o Guardião|a Guardiã} dos ermos")
 tell("timbermaw_friendly", "Os Presamatos {o|a} deixam atravessar as terras deles.")
-tell("timbermaw_exalted", "Os Presamatos {o|a} acolhem como {um|uma} dos seus.", "{o Amigo|a Amiga} dos furbolgs")
+tell("timbermaw_exalted", "Os Presamatos {o|a} acolhem como {um|uma} dos seus.", "{o Amigo|a Amiga} dos pelursos")
 tell("timbermaw_hated", "Os Presamatos guardam {dele|dela} uma lembrança de sangue.")
 tell("bloodsail_friendly", "Os Bucaneiros da Vela Sangrenta {o|a} contam entre os amigos.")
 tell("bloodsail_honored", "Dizem que {ele|ela} jurou lealdade à Vela Sangrenta.", "{o Irmão|a Irmã} da Vela")
