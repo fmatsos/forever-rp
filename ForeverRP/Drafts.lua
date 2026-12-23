@@ -40,7 +40,7 @@ local function listed(names)
 end
 
 -- topic: the setting of what it tells (Options > Journal).
-local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", home = "Regions", enemy = "Regions", met = "People", companion = "People" }
+local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", home = "Regions", enemy = "Regions", spot = "Regions", feast = "Regions", met = "People", companion = "People" }
 local function wanted(topic) return texts() and FRP.inCharacter() and FRP.setting("drafts") and FRP.setting("drafts" .. topic) end
 
 -- Today's draft of a kind that the player has not touched.
@@ -96,6 +96,53 @@ local function arrived()
 end
 FRP.on("PLAYER_ENTERING_WORLD", arrived)
 FRP.on("ZONE_CHANGED_NEW_AREA", arrived)
+
+-- A place that has a name (World.lua): twice a day at most, not right after the region itself, nor before one has stayed a
+-- moment: one rides through many. ForeverRPCharDB.spots[area id] = true once told, or where one stands after a login.
+local SPOTS_A_DAY, STAY, AFTER_REGION = 2, 20, 120
+local entered, spotSeen
+local function toldLately(kinds)
+    local day = FRP.todaysPage()
+    local n, last = 0, 0
+    for _, entry in ipairs(day and day.entries or {}) do
+        if entry.draft and kinds[entry.draft.kind] then n, last = n + 1, math.max(last, entry.at or 0) end
+    end
+    return n, last
+end
+local function stayed()
+    local id, spot = FRP.spot()
+    if not id or id ~= entered or FRP.charTable("spots")[id] or IsInInstance() or UnitOnTaxi("player") or InCombatLockdown() then return end
+    if toldLately({ spot = true }) >= SPOTS_A_DAY or not wanted("Regions") then return end
+    local _, region = toldLately({ travel = true, capital = true, home = true, enemy = true })
+    if time() - region < AFTER_REGION then return end
+    FRP.charTable("spots")[id] = true
+    FRP.addDraft(write(FRP.spotText(spot, FRP.tone()), { lieu = FRP.plain(GetSubZoneText()) }), FRP.journalMoment(), { kind = "spot" })
+end
+local function atSpot()
+    local id = FRP.spot()
+    if id == entered and spotSeen then return end
+    entered = id
+    if not spotSeen then -- where one stands after a login is no news
+        spotSeen = true
+        if id then FRP.charTable("spots")[id] = true end
+    elseif id then C_Timer.After(STAY, stayed) end
+end
+-- A feast of the calendar, once a year, where people are: in a city or at an inn. ForeverRPCharDB.feasts[flag] = when it was told.
+local SEASON = 20 * 86400 -- longer than any feast
+local function feast()
+    local source = FRP.FEAST_DRAFTS[FRP.lang]
+    if not source or not IsResting() or IsInInstance() or not wanted("Regions") then return end
+    local told, today = FRP.charTable("feasts"), time()
+    for flag in pairs(FRP.feasts()) do
+        if source[flag] and today - (told[flag] or 0) > SEASON then
+            told[flag] = today
+            return FRP.addDraft(write(any(source[flag][FRP.tone()]), { lieu = FRP.plain(GetZoneText()) }), FRP.journalMoment(), { kind = "feast" })
+        end
+    end
+end
+FRP.on("PLAYER_UPDATE_RESTING", feast)
+FRP.on("PLAYER_ENTERING_WORLD", function() C_Timer.After(10, feast) end)
+for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA" }) do FRP.on(event, atSpot) end
 
 ---------------------------------------------------------------- People: when gestures went both ways
 

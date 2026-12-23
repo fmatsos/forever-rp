@@ -8,7 +8,8 @@ function GetBuildInfo() return "1.60.1", "71542", "Dec 2026", 16001 end
 printed = {}
 function print(s) printed[#printed + 1] = s end
 function date() return "2026-12-21 12:00:00" end
-function time() return 1797850000 end
+local osTime = os.time
+function time(at) return at and osTime(at) or 1797850000 end
 clock = 100
 function GetTimePreciseSec() return clock end
 timers = {}

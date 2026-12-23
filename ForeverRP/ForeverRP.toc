@@ -102,6 +102,7 @@ Languages\zhTW\PiecesSituation.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\EmoteTexts.lua [AllowLoadTextLocale zhTW]
 
 Engine.lua
+World.lua
 Generator.lua
 EmoteIcons.lua
 Gestures.lua

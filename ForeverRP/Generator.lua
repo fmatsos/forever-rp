@@ -14,7 +14,8 @@ aubergiste forgeron marchand garde ecurie maitre pecheur banquier comptoir
 moinain moignome moielfe moihumain moiorc moitroll moitauren moimort moieolide moipetit trophaut moipaladin moihomme moifemme barbe forge mine peche herbes monte
 auberge ville dehors froid chaud sombre foret matin jour soir nuit pluie neige sable
 aprescombat revenant
-cape capuche casque coiffe gants ceinture bottes metal arme epee hache masse dague baton bouclier]]
+cape capuche casque coiffe gants ceinture bottes metal arme epee hache masse dague baton bouclier
+voiledhiver solstice sanssaint amour enfants artifices jardin lunaire moissons sombrelune]]
 
 ---------------------------------------------------------------- What can be read
 
@@ -186,6 +187,8 @@ function FRP.situation(gesture, target)
     if weather then f[weather], f.chaud = true, f.chaud and weather == "sable" end
     f.aprescombat, f.revenant = since(foughtAt, AFTER_FIGHT), since(returnedAt, AFTER_DEATH)
     gearFlags(f)
+    for feast in pairs(FRP.feasts()) do f[feast] = true end
+    f.creature = target.npc and FRP.creatureId(target.guid) or nil -- who it is, for FRP.wordsFor
     return f
 end
 
@@ -229,6 +232,7 @@ local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 -- hidden nor too great for the character), in a turn of phrase of the tone (FRP.ALLUSIONS).
 local ALLUSION_SHARE = { none = 0, few = 0.1, many = 0.3 } -- setting "allusions"
 local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toast" } -- gesture -> list of FRP.ALLUSIONS
+local PERSONAL_SHARE = 0.6 -- of the speeches to someone everyone knows are for them alone
 local allusions = {} -- text -> piece: the same table each time, so that draw() leaves out those already said
 local function recall(gesture, tone) -- the turns of phrase for one deed
     local source = FRP.ALLUSIONS and FRP.ALLUSIONS[FRP.lang]
@@ -379,6 +383,8 @@ function FRP.generate(gesture, flags, aloud)
     local talk = FRP.setting("speech") -- how much one talks, as the player chose
     if talk == "few" then silent = 0.85 elseif talk == "many" then quiet, silent = 0.1, 0.2 elseif talk == "none" then silent = 1 end
     aloud = aloud and talk ~= "none"
+    local personal = gesture == "npc" and FRP.wordsFor(flags.creature, FRP.tone()) -- someone everyone knows: one talks more
+    if personal and talk ~= "none" then quiet, silent = quiet / 2, silent / 2 end
     local wantsSpeech = introducing or aloud or roll > silent
     local wantsManner = introducing and roll > 0.7 or not introducing and (roll > quiet and roll <= silent or roll > 0.93)
 
@@ -395,7 +401,8 @@ function FRP.generate(gesture, flags, aloud)
     end
     local own = voice.speech[gesture == "npc" and "greet" or gesture]
     local recalled = wantsSpeech and not introducing and math.random() < ALLUSION_SHARE[FRP.setting("allusions")] and draw(recall(gesture, FRP.tone()), flags, used, answers)
-    local speech = wantsSpeech and (recalled or own and math.random() < VOICE_SHARE and draw(own, flags, used, answers)
+    local named = wantsSpeech and personal and math.random() < PERSONAL_SHARE and draw(personal, flags, used, answers)
+    local speech = wantsSpeech and (named or recalled or own and math.random() < VOICE_SHARE and draw(own, flags, used, answers)
         or draw(source.speech, flags, used, answers)) or nil
     local spoken = speech and FRP.accent(race, FRP.tone(), speech[1])
 
