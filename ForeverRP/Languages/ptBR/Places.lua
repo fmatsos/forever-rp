@@ -1,0 +1,332 @@
+local _, FRP = ...
+
+-- Portuguese: drafts of the journal that belong to a place (Drafts.lua): by map id for the regions, then the capitals of one's own
+-- side, of one's own people and of the other side. They may tell the land, never what one does there. {lieu}: see Journal.lua.
+local places = {
+[1411] = {
+    rustre = { "{lieu}. É pedra em cima de pedra. Pelo menos ninguém finge que é jardim.", "Este chão tá mais seco que pão velho. Quem vinga aqui é osso duro." },
+    noble = { "Árida e rubra, esta é a terra de Orgrimmar. Quem a escolheu não buscava conforto.", "{lieu}. O mar está logo a leste, e nem assim esta terra se abranda." },
+    mysterious = { "{lieu}. Debaixo de cada pedra pode haver um ferrão. Melhor sentar com juízo.", "A poeira vermelha gruda em quem passa. É o jeito que a terra tem de marcar quem chega." },
+    jovial = { "{lieu}. Vermelho no chão, nas pedras e, daqui a pouco, na minha roupa também.", "Javalis de um lado, escorpídeos do outro. Que vizinhança animada!" },
+},
+[1412] = {
+    rustre = { "Dá pra andar um bocado sem trombar em ninguém. Capim não reclama.", "{lieu}. Kodo grande daquele jeito não pede licença. Eu que saia da frente." },
+    noble = { "{lieu}. As planícies verdes dos taurens pedem passo sereno.", "De qualquer ponto se avista o Penhasco do Trovão. Um povo que vela do alto." },
+    mysterious = { "As chapadas se erguem do capim como se alguém as tivesse posto ali. Para quem?", "{lieu}. Aqui o horizonte é tão aberto que os segredos precisam andar abaixados." },
+    jovial = { "{lieu}. Aquelas aves pernaltas correm como quem deve dinheiro.", "Tanto verde que dá vontade de rolar ladeira abaixo. Com dignidade, claro." },
+},
+[1413] = {
+    rustre = { "Haja perna: a estrada é comprida e o capim não dá sombra.", "{lieu}. Leão solto, raptor solto. Não é lugar pra tirar soneca." },
+    noble = { "{lieu}. Vasta savana: aqui um oásis vale mais que um tesouro.", "Dizem que a Encruzilhada reúne gente de muitos rumos. Toda imensidão pede um ponto de encontro." },
+    mysterious = { "Os javatuscos se fecham entre espinhos. Alguma coisa eles guardam ali.", "{lieu}. Muita terra e uma só estrada. Fora dela, ninguém pergunta por ninguém." },
+    jovial = { "Girafas! Aquele pescoço sabe das fofocas antes de todo mundo.", "{lieu}. As zevras são cavalos que resolveram se arrumar para a festa." },
+},
+[1416] = {
+    rustre = { "Quem escolhe morar no gelo, perto de ogro, não bate bem.", "{lieu}. Sobrou um monte de parede caída de um reino. Rei nenhum veio varrer." },
+    noble = { "{lieu}. Aqui jaz um reino caído. Caminho com respeito entre as suas ruínas.", "Perto daqui cintila a cúpula violeta de Dalaran, serena sobre tanta desolação." },
+    mysterious = { "A Camarilha anda por estas montanhas. Gente que não assina o que faz.", "{lieu}. Reinos caem, mas os papéis e os rancores costumam sobreviver." },
+    jovial = { "{lieu}. Subir penhasco nevado para apreciar ruína. Meu gosto anda refinado.", "Aquela bolha violeta lá de Dalaran é o maior abajur que já vi!" },
+},
+[1417] = {
+    rustre = { "Segura o chapéu, se tiver um. Essa ventania não brinca.", "{lieu}. Uns pedregulhos em roda. Alguém teve um trabalhão, vai saber pra quê." },
+    noble = { "{lieu}. Stromgarde, dizem, foi orgulhosa. Agora ensina quanto dura o orgulho.", "A Ponte Thandol está partida. Nem as maiores obras se sustentam sem cuidado." },
+    mysterious = { "Os círculos de pedra estão aqui há muito. Contam algo a quem sabe contar pedras.", "{lieu}. Trolls e raptores dividem as colinas. Os antigos donos não opinam." },
+    jovial = { "{lieu}. Se o vento me levar, que pelo menos me largue num canto abrigado.", "Uma ponte quebrada ao meio! Cada lado jura que a culpa foi do outro." },
+},
+[1418] = {
+    rustre = { "Quando sobra osso e falta casa, o recado tá dado.", "{lieu}. Engulo poeira até em pensamento." },
+    noble = { "{lieu}. Cânions rubros e silenciosos, onde quase ninguém ergue morada.", "Uldaman guarda, segundo se conta, memórias anteriores às nossas. Que sejam tratadas com zelo." },
+    mysterious = { "Há filhotes de dragão nestes ermos. Falta saber onde anda quem os pôs.", "{lieu}. A terra aberta em camadas mostra o que foi. Leio de baixo para cima." },
+    jovial = { "{lieu}. Se aquela caveira for o letreiro da estalagem, durmo ao relento.", "Filhote de dragão parece fofo, até a parte do fogo. Admiro de longe!" },
+},
+[1419] = {
+    rustre = { "Buraco no chão já é ruim. Com demônio de brinde, que beleza.", "{lieu}. Se o fim do mundo tiver quintal, é este." },
+    noble = { "{lieu}. Aqui se ergue o Portal Negro, lembrança do que o descuido pode custar.", "A guarnição de Etergarde mantém vigília sobre este ermo. Ofício ingrato e necessário." },
+    mysterious = { "Um portal não se importa com quem o atravessa, nem de que lado vem.", "{lieu}. As crateras parecem letras. Alguém escreveu daqui para o céu, ou do céu para cá." },
+    jovial = { "{lieu}. A quem eu reclamo de tanta cratera? Ao demônio?", "Um portal daquele tamanho, e ninguém pensou em pôr uma porta!" },
+},
+[1420] = {
+    rustre = { "Já vi mata com cara melhor. Essa luz verde é de doente.", "{lieu}. Fazenda caindo aos pedaços. Ninguém vem capinar faz tempo." },
+    noble = { "{lieu}. Estas clareiras sombrias abrigam os Renegados, a quem a morte não bastou.", "A Cruzada Escarlate também reclama este chão. O zelo sem piedade me inquieta." },
+    mysterious = { "Sob este céu esverdeado, nem sempre quem anda está vivo. Convém não perguntar.", "{lieu}. As casas vazias ainda parecem esperar alguém para o jantar." },
+    jovial = { "{lieu}. Morcegos por toda parte! Pelo menos alguém aqui anda bem-disposto.", "Esse verde no ar não combina com ninguém. Nem comigo, que combino com tudo." },
+},
+[1421] = {
+    rustre = { "Pinheiro escuro, névoa e fama de uivo. Nem preciso de mais motivo pra apertar o passo.", "{lieu}. A muralha de Guilnéas tá fechada. Gente que não quer papo." },
+    noble = { "{lieu}. O Espelho de Lordaeron repousa entre os pinhais, alheio ao que se perdeu.", "A Bastilha da Presa Negra domina a sua colina. Poucos falam dela sem baixar a voz." },
+    mysterious = { "Fala-se de worgens nestes pinheirais. Homens ou lobos? A pergunta já é a resposta.", "{lieu}. A névoa não esconde tudo. Só escolhe o que mostrar." },
+    jovial = { "{lieu}. Se algum lobo de duas pernas perguntar, eu sou só um arbusto.", "Muralha enorme e trancada! Que será que Guilnéas está cozinhando lá dentro?" },
+},
+[1422] = {
+    rustre = { "Aqui nem praga de lavoura acha serviço. Tá tudo morto.", "{lieu}. Caldeirão fervendo no meio do campo. Essa sopa eu passo." },
+    noble = { "{lieu}. As ruínas de Andorhal recordam que nenhuma prosperidade está a salvo.", "Os mortos caminham por estas lavouras. Que um dia lhes seja dado repousar." },
+    mysterious = { "A praga tem método: um caldeirão aqui, outro ali. Alguém mexe a colher.", "{lieu}. A névoa cor de ferrugem não passa. Apenas se acostuma a quem chega." },
+    jovial = { "{lieu}. Quem pintou o ar de laranja podia ao menos ter escolhido um tom alegre.", "Terras Pestilentas Ocidentais: o nome já avisa, e mesmo assim cá estou. Que gênio!" },
+},
+[1423] = {
+    rustre = { "Cogumelo maior que telhado não vai pra minha panela nem a pau.", "{lieu}. Esse ar marrom? Nem que me pagassem." },
+    noble = { "{lieu}. Em meio a tanta corrupção, a Capela Esperança da Luz resiste.", "Stratholme arde sem se consumir. Há feridas que a história não consegue fechar." },
+    mysterious = { "As abominações são feitas de muitos. Pergunto-me se algum deles ainda se lembra.", "{lieu}. A terra daqui adoeceu tão fundo que passou a inventar coisas." },
+    jovial = { "{lieu}. Vim pelo ar puro. Fui muitíssimo mal [informado|informada].", "Uma capela firme no meio disso tudo? Teimosia das boas, gostei!" },
+},
+[1424] = {
+    rustre = { "Com pomar desses, o povo ainda arruma tempo pra se estranhar.", "{lieu}. Falam de yeti por aqui. Bicho peludo eu olho de longe." },
+    noble = { "{lieu}. Colinas verdes e pomares, que mereciam vizinhos mais pacíficos.", "Costa Sul e a Serraria Tarren não se perdoam. Entre ambas, a boa terra espera." },
+    mysterious = { "Duas vilas se odeiam à distância de uma caminhada. Alguém lucra com isso.", "{lieu}. Sob o verde manso há contas antigas que ninguém deu por encerradas." },
+    jovial = { "{lieu}. Pomares! Prometo admirar as frutas com as mãos para trás.", "Duas cidades brigadas e eu no meio, sorrindo para os dois lados. Diplomacia!" },
+},
+[1425] = {
+    rustre = { "Êta subida. Morro que não acaba mais.", "{lieu}. Os anões Martelo Feroz montam grifo. Eu fico no chão, valeu." },
+    noble = { "{lieu}. No Ninho da Águia, o clã Martelo Feroz vive onde poucos ousariam.", "Os penhascos se debruçam sobre o mar com uma majestade que impõe silêncio." },
+    mysterious = { "Os trolls da floresta conhecem trilhas que não constam em parte alguma.", "{lieu}. A água que cai sem parar é boa para abafar conversas." },
+    jovial = { "{lieu}. Um urso com cara de coruja! A natureza estava com sono nesse dia.", "Grifos para lá, grifos para cá. Olho para cima e torço para nada cair." },
+},
+[1426] = {
+    rustre = { "Aqui a neve manda e a cerveja consola. Tá certo assim.", "{lieu}. Trogg é feio, burro e brigão. Não quero nem saber." },
+    noble = { "{lieu}. Anões e gnomos fizeram lar entre estes cumes alvos. Tal constância merece respeito.", "Os portões de Altaforja se abrem na própria montanha, obra de mãos que não desistem." },
+    mysterious = { "A neve engole os passos e os ruídos. Os wendigos agradecem.", "{lieu}. Os troggs vieram de baixo. O que mais estará esperando lá?" },
+    jovial = { "{lieu}. Frio de lascar, mas a cerveja daqui, pela fama, esquenta até pensamento.", "Se um wendigo quiser me abraçar, vou alegar compromisso anterior." },
+},
+[1427] = {
+    rustre = { "Já vi forno de padaria mais fresco. Aqui nem o chão presta.", "{lieu}. Os anões Ferro Negro cavam sem parar. Alguma coisa eles querem." },
+    noble = { "{lieu}. A terra foi aqui revolvida sem piedade, e o que resta são cinzas e escória.", "Entre elementais de fogo e escavações, convém lembrar que a cobiça também queima." },
+    mysterious = { "Quem escava tão fundo acaba encontrando quem não queria ser encontrado.", "{lieu}. As aranhas tecem até sobre a rocha quente. Persistência é uma espécie de aviso." },
+    jovial = { "{lieu}. Sentar onde, se até as pedras parecem recém-assadas?", "Aranhas e bichos de fogo no mesmo buraco! Escolha o seu pesadelo." },
+},
+[1428] = {
+    rustre = { "Só doido passeia onde o chão cospe fogo e o dragão é preto.", "{lieu}. A Montanha Rocha Negra tá lá em cima, encarando todo mundo." },
+    noble = { "{lieu}. Orcs e dragões negros andam por um campo que o fogo já reclamou.", "Sob a Montanha Rocha Negra, todo viajante mede a própria pequenez." },
+    mysterious = { "A cinza cobre tudo por igual, vencedores e vencidos.", "{lieu}. A lava corre como quem sabe aonde vai. Invejo-a um pouco." },
+    jovial = { "{lieu}. Se eu sair daqui sem me chamuscar, me dou um presente.", "Dragões negros por perto! Melhor não ficar com cheiro de churrasco." },
+},
+[1429] = {
+    rustre = { "Mata mansa, parreira e estrada boa. Desconfio de tanto sossego.", "{lieu}. Kobold só pensa em vela. Que não venha pedir a minha." },
+    noble = { "{lieu}. Bosques gentis e vinhedos bem cuidados guardam o caminho de Ventobravo.", "A estalagem de Vila d'Ouro é afamada. Um teto acolhedor honra uma estrada." },
+    mysterious = { "Os murlocs falam na beira d'água. Ninguém anota o que dizem, e talvez devesse.", "{lieu}. Lugar tranquilo. As minas, porém, não andam vazias." },
+    jovial = { "{lieu}. Um vinhedo! Vim apoiar a agricultura, gole por gole.", "O tal gargarejo dos murlocs é conversa ou engasgo? Respondo por educação?" },
+},
+[1430] = {
+    rustre = { "Passa reto. Abutre parado em árvore pelada nunca é boa notícia.", "{lieu}. Silêncio demais. Meu resmungo ecoa que é uma beleza." },
+    noble = { "{lieu}. A torre de Karazhan permanece fechada, e não serei eu a bater-lhe à porta.", "Nem folha nem canto de ave nesta garganta morta. A quietude aqui pesa." },
+    mysterious = { "Karazhan não abre. O que me intriga é se isso protege quem está fora ou dentro.", "{lieu}. Os abutres sabem esperar. Não têm pressa porque sabem de algo." },
+    jovial = { "{lieu}. Puxar assunto com abutre? Melhor não, ele já parece calcular meu peso.", "Uma torre trancada! Aposto que alguém perdeu a chave e tem vergonha de contar." },
+},
+[1431] = {
+    rustre = { "Como é que alguém dorme onde a noite não acaba?", "{lieu}. Com tanto cemitério, teia e uivo, só falta cobrarem entrada." },
+    noble = { "{lieu}. Em Vila Sombria mantêm-se os lampiões acesos, humilde e brava resistência.", "Onde a manhã jamais chega, a coragem precisa acender-se sozinha." },
+    mysterious = { "Nesta floresta a noite não vem: mora. E tem inquilinos.", "{lieu}. As sepulturas são muitas. Nem todas quietas, segundo dizem." },
+    jovial = { "{lieu}. Ótimo para quem tem olheiras. Ninguém repara!", "Quem topa um piquenique entre os túmulos? Ninguém? Nem eu!" },
+},
+[1432] = {
+    rustre = { "Tem peixe nesse lago? Então não reclamo de mais nada.", "{lieu}. Tão furando o chão pra tudo que é lado. Os troggs que o digam." },
+    noble = { "{lieu}. A grande represa contém as águas com a paciência da boa engenharia.", "Em Thelsamar os anões guardam lume e mesa entre pinheiros. Há virtude na simplicidade." },
+    mysterious = { "As escavações procuram o passado. Nem sempre ele quer ser achado.", "{lieu}. Um lago quieto atrás de um muro. Toda represa esconde o que submergiu." },
+    jovial = { "{lieu}. Represa imponente! Prometo não mexer em nenhuma alavanca.", "Os troggs apareceram sem convite nas escavações. Gente sem modos existe em todo buraco." },
+},
+[1433] = {
+    rustre = { "Gnoll fazendo arruaça em volta de um lago bonito. Essa gente não merece a vista.", "{lieu}. Ponte comprida. Quem fez sabia o que tava fazendo." },
+    noble = { "{lieu}. Vila Plácida repousa à beira do lago, malgrado o que ronda as colinas.", "Gnolls e orcs pressionam estas encostas. A gente daqui resiste com brio." },
+    mysterious = { "Os gnolls riem nas colinas. Seria bom saber de quê.", "{lieu}. As águas refletem o vermelho dos montes. Nem tudo que é rubro é argila." },
+    jovial = { "{lieu}. Atravessar uma ponte dessas merece até discurso.", "Gnoll e orc nas colinas, e o lago aí, na maior calma. Quero aprender com ele!" },
+},
+[1434] = {
+    rustre = { "Não me peça pra relaxar num mato onde o tigre mora.", "{lieu}. Pirata pra um lado, troll pro outro. Guarda o dinheiro no fundo." },
+    noble = { "{lieu}. A selva recobre ruínas de um poder antigo, sem pressa e sem reverência.", "No extremo sul fica a Angra do Butim, onde, ao que dizem, tudo tem preço." },
+    mysterious = { "Panteras não fazem barulho. Por isso me preocupa o silêncio.", "{lieu}. Sob as raízes há ruínas. A selva sabe o que se fazia nelas." },
+    jovial = { "{lieu}. Com uma umidade dessas, logo brota cogumelo em mim.", "Piratas! Se perguntarem pelo meu tesouro, viro os bolsos do avesso e faço cara de pena." },
+},
+[1435] = {
+    rustre = { "Se é pra atolar, que seja longe da boca dos crocoliscos.", "{lieu}. Tem um templo afundado. Deixa lá, que afundou com motivo." },
+    noble = { "{lieu}. Exilados draeneis fizeram deste lamaçal um refúgio. A necessidade não escolhe morada.", "Dragões verdes velam sobre o templo submerso. Há sonos que não convém perturbar." },
+    mysterious = { "O templo desceu às águas, mas não creio que tenha parado de rezar.", "{lieu}. Neste cinza tudo parece dormir. Dragões verdes entendem de sonhos." },
+    jovial = { "{lieu}. Água por baixo, água pelos lados. Se eu soubesse, vinha de barco!", "Cada passo faz ploft. Estou compondo uma canção inteira assim!" },
+},
+[1436] = {
+    rustre = { "Largaram os sítios e o trigo ficou. Encrenca certa.", "{lieu}. Máquina de ceifar endoidada. Não confio em ferramenta que anda sozinha." },
+    noble = { "{lieu}. Fazendas abandonadas contam a história de gente que merecia melhor sorte.", "O farol permanece junto ao mar. Mesmo a terra ferida guarda quem indique o rumo." },
+    mysterious = { "Os Défias andam de rosto coberto. O descontentamento raramente gosta de se mostrar.", "{lieu}. O trigo cresce onde ninguém o chama. Entre as hastes, há quem escute." },
+    jovial = { "{lieu}. Se um espantalho de metal me cumprimentar, eu devolvo e saio correndo.", "Ladrões Défias à solta! Sorte que minha fortuna cabe num bolso furado." },
+},
+[1437] = {
+    rustre = { "Neste brejo, pisar é dar palpite. Errou o palpite, afundou.", "{lieu}. No Porto de Menethil o chão é firme. Guarda isso." },
+    noble = { "{lieu}. Cascos naufragados jazem no pântano, memória de viagens interrompidas.", "O Porto de Menethil se mantém de pé entre as águas. Honro quem guarda um cais assim." },
+    mysterious = { "Os navios encalhados ainda têm porões. Ninguém inventariou todos.", "{lieu}. Fala-se em anões Ferro Negro neste brejo. Tão longe, o que procuram?" },
+    jovial = { "{lieu}. Quantos dentes moram neste brejo! Melhor não sorrir de volta.", "Tanta lama que já posso me considerar parte da paisagem." },
+},
+[1438] = {
+    rustre = { "Tem país menor que esta árvore. E ela nem faz alarde.", "{lieu}. Coruja piando e aranha graúda. Olha onde pisa e onde encosta." },
+    noble = { "{lieu}. Os elfos noturnos vivem sobre os ramos de uma só árvore. Poucas maravilhas se comparam a essa.", "Bosques violáceos e lampiões serenos cercam Darnassus. Pede-se voz baixa." },
+    mysterious = { "Se isto tudo é uma árvore, onde andarão as raízes, e o que elas bebem?", "{lieu}. As corujas viram a cabeça por inteiro. Nada se passa sem testemunha." },
+    jovial = { "{lieu}. Quem rega isso aqui? Pergunto porque tenho uma samambaia sofrida.", "Luzinhas, galhos e tudo roxo. Alguém decorou com muito capricho!" },
+},
+[1439] = {
+    rustre = { "Encalhou monstro do mar na praia. Imagina o cheiro.", "{lieu}. Com essa névoa, se eu não me perder já tô no lucro." },
+    noble = { "{lieu}. Ruínas antigas contemplam o mar, que devolve destroços sem explicação.", "Em Auberdine os elfos mantêm um porto discreto diante da névoa." },
+    mysterious = { "O mar anda devolvendo criaturas das profundezas. O que as terá expulsado de lá?", "{lieu}. A névoa apaga a linha entre praia e água. E outras linhas." },
+    jovial = { "{lieu}. Uma praia comprida! Sem rede, sem coqueiro e com monstro. Quase perfeita.", "Se eu catar conchinhas e vier um tentáculo junto, devolvo os dois." },
+},
+[1440] = {
+    rustre = { "Que desperdício, mata tão bonita com uma briga tão feia.", "{lieu}. Árvore velha, roxa, enorme. Até eu falo baixo." },
+    noble = { "{lieu}. Sob esta mata antiga, lenhadores e guardiões não chegam a acordo.", "Os lagos quietos refletem copas seculares. Toda pressa aqui soa como ofensa." },
+    mysterious = { "Há sátiros entre os troncos. Prometem muito e cobram depois.", "{lieu}. Árvores tão velhas guardam nomes. O meu ainda não, espero." },
+    jovial = { "{lieu}. Um pelurso me parece um urso com opinião. Não vou discutir.", "Tanto roxo que meu guarda-roupa ficaria com inveja!" },
+},
+[1441] = {
+    rustre = { "Não olha pra baixo. Sério. E se o elevador ranger, finge que não ouviu.", "{lieu}. Gnomo e goblin apostando corrida no sal. Gente sem o que fazer." },
+    noble = { "{lieu}. Os pilares se elevam como colunas de um templo sem teto.", "Centauros e harpias disputam estas alturas. Cumpre andar com prudência." },
+    mysterious = { "As harpias gritam do alto. Lá de cima se vê quem anda só.", "{lieu}. O vento assobia entre as colunas. Às vezes parece soletrar." },
+    jovial = { "{lieu}. Elevador de corda e madeira! Entrego meu destino a um nó.", "Corrida no deserto de sal! Torço pelo que explodir com mais estilo." },
+},
+[1442] = {
+    rustre = { "Goblin derruba pinheiro a rodo e chama de serviço. Serviço porco.", "{lieu}. Um vale torrado e harpia em cima. Já vi convite melhor." },
+    noble = { "{lieu}. O maquinário goblin avança sobre a mata, e o que tomba não se repõe.", "Um vale calcinado entre os cumes. Que ao menos sirva de advertência." },
+    mysterious = { "Mantícoras fazem ninho onde as máquinas ainda não chegaram. Por enquanto.", "{lieu}. Cada toco é uma pergunta. Duvido que os lenhadores saibam responder." },
+    jovial = { "{lieu}. Sobe, desce, desvia de engenhoca. Meus joelhos pediram demissão.", "Os goblins chamam isso de progresso. Os pinheiros têm outra opinião!" },
+},
+[1443] = {
+    rustre = { "Terra cinza e morta. Nem mosca se anima.", "{lieu}. Clã de centauro brigando com clã de centauro. Que se entendam." },
+    noble = { "{lieu}. Os kodos vêm findar aqui. Passo entre as ossadas com reverência.", "Uma estreita faixa de mar consola quem atravessa tamanha aridez." },
+    mysterious = { "Os animais sabem onde morrer. Quem lhes ensinou o caminho?", "{lieu}. Demônios gostam de terra vazia. Há menos quem os contrarie." },
+    jovial = { "{lieu}. Nunca um lugar fez tanta questão de viver à altura do nome.", "Ainda bem que trouxe minha própria alegria, porque aqui está em falta." },
+},
+[1444] = {
+    rustre = { "Pode admirar as cachoeiras. Só não bobeia, que tem ogro.", "{lieu}. Ruína de elfo tomada pelo mato. Ninguém poda nada." },
+    noble = { "{lieu}. A mata chuvosa abraça colunas élficas com vagar de séculos.", "Gládio Cruel: assim chamam o que resta de uma glória élfica hoje mal habitada." },
+    mysterious = { "Fadas travessas riem entre as folhas. Segui-las raramente leva aonde se queria.", "{lieu}. Sob o rumor das quedas d'água, as ruínas ainda murmuram." },
+    jovial = { "{lieu}. Uma fada! Se for aprontar comigo, que pelo menos seja engraçado.", "Ogros em palácio de elfo! Imagina o estado das cortinas." },
+},
+[1445] = {
+    rustre = { "Só entra neste pântano quem precisa. Ou quem é [teimoso|teimosa] feito eu.", "{lieu}. Pro sul tem dragão preto. Tá anotado: não ir pro sul à toa." },
+    noble = { "{lieu}. Além das águas erguem-se as torres de Theramore, firmes sobre o mar.", "Este lamaçal sombrio não perdoa distraídos. Seguirei [atento|atenta]." },
+    mysterious = { "As teias são tantas que o brejo parece costurado. Por quem?", "{lieu}. Ao sul, asas negras. O silêncio em volta delas diz o bastante." },
+    jovial = { "{lieu}. Só faltou um tapete de boas-vindas, para eu atolar com classe.", "As torres de Theramore parecem tão sequinhas daqui. Que inveja!" },
+},
+[1446] = {
+    rustre = { "Calor de rachar. Se tem ruína aí embaixo, tá mais fresca que eu.", "{lieu}. Pirata na costa e escorpídeo na duna. Nenhum lado presta." },
+    noble = { "{lieu}. Sob estas areias dormem ruínas que o calor não conseguiu apagar.", "Em Geringontzan os goblins fazem do deserto um mercado. Engenho não lhes falta." },
+    mysterious = { "A areia cobre e descobre. Quem tiver paciência verá surgir um telhado antigo.", "{lieu}. Os trolls conheciam este deserto antes das feiras. Não esqueceram." },
+    jovial = { "{lieu}. Goblin vende de tudo. Será que vende sombra? Pago bem!", "Tanta areia que vou tirar punhado da orelha até ficar [velhinho|velhinha]!" },
+},
+[1447] = {
+    rustre = { "Quase não mora ninguém por aqui. Já gostei do lugar.", "{lieu}. Naga na praia. Banho de mar tá cancelado." },
+    noble = { "{lieu}. Ruínas élficas coroam falésias tingidas de ouro e cobre.", "Fala-se de um dragão azul nestas solidões. Curiosa solidão a de quem poderia ter qualquer céu." },
+    mysterious = { "Onde quase ninguém vive, as nagas sobem à praia sem pedir licença. Que buscam?", "{lieu}. Há lugares esquecidos de propósito. Este tem todo o jeito." },
+    jovial = { "{lieu}. Que vista! Pena não ter ninguém a quem dizer \"que vista\".", "Folhas cor de fogo por todo lado. A floresta se arrumou toda para plateia nenhuma." },
+},
+[1448] = {
+    rustre = { "Nem por aposta eu bebo dessa água verde.", "{lieu}. Bicho estragado e sátiro de conversa mole. Fica esperto." },
+    noble = { "{lieu}. Uma floresta enferma. Dói ver o que já foi nobre assim corrompido.", "Os pelursos sofrem o mesmo mal que as árvores. Merecem piedade, mais que temor." },
+    mysterious = { "O veneno não caiu do céu. Toda podridão tem um jardineiro.", "{lieu}. As gosmas se movem devagar, como um pensamento ruim." },
+    jovial = { "{lieu}. Se a gosma acenar, devo acenar de volta? Prefiro não descobrir.", "Quem pôs água verde-limão nos rios? Devolvam a original, por favor!" },
+},
+[1449] = {
+    rustre = { "Lagartão do tamanho de casa. Eu corro primeiro e escrevo depois.", "{lieu}. Desci num buraco com selva e vulcão. Caprichei na escolha." },
+    noble = { "{lieu}. No fundo da cratera vive um mundo que o tempo pareceu poupar.", "Cristais e vulcão dividem a selva. A criação mostra aqui a sua força primeira." },
+    mysterious = { "Os cristais zumbem para si mesmos. Alguém os afinou.", "{lieu}. O piche guarda o que engole e não devolve nem o nome." },
+    jovial = { "{lieu}. Dinossauros! Metade de mim pula de alegria, a outra metade treme.", "Um vulcão no meio da selva! Tomara que esteja só de enfeite." },
+},
+[1450] = {
+    rustre = { "Aqui não pode brigar. Vou ter que engolir o mau humor.", "{lieu}. Os druidas cuidam do sossego. Bom pra esticar as pernas." },
+    noble = { "{lieu}. Nesta clareira as armas se calam, e a alma agradece.", "Os druidas velam no Refúgio Noturno. Entre eles, até o pensamento anda mais lento." },
+    mysterious = { "Tanta paz precisa de quem a guarde. Os druidas sabem disso melhor que ninguém.", "{lieu}. O lago está tão liso que parece esperar uma pergunta." },
+    jovial = { "{lieu}. Proibido brigar! Finalmente um regulamento que sei cumprir.", "Tudo tão calmo que meu espirro vai virar acontecimento histórico." },
+},
+[1451] = {
+    rustre = { "Coço o corpo todo só de ouvir falar destas colmeias.", "{lieu}. Muralha de Ahn'Qiraj. Do outro lado? Nem quero saber." },
+    noble = { "{lieu}. A muralha de Ahn'Qiraj separa o mundo de um mal muito antigo.", "Há cultistas entre estas areias. Triste devoção ao fim de tudo." },
+    mysterious = { "As colmeias zumbem em uníssono. Uma só vontade, muitas patas.", "{lieu}. Há quem venha rezar para o que rasteja. E há quem responda." },
+    jovial = { "{lieu}. Trouxe um mata-moscas. Agora vejo que foi otimismo.", "Que insetos enormes! Quem anda dando comida a eles precisa parar já." },
+},
+[1452] = {
+    rustre = { "Neve que não derrete nunca. Quem gosta é tigre de presa comprida.", "{lieu}. Tem fonte quente. Só por isso já perdoo o resto." },
+    noble = { "{lieu}. Sob a neve perpétua, dragões azuis guardam os seus mistérios.", "Visteterna, dizem, é negócio goblin em pleno gelo. Há audácia nisso." },
+    mysterious = { "Os sabres-de-gelo são da cor do chão. Só se veem quando querem.", "{lieu}. O vapor sobe da terra em pleno branco. Algo arde lá embaixo." },
+    jovial = { "{lieu}. Se eu virar estátua de gelo, que me ponham numa pose bonita.", "Neve sem fim! Já tenho material para um exército de bonecos." },
+},
+[2482] = {
+    rustre = { "A montanha sagrada dos elfos. Marca de guerra pra todo canto.", "{lieu}. Ficou tudo fechado muito tempo. Entro sem fazer bagunça." },
+    noble = { "{lieu}. A Árvore do Mundo se ergue sobre as cicatrizes de uma grande guerra.", "Piso um chão sagrado aos elfos noturnos. Que meus passos sejam dignos dele." },
+    mysterious = { "O que se fecha por tanto tempo não se abre sem razão.", "{lieu}. As cicatrizes do monte ainda não fecharam. Escute antes de falar." },
+    jovial = { "{lieu}. Logo eu, num lugar sagrado! Vou me comportar, palavra.", "Uma árvore tão importante que nem ouso pendurar meu casaco nela." },
+},
+[2652] = {
+    rustre = { "Terra de elfo antigo. Quase ninguém sabe nada, e eu muito menos.", "{lieu}. Nome enrolado, lugar pouco falado. Vamos ver." },
+    noble = { "{lieu}. Pouco se conhece desta terra dos elfos de outrora. Entro com recato.", "Os mapas quase se calam sobre esta região. Cabe-me observar com honestidade." },
+    mysterious = { "O que os mapas calam, alguém quis calar. Ou só esqueceu, o que é pior.", "{lieu}. Um nome élfico, antigo, que pouca gente pronuncia. Eu o escrevo." },
+    jovial = { "{lieu}. Ensaiei dizer o nome três vezes e saíram três nomes.", "Lugar pouco conhecido! Posso inventar o que quiser e ninguém desmente. Mas não vou." },
+},
+[2521] = {
+    rustre = { "Ilha alta no meio do mar, lar dos Celonatos. Bom canto pra quem gosta de altura.", "{lieu}. Pra chegar aqui é mar que não acaba. Sossego garantido." },
+    noble = { "{lieu}. Eis o lar insular dos Celonatos, erguido muito acima do mar.", "Uma ilha alta e distante: compreende-se que um povo a queira só para si." },
+    mysterious = { "Quem mora tão alto e tão longe vê chegar qualquer visita.", "{lieu}. Uma ilha guarda bem. O mar em volta faz o resto." },
+    jovial = { "{lieu}. Uma ilha nas alturas! Não me deixem chegar perto da beirada cantando.", "Quanto mar em volta! Quem vier de visita que traga um barco muito bom." },
+},
+[2548] = {
+    rustre = { "Desta terra quase ninguém conta nada. Menos falatório pro meu ouvido.", "{lieu}. Nunca me contaram nada que prestasse daqui. Olho e pronto." },
+    noble = { "{lieu}. Raros são os relatos sobre esta terra. Que o meu, se vier, seja fiel.", "Quase nada se diz destas paragens. O silêncio dos cronistas me desperta o zelo." },
+    mysterious = { "Poucas histórias circulam sobre este canto. As que faltam são as que interessam.", "{lieu}. Um nome sem lendas é uma página à espera de quem a escreva." },
+    jovial = { "{lieu}. Sem fama, sem boatos. Coitadinho, vou ter que espalhar uns elogios.", "Terra de poucos relatos: não espero nada, então qualquer pedra bonita já é lucro!" },
+},
+capital = {
+[1453] = {
+    rustre = { "{lieu}. Pedra branca e canal. Alguém lava isso tudo?" }, noble = { "{lieu}. Ventobravo reergueu-se pedra por pedra. Há lição nessa teimosia." },
+    mysterious = { "Os canais levam os reflexos da catedral. Levarão também o que se cochicha?" }, jovial = { "Parque, praça de comércio, catedral! Vou me perder com muito bom gosto." } },
+[1455] = {
+    rustre = { "Martelo batendo dia e noite. Ninguém dorme, mas sai coisa boa." }, noble = { "{lieu}. Talhada na montanha, a cidade mantém acesa a grande forja. Curvo-me à obra." },
+    mysterious = { "{lieu}. Os salões formam um anel. Quem anda em círculo ouve duas vezes." }, jovial = { "Lava correndo dentro de casa! Os anões têm um jeito ousado de aquecer a sala." } },
+[1457] = {
+    rustre = { "Silêncio, ponte e água parada. Até meu pigarro incomoda." }, noble = { "{lieu}. No templo da lua, a quietude é tal que se ouve a própria consciência." },
+    mysterious = { "{lieu}. As águas quietas guardam o que refletem. E quem se debruça nelas." }, jovial = { "Cidade tão serena que, se tropeço, peço desculpa aos arbustos." } },
+[1454] = {
+    rustre = { "{lieu}. Tambor, couro e fumaça. Cidade sem frescura." }, noble = { "Os vales rubros de Orgrimmar ressoam como um peito que não se rende." },
+    mysterious = { "Entre espinhos e tambores, os recados passam sem que se ouça uma sílaba." }, jovial = { "{lieu}. Uma arena na cidade! Vou torcer, de preferência bem [sentadinho|sentadinha]." } },
+[1456] = {
+    rustre = { "Ponte de corda lá nas alturas. Quem desenhou não tinha medo de nada." }, noble = { "{lieu}. No alto das chapadas, os totens velam com a calma do povo tauren." },
+    mysterious = { "{lieu}. Tão perto do céu, há quem escute os ancestrais. Ou finja." }, jovial = { "Elevador, ponte bamba e precipício. Minha coragem ficou lá embaixo!" } },
+[1458] = {
+    rustre = { "{lieu}. Lodo verde no canal. Não é lugar de molhar a mão." }, noble = { "Sob as ruínas de Lordaeron, os Renegados ergueram um lar. Não lhes nego a tenacidade." },
+    mysterious = { "Os boticários trabalham sem descanso. Melhor não provar nada que ofereçam." }, jovial = { "{lieu}. Guardas costurados! Elogio o alinhavo, ou é falta de educação?" } },
+},
+home = {
+[1453] = {
+    rustre = { "{lieu}. Cidade de gente como eu. Aqui eu sei pechinchar." }, noble = { "Meu povo reconstruiu estes muros brancos. Ao vê-los, endireito os ombros." },
+    mysterious = { "{lieu}. Sob a catedral e nas vielas, a minha gente fala de dois modos." }, jovial = { "Canal, pão fresco e fofoca de vizinho: coisa da minha gente, e eu adoro!" } },
+[1455] = {
+    rustre = { "{lieu}. Barulho de martelo e gente do meu tamanho. Perfeito." }, noble = { "A grande forja não se apaga. Que eu saiba merecer o calor deste lar." },
+    mysterious = { "{lieu}. Os meus escavam, constroem, calculam. Nem tudo fica à vista." }, jovial = { "Aqui todo balcão fica na altura certa. Isso, sim, é civilização!" } },
+[1457] = {
+    rustre = { "Meu povo, minhas árvores. Sem gritaria, do jeito certo." }, noble = { "{lieu}. Sob as árvores do meu povo, a lua parece conhecer-me o nome." },
+    mysterious = { "Os meus falam pouco junto às águas. O resto eu entendo pelas pausas." }, jovial = { "{lieu}. Minha gente, tão serena! E eu aqui, [cheio|cheia] de histórias compridas." } },
+[1454] = {
+    rustre = { "{lieu}. Cheiro de couro, tambor, gente minha. Tá bom demais." }, noble = { "Esta é a cidade do meu povo e dos que com ele marcham. Honrá-la é dever." },
+    mysterious = { "{lieu}. Os meus conhecem o valor de um olhar. Poupa muita palavra." }, jovial = { "Na minha cidade até o encontrão no vale vem com carinho. Quase sempre!" } },
+[1456] = {
+    rustre = { "Totem, chapada e gente grande de fala mansa. Meu povo." }, noble = { "{lieu}. Aqui o meu povo vive junto ao céu, sem perder o chão de vista." },
+    mysterious = { "{lieu}. Os totens dos meus têm rostos. Alguns parecem conhecer o meu." }, jovial = { "Minha gente mora no alto e nunca reclama da subida. Mas também, tem elevador!" } },
+[1458] = {
+    rustre = { "{lieu}. Úmido, verde e cheio dos meus. Ninguém estranha a minha cara." }, noble = { "Entre os Renegados não preciso justificar que ainda caminho. Isso é muito." },
+    mysterious = { "{lieu}. Os meus sabem o que se cala depois do fim." }, jovial = { "Minha gente! Onde mais iam elogiar o meu tom pálido e perguntar a receita?" } },
+},
+enemy = {
+[1453] = {
+    rustre = { "{lieu}. Muro branco bonito, gente que não vai com a minha cara." }, noble = { "A catedral de Ventobravo é bela. A honra manda admiti-lo, mesmo aqui." },
+    mysterious = { "Os canais deles refletem tudo. Ando longe da beirada." }, jovial = { "{lieu}. Se perguntarem, sou uma estátua nova. Muito nova e muito nervosa." } },
+[1455] = {
+    rustre = { "{lieu}. Toca de anão. Quente, barulhenta e nada minha." }, noble = { "Altaforja é obra admirável de um povo adversário. Não diminuirei o mérito." },
+    mysterious = { "{lieu}. Com tanto martelo, ninguém ouve o que [um estranho|uma estranha] anota." }, jovial = { "Entrei na montanha alheia. Acho que me fingir de barril não vai colar!" } },
+[1457] = {
+    rustre = { "Cidade calada de elfo. Aqui até o passo denuncia." }, noble = { "{lieu}. Também os adversários têm templos. Pisarei neste com o respeito devido." },
+    mysterious = { "{lieu}. Silêncio de elfo não é distração. É atenção." }, jovial = { "Sem fazer um pio na cidade deles. Nunca fui tão [discreto|discreta] na vida!" } },
+[1454] = {
+    rustre = { "{lieu}. Estaca pontuda pra todo lado. Isso não é boas-vindas." }, noble = { "Os tambores de Orgrimmar falam de um povo altivo. Ouço-os com cautela." },
+    mysterious = { "A fumaça dos vales deles encobre muita coisa. Inclusive quem passa." }, jovial = { "{lieu}. Sorrio para todos os lados. Ninguém sorri de volta, que povo sério!" } },
+[1456] = {
+    rustre = { "{lieu}. Cidade deles, e bem no alto. Saída ruim, essa." }, noble = { "Os totens dos taurens velam sobre mim sem me conhecer. Não os ofenderei." },
+    mysterious = { "{lieu}. De tão alto, eles veem longe. Nem sempre veem perto." }, jovial = { "Visita não convidada em cidade pendurada! Seguro na corda e no bom humor." } },
+[1458] = {
+    rustre = { "{lieu}. Esgoto verde dos outros. E eu achando que já tinha visto tudo." }, noble = { "Desço à capital dos Renegados. O que era Lordaeron pede, ainda, um silêncio." },
+    mysterious = { "{lieu}. Os boticários deles olham para mim como para um ingrediente." }, jovial = { "Vim parar numa cidade debaixo da cidade. Até o lodo aqui tem má vontade comigo!" } },
+},
+}
+
+FRP.addLanguage("pt", { places = places })

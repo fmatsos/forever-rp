@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { here } from "./addon.mjs";
 
 const addon = here + "../ForeverRP/";
-const FILES = ["Interface.lua", "Legend.lua", "Journal.lua", "Pieces.lua", "EmoteTexts.lua"];
+const FILES = ["Interface.lua", "Legend.lua", "Deeds.lua", "Journal.lua", "Places.lua", "Pieces.lua", "EmoteTexts.lua"];
 const SHARED = { esMX: ["EmoteTexts.lua"] }; // the rest comes from esES
 // Not read by the player: the technical log, and the names of the game's own things.
 const TECHNICAL = /FRP\.log(Error)?\(/;

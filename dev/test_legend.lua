@@ -138,6 +138,17 @@ for _, e in ipairs(FRP.legend.all) do if not e.fact.edition then old[e.fact.id] 
 fresh({ legendSince = time() - 1000, facts = old, identity = { status = "rp" } })
 FRP.refresh()
 assert(ForeverRPCharDB.facts.vagash.since == false and #deeds == 0, table.concat(deeds, " "))
+-- Nor do those of a later edition: they were not looked for before.
+completedQuests = { 176, 4921, 314 }
+fresh({ identity = { status = "rp" } })
+FRP.refresh()
+for id in pairs(ForeverRPCharDB.facts) do if id:find("^[snkz]_") then ForeverRPCharDB.facts[id] = nil end end
+for source in pairs(ForeverRPCharDB.lookedFor) do ForeverRPCharDB.lookedFor[source] = 2 end
+FRP.refresh()
+assert(ForeverRPCharDB.facts.s_hogger.since == false and ForeverRPCharDB.facts.k_mankrik.since == false and #deeds == 0, table.concat(deeds, " "))
+completedQuests, deeds = QUESTS, {}
+fresh({ legendSince = time() - 1000, facts = old, identity = { status = "rp" } })
+FRP.refresh()
 -- One done since is dated, once.
 completedQuests = { 256 }
 for _, id in ipairs(QUESTS) do completedQuests[#completedQuests + 1] = id end

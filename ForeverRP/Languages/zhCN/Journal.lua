@@ -779,4 +779,22 @@ trade = {
 },
 }
 
-FRP.addLanguage("zh", { drafts = drafts })
+---------------------------------------------------------------- Allusions: a deed slipped into what one says
+
+-- By tone, for the greetings and reunions, then for the toasts.
+local allusions = {
+greet = {
+    rustre = { "{Affaire}，听说过没？我可熟得很。", "改天得跟你唠唠这个：{affaire}。", "我这脑子不好使，偏偏忘不掉这个：{affaire}。", "来得正好，我正琢磨一样呢：{affaire}。", "{Affaire}？别问。要问也行，先请我喝一杯。", "有些念头跟鞋底的泥似的，甩都甩不掉：{affaire}。", "想知道我是哪路货色？就看这个：{affaire}。", "跟你我就不绕弯子了：{affaire}。", "我要是走神了，别见怪，脑子里转的是这个：{affaire}。", "听说有人在背后嚼我舌头？要嚼就嚼这个：{affaire}。", "别光问我从哪儿来。{Affaire}，这才叫故事。", "你猜我刚才想起啥了？{Affaire}。" },
+    noble = { "不知我可曾向您提起过？{Affaire}。", "近来我时时念起的，是这个：{affaire}。", "请恕我失礼，忽然忆起一段往事：{affaire}。", "若您得闲，我愿细细讲与您听：{affaire}。", "常有人央我讲的，正是：{affaire}。", "{Affaire}。近来萦绕于我心头的，便是这几个字。", "您启程之前，容我吐露一句：{affaire}。", "平生有一页，我从不讳言。{Affaire}。", "倘若有人向您谈起我，多半绕不开这个：{affaire}。", "您像是肯静心听人说话的人。既如此：{affaire}。", "路走得越远，心头越是清晰：{affaire}。", "说来话长，只先告诉您个题目：{affaire}。" },
+    mysterious = { "{Affaire}。你听到的说法，未必是真的。", "总有人向我打听这个：{affaire}。我向来答非所问。", "最近可听到什么风声？比方说……{affaire}？", "你正想问吧？{Affaire}。别问。", "{Affaire}。故事里有没有我的名字，你自己琢磨。", "总有个影子跟着我，在耳边念叨：{affaire}。", "有些话只能压低了嗓子说。{Affaire}。", "你什么也没问。可这句话，你不妨记住：{affaire}。", "一闭上眼，眼前浮现的总是：{affaire}。", "{Affaire}……不。就当我什么都没说。", "我闭口不谈的事很多。给你一点线索：{affaire}。", "夜夜翻牌，牌面指向的从没变过：{affaire}。" },
+    jovial = { "我非跟你讲讲不可！{Affaire}！说来可长啦！", "想听故事吗？我这儿现成的：{affaire}！", "{Affaire}，听着耳熟吗？我一提就来劲！", "{Affaire}！光是念上一遍，我就打开话匣子啦！", "这故事我可不是见人就讲的：{affaire}！", "{Affaire}！好啦，说出口了，想听下文了吧！", "哎呀，你来得太巧了，我正想再念叨念叨：{affaire}！", "坐也行，站也行，先听我这一句：{affaire}！", "要是见我一个人嘀嘀咕咕，准是在念叨：{affaire}！", "客套话先放一边！{Affaire}！不说出来我憋得慌！", "我奶奶要在，准不肯信。{Affaire}！你信不信？", "{Affaire}！快问我细节呀，别客气！" },
+},
+toast = {
+    rustre = { "这口酒，敬一桩旧事：{affaire}。", "{Affaire}。一想起这个，嗓子就发干。", "先干了，我再跟你掰扯：{affaire}。", "把杯子举起来，耳朵支起来：{affaire}。", "{Affaire}。说完了。干！", "碰杯总得有个由头吧？有了：{affaire}。", "不敬你，也不敬我，就敬这个：{affaire}。", "跟我碰一个，顺便记住喽：{affaire}。", "酒满上，话也到嘴边了。{Affaire}。走一个。", "这一杯有讲究。{Affaire}。懂了就喝。" },
+    noble = { "这一杯，为一段记忆：{affaire}。", "{Affaire}。愿记得的人，杯中常满。", "请容我举杯，敬翻过去的一页：{affaire}。", "不必庆贺，只须一饮。{Affaire}。", "借您一杯酒的工夫，容我提一提：{affaire}。", "{Affaire}。只要我还举得起杯，便会有人听见这几个字。", "酒未沾唇，我先默念一声：{affaire}。", "我甚少祝酒，今日破例：{affaire}。", "请斟满吧。{Affaire}。余事皆可稍候。", "开场的话由您说，压轴的往事归我：{affaire}。" },
+    mysterious = { "{Affaire}。喝吧，此后不必再提。", "敬那些从不对人讲的。{Affaire}，便在其中。", "一口敬遗忘。{Affaire}。不，还没忘掉。再来一口。", "这杯酒有个来历。{Affaire}。给你的只有酒。", "往杯底瞧，映出来的总是：{affaire}。", "轻些碰杯，别叫隔墙的耳朵听去。{Affaire}。", "{Affaire}。这就是我的祝词。别问含义。", "拿一个秘密换你一口酒。我的是：{affaire}。", "敬月亮，敬暗影，敬你或许早已知道的：{affaire}。", "你先喝。喝完我只说一遍：{affaire}。" },
+    jovial = { "敬我那些老故事！打头的就是：{affaire}！", "我这杯子举起来，为的是：{affaire}！", "快满上，这话可长着呢：{affaire}！", "{Affaire}！这都不值一杯，还有什么值！", "慢着，先别喝！{Affaire}！好，现在喝！", "碰杯碰杯！{Affaire}！再来，碰响点！", "本想忍到第三杯再说，忍不住啦：{affaire}！", "正经祝个酒，胳膊抬高，嗓门放开：{affaire}！", "{Affaire}！再添一轮，我连比带划讲给你听！", "原想唱上一曲，还是改说这个吧：{affaire}！" },
+},
+}
+
+FRP.addLanguage("zh", { drafts = drafts, allusions = allusions })

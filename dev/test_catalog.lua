@@ -4,8 +4,7 @@ local FORBIDDEN = {
     fr = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation", "points", "victoire honorable", "victoires honorables" },
     en = { "level", "exalted", "revered", "quest", "dungeon", "reputation", "points", "honorable kill" },
 }
--- The second edition is French only until the other packs have its texts (Deeds.lua).
-local LANGS = { { "fr", "en" }, { "fr" } }
+local LANGS = { { "fr", "en" }, { "fr", "en" }, { "fr", "en" } } -- by edition
 local function check(text, where, edition)
     for _, lang in ipairs(LANGS[edition or 1]) do
         local variants = type(text[lang]) == "table" and text[lang] or { text[lang] }
@@ -42,7 +41,7 @@ FRP.lang = "fr"
 assert(FRP.render("{Il|Elle} a croisé le fer avec {enemy}.", 3, "Horde") == "Elle a croisé le fer avec l'Alliance.")
 local count = 0
 for _ in pairs(ids) do count = count + 1 end
-assert(count > 300, count)
+assert(count > 550, count)
 
 -- Every emote the client can aim at you has a kind of reply; every kind is listed, its replies labelled.
 for _, row in ipairs(FRP.EMOTE_AT_ME) do assert(FRP.EMOTE_KIND[row[2]], "no kind for " .. row[2]) end

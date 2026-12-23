@@ -102,15 +102,41 @@ do
         assert(#drafts.trade[skill] >= 3, "trade " .. skill)
         for _, source in ipairs(drafts.trade[skill]) do checkDraft(source, "trade " .. skill) end
     end
+    -- Those of a place: two a tone for a region, one for a capital, {lieu} or not.
+    local places = FRP.PLACES[LANG]
+    local function checkPlace(texts, least, where)
+        for _, tone in ipairs(FRP.TONES) do
+            assert(texts and texts[tone] and #texts[tone] >= least, "place " .. where .. " " .. tone)
+            for _, source in ipairs(texts[tone]) do checkDraft(source, "place " .. where, source:find("{", 1, true) and "lieu" or nil) end
+        end
+    end
+    local regions = 0
+    for map, texts in pairs(places) do
+        if type(map) == "number" then
+            regions = regions + 1
+            assert(not FRP.CAPITALS[map], map)
+            checkPlace(texts, 2, map)
+        end
+    end
+    assert(regions == 44, regions .. " regions")
+    for _, kind in ipairs({ "capital", "home", "enemy" }) do for map in pairs(FRP.CAPITALS) do checkPlace(places[kind][map], 1, kind .. " " .. map) end end
     for kind, lists in pairs(FRP.ALLUSIONS[LANG] or {}) do
         for tone, list in pairs(lists) do
             assert(#list > 0, kind .. " " .. tone)
             for _, source in ipairs(list) do checkDraft(source, "allusion " .. kind .. " " .. tone, "affaire", true) end
         end
     end
+    -- A deed that can be told has a name in the journal: a noun phrase, whatever the language.
+    assert(#FRP.untold == 0, #FRP.untold .. " facts untold, " .. (FRP.untold[1] and FRP.untold[1].id or ""))
     local matters = 0
-    for _, fact in ipairs(FRP.CATALOG) do if fact.matter then matters = matters + 1 end end
-    assert(matters >= 2, "no deed has a matter") -- else the drafts of the deeds are never told
+    for _, fact in ipairs(FRP.CATALOG) do
+        if fact.matter then
+            matters = matters + 1
+            assert(not fact.matter:find("[{}%[%]|%.!%?]") and not fact.matter:find("。", 1, true), fact.id .. ": " .. fact.matter)
+            for _, word in ipairs(FORBIDDEN) do assert(not FRP.lower(fact.matter):find(word, 1, true), fact.id .. ": " .. word) end
+        end
+    end
+    assert(matters > 400, matters .. " deeds have a name")
 end
 
 -- Every piece: known flags, a manner that belongs to the character, no markup left in the four gender pairs.
