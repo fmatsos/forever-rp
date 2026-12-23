@@ -372,7 +372,7 @@ Autre constat : le GUID d'un joueur croisé porte un autre numéro de royaume qu
 
 1. Whisper addon vers **un autre joueur** qui a l'addon (`/frp ping`), dont un joueur d'un autre royaume interne.
 2. Identité d'une cible pendant un **vrai combat** en monde ouvert.
-3. **Emotes d'autres joueurs** : format reçu, et comment reconnaître quelle emote a été faite.
+3. **Emotes d'autres joueurs** : vérifié le 23/12/2026. « Prénom Nom vous remercie. », reconnues par le texte du client ; la bulle de réponse s'est ouverte et `PerformEmote` a visé le bon joueur.
 4. Ce que bloque réellement `AreOutgoingAddonChatMessagesRestricted()`, qui vaut vrai sans empêcher le `/e` au clic.
 5. Comportement réel en donjon, si l'occasion se présente : la simulation force les restrictions une par une, alors qu'un donjon les combine.
 
@@ -426,7 +426,7 @@ Paladin nain de niveau 16, Loch Modan. `/frp probe` et une demi-heure de jeu, sa
 |---|---|
 | Équipement porté | Lisible : objet, matière (tissu, mailles…) et type d'arme de chaque emplacement. |
 | Heaume et cape affichés | `ShowingHelm()` et `ShowingCloak()` répondent faux tous les deux, alors que la cape portée se voit à l'écran : réponse fausse, l'addon s'en tient à ce qui est porté. |
-| Météo | `WEATHER_CHANGED` se déclenche, type et intensité lisibles. Seul un retour au temps clair a été vu ; pluie et neige restent à observer. |
+| Météo | `WEATHER_CHANGED` se déclenche, type et intensité lisibles. Neige relevée à Dun Morogh et à Loch Modan (type 2) ; pluie et sable restent à observer. |
 | Lieux découverts avant l'addon | Lisibles par zone (Dun Morogh 18 morceaux de carte, Loch Modan 11). Quatre zones donnent 1, dont Reflet-de-Lune, sans doute jamais visitée : un seul morceau ne prouve rien. Les capitales donnent toujours 0. |
 | Boss vaincus avant l'addon | **Oui** : une statistique par donjon, celle de son dernier boss (VanCleef 63570, Arugal 1092, Archaedas 6142, Drakkisath 1096, Onyxia 1098…), et les nouveaux donjons de Forever. `--` tant qu'il n'est pas vaincu. |
 | Autres statistiques | 197 en tout : morts, quêtes, trajets aériens, coups fatals, duels, poissons pêchés, métiers, champs de bataille… |
