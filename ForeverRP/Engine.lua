@@ -49,12 +49,13 @@ end
 local function each(c, fn) -- every simple condition in a condition
     for _, one in ipairs(c.any or { c }) do fn(one, sourceOf(one)) end
 end
+local function first(c) return c.any and c.any[1] or c end -- the one that gives its subject and its kind
 
 -- Facts of the same subject (one faction, one craft, the war...): only the highest tier holds. A fact may name its
 -- subject; hidden facts are saved under it.
 local function group(fact)
     if fact.subject then return fact.subject end
-    local c = fact.cond.any and fact.cond.any[1] or fact.cond
+    local c = first(fact.cond)
     if c.faction then return "f" .. c.faction end
     if c.skill then return "s" .. c.skill end
     if c.honorKills then return "hk" end
@@ -69,7 +70,7 @@ local EDITION = 1 -- the latest edition loaded: not every language has the same
 for index, fact in ipairs(FRP.CATALOG) do
     fact.index, fact.group = index, group(fact)
     EDITION = math.max(EDITION, fact.edition or 1)
-    fact.kind = fact.kind or KINDS[sourceOf(fact.cond.any and fact.cond.any[1] or fact.cond)]
+    fact.kind = fact.kind or KINDS[sourceOf(first(fact.cond))]
     each(fact.cond, function(c, source) if wanted[source] then wanted[source][c[source]] = true end end)
 end
 
@@ -117,11 +118,16 @@ local function skillLine(id)
     if info and info.rank and info.rank > 0 then return info.rank, info.name end
 end
 
+function FRP.currentMap()
+    local id = C_Map.GetBestMapForUnit("player")
+    return not FRP.isSecret(id) and id or nil
+end
+
 -- Zones walked through: pieces of their map uncovered. One piece proves nothing: some zones show it to everyone.
 local WALKED = 3
 FRP.CAPITALS = { [1453] = "Alliance", [1455] = "Alliance", [1457] = "Alliance", [1454] = "Horde", [1456] = "Horde", [1458] = "Horde" } -- their maps are never covered
 local zones -- map id -> true, read again when a map changes, and as long as there is none: they come after the login
-local function walkedZones()
+function FRP.walkedZones()
     if zones and next(zones) then return zones end
     zones = {}
     for _, map in ipairs(C_Map.GetMapChildrenInfo(C_Map.GetFallbackWorldMapID(), Enum.UIMapType.Zone, true) or {}) do
@@ -130,7 +136,6 @@ local function walkedZones()
     end
     return zones
 end
-FRP.walkedZones = walkedZones
 FRP.on("MAP_EXPLORATION_UPDATED", function() zones = nil end)
 
 local function statistic(id) -- "--" until it happens
@@ -142,7 +147,7 @@ local QUESTS_DONE = 98 -- the statistic that tells whether the statistics have a
 local missingLogged
 function FRP.snapshot()
     local s = {
-        factions = {}, skills = {}, quests = {}, stats = {}, zones = walkedZones(), cities = FRP.charTable("cities"), zoneCount = 0,
+        factions = {}, skills = {}, quests = {}, stats = {}, zones = FRP.walkedZones(), cities = FRP.charTable("cities"), zoneCount = 0,
         level = UnitLevel("player"), sex = UnitSex("player"), race = select(2, UnitRace("player")),
         faction = UnitFactionGroup("player"), guid = UnitGUID("player"),
         honorKills = GetPVPLifetimeStats() or 0, dishonorable = ForeverRPCharDB.dishonorable or 0,
@@ -164,7 +169,8 @@ function FRP.snapshot()
     s.complete = capital and C_SkillInfo.GetNumSkillLines() > 0 and (#quests > 0 or (s.level or 1) <= 2)
     -- The statistics and the maps come on their own: what they prove waits for them.
     local beginner = (s.level or 1) <= 5
-    s.answered = { stat = beginner or statistic(QUESTS_DONE) > 0, map = beginner or s.zoneCount > 0, zones = beginner or s.zoneCount > 0 }
+    local maps = beginner or s.zoneCount > 0
+    s.answered = { stat = beginner or statistic(QUESTS_DONE) > 0, map = maps, zones = maps }
     if not missingLogged then -- factions never met, or unknown to this client: told once, to check the ids
         missingLogged = true
         table.sort(missing)
@@ -278,7 +284,27 @@ local function choose(tellable)
     return told
 end
 
-function FRP.compose(s)
+-- What is told of the character, when the evidence is enough: "He is said to be...".
+local function character(legend, s)
+    local function cell(v) if v >= 0.3 then return 1 elseif v <= -0.3 then return -1 end return 0 end
+    local adjective = FRP.CHARACTER[cell(legend.good)][cell(legend.law)]
+    if not adjective or legend.confidence < SHOW_CONFIDENCE then return nil end
+    local strong = legend.confidence >= STRONG_CONFIDENCE and math.max(math.abs(legend.good), math.abs(legend.law)) >= 0.6
+    local frame = FRP.tr(FRP.CHARACTER_FRAME)[strong and 2 or 1]
+    return FRP.render(frame:format(FRP.tr(adjective)), s.sex, s.faction)
+end
+
+-- The words for a fact: always the same for this character, those of an old story after a while.
+local function wording(fact, since, s)
+    local text = FRP.pick(FRP.tr(fact), (s.guid or "") .. fact.id)
+    if since and time() - since > OLD then
+        if fact.past then text = FRP.tr(fact.past)
+        elseif fact.kind == "deed" and FRP.grammar().longAgo then text = FRP.grammar().longAgo(text) end
+    end
+    return FRP.render(text, s.sex, s.faction)
+end
+
+local function compose(s)
     local history, hidden = FRP.charTable("facts"), FRP.charTable("hidden")
     local active = activeFacts(s)
     local done = s.complete and recordHistory(history, active, s) or {}
@@ -294,14 +320,9 @@ function FRP.compose(s)
         good, law = good + (axes.good or 0), law + (axes.law or 0)
         legend.confidence = legend.confidence + math.abs(axes.good or 0) + math.abs(axes.law or 0)
         local since = history[id] and history[id].since or false
-        local text = FRP.pick(FRP.tr(fact), (s.guid or "") .. id)
-        if since and time() - since > OLD then
-            if fact.past then text = FRP.tr(fact.past)
-            elseif fact.kind == "deed" and FRP.grammar().longAgo then text = FRP.grammar().longAgo(text) end
-        end
         legend.all[#legend.all + 1] = {
             fact = fact, notoriety = notoriety, capped = notoriety > cap, hidden = hidden[fact.group] == true,
-            since = since, order = hash((s.guid or "") .. id) % 997, text = FRP.render(text, s.sex, s.faction),
+            since = since, order = hash((s.guid or "") .. id) % 997, text = wording(fact, since, s),
             epithet = fact.epithet and FRP.render(FRP.tr(fact.epithet), s.sex, s.faction),
         }
     end
@@ -322,13 +343,7 @@ function FRP.compose(s)
 
     -- Character: hidden facts still count, the player chooses what is told, not what was done.
     legend.good, legend.law = tanh(good / K), tanh(law / K)
-    local function cell(v) if v >= 0.3 then return 1 elseif v <= -0.3 then return -1 end return 0 end
-    local adjective = FRP.CHARACTER[cell(legend.good)][cell(legend.law)]
-    if adjective and legend.confidence >= SHOW_CONFIDENCE then
-        local strong = legend.confidence >= STRONG_CONFIDENCE and math.max(math.abs(legend.good), math.abs(legend.law)) >= 0.6
-        local frame = FRP.tr(FRP.CHARACTER_FRAME)[strong and 2 or 1]
-        legend.character = FRP.render(frame:format(FRP.tr(adjective)), s.sex, s.faction)
-    end
+    legend.character = character(legend, s)
     if #legend.shown == 0 and not legend.epithet then legend.unknown = FRP.tr(FRP.UNKNOWN_FACE) end
     return legend
 end
@@ -367,10 +382,10 @@ end
 ---------------------------------------------------------------- Refresh
 
 local function recompose()
-    FRP.legend = FRP.compose(FRP.lastSnapshot)
-    if FRP.onLegend then FRP.onLegend() end
-    for _, fact in ipairs(FRP.legend.done) do if FRP.onDeed then FRP.onDeed(fact) end end -- in the tone of that legend
-    if FRP.prologue then FRP.prologue() end
+    FRP.legend = compose(FRP.lastSnapshot)
+    FRP.onLegend()
+    for _, fact in ipairs(FRP.legend.done) do FRP.onDeed(fact) end -- in the tone of that legend
+    FRP.prologue()
 end
 
 local retries, afterCombat = 0, false
@@ -416,10 +431,6 @@ FRP.on("PLAYER_PVP_KILLS_CHANGED", function()
     sessionKills = kills
 end)
 -- A capital entered: kept, the maps do not tell.
-function FRP.currentMap()
-    local id = C_Map.GetBestMapForUnit("player")
-    return not FRP.isSecret(id) and id or nil
-end
 FRP.on("ZONE_CHANGED_NEW_AREA", function()
     local map = FRP.currentMap()
     if map and FRP.CAPITALS[map] and not UnitOnTaxi("player") and not FRP.charTable("cities")[map] then

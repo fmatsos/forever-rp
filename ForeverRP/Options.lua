@@ -13,7 +13,7 @@ function FRP.setting(key)
 end
 
 local function refresh()
-    if FRP.onLegend then FRP.onLegend() end
+    FRP.onLegend()
     FRP.updatePanel("target")
 end
 

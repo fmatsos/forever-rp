@@ -109,7 +109,7 @@ SlashCmdList.FOREVERRP = function(message)
     command = command:lower()
     local fn = FRP.commands[command]
     if fn then return fn(rest) end
-    if command == "" and FRP.toggleSheet then return FRP.toggleSheet() end
+    if command == "" then return FRP.toggleSheet() end
     FRP.print("%s", L.HELP)
 end
 
@@ -121,5 +121,5 @@ FRP.on("ADDON_LOADED", function(_, name)
         ForeverRPDB[key] = ForeverRPDB[key] or {}
     end
     FRP.log("loaded %s", FRP.version)
-    if FRP.onLoaded then FRP.onLoaded() end
+    FRP.onLoaded()
 end)
