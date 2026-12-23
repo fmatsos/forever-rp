@@ -42,7 +42,7 @@ local function moved(left, bottom, why)
     fire("PLAYER_TARGET_CHANGED")
     if type(left) == "table" then left = left[1] - bar.width / 2 end
     local x, y = at()
-    assert(bar:IsShown() and math.abs(x - left) < 1 and math.abs(y - bottom) < 1, ("%s: %d %d"):format(why, x, y))
+    assert(bar:IsShown() and math.abs(x - left) < 1 and math.abs(y - bottom) < 1, ("%s: %.1f %.1f"):format(why, x, y))
 end
 moved(middle(750), 101, "on the second bar")
 StanceBar.rect = { 510, 98, 200, 30 }
