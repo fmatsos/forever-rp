@@ -4,8 +4,10 @@ local FORBIDDEN = {
     fr = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation", "points", "victoire honorable", "victoires honorables" },
     en = { "level", "exalted", "revered", "quest", "dungeon", "reputation", "points", "honorable kill" },
 }
-local function check(text, where)
-    for _, lang in ipairs({ "fr", "en" }) do
+-- The second edition is French only until its texts are settled (Deeds.lua).
+local LANGS = { { "fr", "en" }, { "fr" } }
+local function check(text, where, edition)
+    for _, lang in ipairs(LANGS[edition or 1]) do
         local variants = type(text[lang]) == "table" and text[lang] or { text[lang] }
         assert(#variants >= 1, where .. " has no " .. lang)
         for _, source in ipairs(variants) do
@@ -25,9 +27,11 @@ local ids = {}
 for _, fact in ipairs(FRP.CATALOG) do
     assert(not ids[fact.id], "duplicate " .. fact.id)
     ids[fact.id] = true
-    check(fact, fact.id)
-    if fact.epithet then check(fact.epithet, fact.id .. " epithet") end
-    if fact.past then check(fact.past, fact.id .. " past") end
+    check(fact, fact.id, fact.edition)
+    if fact.epithet then check(fact.epithet, fact.id .. " epithet", fact.edition) end
+    if fact.past then check(fact.past, fact.id .. " past", fact.edition) end
+    assert(fact.kind and fact.group, fact.id)
+    if fact.matter then assert(not fact.matter:find("[{}|%.!%?]"), fact.matter) end
     assert(fact.notoriety >= 1 and fact.notoriety <= 4, fact.id)
 end
 for g, row in pairs(FRP.CHARACTER) do
@@ -38,7 +42,7 @@ FRP.lang = "fr"
 assert(FRP.render("{Il|Elle} a croisé le fer avec {enemy}.", 3, "Horde") == "Elle a croisé le fer avec l'Alliance.")
 local count = 0
 for _ in pairs(ids) do count = count + 1 end
-assert(count > 60, count)
+assert(count > 300, count)
 
 -- Every emote the client can aim at you has a kind of reply; every kind is listed, its replies labelled.
 for _, row in ipairs(FRP.EMOTE_AT_ME) do assert(FRP.EMOTE_KIND[row[2]], "no kind for " .. row[2]) end

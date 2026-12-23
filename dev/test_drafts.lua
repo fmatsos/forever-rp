@@ -1,0 +1,154 @@
+-- The drafts of the journal: what makes one, what does not, what becomes of it.
+local FRP = FRP_NS
+local day_ = "2026-12-21"
+function date(format, at) return format == "%Y-%m-%d" and day_ or "2026-12-21 12:00:00" end
+skillsByID = { [164] = { name = "Forge", rank = 60 }, [186] = { name = "Minage", rank = 86 } }
+completedQuests, playerLevel = { 314, 287, 783 }, 16
+fire("ADDON_LOADED", "ForeverRP")
+fire("PLAYER_LOGIN")
+fire("PLAYER_ENTERING_WORLD")
+runTimers()
+local function last() local j = FRP.journal() local d = j[#j] return d and d.entries[#d.entries] end
+local function count() local n = 0 for _, d in ipairs(FRP.journal()) do n = n + #d.entries end return n end
+
+-- The first page: who one is, the craft one knows best, what one has done.
+local first = last()
+assert(count() == 1 and first.draft.kind == "prologue" and first.text:find("Borin") and first.text:find("Khaz Modan") and first.text:find("filon"), first.text)
+assert(first.text:find("Vagash") and not first.text:find("[{}%[%]|]"), first.text)
+assert(not FRP.journalUnsaved, "a draft does not ask to be saved")
+FRP.refresh()
+assert(count() == 1, "once")
+
+-- Death: written once back, one draft for the day.
+local function die() dead = true fire("PLAYER_DEAD") fire("PLAYER_ALIVE") dead = false fire("PLAYER_UNGHOST") end
+dead = true
+fire("PLAYER_DEAD")
+fire("PLAYER_ALIVE")
+assert(count() == 1, "not back yet")
+dead = false
+fire("PLAYER_UNGHOST")
+assert(count() == 2 and last().draft.kind == "death" and last().text:find("Le Puits de la forge", 1, true), last().text)
+die()
+die()
+assert(count() == 2 and last().draft.count == 3)
+-- Kept, it is the player's: the next death makes another draft.
+local kept = last()
+FRP.keepDraft(kept)
+local text = kept.text
+die()
+assert(count() == 3 and kept.text == text and kept.draft == nil and FRP.journalUnsaved)
+
+-- Regions: a new one, once; not from the back of a griffon; those known before are not new.
+local function go(map) currentMap = map fire("ZONE_CHANGED_NEW_AREA") end
+go(1426)
+assert(count() == 3, "walked through before the addon")
+onTaxi = true
+go(1446)
+assert(count() == 3)
+onTaxi = false
+go(1446)
+assert(count() == 4 and last().draft.kind == "travel" and last().text:find("Tanaris"))
+go(1446)
+assert(count() == 4)
+go(1455)
+assert(last().draft.kind == "capital")
+go(1454)
+assert(last().draft.kind == "enemy" and count() == 6)
+
+-- People: gestures in both directions; one draft a day with every name.
+local function wave(name, guid) fire("CHAT_MSG_TEXT_EMOTE", name .. " vous fait signe.", name, "", "", "", "", 0, 0, "", 0, 42, guid) end
+wave("Aldric Ventegris", "Player-1-0002")
+assert(count() == 6, "only one of them made a gesture")
+local function bow(name, guid) FRP.sendEmote("BOW", { full = name, guid = guid, name = name }) end
+bow("Aldric Ventegris", "Player-1-0002")
+bow("Aldric Ventegris", "Player-1-0002")
+assert(count() == 7 and last().draft.kind == "met" and last().text:find("Aldric") and not last().text:find("Ventegris"), last().text)
+for i, name in ipairs({ "Brenna", "Orik" }) do
+    bow(name, "Player-1-001" .. i)
+    wave(name, "Player-1-001" .. i)
+end
+assert(count() == 7 and last().text:find("Aldric, Brenna et Orik", 1, true), last().text)
+ForeverRPDB.encounters["Player-1-0020"] = { first = 1, last = 1, days = 5, lastDay = day_, name = "Pim" }
+wave("Pim", "Player-1-0020")
+bow("Pim", "Player-1-0020")
+assert(count() == 8 and last().draft.kind == "companion" and ForeverRPDB.encounters["Player-1-0020"].companion)
+
+-- A deed, as it happens.
+completedQuests = { 314, 287, 783, 256 }
+FRP.refresh()
+assert(count() == 9 and last().draft.kind == "deed" and last().text:lower():find("ogre chok'sul", 1, true), last().text)
+
+-- Another day, another page.
+day_ = "2026-12-22"
+die()
+assert(#FRP.journal() == 2 and #FRP.journal()[2].entries == 1)
+
+-- Out of character, or when told not to: nothing.
+FRP.identity().status = "hrp"
+die()
+go(1451)
+FRP.identity().status = "rp"
+optionSettings.FOREVERRP_drafts.set(false)
+die()
+optionSettings.FOREVERRP_drafts.set(true)
+assert(#FRP.journal()[2].entries == 1)
+
+-- In the book: pale, kept or discarded in one click, neither copied nor read before that.
+FRP.toggleJournal()
+local book = ForeverRPJournal
+local function click(b) b.scripts.OnClick(b) end
+assert(FRP.journalText():find(text, 1, true) and not FRP.journalText():find("Tanaris"))
+click(book.rows[1])
+assert(book.done.text == FRP.L.JOURNAL_KEEP and book.delete.text == FRP.L.JOURNAL_DISCARD and not book.read:IsShown())
+click(book.cancel)
+assert(last().draft, "looked at, still a draft")
+click(book.rows[1])
+click(book.done)
+assert(last().draft == nil)
+click(book.rows[1])
+assert(book.done.text == FRP.L.SAVE and book.delete.text == FRP.L.DELETE and book.read:IsShown())
+click(book.cancel)
+click(book.previous)
+click(book.rows[1])
+click(book.delete)
+assert(#FRP.journal()[1].entries == 8 and book.faces.page:IsShown(), "discarded at once")
+
+-- Every text, in every tone, for a man and a woman: nothing left of the markup, no game terms.
+local vars = { lieu = "Les Tarides", moi = "Borin", noms = "Aldric et Brenna", affaire = "le croc de Vagash", Affaire = "Le croc de Vagash", affaires = "le croc de Vagash et Froncechêne" }
+local function check(source)
+    for sex = 2, 3 do
+        playerSex = sex
+        local out = FRP.renderGesture(source, 2, vars)
+        assert(not out:find("[{}%[%]|]") and out:find("[%.!%?]$"), out)
+        for _, word in ipairs(FRP.grammar().forbidden) do assert(not FRP.lower(out):find(word, 1, true), out) end
+    end
+end
+local seen = {}
+for _, group in ipairs({ FRP.DRAFTS.fr, FRP.ALLUSIONS.fr }) do
+    for kind, lists in pairs(group) do
+        for key, list in pairs(lists) do
+            for _, source in ipairs(list) do check(source) assert(not seen[source], source) seen[source] = true end
+        end
+        if kind ~= "people" and kind ~= "trade" then for _, tone in ipairs(FRP.TONES) do assert(#lists[tone] > 0, kind .. " " .. tone) end end
+    end
+end
+playerSex = 2
+
+-- Allusions: rarely, never to a hidden deed.
+local function share(gesture)
+    local n, spoken = 0, 0
+    math.randomseed(3)
+    for _ = 1, 4000 do
+        local line, pieces = FRP.chooseLine(gesture, { name = "Aldric", sex = 2, race = "Human", guid = "x" })
+        FRP.markPieces(pieces)
+        if line:find("«") then spoken = spoken + 1 end
+        if FRP.lower(line):find("vagash", 1, true) or line:find("Chok'sul") or FRP.lower(line):find("repaire des crins", 1, true) then n = n + 1 end
+    end
+    return n / spoken
+end
+local rate = share("greet")
+assert(rate > 0.05 and rate < 0.15, rate)
+printed[#printed + 1] = rate
+for _, id in ipairs({ "vagash", "frostmane", "choksul", "q_deeprun_rats" }) do FRP.setHidden(id, true) end
+assert(share("greet") == 0)
+assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

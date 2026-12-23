@@ -39,8 +39,12 @@ runTimers()
 assert(FRP.lastSnapshot.complete and ForeverRPCharDB.legendSince)
 FRP.refresh()
 local l = FRP.legend
-assert(table.concat(l.shown, " / ") == told("smith_1") .. " / " .. told("mining_1") .. " / " .. told("firstaid_1"),
-    table.concat(l.shown, " / "))
+-- Nothing has a date yet: the most renowned, then other kinds of stories.
+local function kinds() local out = {} for _, e in ipairs(FRP.legend.told) do out[#out + 1] = e.fact.kind end return table.concat(out, " ") end
+assert(#l.shown == 3 and l.told[1].fact.kind ~= l.told[2].fact.kind, kinds())
+for i, e in ipairs(l.told) do assert(l.shown[i] == e.text and e.notoriety <= 2 and not e.since, e.fact.id) end
+-- A level 15 dwarf has things to tell: crafts, and the deeds of Dun Morogh and Loch Modan.
+assert(#l.tellable >= 10, #l.tellable)
 FRP.refresh()
 assert(FRP.legend.shown[1] == l.shown[1], "the same wording on every refresh")
 assert(l.epithet == nil and l.character == nil and l.unknown == nil)
@@ -54,14 +58,14 @@ assert(ForeverRPCharDB.facts.timbermaw_hated == nil, "a faction outside the play
 -- A night elf woman honoured in Ironforge: notable, and told in the feminine.
 playerRace, playerSex = "NightElf", 3
 FRP.refresh()
-assert(FRP.legend.shown[1] == "Les nains de Forgefer la saluent volontiers.", FRP.legend.shown[1])
-assert(FRP.legend.shown[3] == told("mining_1", 3))
+local function tells(text) for _, e in ipairs(FRP.legend.tellable) do if e.text == text then return true end end return false end
+assert(tells("Les nains de Forgefer la saluent volontiers.") and tells(told("mining_1", 3)))
 playerRace, playerSex = "Dwarf", 2
 FRP.refresh()
 
 -- Hidden subject: no longer told, the next one takes its place.
 FRP.setHidden("s164", true)
-assert(FRP.legend.shown[1] == told("mining_1") and FRP.legend.shown[3] == "On raconte qu'il a chassé les rats du tram des profondeurs.")
+assert(not tells(told("smith_1")) and tells(told("mining_1")) and tells("On raconte qu'il a chassé les rats du tram des profondeurs."))
 assert(ForeverRPCharDB.hidden.s164 == true)
 -- Master smith later: the subject stays hidden.
 skillsByID[164].rank = 230
@@ -85,6 +89,7 @@ assert(FRP.legend.epithet == nil, "level 15 cannot carry a champion's epithet")
 playerLevel = 60
 FRP.refresh()
 assert(FRP.legend.epithet == "le Champion de l'Aube" and FRP.legend.shown[1] == "On le compte parmi les champions de l'Aube d'argent.")
+assert(FRP.legend.told[2].since, "then the latest dated deed")
 -- Champion of the Dawn and Van Cleef's fall: enough evidence to assert it.
 assert(FRP.legend.character == "Nul ne doute qu'il soit droit et loyal.", tostring(FRP.legend.character))
 -- Two months later, the deed is told in the past; a state (the Dawn's trust) stays in the present.
@@ -119,4 +124,64 @@ assert(#GameTooltip.lines == 0)
 -- Sheet and its "Why?" rows build without error.
 FRP.toggleSheet()
 assert(ForeverRPSheet)
+
+-- A character known before the second edition: the deeds already done get no date, and no draft.
+local deeds = {}
+FRP.onDeed = function(fact) deeds[#deeds + 1] = fact.id end
+local function fresh(char) ForeverRPCharDB, deeds = char, {} end
+completedQuests, playerLevel, factions = QUESTS, 16, late
+statistics = { [98] = "129" }
+fresh({ identity = { status = "rp" } })
+FRP.refresh()
+local old = {}
+for _, e in ipairs(FRP.legend.all) do if not e.fact.edition then old[e.fact.id] = { since = false, active = true } end end
+fresh({ legendSince = time() - 1000, facts = old, identity = { status = "rp" } })
+FRP.refresh()
+assert(ForeverRPCharDB.facts.vagash.since == false and #deeds == 0, table.concat(deeds, " "))
+-- One done since is dated, once.
+completedQuests = { 256 }
+for _, id in ipairs(QUESTS) do completedQuests[#completedQuests + 1] = id end
+FRP.refresh()
+FRP.refresh()
+assert(type(ForeverRPCharDB.facts.choksul.since) == "number" and table.concat(deeds, " ") == "choksul")
+assert(FRP.legend.told[1].fact.id == "choksul" or FRP.legend.told[2].fact.id == "choksul", "the latest is told")
+-- A master of a dungeon: by the game's statistics or by the quest, the same deed.
+statistics[1092] = "1"
+FRP.refresh()
+assert(type(ForeverRPCharDB.facts.shadowfang.since) == "number")
+-- Statistics that arrive late: what they prove is old.
+fresh({ identity = { status = "rp" } })
+statistics = {}
+FRP.refresh()
+assert(ForeverRPCharDB.legendSince and ForeverRPCharDB.facts.shadowfang == nil)
+statistics = { [98] = "129", [1092] = "2" }
+FRP.refresh()
+assert(ForeverRPCharDB.facts.shadowfang.since == false and #deeds == 0)
+statistics[63570] = "1"
+FRP.refresh()
+assert(table.concat(deeds, " ") == "q_vancleef")
+-- Zones: one piece of map proves nothing; a capital is known once entered, on foot, and only the enemy's is a deed.
+explored[1451] = { {} }
+fire("MAP_EXPLORATION_UPDATED")
+FRP.refresh()
+assert(ForeverRPCharDB.facts.seen_silithus == nil)
+explored[1451] = { {}, {}, {} }
+C_Map.GetMapChildrenInfo = function() return { { mapID = 1426 }, { mapID = 1451 } } end
+fire("MAP_EXPLORATION_UPDATED")
+FRP.refresh()
+assert(type(ForeverRPCharDB.facts.seen_silithus.since) == "number")
+for _, map in ipairs({ 1455, 1454 }) do
+    currentMap, onTaxi = map, true
+    fire("ZONE_CHANGED_NEW_AREA")
+    assert(ForeverRPCharDB.cities[map] == nil)
+    onTaxi = false
+    fire("ZONE_CHANGED_NEW_AREA")
+end
+FRP.refresh()
+assert(type(ForeverRPCharDB.facts.gates_orgrimmar.since) == "number" and ForeverRPCharDB.facts.gates_ironforge == nil)
+for _, entry in ipairs(FRP.legend.all) do assert(type(FRP.source(entry.fact, FRP.lastSnapshot)) == "string") end
+-- An old deed is told as an old story.
+ForeverRPCharDB.facts.shadowfang.since = time() - 61 * 24 * 3600
+FRP.refresh()
+for _, entry in ipairs(FRP.legend.all) do if entry.fact.id == "shadowfang" then assert(entry.text:find("^On raconte encore qu'Arugal"), entry.text) end end
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

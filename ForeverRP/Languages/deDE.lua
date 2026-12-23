@@ -137,6 +137,12 @@ local ui = {
     JOURNAL_LATER = "Später",
     OPT_JOURNAL_ASK = "Beim Schließen des Tagebuchs Speichern anbieten",
     OPT_JOURNAL_ASK_TIP = "Das Spiel speichert Addon-Daten nur beim Neuladen der Benutzeroberfläche oder beim Ausloggen.",
+    JOURNAL_DRAFT = "Ein Entwurf des Addons: Klickt, um ihn zu behalten, zu ändern oder zu verwerfen.",
+    JOURNAL_KEEP = "Behalten",
+    JOURNAL_DISCARD = "Verwerfen",
+    OPT_DRAFTS = "Entwürfe im Tagebuch",
+    OPT_DRAFTS_TIP = "Was Eurem Charakter widerfährt, wird in blasser Tinte notiert. Außerhalb der Rolle wird nichts notiert.",
+    SOURCE_ZONES = "%d durchwanderte Regionen",
 }
 
 ---------------------------------------------------------------- Legend

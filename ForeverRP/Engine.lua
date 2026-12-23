@@ -27,30 +27,48 @@ function FRP.render(text, sex, faction)
     return FRP.agree(text:gsub("{enemy}", enemies[faction or ""] or enemies.Alliance), sex)
 end
 
--- Stable variant (rendering rule 5): the same character always gets the same wording of a fact.
 -- Sum of bytes, no bit operators: the game runs Lua 5.1.
-function FRP.pick(text, key)
-    if type(text) ~= "table" then return text end
+local function hash(key)
     local sum = 0
     for i = 1, #key do sum = sum + key:byte(i) * i end
-    return text[sum % #text + 1]
+    return sum
+end
+-- Stable variant (rendering rule 5): the same character always gets the same wording of a fact.
+function FRP.pick(text, key)
+    if type(text) ~= "table" then return text end
+    return text[hash(key) % #text + 1]
 end
 
--- Facts of the same subject (one faction, one craft, the war...): only the highest tier holds.
+-- What a condition looks at: { faction = id, min, max }, { skill = id, min }, { quest = id }, { stat = id, min } (the
+-- game's own statistics), { map = id } (a zone walked through), { zones = n } (how many of them), { city = map id } (entered
+-- since the addon), honorKills, dishonorable; or { any = { condition, ... } }: one deed that several things can prove.
+local SOURCES = { "faction", "skill", "quest", "stat", "map", "zones", "city", "honorKills", "dishonorable" }
+local function sourceOf(c)
+    for _, source in ipairs(SOURCES) do if c[source] then return source end end
+end
+local function each(c, fn) -- every simple condition in a condition
+    for _, one in ipairs(c.any or { c }) do fn(one, sourceOf(one)) end
+end
+
+-- Facts of the same subject (one faction, one craft, the war...): only the highest tier holds. A fact may name its
+-- subject; hidden facts are saved under it.
 local function group(fact)
-    local c = fact.cond
+    if fact.subject then return fact.subject end
+    local c = fact.cond.any and fact.cond.any[1] or fact.cond
     if c.faction then return "f" .. c.faction end
     if c.skill then return "s" .. c.skill end
     if c.honorKills then return "hk" end
     if c.dishonorable then return "dk" end
     return fact.id
 end
+-- Kind of story, so that the three facts told are not all of a kind.
+local KINDS = { faction = "faction", skill = "craft", quest = "deed", stat = "deed", map = "travel", zones = "travel", city = "travel", honorKills = "war", dishonorable = "war" }
 
-local factionIDs, skillIDs = {}, {}
+local wanted = { faction = {}, skill = {}, stat = {}, map = {} } -- ids the catalogue asks about
 for index, fact in ipairs(FRP.CATALOG) do
     fact.index, fact.group = index, group(fact)
-    if fact.cond.faction then factionIDs[fact.cond.faction] = true end
-    if fact.cond.skill then skillIDs[fact.cond.skill] = true end
+    fact.kind = fact.kind or KINDS[sourceOf(fact.cond.any and fact.cond.any[1] or fact.cond)]
+    each(fact.cond, function(c, source) if wanted[source] then wanted[source][c[source]] = true end end)
 end
 
 ---------------------------------------------------------------- Snapshot
@@ -97,27 +115,54 @@ local function skillLine(id)
     if info and info.rank and info.rank > 0 then return info.rank, info.name end
 end
 
+-- Zones walked through: pieces of their map uncovered. One piece proves nothing: some zones show it to everyone.
+local WALKED = 3
+FRP.CAPITALS = { [1453] = "Alliance", [1455] = "Alliance", [1457] = "Alliance", [1454] = "Horde", [1456] = "Horde", [1458] = "Horde" } -- their maps are never covered
+local zones -- map id -> true, read again when a map changes
+local function walkedZones()
+    if zones then return zones end
+    zones = {}
+    for _, map in ipairs(C_Map.GetMapChildrenInfo(C_Map.GetFallbackWorldMapID(), Enum.UIMapType.Zone, true) or {}) do
+        local pieces = C_MapExplorationInfo.GetExploredMapTextures(map.mapID)
+        if pieces and #pieces >= WALKED then zones[map.mapID] = true end
+    end
+    return zones
+end
+FRP.walkedZones = walkedZones
+FRP.on("MAP_EXPLORATION_UPDATED", function() zones = nil end)
+
+local function statistic(id) -- "--" until it happens
+    local value = GetStatistic(id)
+    return not FRP.isSecret(value) and tonumber((tostring(value or ""):gsub("%D", ""))) or 0
+end
+local QUESTS_DONE = 98 -- the statistic that tells whether the statistics have arrived
+
 local missingLogged
 function FRP.snapshot()
     local s = {
-        factions = {}, skills = {}, quests = {},
+        factions = {}, skills = {}, quests = {}, stats = {}, zones = walkedZones(), cities = FRP.charTable("cities"), zoneCount = 0,
         level = UnitLevel("player"), sex = UnitSex("player"), race = select(2, UnitRace("player")),
         faction = UnitFactionGroup("player"), guid = UnitGUID("player"),
         honorKills = GetPVPLifetimeStats() or 0, dishonorable = ForeverRPCharDB.dishonorable or 0,
     }
     local missing = {}
-    for id in pairs(factionIDs) do
+    for id in pairs(wanted.faction) do
         s.factions[id] = factionReaction(id)
         if not s.factions[id] then missing[#missing + 1] = id end
     end
-    for id in pairs(skillIDs) do s.skills[id] = skillLine(id) end
+    for id in pairs(wanted.skill) do s.skills[id] = skillLine(id) end
     local quests = C_QuestLog.GetAllCompletedQuestIDs() or {}
     for _, id in ipairs(quests) do s.quests[id] = true end
+    for id in pairs(wanted.stat) do s.stats[id] = statistic(id) end
+    for _ in pairs(s.zones) do s.zoneCount = s.zoneCount + 1 end
     -- Right after login the client may not have sent quests, skills or reputations yet: such a snapshot is
     -- shown but never written into the history, or every fact would get today's date.
     local capital = false
     for _, id in pairs(FRP.HOME_FACTION) do capital = capital or s.factions[id] ~= nil end
     s.complete = capital and C_SkillInfo.GetNumSkillLines() > 0 and (#quests > 0 or (s.level or 1) <= 2)
+    -- The statistics and the maps come on their own: what they prove waits for them.
+    local beginner = (s.level or 1) <= 5
+    s.answered = { stat = beginner or statistic(QUESTS_DONE) > 0, map = beginner or s.zoneCount > 0, zones = beginner or s.zoneCount > 0 }
     if not missingLogged then -- factions never met, or unknown to this client: told once, to check the ids
         missingLogged = true
         table.sort(missing)
@@ -127,12 +172,20 @@ function FRP.snapshot()
 end
 
 local function holds(c, s)
+    if c.any then
+        for _, one in ipairs(c.any) do if holds(one, s) then return true end end
+        return false
+    end
     if c.faction then
         local r = s.factions[c.faction]
         return r ~= nil and r >= (c.min or 1) and r <= (c.max or 8)
     end
     if c.skill then return (s.skills[c.skill] or 0) >= c.min end
     if c.quest then return s.quests[c.quest] == true end
+    if c.stat then return (s.stats[c.stat] or 0) >= (c.min or 1) end
+    if c.map then return s.zones[c.map] == true end
+    if c.zones then return s.zoneCount >= c.zones end
+    if c.city then return s.cities[c.city] ~= nil and FRP.CAPITALS[c.city] ~= s.faction end -- the enemy's
     if c.honorKills then return s.honorKills >= c.honorKills end
     if c.dishonorable then return s.dishonorable >= c.dishonorable end
     return false
@@ -159,19 +212,39 @@ local function activeFacts(s)
     return active
 end
 
--- Facts already true at the first complete snapshot have no date (rendering rule 6). A fact that stops holding is
--- kept inactive with its date, so that it gets it back if it returns.
-local function recordHistory(history, active)
+-- A fact is dated only when it was looked for before and did not hold: not at the first complete snapshot (rendering
+-- rule 6), nor when a new version brings it, nor when what proves it has just arrived. char.lookedFor[source]: the
+-- latest edition of the catalogue (fact.edition, 1 when absent) looked at with that source answering.
+-- A fact that stops holding is kept inactive with its date, so that it gets it back if it returns.
+local EDITION = 2
+local function lookedFor(fact, seen, s)
+    local before, ready = true, true
+    each(fact.cond, function(_, source)
+        before = before and (seen[source] or 0) >= (fact.edition or 1)
+        ready = ready and s.answered[source] ~= false
+    end)
+    return before, ready
+end
+local function recordHistory(history, active, s)
     local char = ForeverRPCharDB
-    local first = not char.legendSince
-    for id in pairs(active) do
+    local seen = char.lookedFor or {}
+    if char.legendSince and not char.lookedFor then -- a character known before the second edition
+        for _, source in ipairs({ "faction", "skill", "quest", "honorKills", "dishonorable" }) do seen[source] = 1 end
+    end
+    for id, fact in pairs(active) do
+        local before, ready = lookedFor(fact, seen, s)
         if history[id] then
             history[id].active = true
-        else
-            history[id] = { since = not first and time() or false, active = true }
-            if not first then FRP.log("fact %s", id) end
+        elseif ready then
+            history[id] = { since = before and time() or false, active = true }
+            if before then
+                FRP.log("fact %s", id)
+                if FRP.onDeed then FRP.onDeed(fact) end
+            end
         end
     end
+    for _, source in ipairs(SOURCES) do if s.answered[source] ~= false then seen[source] = EDITION end end
+    char.lookedFor = seen
     for id, known in pairs(history) do
         if known.active and not active[id] then
             known.active = false
@@ -181,10 +254,31 @@ local function recordHistory(history, active)
     char.legendSince = char.legendSince or time()
 end
 
+-- The three facts told: the most renowned, the latest one with a date, then one of another kind.
+local function choose(tellable)
+    local told, taken, kinds = {}, {}, {}
+    local function tell(entry)
+        if not entry or #told >= MAX_SHOWN then return end
+        told[#told + 1], taken[entry], kinds[entry.fact.kind] = entry, true, true
+    end
+    tell(tellable[1])
+    local latest
+    for _, entry in ipairs(tellable) do
+        if not taken[entry] and entry.since and (not latest or entry.since > latest.since) then latest = entry end
+    end
+    tell(latest)
+    for _, other in ipairs({ true, false }) do -- another kind first, then whatever is left
+        for _, entry in ipairs(tellable) do
+            if not taken[entry] and not (other and kinds[entry.fact.kind]) then tell(entry) end
+        end
+    end
+    return told
+end
+
 function FRP.compose(s)
     local history, hidden = FRP.charTable("facts"), FRP.charTable("hidden")
     local active = activeFacts(s)
-    if s.complete then recordHistory(history, active) end
+    if s.complete then recordHistory(history, active, s) end
 
     local cap, home = notorietyCap(s.level or 1), FRP.HOME_FACTION[s.race or ""]
     local legend = { guid = s.guid, all = {}, shown = {}, confidence = 0 }
@@ -197,22 +291,30 @@ function FRP.compose(s)
         legend.confidence = legend.confidence + math.abs(axes.good or 0) + math.abs(axes.law or 0)
         local since = history[id] and history[id].since or false
         local text = FRP.pick(FRP.tr(fact), (s.guid or "") .. id)
-        if fact.past and since and time() - since > OLD then text = FRP.tr(fact.past) end
+        if since and time() - since > OLD then
+            if fact.past then text = FRP.tr(fact.past)
+            elseif fact.kind == "deed" and FRP.grammar().longAgo then text = FRP.grammar().longAgo(text) end
+        end
         legend.all[#legend.all + 1] = {
             fact = fact, notoriety = notoriety, capped = notoriety > cap, hidden = hidden[fact.group] == true,
-            since = since, text = FRP.render(text, s.sex, s.faction),
+            since = since, order = hash((s.guid or "") .. id) % 997, text = FRP.render(text, s.sex, s.faction),
             epithet = fact.epithet and FRP.render(FRP.tr(fact.epithet), s.sex, s.faction),
         }
     end
     table.sort(legend.all, function(a, b)
         if a.notoriety ~= b.notoriety then return a.notoriety > b.notoriety end
+        if a.order ~= b.order then return a.order < b.order end -- of equal renown: an order of the character's own
         return a.fact.index < b.fact.index
     end)
+    legend.tellable = {}
     for _, entry in ipairs(legend.all) do
-        local tellable = entry.notoriety >= 1 and not entry.capped and not entry.hidden
-        if tellable and #legend.shown < MAX_SHOWN then legend.shown[#legend.shown + 1] = entry.text end
-        if tellable and not legend.epithet and entry.epithet and entry.notoriety >= 3 then legend.epithet = entry.epithet end
+        if entry.notoriety >= 1 and not entry.capped and not entry.hidden then
+            legend.tellable[#legend.tellable + 1] = entry
+            if not legend.epithet and entry.epithet and entry.notoriety >= 3 then legend.epithet = entry.epithet end
+        end
     end
+    legend.told = choose(legend.tellable)
+    for i, entry in ipairs(legend.told) do legend.shown[i] = entry.text end
 
     -- Character: hidden facts still count, the player chooses what is told, not what was done.
     legend.good, legend.law = tanh(good / K), tanh(law / K)
@@ -230,6 +332,7 @@ end
 -- What the "Why?" view shows as the origin of a fact (out of character: game terms and numbers allowed).
 function FRP.source(fact, s)
     local c = fact.cond
+    for _, one in ipairs(c.any or {}) do if holds(one, s) then c = one break end end
     if c.faction then
         local reaction, name = factionReaction(c.faction)
         local label = reaction and (s.sex == 3 and _G["FACTION_STANDING_LABEL" .. reaction .. "_FEMALE"]
@@ -241,6 +344,14 @@ function FRP.source(fact, s)
     elseif c.quest then
         local title = C_QuestLog.GetTitleForQuestID and C_QuestLog.GetTitleForQuestID(c.quest)
         return ("%s (%d)"):format(title or "?", c.quest)
+    elseif c.stat then
+        local _, name = GetAchievementInfo(c.stat)
+        return ("%s: %d"):format(name or c.stat, s.stats[c.stat] or 0)
+    elseif c.map or c.city then
+        local map = C_Map.GetMapInfo(c.map or c.city)
+        return map and map.name or "?"
+    elseif c.zones then
+        return L.SOURCE_ZONES:format(s.zoneCount)
     elseif c.honorKills then
         return L.SOURCE_HK:format(s.honorKills)
     elseif c.dishonorable then
@@ -254,6 +365,7 @@ end
 local function recompose()
     FRP.legend = FRP.compose(FRP.lastSnapshot)
     if FRP.onLegend then FRP.onLegend() end
+    if FRP.prologue then FRP.prologue() end
 end
 
 local retries, afterCombat = 0, false
@@ -298,12 +410,24 @@ FRP.on("PLAYER_PVP_KILLS_CHANGED", function()
     end
     sessionKills = kills
 end)
+-- A capital entered: kept, the maps do not tell.
+function FRP.currentMap()
+    local id = C_Map.GetBestMapForUnit("player")
+    return not FRP.isSecret(id) and id or nil
+end
+FRP.on("ZONE_CHANGED_NEW_AREA", function()
+    local map = FRP.currentMap()
+    if map and FRP.CAPITALS[map] and not UnitOnTaxi("player") and not FRP.charTable("cities")[map] then
+        ForeverRPCharDB.cities[map] = time()
+        FRP.scheduleRefresh()
+    end
+end)
 FRP.on("PLAYER_ENTERING_WORLD", function()
     if sessionKills == nil then sessionKills = select(2, GetPVPSessionStats()) or 0 end
     retries = 0
     FRP.scheduleRefresh()
 end)
-for _, event in ipairs({ "UPDATE_FACTION", "QUEST_TURNED_IN", "SKILL_LINES_CHANGED", "PLAYER_PVP_KILLS_CHANGED", "PLAYER_LEVEL_UP" }) do
+for _, event in ipairs({ "MAP_EXPLORATION_UPDATED", "BOSS_KILL", "UPDATE_FACTION", "QUEST_TURNED_IN", "SKILL_LINES_CHANGED", "PLAYER_PVP_KILLS_CHANGED", "PLAYER_LEVEL_UP" }) do
     FRP.on(event, FRP.scheduleRefresh)
 end
 FRP.on("PLAYER_REGEN_ENABLED", function()

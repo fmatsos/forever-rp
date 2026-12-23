@@ -64,6 +64,8 @@ end
 --   common              words, or pairs of signs, that may be repeated
 --   guard               what a guard without a name is called, man and woman ("the guard"); absent: the name the game gives
 --   dayName(n)          "Twelfth day" in the journal; absent: L.JOURNAL_DAY
+--   and                 before the last of several names, ", " when absent
+--   longAgo(text)       a deed of the legend, told as an old story; absent: the text as it is
 --   finish(line)        last touch once the names are in (elisions, particles)
 --   glued               no spaces around a name (Korean, Chinese)
 --   forbidden           game terms a character never says, lower case (tests)
@@ -83,7 +85,8 @@ FRP.GRAMMAR.fr = {
     open = " : « ", close = " »", stop = ".", comma = ", ", voiced = " ", echo = 4, inn = { "auberge", "taverne" },
     common = FRP.wordSet("avec pour sans dans vous votre plus bien tout comme cible moi elle leur salutation"),
     forbidden = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation :", "points", "pnj", "joueur", "victoire honorable" },
-    guard = { "le garde", "la garde" },
+    guard = { "le garde", "la garde" }, ["and"] = " et ",
+    longAgo = function(text) return (text:gsub("^On raconte ", "On raconte encore "):gsub("^On dit ", "On dit encore "):gsub("^On murmure ", "On murmure encore ")) end,
     dayName = function(n) -- Premier jour, Douzième jour, Trente-deuxième jour, 100e jour
         local UNITS = { "un", "deux", "trois", "quatr", "cinqu", "six", "sept", "huit", "neuv", "dix", "onz", "douz", "treiz", "quatorz", "quinz", "seiz", "dix-sept", "dix-huit", "dix-neuv" }
         local TENS = { nil, "vingt", "trent", "quarant", "cinquant", "soixant" }

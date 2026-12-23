@@ -132,6 +132,7 @@ function FRP.sendGesture(target, line, raw)
     end
     saidAt[target.name .. "\n" .. raw] = time()
     FRP.meet(target.guid, target.full)
+    FRP.gestureGiven(target.guid, target.full)
 end
 
 -- Is your name in the text, as a whole word where words are apart, in any Russian case? Signs outside ASCII (« “ ¡ …) are
@@ -275,6 +276,7 @@ function FRP.sendEmote(token, target)
     if InCombatLockdown() then return end
     C_ChatInfo.PerformEmote(token, target.full)
     FRP.meet(target.guid, target.full)
+    FRP.gestureGiven(target.guid, target.full)
 end
 
 ---------------------------------------------------------------- Replies chosen by the player

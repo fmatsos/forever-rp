@@ -234,11 +234,18 @@ dead = false
 function UnitIsDeadOrGhost() return dead end
 C_Map.GetFallbackWorldMapID = function() return 947 end
 C_Map.GetMapChildrenInfo = function() return { { mapID = 1426, name = "Dun Morogh", mapType = 3 }, { mapID = 1446, name = "Tanaris", mapType = 3 } } end
-C_MapExplorationInfo = { GetExploredMapTextures = function(id) return id == 1426 and { {}, {} } or nil end }
+explored = { [1426] = { {}, {}, {} }, [1446] = { {} } }
+Enum.UIMapType = { Zone = 3 }
+currentMap, onTaxi = 1426, false
+C_Map.GetBestMapForUnit = function() return currentMap end
+C_Map.GetMapInfo = function(id) return { name = ({ [1426] = "Dun Morogh", [1446] = "Tanaris", [1455] = "Forgefer", [1454] = "Orgrimmar", [1451] = "Silithus" })[id] or "?", mapType = 3 } end
+function UnitOnTaxi() return onTaxi end
+C_MapExplorationInfo = { GetExploredMapTextures = function(id) return explored[id] end }
 function GetStatisticsCategoryList() return { 130 } end
 function GetCategoryNumAchievements() return 1 end
 function GetAchievementInfo() return 60, "Total deaths" end
-function GetStatistic() return "7" end
+statistics = { [60] = "7", [98] = "94" }
+function GetStatistic(id) return statistics[id] or "--" end
 function GetNumSavedInstances() return 0 end
 function GetSavedInstanceInfo() end
 C_EventUtils = { IsEventValid = function(event) return event ~= "BOSS_KILL" end }

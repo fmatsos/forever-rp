@@ -12,7 +12,7 @@ assert(p.names.joined == "Borin Stonehand" and p.apis["C_ChatInfo.SendAddonMessa
 
 -- Gear, weather, maps, statistics; a secret health is never saved.
 assert(p.gear.back[7] == 1 and p.gear.head == false and p.gear.cloakShown[1] == false and p.weather[1].type == 0)
-assert(p.maps[1].uncovered == 2 and p.maps[2].uncovered == 0 and p.statistics[1].value == "7" and #p.instances == 0)
+assert(p.maps[1].uncovered == 3 and p.maps[2].uncovered == 1 and p.statistics[1].value == "7" and #p.instances == 0)
 assert(p.health.secret == true and p.health.value == "<secret>" and p.health.max == 200)
 -- Recorded while playing; an event this client does not know is told, not registered.
 fire("WEATHER_CHANGED")

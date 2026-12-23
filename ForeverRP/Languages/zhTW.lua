@@ -134,6 +134,12 @@ local ui = {
     JOURNAL_LATER = "稍後",
     OPT_JOURNAL_ASK = "關閉日誌時詢問是否儲存",
     OPT_JOURNAL_ASK_TIP = "遊戲只會在重新載入介面或登出時儲存插件資料。",
+    JOURNAL_DRAFT = "插件寫的草稿：點擊可保留、修改或丟棄。",
+    JOURNAL_KEEP = "保留",
+    JOURNAL_DISCARD = "丟棄",
+    OPT_DRAFTS = "日誌草稿",
+    OPT_DRAFTS_TIP = "用淡墨記下你的角色經歷的事，由你保留或丟棄。暫離角色時不會記錄。",
+    SOURCE_ZONES = "走過%d個地區",
 }
 
 ---------------------------------------------------------------- Legend

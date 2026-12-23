@@ -166,6 +166,12 @@ local ui = {
     JOURNAL_LATER = "나중에",
     OPT_JOURNAL_ASK = "일지를 닫을 때 저장할지 묻기",
     OPT_JOURNAL_ASK_TIP = "게임은 UI를 다시 불러오거나 접속을 종료할 때만 애드온 데이터를 저장합니다.",
+    JOURNAL_DRAFT = "애드온이 쓴 초안입니다. 클릭하여 남기거나 고치거나 버리십시오.",
+    JOURNAL_KEEP = "남기기",
+    JOURNAL_DISCARD = "버리기",
+    OPT_DRAFTS = "일지에 초안 쓰기",
+    OPT_DRAFTS_TIP = "캐릭터에게 일어난 일을 옅은 잉크로 적어 둡니다. 역할극을 쉬는 중에는 적지 않습니다.",
+    SOURCE_ZONES = "지나온 지역 %d곳",
 }
 
 ---------------------------------------------------------------- Legend

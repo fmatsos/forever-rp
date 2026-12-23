@@ -14,6 +14,7 @@ Locale.lua
 Core.lua
 Comm.lua
 Catalog.lua
+Deeds.lua [AllowLoadTextLocale frFR]
 Engine.lua
 Phrases.lua
 Languages.lua
@@ -21,6 +22,7 @@ Pieces.lua [AllowLoadTextLocale frFR]
 PiecesGestures.lua [AllowLoadTextLocale frFR]
 Voices.lua [AllowLoadTextLocale frFR]
 PiecesSituation.lua [AllowLoadTextLocale frFR]
+Memories.lua [AllowLoadTextLocale frFR]
 Languages\enUS.lua
 Languages\deDE.lua [AllowLoadTextLocale deDE]
 Languages\esES.lua [AllowLoadTextLocale esES, esMX]
@@ -44,6 +46,7 @@ EmoteTexts_zhTW.lua [AllowLoadTextLocale zhTW]
 Gestures.lua
 GestureFrames.lua
 Journal.lua
+Drafts.lua
 JournalFrame.lua
 Sheet.lua
 Options.lua

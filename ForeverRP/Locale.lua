@@ -107,6 +107,12 @@ local L = {
     JOURNAL_LATER = "Later",
     OPT_JOURNAL_ASK = "Offer to save when the journal closes",
     OPT_JOURNAL_ASK_TIP = "The game only saves addon data when the interface reloads or when you log out.",
+    JOURNAL_DRAFT = "A draft of the addon's: click to keep, change or discard it.",
+    JOURNAL_KEEP = "Keep",
+    JOURNAL_DISCARD = "Discard",
+    OPT_DRAFTS = "Drafts in the journal",
+    OPT_DRAFTS_TIP = "What happens to your character is noted in pale ink, for you to keep or discard. Nothing is noted out of character.",
+    SOURCE_ZONES = "%d regions walked through",
 }
 
 FRP.ENGLISH = {}
@@ -216,6 +222,12 @@ if GetLocale() == "frFR" then
     L.JOURNAL_LATER = "Plus tard"
     L.OPT_JOURNAL_ASK = "Proposer d'enregistrer en fermant le journal"
     L.OPT_JOURNAL_ASK_TIP = "Le jeu n'enregistre les données des addons qu'au rechargement de l'interface ou à la déconnexion."
+    L.JOURNAL_DRAFT = "Un brouillon de l'addon : cliquez pour le garder, le changer ou le jeter."
+    L.JOURNAL_KEEP = "Garder"
+    L.JOURNAL_DISCARD = "Jeter"
+    L.OPT_DRAFTS = "Brouillons dans le journal"
+    L.OPT_DRAFTS_TIP = "Ce qui arrive à votre personnage est noté en encre pâle, à garder ou à jeter. Rien n'est noté hors RP."
+    L.SOURCE_ZONES = "%d régions parcourues"
 end
 
 FRP.L = L

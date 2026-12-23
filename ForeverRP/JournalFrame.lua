@@ -83,7 +83,7 @@ local function entryRow(i)
     row:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:AddLine(date((FRP.grammar().date or "%d/%m/%Y") .. " %H:%M", self.entry.at), 1, 1, 1)
-        GameTooltip:AddLine(L.JOURNAL_CLICK, 0.7, 0.7, 0.7)
+        GameTooltip:AddLine(self.entry.draft and L.JOURNAL_DRAFT or L.JOURNAL_CLICK, 0.7, 0.7, 0.7, true)
         GameTooltip:Show()
     end)
     row:SetScript("OnLeave", function() GameTooltip:Hide() end)
@@ -107,6 +107,8 @@ local function showPage()
         row.day, row.entry = day, entry
         row.moment:SetText(FRP.sentence(FRP.momentName(entry)))
         row.text:SetText(entry.text)
+        local colour = entry.draft and PALE or INK
+        row.text:SetTextColor(colour[1], colour[2], colour[3])
         local height = row.moment:GetStringHeight() + 3 + row.text:GetStringHeight()
         row:SetHeight(height)
         row:ClearAllPoints()
@@ -192,8 +194,9 @@ local function showWriting()
     book.title:SetText(day and day.title or "")
     book.text:SetText(entry and entry.text or "")
     book.delete:SetShown(entry ~= nil)
-    book.read:SetShown(entry ~= nil)
-    book.delete:SetText(L.DELETE)
+    book.read:SetShown(entry ~= nil and not entry.draft)
+    book.done:SetText(entry and entry.draft and L.JOURNAL_KEEP or L.SAVE)
+    book.delete:SetText(entry and entry.draft and L.JOURNAL_DISCARD or L.DELETE)
     book.cancel:SetText(L.BACK)
     asked = nil
     if not entry then book.text:SetFocus() end
@@ -219,6 +222,7 @@ local function buildWriting()
     book.title:SetScript("OnEscapePressed", book.title.ClearFocus)
 
     book.done = button(f, 84, L.SAVE, function()
+        if writing.entry then FRP.keepDraft(writing.entry) end
         keep()
         show("page")
     end)
@@ -235,7 +239,7 @@ local function buildWriting()
     end)
     book.read:SetPoint("LEFT", book.cancel, "RIGHT", 4, 0)
     book.delete = button(f, 84, L.DELETE, function(self)
-        if not sure(self) then return end
+        if not writing.entry.draft and not sure(self) then return end
         FRP.removeEntry(writing.day, writing.entry)
         show("page")
     end)
@@ -357,7 +361,13 @@ local function build()
     book.reload:SetPoint("BOTTOMRIGHT", -12, 8)
 end
 
+-- A draft written while the page is open shows at once.
+function FRP.onJournal()
+    if book and book:IsShown() and book.faces.page:IsShown() then showPage() end
+end
+
 function FRP.toggleJournal()
+    FRP.prologue()
     if not book then
         build()
     elseif book:IsShown() then

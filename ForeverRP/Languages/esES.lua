@@ -120,6 +120,12 @@ local ui = {
     JOURNAL_LATER = "Más tarde",
     OPT_JOURNAL_ASK = "Ofrecer guardar al cerrar el diario",
     OPT_JOURNAL_ASK_TIP = "El juego solo guarda los datos de los addons al recargar la interfaz o al desconectarte.",
+    JOURNAL_DRAFT = "Un borrador del addon: haz clic para conservarlo, cambiarlo o descartarlo.",
+    JOURNAL_KEEP = "Conservar",
+    JOURNAL_DISCARD = "Descartar",
+    OPT_DRAFTS = "Borradores en el diario",
+    OPT_DRAFTS_TIP = "Lo que le ocurre a tu personaje se anota en tinta pálida, para conservarlo o descartarlo. No se anota nada fuera de personaje.",
+    SOURCE_ZONES = "%d regiones recorridas",
 }
 
 ---------------------------------------------------------------- Legend

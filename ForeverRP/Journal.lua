@@ -3,7 +3,7 @@ local L = FRP.L
 
 -- The character's journal (docs/conception.md 14), without its window (JournalFrame.lua). One page per day played on
 -- which something was written, several entries on it:
--- ForeverRPCharDB.journal = { { date = "2026-12-23", title, entries = { { at, hour, place, text }, ... } }, ... }
+-- ForeverRPCharDB.journal = { { date = "2026-12-23", title, entries = { { at, hour, place, text, draft }, ... } }, ... }
 
 local TITLE_BYTES, TEXT_BYTES = 80, 4000
 local NEW_DAY = 5 * 3600 -- an evening that goes past midnight stays on its page
@@ -16,6 +16,7 @@ FRP.journalUnsaved = false
 function FRP.journal() return FRP.charTable("journal") end
 
 local function today() return date("%Y-%m-%d", time() - NEW_DAY) end
+function FRP.isToday(day) return day.date == today() end
 
 -- When and where an entry begins.
 function FRP.journalMoment()
@@ -23,27 +24,43 @@ function FRP.journalMoment()
     return { at = time(), hour = (GetGameTime()), place = place }
 end
 
--- Adds an entry to today's page, a new one when needed. Returns the day and the entry, nothing for an empty text.
-function FRP.addEntry(text, moment)
-    text = FRP.cleanText(text, TEXT_BYTES)
-    if text == "" then return nil end
+local function add(text, moment)
     local journal = FRP.journal()
     local day = journal[#journal]
-    if not day or day.date ~= today() then
+    if not day or not FRP.isToday(day) then
         day = { date = today(), entries = {} }
         journal[#journal + 1] = day
     end
     moment.text = text
     day.entries[#day.entries + 1] = moment
-    FRP.journalUnsaved = true
     return day, moment
 end
 
--- An emptied text leaves the entry as it was: deleting is asked for.
+-- Adds an entry to today's page, a new one when needed. Returns the day and the entry, nothing for an empty text.
+function FRP.addEntry(text, moment)
+    text = FRP.cleanText(text, TEXT_BYTES)
+    if text == "" then return nil end
+    FRP.journalUnsaved = true
+    return add(text, moment)
+end
+
+-- A draft of the addon's (Drafts.lua): it does not make the journal ask to be saved.
+function FRP.addDraft(text, moment, about)
+    moment.draft = about
+    add(text, moment)
+    if FRP.onJournal then FRP.onJournal() end
+end
+
+-- A draft kept is an entry like the others.
+function FRP.keepDraft(entry)
+    if entry.draft then entry.draft, FRP.journalUnsaved = nil, true end
+end
+
+-- An emptied text leaves the entry as it was: deleting is asked for. A draft that is changed is kept.
 function FRP.changeEntry(entry, text)
     text = FRP.cleanText(text, TEXT_BYTES)
     if text == "" or text == entry.text then return end
-    entry.text, FRP.journalUnsaved = text, true
+    entry.text, entry.draft, FRP.journalUnsaved = text, nil, true
 end
 
 function FRP.titleDay(day, title)
@@ -76,12 +93,18 @@ function FRP.momentName(entry)
     return FRP.filled(entry.place) and moment .. (FRP.grammar().list or ", ") .. entry.place or moment
 end
 
--- The whole journal, to be copied.
+-- The whole journal, to be copied, without the drafts.
 function FRP.journalText()
     local out = {}
     for n, day in ipairs(FRP.journal()) do
-        out[#out + 1] = FRP.dayName(n) .. (day.title and " - " .. day.title or "")
-        for _, entry in ipairs(day.entries) do out[#out + 1] = FRP.momentName(entry) .. "\n" .. entry.text end
+        local entries = {}
+        for _, entry in ipairs(day.entries) do
+            if not entry.draft then entries[#entries + 1] = FRP.momentName(entry) .. "\n" .. entry.text end
+        end
+        if #entries > 0 then
+            out[#out + 1] = FRP.dayName(n) .. (day.title and " - " .. day.title or "")
+            for _, text in ipairs(entries) do out[#out + 1] = text end
+        end
     end
     return table.concat(out, "\n\n")
 end
@@ -114,5 +137,3 @@ function FRP.spokenLines(text)
     end
     return lines
 end
-
-function FRP.isToday(day) return day.date == today() end
