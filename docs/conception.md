@@ -418,6 +418,20 @@ Un acte ou une manière qui cite une pièce d'équipement exige son drapeau, et 
 
 Relu par deux agents indépendants : 12 lignes fausses sur 288, puis 6 sur 288 après corrections ; les dernières remarques ont été appliquées. Pas encore essayé en jeu.
 
+### Lots 2 à 4, légende enrichie (français)
+
+`Deeds.lua` ajoute environ 240 faits à ceux de `Catalog.lua` : actes, donjons, classes, métiers, factions, voyages, habitudes. Les quêtes ont été contrôlées dans la table `QuestV2` du client Forever ; les données d'AzerothCore n'ont servi qu'à les trouver et à savoir de quoi elles parlent.
+
+**Conditions nouvelles** (`Engine.lua`) : `stat` (statistiques du jeu : morts des derniers boss, vols, duels…), `map` et `zones` (au moins trois morceaux de carte découverts), `city` (capitale ennemie où l'on est entré, notée à l'arrivée), et `any` (un même acte prouvé par une quête ou par une statistique, avec un seul sujet à masquer).
+
+**Date** : un fait n'est daté que s'il a été cherché auparavant et ne tenait pas. Un fait apporté par une nouvelle édition du catalogue (`edition`), ou prouvé par des statistiques arrivées en retard, est ancien : ni date, ni brouillon. `ForeverRPCharDB.lookedFor` garde, par source, la dernière édition examinée.
+
+**Trois faits racontés** : le plus renommé, le dernier daté, puis un d'un autre genre (`kind`). À renom égal, l'ordre est propre au personnage et stable.
+
+**Allusions** (`Memories.lua`, `Generator.lua`) : une parole sur dix dans les saluts, retrouvailles et toasts cite un acte racontable (`matter`), jamais un fait masqué ni trop grand pour le personnage.
+
+Les autres langues ne chargent ni `Deeds.lua` ni `Memories.lua` : elles gardent la première édition, sans brouillon ni allusion, jusqu'à leur tour.
+
 ### Résultats de la sonde du 23/12/2026
 
 Paladin nain de niveau 16, Loch Modan. `/frp probe` et une demi-heure de jeu, sans erreur au journal.
@@ -439,9 +453,15 @@ Paladin nain de niveau 16, Loch Modan. `/frp probe` et une demi-heure de jeu, sa
 Décidé le 23/12/2026. Un livre à part (`/frp journal`, bouton de la fiche et de la page d'options), à l'allure des livres du jeu : `Journal.lua` (données, textes) et `JournalFrame.lua` (fenêtre).
 
 - **Page** : un jour de jeu où quelque chose a été écrit, avec un titre facultatif et plusieurs entrées situées (« Au soir, Thelsamar »). Les pages se comptent, pas les jours écoulés : « Douzième jour » est la douzième page. Le jour change à 5 h, pour qu'une soirée reste sur sa page. La vraie date est dans l'infobulle.
-- **Auteur** : le joueur. L'addon ajoutera des **brouillons** à la première personne, dans le ton du personnage, en encre pâle tant qu'ils ne sont ni gardés ni jetés ; aucun en statut hors RP.
+- **Auteur** : le joueur. L'addon ajoute des **brouillons** à la première personne, dans le ton du personnage, en encre pâle tant qu'ils ne sont ni gardés ni jetés ; aucun en statut hors RP.
 - **Sorties** : tout copier en texte ; lire une entrée aux autres, une ligne par clic, en /dire par défaut (précédé d'un geste), en /e, au groupe ou à la guilde.
 - **Pertes** : le jeu n'enregistre qu'au `/reload` ou à la déconnexion. Le livre le rappelle tant que des pages ne sont pas enregistrées, avec un bouton, et propose de recharger l'interface quand on le ferme (option). Le texte en cours de frappe est gardé à la déconnexion. Supprimer, ou quitter un texte modifié, demande un second clic.
 
-**Étapes** : le livre et les pages du joueur sont écrits, dans les dix langues, jamais essayés en jeu. Les brouillons viennent avec les lots de légende, dont ils partagent les événements : faits de légende, quêtes, boss, métiers ; régions et capitales vues pour la première fois ; rencontres ; morts et retours, regroupés par soirée. Un prologue en brouillon est tiré de la légende du moment.
+**Brouillons** (`Drafts.lua`, textes dans `Memories.lua`, français) :
+- mort et retour : un seul brouillon par jour, complété tant qu'on n'y a pas touché ;
+- région parcourue pour la première fois, sauf en vol ; capitale de son camp, sans prétendre que c'est la première fois ; capitale ennemie ;
+- joueurs avec qui les gestes sont allés dans les deux sens : un seul brouillon par jour, avec tous les prénoms ; compagnon de route, une fois ;
+- fait de légende daté (acte, métier, faction, guerre) ;
+- prologue, une fois, sur un journal vierge, quand la légende est connue.
 
+Un brouillon gardé, changé ou jeté appartient au joueur : l'addon n'y revient pas. Les brouillons ne sont ni copiés ni lus à voix haute, et ne font pas proposer d'enregistrer. Une option les coupe.

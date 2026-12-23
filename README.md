@@ -6,6 +6,8 @@ World of Warcraft: Forever: English, French, German, Spanish, Portuguese, Russia
 
 ## What it does
 
+- **Your journal.** A book with a page for each day you play: write in it, read it aloud, copy it. In French, the addon drafts
+  what happens to you (deaths, new lands, people met, deeds), for you to keep, change or discard.
 - **Your legend.** The addon reads your reputations, crafts, deeds and honour, and tells them the way people of the world
   would: "He is often heard at the anvil", never "Blacksmithing 60". A newcomer has a modest legend; an epithet and a
   character come with time. *Why?* shows where each line comes from, and lets you hide it.
@@ -39,7 +41,8 @@ First release, played by one person so far.
 
 - Only French has been read in game. The other languages were written and proofread by AI models, against the client's own
   names and NPC texts: corrections by native speakers are welcome ([how a language is written](dev/LANGUAGES.md)).
-- The reply bubble is tested outside the game only, against the client's own emote texts.
+- The full legend, the lines that suit the moment and the drafts of the journal exist in French only for now; the other
+  languages have the first set of facts and gestures.
 - Legends stay on your side: other players do not see yours yet. That exchange is the next step.
 - The addon keeps the players you met, the last emotes seen and a short log in its saved variables, on your computer.
   It only sends addon messages when you run a diagnostic command (`probe`, `rate`, `ping`, `simulate`), or to answer
