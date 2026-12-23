@@ -65,8 +65,10 @@ end
 local KINDS = { faction = "faction", skill = "craft", quest = "deed", stat = "deed", map = "travel", zones = "travel", city = "travel", honorKills = "war", dishonorable = "war" }
 
 local wanted = { faction = {}, skill = {}, stat = {}, map = {} } -- ids the catalogue asks about
+local EDITION = 1 -- the latest edition loaded: not every language has the same
 for index, fact in ipairs(FRP.CATALOG) do
     fact.index, fact.group = index, group(fact)
+    EDITION = math.max(EDITION, fact.edition or 1)
     fact.kind = fact.kind or KINDS[sourceOf(fact.cond.any and fact.cond.any[1] or fact.cond)]
     each(fact.cond, function(c, source) if wanted[source] then wanted[source][c[source]] = true end end)
 end
@@ -216,7 +218,6 @@ end
 -- rule 6), nor when a new version brings it, nor when what proves it has just arrived. char.lookedFor[source]: the
 -- latest edition of the catalogue (fact.edition, 1 when absent) looked at with that source answering.
 -- A fact that stops holding is kept inactive with its date, so that it gets it back if it returns.
-local EDITION = 2
 local function lookedFor(fact, seen, s)
     local before, ready = true, true
     each(fact.cond, function(_, source)
