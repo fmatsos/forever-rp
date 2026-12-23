@@ -135,6 +135,11 @@ for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
 end
 local function since(moment, limit) return moment ~= nil and GetTime() - moment <= limit end
 
+-- Also what the journal says of the hour.
+function FRP.partOfDay(hour)
+    return (hour < 5 or hour >= 22) and "nuit" or hour < 9 and "matin" or hour < 18 and "jour" or "soir"
+end
+
 -- The flags of a gesture toward a target, here and now.
 function FRP.situation(gesture, target)
     local f = { [gesture == "npc" and "pnj" or gesture] = true }
@@ -177,15 +182,14 @@ function FRP.situation(gesture, target)
     f.auberge = resting and (not f.ville or isInn(place))
     if f.auberge then f.ville = false end
     f.dehors = not resting and not IsIndoors()
-    local hour = GetGameTime()
-    local day = hour >= 5 and hour < 22
-    f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and day and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
+    local part = FRP.partOfDay((GetGameTime()))
+    f[part] = true
+    f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and part ~= "nuit" and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
     f.foret = isIn(ELVEN_WOODS, zone)
     local weather = f.dehors and weatherFlag()
     if weather then f[weather], f.chaud = true, f.chaud and weather == "sable" end
     f.aprescombat, f.revenant = since(foughtAt, AFTER_FIGHT), since(returnedAt, AFTER_DEATH)
     gearFlags(f)
-    f[hour >= 5 and hour < 9 and "matin" or hour >= 9 and hour < 18 and "jour" or hour >= 18 and hour < 22 and "soir" or "nuit"] = true
     return f
 end
 
