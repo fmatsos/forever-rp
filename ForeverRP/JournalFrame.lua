@@ -150,12 +150,12 @@ end
 -- Saves what is in the boxes.
 local function keep()
     if not writing then return end
-    local text, title, journal = book.text:GetText(), book.title:GetText(), FRP.journal()
+    local text, title = book.text:GetText(), book.title:GetText()
     if writing.entry then
         FRP.changeEntry(writing.entry, text)
     else
         local day, entry = FRP.addEntry(text, writing.moment)
-        if entry then writing.day, writing.entry, page = day, entry, #journal end
+        if entry then writing.day, writing.entry, page = day, entry, #FRP.journal() end
     end
     -- Only a title one has changed: an entry begun before the new day goes on a page of its own.
     if writing.day and title ~= writing.title then FRP.titleDay(writing.day, title) end
@@ -179,8 +179,8 @@ local function sure(b)
 end
 
 local function showWriting()
-    local entry, journal = writing.entry, FRP.journal()
-    if not entry and journal[#journal] and FRP.isToday(journal[#journal]) then writing.day = journal[#journal] end -- the new entry goes there
+    local entry = writing.entry
+    if not entry then writing.day = FRP.todaysPage() end -- the new entry goes there
     book.when:SetText(FRP.sentence(FRP.momentName(entry or writing.moment)))
     writing.text, writing.title = entry and entry.text or "", writing.day and writing.day.title or ""
     book.title:SetText(writing.title)

@@ -40,10 +40,8 @@ local function wanted(topic) return texts() and FRP.inCharacter() and FRP.settin
 
 -- Today's draft of a kind that the player has not touched.
 local function todays(kind)
-    local journal = FRP.journal()
-    local day = journal[#journal]
-    if not day or not FRP.isToday(day) then return nil end
-    for _, entry in ipairs(day.entries) do if entry.draft and entry.draft.kind == kind then return entry end end
+    local day = FRP.todaysPage()
+    for _, entry in ipairs(day and day.entries or {}) do if entry.draft and entry.draft.kind == kind then return entry end end
 end
 
 local function draft(kind, vars, moment, about)

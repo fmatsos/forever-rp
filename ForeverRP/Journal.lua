@@ -16,7 +16,12 @@ FRP.journalUnsaved = false
 function FRP.journal() return FRP.charTable("journal") end
 
 local function today() return date("%Y-%m-%d", time() - NEW_DAY) end
-function FRP.isToday(day) return day.date == today() end
+-- Today's page, once something is written on it.
+function FRP.todaysPage()
+    local journal = FRP.journal()
+    local day = journal[#journal]
+    return day and day.date == today() and day or nil
+end
 
 -- When and where an entry begins.
 function FRP.journalMoment()
@@ -26,18 +31,13 @@ end
 
 local function add(text, moment, first)
     local journal = FRP.journal()
-    if first and journal[1] then
-        moment.text = text
-        table.insert(journal[1].entries, 1, moment)
-        return journal[1], moment
-    end
-    local day = journal[#journal]
-    if not day or not FRP.isToday(day) then
+    local day = first and journal[1] or FRP.todaysPage()
+    if not day then
         day = { date = today(), entries = {} }
         journal[#journal + 1] = day
     end
     moment.text = text
-    day.entries[#day.entries + 1] = moment
+    table.insert(day.entries, first and 1 or #day.entries + 1, moment)
     return day, moment
 end
 
@@ -79,12 +79,13 @@ function FRP.titleDay(day, title)
     if title ~= day.title then day.title, FRP.journalUnsaved = title, true end
 end
 
+local function remove(list, item)
+    for i, other in ipairs(list) do if other == item then return table.remove(list, i) end end
+end
 -- A day without entries is no page.
 function FRP.removeEntry(day, entry)
-    for i, other in ipairs(day.entries) do if other == entry then table.remove(day.entries, i) break end end
-    if #day.entries == 0 then
-        for i, other in ipairs(FRP.journal()) do if other == day then table.remove(FRP.journal(), i) break end end
-    end
+    remove(day.entries, entry)
+    if #day.entries == 0 then remove(FRP.journal(), day) end
     FRP.journalUnsaved = true
 end
 
