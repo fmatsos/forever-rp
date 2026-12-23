@@ -8,7 +8,10 @@ C_Map.GetMapChildrenInfo = function() return { { mapID = 1425 }, { mapID = 1426 
 explored = {} -- the maps come after the login, without any event
 fire("ADDON_LOADED", "ForeverRP")
 fire("PLAYER_LOGIN")
-fire("PLAYER_ENTERING_WORLD")
+currentMap = nil -- nor does the client know at once where one stands: in a capital, here
+fire("PLAYER_ENTERING_WORLD", true, false)
+currentMap = 1453
+fire("ZONE_CHANGED_NEW_AREA")
 explored = { [1425] = { {}, {}, {} }, [1426] = { {}, {}, {} }, [1446] = { {} } }
 runTimers()
 assert(FRP.lastSnapshot.zoneCount == 2 and FRP.lastSnapshot.answered.map, "read again")
@@ -127,6 +130,17 @@ click(book.previous)
 click(book.rows[1])
 click(book.delete)
 assert(#FRP.journal()[1].entries == 8 and book.faces.page:IsShown(), "discarded at once")
+
+-- By boat: behind a loading screen. A battleground is no region.
+local before = count()
+currentMap, instanceType = 1460, "pvp"
+fire("PLAYER_ENTERING_WORLD", false, false)
+fire("ZONE_CHANGED_NEW_AREA")
+assert(count() == before)
+currentMap, instanceType = 1445, "none"
+fire("PLAYER_ENTERING_WORLD", false, false)
+fire("ZONE_CHANGED_NEW_AREA")
+assert(count() == before + 1 and last().draft.kind == "travel", last().text)
 
 -- Every text, in every tone, for a man and a woman: nothing left of the markup, no game terms.
 local vars = { lieu = "Les Tarides", moi = "Borin", noms = "Aldric et Brenna", affaire = "le croc de Vagash", Affaire = "Le croc de Vagash", affaires = "le croc de Vagash et Froncechêne" }

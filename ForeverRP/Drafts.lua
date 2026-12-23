@@ -71,21 +71,21 @@ end
 
 -- ForeverRPCharDB.regions[map id] = true: entered with the addon. Those walked through before it are known too, but the
 -- client only tells some time after the login.
-local function regions() return FRP.charTable("regions") end
--- Where the character already stands is no news.
-FRP.on("PLAYER_ENTERING_WORLD", function()
-    local map = FRP.currentMap()
-    if map then regions()[map] = true end
-end)
+-- Where one stands after a login or a reload is no news: the first map the client gives, at PLAYER_ENTERING_WORLD or, when
+-- it knows none yet, at the ZONE_CHANGED_NEW_AREA that follows. A boat or a portal goes through a loading screen too.
+local placed = false
 local function arrived()
-    local map = FRP.currentMap()
-    local info = map and C_Map.GetMapInfo(map)
-    if not info or info.mapType ~= Enum.UIMapType.Zone or UnitOnTaxi("player") or regions()[map] then return end
-    regions()[map] = true
+    local map, regions = FRP.currentMap(), FRP.charTable("regions")
+    if not map or IsInInstance() then return end
+    if not placed then placed, regions[map] = true, true end
+    local info = C_Map.GetMapInfo(map)
+    if not info or info.mapType ~= Enum.UIMapType.Zone or UnitOnTaxi("player") or regions[map] then return end
+    regions[map] = true
     if FRP.walkedZones()[map] then return end
     local side, mine = FRP.CAPITALS[map], UnitFactionGroup("player")
     draft(not side and "travel" or side ~= mine and FRP.ENEMY.fr[mine] and "enemy" or "capital", { lieu = info.name })
 end
+FRP.on("PLAYER_ENTERING_WORLD", arrived)
 FRP.on("ZONE_CHANGED_NEW_AREA", arrived)
 
 ---------------------------------------------------------------- People: when gestures went both ways
