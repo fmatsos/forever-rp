@@ -27,6 +27,8 @@ local function write(source, vars)
     return FRP.renderGesture(source, 2, vars)
 end
 
+local function tell(kind, vars) return write(any(texts()[kind][FRP.tone()]), vars) end
+
 local function listed(names)
     if #names == 1 then return names[1] end
     return table.concat(names, ", ", 1, #names - 1) .. (FRP.grammar()["and"] or ", ") .. names[#names]
@@ -44,9 +46,9 @@ end
 
 local function draft(kind, vars, moment, about)
     if not wanted() then return end
-    local text = write(any(texts()[kind][FRP.tone()]), vars)
+    local text = tell(kind, vars)
     about = about or {}
-    about.kind = about.kind or kind
+    about.kind = kind
     FRP.addDraft(text, moment or FRP.journalMoment(), about)
 end
 
@@ -54,18 +56,16 @@ end
 
 local fell -- when and where, until one is back
 FRP.on("PLAYER_DEAD", function() fell = FRP.journalMoment() end)
-for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
-    FRP.on(event, function() -- PLAYER_ALIVE also comes when the spirit is released
-        if not fell or UnitIsDeadOrGhost("player") then return end
-        local moment, before = fell, todays("death")
-        fell = nil
-        if not before then return draft("death", { lieu = moment.place }, moment, { count = 1 }) end
-        if not wanted() then return end
-        before.draft.count = before.draft.count + 1
-        before.at, before.hour, before.place = moment.at, moment.hour, moment.place
-        FRP.rewriteDraft(before, write(any(texts().deaths[FRP.tone()]), { lieu = moment.place }))
-    end)
-end
+FRP.onReturn(function()
+    if not fell then return end
+    local moment, before = fell, todays("death")
+    fell = nil
+    if not before then return draft("death", { lieu = moment.place }, moment, { count = 1 }) end
+    if not wanted() then return end
+    before.draft.count = before.draft.count + 1
+    before.at, before.hour, before.place = moment.at, moment.hour, moment.place
+    FRP.rewriteDraft(before, tell("deaths", { lieu = moment.place }))
+end)
 
 ---------------------------------------------------------------- Regions
 
@@ -108,7 +108,7 @@ local function exchanged(guid, name)
     local names = before.draft.names
     for _, other in ipairs(names) do if other == name then return end end
     names[#names + 1] = name
-    FRP.rewriteDraft(before, write(any(texts().met_many[FRP.tone()]), { noms = listed(names) }))
+    FRP.rewriteDraft(before, tell("met_many", { noms = listed(names) }))
 end
 -- token: the game emote, nil for an /e line. A glare or an insult is no acquaintance, nor what is done out of character.
 local UNKIND = { hostility = true, rudeness = true, mockery = true }
@@ -122,11 +122,11 @@ end
 
 ---------------------------------------------------------------- Deeds of the legend, as they happen (Engine.lua)
 
-local KINDS = { deed = "deed", calling = "deed", craft = "craft", faction = "faction", war = "war" } -- the others are told otherwise, or not at all
+local TEXTS = { deed = "deed", calling = "deed", craft = "craft", faction = "faction", war = "war" } -- the others are told otherwise, or not at all
 function FRP.onDeed(fact)
     if fact.cond.max or fact.cond.dishonorable then return end -- hatred earned, innocents killed: not what these texts tell
-    if not KINDS[fact.kind] or KINDS[fact.kind] == "deed" and not fact.matter then return end
-    local kind = KINDS[fact.kind]
+    local kind = TEXTS[fact.kind]
+    if not kind or kind == "deed" and not fact.matter then return end
     if kind ~= "deed" and todays(kind) then return end -- once a day is enough
     draft(kind, { affaire = fact.matter }, nil, { fact = fact.id })
 end

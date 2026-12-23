@@ -87,6 +87,13 @@ function FRP.on(event, fn)
     table.insert(handlers[event], fn)
 end
 
+-- fn() once the character lives again. PLAYER_ALIVE also comes when the spirit is released.
+function FRP.onReturn(fn)
+    for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
+        FRP.on(event, function() if not UnitIsDeadOrGhost("player") then fn() end end)
+    end
+end
+
 ---------------------------------------------------------------- Commands
 
 FRP.commands = {}

@@ -128,11 +128,7 @@ local AFTER_FIGHT, AFTER_DEATH = 60, 10 * 60
 local foughtAt, returnedAt, wasDead = nil, nil, false
 FRP.on("PLAYER_REGEN_ENABLED", function() if not wasDead then foughtAt = GetTime() end end)
 FRP.on("PLAYER_DEAD", function() wasDead, foughtAt = true, nil end)
-for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
-    FRP.on(event, function() -- PLAYER_ALIVE also comes when the spirit is released
-        if wasDead and not UnitIsDeadOrGhost("player") then wasDead, returnedAt = false, GetTime() end
-    end)
-end
+FRP.onReturn(function() if wasDead then wasDead, returnedAt = false, GetTime() end end)
 local function since(moment, limit) return moment ~= nil and GetTime() - moment <= limit end
 
 -- Also what the journal says of the hour.
