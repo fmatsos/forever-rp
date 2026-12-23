@@ -165,10 +165,10 @@ function FRP.situation(gesture, target)
         if target.role then f[target.role] = true end
         f.comptoir, f.bienvu = COUNTER[target.role], target.welcome
     else
-        -- Someone met a moment ago is neither a stranger nor an old acquaintance.
+        -- Someone spoken to a moment ago is neither a stranger nor an old acquaintance.
         local e = FRP.encounter(target.guid)
-        f.inconnu = not e
-        f.connu = e ~= nil and (e.days >= 2 or time() - e.first > 3600)
+        f.inconnu = FRP.isStranger(target.guid)
+        f.connu = e ~= nil and not f.inconnu and (e.days >= 2 or time() - e.first > 3600)
         f.ami = e ~= nil and e.days >= FRP.COMPANION_DAYS
     end
     -- Place and hour

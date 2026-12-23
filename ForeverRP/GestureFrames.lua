@@ -110,7 +110,7 @@ local function offerReply(target, text, kind, token)
         entries[#entries + 1] = entry
     end
     entries[#entries + 1] = { label = L.IGNORE, icon = "Interface\\Buttons\\UI-GroupLoot-Pass-Up", click = function() end }
-    local reply = { title = text, entries = entries, reply = true, from = target.guid, at = GetTime() }
+    local reply = { title = text, entries = entries, reply = true }
     sources.reply = reply
     FRP.showGestures()
     C_Timer.After(FRP.setting("bubbleTime"), function()
@@ -129,13 +129,13 @@ local function sender(full, guid)
 end
 
 -- Someone addressed you: recorded, and replies are offered when the moment allows.
+local moved = {} -- guid -> when their last game emote came
 local function addressed(full, guid, title, token)
     FRP.meet(guid, full)
+    -- Someone else's Forever RP: the movement, then the line that tells it. One gesture, and the movement says more of its kind.
+    if token then moved[guid] = GetTime() elseif GetTime() - (moved[guid] or -10) < 2 then return end
     FRP.gestureReceived(guid, full, token)
     if not FRP.inCharacter() or not FRP.setting("bubble") or InCombatLockdown() then return end
-    -- Someone else's Forever RP: the movement, then the line that tells it. One gesture, and the movement says more of its kind.
-    local last = sources.reply
-    if not token and last and last.from == guid and GetTime() - last.at < 2 then return end
     offerReply(sender(full, guid), title, FRP.EMOTE_KIND[token] or "other", token)
 end
 

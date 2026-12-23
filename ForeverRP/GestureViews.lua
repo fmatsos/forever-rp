@@ -303,8 +303,13 @@ local function pick(i)
     for n, b in ipairs(wheel.buttons) do b.ring:SetShown(n == i) end
     local entry = wheel.source.entries[i]
     wheel.name:SetText(entry and entry.label or wheel.source.title)
-    wheel.line:SetText(entry and entry.preview or "")
-    wheel.back:SetShown(entry ~= nil and entry.preview ~= nil)
+    local told = {}
+    if entry then
+        told[1] = entry.preview
+        if entry.move then told[#told + 1] = "|cffb3b3b3" .. L.MOVE_SHOWN:format(FRP.emoteLabel(entry.move)) .. "|r" end
+    end
+    wheel.line:SetText(table.concat(told, "\n"))
+    wheel.back:SetShown(#told > 0)
 end
 
 -- The gesture the mouse points at: the direction counts, not the distance. It is taken from the place of the mouse when the

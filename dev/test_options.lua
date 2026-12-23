@@ -287,7 +287,8 @@ local function pointAt(x, y)
     wheel.scripts.OnUpdate(wheel)
     return wheel.name.text
 end
-assert(pointAt(0, 90) == entries[1].label and wheel.line.text == entries[1].preview)
+assert(pointAt(0, 90) == entries[1].label and wheel.line.text:find(entries[1].preview, 1, true) == 1
+    and wheel.line.text:find(FRP.emoteLabel(entries[1].move), 1, true), "the line, and the movement")
 ForeverRP_Wheel(false)
 assert(#chatSent == 1 and not wheel:IsShown())
 assert(pointAt(80, -40) == entries[2].label)

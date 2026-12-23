@@ -346,7 +346,7 @@ ForeverRPDB.settings.telling = "text"
 move, said = play("thanks")
 assert(move == nil and said.kind == "EMOTE")
 local m = open("moves")
-assert(m.current.text == FRP.L.MOVES_NONE and m.tell.text == "Comme dans Gestes : Phrase entière, sans mouvement  >")
+assert(m.current.text == FRP.L.MOVES_NONE and m.tell.text == "Selon Gestes : Phrase entière, sans mouvement  >")
 while m.pick.text ~= "Remercier  >" do m.pick.scripts.OnClick() end
 m.tell.scripts.OnClick()
 assert(ForeverRPCharDB.telling.thanks == "full" and m.current.text:find("Remercier"))
@@ -378,7 +378,7 @@ play("npc", keeper)
 assert(emotesDone[1].target == nil)
 keeper.guid = "Creature-0-1"
 play("npc", keeper)
-assert(emotesDone[1].target == "Gwenna")
+assert(emotesDone[1].target == "none", "for nobody, never for the present target")
 -- Someone else's Forever RP sends a movement, then a line that names you: one gesture, answered as the movement asks.
 now = now + 60
 emote("Aldric Ventegris vous remercie.", "Aldric Ventegris", ALDRIC)
@@ -388,4 +388,34 @@ assert(asked and FRP.gestureSources.reply == asked)
 now = now + 5
 fire("CHAT_MSG_EMOTE", "serre la main de Borin.", "Aldric Ventegris", "", "", "", "", 0, 0, "", 0, 43, ALDRIC)
 assert(FRP.gestureSources.reply ~= asked)
+now = now + 60 -- two people at once: each line goes with its own movement
+emote("Aldric Ventegris vous remercie.", "Aldric Ventegris", ALDRIC)
+emote("Brenna Clairval vous fait signe.", "Brenna Clairval", "Player-1-0007")
+asked = FRP.gestureSources.reply
+fire("CHAT_MSG_EMOTE", "serre la main de Borin.", "Aldric Ventegris", "", "", "", "", 0, 0, "", 0, 43, ALDRIC)
+assert(asked.title:find("Brenna") and FRP.gestureSources.reply == asked)
+-- The player's own words: any quotation marks, several speeches, refusals, names and markup that must not count.
+for line, expected in pairs({ ['lève la main vers {cible} : "Tête de bois !"'] = "HAIL", ["salue {cible} : “Hoche donc !”"] = "HAIL", ["secoue la tête."] = "NO",
+    ["fait non de la tête."] = "NO", ["accueille {cible} d'une robuste étreinte."] = "HAIL", ["coupe la parole à {cible}."] = "HAIL",
+    ["s’incline devant {cible}."] = "BOW", ["regarde {salutation}."] = "HAIL" }) do
+    own("greet", line)
+    local got = play("greet")
+    assert(got == expected, line .. " " .. tostring(got))
+end
+for line, words in pairs({ ['dit : "Salut !"'] = "Salut !", ["dit : «\194\160Salut\194\160!\194\160»"] = "Salut !", ["dit “Oui”, puis « Non »."] = "Oui Non", ["dit „Ja“."] = "Ja" }) do
+    assert(FRP.spokenPart(line) == words, line)
+end
+assert(FRP.spokenPart("n'a rien à dire") == nil and FRP.spokenPart('un " seul') == nil)
+own("greet", nil)
+-- The chat locked: a game emote is held back too. A hostile movement of one's own makes no acquaintance.
+C_ChatInfo.InChatMessagingLockdown = function() return true end
+emotesDone = {}
+FRP.sendEmote("WAVE", lena)
+assert(#emotesDone == 0)
+C_ChatInfo.InChatMessagingLockdown = locked
+-- Someone one has not spoken to is a stranger for the lines too.
+FRP.meet("Player-1-0060", "Orik")
+ForeverRPDB.encounters["Player-1-0060"].first = time() - 7200
+local flags = FRP.situation("present", { name = "Orik", sex = 2, guid = "Player-1-0060" })
+assert(flags.inconnu and not flags.connu)
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

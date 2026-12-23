@@ -223,7 +223,7 @@ ChatFontNormal = {}
 -- No TOAST: missing on Forever, as the 0.4.0 log showed.
 local TOKENS = { "WAVE", "BOW", "SALUTE", "SMILE", "BLUSH", "LAUGH", "GRIN", "ROLLEYES", "SHRUG", "THANK", "YW",
     "COMFORT", "PAT", "DANCE", "GLARE", "CALM", "NOD", "AGREE", "SIGH", "NO", "CONFUSED", "CHEER", "KNEEL", "HUG",
-    "HAIL", "HELLO", "DRINK", "VICTORY", "BYE", "CLAP", "KISS" }
+    "HAIL", "HELLO", "DRINK", "VICTORY", "BYE", "CLAP", "KISS", "PRAY" }
 MAXEMOTEINDEX = #TOKENS
 for i, token in ipairs(TOKENS) do
     _G["EMOTE" .. i .. "_TOKEN"] = token

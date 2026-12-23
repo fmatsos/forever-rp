@@ -8,8 +8,8 @@ local GOLD, TEXT, GREY = { 1, 0.82, 0 }, { 0.9, 0.9, 0.9 }, { 0.7, 0.7, 0.7 }
 local WIDTH, ROW_HEIGHT = 560, 46
 
 local function quoted(look)
-    local open, close = FRP.quotes()
-    return FRP.filled(look) and open .. look .. close
+    local grammar = FRP.grammar()
+    return FRP.filled(look) and grammar.open:gsub("^[ :%.]+", ""):gsub("^：", "") .. look .. grammar.close
 end
 
 -- Lines for the tooltip: title, epithet, first sight, the best facts, character.

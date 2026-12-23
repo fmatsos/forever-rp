@@ -138,7 +138,7 @@ Un panneau qui propose des gestes adaptés au moment présent. Ce n'est pas une 
 
 **Lien avec les autres couches** : une interaction jouée dans les deux sens enregistre une rencontre, peut ouvrir un témoignage et, à la longue, le lien « compagnon de route ». Les gestes **ne modifient pas** le caractère : ils sont déclaratifs, donc pas une preuve.
 
-**Envoi** : des boutons simples. Un geste est **soit** une emote du jeu (`C_ChatInfo.PerformEmote(jeton, "Prénom Nom")`, dont le texte du jeu suffit), **soit** une ligne `/e` (`C_ChatInfo.SendChatMessage(…, "EMOTE")`), jamais les deux : le chat répéterait deux fois la même action. Les réponses proposent des emotes du jeu et une ligne du ton du joueur.
+**Envoi** : des boutons simples. Un geste est **soit** une emote du jeu (`C_ChatInfo.PerformEmote(jeton, "Prénom Nom")`, dont le texte du jeu suffit), **soit** une phrase de l'addon, accompagnée ou non d'un mouvement (section 8, « Mouvements »). Les réponses proposent des emotes du jeu et une ligne du ton du joueur.
 
 **Reconnaissance des emotes reçues** : les textes exacts du client (« %s vous fait signe. »), tirés des tables `EmotesText` et `EmotesTextData` de WoW Forever (produit `wowf`, export wago.tools), versions dirigées vers « vous » seulement. `dev/gen_emote_texts.py` les écrit en motifs Lua (`EmoteTexts_frFR.lua`, `EmoteTexts_enUS.lua`).
 

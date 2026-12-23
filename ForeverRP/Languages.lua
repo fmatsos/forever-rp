@@ -9,11 +9,6 @@ FRP.PIECES, FRP.VOICES, FRP.ACCENTS, FRP.ROLES, FRP.GRAMMAR = {}, {}, {}, {}, {}
 -- The text of the player's language in { fr = ..., en = ... }.
 function FRP.tr(texts) return texts[FRP.lang] or texts.en end
 function FRP.grammar() return FRP.GRAMMAR[FRP.lang] or FRP.GRAMMAR.en end
--- The marks around what is said, without what comes before them in a line.
-function FRP.quotes()
-    local grammar = FRP.grammar()
-    return (grammar.open:gsub("^[ :%.]+", ""):gsub("^：", "")), grammar.close
-end
 
 function FRP.addLanguage(lang, T)
     local function each(targets, texts) for key, text in pairs(texts or {}) do targets[key][lang] = text end end

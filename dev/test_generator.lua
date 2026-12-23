@@ -25,6 +25,8 @@ local f = facts("greet", { name = "Pim", sex = 2, race = "Gnome", class = "MAGE"
 assert(f.gnome and f.mage and f.petit and f.jeune and f.inconnu and f.dehors and f.jour and f.forge and not f.connu and not f.auberge)
 -- Just met: no longer a stranger, not an old acquaintance yet ("Tiens, encore toi" right after an introduction).
 FRP.meet("Player-1-0009", "Pim")
+assert(facts("greet", { name = "Pim", sex = 2, guid = "Player-1-0009" }).inconnu, "seen, not spoken to")
+FRP.greeted("Player-1-0009")
 f = facts("greet", { name = "Pim", sex = 2, guid = "Player-1-0009" })
 assert(not f.inconnu and not f.connu)
 ForeverRPDB.encounters["Player-1-0009"].first = time() - 7200

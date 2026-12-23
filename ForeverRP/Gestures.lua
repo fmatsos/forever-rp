@@ -138,10 +138,10 @@ function FRP.prepareGesture(gesture, target)
 end
 
 -- A game emote aimed at someone, by name, without changing the target (PerformEmote's targetName). An NPC goes by the target
--- when it is the one: its name alone may not be enough.
+-- when it is the one; else the emote is for nobody, since its name alone may not be enough and the present target would get it.
 local function perform(token, target)
     local name = target.full
-    if target.npc and UnitExists("target") and UnitGUID("target") == target.guid then name = nil end
+    if target.npc then name = not (UnitExists("target") and UnitGUID("target") == target.guid) and "none" or nil end
     C_ChatInfo.PerformEmote(token, name, true)
 end
 
@@ -159,7 +159,7 @@ function FRP.sendGesture(target, prepared)
     saidAt[target.name .. "\n" .. raw] = time()
     FRP.meet(target.guid, target.full)
     FRP.greeted(target.guid)
-    FRP.gestureGiven(target.guid, target.full)
+    FRP.gestureGiven(target.guid, target.full, prepared.move)
 end
 
 -- Is your name in the text, as a whole word where words are apart, in any Russian case? Signs outside ASCII (« “ ¡ …) are
@@ -302,6 +302,7 @@ end
 -- A game emote alone, in reply to another.
 function FRP.sendEmote(token, target)
     if InCombatLockdown() then return end
+    if C_ChatInfo.InChatMessagingLockdown() then return FRP.print("%s", L.LOCKDOWN) end
     perform(token, target)
     FRP.meet(target.guid, target.full)
     FRP.gestureGiven(target.guid, target.full, token)

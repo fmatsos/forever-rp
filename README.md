@@ -13,7 +13,7 @@ World of Warcraft: Forever: English, French, German, Spanish, Portuguese, Russia
   character come with time. *Why?* shows where each line comes from; the options can hide it.
 - **Gestures.** Target a friendly player or NPC: a small bar above your action bars offers what suits the moment
   (introduce yourself, greet, raise a glass at an inn or in town, thank, take leave). Hover to read the line, click to play it:
-  the character makes the matching movement and the line is told with `/e`. Per gesture, you can choose other movements,
+  the character makes the matching movement (the game writes its own line for it), then your line is told with `/e`. Per gesture, you can choose other movements,
   keep only the spoken words, or have the line without any movement. Four tones: noble, rough, mysterious, jovial, or your own lines.
 - **Replies.** When someone aims an emote at you, the same bar offers fitting answers, one click each. The replies can be
   changed for a whole kind of emote or for a single one.

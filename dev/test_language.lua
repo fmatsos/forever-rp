@@ -255,6 +255,22 @@ for _, tone in ipairs(FRP.TONES) do
 end
 FRP.identity().tone = nil
 assert(called.NOD and called.BOW and moves > 25, moves .. " acts with a movement of their own")
+local EXPECTED = { -- act -> its movement
+    fr = { ["hoche la tête"] = "NOD", ["fait signe à {cible} de se taire"] = "NOD", ["s'incline devant {cible}"] = "BOW" },
+    en = { ["bows [his|her] head to {cible}"] = "NOD", ["shakes [his|her] head"] = "NO", ["bows to {cible}"] = "BOW", ["rises with [his|her] cup to salute {cible}"] = "DRINK",
+        ["offers a warm {salutation}"] = "HAIL", ["looks {cible} over from head to foot"] = "HAIL" },
+    de = { ["stößt mit der Faust gegen die von {cible}"] = "HAIL", ["schüttelt den Kopf"] = "NO", ["nickt {cible} zu"] = "NOD", ["macht einen Knicks"] = "BOW" },
+    es = { ["niega con la cabeza"] = "NO", ["inclina la cabeza ante {cible}"] = "NOD", ["se planta con los brazos en jarras"] = "HAIL" },
+    pt = { ["nega com a cabeça"] = "NO", ["acena com a cabeça para {cible}"] = "NOD", ["examina {cible} da cabeça aos pés"] = "HAIL", ["pousa a mão no coração"] = "HAIL" },
+    ru = { ["стискивает {cible:2} руку"] = "HAIL", ["кивает {cible:2}"] = "NOD", ["рассказывает о своем из клана"] = "HAIL", ["кланяется {cible:2}"] = "BOW" },
+    ko = { ["{cible}의 부탁을 거절한다"] = "HAIL", ["고개를 젓는다"] = "NO", ["{cible}에게 고개를 끄덕인다"] = "NOD", ["{cible}에게 넙죽 절한다"] = "BOW" },
+    zh = { ["朝{cible}摇了摇头"] = "NO", ["冲{cible}点点头"] = "NOD", ["向{cible}行礼"] = "BOW" },
+    tw = { ["朝{cible}搖頭"] = "NO", ["向{cible}點頭"] = "NOD", ["向{cible}行禮"] = "BOW" },
+}
+for act, expected in pairs(EXPECTED[LANG]) do
+    local got = FRP.moveFor("greet", { { act } })
+    assert(got == expected, act .. " " .. tostring(got))
+end
 local grammar = FRP.grammar()
 assert(FRP.spokenPart("x" .. grammar.open .. "Borin" .. grammar.close) == "Borin" and FRP.spokenPart("x" .. grammar.stop) == nil)
 FRP.refresh()
