@@ -44,10 +44,13 @@ EmoteTexts_koKR.lua [AllowLoadTextLocale koKR]
 EmoteTexts_zhCN.lua [AllowLoadTextLocale zhCN]
 EmoteTexts_zhTW.lua [AllowLoadTextLocale zhTW]
 Gestures.lua
+Widgets.lua
 GestureFrames.lua
+GestureViews.lua
 Journal.lua
 Drafts.lua
 JournalFrame.lua
 Sheet.lua
+OptionsPages.lua
 Options.lua
 Probe.lua

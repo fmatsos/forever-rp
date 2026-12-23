@@ -226,7 +226,7 @@ local function buildWriting()
     book.cancel:SetPoint("LEFT", book.done, "RIGHT", 4, 0)
     book.read = button(f, 84, L.JOURNAL_READ, function()
         keep()
-        reading = { lines = FRP.spokenLines(writing.entry.text), next = 0, channel = "SAY" }
+        reading = { lines = FRP.spokenLines(writing.entry.text), next = 0, channel = FRP.setting("readChannel") }
         show("read")
     end)
     book.read:SetPoint("LEFT", book.cancel, "RIGHT", 4, 0)
@@ -240,27 +240,30 @@ end
 
 ---------------------------------------------------------------- Read to the players around
 
-local CHANNELS = { "SAY", "EMOTE", "GROUP", "GUILD" }
-local function heard(channel)
-    if channel == "GROUP" then return IsInGroup() end
-    return channel ~= "GUILD" or IsInGuild()
-end
-local function channelName(channel) -- the client's own words
+-- Where it is read is chosen in the options.
+FRP.CHANNELS = { "SAY", "EMOTE", "GROUP", "GUILD" }
+function FRP.channelName(channel) -- the client's own words
     return _G[channel == "GROUP" and "PARTY" or channel] or channel
+end
+-- Why nobody would hear, in the client's own words; nil when someone may.
+local function unheard(channel)
+    if channel == "GROUP" and not IsInGroup() then return ERR_NOT_IN_GROUP or "" end
+    if channel == "GUILD" and not IsInGuild() then return ERR_GUILD_PLAYER_NOT_IN_GUILD or "" end
 end
 
 -- Before the first line, said aloud, the character opens the notebook.
 local function showReading()
     local line = reading.next == 0 and (reading.channel == "SAY" and L.JOURNAL_OPENS or reading.lines[1]) or reading.lines[reading.next]
     book.line:SetText(line or "")
-    book.channel:SetText(channelName(reading.channel) .. "  >")
-    book.channel:SetEnabled(reading.next == 0 or reading.next == 1)
-    book.say:SetEnabled(line ~= nil)
+    local nobody = unheard(reading.channel)
+    book.channel:SetText(nobody or FRP.channelName(reading.channel))
+    book.say:SetEnabled(line ~= nil and not nobody)
     book.say:SetText(L.JOURNAL_SAY:format(math.min(math.max(reading.next, 1), #reading.lines), #reading.lines))
 end
 
 local function sayNext()
     if C_ChatInfo.InChatMessagingLockdown() then return FRP.print("%s", L.LOCKDOWN) end
+    if unheard(reading.channel) then return showReading() end -- the group was left meanwhile
     if reading.next == 0 then
         reading.next = 1
         if reading.channel == "SAY" then
@@ -278,16 +281,10 @@ local function buildReading()
     local f = face("read")
     book.line = ink(f, INK, TEXT_WIDTH)
     book.line:SetPoint("TOPLEFT", MARGIN - 8, -24)
-    book.channel = button(f, 110, "", function()
-        local i = 1
-        for n, channel in ipairs(CHANNELS) do if channel == reading.channel then i = n end end
-        repeat i = i % #CHANNELS + 1 until heard(CHANNELS[i])
-        reading.channel = CHANNELS[i]
-        showReading()
-    end)
-    book.channel:SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
+    book.channel = ink(f, PALE, TEXT_WIDTH)
+    book.channel:SetPoint("BOTTOMLEFT", MARGIN - 8, 40)
     book.say = button(f, 110, "", sayNext)
-    book.say:SetPoint("LEFT", book.channel, "RIGHT", 4, 0)
+    book.say:SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
     button(f, 84, L.BACK, function() show("page") end):SetPoint("LEFT", book.say, "RIGHT", 4, 0)
 end
 

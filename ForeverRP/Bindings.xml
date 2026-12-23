@@ -1,0 +1,29 @@
+<Bindings>
+	<Binding name="FOREVERRP_WHEEL" runOnUp="true" category="BINDING_HEADER_FOREVERRP">
+		ForeverRP_Wheel(keystate == "down")
+	</Binding>
+	<Binding name="FOREVERRP_GESTURE1" category="BINDING_HEADER_FOREVERRP">
+		ForeverRP_Gesture(1)
+	</Binding>
+	<Binding name="FOREVERRP_GESTURE2" category="BINDING_HEADER_FOREVERRP">
+		ForeverRP_Gesture(2)
+	</Binding>
+	<Binding name="FOREVERRP_GESTURE3" category="BINDING_HEADER_FOREVERRP">
+		ForeverRP_Gesture(3)
+	</Binding>
+	<Binding name="FOREVERRP_GESTURE4" category="BINDING_HEADER_FOREVERRP">
+		ForeverRP_Gesture(4)
+	</Binding>
+	<Binding name="FOREVERRP_GESTURE5" category="BINDING_HEADER_FOREVERRP">
+		ForeverRP_Gesture(5)
+	</Binding>
+	<Binding name="FOREVERRP_GESTURE6" category="BINDING_HEADER_FOREVERRP">
+		ForeverRP_Gesture(6)
+	</Binding>
+	<Binding name="FOREVERRP_SHEET" category="BINDING_HEADER_FOREVERRP">
+		ForeverRP_Sheet()
+	</Binding>
+	<Binding name="FOREVERRP_JOURNAL" category="BINDING_HEADER_FOREVERRP">
+		ForeverRP_Journal()
+	</Binding>
+</Bindings>

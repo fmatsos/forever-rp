@@ -34,7 +34,9 @@ local function listed(names)
     return table.concat(names, ", ", 1, #names - 1) .. (FRP.grammar()["and"] or ", ") .. names[#names]
 end
 
-local function wanted() return texts() and FRP.inCharacter() and FRP.setting("drafts") end
+-- topic: the setting of what it tells (Options > Journal).
+local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", enemy = "Regions", met = "People", companion = "People" }
+local function wanted(topic) return texts() and FRP.inCharacter() and FRP.setting("drafts") and FRP.setting("drafts" .. topic) end
 
 -- Today's draft of a kind that the player has not touched.
 local function todays(kind)
@@ -45,7 +47,7 @@ local function todays(kind)
 end
 
 local function draft(kind, vars, moment, about)
-    if not wanted() then return end
+    if not wanted(TOPICS[kind] or "Deeds") then return end
     about = about or {}
     about.kind = kind
     FRP.addDraft(tell(kind, vars), moment or FRP.journalMoment(), about)
@@ -60,7 +62,7 @@ FRP.onReturn(function()
     local moment, before = fell, todays("death")
     fell = nil
     if not before then return draft("death", { lieu = moment.place }, moment, { count = 1 }) end
-    if not wanted() then return end
+    if not wanted("Deaths") then return end
     before.draft.count = before.draft.count + 1
     before.at, before.hour, before.place = moment.at, moment.hour, moment.place
     FRP.rewriteDraft(before, tell("deaths", { lieu = moment.place }))
@@ -111,7 +113,7 @@ local function exchanged(guid, name)
 end
 -- token: the game emote, nil for an /e line. A glare or an insult is no acquaintance, nor what is done out of character.
 local UNKIND = { hostility = true, rudeness = true, mockery = true }
-local function counts(token) return wanted() and not UNKIND[FRP.EMOTE_KIND[token] or ""] end
+local function counts(token) return wanted("People") and not UNKIND[FRP.EMOTE_KIND[token] or ""] end
 function FRP.gestureGiven(guid, name, token)
     if guid and guid:find("^Player%-") and counts(token) then gave[guid] = true exchanged(guid, name) end
 end
@@ -136,7 +138,7 @@ end
 -- It opens the first page, before what the addon may already have noted.
 function FRP.prologue()
     local char, legend = ForeverRPCharDB, FRP.legend
-    if char.prologue or not legend or not FRP.lastSnapshot.complete or FRP.lastSnapshot.answered.stat == false or not wanted() then return end
+    if char.prologue or not legend or not FRP.lastSnapshot.complete or FRP.lastSnapshot.answered.stat == false or not wanted("Prologue") then return end
     char.prologue = true
     for _, day in ipairs(FRP.journal()) do
         for _, entry in ipairs(day.entries) do if not entry.draft then return end end

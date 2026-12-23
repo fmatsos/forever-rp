@@ -1,0 +1,386 @@
+local _, FRP = ...
+local L = FRP.L
+
+-- Where the gestures of GestureFrames.lua are shown, as the player chose (setting "place"):
+--   bar     a strip above the action bars
+--   chat    the same strip, against the chat window
+--   target  one button on the target's frame, which opens a menu
+--   wheel   nothing, until the key of the wheel is pressed
+-- Replies, and an NPC who talks without being the target, have no target frame to hang on: with "target" and "wheel" they
+-- go to a strip ("repliesAt"). So does everything when the wheel has no key, or the game's target frame is not there.
+
+local sources = FRP.gestureSources
+
+local function lineTooltip(owner, entry, anchor)
+    GameTooltip:SetOwner(owner, anchor)
+    GameTooltip:AddLine(entry.label, 1, 0.82, 0)
+    if entry.preview then GameTooltip:AddLine(entry.preview, 1, 1, 1, true) end
+    GameTooltip:Show()
+end
+
+-- A frame's edges, in UIParent's units.
+local function edges(frame)
+    if not frame then return nil end
+    local left, bottom, width, height = frame:GetRect()
+    if not left then return nil end
+    local scale = frame:GetEffectiveScale() / UIParent:GetEffectiveScale()
+    return { left = left * scale, bottom = bottom * scale, right = (left + width) * scale, top = (bottom + height) * scale }
+end
+
+---------------------------------------------------------------- Strip: above the action bars, or against the chat
+
+local PAD, SPACE, TITLE, LONGEST = 5, 4, 16, 640
+local strip
+
+-- The place at rest under the mouse: full opacity, and nothing changes there until it leaves, so that a click never
+-- reaches another gesture, or another person, than the one aimed at.
+local function hovered(self)
+    if self:IsMouseOver() then return end
+    self:SetScript("OnUpdate", nil)
+    FRP.showGestures()
+end
+
+local function stripButton()
+    local b = CreateFrame("Button", nil, strip)
+    b.icon = b:CreateTexture(nil, "ARTWORK")
+    b.icon:SetPoint("LEFT")
+    b.icon:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+    b.edge = b:CreateTexture(nil, "OVERLAY")
+    b.edge:SetAtlas("UI-HUD-ActionBar-IconFrame")
+    b.edge:SetAllPoints(b.icon)
+    b.label = FRP.text(b, "GameFontHighlightSmall")
+    b.label:SetPoint("LEFT", b.icon, "RIGHT", 5, 0)
+    local glow = b:CreateTexture(nil, "HIGHLIGHT")
+    glow:SetAllPoints()
+    glow:SetColorTexture(1, 0.82, 0, 0.25)
+    b:SetScript("OnEnter", function(self)
+        lineTooltip(self, self.entry, "ANCHOR_TOP")
+        strip:SetAlpha(1)
+        strip:SetScript("OnUpdate", hovered)
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    b:SetScript("OnClick", function(self)
+        FRP.playGesture(strip.source, self.entry)
+        if strip:IsShown() then lineTooltip(self, self.entry, "ANCHOR_TOP") else GameTooltip:Hide() end
+    end)
+    return b
+end
+
+-- The game's bars that may stand on the main one, and the room its cast bar takes above them unless it was moved.
+local BARS = { "MultiBarBottomLeft", "MultiBarBottomRight", "StanceBar", "PetActionBar", "PossessActionBar", "MainMenuBarVehicleLeaveButton" }
+local CAST_BAR = 42
+
+local function overBars()
+    local gap, side = FRP.setting("barGap"), FRP.setting("barSide")
+    local main = MainActionBar and MainActionBar:IsVisible() and edges(MainActionBar)
+    if not main then return strip:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 130 + gap) end
+    local top, before = main.top, nil
+    repeat -- one storey at a time, whatever their order
+        before = top
+        for _, name in ipairs(BARS) do
+            local bar = _G[name]
+            local e = bar and bar:IsVisible() and edges(bar)
+            if e and e.left < main.right and e.right > main.left and e.bottom < top + 20 and e.top > top then top = e.top end
+        end
+    until top == before
+    local cast = PlayerCastingBarFrame
+    if cast and cast.IsInDefaultPosition and cast:IsInDefaultPosition() then top = top + CAST_BAR end
+    local x = side == "left" and main.left or side == "right" and main.right or (main.left + main.right) / 2
+    strip:SetPoint(side == "left" and "BOTTOMLEFT" or side == "right" and "BOTTOMRIGHT" or "BOTTOM", UIParent, "BOTTOMLEFT", x, top + gap)
+end
+
+local function byChat()
+    local chat, side = edges(ChatFrame1), FRP.setting("chatSide")
+    if not chat then return overBars() end
+    if side == "top" then -- above the tabs
+        strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", chat.left, chat.top + 30)
+    elseif side == "bottom" then -- below the line one types in
+        strip:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", chat.left, chat.bottom - 36)
+    else
+        strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", chat.right + 24, chat.bottom)
+    end
+end
+
+-- Lays the buttons out in rows, or in one column; returns the size they take.
+local function layOut(entries, size, named, column)
+    local x, y, widest, across = 0, 0, 0, 0
+    for i, entry in ipairs(entries) do
+        local b = strip.buttons[i] or stripButton()
+        strip.buttons[i] = b
+        b.entry = entry
+        b.icon:SetSize(size, size)
+        b.icon:SetTexture(entry.icon)
+        b.label:SetText(named and entry.label or "")
+        local width = named and size + 13 + math.ceil(b.label:GetStringWidth()) or size
+        across = math.max(across, width)
+        if i > 1 and (column or x + width > LONGEST) then x, y = 0, y + size + SPACE end
+        b:SetSize(width, size)
+        b:ClearAllPoints()
+        b:SetPoint("TOPLEFT", PAD + x, -strip.head - y)
+        b:Show()
+        x = x + width + SPACE
+        widest = math.max(widest, x - SPACE)
+    end
+    if column then for i = 1, #entries do strip.buttons[i]:SetWidth(across) end end
+    for i = #entries + 1, #strip.buttons do strip.buttons[i]:Hide() end
+    return widest, y + size
+end
+
+local function showStrip(source, at)
+    if not source then
+        if strip then strip:Hide() end
+        return
+    end
+    if not strip then
+        strip = CreateFrame("Frame", "ForeverRPBar", UIParent)
+        strip:SetClampedToScreen(true)
+        strip.back = strip:CreateTexture(nil, "BACKGROUND")
+        strip.back:SetAllPoints()
+        strip.back:SetColorTexture(0, 0, 0, 0.55)
+        strip.title = FRP.text(strip, "GameFontNormalSmall")
+        strip.title:SetPoint("TOPLEFT", PAD + 2, -PAD)
+        strip.title:SetWordWrap(false)
+        strip.buttons = {}
+        strip:Hide()
+    end
+    if strip:IsShown() and strip.source ~= source and strip:IsMouseOver() then return strip:SetScript("OnUpdate", hovered) end
+    strip.source = source
+    -- Who it is about can be left out; what was done to you cannot.
+    local titled = source == sources.reply or FRP.setting("gestureTitle")
+    strip.title:SetText(titled and source.title or "")
+    strip.head = PAD + (titled and TITLE or 0)
+    local width, height = layOut(source.entries, FRP.setting(at .. "Size"), FRP.setting(at .. "Look") == "names", at == "chat" and FRP.setting("chatSide") == "right")
+    if titled then width = math.max(width, math.min(strip.title:GetUnboundedStringWidth() + 4, 300)) end
+    strip.title:SetWidth(width)
+    strip:SetSize(width + 2 * PAD, height + strip.head + PAD)
+    strip.back:SetShown(FRP.setting(at .. "Back"))
+    strip:ClearAllPoints()
+    if at == "chat" then byChat() else overBars() end
+    strip:Show()
+    strip:SetAlpha(strip:IsMouseOver() and 1 or FRP.setting(at .. "Rest") / 100)
+end
+
+---------------------------------------------------------------- Button on the target's frame
+
+-- A round texture, with the mask Blizzard's unit frames use on Forever.
+local function disc(b, layer, outset)
+    local texture, mask = b:CreateTexture(nil, layer), b:CreateMaskTexture()
+    texture:SetPoint("TOPLEFT", -outset, outset)
+    texture:SetPoint("BOTTOMRIGHT", outset, -outset)
+    mask:SetAllPoints(texture)
+    mask:SetAtlas("CircleMask", false, nil, nil, "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+    texture:AddMaskTexture(mask)
+    return texture
+end
+
+local function roundButton(parent)
+    local b = CreateFrame("Button", nil, parent)
+    b.ring = disc(b, "BACKGROUND", 2)
+    b.ring:SetColorTexture(1, 0.82, 0)
+    b.icon = disc(b, "ARTWORK", 0)
+    b.glow = disc(b, "HIGHLIGHT", 0) -- the icon added to itself, brighter; this layer only shows under the mouse
+    b.glow:SetBlendMode("ADD")
+    b.glow:SetAlpha(0.25)
+    function b.picture(icon)
+        b.icon:SetTexture(icon)
+        b.glow:SetTexture(icon)
+    end
+    return b
+end
+
+local targetButton
+
+local function openMenu(owner)
+    local source = targetButton.source
+    MenuUtil.CreateContextMenu(owner, function(_, root)
+        root:CreateTitle(source.title)
+        for _, entry in ipairs(source.entries) do
+            root:CreateButton(entry.label, function() FRP.playGesture(source, entry) end):SetTooltip(function(tooltip)
+                tooltip:AddLine(entry.label, 1, 0.82, 0)
+                if entry.preview then tooltip:AddLine(entry.preview, 1, 1, 1, true) end
+            end)
+        end
+    end)
+end
+
+local function targetFrame()
+    local nameBar = FRP.resolve("TargetFrame.TargetFrameContent.TargetFrameContentMain.ReputationColor")
+    return nameBar and TargetFrame:IsShown() and nameBar or nil
+end
+
+local function showTargetButton(source)
+    if not source then
+        if targetButton then targetButton:Hide() end
+        return
+    end
+    local nameBar = targetFrame()
+    if not targetButton then
+        targetButton = roundButton(TargetFrame)
+        targetButton.picture(FRP.EMOTE_ICONS.TALK)
+        targetButton:SetScript("OnClick", openMenu)
+        targetButton:SetScript("OnEnter", function(self) lineTooltip(self, { label = L.GESTURES }, "ANCHOR_RIGHT") end)
+        targetButton:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        FRP.targetButton = targetButton
+    end
+    local size, side = FRP.setting("targetSize"), FRP.setting("targetSide")
+    targetButton.source = source
+    targetButton:SetSize(size, size)
+    targetButton:SetFrameLevel(TargetFrame:GetFrameLevel() + 10)
+    targetButton:ClearAllPoints()
+    if side == "top" and TargetFrame.buffsOnTop then side = "right" end -- Edit Mode option: the buffs are there
+    if side == "right" then -- of the portrait
+        targetButton:SetPoint("LEFT", TargetFrame, "TOPRIGHT", -20, -48)
+    elseif side == "left" then
+        targetButton:SetPoint("RIGHT", nameBar, "LEFT", 4, -10)
+    else -- above the name, higher when the group leader's crown is there
+        targetButton:SetPoint("BOTTOMLEFT", nameBar, "TOPLEFT", 10, UnitIsGroupLeader("target") and 20 or 6)
+    end
+    targetButton:Show()
+end
+
+---------------------------------------------------------------- Wheel
+
+local DEAD_ZONE, WHEEL_ICON = 28, 38
+local wheel
+
+local function pick(i)
+    if wheel.picked == i then return end
+    wheel.picked = i
+    for n, b in ipairs(wheel.buttons) do b.ring:SetShown(n == i) end
+    local entry = wheel.source.entries[i]
+    wheel.name:SetText(entry and entry.label or wheel.source.title)
+    wheel.line:SetText(entry and entry.preview or "")
+    wheel.back:SetShown(entry ~= nil and entry.preview ~= nil)
+end
+
+-- The gesture the mouse points at: the direction counts, not the distance.
+local function point(self)
+    local scale = self:GetEffectiveScale()
+    local x, y = GetCursorPosition()
+    x, y = x / scale - self.x, y / scale - self.y
+    if x * x + y * y < DEAD_ZONE * DEAD_ZONE then return pick(nil) end
+    local count = #self.source.entries
+    pick(math.floor(math.atan2(x, y) / (2 * math.pi) * count + 0.5) % count + 1)
+end
+
+local function buildWheel()
+    wheel = CreateFrame("Frame", "ForeverRPWheel", UIParent)
+    wheel:SetFrameStrata("DIALOG")
+    wheel:Hide()
+    wheel.buttons = {}
+    wheel.name = wheel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    wheel.name:SetPoint("CENTER")
+    wheel.name:SetWidth(110)
+    wheel.back = wheel:CreateTexture(nil, "BACKGROUND")
+    wheel.back:SetColorTexture(0, 0, 0, 0.65)
+    wheel.line = wheel:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    wheel.line:SetPoint("TOP", wheel, "BOTTOM", 0, -30)
+    wheel.line:SetWidth(380)
+    wheel.back:SetPoint("TOPLEFT", wheel.line, -8, 6)
+    wheel.back:SetPoint("BOTTOMRIGHT", wheel.line, 8, -6)
+    wheel:SetScript("OnUpdate", point)
+    if UISpecialFrames then table.insert(UISpecialFrames, "ForeverRPWheel") end -- Escape closes it
+end
+
+local function playPicked()
+    local source, entry = wheel.source, wheel.source.entries[wheel.picked]
+    wheel:Hide()
+    if entry then FRP.playGesture(source, entry) end
+end
+
+local function openWheel()
+    local source = FRP.currentGestures()
+    if not source then
+        if not InCombatLockdown() then FRP.print("%s", L.NO_GESTURE) end
+        return
+    end
+    if not wheel then buildWheel() end
+    local radius, scale = FRP.setting("wheelSize"), UIParent:GetEffectiveScale()
+    if FRP.setting("wheelAt") == "mouse" then
+        wheel.x, wheel.y = GetCursorPosition()
+        wheel.x, wheel.y = wheel.x / scale, wheel.y / scale
+    else
+        wheel.x, wheel.y = UIParent:GetWidth() / 2, UIParent:GetHeight() / 2
+    end
+    wheel:SetSize(2 * radius + WHEEL_ICON, 2 * radius + WHEEL_ICON)
+    wheel:ClearAllPoints()
+    wheel:SetPoint("CENTER", UIParent, "BOTTOMLEFT", wheel.x, wheel.y)
+    wheel.source = source
+    for i, entry in ipairs(source.entries) do
+        local b = wheel.buttons[i]
+        if not b then
+            b = roundButton(wheel)
+            b:SetSize(WHEEL_ICON, WHEEL_ICON)
+            b:SetScript("OnClick", function()
+                pick(i)
+                playPicked()
+            end)
+            wheel.buttons[i] = b
+        end
+        b.picture(entry.icon)
+        local angle = 2 * math.pi * (i - 1) / #source.entries -- the first at the top, then clockwise
+        b:ClearAllPoints()
+        b:SetPoint("CENTER", wheel, "CENTER", radius * math.sin(angle), radius * math.cos(angle))
+        b:Show()
+    end
+    for i = #source.entries + 1, #wheel.buttons do wheel.buttons[i]:Hide() end
+    wheel.picked = false
+    pick(nil)
+    wheel:Show()
+end
+
+---------------------------------------------------------------- Who goes where
+
+-- The source in the strip, if there is one: what the keys act on.
+function FRP.gesturesInSight() return strip and strip:IsShown() and strip.source or nil end
+
+function FRP.wheelReady() return GetBindingKey("FOREVERRP_WHEEL") ~= nil end
+
+function FRP.showGestures()
+    if InCombatLockdown() or not (sources.reply or sources.npc or sources.target) then
+        if wheel then wheel:Hide() end
+    end
+    if FRP.hasAnswered() then
+        showStrip(nil)
+        return showTargetButton(nil)
+    end
+    local place = FRP.setting("place")
+    local at = (place == "bar" or place == "chat") and place or FRP.setting("repliesAt")
+    local others, onTarget = sources.npc or sources.target, nil
+    if place == "wheel" and FRP.wheelReady() then
+        others = nil
+    elseif place == "target" and targetFrame() then
+        if others and others.atTarget then
+            others, onTarget = nil, others
+        else -- an NPC who talks: the target keeps its button
+            onTarget = sources.target
+        end
+    end
+    showStrip(sources.reply or others, at)
+    showTargetButton(onTarget)
+end
+FRP.on("UPDATE_BINDINGS", FRP.updateGestures)
+if EventRegistry then EventRegistry:RegisterCallback("EditMode.Exit", function() FRP.updateGestures() end, FRP) end
+
+---------------------------------------------------------------- Keys (Bindings.xml), set in the game's own page
+
+BINDING_HEADER_FOREVERRP = "Forever RP"
+BINDING_NAME_FOREVERRP_WHEEL = L.KEY_WHEEL
+for i = 1, 6 do _G["BINDING_NAME_FOREVERRP_GESTURE" .. i] = L.KEY_GESTURE:format(i) end
+BINDING_NAME_FOREVERRP_SHEET = L.OPT_SHEET
+BINDING_NAME_FOREVERRP_JOURNAL = L.JOURNAL
+
+function ForeverRP_Wheel(down)
+    local holding = FRP.setting("wheelOpen") == "hold"
+    if wheel and wheel:IsShown() then
+        if down then wheel:Hide() elseif holding then playPicked() end
+    elseif down then
+        openWheel()
+    end
+end
+function ForeverRP_Gesture(i)
+    local source = FRP.currentGestures()
+    if source and source.entries[i] then FRP.playGesture(source, source.entries[i]) end
+end
+function ForeverRP_Sheet() FRP.toggleSheet() end
+function ForeverRP_Journal() FRP.toggleJournal() end

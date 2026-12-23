@@ -1,6 +1,7 @@
 -- Minimal WoW Forever API for Forever RP's offline tests. Lua 5.3 (fengari) stands in for the game's 5.1.
 FRP_NS = {}
 unpack = table.unpack
+math.atan2 = math.atan2 or math.atan
 function GetLocale() return LOCALE end -- set by addon.mjs
 C_AddOns = { GetAddOnMetadata = function() return "0.1.0" end }
 function GetBuildInfo() return "1.60.1", "71542", "Dec 2026", 16001 end
@@ -36,6 +37,7 @@ function CreateFrame(_, name)
     function f:SetAttribute(k, v) self.attributes[k] = v end
     function f:GetAttribute(k) return self.attributes[k] end
     function f:CreateFontString() return CreateFrame("FontString") end
+    function f:CreateTexture() return CreateFrame("Texture") end
     function f:GetStringHeight() return 14 end
     function f:SetEnabled(v) self.enabled = v and true or false end
     function f:SetText(t) self.text = t end
@@ -45,6 +47,18 @@ function CreateFrame(_, name)
     function f:Show() self.shown = true end
     function f:Hide() self.shown = false end
     function f:SetShown(v) self.shown = v and true or false end
+    function f:IsVisible() return self:IsShown() end
+    function f:GetRect() if self.rect then return unpack(self.rect) end end
+    function f:GetEffectiveScale() return self.scale or 1 end
+    function f:IsMouseOver() return self.mouse == true end
+    function f:SetSize(w, h) self.width, self.height = w, h end
+    function f:SetWidth(w) self.width = w end
+    function f:SetAlpha(a) self.alpha = a end
+    function f:SetTexture(t) self.texture = t end
+    function f:GetWidth() return self.width or 0 end
+    function f:GetHeight() return self.height or 0 end
+    function f:GetStringWidth() return 6 * #(self.text or "") end
+    f.GetUnboundedStringWidth = f.GetStringWidth
     function f:IsShown() return self.shown ~= false end
     function f:GetText() return self.text end
     if name then _G[name] = f end
@@ -52,6 +66,12 @@ function CreateFrame(_, name)
     return f
 end
 UIParent = CreateFrame("Frame")
+UIParent.width, UIParent.height = 1600, 900
+-- The game's bars and chat window: { left, bottom, width, height }.
+MainActionBar, MultiBarBottomLeft, StanceBar, ChatFrame1, PlayerCastingBarFrame = CreateFrame("Frame"), CreateFrame("Frame"), CreateFrame("Frame"), CreateFrame("Frame"), CreateFrame("Frame")
+MainActionBar.rect, MultiBarBottomLeft.rect, StanceBar.rect, ChatFrame1.rect = { 500, 10, 500, 40 }, { 500, 55, 500, 40 }, { 1200, 60, 100, 30 }, { 30, 100, 400, 200 }
+castBarMoved = true
+function PlayerCastingBarFrame:IsInDefaultPosition() return not castBarMoved end
 function fire(event, ...)
     for _, f in ipairs(frames) do if f.events[event] and f.handler then f.handler(f, event, ...) end end
 end
@@ -176,6 +196,9 @@ Enum.TooltipDataType = { Unit = 2 }
 tooltipHooks = {}
 TooltipDataProcessor = { AddTooltipPostCall = function(kind, fn) tooltipHooks[kind] = fn end }
 GameTooltip = { lines = {}, unit = "player" }
+function GameTooltip:SetOwner() end
+function GameTooltip:Show() end
+function GameTooltip:Hide() end
 function GameTooltip:GetUnit() return "Borin", self.unit end
 function GameTooltip:AddLine(text) self.lines[#self.lines + 1] = text end
 UISpecialFrames = {}
@@ -252,10 +275,17 @@ function GetSavedInstanceInfo() end
 C_EventUtils = { IsEventValid = function(event) return event ~= "BOSS_KILL" end }
 
 -- Options panel: the settings registered, by variable, and the rows of the page.
-optionSettings, optionRows = {}, {}
+optionSettings, optionRows, optionPages = {}, {}, {}
+local function page(name, parent, frame)
+    optionPages[#optionPages + 1] = { name = name, parent = parent, frame = frame, GetID = function() return 7 end }
+    return optionPages[#optionPages]
+end
 Settings = {
     VarType = { Boolean = "boolean", Number = "number", String = "string" },
-    RegisterVerticalLayoutCategory = function(name) return { name = name, GetID = function() return 7 end } end,
+    RegisterVerticalLayoutCategory = function(name) return page(name) end,
+    RegisterVerticalLayoutSubcategory = function(parent, name) assert(parent.name and name) return page(name, parent) end,
+    RegisterCanvasLayoutSubcategory = function(parent, frame, name) assert(parent.name and frame and name) return page(name, parent, frame) end,
+    KEYBINDINGS_CATEGORY_ID = 99,
     RegisterAddOnCategory = function(category) optionCategory = category end,
     OpenToCategory = function(id) openedCategory = id end,
     RegisterProxySetting = function(_, variable, kind, name, default, get, set)
@@ -267,16 +297,28 @@ Settings = {
         local data = {}
         return { Add = function(_, value, label) data[#data + 1] = { value = value, label = label } end, GetData = function() return data end }
     end,
-    CreateSliderOptions = function() return { SetLabelFormatter = function(_, _, format) assert(format(20) == "20") end } end,
+    CreateSliderOptions = function() return { SetLabelFormatter = function(_, _, format) assert(format(20):find("^20")) end } end,
 }
+-- A row of a page: what is shown is asked again each time, like the game does.
+local function control(row)
+    row.shownWhen = {}
+    function row:AddShownPredicate(fn) self.shownWhen[#self.shownWhen + 1] = fn end
+    function row:shown() for _, fn in ipairs(self.shownWhen) do if not fn() then return false end end return true end
+    return row
+end
 for _, kind in ipairs({ "Checkbox", "Dropdown", "Slider" }) do
-    Settings["Create" .. kind] = function(_, setting, options) setting.options = options optionRows[#optionRows + 1] = setting.name end
+    Settings["Create" .. kind] = function(category, setting, options)
+        setting.options = options
+        setting.row = control({ page = category.name, name = setting.name })
+        optionRows[#optionRows + 1] = setting.row
+        return setting.row
+    end
 end
 MinimalSliderWithSteppersMixin = { Label = { Right = 2 } }
-function CreateSettingsListSectionHeaderInitializer(name) return { name = name } end
-function CreateSettingsButtonInitializer(name, text, click) return { name = name, text = text, click = click } end
+function CreateSettingsListSectionHeaderInitializer(name) return control({ name = name, header = true }) end
+function CreateSettingsButtonInitializer(name, text, click) return control({ name = name, text = text, click = click }) end
 SettingsPanel = CreateFrame("Frame")
-function SettingsPanel:GetLayout() return { AddInitializer = function(_, row) optionRows[#optionRows + 1] = row end } end
+function SettingsPanel:GetLayout(category) return { AddInitializer = function(_, row) row.page = category.name optionRows[#optionRows + 1] = row end } end
 function HideUIPanel(f) f:Hide() end
 
 -- Journal: the book's font, the reload it asks for.
@@ -287,3 +329,19 @@ SAY, EMOTE, GUILD = "Dire", "Emote", "Guilde"
 C_UI = { Reload = function() reloaded = true fire("PLAYER_LOGOUT") end }
 YES, StaticPopupDialogs = "Oui", {}
 function StaticPopup_Show(name) popup = StaticPopupDialogs[name] end
+ERR_NOT_IN_GROUP, ERR_GUILD_PLAYER_NOT_IN_GUILD = "Vous n'êtes pas dans un groupe.", "Vous n'êtes pas dans une guilde."
+
+-- Keys, mouse, menus, Edit Mode.
+bindings = {}
+function GetBindingKey(name) return bindings[name] end
+cursor = { 800, 450 }
+function GetCursorPosition() return cursor[1], cursor[2] end
+EventRegistry = { RegisterCallback = function(_, event, fn) registered = registered or {} registered[event] = fn end }
+MenuUtil = { CreateContextMenu = function(owner, fill)
+    menu = { rows = {} }
+    fill(owner, { CreateTitle = function(_, text) menu.title = text end, CreateButton = function(_, text, click)
+        local row = { text = text, click = click, SetTooltip = function(self, fn) self.tooltip = fn end }
+        menu.rows[#menu.rows + 1] = row
+        return row
+    end })
+end }

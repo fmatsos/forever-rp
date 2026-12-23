@@ -220,22 +220,24 @@ function DeclineName() return "", "", "", "", "" end -- a client that declines n
 assert(not FRP.namesMe("x") and FRP.renderGesture("{cible:4}", 2, { cible = "Aldric" }) == "Aldric")
 DeclineName = decline
 
--- The windows in this language: every emote text of the client opens the bubble, the row and the sheet hold.
+-- The windows in this language: every emote text of the client offers replies, the target gets gestures, the pages hold.
 for _, emote in ipairs(FRP.EMOTE_AT_ME) do
     local text = emote[1]:gsub("^%^", ""):gsub("%$$", ""):gsub("%(%.%-%)", "Aldric"):gsub("%.%-", "Aldric"):gsub("%%(.)", "%1")
-    if ForeverRPBubble then ForeverRPBubble:Hide() end
+    if ForeverRPBar then ForeverRPBar:Hide() end
     fire("CHAT_MSG_TEXT_EMOTE", text, "Aldric Ventegris", "", "", "", "", 0, 0, "", 0, 42, "Player-1-0002")
-    assert(ForeverRPBubble:IsShown(), text)
+    assert(ForeverRPBar:IsShown() and FRP.gestureSources.reply.title == text, text)
 end
 fire("PLAYER_TARGET_CHANGED")
-assert(ForeverRPRow.buttons[1].preview:find("Aldric", 1, true) or LANG == "ru", ForeverRPRow.buttons[1].preview)
+local offered = FRP.gestureSources.target.entries[1].preview
+assert(offered:find("Aldric", 1, true) or LANG == "ru", offered)
 FRP.refresh()
 -- Only the editions this language has are looked for: the next one it gets will find old deeds, not new ones.
 local latest = 1
 for _, fact in ipairs(FRP.CATALOG) do latest = math.max(latest, fact.edition or 1) end
 assert(ForeverRPCharDB.lookedFor.quest == latest, ForeverRPCharDB.lookedFor.quest)
 FRP.toggleSheet()
-for _, mode in ipairs({ "identityButton", "gesturesButton", "repliesButton", "whyButton" }) do ForeverRPSheet[mode].scripts.OnClick() end
+ForeverRPSheet.whyButton.scripts.OnClick()
+for _, page in pairs(FRP.optionPages) do page:Show() page.scripts.OnShow() page.scripts.OnHide() page:Hide() end
 FRP.toggleJournal()
 assert(ForeverRPJournal:IsShown() and FRP.addEntry("Borin", FRP.journalMoment()) and #FRP.dayName(1) > 3 and #FRP.dayName(12) > 3)
 for hour = 0, 23 do assert(not FRP.momentName({ hour = hour, place = "Loch Modan" }):find("%%")) end

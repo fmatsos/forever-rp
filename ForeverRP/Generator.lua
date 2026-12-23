@@ -227,7 +227,7 @@ local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 
 -- A deed of one's own legend, slipped into a greeting, a reunion or a toast: one of those the legend may tell (neither
 -- hidden nor too great for the character), in a turn of phrase of the tone (Memories.lua).
-local ALLUSION_SHARE = 0.1
+local ALLUSION_SHARE = { none = 0, few = 0.1, many = 0.3 } -- setting "allusions"
 local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toast" } -- gesture -> list of Memories.lua
 local allusions = {} -- text -> piece: the same table each time, so that draw() leaves out those already said
 local function recall(gesture, tone) -- the turns of phrase for one deed
@@ -368,10 +368,12 @@ function FRP.generate(gesture, flags)
     -- Restraint: act alone, act and manner, act and speech, seldom all three. An introduction gives a name.
     -- An NPC is mostly approached to talk.
     local quiet, silent = flags.pnj and 0.2 or 0.3, flags.pnj and 0.4 or 0.58
+    local talk = FRP.setting("speech") -- how much one talks, as the player chose
+    if talk == "few" then silent = 0.85 elseif talk == "many" then quiet, silent = 0.1, 0.2 elseif talk == "none" then silent = 1 end
     local wantsSpeech = introducing or roll > silent
     local wantsManner = introducing and roll > 0.7 or not introducing and (roll > quiet and roll <= silent or roll > 0.93)
 
-    local act = draw(source.acts, flags, used, function(piece) return not (introducing and piece.mute) end)
+    local act = draw(source.acts, flags, used, function(piece) return not (introducing and piece.mute or talk == "none" and not introducing and piece.weak) end)
     if act.weak then wantsSpeech = true end
     if act.mute then wantsSpeech = false end
 
@@ -380,7 +382,7 @@ function FRP.generate(gesture, flags)
         return introduction == introducing and not echoes(act[1], piece[1])
     end
     local own = voice.speech[gesture == "npc" and "greet" or gesture]
-    local recalled = wantsSpeech and not introducing and math.random() < ALLUSION_SHARE and draw(recall(gesture, FRP.tone()), flags, used, answers)
+    local recalled = wantsSpeech and not introducing and math.random() < ALLUSION_SHARE[FRP.setting("allusions")] and draw(recall(gesture, FRP.tone()), flags, used, answers)
     local speech = wantsSpeech and (recalled or own and math.random() < VOICE_SHARE and draw(own, flags, used, answers)
         or draw(source.speech, flags, used, answers)) or nil
     local spoken = speech and FRP.accent(race, FRP.tone(), speech[1])

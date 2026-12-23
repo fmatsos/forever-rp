@@ -98,14 +98,21 @@ assert(book.say.enabled == false)
 click(button(FRP.L.BACK))
 click(book.rows[1])
 click(book.read)
-assert(book.channel.text == "Dire  >")
-click(book.channel)
-assert(book.channel.text == "Emote  >")
-click(book.channel)
-assert(book.channel.text == "Dire  >", "neither group nor guild")
+assert(book.channel.text == "Dire")
+-- Where it is read is an option; nobody there to hear: said so, and nothing is sent elsewhere.
+ForeverRPDB.settings = { readChannel = "GUILD" }
+click(button(FRP.L.BACK))
+click(book.rows[1])
+click(book.read)
+assert(book.channel.text == ERR_GUILD_PLAYER_NOT_IN_GUILD and book.say.enabled == false)
+chatSent = {}
+click(book.say)
+assert(#chatSent == 0)
 function IsInGuild() return true end
-click(book.channel)
-click(book.channel)
+click(button(FRP.L.BACK))
+click(book.rows[1])
+click(book.read)
+assert(book.channel.text == "Guilde")
 chatSent = {}
 click(book.say)
 assert(chatSent[1].kind == "GUILD" and chatSent[1].text == "Rien de neuf.")

@@ -11,15 +11,18 @@ World of Warcraft: Forever: English, French, German, Spanish, Portuguese, Russia
 - **Your legend.** The addon reads your reputations, crafts, deeds and honour, and tells them the way people of the world
   would: "He is often heard at the anvil", never "Blacksmithing 60". A newcomer has a modest legend; an epithet and a
   character come with time. *Why?* shows where each line comes from, and lets you hide it.
-- **Gestures.** Target a friendly player or NPC: a row of icons above their name offers what suits the moment
+- **Gestures.** Target a friendly player or NPC: a small bar above your action bars offers what suits the moment
   (introduce yourself, greet, raise a glass at the inn, thank, take leave). Hover to read the line, click to say it with
   `/e`. Four tones: noble, rough, mysterious, jovial, or your own lines.
-- **Replies.** When someone aims an emote at you, a small bubble offers fitting answers, one click each. The replies can be
+- **Replies.** When someone aims an emote at you, the same bar offers fitting answers, one click each. The replies can be
   changed for a whole kind of emote or for a single one.
 - **Encounters.** The tooltip of a player reminds you where and when you last met.
 - **Identity.** A name, a title and a "first sight" line, and an *out of character* status that turns the suggestions off.
 
-Nothing is ever said without a click.
+The bar can also sit against the chat, shrink to one button on the target's frame, or give way to a wheel on a key. It is
+hidden in combat, and when there is nothing to do.
+
+Nothing is ever said without a click or a key press.
 
 ## Install
 
@@ -30,9 +33,9 @@ Download `ForeverRP-x.y.z.zip` from the [releases](https://github.com/fmatsos/fo
 
 | Command | |
 |---|---|
-| `/frp` | Character sheet: legend, identity, gestures, replies |
+| `/frp` | Character sheet: your legend, and where each fact comes from |
 | `/frp journal` | Your character's journal: write pages, read them aloud, copy them |
-| `/frp options` | Settings, also in Options > AddOns > Forever RP: status, tone, what is shown on screen and in tooltips |
+| `/frp options` | All the settings, also in Options > AddOns > Forever RP: identity, gestures and where they are shown, your own lines, replies, legend, tooltips, journal |
 | `/frp help` | All commands, including the diagnostic ones (`probe`, `rate`, `ping`, `click`, `simulate`, `log`) |
 
 ## State of this version

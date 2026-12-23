@@ -1,0 +1,274 @@
+local _, FRP = ...
+local L = FRP.L
+
+-- The pages of the options that the game's own list of settings cannot hold: texts, lists that change. Each is built the
+-- first time it is shown. What is typed is saved when one leaves the box or the page: no button for it.
+
+local WIDTH = 560
+local text = FRP.text
+
+-- build(p, page) fills the frame p; it returns load(), called each time the page is shown, and save(), if it has any, when
+-- it is left.
+local function page(title, build)
+    local f = CreateFrame("Frame")
+    f:Hide()
+    f.title = L[title]
+    f:SetScript("OnShow", function()
+        if not f.load then
+            local heading = text(f, "GameFontHighlightHuge")
+            heading:SetPoint("TOPLEFT", 7, -22)
+            heading:SetText(f.title)
+            local p = CreateFrame("Frame", nil, f)
+            p:SetPoint("TOPLEFT", 12, -62)
+            p:SetPoint("BOTTOMRIGHT", -30, 10)
+            f.load, f.save = build(p, f)
+        end
+        f.load()
+    end)
+    f:SetScript("OnHide", function() if f.save then f.save() end end)
+    FRP.on("PLAYER_LOGOUT", function() if f.save and f:IsShown() then f.save() end end) -- reloading with the page open
+    return f
+end
+
+local function button(parent, width, x, y, label)
+    local b = FRP.textButton(parent, width)
+    b:SetPoint("TOPLEFT", x, y)
+    if label then b:SetText(label) end
+    return b
+end
+
+local function caption(parent, y, label)
+    local fs = text(parent, "GameFontNormalSmall")
+    fs:SetPoint("TOPLEFT", 0, y)
+    fs:SetText(label)
+end
+
+local function input(parent, width, y, maxBytes)
+    local box = CreateFrame("EditBox", nil, parent, "InputBoxTemplate")
+    box:SetSize(width, 22)
+    box:SetPoint("TOPLEFT", 6, y)
+    box:SetAutoFocus(false)
+    box:SetMaxBytes(maxBytes + 1)
+    box:SetScript("OnEscapePressed", box.ClearFocus)
+    return box
+end
+
+local function scrollFrame(parent, y, height)
+    local scroll = CreateFrame("ScrollFrame", nil, parent, "UIPanelScrollFrameTemplate")
+    scroll:SetPoint("TOPLEFT", 0, y)
+    scroll:SetSize(WIDTH - 20, height)
+    return scroll
+end
+
+-- A checkbox per item, in three columns: { [item] = check }. onClick(item, checked).
+local function grid(parent, items, y, width, onClick)
+    local checks = {}
+    for i, item in ipairs(items) do
+        local check = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
+        check:SetSize(20, 20)
+        check:SetPoint("TOPLEFT", ((i - 1) % 3) * width, y - math.floor((i - 1) / 3) * 19)
+        check.label = text(check, "GameFontHighlightSmall")
+        check.label:SetPoint("LEFT", check, "RIGHT", 2, 0)
+        check:SetScript("OnClick", function(self) onClick(item, self:GetChecked() == true) end)
+        checks[item] = check
+    end
+    return checks
+end
+-- The labels cut at the width of their column.
+local function cutLabels(checks, width)
+    for _, check in pairs(checks) do
+        check.label:SetWidth(width - 26)
+        check.label:SetWordWrap(false)
+    end
+end
+
+---------------------------------------------------------------- Pages
+
+local identity = page("IDENTITY", function(p, f)
+    local fields = { { "name", L.ID_NAME, 40 }, { "title", L.ID_TITLE, 60 }, { "look", L.ID_LOOK, 120 } }
+    local boxes = {}
+    f.controls = boxes
+    local function save()
+        for _, field in ipairs(fields) do FRP.identity()[field[1]] = FRP.cleanText(boxes[field[1]]:GetText(), field[3]) end
+        FRP.onLegend()
+        FRP.updateGestures()
+    end
+    for i, field in ipairs(fields) do
+        caption(p, -(i - 1) * 48, field[2])
+        local box = input(p, WIDTH - 20, -(i - 1) * 48 - 14, field[3])
+        box:SetScript("OnEnterPressed", box.ClearFocus)
+        box:SetScript("OnEditFocusLost", save)
+        boxes[field[1]] = box
+    end
+    return function()
+        for key, box in pairs(boxes) do box:SetText(FRP.identity()[key] or "") end
+    end, save
+end)
+
+-- Gestures: lines of a library gesture or of the player's own gestures, and the kinds of received emote
+-- each one is also offered for in the reply bubble.
+local lines = page("OPT_LINES", function(p, f)
+    local gesture = FRP.GESTURE_ORDER[1]
+    local pick = button(p, 200, 0, 0)
+    local add = button(p, 90, 206, 0, L.NEW_GESTURE)
+    local remove = button(p, 90, 300, 0, L.DELETE)
+    local label = input(p, 200, -28, 40)
+    local hint = text(p, "GameFontDisableSmall", WIDTH - 60)
+    hint:SetPoint("TOPLEFT", 0, -54)
+    local scroll = scrollFrame(p, -104, 80)
+    local box = CreateFrame("EditBox", nil, scroll)
+    box:SetMultiLine(true)
+    box:SetAutoFocus(false)
+    box:SetFontObject(ChatFontNormal or GameFontHighlight)
+    box:SetWidth(WIDTH - 90)
+    box:SetScript("OnEscapePressed", box.ClearFocus)
+    scroll:SetScrollChild(box)
+    caption(p, -192, L.REPLY_TO)
+    local checks = grid(p, FRP.RESPONSE_ORDER, -208, 140, function(kind, checked) FRP.setReply(gesture, kind, checked) end)
+    for kind, check in pairs(checks) do check.label:SetText(FRP.tr(FRP.RESPONSE_KINDS[kind].label)) end
+
+    local onBar = grid(p, { "bar" }, -216 - math.ceil(#FRP.RESPONSE_ORDER / 3) * 19, WIDTH, function(_, checked)
+        for _, custom in ipairs(FRP.customGestures()) do if custom.id == gesture then custom.bar = checked or nil end end
+        FRP.updateGestures()
+    end).bar
+    onBar.label:SetText(L.OPT_ON_BAR)
+
+    local function load()
+        local builtin = FRP.GESTURES[gesture]
+        pick:SetText(FRP.gestureLabel(gesture) .. "  >")
+        remove:SetShown(not builtin)
+        label:SetShown(not builtin)
+        onBar:SetShown(not builtin)
+        label:SetText(builtin and "" or FRP.gestureLabel(gesture))
+        if builtin then
+            hint:SetText(L.GESTURE_HINT:format(FRP.tr(FRP.TONE_LABELS[FRP.tone()]), table.concat(FRP.exampleLines(gesture, 3), "\n")))
+        else
+            hint:SetText(L.CUSTOM_HINT)
+        end
+        local own = ForeverRPCharDB.lines and ForeverRPCharDB.lines[gesture]
+        box:SetText(own and table.concat(own, "\n") or "")
+        for kind, check in pairs(checks) do
+            -- The library's own reply is always offered: shown ticked and fixed.
+            local fixed = builtin and FRP.RESPONSE_KINDS[kind].gesture == gesture
+            check:SetChecked(fixed or FRP.isReply(gesture, kind))
+            check:SetEnabled(not fixed)
+        end
+        for _, custom in ipairs(FRP.customGestures()) do if custom.id == gesture then onBar:SetChecked(custom.bar) end end
+    end
+    local function save() -- what is typed for the gesture shown
+        local own = {}
+        for line in (box:GetText() .. "\n"):gmatch("([^\n]*)\n") do
+            line = FRP.cleanText(line, 200)
+            if line ~= "" then own[#own + 1] = line end
+        end
+        FRP.charTable("lines")[gesture] = #own > 0 and own or nil
+        for _, custom in ipairs(FRP.customGestures()) do
+            if custom.id == gesture then custom.label = FRP.filled(FRP.cleanText(label:GetText(), 40)) or custom.label end
+        end
+        FRP.updateGestures()
+    end
+    box:SetScript("OnEditFocusLost", save)
+    label:SetScript("OnEditFocusLost", save)
+    pick:SetScript("OnClick", function() save() gesture = FRP.nextIn(FRP.allGestures(), gesture) load() end)
+    add:SetScript("OnClick", function()
+        save()
+        local id = FRP.addCustomGesture(L.NEW_GESTURE_NAME:format(#FRP.customGestures() + 1))
+        if id then gesture = id load() end
+    end)
+    remove:SetScript("OnClick", function()
+        FRP.removeCustomGesture(gesture)
+        gesture = FRP.GESTURE_ORDER[1]
+        load()
+        FRP.updateGestures()
+    end)
+    f.controls = { pick = pick, add = add, remove = remove, label = label, box = box, checks = checks, onBar = onBar }
+    return load, save
+end)
+
+
+-- Replies: for a kind of received emote, or one received emote of it, the game emotes and the gestures
+-- offered in the reply bubble. The finer level wins; "Reset" goes back to the level above.
+local replies = page("REPLIES", function(p, f)
+    local kind, token = FRP.RESPONSE_ORDER[1], nil -- no token: the whole kind
+    local function tokensOf(k)
+        local list, texts = { false }, {}
+        for _, row in ipairs(FRP.EMOTE_AT_ME) do
+            local t = row[2]
+            -- Two emotes may have the same text: only the first is ever recognised.
+            if FRP.EMOTE_KIND[t] == k and not list[t] and not texts[row[1]] then list[t], list[#list + 1] = true, t end
+            texts[row[1]] = true
+        end
+        return list
+    end
+    local kindPick = button(p, 200, 0, 0)
+    local tokenPick = button(p, WIDTH - 250, 206, 0)
+    local current = text(p, "GameFontHighlightSmall", WIDTH - 60)
+    current:SetPoint("TOPLEFT", 0, -28)
+    local reset = button(p, 110, 0, -50, L.RESET)
+    caption(p, -80, L.REPLY_EMOTES:format(FRP.MAX_REPLY_EMOTES))
+    local scroll = scrollFrame(p, -96, 150)
+    local child = CreateFrame("Frame", nil, scroll)
+    child:SetSize(WIDTH - 80, 20)
+    scroll:SetScrollChild(child)
+    caption(p, -254, L.REPLY_GESTURES)
+
+    local emoteChecks, gestureChecks, built, load = {}, {}, nil, nil
+    local function buildEmoteChecks()
+        if next(emoteChecks) then return end
+        emoteChecks = grid(child, FRP.EMOTES, 0, 150, function(emote, checked)
+            if not FRP.setReplyEmote(kind, token, emote, checked) then FRP.print(L.REPLY_FULL, FRP.MAX_REPLY_EMOTES) end
+            load()
+        end)
+        cutLabels(emoteChecks, 150)
+        for emote, check in pairs(emoteChecks) do check.label:SetText(FRP.emoteLabel(emote)) end
+        child:SetHeight(20 + math.ceil(#FRP.EMOTES / 3) * 19)
+    end
+    local function buildGestureChecks() -- again only when the player's gestures have changed
+        local ids = table.concat(FRP.allGestures(), " ")
+        if ids == built then return end
+        built = ids
+        for _, check in pairs(gestureChecks) do check:Hide() end
+        gestureChecks = grid(p, FRP.allGestures(), -270, 170, function(gesture, checked)
+            if token then FRP.setTokenGesture(token, gesture, checked) else FRP.setReply(gesture, kind, checked) end
+            load()
+        end)
+        cutLabels(gestureChecks, 170)
+    end
+
+    load = function()
+        buildEmoteChecks()
+        buildGestureChecks()
+        kindPick:SetText(FRP.tr(FRP.RESPONSE_KINDS[kind].label) .. "  >")
+        tokenPick:SetText((token and FRP.receivedLabel(token) or L.TOKEN_ALL) .. "  >")
+        local emotes, level = FRP.replyEmotes(kind, token)
+        local names, chosen = {}, {}
+        for i, emote in ipairs(emotes) do names[i], chosen[emote] = FRP.emoteLabel(emote), true end
+        current:SetText(L.REPLY_CURRENT:format(table.concat(names, FRP.grammar().list or ", "), L["REPLY_FROM_" .. level:upper()]))
+        for emote, check in pairs(emoteChecks) do check:SetChecked(chosen[emote] == true) end
+        for gesture, check in pairs(gestureChecks) do
+            check.label:SetText(FRP.gestureLabel(gesture))
+            local library, ofKind = FRP.RESPONSE_KINDS[kind].gesture == gesture, FRP.isReply(gesture, kind)
+            check:SetChecked(library or ofKind or FRP.isTokenGesture(token, gesture))
+            -- Inherited gestures (the library's choice, the kind's when a single emote is shown) are fixed here.
+            check:SetEnabled(not (library or token and ofKind))
+        end
+    end
+    kindPick:SetScript("OnClick", function() kind, token = FRP.nextIn(FRP.RESPONSE_ORDER, kind), nil load() end)
+    tokenPick:SetScript("OnClick", function() token = FRP.nextIn(tokensOf(kind), token or false) or nil load() end)
+    reset:SetScript("OnClick", function() FRP.resetReplies(kind, token) load() end)
+    f.controls = { kindPick = kindPick, tokenPick = tokenPick, reset = reset,
+        emoteChecks = function() return emoteChecks end, gestureChecks = function() return gestureChecks end }
+    return load
+end)
+
+
+-- Legend: which facts may be told.
+local facts = page("LEGEND", function(p, f)
+    f.list = FRP.factList(p, WIDTH, true)
+    f.list:SetPoint("TOPLEFT", 0, 0)
+    f.list:SetPoint("BOTTOMRIGHT", 0, 0)
+    return FRP.refresh -- which shows them
+end)
+FRP.showsLegend(function() if facts:IsShown() and facts.list then facts.list.fill() end end)
+
+FRP.optionPages = { identity = identity, lines = lines, replies = replies, legend = facts }

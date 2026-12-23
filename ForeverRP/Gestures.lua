@@ -70,7 +70,7 @@ function FRP.renderGesture(line, targetSex, vars)
 end
 
 -- The lines the player wrote for a gesture, if any.
-local function ownLines(gesture)
+function FRP.ownLines(gesture)
     local own = ForeverRPCharDB.lines and ForeverRPCharDB.lines[gesture]
     return own and #own > 0 and own or nil
 end
@@ -107,7 +107,7 @@ end
 -- A line for this gesture, and what it comes from: the player's own line, or the pieces the generator put together.
 -- Nothing for a gesture of the player's that lost its lines or was deleted while its button was shown.
 function FRP.chooseLine(gesture, target)
-    local vars, own = variables(target), ownLines(gesture)
+    local vars, own = variables(target), FRP.ownLines(gesture)
     if own then
         local fresh = {}
         for _, line in ipairs(own) do if not justSaid(target, line) then fresh[#fresh + 1] = line end end
@@ -346,7 +346,7 @@ end
 function FRP.replyGestures(kind, token)
     local list, seen = {}, {}
     local function add(gesture)
-        if gesture and not seen[gesture] and (FRP.GESTURES[gesture] or ownLines(gesture)) then
+        if gesture and not seen[gesture] and (FRP.GESTURES[gesture] or FRP.ownLines(gesture)) then
             seen[gesture] = true
             list[#list + 1] = gesture
         end

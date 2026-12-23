@@ -312,10 +312,16 @@ C'est une limite connue et assumée : sans autorité centrale, le système rédu
 ## 8. Interface
 
 - **Info-bulle** au survol d'un joueur qui a l'addon : 3 ou 4 lignes (section 4). Pour un joueur qui ne l'a pas, une seule ligne tirée du registre local des rencontres, s'il y en a une (« Déjà rencontré : Forgefer, il y a 3 jours. »).
-- **Fiche** (clic droit sur le cadre de cible, ou `/frp`) : identité, légende complète, témoignages, et le bouton « Pourquoi ? » pour la vue hors RP.
-- **Gestes au-dessus du nom de la cible** : une rangée d'icônes, une par geste, au-dessus de la barre du nom du cadre de cible (plus haut si la cible est chef de groupe, sous le cadre si ses améliorations sont affichées en haut) ; une bulle d'aide au survol donne le nom du geste et la phrase qui sera dite. Joueurs et PNJ amicaux ciblés, masqué en combat. Un panneau flottant reste pour un PNJ qui vous parle sans être votre cible, ou si le cadre de cible est remplacé par un autre addon.
-- **Suggestions de réponse** : petite bulle de 20 secondes sous le chat.
-- **Réglages** dans Options > AddOns (pages natives, pas encore faites : tout se règle pour l'instant dans la fiche) : identité, ton, phrases, visibilité, personnes ignorées.
+- **Fiche** (`/frp`) : légende, identité, et le bouton « Pourquoi ? » pour la vue hors RP. Ni la fiche ni le journal n'ont de réglage : tout est dans les options.
+- **Gestes** : une seule source à la fois est proposée, dans cet ordre : réponse à une emote reçue (20 secondes), PNJ qui vous parle, cible (`GestureFrames.lua`). Le joueur choisit où elle s'affiche (`GestureViews.lua`), et chaque placement a ses options :
+  - **au-dessus des barres d'action** (par défaut) : une barre posée sur la plus haute des barres empilées sur la principale, au-dessus de la barre d'incantation si elle est à sa place d'origine ; elle suit le Mode Édition ;
+  - **contre la discussion** : la même barre, au-dessus, en dessous ou en colonne à droite ;
+  - **bouton sur la cible** : un bouton rond, un menu ;
+  - **roue** : rien à l'écran, une touche à maintenir (ou à presser) ouvre une roue autour de la souris.
+- Avec le bouton ou la roue, les réponses et le PNJ qui n'est pas la cible gardent une barre : celui qui vous fait signe n'est pas toujours votre cible. Sans touche attribuée, la roue laisse place à la barre.
+- La barre est masquée en combat et quand il n'y a rien à faire. Elle ne change pas sous la souris, et rien ne s'affiche pendant une seconde après une réponse : un clic n'atteint jamais une autre personne que celle visée.
+- **Touches** (`Bindings.xml`) : roue, gestes 1 à 6, fiche, journal. Aucune n'est attribuée d'avance.
+- **Réglages** (Options > AddOns > Forever RP) : page générale (statut, ton, fenêtres), puis Identité, Gestes, Phrases, Réponses, Légende, Infobulles, Journal. Les pages à cases et à listes sont celles du jeu (`Options.lua`) ; les textes et les listes changeantes ont les leurs (`OptionsPages.lua`), enregistrées en quittant le champ.
 
 ## 9. Consentement, vie privée, abus
 
@@ -454,7 +460,7 @@ Décidé le 23/12/2026. Un livre à part (`/frp journal`, bouton de la fiche et 
 
 - **Page** : un jour de jeu où quelque chose a été écrit, avec un titre facultatif et plusieurs entrées situées (« Au soir, Thelsamar »). Les pages se comptent, pas les jours écoulés : « Douzième jour » est la douzième page. Le jour change à 5 h, pour qu'une soirée reste sur sa page. La vraie date est dans l'infobulle.
 - **Auteur** : le joueur. L'addon ajoute des **brouillons** à la première personne, dans le ton du personnage, en encre pâle tant qu'ils ne sont ni gardés ni jetés ; aucun en statut hors RP.
-- **Sorties** : tout copier en texte ; lire une entrée aux autres, une ligne par clic, en /dire par défaut (précédé d'un geste), en /e, au groupe ou à la guilde.
+- **Sorties** : tout copier en texte ; lire une entrée aux autres, une ligne par clic, en /dire par défaut (précédé d'un geste), en /e, au groupe ou à la guilde selon l'option ; sans groupe ni guilde, rien n'est dit ailleurs.
 - **Pertes** : le jeu n'enregistre qu'au `/reload` ou à la déconnexion. Le livre le rappelle tant que des pages ne sont pas enregistrées, avec un bouton, et propose de recharger l'interface quand on le ferme (option). Le texte en cours de frappe est gardé à la déconnexion. Supprimer, ou quitter un texte modifié, demande un second clic.
 
 **Brouillons** (`Drafts.lua`, textes dans `Memories.lua`, français) :
@@ -464,4 +470,4 @@ Décidé le 23/12/2026. Un livre à part (`/frp journal`, bouton de la fiche et 
 - fait de légende daté (acte, métier, faction, guerre) ;
 - prologue, une fois, sur un journal vierge, quand la légende est connue.
 
-Un brouillon gardé, changé ou jeté appartient au joueur : l'addon n'y revient pas. Les brouillons ne sont ni copiés ni lus à voix haute, et ne font pas proposer d'enregistrer. Une option les coupe.
+Un brouillon gardé, changé ou jeté appartient au joueur : l'addon n'y revient pas. Les brouillons ne sont ni copiés ni lus à voix haute, et ne font pas proposer d'enregistrer. Une option les coupe, une autre par sujet.
