@@ -45,6 +45,7 @@ assert(labels() == "" and ForeverRPDB.encounters["Player-1-0003"] == nil)
 -- A threat gets a cold answer; an /e line naming you gets the default reply.
 emote("Aldric Ventegris vous menace d'un sort cruel.", "Aldric Ventegris", ALDRIC) -- the client's own text
 assert(labels() == "Toiser, Hausser les épaules, Ignorer", labels())
+now = now + 10
 fire("CHAT_MSG_EMOTE", "pose une main sur l'épaule de Borin.", "Aldric Ventegris", "", "", "", "", 0, 0, "", 0, 43, ALDRIC)
 assert(labels() == "Acquiescer, Sourire, Ignorer", labels())
 
@@ -302,4 +303,89 @@ FRP.removeCustomGesture(FRP.customGestures()[1].id)
 c.add.scripts.OnClick()
 local names = {}
 for _, custom in ipairs(FRP.customGestures()) do assert(not names[custom.label], custom.label) names[custom.label] = true end
+assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
+
+---------------------------------------------------------------- Movements
+
+ForeverRPCharDB.lines, FRP.errors = {}, {}
+while FRP.customGestures()[1] do FRP.removeCustomGesture(FRP.customGestures()[1].id) end
+local lena = { name = "Lena", full = "Lena Clairval", sex = 3, guid = "Player-1-0050" }
+local function own(gesture, line) ForeverRPCharDB.lines[gesture] = line and { line } end
+local function play(gesture, to)
+    chatSent, emotesDone = {}, {}
+    FRP.sendGesture(to or lena, FRP.prepareGesture(gesture, to or lena))
+    return emotesDone[1] and emotesDone[1].token, chatSent[1]
+end
+-- By default the movement, aimed at the person, then the whole line; the movement suits the words of the line, not what is said.
+own("greet", "lève la main vers {cible} : « Tête de bois ! »")
+local move, said = play("greet")
+assert(move == "HAIL" and emotesDone[1].target == "Lena Clairval" and said.kind == "EMOTE" and said.text:find("^lève la main vers Lena"))
+for line, expected in pairs({ ["hoche la tête vers {cible}."] = "NOD", ["s'incline devant {cible}."] = "BOW", ["lève sa chope vers {cible}."] = "DRINK",
+    ["applaudit {cible}."] = "CLAP", ["exécute une révérence devant {cible}."] = "BOW" }) do
+    own("greet", line)
+    assert(play("greet") == expected, line)
+end
+-- The spoken words alone, aloud; the movement alone when there is none; a gesture without movement nor words is told whole.
+ForeverRPDB.settings = { telling = "words" }
+own("greet", "lève la main vers {cible} : « Salut, {cible} ! »")
+move, said = play("greet")
+assert(move == "HAIL" and said.kind == "SAY" and said.text == "Salut, Lena !")
+own("greet", "lève la main vers {cible}.")
+move, said = play("greet")
+assert(move == "HAIL" and said == nil)
+local mine_ = FRP.addCustomGesture("Songe")
+own(mine_, "regarde au loin.")
+move, said = play(mine_)
+assert(move == nil and said.kind == "EMOTE" and said.text == "regarde au loin.")
+own("greet", nil)
+local spoken = 0
+for _ = 1, 60 do play("greet") if chatSent[1] then assert(chatSent[1].kind == "SAY" and not chatSent[1].text:find("[«»]")) spoken = spoken + 1 end end
+assert(spoken > 50, spoken .. " of 60 lines with something to say")
+-- As before: the line with /e, and the character stays still. A gesture set apart wins over the general setting.
+ForeverRPDB.settings.telling = "text"
+move, said = play("thanks")
+assert(move == nil and said.kind == "EMOTE")
+local m = open("moves")
+assert(m.current.text == FRP.L.MOVES_NONE and m.tell.text == "Comme dans Gestes : Phrase entière, sans mouvement  >")
+while m.pick.text ~= "Remercier  >" do m.pick.scripts.OnClick() end
+m.tell.scripts.OnClick()
+assert(ForeverRPCharDB.telling.thanks == "full" and m.current.text:find("Remercier"))
+assert(play("thanks") and play("greet") == nil)
+-- Emotes of one's own choosing: one of them each time, whatever the line; none ticked: back to the addon's.
+for _, token in ipairs({ "KNEEL", "CHEER" }) do
+    m.checks[token]:SetChecked(true)
+    m.checks[token].scripts.OnClick(m.checks[token])
+end
+assert(m.current.text:find("Votre choix") and #ForeverRPCharDB.moves.thanks == 2)
+local drawn = {}
+for _ = 1, 60 do drawn[play("thanks")] = true end
+assert(drawn.KNEEL and drawn.CHEER and not drawn.THANK)
+m.reset.scripts.OnClick()
+assert(ForeverRPCharDB.moves.thanks == nil and ForeverRPCharDB.telling.thanks == nil)
+ForeverRPDB.settings = nil
+-- A gesture deleted leaves nothing to the next one with the same id.
+FRP.setMove(mine_, "BOW", true)
+FRP.removeCustomGesture(mine_)
+assert(FRP.ownMoves(mine_) == nil)
+-- The tooltip announces what the click does; an NPC who is the target is not named, one who is not is.
+unitName, unitGUID = "Lena", "Player-1-0050"
+fire("PLAYER_TARGET_CHANGED")
+GameTooltip.lines = {}
+button(1).scripts.OnEnter(button(1))
+assert(GameTooltip.lines[3] == FRP.L.MOVE_SHOWN:format(FRP.emoteLabel(button(1).entry.move)), GameTooltip.lines[3])
+local keeper = { name = "Gwenna", full = "Gwenna", sex = 3, guid = "Player-1-0050", npc = true }
+play("npc", keeper)
+assert(emotesDone[1].target == nil)
+keeper.guid = "Creature-0-1"
+play("npc", keeper)
+assert(emotesDone[1].target == "Gwenna")
+-- Someone else's Forever RP sends a movement, then a line that names you: one gesture, answered as the movement asks.
+now = now + 60
+emote("Aldric Ventegris vous remercie.", "Aldric Ventegris", ALDRIC)
+local asked = FRP.gestureSources.reply
+fire("CHAT_MSG_EMOTE", "serre la main de Borin.", "Aldric Ventegris", "", "", "", "", 0, 0, "", 0, 43, ALDRIC)
+assert(asked and FRP.gestureSources.reply == asked)
+now = now + 5
+fire("CHAT_MSG_EMOTE", "serre la main de Borin.", "Aldric Ventegris", "", "", "", "", 0, 0, "", 0, 43, ALDRIC)
+assert(FRP.gestureSources.reply ~= asked)
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

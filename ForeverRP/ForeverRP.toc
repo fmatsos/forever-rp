@@ -52,6 +52,7 @@ EmoteTexts_koKR.lua [AllowLoadTextLocale koKR]
 EmoteTexts_zhCN.lua [AllowLoadTextLocale zhCN]
 EmoteTexts_zhTW.lua [AllowLoadTextLocale zhTW]
 Gestures.lua
+Moves.lua
 Widgets.lua
 GestureFrames.lua
 GestureViews.lua

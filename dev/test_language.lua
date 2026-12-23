@@ -242,6 +242,21 @@ for _, tone in ipairs(FRP.TONES) do
     end
 end
 ForeverRPDB.settings, FRP.identity().tone = nil, nil
+-- Movements: words of the acts that call for one, in every language; what is said is found between the marks.
+local called, moves = {}, 0
+for _, tone in ipairs(FRP.TONES) do
+    FRP.identity().tone = tone
+    for _, gesture in ipairs(FRP.GESTURE_ORDER) do
+        for _, act in ipairs(FRP.generatorPieces(gesture).acts) do
+            local move = FRP.moveFor(gesture, { act })
+            if move and move ~= FRP.usualMove(gesture) then called[move], moves = true, moves + 1 end
+        end
+    end
+end
+FRP.identity().tone = nil
+assert(called.NOD and called.BOW and moves > 25, moves .. " acts with a movement of their own")
+local grammar = FRP.grammar()
+assert(FRP.spokenPart("x" .. grammar.open .. "Borin" .. grammar.close) == "Borin" and FRP.spokenPart("x" .. grammar.stop) == nil)
 FRP.refresh()
 -- Only the editions this language has are looked for: the next one it gets will find old deeds, not new ones.
 local latest = 1

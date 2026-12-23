@@ -178,6 +178,22 @@ local L = {
     OPT_NEXT = "Click for the next one.",
     SAVED_ALONE = "Saved as you go.",
     NPC = "NPC",
+    MOVE_SHOWN = "Movement: %s",
+    OPT_MOVES = "Movements",
+    OPT_TELLING = "A gesture gives",
+    OPT_TELLING_TIP = "The character only moves with an emote of the game, which always writes its own line in the chat. Each gesture can be set apart, in the page Movements.",
+    TELL_FULL = "Movement and whole line",
+    TELL_FULL_TIP = "The game's line, then yours with /e.",
+    TELL_WORDS = "Movement and spoken words",
+    TELL_WORDS_TIP = "The game's line, then only what you say, with /say.",
+    TELL_TEXT = "Whole line, no movement",
+    TELL_TEXT_TIP = "Only your line, with /e. The character stays still.",
+    TELL_DEFAULT = "As in Gestures: %s",
+    MOVES_PICK = "Game emotes that move the character. Tick those you want; with several, one is drawn each time.",
+    MOVES_AUTO = "The one that suits the line, else: %s.",
+    MOVES_AUTO_OWN = "The one that suits the line, if there is any.",
+    MOVES_CHOSEN = "Your choice: %s.",
+    MOVES_NONE = "No movement: only the line, with /e.",
 }
 
 FRP.ENGLISH = {}
@@ -358,6 +374,22 @@ if GetLocale() == "frFR" then
     L.OPT_NEXT = "Cliquez pour passer au suivant."
     L.SAVED_ALONE = "Enregistré automatiquement."
     L.NPC = "PNJ"
+    L.MOVE_SHOWN = "Mouvement : %s"
+    L.OPT_MOVES = "Mouvements"
+    L.OPT_TELLING = "Un geste donne"
+    L.OPT_TELLING_TIP = "Le personnage ne bouge qu'avec une emote du jeu, qui écrit toujours sa propre ligne dans le chat. Chaque geste peut être réglé à part, dans la page Mouvements."
+    L.TELL_FULL = "Mouvement et phrase entière"
+    L.TELL_FULL_TIP = "La ligne du jeu, puis la vôtre avec /e."
+    L.TELL_WORDS = "Mouvement et paroles seules"
+    L.TELL_WORDS_TIP = "La ligne du jeu, puis vos paroles seules, avec /dire."
+    L.TELL_TEXT = "Phrase entière, sans mouvement"
+    L.TELL_TEXT_TIP = "Seulement votre phrase, avec /e. Le personnage ne bouge pas."
+    L.TELL_DEFAULT = "Comme dans Gestes : %s"
+    L.MOVES_PICK = "Emotes du jeu qui font bouger le personnage. Cochez celles que vous voulez ; s'il y en a plusieurs, l'une est tirée au sort à chaque fois."
+    L.MOVES_AUTO = "Celui qui convient à la phrase, sinon : %s."
+    L.MOVES_AUTO_OWN = "Celui qui convient à la phrase, s'il y en a un."
+    L.MOVES_CHOSEN = "Votre choix : %s."
+    L.MOVES_NONE = "Aucun mouvement : seulement la phrase, avec /e."
 end
 
 FRP.L = L

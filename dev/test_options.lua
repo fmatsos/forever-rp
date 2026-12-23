@@ -11,7 +11,7 @@ for i, page in ipairs(optionPages) do
     names[i] = page.name
     assert(page.parent == (i > 1 and optionPages[1] or nil))
 end
-assert(table.concat(names, ", ") == "Forever RP, Identité, Gestes, Phrases, Réponses, Légende, Infobulles, Journal", table.concat(names, ", "))
+assert(table.concat(names, ", ") == "Forever RP, Identité, Gestes, Phrases, Mouvements, Réponses, Légende, Infobulles, Journal", table.concat(names, ", "))
 SlashCmdList.FOREVERRP("options")
 assert(openedCategory == 7)
 local function option(key) return assert(optionSettings["FOREVERRP_" .. key], key) end

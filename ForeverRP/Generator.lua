@@ -359,7 +359,8 @@ local function assemble(act, manner, speech)
 end
 
 -- A line (markup still in it) and the pieces it is made of.
-function FRP.generate(gesture, flags)
+-- aloud: words are needed, unless the player wants none.
+function FRP.generate(gesture, flags, aloud)
     local source, used = FRP.generatorPieces(gesture), {}
     local _, race = UnitRace("player")
     local voice = FRP.tr(FRP.VOICES)[race] or NO_VOICE
@@ -370,10 +371,11 @@ function FRP.generate(gesture, flags)
     local quiet, silent = flags.pnj and 0.2 or 0.3, flags.pnj and 0.4 or 0.58
     local talk = FRP.setting("speech") -- how much one talks, as the player chose
     if talk == "few" then silent = 0.85 elseif talk == "many" then quiet, silent = 0.1, 0.2 elseif talk == "none" then silent = 1 end
-    local wantsSpeech = introducing or roll > silent
+    aloud = aloud and talk ~= "none"
+    local wantsSpeech = introducing or aloud or roll > silent
     local wantsManner = introducing and roll > 0.7 or not introducing and (roll > quiet and roll <= silent or roll > 0.93)
 
-    local function opens(piece) return not (introducing and piece.mute) end
+    local function opens(piece) return not ((introducing or aloud) and piece.mute) end
     -- Without words, an act that is no greeting by itself will not do, unless there is no other.
     local act = talk == "none" and not introducing and draw(source.acts, flags, used, function(piece) return not piece.weak end)
         or draw(source.acts, flags, used, opens)

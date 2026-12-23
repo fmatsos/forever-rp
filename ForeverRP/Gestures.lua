@@ -106,7 +106,8 @@ end
 
 -- A line for this gesture, and what it comes from: the player's own line, or the pieces the generator put together.
 -- Nothing for a gesture of the player's that lost its lines or was deleted while its button was shown.
-function FRP.chooseLine(gesture, target)
+-- aloud: something should be said in it.
+function FRP.chooseLine(gesture, target, aloud)
     local vars, own = variables(target), FRP.ownLines(gesture)
     if own then
         local fresh = {}
@@ -118,18 +119,39 @@ function FRP.chooseLine(gesture, target)
     if not FRP.GESTURES[gesture] then return nil end
     local flags, line, pieces = FRP.situation(gesture, target), nil, nil
     for try = 1, 20 do -- a line already said to this person, or too long for the chat: another draw
-        line, pieces = FRP.generate(gesture, flags)
+        line, pieces = FRP.generate(gesture, flags, aloud)
         line = FRP.renderGesture(line, target.sex, vars)
         if #line <= FRP.CHAT_BYTES and (try > 10 or not justSaid(target, line)) then break end
     end
     return line, pieces
 end
 
--- target = { name = first name, sex, guid, full = "Name Surname" }; line chosen beforehand (shown on hover).
-function FRP.sendGesture(target, line, raw)
+-- What a click will do, chosen beforehand to be shown on hover: { line, raw, move = game emote, text = what is written, in
+-- channel }. Nothing when the gesture has no line any more.
+function FRP.prepareGesture(gesture, target)
+    local how = FRP.telling(gesture)
+    local line, raw = FRP.chooseLine(gesture, target, how == "words")
+    if not line then return nil end
+    local move, words = how ~= "text" and FRP.moveFor(gesture, raw) or nil, FRP.spokenPart(line)
+    if how == "words" and (move or words) then return { line = line, raw = raw, move = move, text = words, channel = "SAY" } end
+    return { line = line, raw = raw, move = move, text = line, channel = "EMOTE" }
+end
+
+-- A game emote aimed at someone, by name, without changing the target (PerformEmote's targetName). An NPC goes by the target
+-- when it is the one: its name alone may not be enough.
+local function perform(token, target)
+    local name = target.full
+    if target.npc and UnitExists("target") and UnitGUID("target") == target.guid then name = nil end
+    C_ChatInfo.PerformEmote(token, name, true)
+end
+
+-- target = { name = first name, sex, guid, full = "Name Surname" }; prepared: FRP.prepareGesture.
+function FRP.sendGesture(target, prepared)
     if InCombatLockdown() then return end
     if C_ChatInfo.InChatMessagingLockdown() then return FRP.print("%s", L.LOCKDOWN) end
-    C_ChatInfo.SendChatMessage(line, "EMOTE")
+    local line, raw = prepared.line, prepared.raw
+    if prepared.move then perform(prepared.move, target) end
+    if prepared.text then C_ChatInfo.SendChatMessage(prepared.text, prepared.channel) end
     if type(raw) == "table" then -- generated: the pieces it is made of
         FRP.markPieces(raw)
         raw = line
@@ -205,6 +227,7 @@ function FRP.removeCustomGesture(gesture)
     end
     if ForeverRPCharDB.lines then ForeverRPCharDB.lines[gesture] = nil end
     if ForeverRPCharDB.replies then ForeverRPCharDB.replies[gesture] = nil end
+    FRP.forgetMoves(gesture)
     for _, own in pairs(FRP.charTable("emoteReplies")) do -- the next gesture created takes the same id
         if own.gestures then own.gestures[gesture] = nil end
     end
@@ -276,10 +299,10 @@ function FRP.receivedLabel(token)
     return token
 end
 
--- A game emote aimed at someone, by name, without changing the target (PerformEmote's targetName).
+-- A game emote alone, in reply to another.
 function FRP.sendEmote(token, target)
     if InCombatLockdown() then return end
-    C_ChatInfo.PerformEmote(token, target.full)
+    perform(token, target)
     FRP.meet(target.guid, target.full)
     FRP.gestureGiven(target.guid, target.full, token)
 end

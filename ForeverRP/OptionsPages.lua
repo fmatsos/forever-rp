@@ -287,6 +287,65 @@ local replies = page(L.REPLIES, function(p, f)
     return load
 end)
 
+-- Movements: for a gesture, what is written in the chat, and the game emotes that move the character. As long as none is
+-- ticked, the addon picks the one that suits the line.
+local moves = page(L.OPT_MOVES, function(p, f)
+    local gesture = FRP.GESTURE_ORDER[1]
+    local pick = picker(p, 200, 0)
+    local tell = picker(p, WIDTH - 206, 206)
+    local current = text(p, "GameFontHighlightSmall", WIDTH - 20)
+    current:SetPoint("TOPLEFT", 0, -30)
+    local reset = button(p, 110, 0, -62, L.RESET)
+    caption(p, -94, L.MOVES_PICK)
+    local offered = {}
+    for _, token in ipairs(FRP.MOVES) do if FRP.canEmote(token) then offered[#offered + 1] = token end end
+    table.sort(offered, function(a, b) return FRP.emoteLabel(a) < FRP.emoteLabel(b) end)
+    local scroll = scrollFrame(p, -110, 330)
+    local child = CreateFrame("Frame", nil, scroll)
+    child:SetSize(WIDTH - 20, 20 + math.ceil(#offered / 3) * 19)
+    scroll:SetScrollChild(child)
+    local load
+    local checks = grid(child, offered, 0, 175, function(token, checked)
+        FRP.setMove(gesture, token, checked)
+        FRP.updateGestures()
+        load()
+    end)
+    cutLabels(checks, 175)
+    for token, check in pairs(checks) do check.label:SetText(FRP.emoteLabel(token)) end
+
+    function load()
+        local own, telling = FRP.ownMoves(gesture), ForeverRPCharDB.telling and ForeverRPCharDB.telling[gesture]
+        pick:SetText(listed(gesture) .. "  >")
+        tell:SetText((telling and L["TELL_" .. telling:upper()] or L.TELL_DEFAULT:format(L["TELL_" .. FRP.telling(gesture):upper()])) .. "  >")
+        local names, ticked, usual = {}, {}, FRP.usualMove(gesture)
+        for i, token in ipairs(own or {}) do names[i], ticked[token] = FRP.emoteLabel(token), true end
+        if FRP.telling(gesture) == "text" then
+            current:SetText(L.MOVES_NONE)
+        elseif own then
+            current:SetText(L.MOVES_CHOSEN:format(table.concat(names, FRP.grammar().list or ", ")))
+        else
+            current:SetText(usual and L.MOVES_AUTO:format(FRP.emoteLabel(usual)) or L.MOVES_AUTO_OWN)
+        end
+        for token, check in pairs(checks) do check:SetChecked(ticked[token] == true) end
+    end
+    local function change(value)
+        FRP.charTable("telling")[gesture] = value or nil
+        FRP.updateGestures()
+        load()
+    end
+    pick:SetScript("OnClick", function() gesture = nextIn(FRP.allGestures(), gesture) load() end)
+    tell:SetScript("OnClick", function() change(nextIn({ false, unpack(FRP.TELLINGS) }, FRP.charTable("telling")[gesture] or false)) end)
+    reset:SetScript("OnClick", function()
+        FRP.forgetMoves(gesture)
+        change(nil)
+    end)
+    f.controls = { pick = pick, tell = tell, reset = reset, current = current, checks = checks }
+    return function()
+        if not FRP.GESTURES[gesture] and not FRP.customGesture(gesture) then gesture = FRP.GESTURE_ORDER[1] end -- deleted since
+        load()
+    end
+end)
+
 -- Legend: which facts may be told.
 local facts = page(L.LEGEND, function(p, f)
     f.list = FRP.factList(p, WIDTH, true)
@@ -299,4 +358,4 @@ local facts = page(L.LEGEND, function(p, f)
 end)
 FRP.showsLegend(function() if facts:IsShown() and facts.list then facts.list.fill() end end)
 
-FRP.optionPages = { identity = identity, lines = lines, replies = replies, legend = facts }
+FRP.optionPages = { identity = identity, lines = lines, moves = moves, replies = replies, legend = facts }

@@ -14,6 +14,7 @@ local sources = FRP.gestureSources
 local function describe(tooltip, entry)
     tooltip:AddLine(entry.label, 1, 0.82, 0)
     if entry.preview then tooltip:AddLine(entry.preview, 1, 1, 1, true) end
+    if entry.move then tooltip:AddLine(L.MOVE_SHOWN:format(FRP.emoteLabel(entry.move)), 0.7, 0.7, 0.7) end
 end
 
 local function lineTooltip(owner, entry, anchor)

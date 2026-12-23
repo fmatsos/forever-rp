@@ -63,7 +63,7 @@ local lines, last = {}, nil
 for _ = 1, 25 do
     local brenna = { name = "Brenna", sex = 3, race = "Dwarf", class = "PALADIN", guid = "new", full = "Brenna Ventegris" }
     local line, pieces = FRP.chooseLine("greet", brenna)
-    FRP.sendGesture(brenna, line, pieces)
+    FRP.sendGesture(brenna, { line = line, raw = pieces, text = line, channel = "EMOTE" })
     assert(pieces[1] ~= last and not lines[line], line)
     lines[line], last = true, pieces[1]
 end

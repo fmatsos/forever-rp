@@ -14,7 +14,7 @@ local DEFAULTS = {
     wheelOpen = "hold", wheelAt = "mouse", wheelSize = 95,
     -- Gestures: when and which
     players = true, npcs = true, npcPanel = true, gestureTitle = true, bubble = true, bubbleTime = 20,
-    speech = "some", allusions = "few",
+    telling = "full", speech = "some", allusions = "few",
     -- Tooltips, journal
     legendTooltip = true, tooltipFacts = 2, metTooltip = true,
     drafts = true, draftsPrologue = true, draftsDeaths = true, draftsRegions = true, draftsPeople = true, draftsDeeds = true,
@@ -152,6 +152,8 @@ local function gestures()
     end
 
     header(L.OPT_WORDS)
+    dropdown("telling", L.OPT_TELLING, L.OPT_TELLING_TIP,
+        { { "full", L.TELL_FULL, L.TELL_FULL_TIP }, { "words", L.TELL_WORDS, L.TELL_WORDS_TIP }, { "text", L.TELL_TEXT, L.TELL_TEXT_TIP } })
     dropdown("speech", L.OPT_SPEECH, L.OPT_SPEECH_TIP,
         { { "none", L.OFTEN_NEVER }, { "few", L.OFTEN_FEW }, { "some", L.OFTEN_SOME }, { "many", L.OFTEN_MANY } })
     if FRP.ALLUSIONS and FRP.ALLUSIONS[FRP.lang] then
@@ -192,6 +194,7 @@ FRP.on("PLAYER_LOGIN", function()
     canvas(pages.identity)
     list(L.GESTURES, gestures)
     canvas(pages.lines)
+    canvas(pages.moves)
     canvas(pages.replies)
     canvas(pages.legend)
     list(L.OPT_TOOLTIPS, tooltips)

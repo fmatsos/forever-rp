@@ -5,22 +5,23 @@ local L = FRP.L
 -- for the target. GestureViews.lua shows it, where the player wants it. Plain buttons only: the probe showed that one click
 -- sends an emote or an /e line without a secure button (out of combat, out of instances).
 
--- A source: { title, entries, atTarget = it is about the target, reply = true }. An entry: { label, icon, preview = the line it will
--- say, click }.
+-- A source: { title, entries, atTarget = it is about the target, reply = true }. An entry: { label, icon, preview = what it will
+-- write, move = the game emote that goes with it, click }.
 local sources = {} -- reply, npc, target: the first one there wins
 FRP.gestureSources = sources
 
 ---------------------------------------------------------------- Entries
 
 local function gestureEntry(gesture, target)
-    local entry, line, raw = { label = FRP.gestureLabel(gesture), icon = FRP.gestureIcon(gesture) }, nil, nil
+    local entry, prepared = { label = FRP.gestureLabel(gesture), icon = FRP.gestureIcon(gesture) }, nil
     local function choose()
-        line, raw = FRP.chooseLine(gesture, target)
-        entry.preview = line and FRP.sentence(line)
+        prepared = FRP.prepareGesture(gesture, target)
+        entry.preview = prepared and prepared.text and FRP.sentence(prepared.text)
+        entry.move = prepared and prepared.move
     end
     entry.click = function()
-        if not line then return end
-        FRP.sendGesture(target, line, raw)
+        if not prepared then return end
+        FRP.sendGesture(target, prepared)
         choose() -- the button stays: another line for the next click
     end
     choose()
@@ -105,11 +106,11 @@ local function offerReply(target, text, kind, token)
     end
     for _, gesture in ipairs(FRP.replyGestures(kind, token)) do
         local entry = gestureEntry(gesture, target)
-        entry.label = entry.label .. " …" -- a line said with /e, not the game emote of the same name
+        entry.label = entry.label .. " …" -- a line of the addon's, not the game emote of the same name
         entries[#entries + 1] = entry
     end
     entries[#entries + 1] = { label = L.IGNORE, icon = "Interface\\Buttons\\UI-GroupLoot-Pass-Up", click = function() end }
-    local reply = { title = text, entries = entries, reply = true }
+    local reply = { title = text, entries = entries, reply = true, from = target.guid, at = GetTime() }
     sources.reply = reply
     FRP.showGestures()
     C_Timer.After(FRP.setting("bubbleTime"), function()
@@ -132,6 +133,9 @@ local function addressed(full, guid, title, token)
     FRP.meet(guid, full)
     FRP.gestureReceived(guid, full, token)
     if not FRP.inCharacter() or not FRP.setting("bubble") or InCombatLockdown() then return end
+    -- Someone else's Forever RP: the movement, then the line that tells it. One gesture, and the movement says more of its kind.
+    local last = sources.reply
+    if not token and last and last.from == guid and GetTime() - last.at < 2 then return end
     offerReply(sender(full, guid), title, FRP.EMOTE_KIND[token] or "other", token)
 end
 

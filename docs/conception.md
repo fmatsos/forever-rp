@@ -320,8 +320,9 @@ C'est une limite connue et assumée : sans autorité centrale, le système rédu
   - **roue** : rien à l'écran, une touche à maintenir (ou à presser) ouvre une roue autour de la souris.
 - Avec le bouton ou la roue, les réponses et le PNJ qui n'est pas la cible gardent une barre : celui qui vous fait signe n'est pas toujours votre cible. Sans touche attribuée, la roue laisse place à la barre.
 - La barre est masquée en combat et quand il n'y a rien à faire. Elle ne change pas sous la souris, et rien ne s'affiche pendant une seconde après une réponse : un clic n'atteint jamais une autre personne que celle visée.
+- **Mouvements** (`Moves.lua`) : sur Forever, seules les emotes du jeu font bouger le personnage (93 sur 255, tables `Emotes` et `EmotesText`), et chacune écrit sa propre ligne, qu'un addon ne peut ni changer ni masquer chez les autres. Un geste donne donc, au choix du joueur, en général ou geste par geste : le mouvement et la phrase entière en /e (par défaut) ; le mouvement et les seules paroles en /dire ; la phrase entière sans mouvement. Le mouvement est celui qui convient aux mots de la phrase (tête, révérence, verre levé…), sinon celui du geste ; le joueur peut en choisir d'autres, tirés au sort s'il y en a plusieurs. Chez celui qui reçoit, le mouvement et la phrase qui le suit comptent pour un seul geste.
 - **Touches** (`Bindings.xml`) : roue, gestes 1 à 6, fiche, journal. Aucune n'est attribuée d'avance.
-- **Réglages** (Options > AddOns > Forever RP) : page générale (statut, ton, fenêtres), puis Identité, Gestes, Phrases, Réponses, Légende, Infobulles, Journal. Les pages à cases et à listes sont celles du jeu (`Options.lua`) ; les textes et les listes changeantes ont les leurs (`OptionsPages.lua`), enregistrées en quittant le champ.
+- **Réglages** (Options > AddOns > Forever RP) : page générale (statut, ton, fenêtres), puis Identité, Gestes, Phrases, Mouvements, Réponses, Légende, Infobulles, Journal. Les pages à cases et à listes sont celles du jeu (`Options.lua`) ; les textes et les listes changeantes ont les leurs (`OptionsPages.lua`), enregistrées en quittant le champ.
 
 ## 9. Consentement, vie privée, abus
 
