@@ -8,6 +8,7 @@ FRP.dropUntold() -- the packs are loaded
 
 local K = 6                                     -- axis = tanh(sum / K)
 local OLD = 60 * 24 * 3600                      -- a deed older than this is told in the past (rendering rule 6)
+local ORDINARY = 4 -- from this edition of the catalogue on, every quest that holds a story: a kindness among hundreds says little of a character
 local SHOW_CONFIDENCE, STRONG_CONFIDENCE = 3, 8 -- evidence needed to tell the character, then to assert it
 local MAX_SHOWN = 3
 
@@ -321,8 +322,9 @@ local function compose(s)
         if fact.homeNotoriety and fact.cond.faction == home then notoriety = fact.homeNotoriety end
         if done[id] and notoriety >= 1 then legend.done[#legend.done + 1] = fact end -- worth telling, for this character
         local axes = fact.axes or {}
-        good, law = good + (axes.good or 0), law + (axes.law or 0)
-        legend.confidence = legend.confidence + math.abs(axes.good or 0) + math.abs(axes.law or 0)
+        local weight = (fact.edition or 1) >= ORDINARY and (axes.good or 0) > 0 and 0.25 or 1
+        good, law = good + (axes.good or 0) * weight, law + (axes.law or 0) * weight
+        legend.confidence = legend.confidence + (math.abs(axes.good or 0) + math.abs(axes.law or 0)) * weight
         local since = history[id] and history[id].since or false
         legend.all[#legend.all + 1] = {
             fact = fact, notoriety = notoriety, capped = notoriety > cap, hidden = hidden[fact.group] == true,

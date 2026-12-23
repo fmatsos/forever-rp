@@ -2,9 +2,9 @@
 local FRP = FRP_NS
 local FORBIDDEN = {
     fr = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation", "points", "victoire honorable", "victoires honorables" },
-    en = { "level", "exalted", "revered", "quest", "dungeon", "reputation", "points", "honorable kill" },
+    en = { "level", "exalted", "revered", "%f[%a]quests?%f[%A]", "dungeon", "reputation", "points", "honorable kill" },
 }
-local LANGS = { { "fr", "en" }, { "fr", "en" }, { "fr", "en" } } -- by edition
+local LANGS = { { "fr", "en" }, { "fr", "en" }, { "fr", "en" }, { "fr", "en" } } -- by edition
 local function check(text, where, edition)
     for _, lang in ipairs(LANGS[edition or 1]) do
         local variants = type(text[lang]) == "table" and text[lang] or { text[lang] }
@@ -17,7 +17,7 @@ local function check(text, where, edition)
             assert(not out:find("[{}|]"), where .. " " .. lang .. ": " .. out)
             local lower = out:lower()
             assert(not lower:find("%f[%a]xp%f[%A]"), where .. ": xp")
-            for _, word in ipairs(FORBIDDEN[lang]) do assert(not lower:find(word, 1, true), where .. ": " .. word) end
+            for _, word in ipairs(FORBIDDEN[lang]) do assert(not lower:find(word), where .. ": " .. word) end
         end
         end
     end
@@ -41,7 +41,7 @@ FRP.lang = "fr"
 assert(FRP.render("{Il|Elle} a croisé le fer avec {enemy}.", 3, "Horde") == "Elle a croisé le fer avec l'Alliance.")
 local count = 0
 for _ in pairs(ids) do count = count + 1 end
-assert(count > 550, count)
+assert(count > 1400, count)
 
 -- Every emote the client can aim at you has a kind of reply; every kind is listed, its replies labelled.
 for _, row in ipairs(FRP.EMOTE_AT_ME) do assert(FRP.EMOTE_KIND[row[2]], "no kind for " .. row[2]) end

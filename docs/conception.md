@@ -444,7 +444,19 @@ Relu par deux agents indépendants : 12 lignes fausses sur 288, puis 6 sur 288 a
 - **258 histoires de plus** (`edition = 3`), réparties par région et par camp, plus les classes et les métiers. Chacune vient du texte de sa quête, présente dans `QuestV2` ; ni quête répétable, ni simple course. L'édition 3 évite qu'un acte ancien, inconnu de l'édition 2, soit pris pour un acte du jour.
 - **Toutes les langues** racontent les trois éditions, ont leurs brouillons et leurs allusions. Un test refuse une langue incomplète (`FRP.untold`). Les gestes situés aussi (`PiecesSituation.lua`).
 - **Noms** : tables du client (`AreaTable`, `Faction`, `Achievement` pour les maîtres de donjon), puis textes des quêtes (AzerothCore), puis Wowhead pour le portugais, le coréen et une partie du chinois traditionnel. En allemand, le client de Forever mêle noms traduits et noms anglais : certains noms de personnages peuvent différer de ceux du jeu.
-- **Limite** : les quêtes propres à Forever n'ont pas de texte dans ces sources ; seuls les noms et les lieux connus sont cités.
+
+### Quatrième édition, personnages et lieux (23/12/2026)
+
+Demande de l'utilisateur : exploiter toutes les quêtes et ressources du jeu, dans toutes les langues.
+
+- **Registre** : les 5 636 quêtes du client ont été lues et classées (à raconter, déjà racontée, étape, doublon, simple lieu, à écarter).
+- **906 histoires de plus** (`edition = 4`), quêtes propres à Forever comprises : 1 494 faits en tout. Une histoire que plusieurs quêtes peuvent prouver (`any`) doit être vraie avec chacune prise seule : variantes de camp ou de classe, jamais les étapes d'une suite.
+- **Caractère** : à partir de cette édition, un acte bienveillant pèse un quart (`ORDINARY`, `Engine.lua`) ; sinon, à force de rendre service, tout le monde serait « bon et généreux ».
+- **717 personnages** (`People.lua`) : des paroles écrites pour eux, reconnus par leur identifiant de créature, dites environ six fois sur dix ; sinon les paroles ordinaires.
+- **604 lieux nommés** (`Spots.lua`) : un brouillon quand on y reste 20 secondes, deux par jour au plus, une fois par lieu.
+- **Fêtes** du calendrier : gestes, paroles et un brouillon par fête, selon la date de l'ordinateur.
+- **Noms** : ceux du client Forever (tables et infobulles de la version Forever de Wowhead, dans chaque langue), y compris ceux qu'il laisse en anglais. Aucun texte de quête n'est dans le dépôt.
+- **Méthode** : chaque texte écrit par un agent, relu par un autre face aux données du jeu. Pas de relecture par des locuteurs natifs. Certaines quêtes de Forever ne sont connues que par leur titre et leur objectif.
 
 ### Résultats de la sonde du 23/12/2026
 

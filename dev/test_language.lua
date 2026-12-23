@@ -136,7 +136,7 @@ do
             for _, word in ipairs(FORBIDDEN) do assert(not FRP.lower(fact.matter):find(word, 1, true), fact.id .. ": " .. word) end
         end
     end
-    assert(matters > 400, matters .. " deeds have a name")
+    assert(matters > 1300, matters .. " deeds have a name")
 end
 
 -- Every piece: known flags, a manner that belongs to the character, no markup left in the four gender pairs.
@@ -146,6 +146,32 @@ local vars = { cible = "Aldric", salutation = "Bonsoir", moi = "Borin" }
 local french = LANG == "fr"
 local NEVER_TOGETHER = { { "nuit", "soir" }, { "nuit", "jour" }, { "nuit", "matin" }, { "soir", "jour" }, { "soir", "matin" }, { "jour", "matin" },
     { "chaud", "froid" }, { "chaud", "nuit" }, { "chaud", "auberge" }, { "froid", "auberge" }, { "dehors", "auberge" }, { "ville", "auberge" }, { "petit", "grand" }, { "homme", "femme" }, { "capuche", "casque" }, { "epee", "masse" }, { "pluie", "neige" }, { "pluie", "auberge" }, { "neige", "auberge" }, { "neige", "chaud" } }
+-- The people everyone knows and the places that have a name: no markup left, no game term, the same ones in every language.
+do
+    local n = 0
+    local function look(texts, where, place)
+        assert(#texts == 2 or #texts == 4, where .. ": " .. #texts .. " texts")
+        for _, text in ipairs(texts) do
+            for sex = 2, 3 do
+                playerSex = sex
+                local out = FRP.renderGesture(text, 2, { lieu = "Thelsamar" })
+                assert(not out:find("[{}%[%]|]") and (place or not text:find("{", 1, true)), where .. ": " .. text)
+                assert(not out:find(FRP.GRAMMAR[LANG].close, 1, true) or place, where .. ": " .. text)
+                for _, word in ipairs(FORBIDDEN) do assert(not FRP.lower(out):find(word, 1, true), where .. ": " .. word .. ": " .. text) end
+            end
+        end
+        playerSex, n = 2, n + 1
+    end
+    for id, texts in pairs(FRP.PEOPLE[LANG]) do look(texts, "people " .. id) end
+    assert(n > 700, n .. " people")
+    n = 0
+    for id, spot in pairs(FRP.SPOTS[LANG]) do
+        assert(spot.name and spot.name ~= "", "spot " .. id)
+        look(spot, "spot " .. id, true)
+    end
+    assert(n > 580, n .. " spots")
+end
+
 -- Something for every moment and every piece of gear, in each tone for the weather, the fight and the return.
 do
     local count = {}

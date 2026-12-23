@@ -8,11 +8,14 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 |---|---|
 | `Interface.lua` | `ui`, `tones`, `gestures`, `emotes`, `kinds`, `salutations`, `grammar`, `roles`, `moves` |
 | `Legend.lua` | `catalog` (first edition), `character`, `characterFrame`, `enemy`, `unknownFace` |
-| `Deeds.lua` | `catalog`: the deeds of the second and third editions, each with its `matter`, the name the character gives it |
+| `Deeds.lua` | `catalog`: the deeds of the second, third and fourth editions, each with its `matter`, the name the character gives it |
 | `Pieces.lua` | `pieces`, `voices`, `accents` (French has its gestures and its voices in files apart) |
 | `PiecesSituation.lua` | pieces added to these for the weather, the gear worn, a fight just over, a return from the dead |
 | `Journal.lua` | `drafts`, by event and tone, and `allusions` |
 | `Places.lua` | `places`: drafts that belong to a region or a capital, by map id |
+| `PiecesFeasts.lua`, `Feasts.lua` | pieces and drafts for the feasts of the calendar (World.lua) |
+| `People.lua` | `people`: what one says to the people everyone knows, by creature id: `{ rough, noble, mysterious, jovial }` or `{ rough, polite }` |
+| `Spots.lua` | `spots`: drafts for the places that have a name, by area id; `name` (and `region`) as the client shows them. `esMX/SpotNames.lua` gives the names that differ from `esES` |
 | `EmoteTexts.lua` | the client's own emote texts, written by `gen_emote_texts.py`; never by hand |
 
 Each file ends with `FRP.addLanguage("de", { ... })` and what it gives; add the files to `ForeverRP.toc`, with

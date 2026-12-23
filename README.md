@@ -16,7 +16,7 @@ what you really did in game, and helps you act out your encounters without typin
 
 | | |
 |---|---|
-| **Legend** | Your reputations, crafts, deeds and honour, told the way people of the world would: "He is often heard at the anvil", never "Blacksmithing 60". More than 550 facts, from every land and both sides. A newcomer has a modest legend; an epithet and a character come with time. *Why?* shows where each line comes from. |
+| **Legend** | Your reputations, crafts, deeds and honour, told the way people of the world would: "He is often heard at the anvil", never "Blacksmithing 60". Nearly 1,500 facts, from every land and both sides, the stories of Forever included. A newcomer has a modest legend; an epithet and a character come with time. *Why?* shows where each line comes from. |
 | **Gestures** | Target a friendly player or NPC: a small bar offers what suits the moment, such as introducing yourself, greeting, raising a glass or taking leave. Hover to read the line, click to play it. |
 | **Movements** | Each gesture comes with a game emote that moves your character: a nod, a bow, a wave, a raised glass. |
 | **Replies** | When someone aims an emote at you, the same bar offers fitting answers, one click each. |
@@ -82,6 +82,10 @@ flowchart LR
   fact you have hidden.
 - **The movement** follows the words: a nod if the line speaks of the head, a bow if it bows, a raised glass for a toast.
 
+- **The person.** Some 700 people of the world have words written for them: one does not talk to a king as one does to the
+  brewer of Kharanos.
+- **The feasts.** Winter Veil, Hallow's End or the Midsummer Fire Festival bring their own acts and words while they last.
+
 ### Few repeats
 
 - Pieces already used stay out of the draw until half of those that fit have been heard.
@@ -129,6 +133,8 @@ The addon writes what it saw happen, in the first person and in your character's
 | Prologue | Once, on a blank journal: who you are, your craft, what you have already done |
 | Deaths | One per day, completed if you die again |
 | Regions and cities | The first time you set foot in a region you had not explored, or in a capital with the addon; never from the back of a griffon |
+| Named places | When you linger somewhere that has a story: about 600 villages, ruins, mines and camps; two a day at most |
+| Feasts | Once per feast, when you rest |
 | People met | When gestures went both ways with another player; one per day, with every name |
 | Deeds, crafts and factions | When a new fact enters your legend; three small deeds a day at most, the great ones always |
 
