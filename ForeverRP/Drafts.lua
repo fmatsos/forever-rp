@@ -62,8 +62,8 @@ for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
         if not before then return draft("death", { lieu = moment.place }, moment, { count = 1 }) end
         if not wanted() then return end
         before.draft.count = before.draft.count + 1
-        before.text = write(any(texts().deaths[FRP.tone()]), { lieu = moment.place })
         before.at, before.hour, before.place = moment.at, moment.hour, moment.place
+        FRP.rewriteDraft(before, write(any(texts().deaths[FRP.tone()]), { lieu = moment.place }))
     end)
 end
 
@@ -108,7 +108,7 @@ local function exchanged(guid, name)
     local names = before.draft.names
     for _, other in ipairs(names) do if other == name then return end end
     names[#names + 1] = name
-    before.text = write(any(texts().met_many[FRP.tone()]), { noms = listed(names) })
+    FRP.rewriteDraft(before, write(any(texts().met_many[FRP.tone()]), { noms = listed(names) }))
 end
 -- token: the game emote, nil for an /e line. A glare or an insult is no acquaintance.
 local UNKIND = { hostility = true, rudeness = true, mockery = true }

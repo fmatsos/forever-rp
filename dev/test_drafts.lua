@@ -156,6 +156,8 @@ fire("PLAYER_LOGOUT")
 assert(open.draft and open.draft.count == 2 and book.text.text ~= open.text)
 click(book.cancel)
 assert(book.faces.page:IsShown(), "nothing typed: no question")
+die()
+assert(book.rows[shown].text.text == open.text, "the page shown follows")
 
 -- Every text, in every tone, for a man and a woman: nothing left of the markup, no game terms.
 local vars = { lieu = "Les Tarides", moi = "Borin", noms = "Aldric et Brenna", affaire = "le croc de Vagash", Affaire = "Le croc de Vagash", affaires = "le croc de Vagash et Froncechêne" }

@@ -53,7 +53,13 @@ end
 function FRP.addDraft(text, moment, about, first)
     moment.draft = about
     add(text, moment, first)
-    if FRP.onJournal then FRP.onJournal() end
+    FRP.onJournal()
+end
+
+-- One more death, one more name: the draft tells it.
+function FRP.rewriteDraft(entry, text)
+    entry.text = text
+    FRP.onJournal()
 end
 
 -- A draft kept is an entry like the others.
