@@ -18,7 +18,7 @@ local DEFAULTS = {
     -- Tooltips, journal
     legendTooltip = true, tooltipFacts = 2, metTooltip = true,
     drafts = true, draftsPrologue = true, draftsDeaths = true, draftsRegions = true, draftsPeople = true, draftsDeeds = true,
-    journalAsk = true, readChannel = "SAY",
+    journalAsk = true, readChannel = "SAY", receivePages = true, minimap = true, minimapAngle = 200,
 }
 for _, gesture in ipairs(FRP.GESTURE_ORDER) do DEFAULTS["gesture_" .. gesture] = true end
 
@@ -37,6 +37,7 @@ local function register(key, name, default, get, set) -- Settings.VarType: the n
         set(value)
         FRP.onLegend()
         FRP.updateGestures()
+        FRP.updateMinimapButton()
     end)
 end
 
@@ -175,6 +176,8 @@ local function journal()
             checkbox("draftsRegions", L.OPT_REGIONS), checkbox("draftsPeople", L.OPT_PEOPLE), checkbox("draftsDeeds", L.OPT_DEEDS))
     end
     header(L.JOURNAL)
+    checkbox("receivePages", L.OPT_RECEIVE, L.OPT_RECEIVE_TIP)
+    checkbox("minimap", L.OPT_MINIMAP, L.MINIMAP_HINT)
     checkbox("journalAsk", L.OPT_JOURNAL_ASK, L.OPT_JOURNAL_ASK_TIP)
     local channels = {}
     for i, channel in ipairs(FRP.CHANNELS) do channels[i] = { channel, FRP.channelName(channel) } end

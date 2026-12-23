@@ -30,6 +30,15 @@ local read, looted, worn = w[4].data, w[5].data, w[6].data
 assert(read.item[1] == "The Last Guardian" and read.length == 300 and #read.start == 80 and read.cursor.id == 175725 and read.secret == false)
 assert(looted.item == "17182" and worn.slot == 15 and worn.item == p.worn[15].id and p.worn[15].quality == 5)
 
+-- What killed one: a beast by name, never a player; a secret stays one.
+deathBlows = { { event = "SWING_DAMAGE", sourceName = "Vagash", causedDeath = true }, { event = "ENVIRONMENTAL_DAMAGE", environmentalType = "Falling" },
+    { sourceName = "Aldric", sourceGUID = "Player-1-0002" }, { sourceName = secretwrap("Zed") } }
+fire("PLAYER_DEAD")
+table.remove(timers)() -- a moment later
+local blows = w[#w].data
+assert(w[#w].event == "recap" and blows[1].sourceName == "Vagash" and blows[2].environmentalType == "Falling" and blows[3].sourceName == false)
+assert(blows[3].sourceGUID == nil and blows[4].sourceName == "<secret>")
+
 -- Self pings: full name and first name whispers, plus yell; the full-name one is answered.
 local channels = {}
 for _, m in ipairs(sent) do channels[#channels + 1] = m.chatType .. ":" .. tostring(m.target) end

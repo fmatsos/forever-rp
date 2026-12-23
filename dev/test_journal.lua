@@ -11,6 +11,25 @@ function CreateFrame(kind, ...)
     made[#made + 1] = f
     return f
 end
+-- The button on the minimap: opens and closes the book, is dragged around the edge, may be hidden.
+do
+    local b = ForeverRPMinimapButton
+    assert(b and b:IsShown())
+    local shown = ForeverRPJournal and ForeverRPJournal:IsShown() or false
+    b.scripts.OnClick(b)
+    assert(ForeverRPJournal:IsShown() ~= shown)
+    b.scripts.OnClick(b)
+    b.scripts.OnDragStart(b)
+    cursor = { 100, 200 } -- right above the middle of the minimap
+    b.scripts.OnUpdate(b)
+    assert(FRP.setting("minimapAngle") == 90, FRP.setting("minimapAngle"))
+    b.scripts.OnDragStop(b)
+    assert(not b.scripts.OnUpdate)
+    optionSettings.FOREVERRP_minimap.set(false)
+    assert(not b:IsShown())
+    optionSettings.FOREVERRP_minimap.set(true)
+    assert(b:IsShown())
+end
 local function button(label) -- the last one made with this text
     for i = #made, 1, -1 do if made[i].text == label and made[i].scripts.OnClick then return made[i] end end
     error("no button " .. label)

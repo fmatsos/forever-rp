@@ -1,8 +1,9 @@
 local _, FRP = ...
 local L = FRP.L
 
--- The journal's window: a book like the game's own, with four faces: the page of a day, an entry being written, an
--- entry read to the players around (one click per line, as the game requires), the whole text to copy.
+-- The journal's window: a book like the game's own, with six faces: the page of a day, an entry being written, an
+-- entry read to the players around (one click per line, as the game requires), the whole text to copy, pages to hand over,
+-- pages others have handed (Share.lua).
 
 local WIDTH, HEIGHT, MARGIN = 400, 520, 26
 local INK, PALE = { 0.18, 0.12, 0.06 }, { 0.42, 0.33, 0.22 }
@@ -92,6 +93,8 @@ local function showPage()
     book.previous:SetEnabled(page > 1)
     book.next:SetEnabled(page < #journal)
     book.copy:SetEnabled(day ~= nil)
+    book.share:SetEnabled(day ~= nil)
+    book.others:SetEnabled(#FRP.shelf() > 0)
     local entries, top = day and day.entries or {}, 0
     for i, entry in ipairs(entries) do
         local row = book.rows[i] or entryRow(i)
@@ -111,14 +114,14 @@ local function showPage()
     book.list:SetHeight(math.max(top, 1))
 end
 
-local function pageButton(parent, side, x, by)
+local function pageButton(parent, side, x, by, onClick)
     local b, art = CreateFrame("Button", nil, parent), "Interface\\Buttons\\UI-SpellbookIcon-" .. (by < 0 and "Prev" or "Next") .. "Page-"
     b:SetSize(28, 28)
     b:SetPoint(side, x, -8)
     b:SetNormalTexture(art .. "Up")
     b:SetPushedTexture(art .. "Down")
     b:SetDisabledTexture(art .. "Disabled")
-    b:SetScript("OnClick", function()
+    b:SetScript("OnClick", onClick or function()
         page = page + by
         showPage()
     end)
@@ -136,13 +139,17 @@ local function buildPage()
     book.blank:SetText(L.JOURNAL_BLANK)
     book.list, book.rows = CreateFrame("Frame"), {}
     scrolled(f, -56, 40, book.list)
-    book.write = button(f, 110, L.JOURNAL_WRITE, function()
+    book.write = button(f, 84, L.JOURNAL_WRITE, function()
         writing = { moment = FRP.journalMoment() }
         show("write")
     end)
     book.write:SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
-    book.copy = button(f, 110, L.JOURNAL_COPY, function() show("copy") end)
-    book.copy:SetPoint("BOTTOMRIGHT", -MARGIN + 8, 10)
+    book.copy = button(f, 84, L.JOURNAL_COPY, function() show("copy") end)
+    book.copy:SetPoint("LEFT", book.write, "RIGHT", 4, 0)
+    book.share = button(f, 84, L.JOURNAL_SHARE, function() show("share") end)
+    book.share:SetPoint("LEFT", book.copy, "RIGHT", 4, 0)
+    book.others = button(f, 84, L.JOURNAL_OTHERS, function() show("others") end)
+    book.others:SetPoint("LEFT", book.share, "RIGHT", 4, 0)
 end
 
 ---------------------------------------------------------------- An entry being written
@@ -306,9 +313,101 @@ local function showCopy()
     book.all:HighlightText()
 end
 
+---------------------------------------------------------------- To hand over
+
+local latest, letter = false, nil -- the latest pages, or the one that was open; letter: { subject, texts, next }
+
+local function showSharing()
+    local name = UnitIsPlayer("target") and not UnitIsUnit("target", "player") and FRP.fullName("target") or nil
+    local text = FRP.packPages(latest and 1 or page, latest and #FRP.journal() or page)
+    book.scope:SetText(latest and L.SHARE_LATEST or L.SHARE_PAGE)
+    book.hand:SetEnabled(name ~= nil and text ~= "")
+    book.letter:SetEnabled(FRP.pageText(page) ~= nil and MailFrame ~= nil and MailFrame:IsShown())
+    book.letter:SetText(letter and #letter.texts > 1 and L.SHARE_LETTER_N:format(letter.next, #letter.texts) or L.SHARE_LETTER)
+    book.hint:SetText(text == "" and L.SHARE_EMPTY or L.SHARE_HINT)
+    return name, text
+end
+
+local function buildSharing()
+    local f = face("share")
+    f:SetScript("OnShow", function() letter = nil book.status:SetText("") end)
+    book.hint, book.status = ink(f, INK, TEXT_WIDTH), ink(f, PALE, TEXT_WIDTH)
+    book.hint:SetPoint("TOPLEFT", MARGIN - 8, -24)
+    book.status:SetPoint("BOTTOMLEFT", MARGIN - 8, 70)
+    book.scope = button(f, 172, "", function()
+        latest = not latest
+        showSharing()
+    end)
+    book.scope:SetPoint("BOTTOMLEFT", MARGIN - 8, 38)
+    book.hand = button(f, 112, L.SHARE_HAND, function()
+        local name, text = showSharing()
+        if name and text ~= "" then FRP.offerPages(name, text) end
+    end)
+    book.hand:SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
+    book.letter = button(f, 112, L.SHARE_LETTER, function()
+        if not letter then
+            local subject, texts = FRP.letters(page)
+            letter = { subject = subject, texts = texts, next = 1 }
+        end
+        if FRP.fillLetter(letter.subject, letter.texts[letter.next]) then
+            book.status:SetText(L.SHARE_FILLED)
+            letter.next = letter.next % #letter.texts + 1
+        end
+        showSharing()
+    end)
+    book.letter:SetPoint("LEFT", book.hand, "RIGHT", 4, 0)
+    button(f, 112, L.BACK, function() show("page") end):SetPoint("LEFT", book.letter, "RIGHT", 4, 0)
+end
+function FRP.onShareStatus(text)
+    if book and book:IsShown() and book.faces.share:IsShown() then book.status:SetText(text) else FRP.print("%s", text) end
+end
+for _, event in ipairs({ "PLAYER_TARGET_CHANGED", "MAIL_SHOW", "MAIL_CLOSED" }) do
+    FRP.on(event, function() if book and book:IsShown() and book.faces.share:IsShown() then showSharing() end end)
+end
+
+---------------------------------------------------------------- What others have handed
+
+local turned -- number of the page shown, all the pages of the shelf in a row
+local function showOthers()
+    local all = {}
+    for _, item in ipairs(FRP.shelf()) do for _, day in ipairs(item.days) do all[#all + 1] = { item = item, day = day } end end
+    if #all == 0 then return show("page") end
+    turned = math.max(math.min(turned or #all, #all), 1)
+    local item, day, out = all[turned].item, all[turned].day, {}
+    for _, entry in ipairs(day.entries) do out[#out + 1] = FRP.sentence(FRP.momentName(entry)) .. "\n" .. entry.text end
+    book.from:SetText(L.SHARE_FROM:format(item.from))
+    book.theirDay:SetText(FRP.dayName(day.n) .. (day.title and " - " .. day.title or ""))
+    book.theirs:SetText(table.concat(out, "\n\n"))
+    book.theirPage:SetHeight(math.max(book.theirs:GetStringHeight(), 1))
+    book.back:SetEnabled(turned > 1)
+    book.forth:SetEnabled(turned < #all)
+    book.forget:SetText(L.DELETE)
+    book.forget.item, asked = item, nil
+end
+
+local function buildOthers()
+    local f = face("others")
+    local function turn(by) return function() turned = turned + by showOthers() end end
+    book.back, book.forth = pageButton(f, "TOPLEFT", 8, -1, turn(-1)), pageButton(f, "TOPRIGHT", -8, 1, turn(1))
+    book.from, book.theirDay = ink(f, INK), ink(f, PALE)
+    book.from:SetPoint("TOP", 0, -14)
+    book.theirDay:SetPoint("TOP", 0, -32)
+    book.theirPage = CreateFrame("Frame")
+    book.theirs = ink(book.theirPage, INK, TEXT_WIDTH)
+    book.theirs:SetPoint("TOPLEFT")
+    scrolled(f, -56, 40, book.theirPage)
+    button(f, 110, L.BACK, function() show("page") end):SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
+    book.forget = button(f, 110, L.DELETE, function(self)
+        if not sure(self) then return end
+        for i, item in ipairs(FRP.shelf()) do if item == self.item then table.remove(FRP.shelf(), i) break end end
+        showOthers()
+    end)
+    book.forget:SetPoint("BOTTOMRIGHT", -MARGIN + 8, 10)
+end
+
 ---------------------------------------------------------------- The book
 
-local SHOW = { page = showPage, write = showWriting, read = showReading, copy = showCopy }
+local SHOW = { page = showPage, write = showWriting, read = showReading, copy = showCopy, share = showSharing, others = showOthers }
 function show(name)
     if name == "page" then writing, reading = nil, nil end
     for face_, f in pairs(book.faces) do f:SetShown(face_ == name) end
@@ -346,6 +445,8 @@ local function build()
     buildWriting()
     buildReading()
     buildCopy()
+    buildSharing()
+    buildOthers()
     book.unsaved = book:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
     book.unsaved:SetPoint("BOTTOMLEFT", 14, 14)
     book.unsaved:SetText(L.JOURNAL_UNSAVED)
@@ -379,3 +480,65 @@ function FRP.toggleJournal()
     if not writing then show("page") end -- else what was being written is still there
 end
 FRP.commands.journal = FRP.toggleJournal
+
+-- Pages have just come: they open, unless one is writing.
+function FRP.showShelf()
+    if writing then return FRP.print("%s", L.SHARE_FROM:format(FRP.shelf()[#FRP.shelf()].from)) end
+    if not (book and book:IsShown()) then FRP.toggleJournal() end
+    turned = nil
+    show("others")
+end
+
+---------------------------------------------------------------- Button on the minimap
+
+-- Opens and closes the journal; dragged around the edge. ForeverRPDB.settings.minimapAngle: in degrees, from the right.
+local minimapButton
+local function onEdge()
+    local angle, radius = math.rad(FRP.setting("minimapAngle")), Minimap:GetWidth() / 2 + 5
+    minimapButton:ClearAllPoints()
+    minimapButton:SetPoint("CENTER", Minimap, "CENTER", radius * math.cos(angle), radius * math.sin(angle))
+end
+local function follow() -- the cursor, while dragged
+    local x, y = GetCursorPosition()
+    local scale, middleX, middleY = Minimap:GetEffectiveScale(), Minimap:GetCenter()
+    ForeverRPDB.settings = ForeverRPDB.settings or {}
+    ForeverRPDB.settings.minimapAngle = math.floor(math.deg(math.atan2(y / scale - middleY, x / scale - middleX)) + 0.5)
+    onEdge()
+end
+local function create()
+    local b = CreateFrame("Button", "ForeverRPMinimapButton", Minimap)
+    b:SetSize(31, 31)
+    b:SetFrameStrata("MEDIUM")
+    b:SetFrameLevel(8)
+    local icon = b:CreateTexture(nil, "ARTWORK")
+    icon:SetTexture("Interface\\Icons\\INV_Misc_Book_09")
+    icon:SetSize(18, 18)
+    icon:SetPoint("CENTER")
+    icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+    local ring = b:CreateTexture(nil, "OVERLAY")
+    ring:SetTexture("Interface\\Minimap\\MiniMap-TrackingBorder")
+    ring:SetSize(53, 53)
+    ring:SetPoint("TOPLEFT")
+    b:SetHighlightTexture("Interface\\Minimap\\UI-Minimap-ZoomButton-Highlight")
+    b:SetScript("OnClick", FRP.toggleJournal)
+    b:RegisterForDrag("LeftButton")
+    b:SetScript("OnDragStart", function(self) GameTooltip:Hide() self:SetScript("OnUpdate", follow) end)
+    b:SetScript("OnDragStop", function(self) self:SetScript("OnUpdate", nil) end)
+    b:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_LEFT")
+        GameTooltip:AddLine(L.JOURNAL, 1, 1, 1)
+        GameTooltip:AddLine(L.MINIMAP_HINT, 0.7, 0.7, 0.7, true)
+        GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    return b
+end
+function FRP.updateMinimapButton()
+    if not minimapButton then
+        if not FRP.setting("minimap") then return end
+        minimapButton = create()
+    end
+    minimapButton:SetShown(FRP.setting("minimap"))
+    onEdge()
+end
+FRP.on("PLAYER_LOGIN", FRP.updateMinimapButton)

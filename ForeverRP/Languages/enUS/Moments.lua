@@ -1,0 +1,186 @@
+local _, FRP = ...
+if FRP.lang ~= "en" then return end -- the other languages have their own
+
+-- English: the sentence of the moment, added to the drafts of the journal (Drafts.lua), by subject and tone.
+FRP.addLanguage("en", { moments = {
+    pluie = {
+        rustre = { "Rain's coming down. Typical.", "Scribbling hunched over so the ink doesn't run.", "Wet through, and the sky isn't done yet.", "Water down my neck. Lovely.", "Mud everywhere. Rain does that." },
+        noble = { "The rain falls steadily as I write.", "I shelter the page from the rain as best I can.", "A gray and patient rain attends me.", "Forgive the blots; the sky is weeping upon my journal.", "Would that the rain might grant me one dry hour." },
+        mysterious = { "Rain. Tracks will not last long.", "Each drop taps my shoulder, as if wanting a word.", "The ink blurs. Perhaps some words prefer not to stay.", "Under the rain, every footstep sounds like two.", "Water finds every crack. So do I." },
+        jovial = { "My journal is now mostly puddle.", "Raining! I'm developing a fine smell of wet dog.", "I only asked for a wash. The sky got carried away.", "Drip, drip, right on the best sentence.", "Somewhere a duck is having a marvelous time." },
+    },
+    neige = {
+        rustre = { "Snowing. Flakes all over the page.", "Fresh snow's filling my tracks as fast as I make 'em.", "White stuff keeps piling on my shoulders.", "Fingers stiff, letters crooked. Blame the snow.", "Snow. Shake it off, carry on." },
+        noble = { "Snow is falling, and it lends the hour a solemn hush.", "I brush the flakes from the page before they spoil my hand.", "The snow descends with a grace I cannot help but admire.", "A fresh white mantle gathers while I write.", "How softly the snow settles on all things alike." },
+        mysterious = { "Falling snow. Soon no one will know who passed.", "The flakes swallow sound. Something could come very close.", "White covers much. Not everything.", "A snowflake melts on a word, as if to take it back.", "So quiet. The snow is keeping secrets." },
+        jovial = { "Snowflakes on my face! I'm trying not to sneeze on the page.", "Stand still long enough and I'll pass for a snowman.", "I tried catching a flake on my tongue. Strictly research.", "The sky is shaking out its flour sacks.", "Snow! Somebody stop me before I start a snowball war alone." },
+    },
+    sable = {
+        rustre = { "Sand in my teeth. Sand in everything.", "Can barely see the page for the blasted grit.", "Squinting through a wall of sand. Charming." },
+        noble = { "The sandstorm rages, and I write with narrowed eyes.", "Grit invades every fold of my belongings.", "The very air has turned to sand about me." },
+        mysterious = { "The sand erases. It is very thorough.", "Shapes move in the storm. Or nothing does.", "A veil of sand. Good for those who wish to vanish." },
+        jovial = { "I'm writing this half blind and fully crunchy.", "My ears are full of desert! Speak up, journal.", "A free scouring, courtesy of the storm. How generous." },
+    },
+    matin = {
+        rustre = { "Too early for fine words.", "Barely morning and my head's still full of fog.", "Early start. Back's already moaning.", "First scrawl of the morning. Don't expect neat.", "Up with the roosters, and about as cheerful." },
+        noble = { "I take up my pen while the day is still young.", "These early hours lend my thoughts a rare clarity.", "A quiet morning is a gift I do not squander.", "May the hours ahead be spent with some purpose.", "Before the day makes its claims, a few honest lines." },
+        mysterious = { "Early hours. Few are watching yet.", "The morning has not yet decided what it will be.", "Early thoughts slip away. Some ought to be noted.", "What the night hid, early risers sometimes find.", "Morning. The quiet will not survive long." },
+        jovial = { "Good morning, journal! You look as flat as ever.", "I'm up, mostly. The left half is still negotiating.", "An early bird, that's me. Where's my worm?", "Dipped my quill in the wrong thing already.", "Morning! I've already mislaid something, so we're on schedule." },
+    },
+    jour = {
+        rustre = { "Broad daylight. No excuse for sitting around.", "Good daylight for getting dirty.", "Daytime, and my belly won't stop talking.", "Quick note. Daytime's for doing, not scribbling." },
+        noble = { "The day is abroad, and there is much that may be done.", "I pause in the full course of the day to set down these lines.", "A moment's respite amid the business of the day.", "While the day lasts, I would not waste its hours." },
+        mysterious = { "Broad day. The boldest things hide in plain view.", "Everyone is busy at this hour. Few look closely.", "Daytime has its secrets too. They are merely better dressed.", "Noted in haste, while the hours still pretend to be innocent." },
+        jovial = { "The day's in full swing and I'm mostly keeping up.", "Is it lunch? I feel strongly that it's lunch.", "A busy day makes a wobbly hand. Mine's dancing.", "Scribbling in daylight, like gentry with nothing better to do." },
+    },
+    soir = {
+        rustre = { "Evening. My legs have said their piece.", "Day's winding down. About time.", "A bite to eat would go down well tonight.", "Getting late. Short and blunt, then.", "Another evening, same sore shoulders." },
+        noble = { "Evening has come, and with it leisure to reflect.", "I set down these lines as the day draws to its close.", "The evening invites a gentler cast of thought.", "At this hour I take stock of myself.", "An hour of the evening I claim as my own." },
+        mysterious = { "Evening. The hour when tongues loosen.", "The day closes its eyes. Others open theirs.", "What was plain at noon grows doubtful by evening.", "A good hour for letters never sent.", "Dusk business begins. I shall say no more." },
+        jovial = { "Evening already? Who's been stealing my hours?", "Time for supper, and I intend to take it very seriously.", "My back and I have agreed to call it an evening. Nearly.", "Tonight's plan: sit down. Ambitious, I know.", "An evening entry makes me sound wiser. Allegedly." },
+    },
+    nuit = {
+        rustre = { "Night, and still up, like a fool.", "Can hardly see what I'm scratching at this hour.", "Late. Too stubborn to quit yet.", "Night's no time for spelling.", "Quiet night. I don't trust a quiet one." },
+        noble = { "The night is deep, and I keep my lonely vigil with the page.", "At so late an hour, a heavy thought will not be dismissed.", "I write softly, out of respect for the night.", "While others take their rest, I linger over these lines.", "Night lends a candor that daytime seldom allows." },
+        mysterious = { "Night. The ink looks darker than it should.", "So late, a creak is never only a creak.", "Those still awake usually have a reason.", "The late hours keep what is told to them.", "Something stirs. Or my quill scratches too loud." },
+        jovial = { "Up at a ridiculous hour, and nobody can stop me.", "The inkwell and I are having a staring contest.", "Night owl reporting. Hoot, and so forth.", "Writing at this hour seemed a fine idea. Tomorrow may disagree.", "Night-time penmanship: the letters are wandering off." },
+    },
+    auberge = {
+        rustre = { "Got a roof and a seat. Good enough.", "Inn chair's lumpy. I'm not getting up.", "Resting my backside at an inn. Earned.", "Fire's close, rain can't get me. Fine.", "Under an innkeeper's roof for a spell." },
+        noble = { "I write at my ease beneath the roof of an inn.", "The hearth of this inn offers a welcome comfort.", "A table, a flame, a little peace: I ask no more.", "How precious a shelter seems after the open road.", "I rest here awhile and put my thoughts in order." },
+        mysterious = { "An inn. Walls thin enough to teach a great deal.", "I took the seat facing the door.", "Every inn has one floorboard that tells on you.", "Travelers leave more behind at inns than they suppose.", "By the hearth, shadows do the talking." },
+        jovial = { "An inn! My backside sends its warmest thanks.", "I've claimed the comfy chair and will defend it, gently.", "The hearth is doing wonders, and I intend to let it.", "Resting at the inn, doing absolutely heroic amounts of nothing.", "Smells like stew in here, or I'm dreaming hopefully." },
+    },
+    ville = {
+        rustre = { "City ground. Hard on the legs.", "Big city. Watch your purse.", "Too much city for my liking.", "Cities. You pay just for looking." },
+        noble = { "I write from the heart of a great city.", "What labor of generations a great city represents.", "The grandeur of a city humbles whoever truly looks.", "Here the ambition of a whole people has taken shape." },
+        mysterious = { "A great city. Every corner keeps its own counsel.", "An old city remembers more than it says.", "In a city, one may be seen and never noticed.", "Every proud city has something underneath." },
+        jovial = { "City life! I've already taken the same wrong turn twice.", "So much city, and I want to poke my nose into all of it.", "Whoever laid out a city this size had a map and no mercy.", "I'm trying not to gawk. It isn't working." },
+    },
+    froid = {
+        rustre = { "Snow on the ground and a nip in everything.", "Cold country. Ink's thick as porridge.", "Frozen ground. Watch your step.", "Nothing but white underfoot. Keep moving." },
+        noble = { "This frozen land has a stern beauty all its own.", "The cold bids me be brief.", "About me the snow lies deep and unbroken.", "A harsh country, and those who dwell in it earn my respect." },
+        mysterious = { "Old snow keeps old prints.", "The cold preserves things. Not all of them welcome.", "Frost on the page. The land signs its name.", "White ground. Any dark shape stands out, mine too." },
+        jovial = { "So cold my quill has started shivering.", "Crunch, crunch. Sneaking is off the table out here.", "I'd give a great deal for a hot bath right about now.", "Snow to the ankles, grin frozen in place." },
+    },
+    chaud = {
+        rustre = { "Hot as an oven out here.", "Heat's beating my skull flat.", "Dust and heat. Throat like old leather.", "Ink dries before I finish the word. Blasted heat." },
+        noble = { "The heat is severe, and shade a rare mercy.", "In this fierce heat I write with what patience I have.", "This parched land tries the most resolute.", "One learns here the true worth of water." },
+        mysterious = { "The heat makes the distance tremble. It plays me false.", "Dry land. Bones keep well here.", "In such heat, even the shadows look for shade.", "Thirst has a voice. I try not to listen." },
+        jovial = { "I'm slowly turning into a raisin.", "Hot! I'd kiss a puddle if I found one.", "My kingdom for a shady rock.", "Even the lizards look like they want a nap." },
+    },
+    sombre = {
+        rustre = { "Grim country. Keeping my eyes open.", "Gloomy patch of the world. Suits some, I s'pose.", "Ugly trees, sour air. Charming spot.", "Not a place for a picnic, out here." },
+        noble = { "A sorrowful land lies about me, and it has its own dignity.", "The gloom of this country weighs upon my pen.", "Much was suffered in such lands; I tread with care.", "Even amid such bleakness, one finds those who endure." },
+        mysterious = { "The dim land watches. I watch back.", "Whatever lurks here has manners. It waits.", "Some ground never quite forgets what was done on it.", "Dark country. Its silences are crowded." },
+        jovial = { "Such a cheery spot. I may build a summer home.", "Gloom everywhere, so I'm humming twice as loud.", "Whoever decorated these parts was having a dreadful week.", "A crooked tree just waved at me. I'd rather it hadn't." },
+    },
+    foret = {
+        rustre = { "Old woods. Big roots, mind your shins.", "Trees older than any grudge of mine.", "Elf woods. Quiet enough to hear yourself chew.", "Moss on everything. Would be on me too if I sat long." },
+        noble = { "These ancient boughs counsel a becoming humility.", "I write among trees that have seen ages pass.", "The old elven woods possess a grace beyond my words.", "One lowers one's voice beneath such venerable leaves." },
+        mysterious = { "The elder trees have long ears.", "Leaves whisper in a tongue older than maps.", "Among these trunks, time walks slowly.", "Something in the green has noticed me." },
+        jovial = { "I said good day to a tree. Just in case it answers.", "So much green! My eyes are having a feast.", "Tripped on a root older than my whole family. Honored.", "These woods are so grand I feel like a mislaid acorn." },
+    },
+    aprescombat = {
+        rustre = { "Arms still buzzing from the scrap.", "Just traded blows. Hand's not steady yet.", "Fight's done. Catch a breather.", "Weapon's barely put away.", "Scrawling with knuckles still clenched." },
+        noble = { "The clash is scarcely past, and my hand yet trembles.", "I have barely lowered my guard.", "Fresh from combat, I strive to compose myself.", "The din of the fight still rings in my thoughts.", "May my temper cool now that the fray is done." },
+        mysterious = { "Moments ago, steel or spell was speaking.", "The quiet after a fight is never entirely quiet.", "I keep glancing behind me. Habit, so soon after.", "The dust of the struggle has not yet settled.", "My thoughts still run at battle pace." },
+        jovial = { "Phew! Give me a moment to find my dignity.", "Fresh from a fight and my writing looks like it lost one.", "I'd act the whole fight out again, but the quill's in the way.", "Still all aflutter. Heroics are dreadfully athletic.", "My knees would like a word about all that leaping around." },
+    },
+    revenant = {
+        rustre = { "Not long back from the dead. Still sore about that.", "Was a ghost a few minutes ago. Don't recommend.", "Back on my own legs. Took long enough.", "Death spat me out just now." },
+        noble = { "I have but lately returned from the far side of death.", "The chill of the grave has not wholly left my thoughts.", "To hold a pen again, so soon, is a marvel to me.", "I was a shade but moments past. I write more gently now." },
+        mysterious = { "Lately a spirit. The colors still seem loud.", "I have just come back. Did all of me come?", "The other side is very close. Closer than advised.", "A pale place still lingers behind my eyes." },
+        jovial = { "No longer a ghost, and feeling almost solid.", "Just got my body back. Fits nicely. I think I'll keep it.", "Being a ghost was breezy. I prefer having pockets.", "I checked: all limbs present. What a relief!" },
+    },
+    monte = {
+        rustre = { "Writing in the saddle. Letters jump about.", "My mount won't hold still for a scribble.", "Riding beats walking. My backside disagrees.", "Up on my mount. Good view, rough seat." },
+        noble = { "I set these words down from atop my mount.", "A faithful mount spares me many a weary mile.", "Forgive the uneven hand; I write astride.", "From this height the road seems less forbidding." },
+        mysterious = { "Mounted. One can leave quickly, if need be.", "My mount shies at things I cannot see.", "Riders see over walls that walkers never do.", "My mount knows something. It is not telling." },
+        jovial = { "I offered to read my mount a line. No interest at all.", "Bouncy ride! Half these letters are airborne.", "I'm tall now. Let me enjoy it.", "Me and my trusty mount: one of us knows the way." },
+    },
+    metal = {
+        rustre = { "Armor's pinching again.", "All this metal clanks every time I shift.", "Can't scratch an itch through this much iron." },
+        noble = { "The weight of my armor is a constant companion.", "Even at the page, I remain clad in metal.", "My harness of metal asks patience of its wearer." },
+        mysterious = { "Metal links whisper with each movement.", "Under steel, a person may keep many things.", "Armor hides a great deal. So do I." },
+        jovial = { "I clink when I think. Very distracting.", "Dressed like a kettle and proud of it!", "Somewhere under all this ironmongery is a delicate flower." },
+    },
+    cape = {
+        rustre = { "Cloak's snagged on something again.", "Good cloak. Does for a blanket too.", "Sat on my own cloak. Nearly choked." },
+        noble = { "I gather my cloak about me and continue.", "The hem of my cloak bears the marks of the road.", "My cloak has served me with more loyalty than some." },
+        mysterious = { "A cloak hides the hands. Useful.", "I draw my cloak close. Fewer questions that way.", "Under my cloak, the journal stays unseen." },
+        jovial = { "I swished my cloak magnificently, with no witnesses.", "In my head, this cloak billows all day long.", "Wiped my quill on my cloak. You saw nothing." },
+    },
+    groupe = {
+        rustre = { "Got company. Don't tell them I write.", "Somebody to grumble at, for a change. Could get used to it.", "Sharing the road with a band. Noisy business.", "My back, their backs. That's the deal we've got.", "In a band now. Better mind my manners. Some." },
+        noble = { "I travel at present in fellowship.", "I have companions now, and am glad of them.", "Our company may stray apart, yet one purpose holds us.", "It does me good to know that others share my road.", "May I prove worthy of those who march with me." },
+        mysterious = { "Companions. I am still learning their silences.", "Several paths, tied together for a while.", "A band of adventurers. Each carries something unsaid.", "None of my companions reads over my shoulder. So far.", "I note the little habits of my companions. All of them." },
+        jovial = { "I've joined a band! Sadly, nobody brought a lute.", "Traveling with friends, or people too polite to flee.", "In any band, somebody's always lost. Often me.", "We're a fine gang of adventurers. I'm the charming one.", "Teamwork! I'll do the writing, someone else do the lifting." },
+    },
+    jourplein = {
+        rustre = { "Page is filling up. Busy day.", "Running out of room on today's sheet.", "Hand's cramping from all today's scribbles.", "Lot going on since the date went at the top." },
+        noble = { "Today's page is already well filled.", "The day has given my pen scarcely any rest.", "So much to record before a single day is out.", "I see how crowded this leaf has grown since the first line." },
+        mysterious = { "A crowded page. Days like these hide patterns.", "Entry upon entry. Something is gathering.", "Today will not stop offering things to note.", "The margins shrink. The day is not finished with me." },
+        jovial = { "At this rate I'll need a second journal before the week's out.", "My quill is begging for a holiday.", "Look at all these entries! I'm practically a chronicler.", "Such a chatty page today. Who is this scribbler?" },
+    },
+    voiledhiver = {
+        rustre = { "Winter Veil's on. Don't expect me to sing.", "Garlands and sweet cakes for Winter Veil. Fine by me.", "Winter Veil. Grinning for no reason is allowed, apparently." },
+        noble = { "May the Feast of Winter Veil be kind to all.", "Winter Veil turns my thoughts to absent friends.", "I would not let Winter Veil pass without gratitude." },
+        mysterious = { "Winter Veil. Not every ribbon hides a pleasant surprise.", "At Winter Veil, even the quiet ones keep parcels.", "Greatfather Winter knows who has been writing what." },
+        jovial = { "Winter Veil! I've shaken every box in reach.", "This Winter Veil I've given up being sensible.", "Jingle, jingle! Winter Veil has got into my quill." },
+    },
+    solstice = {
+        rustre = { "Midsummer fires are going. Watch your eyebrows.", "Bonfire season. Midsummer, all right." },
+        noble = { "The fires of Midsummer lift my spirit.", "May the Midsummer flames burn bright and harm no one." },
+        mysterious = { "Midsummer. Some wishes are best fed to the flames.", "Sparks of the Fire Festival rise like unsent messages." },
+        jovial = { "Midsummer! I'm ready to leap a bonfire, or talk about it.", "Fire Festival! Better not let me anywhere near the kindling." },
+    },
+    sanssaint = {
+        rustre = { "Hallow's End. Keep your tricks to yourself.", "Leering pumpkins and sticky treats. Hallow's End for you." },
+        noble = { "Hallow's End is upon us; I remember as well as rejoice.", "Lanterns of Hallow's End remind me that freedom was won." },
+        mysterious = { "At Hallow's End, a mask may be the honest face.", "A candle in a pumpkin sees plenty at Hallow's End." },
+        jovial = { "Hallow's End sweets: my willpower never stood a chance.", "Boo! Forgive me, journal, that's Hallow's End talking." },
+    },
+    amour = {
+        rustre = { "Love is in the Air. Reckon it's mostly cheap perfume.", "All this sweetheart business. Bah, fine, rather nice." },
+        noble = { "This season of Love makes my thoughts grow tender.", "In this season of affection, I remember kindnesses." },
+        mysterious = { "Such pretty perfumes. Poison also comes in pretty bottles.", "A season of tokens. Who gives one unsigned?" },
+        jovial = { "Achoo! Love is in the Air, and I hope that's all it is.", "Any admirers? I'm the one over here blotting the page, looking lovely." },
+    },
+    enfants = {
+        rustre = { "Children's Week. Watching my language, mostly.", "Orphans' week. Even I go soft." },
+        noble = { "Children's Week reminds me what we strive to protect.", "May no orphan feel forgotten this Children's Week." },
+        mysterious = { "Children's Week. Small ears catch everything.", "The young ask what grown folk dare not." },
+        jovial = { "Children's Week! Quick, somebody teach me a new riddle.", "Kids' week! Finally, people who appreciate my silly faces." },
+    },
+    artifices = {
+        rustre = { "Fireworks day. One bang and I'll blot the lot.", "Bang, fizz, bang. Pretty, I'll grant." },
+        noble = { "Fireworks are a splendid thing, and all the finer for being brief.", "A night of fireworks is a poor time for steady penmanship." },
+        mysterious = { "Fireworks. A fine din to cover other noises.", "Colored fire has its uses. For an instant, nothing hides." },
+        jovial = { "Ooh, aah! Sorry, fireworks.", "Fireworks! My quill jumped higher than I did." },
+    },
+    jardin = {
+        rustre = { "Noblegarden. Grown folk hunting eggs, me maybe included.", "Eggs hidden all over for Noblegarden. Daft fun." },
+        noble = { "Noblegarden brings the sweetness of spring to mind.", "I find the gaiety of Noblegarden most disarming." },
+        mysterious = { "Noblegarden. Not every hidden egg is meant to be found.", "A painted shell conceals. That is its whole art." },
+        jovial = { "Noblegarden! I've checked under every bush twice.", "Noblegarden has me dreaming of chocolate eggs." },
+    },
+    lunaire = {
+        rustre = { "Lunar Festival. Lanterns and old-timers' tales.", "Folk honoring elders for the Lunar Festival. Fair." },
+        noble = { "The Lunar Festival calls me to honor those who came before.", "I mark the Lunar Festival with a thought for my forebears." },
+        mysterious = { "Lanterns for the ancestors. They may be reading along.", "Old voices are sought at the Lunar Festival. Some reply." },
+        jovial = { "Lunar Festival! My elders would say I write too sloppily.", "Lucky lanterns up! I'll take any luck going." },
+    },
+    moissons = {
+        rustre = { "Harvest Festival. Spare a thought for the fallen.", "Harvest time. Full tables and old names." },
+        noble = { "At the Harvest Festival I remember the heroes who fell.", "The harvest is gathered, and so are our memories." },
+        mysterious = { "Harvest Festival. What is sown returns, sooner or later.", "Among the harvest sheaves, the absent are counted." },
+        jovial = { "Harvest Festival! I've loosened my belt in advance.", "So much food for the harvest feast. I volunteer to help." },
+    },
+    sombrelune = {
+        rustre = { "Darkmoon Faire's on somewhere. Hide your coppers.", "That Darkmoon Faire lot could sell mud to a pig." },
+        noble = { "The Darkmoon Faire has raised its tents once more.", "I hear the Darkmoon Faire promises marvels for the curious." },
+        mysterious = { "Darkmoon fortune cards know rather too much.", "When the Darkmoon tents go up, odd luck follows." },
+        jovial = { "Darkmoon Faire! I'm saving room for something fried.", "The Faire is on, and my purse is already nervous." },
+    },
+} })

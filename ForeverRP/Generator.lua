@@ -137,6 +137,28 @@ function FRP.partOfDay(hour)
     return (hour < 5 or hour >= 22) and "nuit" or hour < 9 and "matin" or hour < 18 and "jour" or "soir"
 end
 
+-- The flags of the moment, whoever one is with: place, hour, weather, gear, feasts. Also what the journal draws on (Drafts.lua).
+function FRP.moment(f)
+    -- Place and hour
+    local zone, place = read(GetZoneText) or "", FRP.lower(read(GetSubZoneText) or "")
+    local resting = IsResting()
+    f.monte = IsMounted()
+    f.ville = isIn(CITIES, zone)
+    f.auberge = resting and (not f.ville or isInn(place))
+    if f.auberge then f.ville = false end
+    f.dehors = not resting and not IsIndoors()
+    local part = FRP.partOfDay((GetGameTime()))
+    f[part] = true
+    f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and part ~= "nuit" and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
+    f.foret = isIn(ELVEN_WOODS, zone)
+    local weather = f.dehors and weatherFlag()
+    if weather then f[weather], f.chaud = true, f.chaud and weather == "sable" end
+    f.aprescombat, f.revenant = since(foughtAt, AFTER_FIGHT), since(returnedAt, AFTER_DEATH)
+    gearFlags(f)
+    for feast in pairs(FRP.feasts()) do f[feast] = true end
+    return f
+end
+
 -- The flags of a gesture toward a target, here and now.
 function FRP.situation(gesture, target)
     local f = { [gesture == "npc" and "pnj" or gesture] = true }
@@ -151,7 +173,7 @@ function FRP.situation(gesture, target)
     local woman = UnitSex("player") == 3
     if RACES[myRace] then f["moi" .. RACES[myRace]] = true end
     f.moipetit, f.moipaladin, f.moihomme, f.moifemme = SMALL[myRace], myClass == "PALADIN", not woman, woman
-    f.barbe, f.monte = myRace == "Dwarf" and not woman, IsMounted()
+    f.barbe = myRace == "Dwarf" and not woman
     -- The target
     f.homme, f.femme = target.sex == 2, target.sex == 3
     if RACES[target.race] then f[RACES[target.race]] = true end
@@ -172,22 +194,7 @@ function FRP.situation(gesture, target)
         f.connu = e ~= nil and not f.inconnu and (e.days >= 2 or time() - e.first > 3600)
         f.ami = e ~= nil and e.days >= FRP.COMPANION_DAYS
     end
-    -- Place and hour
-    local zone, place = read(GetZoneText) or "", FRP.lower(read(GetSubZoneText) or "")
-    local resting = IsResting()
-    f.ville = isIn(CITIES, zone)
-    f.auberge = resting and (not f.ville or isInn(place))
-    if f.auberge then f.ville = false end
-    f.dehors = not resting and not IsIndoors()
-    local part = FRP.partOfDay((GetGameTime()))
-    f[part] = true
-    f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and part ~= "nuit" and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
-    f.foret = isIn(ELVEN_WOODS, zone)
-    local weather = f.dehors and weatherFlag()
-    if weather then f[weather], f.chaud = true, f.chaud and weather == "sable" end
-    f.aprescombat, f.revenant = since(foughtAt, AFTER_FIGHT), since(returnedAt, AFTER_DEATH)
-    gearFlags(f)
-    for feast in pairs(FRP.feasts()) do f[feast] = true end
+    FRP.moment(f)
     f.creature = target.npc and FRP.creatureId(target.guid) or nil -- who it is, for FRP.wordsFor
     return f
 end
@@ -294,7 +301,7 @@ local function sounds(text, grammar)
     return set
 end
 -- Do two pieces share a word that one would notice ("tend une main..., en frottant ses mains")?
-local function echoes(a, b)
+function FRP.echoes(a, b)
     local grammar = FRP.grammar()
     if not grammar.pairs and not grammar.echo then return false end
     local heard = sounds(a, grammar)
@@ -400,7 +407,7 @@ function FRP.generate(gesture, flags, aloud)
 
     local function answers(piece) -- a speech that suits the act
         local introduction = piece[1]:find("{moi}", 1, true) ~= nil
-        return introduction == introducing and not echoes(act[1], piece[1])
+        return introduction == introducing and not FRP.echoes(act[1], piece[1])
     end
     local own = voice.speech[gesture == "npc" and "greet" or gesture]
     local recalled = wantsSpeech and not introducing and math.random() < ALLUSION_SHARE[FRP.setting("allusions")] and draw(recall(gesture, FRP.tone()), flags, used, answers)
@@ -410,11 +417,11 @@ function FRP.generate(gesture, flags, aloud)
     local spoken = speech and FRP.accent(race, FRP.tone(), speech[1])
 
     local function follows(piece) -- a manner that suits the act and the speech
-        if stutters(act[1], piece[1]) or echoes(act[1], piece[1]) or piece.after and not takes(act, piece.after) then return false end
+        if stutters(act[1], piece[1]) or FRP.echoes(act[1], piece[1]) or piece.after and not takes(act, piece.after) then return false end
         if not speech then return not (piece.voiced or piece.loud or piece.asks) end
         local exclaims = spoken:find("!") or spoken:find("！", 1, true)
         return not (piece.mute or piece.loud and not exclaims or piece.quiet and exclaims
-            or piece.asks and not asks(speech[1]) or echoes(speech[1], piece[1]))
+            or piece.asks and not asks(speech[1]) or FRP.echoes(speech[1], piece[1]))
     end
     local manner = wantsManner and draw(source.manners, flags, used, follows, voice.manners) or nil
 

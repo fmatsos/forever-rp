@@ -27,10 +27,39 @@ local function write(source, vars)
     return FRP.renderGesture(source, 2, vars)
 end
 
+-- A sentence drawn from the moment (FRP.MOMENTS: the rain, the hour, the inn, a feast, the company...), before or after most
+-- drafts: the same story is not told twice the same way. Each subject once a day, and none that repeats a word of the draft.
+local MOMENT_SHARE, BEFORE_SHARE, FULL_DAY = 0.7, 0.3, 3
+local ORDINARY = { matin = true, jour = true, soir = true, nuit = true, metal = true, cape = true } -- nearly always true: less often
+local FATAL = { aprescombat = true, revenant = true }
+local NOT_WITH = { death = FATAL, deaths = FATAL } -- what killed one is not known
+local mentioned = {} -- flag -> the day it was told
+local function withMoment(kind, text)
+    local source = FRP.MOMENTS[FRP.lang]
+    if not source or math.random() > MOMENT_SHARE then return text end
+    local flags, today, page = FRP.moment({}), FRP.today(), FRP.todaysPage()
+    flags.chaud, flags.foret = flags.chaud and not flags.soir, flags.foret and flags.dehors -- the sentences speak of sun and trees
+    flags.groupe, flags.jourplein = IsInGroup(), page and #page.entries >= FULL_DAY
+    local subjects = {}
+    for flag, tones in pairs(source) do
+        if flags[flag] and mentioned[flag] ~= today and not (NOT_WITH[kind] and NOT_WITH[kind][flag]) then
+            local list = {}
+            for _, sentence in ipairs(tones[FRP.tone()]) do if not FRP.echoes(text, sentence) then list[#list + 1] = sentence end end
+            for _ = 1, #list > 0 and (ORDINARY[flag] and 1 or 3) or 0 do subjects[#subjects + 1] = { flag = flag, list = list } end
+        end
+    end
+    if #subjects == 0 then return text end
+    local subject = subjects[math.random(#subjects)]
+    mentioned[subject.flag] = today
+    local sentence, space = write(any(subject.list), {}), FRP.grammar().pairs and "" or " "
+    if math.random() < BEFORE_SHARE then return sentence .. space .. text end
+    return text .. space .. sentence
+end
+
 -- place: the texts that only suit where one has just arrived (FRP.PLACES), told twice as often as the general ones.
 local function tell(kind, vars, place)
     local source = place and math.random(3) > 1 and place or texts()[kind]
-    return write(any(source[FRP.tone()]), vars)
+    return withMoment(kind, write(any(source[FRP.tone()]), vars))
 end
 
 local function listed(names)
@@ -112,7 +141,7 @@ local function tellSpot()
     for _, day in pairs(told) do if day == today then n = n + 1 end end
     if told[id] or n >= SPOTS_A_DAY or IsInInstance() or UnitOnTaxi("player") or not wanted("Regions") then return end
     told[id] = today
-    FRP.addDraft(write(FRP.spotText(spot, FRP.tone()), { lieu = FRP.plain(GetSubZoneText()) }), FRP.journalMoment(), { kind = "spot" })
+    FRP.addDraft(withMoment("spot", write(FRP.spotText(spot, FRP.tone()), { lieu = FRP.plain(GetSubZoneText()) })), FRP.journalMoment(), { kind = "spot" })
 end
 FRP.on("PLAYER_REGEN_ENABLED", tellSpot)
 local function atSpot()

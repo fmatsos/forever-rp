@@ -495,3 +495,14 @@ Décidé le 23/12/2026. Un livre à part (`/frp journal`, bouton de la fiche et 
 - prologue, une fois, sur un journal vierge, quand la légende est connue.
 
 Un brouillon gardé, changé ou jeté appartient au joueur : l'addon n'y revient pas. Les brouillons ne sont ni copiés ni lus à voix haute, et ne font pas proposer d'enregistrer. Une option les coupe, une autre par sujet.
+
+**Phrase du moment** (`Moments.lua` de chaque langue, `withMoment` dans `Drafts.lua`) : sept brouillons sur dix reçoivent, avant ou après leur texte, une phrase vraie à cet instant : météo, heure, auberge, ville, climat, combat tout juste fini, monture, équipement, groupe, journée chargée, fête. Un sujet une fois par jour, jamais une phrase qui répète un mot du brouillon. Le prologue et les fêtes n'en ont pas.
+
+**Bouton de la minicarte** : ouvre et ferme le livre, se déplace autour du cercle, se masque dans les options.
+
+**Partage** (`Share.lua`), jamais sans un clic ni avec les brouillons non gardés :
+- **d'addon à addon** : `SHARE` (proposition), `YES` / `NO`, `PAGE` (morceaux de 200 octets, 60 au plus, en clair par le canal journalisé `SendAddonMessageLogged`, prévu pour les textes de joueurs), `DONE`. Le lecteur accepte dans une fenêtre ; ce qu'il n'a pas accepté est ignoré. Une option refuse tout. Les pages reçues sont rangées à part (`ForeverRPCharDB.shelf`, 30 au plus) et affichées dans la langue du lecteur pour les jours et les moments ;
+- **par lettre** : à la boîte aux lettres, l'addon remplit le courrier du jeu (480 signes par lettre, 500 au plus dans le client) ; le joueur choisit le destinataire et envoie. La « Lettre simple » que le destinataire peut garder est liée : elle ne se transmet pas.
+- **À essayer** : aucun message d'addon n'a encore été échangé entre deux joueurs, et le débit réel du canal journalisé n'est pas connu.
+
+**Cause de la mort** : le client a un récapitulatif (`C_DeathRecap`) ; la sonde dira s'il est lisible. D'ici là, les brouillons n'en disent rien.

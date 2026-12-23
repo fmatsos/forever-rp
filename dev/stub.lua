@@ -113,7 +113,7 @@ function deliver() -- loops the queued whispers to oneself back as CHAT_MSG_ADDO
     local queue = sent; sent = {}
     for _, m in ipairs(queue) do
         if m.chatType == "WHISPER" and m.target == "Borin Stonehand" then
-            fire("CHAT_MSG_ADDON", m.prefix, m.text, "WHISPER", "Borin Stonehand", "Borin Stonehand")
+            fire(m.logged and "CHAT_MSG_ADDON_LOGGED" or "CHAT_MSG_ADDON", m.prefix, m.text, "WHISPER", "Borin Stonehand", "Borin Stonehand")
         end
     end
 end
@@ -357,3 +357,14 @@ function ItemTextHasNextPage() return true end
 function ItemTextGetCreator() return nil end
 function ItemTextGetMaterial() return "Parchment" end
 C_TooltipInfo.GetWorldCursor = function() return { type = 6, id = 175725 } end
+Minimap = CreateFrame("Frame")
+function Minimap:GetWidth() return 140 end
+function Minimap:GetCenter() return 100, 100 end
+deathBlows = {}
+C_DeathRecap = { HasRecapEvents = function() return #deathBlows > 0 end, GetRecapEvents = function() return deathBlows end }
+function C_ChatInfo.SendAddonMessageLogged(...)
+    local result = C_ChatInfo.SendAddonMessage(...)
+    if sent[#sent] then sent[#sent].logged = true end
+    return result
+end
+C_FriendList = { IsIgnored = function(name) return name == "Zed Lefourbe" end }

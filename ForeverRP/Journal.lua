@@ -104,37 +104,40 @@ function FRP.momentName(entry)
     return FRP.filled(entry.place) and moment .. (FRP.grammar().list or ", ") .. entry.place or moment
 end
 
--- The whole journal, to be copied, without the drafts.
-function FRP.journalText()
-    local out = {}
-    for n, day in ipairs(FRP.journal()) do
-        local entries = {}
-        for _, entry in ipairs(day.entries) do
-            if not entry.draft then entries[#entries + 1] = FRP.momentName(entry) .. "\n" .. entry.text end
-        end
-        if #entries > 0 then
-            out[#out + 1] = FRP.dayName(n) .. (day.title and " - " .. day.title or "")
-            for _, text in ipairs(entries) do out[#out + 1] = text end
-        end
+-- A page as plain text, without the drafts; nil when nothing else is on it.
+function FRP.pageText(n)
+    local day, out = FRP.journal()[n], {}
+    for _, entry in ipairs(day and day.entries or {}) do
+        if not entry.draft then out[#out + 1] = FRP.momentName(entry) .. "\n" .. entry.text end
     end
+    if #out == 0 then return nil end
+    table.insert(out, 1, FRP.dayName(n) .. (day.title and " - " .. day.title or ""))
     return table.concat(out, "\n\n")
 end
 
--- The first line of a text that the chat takes, and the rest: cut after a sentence, else between two words, else
+-- The whole journal, to be copied, without the drafts.
+function FRP.journalText()
+    local out = {}
+    for n in ipairs(FRP.journal()) do out[#out + 1] = FRP.pageText(n) end
+    return table.concat(out, "\n\n")
+end
+
+-- The first line of a text that holds in so many bytes (those of the chat), and the rest: cut after a sentence, else between two words, else
 -- between two letters.
 local ENDS = { "[%.!%?]+()%s", "\226\128\166()%s", "\227\128\130()", "\239\188\129()", "\239\188\159()" } -- … 。 ！ ？
-local function cut(text)
-    if #text <= CHAT_BYTES then return text, "" end
-    local head, best = text:sub(1, CHAT_BYTES + 1), nil
+function FRP.cutText(text, limit)
+    limit = limit or CHAT_BYTES
+    if #text <= limit then return text, "" end
+    local head, best = text:sub(1, limit + 1), nil
     for _, pattern in ipairs(ENDS) do
         for stop in head:gmatch(pattern) do
             local quoted = text:find("^%s*\194\187", stop) -- not before a closing »
-            if stop - 1 <= CHAT_BYTES and not quoted and stop > CHAT_BYTES * 0.4 and stop > (best or 0) then best = stop end
+            if stop - 1 <= limit and not quoted and stop > limit * 0.4 and stop > (best or 0) then best = stop end
         end
     end
     best = best or head:match("^.*()%s")
     if not best then
-        best = CHAT_BYTES + 1
+        best = limit + 1
         while text:byte(best) >= 128 and text:byte(best) < 192 do best = best - 1 end
     end
     return text:sub(1, best - 1), (text:sub(best):gsub("^%s+", ""))
@@ -144,7 +147,7 @@ function FRP.spokenLines(text)
     local lines = {}
     for paragraph in text:gmatch("[^\n]+") do
         local rest = paragraph:gsub("^%s+", ""):gsub("%s+$", "")
-        while rest ~= "" do lines[#lines + 1], rest = cut(rest) end
+        while rest ~= "" do lines[#lines + 1], rest = FRP.cutText(rest) end
     end
     return lines
 end

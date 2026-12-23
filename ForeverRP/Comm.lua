@@ -14,9 +14,10 @@ function FRP.resultName(result)
 end
 
 -- Sends one addon message; returns the result name ("Lockdown" when the client is in chat lockdown).
-function FRP.send(text, chatType, target)
+-- logged: the client's channel for what players write, which it keeps for reports.
+function FRP.send(text, chatType, target, logged)
     if C_ChatInfo.InChatMessagingLockdown() then return "Lockdown" end
-    local ok, result = pcall(C_ChatInfo.SendAddonMessage, FRP.PREFIX, text, chatType, target)
+    local ok, result = pcall(logged and C_ChatInfo.SendAddonMessageLogged or C_ChatInfo.SendAddonMessage, FRP.PREFIX, text, chatType, target)
     if not ok then
         FRP.logError("send " .. chatType, result)
         return "Error"
@@ -45,7 +46,7 @@ local function mayAnswer()
     return answers <= ANSWERS_MAX
 end
 
-FRP.on("CHAT_MSG_ADDON", function(_, prefix, text, channel, sender, target)
+local function received(_, prefix, text, channel, sender, target)
     if prefix ~= FRP.PREFIX then return end
     if FRP.isSecret(text) or FRP.isSecret(sender) then
         FRP.log("addon message with secret fields on %s", tostring(channel))
@@ -53,6 +54,10 @@ FRP.on("CHAT_MSG_ADDON", function(_, prefix, text, channel, sender, target)
     end
     local kind, id, payload = text:gsub("|", ""):match("^(%u+) (%S+) ?(.*)$")
     if not kind then return end
+    if FRP.onShare[kind] then -- pages of the journal, from person to person (Share.lua)
+        if channel == "WHISPER" then FRP.onShare[kind](sender, id, payload) end
+        return
+    end
     FRP.keep("received", { kind = kind, channel = channel, sender = sender, target = FRP.plain(target), at = date("%H:%M:%S") }, 50)
     if kind == "PING" then
         if not mayAnswer() then return end
@@ -71,7 +76,9 @@ FRP.on("CHAT_MSG_ADDON", function(_, prefix, text, channel, sender, target)
     elseif kind == "RATE" then
         rateReceived = rateReceived + 1
     end
-end)
+end
+FRP.on("CHAT_MSG_ADDON", received)
+FRP.on("CHAT_MSG_ADDON_LOGGED", received)
 
 FRP.onLoaded = function()
     local result = C_ChatInfo.RegisterAddonMessagePrefix(FRP.PREFIX)

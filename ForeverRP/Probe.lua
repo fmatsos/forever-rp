@@ -22,7 +22,7 @@ local APIS = {
     "C_MapExplorationInfo.GetExploredMapTextures", "C_Map.GetMapChildrenInfo", "GetStatisticsCategoryList", "GetStatistic",
     "GetSavedInstanceInfo", "GetSavedInstanceEncounterInfo", "UnitIsDeadOrGhost",
     "ItemTextGetItem", "ItemTextGetText", "ItemTextGetPage", "ItemTextHasNextPage", "ItemTextGetCreator", "C_TooltipInfo.GetWorldCursor",
-    "C_Item.GetItemInfo", "C_Item.GetItemCount", "CanInspect", "NotifyInspect",
+    "C_Item.GetItemInfo", "C_Item.GetItemCount", "CanInspect", "NotifyInspect", "C_DeathRecap.HasRecapEvents", "C_DeathRecap.GetRecapEvents",
 }
 
 local SELF_WAIT = 10
@@ -254,6 +254,29 @@ local function book()
             return tip and { type = FRP.plain(tip.type), id = FRP.plain(tip.id), guid = FRP.plain(tip.guid) } or false
         end) }
 end
+-- What killed one: the last blows of the client's death recap, each field as it comes. Never the name of a player.
+local RECAP_WAIT, BLOWS = 1, 5
+local function recap()
+    local record = place()
+    record.at, record.event = FRP.now(), "recap"
+    C_Timer.After(RECAP_WAIT, function() -- the client gathers it after the death
+        record.data = listOr(function()
+            local blows = {}
+            for i, blow in ipairs(C_DeathRecap.GetRecapEvents()) do
+                if i > BLOWS then break end
+                local kept = {}
+                for key, value in pairs(blow) do
+                    value = FRP.plain(value)
+                    kept[key] = type(value) == "table" and "table" or value
+                end
+                if type(kept.sourceGUID) == "string" and kept.sourceGUID:find("^Player") then kept.sourceName, kept.sourceGUID = false, nil end
+                blows[i] = kept
+            end
+            return blows
+        end)
+        FRP.keep("world", record, 100)
+    end)
+end
 -- Loot: only the id of the item, and whether the line is readable.
 local function loot(text)
     return { secret = FRP.isSecret(text), item = not FRP.isSecret(text) and text:match("item:(%d+)") or nil }
@@ -268,6 +291,7 @@ FRP.on("ADDON_LOADED", function(_, name)
         return list
     end
     for _, event in ipairs({ "ENCOUNTER_START", "ENCOUNTER_END", "BOSS_KILL" }) do watch(event, values) end
+    FRP.on("PLAYER_DEAD", recap)
     watch("ITEM_TEXT_READY", book)
     watch("CHAT_MSG_LOOT", loot)
     watch("PLAYER_EQUIPMENT_CHANGED", function(slot) return { slot = slot, item = FRP.plain((GetInventoryItemID("player", slot))) } end)

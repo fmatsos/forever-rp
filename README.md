@@ -134,7 +134,8 @@ and in English, depending on the tone, and never fewer than 280 in the other lan
 
 ## The journal
 
-A book that belongs to your character, opened with `/frp journal`, with the *Journal* button of the sheet, or with a key. You
+A book that belongs to your character, opened with `/frp journal`, with its button on the minimap, with the *Journal* button
+of the sheet, or with a key. You
 write in it, and the addon also notes what happens to you.
 
 ### Pages
@@ -163,6 +164,9 @@ The addon writes what it saw happen, in the first person and in your character's
 Each language has about 3,000 texts for them, spread over the four tones. Two times in three, the text for a region or a
 capital is one written for that very place: 44 regions and six capitals, seen by a visitor, by an enemy or by one of their own.
 
+Most drafts also get a sentence of the moment, before or after: the rain, the hour, the inn, the company, a feast. The same event
+is therefore rarely told twice the same way.
+
 Each one waits for you: **keep** it, **change** it or **discard** it. Once you have, the addon does not touch it again. A draft
 only states what the addon knows: never how you died, nor what others said or did. Nothing is noted out of character, and each kind
 can be turned off.
@@ -171,9 +175,13 @@ can be turned off.
 
 - **Read an entry aloud.** One line per click, so that people can follow. By default with `/say`, after your character has
   opened the notebook; also with `/e`, or to your group or guild.
+- **Hand pages over.** Target a player who has the addon and offer the page you are on, or the latest ones. They are asked
+  first; if they accept, the pages open in their own book, apart from their journal.
+- **Write a letter.** With a mailbox open, the page is copied into a letter of the game: whoever gets it can read it, with or
+  without the addon. A long page takes several letters. You choose who it is for, and you send it.
 - **Copy it all.** The whole journal as plain text, ready for Ctrl+C.
 
-Drafts are neither read aloud nor copied until you keep them.
+Drafts are never read aloud, shared or copied until you keep them.
 
 > [!WARNING]
 > The game only saves addon data when the interface reloads or when you log out: after a crash, what you wrote since then is
@@ -232,14 +240,16 @@ Played by one person so far, in French.
 - [ ] Movements tried in game
 - [x] Full legend, allusions and journal drafts in every language
 - [x] Lines that suit the weather, the gear and the moment in every language
+- [ ] Pages handed over between two players, letters
 - [ ] Legends shown to other players: yours stays on your side for now
 
 No native speaker has proofread the other languages yet. Corrections are welcome: see [how a language is written](dev/LANGUAGES.md).
 
 > [!NOTE]
 > **Your data.** The addon keeps the players you met, the last emotes seen and a short log in its saved variables, on your
-> computer. It only sends addon messages when you run a diagnostic command (`probe`, `rate`, `ping`, `simulate`), or to answer
-> another player's `ping` with its version and your faction.
+> computer. It only sends addon messages when you hand pages of your journal over or answer such an offer, when you run a
+> diagnostic command (`probe`, `rate`, `ping`, `simulate`), or to answer another player's `ping` with its version and your
+> faction. Pages go through the game's logged channel, so that they can be reported like any other text.
 
 ## Development
 

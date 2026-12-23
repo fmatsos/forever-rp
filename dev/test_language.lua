@@ -102,6 +102,23 @@ do
         assert(#drafts.trade[skill] >= 3, "trade " .. skill)
         for _, source in ipairs(drafts.trade[skill]) do checkDraft(source, "trade " .. skill) end
     end
+    -- The sentences of the moment: every subject, in every tone, short, no name nor place in them.
+    local MOMENTS = { pluie = 5, neige = 5, sable = 3, matin = 5, jour = 4, soir = 5, nuit = 5, auberge = 5, ville = 4, froid = 4, chaud = 4, sombre = 4,
+        foret = 4, aprescombat = 5, revenant = 4, monte = 4, metal = 3, cape = 3, groupe = 5, jourplein = 4, voiledhiver = 3, solstice = 2, sanssaint = 2,
+        amour = 2, enfants = 2, artifices = 2, jardin = 2, lunaire = 2, moissons = 2, sombrelune = 2 }
+    for flag, tones in pairs(FRP.MOMENTS[LANG]) do
+        assert(MOMENTS[flag], "moment " .. flag)
+        for _, source in ipairs(FRP.TONES) do for _, text in ipairs(tones[source]) do
+            checkDraft(text, "moment " .. flag .. " " .. source)
+            assert(#text <= 240, #text .. " bytes: " .. text)
+        end end
+    end
+    for flag, least in pairs(MOMENTS) do
+        for _, tone in ipairs(FRP.TONES) do
+            local list = (FRP.MOMENTS[LANG][flag] or {})[tone] or {}
+            assert(#list >= least, "moment " .. flag .. " " .. tone .. ": " .. #list .. " sentences, " .. least .. " wanted")
+        end
+    end
     -- Those of a place: two a tone for a region, one for a capital, {lieu} or not.
     local places = FRP.PLACES[LANG]
     local function checkPlace(texts, least, where)
