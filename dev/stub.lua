@@ -35,7 +35,9 @@ function CreateFrame(_, name)
     function f:HookScript(k, h) self.hooks[k] = h end
     function f:SetAttribute(k, v) self.attributes[k] = v end
     function f:GetAttribute(k) return self.attributes[k] end
-    function f:CreateFontString() return setmetatable({}, widget) end
+    function f:CreateFontString() return CreateFrame("FontString") end
+    function f:GetStringHeight() return 14 end
+    function f:SetEnabled(v) self.enabled = v and true or false end
     function f:SetText(t) self.text = t end
     function f:SetPoint(...) self.point = { ... } end
     function f:SetChecked(v) self.checked = v and true or false end
@@ -268,3 +270,10 @@ function CreateSettingsButtonInitializer(name, text, click) return { name = name
 SettingsPanel = CreateFrame("Frame")
 function SettingsPanel:GetLayout() return { AddInitializer = function(_, row) optionRows[#optionRows + 1] = row end } end
 function HideUIPanel(f) f:Hide() end
+
+-- Journal: the book's font, the reload it asks for.
+QuestFont = {}
+function ScrollingEdit_OnCursorChanged() end
+function ScrollingEdit_OnUpdate() end
+SAY, EMOTE, GUILD = "Dire", "Emote", "Guilde"
+C_UI = { Reload = function() reloaded = true fire("PLAYER_LOGOUT") end }

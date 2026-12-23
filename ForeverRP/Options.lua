@@ -65,6 +65,12 @@ local function build()
         if not (ForeverRPSheet and ForeverRPSheet:IsShown()) then FRP.toggleSheet() end
     end)
 
+    button(L.JOURNAL, L.OPT_OPEN, function()
+        if InCombatLockdown() then return end
+        HideUIPanel(SettingsPanel)
+        if not (ForeverRPJournal and ForeverRPJournal:IsShown()) then FRP.toggleJournal() end
+    end)
+
     header(L.OPT_SCREEN)
     checkbox("row", L.OPT_ROW)
     checkbox("npcPanel", L.OPT_PANEL, L.OPT_PANEL_TIP)

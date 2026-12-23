@@ -63,6 +63,7 @@ end
 --   pairs               without spaces (Chinese): two signs in a row are looked at instead
 --   common              words, or pairs of signs, that may be repeated
 --   guard               what a guard without a name is called, man and woman ("the guard"); absent: the name the game gives
+--   dayName(n)          "Twelfth day" in the journal; absent: L.JOURNAL_DAY
 --   finish(line)        last touch once the names are in (elisions, particles)
 --   glued               no spaces around a name (Korean, Chinese)
 --   forbidden           game terms a character never says, lower case (tests)
@@ -83,6 +84,14 @@ FRP.GRAMMAR.fr = {
     common = FRP.wordSet("avec pour sans dans vous votre plus bien tout comme cible moi elle leur salutation"),
     forbidden = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation :", "points", "pnj", "joueur", "victoire honorable" },
     guard = { "le garde", "la garde" },
+    dayName = function(n) -- Premier jour, Douzième jour, Trente-deuxième jour, 100e jour
+        local UNITS = { "un", "deux", "trois", "quatr", "cinqu", "six", "sept", "huit", "neuv", "dix", "onz", "douz", "treiz", "quatorz", "quinz", "seiz", "dix-sept", "dix-huit", "dix-neuv" }
+        local TENS = { nil, "vingt", "trent", "quarant", "cinquant", "soixant" }
+        if n == 1 then return "Premier jour" elseif n > 69 then return n .. "e jour" end
+        local tens, units = math.floor(n / 10), n % 10
+        local name = UNITS[n] or units == 0 and TENS[tens] or TENS[tens] .. (tens > 2 and "e" or "") .. (units == 1 and "-et-un" or "-" .. UNITS[units])
+        return FRP.sentence(name) .. "ième jour"
+    end,
     finish = function(line) -- d'Aldric, qu'Élise, du garde
         for _, vowel in ipairs(VOWEL) do line = line:gsub("%f[%a]de (" .. vowel .. ")", "d'%1"):gsub("%f[%a]que (" .. vowel .. ")", "qu'%1") end
         return (line:gsub("%f[%a]de le garde", "du garde"):gsub("%f[%a\195]à le garde", "au garde"))

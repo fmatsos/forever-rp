@@ -45,24 +45,29 @@ local function button(parent)
     return b
 end
 
--- A window of buttons, where the player left it, else at the point given.
+-- A window that opens hidden, where the player left it, else at the point given.
 local windows = {}
-local function buttonWindow(name, ...)
-    local f = FRP.window(name, WINDOW_WIDTH, 64, function(self)
+function FRP.placedWindow(name, width, height, ...)
+    local f = FRP.window(name, width, height, function(self)
         self:StopMovingOrSizing()
         local point, _, relative, x, y = self:GetPoint()
         ForeverRPDB.positions[name] = { point, relative, x, y }
     end)
-    f.title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    f.title:SetPoint("TOP", 0, -5)
-    f.title:SetWidth(WINDOW_WIDTH - 60) -- clear of the close button
-    f.title:SetWordWrap(false)
-    f.buttons = {}
     f:Hide()
     f.place = { ... }
     windows[#windows + 1] = f
     local saved = ForeverRPDB.positions[name]
     if saved then f:SetPoint(saved[1], UIParent, saved[2], saved[3], saved[4]) else f:SetPoint(...) end
+    return f
+end
+
+local function buttonWindow(name, ...)
+    local f = FRP.placedWindow(name, WINDOW_WIDTH, 64, ...)
+    f.title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    f.title:SetPoint("TOP", 0, -5)
+    f.title:SetWidth(WINDOW_WIDTH - 60) -- clear of the close button
+    f.title:SetWordWrap(false)
+    f.buttons = {}
     return f
 end
 

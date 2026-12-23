@@ -2,7 +2,7 @@ local _, FRP = ...
 
 -- English is the reference; other languages only override what they translate.
 local L = {
-    HELP = "/frp: character sheet | /frp options: settings | /frp help: this help | probe: probe this client | rate: addon message rate test (30 messages to yourself) | ping [whisper <name>|yell|party|guild]: ask other Forever RP clients to answer | click: chat test window (sends a visible emote) | simulate: dungeon and boss restrictions, simulated | log: last log lines",
+    HELP = "/frp: character sheet | /frp journal: your journal | options: settings | /frp help: this help | probe: probe this client | rate: addon message rate test (30 messages to yourself) | ping [whisper <name>|yell|party|guild]: ask other Forever RP clients to answer | click: chat test window (sends a visible emote) | simulate: dungeon and boss restrictions, simulated | log: last log lines",
     PROBE_DONE = "probe saved (%d/%d APIs). Reload or log out, then read it on the server.",
     PROBE_WAIT = "self messages sent, answers are recorded for %d seconds.",
     RATE_DONE = "rate test: %d sent, %d accepted, %d received, first refusal: %s.",
@@ -85,12 +85,30 @@ local L = {
     OPT_TOOLTIPS = "Tooltips",
     OPT_LEGEND = "Your legend, in your own tooltip",
     OPT_MET = "Where you met other players",
+    JOURNAL = "Journal",
+    JOURNAL_DAY = "Day %d",
+    JOURNAL_MORNING = "in the morning",
+    JOURNAL_DAYTIME = "in the daytime",
+    JOURNAL_EVENING = "in the evening",
+    JOURNAL_NIGHT = "at night",
+    JOURNAL_WRITE = "Write",
+    JOURNAL_COPY = "Copy",
+    JOURNAL_COPY_HINT = "Ctrl+C copies the whole journal.",
+    JOURNAL_READ = "Read",
+    JOURNAL_SAY = "Say (%d/%d)",
+    JOURNAL_OPENS = "opens a notebook and reads aloud.",
+    JOURNAL_BLANK = "The pages are still blank.",
+    JOURNAL_TITLE = "Title of the day (optional)",
+    JOURNAL_CLICK = "Click to open",
+    JOURNAL_SURE = "Really?",
+    JOURNAL_UNSAVED = "Not saved by the game yet",
+    JOURNAL_RELOAD = "Save (reload)",
 }
 
 FRP.ENGLISH = {}
 for key, text in pairs(L) do FRP.ENGLISH[key] = text end -- for the tests
 if GetLocale() == "frFR" then
-    L.HELP = "/frp : fiche du personnage | /frp options : réglages | /frp help : cette aide | probe : sonder ce client | rate : test de débit des messages addon (30 messages à soi-même) | ping [whisper <nom>|yell|party|guild] : demander aux autres clients Forever RP de répondre | click : fenêtre de test du chat (envoie une emote visible) | simulate : restrictions de donjon et de boss, simulées | log : dernières lignes du journal"
+    L.HELP = "/frp : fiche du personnage | /frp journal : votre journal | options : réglages | /frp help : cette aide | probe : sonder ce client | rate : test de débit des messages addon (30 messages à soi-même) | ping [whisper <nom>|yell|party|guild] : demander aux autres clients Forever RP de répondre | click : fenêtre de test du chat (envoie une emote visible) | simulate : restrictions de donjon et de boss, simulées | log : dernières lignes du journal"
     L.PROBE_DONE = "sonde enregistrée (%d/%d API). Faites /reload ou déconnectez-vous, puis lisez-la sur le serveur."
     L.PROBE_WAIT = "messages à soi-même envoyés, les réponses sont notées pendant %d secondes."
     L.RATE_DONE = "test de débit : %d envoyés, %d acceptés, %d reçus, premier refus : %s."
@@ -172,6 +190,24 @@ if GetLocale() == "frFR" then
     L.OPT_TOOLTIPS = "Infobulles"
     L.OPT_LEGEND = "Votre légende, dans votre propre infobulle"
     L.OPT_MET = "Où vous avez rencontré les autres joueurs"
+    L.JOURNAL = "Journal"
+    L.JOURNAL_DAY = "Jour %d"
+    L.JOURNAL_MORNING = "au matin"
+    L.JOURNAL_DAYTIME = "en journée"
+    L.JOURNAL_EVENING = "au soir"
+    L.JOURNAL_NIGHT = "de nuit"
+    L.JOURNAL_WRITE = "Écrire"
+    L.JOURNAL_COPY = "Copier"
+    L.JOURNAL_COPY_HINT = "Ctrl+C copie tout le journal."
+    L.JOURNAL_READ = "Lire"
+    L.JOURNAL_SAY = "Dire (%d/%d)"
+    L.JOURNAL_OPENS = "ouvre son carnet et lit à voix haute."
+    L.JOURNAL_BLANK = "Les pages sont encore blanches."
+    L.JOURNAL_TITLE = "Titre du jour (facultatif)"
+    L.JOURNAL_CLICK = "Cliquez pour ouvrir"
+    L.JOURNAL_SURE = "Vraiment ?"
+    L.JOURNAL_UNSAVED = "Pas encore enregistré par le jeu"
+    L.JOURNAL_RELOAD = "Enregistrer (/reload)"
 end
 
 FRP.L = L

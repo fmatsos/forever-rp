@@ -417,6 +417,11 @@ local function build()
     f.character:SetPoint("TOPLEFT", f.body, "BOTTOMLEFT", 0, -10)
     f.character:SetTextColor(GREY[1], GREY[2], GREY[3])
 
+    f.journalButton = FRP.textButton(f, 88, 24)
+    f.journalButton:SetPoint("TOPRIGHT", -12, -30)
+    f.journalButton:SetText(L.JOURNAL)
+    f.journalButton:SetScript("OnClick", FRP.toggleJournal)
+
     local previous
     for _, mode in ipairs(PARTS) do
         local b = FRP.textButton(f, 88, 24)

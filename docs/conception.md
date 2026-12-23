@@ -380,7 +380,7 @@ Autre constat : le GUID d'un joueur croisé porte un autre numéro de royaume qu
 
 1. **Légende locale** : catalogue de départ, moteur, info-bulle et fiche sur son propre personnage, vue « Pourquoi ? ». Faite dans la 0.1.0 : `Catalog.lua` (capitales, factions marquantes, métiers, JcJ, deux quêtes ; textes fr et en avec accords `{m|f}`), `Engine.lua`, `Sheet.lua` (`/frp`). Une ville natale honorée est trop banale pour être racontée ; le palier le plus haut d'un même sujet l'emporte. 
 2. **Gestes** : réponses en un clic aux emotes reçues, puis bibliothèque de phrases et tons, puis panneau contextuel. Fait dans la 0.1.0 avec l'identité (3.1), le statut, le registre des rencontres et la fin de l'étape 1 (variantes, passé des événements) ; pas encore les petites scènes (usage 3). À vérifier en jeu : le nom de cible de `PerformEmote`, et les emotes reçues d'autres joueurs.
-3. **Légende enrichie et gestes situés** (prochaine version publiée) : section 13.
+3. **Légende enrichie, gestes situés et journal** (prochaine version publiée) : sections 13 et 14.
 4. **Échange entre deux clients** (repoussé : pas de second joueur pour l'essai) : `/frp ping` avec un second joueur (section 11, « Reste à vérifier »), puis `Q`/`L`/`N` en WHISPER, cache, info-bulle des autres.
 5. **Témoignages** : propositions après rencontre, `T`, seuil de Wilson, consentement.
 6. **Plus tard** : réplication en guilde, liens « compagnon de route », passerelle MSP.
@@ -433,3 +433,15 @@ Paladin nain de niveau 16, Loch Modan. `/frp probe` et une demi-heure de jeu, sa
 | Santé | Toujours secrète, même hors combat : **« blessé » est abandonné**. |
 | Mort et résurrection | `PLAYER_DEAD`, `PLAYER_UNGHOST` et l'état mort sont lisibles. |
 | Boss vaincus en direct | Pas essayé (aucun donjon). |
+
+## 14. Journal du personnage
+
+Décidé le 23/12/2026. Un livre à part (`/frp journal`, bouton de la fiche et de la page d'options), à l'allure des livres du jeu : `Journal.lua` (données, textes) et `JournalFrame.lua` (fenêtre).
+
+- **Page** : un jour de jeu où quelque chose a été écrit, avec un titre facultatif et plusieurs entrées situées (« Au soir, Thelsamar »). Les pages se comptent, pas les jours écoulés : « Douzième jour » est la douzième page. Le jour change à 5 h, pour qu'une soirée reste sur sa page. La vraie date est dans l'infobulle.
+- **Auteur** : le joueur. L'addon ajoutera des **brouillons** à la première personne, dans le ton du personnage, en encre pâle tant qu'ils ne sont ni gardés ni jetés ; aucun en statut hors RP.
+- **Sorties** : tout copier en texte ; lire une entrée aux autres, une ligne par clic, en /dire par défaut (précédé d'un geste), en /e, au groupe ou à la guilde.
+- **Pertes** : le jeu n'enregistre qu'au `/reload` ou à la déconnexion. Le livre le rappelle tant que des pages ne sont pas enregistrées, avec un bouton. Le texte en cours de frappe est gardé à la déconnexion. Supprimer, ou quitter un texte modifié, demande un second clic.
+
+**Étapes** : le livre et les pages du joueur sont écrits, dans les dix langues, jamais essayés en jeu. Les brouillons viennent avec les lots de légende, dont ils partagent les événements : faits de légende, quêtes, boss, métiers ; régions et capitales vues pour la première fois ; rencontres ; morts et retours, regroupés par soirée. Un prologue en brouillon est tiré de la légende du moment.
+

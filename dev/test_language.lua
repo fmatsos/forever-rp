@@ -232,6 +232,11 @@ assert(ForeverRPRow.buttons[1].preview:find("Aldric", 1, true) or LANG == "ru", 
 FRP.refresh()
 FRP.toggleSheet()
 for _, mode in ipairs({ "identityButton", "gesturesButton", "repliesButton", "whyButton" }) do ForeverRPSheet[mode].scripts.OnClick() end
+FRP.toggleJournal()
+assert(ForeverRPJournal:IsShown() and FRP.addEntry("Borin", FRP.journalMoment()) and #FRP.dayName(1) > 3 and #FRP.dayName(12) > 3)
+for hour = 0, 23 do assert(not FRP.momentName({ hour = hour, place = "Loch Modan" }):find("%%")) end
+for _, line in ipairs(FRP.spokenLines(FRP.L.JOURNAL_BLANK:rep(40))) do assert(#line <= 255) end
+FRP.toggleJournal()
 FRP.identity().look = "Aldric"
 local look = FRP.tooltipLines()[1][1]
 assert(look:find("Aldric", 1, true) and #look > 7 and not look:find("^[ :%.]") and not look:find("^："), look)

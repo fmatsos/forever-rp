@@ -43,6 +43,8 @@ EmoteTexts_zhCN.lua [AllowLoadTextLocale zhCN]
 EmoteTexts_zhTW.lua [AllowLoadTextLocale zhTW]
 Gestures.lua
 GestureFrames.lua
+Journal.lua
+JournalFrame.lua
 Sheet.lua
 Options.lua
 Probe.lua

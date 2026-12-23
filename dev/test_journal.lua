@@ -1,0 +1,133 @@
+-- The journal: pages, entries, what is kept, what is read aloud, what is copied.
+local FRP = FRP_NS
+local now_, day_ = 1797850000, "2026-12-21"
+function time() return now_ end
+function date(format, at) return format == "%Y-%m-%d" and (at and at < now_ - 5 * 3600 and "earlier" or day_) or "2026-12-21 12:00:00" end
+fire("ADDON_LOADED", "ForeverRP")
+fire("PLAYER_LOGIN")
+local create, made = CreateFrame, {}
+function CreateFrame(kind, ...)
+    local f = create(kind, ...)
+    made[#made + 1] = f
+    return f
+end
+local function button(label) -- the last one made with this text
+    for i = #made, 1, -1 do if made[i].text == label and made[i].scripts.OnClick then return made[i] end end
+    error("no button " .. label)
+end
+local function click(b) b.scripts.OnClick(b) end
+
+-- An empty book, then a first entry.
+SlashCmdList.FOREVERRP("journal")
+local book = ForeverRPJournal
+assert(book:IsShown() and book.faces.page:IsShown() and book.blank:IsShown() and not book.unsaved:IsShown() and #FRP.journal() == 0)
+click(book.write)
+assert(book.faces.write:IsShown() and not book.faces.page:IsShown() and book.when.text == "Au soir, Le Puits de la forge" and not book.delete:IsShown())
+book.text:SetText("  Rien de neuf.\nBu un |coup.  ")
+book.title:SetText("Le puits")
+click(book.done)
+local journal = ForeverRPCharDB.journal
+assert(#journal == 1 and journal[1].title == "Le puits" and journal[1].entries[1].text == "Rien de neuf.\nBu un coup." and journal[1].entries[1].hour == 21)
+assert(book.faces.page:IsShown() and book.dayName.text == "Premier jour" and book.dayTitle.text == "Le puits" and book.rows[1].text.text:find("Bu un coup") and book.unsaved:IsShown())
+
+-- A blank entry writes nothing; a second one goes on the same page, whose title is offered again.
+click(book.write)
+assert(book.title.text == "Le puits")
+book.text:SetText("   ")
+click(book.done)
+assert(#journal[1].entries == 1)
+click(book.write)
+book.text:SetText("Second.")
+click(book.done)
+assert(#journal == 1 and #journal[1].entries == 2 and book.rows[2]:IsShown())
+
+-- Another day: another page; the pages are counted, not the days gone by.
+day_ = "2027-01-15"
+click(book.write)
+assert(book.title.text == "")
+book.text:SetText("Me revoilà.")
+click(book.done)
+assert(#journal == 2 and book.dayName.text == "Deuxième jour" and not book.next.enabled and book.previous.enabled)
+click(book.previous)
+assert(book.dayName.text == "Premier jour" and book.next.enabled and not book.previous.enabled)
+
+-- Changing an entry; an emptied one stays; going back with changes asks first.
+click(book.rows[2])
+assert(book.text.text == "Second." and book.delete:IsShown())
+book.text:SetText("")
+click(book.done)
+assert(journal[1].entries[2].text == "Second.")
+click(book.rows[2])
+click(book.cancel)
+assert(book.faces.page:IsShown(), "nothing changed: no question")
+click(book.rows[2])
+book.text:SetText("Autre chose.")
+click(book.cancel)
+assert(book.faces.write:IsShown() and book.cancel.text == FRP.L.JOURNAL_SURE)
+click(book.cancel)
+assert(book.faces.page:IsShown() and journal[1].entries[2].text == "Second.")
+
+-- Deleting takes two clicks; a page without entries goes.
+click(book.next)
+click(book.rows[1])
+click(book.delete)
+assert(#journal == 2)
+click(book.delete)
+assert(#journal == 1 and book.dayName.text == "Premier jour")
+
+-- Read aloud: a gesture, then one line per click; the group only when there is one.
+click(book.rows[1])
+click(book.read)
+chatSent = {}
+for _ = 1, 3 do click(book.say) end
+assert(#chatSent == 3 and chatSent[1].kind == "EMOTE" and chatSent[2].text == "Rien de neuf." and chatSent[2].kind == "SAY" and chatSent[3].text == "Bu un coup.")
+assert(book.say.enabled == false)
+click(button(FRP.L.BACK))
+click(book.rows[1])
+click(book.read)
+assert(book.channel.text == "Dire  >")
+click(book.channel)
+assert(book.channel.text == "Emote  >")
+click(book.channel)
+assert(book.channel.text == "Dire  >", "neither group nor guild")
+function IsInGuild() return true end
+click(book.channel)
+click(book.channel)
+chatSent = {}
+click(book.say)
+assert(chatSent[1].kind == "GUILD" and chatSent[1].text == "Rien de neuf.")
+lockdown, chatSent = true, {}
+click(book.say)
+assert(#chatSent == 0)
+lockdown = false
+
+-- Long texts are cut after a sentence, between words, between letters; every byte is said.
+local long = ("Une phrase assez courte pour tenir. "):rep(20)
+local lines = FRP.spokenLines(long)
+for _, line in ipairs(lines) do assert(#line <= 255 and line:find("%.$"), line) end
+assert(table.concat(lines, " ") .. " " == long)
+for _, text in ipairs({ ("mot "):rep(200), ("é"):rep(400), ("山"):rep(300), ("山。"):rep(100) }) do
+    local said = FRP.spokenLines(text)
+    for _, line in ipairs(said) do assert(#line <= 255 and not line:find("^[\128-\191]"), line) end
+    assert((table.concat(said):gsub(" ", "")) == (text:gsub(" ", "")))
+end
+for _, line in ipairs(FRP.spokenLines(("Il a dit : « Non ! » "):rep(30))) do assert(not line:find("^»"), line) end
+
+-- Copied: the whole of it.
+FRP.toggleJournal()
+FRP.toggleJournal()
+click(button(FRP.L.BACK))
+click(book.copy)
+assert(book.all.text == "Premier jour - Le puits\n\nau soir, Le Puits de la forge\nRien de neuf.\nBu un coup.\n\nau soir, Le Puits de la forge\nSecond.", book.all.text)
+
+-- What is being typed when the game reloads is kept.
+click(button(FRP.L.BACK))
+click(book.write)
+book.text:SetText("Pas fini")
+click(book.reload)
+assert(reloaded and journal[#journal].entries[#journal[#journal].entries].text == "Pas fini")
+
+-- Names of the days.
+for n, name in pairs({ "Premier jour", "Deuxième jour", [5] = "Cinquième jour", [9] = "Neuvième jour", [12] = "Douzième jour", [20] = "Vingtième jour", [21] = "Vingt-et-unième jour",
+    [32] = "Trente-deuxième jour", [40] = "Quarantième jour", [69] = "Soixante-neuvième jour", [70] = "70e jour" }) do assert(FRP.dayName(n) == name, FRP.dayName(n)) end
+assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

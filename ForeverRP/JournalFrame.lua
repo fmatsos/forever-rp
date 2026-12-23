@@ -1,0 +1,356 @@
+local _, FRP = ...
+local L = FRP.L
+
+-- The journal's window: a book like the game's own, with four faces: the page of a day, an entry being written, an
+-- entry read to the players around (one click per line, as the game requires), the whole text to copy.
+
+local WIDTH, HEIGHT, MARGIN = 400, 520, 26
+local INK, PALE = { 0.18, 0.12, 0.06 }, { 0.42, 0.33, 0.22 }
+local TEXT_WIDTH = WIDTH - 2 * MARGIN - 34
+
+local book
+local page      -- number of the day shown
+local writing   -- { day, entry } being changed, { moment } for a new one, nil when nothing is written
+local reading   -- { lines, next, channel }
+local show
+
+local function ink(parent, colour, width)
+    local fs = parent:CreateFontString(nil, "OVERLAY", "QuestFont")
+    fs:SetTextColor(colour[1], colour[2], colour[3])
+    fs:SetJustifyH("LEFT")
+    if width then
+        fs:SetWidth(width)
+        fs:SetWordWrap(true)
+    end
+    return fs
+end
+
+local function button(parent, width, label, onClick)
+    local b = FRP.textButton(parent, width)
+    b:SetText(label)
+    b:SetScript("OnClick", onClick)
+    return b
+end
+
+local function face(name)
+    local f = CreateFrame("Frame", nil, book)
+    f:SetPoint("TOPLEFT", 8, -28)
+    f:SetPoint("BOTTOMRIGHT", -8, 34)
+    f:Hide()
+    book.faces[name] = f
+    return f
+end
+
+local function scrolled(parent, top, bottom, child)
+    local scroll = CreateFrame("ScrollFrame", nil, parent, "UIPanelScrollFrameTemplate")
+    scroll:SetPoint("TOPLEFT", MARGIN - 8, top)
+    scroll:SetPoint("BOTTOMRIGHT", -MARGIN - 8, bottom)
+    child:SetParent(scroll)
+    child:SetWidth(TEXT_WIDTH)
+    scroll:SetScrollChild(child)
+    return scroll
+end
+
+local function textBox(maxBytes)
+    local box = CreateFrame("EditBox")
+    box:SetMultiLine(true)
+    box:SetAutoFocus(false)
+    box:SetFontObject(QuestFont)
+    box:SetTextColor(INK[1], INK[2], INK[3])
+    if maxBytes then box:SetMaxBytes(maxBytes + 1) end
+    box:SetScript("OnEscapePressed", box.ClearFocus)
+    -- The line being typed stays in sight (Blizzard's own helpers for a box in a scroll frame).
+    box:SetScript("OnCursorChanged", ScrollingEdit_OnCursorChanged)
+    box:SetScript("OnUpdate", function(self, elapsed) ScrollingEdit_OnUpdate(self, elapsed, self:GetParent()) end)
+    return box
+end
+
+---------------------------------------------------------------- The page of a day
+
+local function entryRow(i)
+    local row = CreateFrame("Button", nil, book.list)
+    row:SetWidth(TEXT_WIDTH)
+    row.moment, row.text = ink(row, PALE, TEXT_WIDTH), ink(row, INK, TEXT_WIDTH)
+    row.moment:SetPoint("TOPLEFT")
+    row.text:SetPoint("TOPLEFT", row.moment, "BOTTOMLEFT", 0, -3)
+    local glow = row:CreateTexture(nil, "HIGHLIGHT")
+    glow:SetAllPoints()
+    glow:SetColorTexture(0.4, 0.25, 0.1, 0.12)
+    row:SetScript("OnClick", function(self)
+        writing = { day = self.day, entry = self.entry }
+        show("write")
+    end)
+    row:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:AddLine(date((FRP.grammar().date or "%d/%m/%Y") .. " %H:%M", self.entry.at), 1, 1, 1)
+        GameTooltip:AddLine(L.JOURNAL_CLICK, 0.7, 0.7, 0.7)
+        GameTooltip:Show()
+    end)
+    row:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    book.rows[i] = row
+    return row
+end
+
+local function showPage()
+    local journal = FRP.journal()
+    page = math.max(math.min(page or #journal, #journal), 1)
+    local day = journal[page]
+    book.dayName:SetText(day and FRP.dayName(page) or "")
+    book.dayTitle:SetText(day and day.title or "")
+    book.blank:SetShown(not day)
+    book.previous:SetEnabled(page > 1)
+    book.next:SetEnabled(page < #journal)
+    book.copy:SetEnabled(day ~= nil)
+    local entries, top = day and day.entries or {}, 0
+    for i, entry in ipairs(entries) do
+        local row = book.rows[i] or entryRow(i)
+        row.day, row.entry = day, entry
+        row.moment:SetText(FRP.sentence(FRP.momentName(entry)))
+        row.text:SetText(entry.text)
+        local height = row.moment:GetStringHeight() + 3 + row.text:GetStringHeight()
+        row:SetHeight(height)
+        row:ClearAllPoints()
+        row:SetPoint("TOPLEFT", 0, -top)
+        row:Show()
+        top = top + height + 14
+    end
+    for i = #entries + 1, #book.rows do book.rows[i]:Hide() end
+    book.list:SetHeight(math.max(top, 1))
+end
+
+local function turn(by)
+    page = page + by
+    showPage()
+end
+
+local function pageButton(parent, side, x, by)
+    local b, art = CreateFrame("Button", nil, parent), "Interface\\Buttons\\UI-SpellbookIcon-" .. (by < 0 and "Prev" or "Next") .. "Page-"
+    b:SetSize(28, 28)
+    b:SetPoint(side, x, -8)
+    b:SetNormalTexture(art .. "Up")
+    b:SetPushedTexture(art .. "Down")
+    b:SetDisabledTexture(art .. "Disabled")
+    b:SetScript("OnClick", function() turn(by) end)
+    return b
+end
+
+local function buildPage()
+    local f = face("page")
+    book.previous, book.next = pageButton(f, "TOPLEFT", 8, -1), pageButton(f, "TOPRIGHT", -8, 1)
+    book.dayName, book.dayTitle = ink(f, INK), ink(f, PALE)
+    book.dayName:SetPoint("TOP", 0, -14)
+    book.dayTitle:SetPoint("TOP", 0, -32)
+    book.blank = ink(f, PALE, TEXT_WIDTH)
+    book.blank:SetPoint("TOP", 0, -90)
+    book.blank:SetText(L.JOURNAL_BLANK)
+    book.list, book.rows = CreateFrame("Frame"), {}
+    scrolled(f, -56, 40, book.list)
+    book.write = button(f, 110, L.JOURNAL_WRITE, function()
+        writing = { moment = FRP.journalMoment() }
+        show("write")
+    end)
+    book.write:SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
+    book.copy = button(f, 110, L.JOURNAL_COPY, function() show("copy") end)
+    book.copy:SetPoint("BOTTOMRIGHT", -MARGIN + 8, 10)
+end
+
+---------------------------------------------------------------- An entry being written
+
+-- Saves what is typed. Also done when leaving the game or reloading with the book open: nothing typed is lost.
+local function keep()
+    if not writing then return end
+    local text, journal = book.text:GetText(), FRP.journal()
+    if writing.entry then
+        FRP.changeEntry(writing.entry, text)
+    else
+        writing.day, writing.entry = FRP.addEntry(text, writing.moment)
+        if writing.day then page = #journal end
+    end
+    if writing.day then FRP.titleDay(writing.day, book.title:GetText()) end
+end
+FRP.on("PLAYER_LOGOUT", keep)
+
+-- What cannot be undone takes a second click on the same button.
+local asked
+local function sure(b)
+    if asked == b then return true end
+    asked = b
+    b:SetText(L.JOURNAL_SURE)
+    return false
+end
+
+local function showWriting()
+    local entry, journal = writing.entry, FRP.journal()
+    local day = writing.day
+    if not day and journal[#journal] and FRP.isToday(journal[#journal]) then day = journal[#journal] end -- the new entry goes there
+    book.when:SetText(FRP.sentence(FRP.momentName(entry or writing.moment)))
+    book.title:SetText(day and day.title or "")
+    book.text:SetText(entry and entry.text or "")
+    book.delete:SetShown(entry ~= nil)
+    book.read:SetShown(entry ~= nil)
+    book.delete:SetText(L.DELETE)
+    book.cancel:SetText(L.BACK)
+    asked = nil
+    if not entry then book.text:SetFocus() end
+end
+
+local function buildWriting()
+    local f = face("write")
+    book.when = ink(f, PALE, TEXT_WIDTH)
+    book.when:SetPoint("TOPLEFT", MARGIN - 8, -12)
+    book.text = textBox(FRP.JOURNAL_TEXT_BYTES)
+    local scroll = scrolled(f, -34, 90, book.text)
+    -- A click anywhere on the page writes, not only on the lines already there.
+    scroll:EnableMouse(true)
+    scroll:SetScript("OnMouseDown", function() book.text:SetFocus() end)
+    local label = ink(f, PALE)
+    label:SetPoint("BOTTOMLEFT", MARGIN - 8, 66)
+    label:SetText(L.JOURNAL_TITLE)
+    book.title = CreateFrame("EditBox", nil, f, "InputBoxTemplate")
+    book.title:SetSize(TEXT_WIDTH, 20)
+    book.title:SetPoint("BOTTOMLEFT", MARGIN - 2, 42)
+    book.title:SetAutoFocus(false)
+    book.title:SetMaxBytes(FRP.JOURNAL_TITLE_BYTES + 1)
+    book.title:SetScript("OnEscapePressed", book.title.ClearFocus)
+
+    book.done = button(f, 84, L.SAVE, function()
+        keep()
+        show("page")
+    end)
+    book.done:SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
+    book.cancel = button(f, 74, L.BACK, function(self)
+        local typed = FRP.cleanText(book.text:GetText(), FRP.JOURNAL_TEXT_BYTES)
+        if typed ~= (writing.entry and writing.entry.text or "") and not sure(self) then return end
+        show("page")
+    end)
+    book.cancel:SetPoint("LEFT", book.done, "RIGHT", 4, 0)
+    book.read = button(f, 84, L.JOURNAL_READ, function()
+        keep()
+        reading = { lines = FRP.spokenLines(writing.entry.text), next = 0, channel = "SAY" }
+        show("read")
+    end)
+    book.read:SetPoint("LEFT", book.cancel, "RIGHT", 4, 0)
+    book.delete = button(f, 84, L.DELETE, function(self)
+        if not sure(self) then return end
+        FRP.removeEntry(writing.day, writing.entry)
+        show("page")
+    end)
+    book.delete:SetPoint("LEFT", book.read, "RIGHT", 4, 0)
+end
+
+---------------------------------------------------------------- Read to the players around
+
+local CHANNELS = { "SAY", "EMOTE", "GROUP", "GUILD" }
+local function heard(channel)
+    if channel == "GROUP" then return IsInGroup() end
+    return channel ~= "GUILD" or IsInGuild()
+end
+local function channelName(channel) -- the client's own words
+    return _G[channel == "GROUP" and "PARTY" or channel] or channel
+end
+
+-- Before the first line, said aloud, the character opens the notebook.
+local function showReading()
+    local line = reading.next == 0 and (reading.channel == "SAY" and L.JOURNAL_OPENS or reading.lines[1]) or reading.lines[reading.next]
+    book.line:SetText(line or "")
+    book.channel:SetText(channelName(reading.channel) .. "  >")
+    book.channel:SetEnabled(reading.next == 0 or reading.next == 1)
+    book.say:SetEnabled(line ~= nil)
+    book.say:SetText(L.JOURNAL_SAY:format(math.min(math.max(reading.next, 1), #reading.lines), #reading.lines))
+end
+
+local function sayNext()
+    if C_ChatInfo.InChatMessagingLockdown() then return FRP.print("%s", L.LOCKDOWN) end
+    if reading.next == 0 then
+        reading.next = 1
+        if reading.channel == "SAY" then
+            C_ChatInfo.SendChatMessage(L.JOURNAL_OPENS, "EMOTE")
+            return showReading()
+        end
+    end
+    local channel = reading.channel == "GROUP" and (IsInRaid() and "RAID" or "PARTY") or reading.channel
+    C_ChatInfo.SendChatMessage(reading.lines[reading.next], channel)
+    reading.next = reading.next + 1
+    showReading()
+end
+
+local function buildReading()
+    local f = face("read")
+    book.line = ink(f, INK, TEXT_WIDTH)
+    book.line:SetPoint("TOPLEFT", MARGIN - 8, -24)
+    book.channel = button(f, 110, "", function()
+        local i = 1
+        for n, channel in ipairs(CHANNELS) do if channel == reading.channel then i = n end end
+        repeat i = i % #CHANNELS + 1 until heard(CHANNELS[i])
+        reading.channel = CHANNELS[i]
+        showReading()
+    end)
+    book.channel:SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
+    book.say = button(f, 110, "", sayNext)
+    book.say:SetPoint("LEFT", book.channel, "RIGHT", 4, 0)
+    button(f, 84, L.BACK, function() show("page") end):SetPoint("LEFT", book.say, "RIGHT", 4, 0)
+end
+
+---------------------------------------------------------------- To copy
+
+local function buildCopy()
+    local f = face("copy")
+    local hint = ink(f, PALE, TEXT_WIDTH)
+    hint:SetPoint("TOPLEFT", MARGIN - 8, -12)
+    hint:SetText(L.JOURNAL_COPY_HINT)
+    book.all = textBox()
+    scrolled(f, -34, 40, book.all)
+    button(f, 110, L.BACK, function() show("page") end):SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
+end
+
+local function showCopy()
+    book.all:SetText(FRP.journalText())
+    book.all:SetFocus()
+    book.all:HighlightText()
+end
+
+---------------------------------------------------------------- The book
+
+local SHOW = { page = showPage, write = showWriting, read = showReading, copy = showCopy }
+function show(name)
+    if name == "page" then writing, reading = nil, nil end
+    for face_, f in pairs(book.faces) do f:SetShown(face_ == name) end
+    SHOW[name]()
+    book.unsaved:SetShown(FRP.journalUnsaved)
+    book.reload:SetShown(FRP.journalUnsaved)
+end
+
+local function build()
+    book = FRP.placedWindow("ForeverRPJournal", WIDTH, HEIGHT, "CENTER", UIParent, "CENTER", 0, 0)
+    book.faces = {}
+    if UISpecialFrames then table.insert(UISpecialFrames, "ForeverRPJournal") end -- Escape closes it
+    local title = book:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    title:SetPoint("TOP", 0, -5)
+    title:SetText(L.JOURNAL)
+    local paper = book:CreateTexture(nil, "ARTWORK")
+    paper:SetPoint("TOPLEFT", 8, -28)
+    paper:SetPoint("BOTTOMRIGHT", -8, 34)
+    paper:SetAtlas("QuestBG-Parchment")
+    buildPage()
+    buildWriting()
+    buildReading()
+    buildCopy()
+    book.unsaved = book:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+    book.unsaved:SetPoint("BOTTOMLEFT", 14, 14)
+    book.unsaved:SetText(L.JOURNAL_UNSAVED)
+    book.reload = button(book, 130, L.JOURNAL_RELOAD, function() -- what is being typed is kept on the way (PLAYER_LOGOUT)
+        C_UI.Reload()
+    end)
+    book.reload:SetPoint("BOTTOMRIGHT", -12, 8)
+end
+
+function FRP.toggleJournal()
+    if not book then
+        build()
+    elseif book:IsShown() then
+        return book:Hide()
+    end
+    book:Show()
+    if not writing then show("page") end -- else what was being written is still there
+end
+FRP.commands.journal = FRP.toggleJournal
