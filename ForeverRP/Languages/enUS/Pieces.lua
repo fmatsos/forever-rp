@@ -1,7 +1,6 @@
 local _, FRP = ...
 
--- The English lines of Forever RP (dev/LANGUAGES.md). Labels, legend and interface are already in Locale.lua,
--- Catalog.lua and Phrases.lua. A piece: { text, needs, no, uses, w = weight, ... }, see Pieces.lua.
+-- The English lines of Forever RP (dev/LANGUAGES.md). A piece: { text, needs, no, uses, w = weight, ... }, see frFR/Pieces.lua.
 
 local P = { noble = {}, rustre = {}, mysterious = {}, jovial = {} }
 local V = {}
@@ -1176,25 +1175,8 @@ local ROUGH_CALM = {}
 for _, rules in ipairs({ FORMAL, CALM }) do for _, rule in ipairs(rules) do ROUGH_CALM[#ROUGH_CALM + 1] = rule end end
 
 FRP.addLanguage("en", {
-    characterFrame = FRP.CHARACTER_FRAME.en, enemy = FRP.ENEMY.en, unknownFace = FRP.UNKNOWN_FACE.en, salutations = FRP.SALUTATIONS.en,
-    grammar = {
-        open = ": \"", close = "\"", date = "%m/%d/%Y", stop = ".", comma = ", ", voiced = " ", echo = 4, guard = { "the guard", "the guard" }, inn = { "%f[%a]inn%f[%A]", "tavern" },
-        common = FRP.wordSet([[with without into onto from over under about toward after before again still just very much more than then
-            here there this thi that what when where which while will would could should have been were your their them they
-            some other like well good only even also back down himself herself yourself cible salutation]]),
-        -- Matched anywhere in a line, hence the spaces and marks around "quest" (question, request).
-        forbidden = { " level ", "exalted", "revered", " quest ", " quests", " quest.", " quest!", " quest?", "dungeon", "reputation:", "experience points", "honor points", " npc", " player", "honorable kill" },
-    },
-    -- The first match wins, at the start of a word: flight and stable masters before the trainers.
-    roles = {
-        { "ecurie", "stable", "flight master", "gryphon", "hippogryph", "wind rider", "bat handler" },
-        { "aubergiste", "innkeeper", "bartender", "barkeep", "barmaid", "waitress", "waiter" }, { "banquier", "banker" }, { "pecheur", "fish" },
-        { "forgeron", "blacksmith", "weaponsmith", "armorsmith", "armorer", "forge%f[%A]" },
-        { "maitre", "trainer", "instructor", "weapon master" },
-        { "marchand", "merchant", "vendor", "supplies", "supplier", "goods", "trader" },
-        { "garde", "guard", "deathguard", "grunt", "sentinel", "mountaineer", "patrol", "bluffwatcher", "watchman" },
-    },
-    pieces = P, voices = V,
+    pieces = P,
+    voices = V,
     accents = { rules = { dwarf = DWARF, troll = TROLL, trolllight = TROLL_LIGHT, formal = FORMAL, calm = CALM, roughcalm = ROUGH_CALM },
         tones = { dwarf = { rustre = true, jovial = true }, troll = { rustre = true, jovial = true, noble = "trolllight", mysterious = "trolllight" }, formal = { rustre = true },
             calm = { noble = true, rustre = true, mysterious = true, jovial = true },

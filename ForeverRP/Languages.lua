@@ -1,35 +1,74 @@
 local _, FRP = ...
 
--- What changes with the language (docs/conception.md 3.7). A language is one table, given to FRP.addLanguage by its
--- file in Languages/ (French, the first written, is spread over Catalog, Phrases, Pieces, PiecesGestures and Voices).
--- English is the reference: what a language lacks is shown in English. dev/LANGUAGES.md tells how to write one.
+-- What changes with the language (docs/conception.md 3.7). No text is written in the code: everything a player reads is in
+-- the packs, Languages/<locale>/, which FRP.addLanguage takes in. English is the reference, always loaded: what a language
+-- lacks is shown in English. dev/LANGUAGES.md tells how to write one.
 
-FRP.PIECES, FRP.VOICES, FRP.ACCENTS, FRP.ROLES, FRP.GRAMMAR = {}, {}, {}, {}, {}
+local LANGS = { frFR = "fr", deDE = "de", esES = "es", esMX = "es", ptBR = "pt", ruRU = "ru", koKR = "ko", zhCN = "zh", zhTW = "tw" }
+FRP.lang = LANGS[GetLocale()] or "en" -- English and Italian clients (the game has no Italian text)
+
+FRP.L = {} -- the interface, in the player's language: L.KEY
+-- By language: { fr = ..., en = ... }, or by key and then by language for the labels.
+for name in ([[PIECES VOICES ACCENTS ROLES GRAMMAR SALUTATIONS CHARACTER CHARACTER_FRAME ENEMY UNKNOWN_FACE TONE_LABELS EMOTE_LABELS
+    MOVE_WORDS DRAFTS ALLUSIONS]]):gmatch("%S+") do FRP[name] = {} end
 
 -- The text of the player's language in { fr = ..., en = ... }.
 function FRP.tr(texts) return texts[FRP.lang] or texts.en end
 function FRP.grammar() return FRP.GRAMMAR[FRP.lang] or FRP.GRAMMAR.en end
 
+-- T: the whole of a pack, or the part one of its files gives.
 function FRP.addLanguage(lang, T)
-    local function each(targets, texts) for key, text in pairs(texts or {}) do targets[key][lang] = text end end
-    if FRP.lang == lang then for key, text in pairs(T.ui or {}) do FRP.L[key] = text end end
+    local function whole(target, texts) if texts then target[lang] = texts end end
+    local function each(targets, texts)
+        for key, text in pairs(texts or {}) do
+            targets[key] = targets[key] or {}
+            targets[key][lang] = text
+        end
+    end
+    if lang == "en" and T.ui then FRP.ENGLISH = T.ui end -- for the tests
+    if lang == "en" or lang == FRP.lang then for key, text in pairs(T.ui or {}) do FRP.L[key] = text end end
     for _, fact in ipairs(FRP.CATALOG) do
         local texts = T.catalog and T.catalog[fact.id]
         if texts then
             fact[lang] = texts.text
-            if fact.past then fact.past[lang] = texts.past end
-            if fact.epithet then fact.epithet[lang] = texts.epithet end
+            for _, part in ipairs({ "epithet", "past" }) do
+                if texts[part] then
+                    fact[part] = fact[part] or {}
+                    fact[part][lang] = texts[part]
+                end
+            end
+            if lang == FRP.lang then fact.matter = texts.matter end
         end
     end
-    for good, row in pairs(T.character or {}) do each(FRP.CHARACTER[good], row) end
-    FRP.CHARACTER_FRAME[lang], FRP.ENEMY[lang], FRP.UNKNOWN_FACE[lang] = T.characterFrame, T.enemy, T.unknownFace
+    for good, row in pairs(T.character or {}) do
+        FRP.CHARACTER[good] = FRP.CHARACTER[good] or {}
+        each(FRP.CHARACTER[good], row)
+    end
     each(FRP.TONE_LABELS, T.tones)
     each(FRP.EMOTE_LABELS, T.emotes)
-    for id, text in pairs(T.gestures or {}) do FRP.GESTURES[id].label[lang] = text end
-    for kind, text in pairs(T.kinds or {}) do FRP.RESPONSE_KINDS[kind].label[lang] = text end
-    FRP.SALUTATIONS[lang] = T.salutations
-    FRP.GRAMMAR[lang], FRP.ROLES[lang] = T.grammar, T.roles
-    FRP.PIECES[lang], FRP.VOICES[lang], FRP.ACCENTS[lang] = T.pieces, T.voices, T.accents
+    for id, text in pairs(T.gestures or {}) do each(FRP.GESTURES[id], { label = text }) end
+    for kind, text in pairs(T.kinds or {}) do each(FRP.RESPONSE_KINDS[kind], { label = text }) end
+    whole(FRP.CHARACTER_FRAME, T.characterFrame)
+    whole(FRP.ENEMY, T.enemy)
+    whole(FRP.UNKNOWN_FACE, T.unknownFace)
+    whole(FRP.SALUTATIONS, T.salutations)
+    whole(FRP.GRAMMAR, T.grammar)
+    whole(FRP.ROLES, T.roles)
+    whole(FRP.MOVE_WORDS, T.moves)
+    whole(FRP.PIECES, T.pieces)
+    whole(FRP.VOICES, T.voices)
+    whole(FRP.ACCENTS, T.accents)
+    whole(FRP.DRAFTS, T.drafts)
+    whole(FRP.ALLUSIONS, T.allusions)
+end
+
+-- The facts of a later edition that the player's language does not tell yet: out, until it does. The first edition is told in
+-- English at worst.
+function FRP.dropUntold()
+    for i = #FRP.CATALOG, 1, -1 do
+        local fact = FRP.CATALOG[i]
+        if fact.edition and not fact[FRP.lang] then table.remove(FRP.CATALOG, i) end
+    end
 end
 
 ---------------------------------------------------------------- Letters (UTF-8, no library in the game)
@@ -71,6 +110,8 @@ end
 --   forbidden           game terms a character never says, lower case (tests)
 --   date                day, month and year as the language writes them, "%d/%m/%Y" when absent
 --   list                between the items of a list, ", " when absent
+--   label               "faction: standing", "%s: %s" when absent
+--   declines            names are declined: the client's DeclineName is asked for
 --   inn                 words that name an inn in a place's name, lower case
 
 -- "a b" -> { a = true, b = true }, for the words that may be repeated.
@@ -79,29 +120,3 @@ function FRP.wordSet(text)
     for word in FRP.fold(text):gmatch("%S+") do words[word] = true end
     return words
 end
-
-local VOWEL = { "[AEIOU]", "\195[\128-\150\153-\156]" }
-FRP.GRAMMAR.fr = {
-    open = " : « ", close = " »", stop = ".", comma = ", ", voiced = " ", echo = 4, inn = { "auberge", "taverne" },
-    common = FRP.wordSet("avec pour sans dans vous votre plus bien tout comme cible moi elle leur salutation"),
-    forbidden = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation :", "points", "pnj", "joueur", "victoire honorable" },
-    guard = { "le garde", "la garde" }, ["and"] = " et ",
-    longAgo = function(text) return (text:gsub("^On raconte ", "On raconte encore "):gsub("^On dit ", "On dit encore "):gsub("^On murmure ", "On murmure encore ")) end,
-    dayName = function(n) -- Premier jour, Douzième jour, Trente-deuxième jour, 100e jour
-        local UNITS = { "un", "deux", "trois", "quatr", "cinqu", "six", "sept", "huit", "neuv", "dix", "onz", "douz", "treiz", "quatorz", "quinz", "seiz", "dix-sept", "dix-huit", "dix-neuv" }
-        local TENS = { nil, "vingt", "trent", "quarant", "cinquant", "soixant" }
-        if n == 1 then return "Premier jour" elseif n > 69 then return n .. "e jour" end
-        local tens, units = math.floor(n / 10), n % 10
-        local name = UNITS[n] or units == 0 and TENS[tens] or TENS[tens] .. (tens > 2 and "e" or "") .. (units == 1 and "-et-un" or "-" .. UNITS[units])
-        return FRP.sentence(name) .. "ième jour"
-    end,
-    finish = function(line) -- d'Aldric, qu'Élise, du garde
-        for _, vowel in ipairs(VOWEL) do line = line:gsub("%f[%a]de (" .. vowel .. ")", "d'%1"):gsub("%f[%a]que (" .. vowel .. ")", "qu'%1") end
-        return (line:gsub("%f[%a]de le garde", "du garde"):gsub("%f[%a\195]à le garde", "au garde"))
-    end,
-}
-FRP.ROLES.fr = {
-    { "aubergiste", "aubergiste", "tavernier", "barman", "serveuse", "serveur" }, { "banquier", "banqu" }, { "ecurie", "écurie", "étable", "griffon", "hippogriff", "chauve%-souris" },
-    { "pecheur", "pêche" }, { "forgeron", "forgeron", "forge%f[%A]", "armur" }, { "maitre", "maître", "maitre", "instruct", "entraîneur" },
-    { "marchand", "marchand", "vendeu", "fournitur", "négoc", "fabricant" }, { "garde", "garde", "sentinelle", "montagnard", "patrouill" },
-}

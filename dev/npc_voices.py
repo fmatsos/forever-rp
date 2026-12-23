@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How each people speaks in one language of the game: reads what its NPCs say, to write that language's Voices.lua.
+"""How each people speaks in one language of the game: reads what its NPCs say, to write that language's voices.
 
 Joins the NPC texts of an AzerothCore database (sayings, gossip, quests, with their translations) to the race of the
 model the NPC wears (client tables, wago.tools). Prints, by race: figures (sentence length, exclamations, questions),

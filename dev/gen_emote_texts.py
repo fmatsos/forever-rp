@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes ForeverRP/EmoteTexts_<locale>.lua: the client's texts of an emote aimed at the player ("%s vous salue."),
+"""Writes ForeverRP/Languages/<locale>/EmoteTexts.lua: the client's texts of an emote aimed at the player ("%s vous salue."),
 as Lua patterns that give back the emote token. Source: the client tables EmotesText and EmotesTextData of
 WoW Forever (product wowf), exported by wago.tools:
 
@@ -15,7 +15,7 @@ import re
 import sys
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "ForeverRP"
+OUT = Path(__file__).resolve().parent.parent / "ForeverRP" / "Languages"
 AT_ME = {"1", "9"}
 LOCALES = "enUS frFR deDE esES esMX ptBR ruRU koKR zhCN zhTW".split()
 MAGIC = set("^$()%.[]*+-?")
@@ -52,7 +52,7 @@ def main(src):
         ]
         lines += [f"    {{ {lua_string(p)}, {lua_string(t)} }}," for p, t in rows]
         lines.append("}")
-        (OUT / f"EmoteTexts_{locale}.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        (OUT / locale / "EmoteTexts.lua").write_text("\n".join(lines) + "\n", encoding="utf-8")
         print(locale, len(rows))
 
 

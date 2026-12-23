@@ -4,8 +4,8 @@ local L = FRP.L
 -- Legend engine (docs/conception.md 3.2, 5): snapshot of what the game shows, facts that hold, dated history, and the
 -- legend as others would read it. Nothing is stored but the history and the player's choices: it is recomputed.
 
-local LANGS = { frFR = "fr", deDE = "de", esES = "es", esMX = "es", ptBR = "pt", ruRU = "ru", koKR = "ko", zhCN = "zh", zhTW = "tw" }
-FRP.lang = LANGS[GetLocale()] or "en" -- English and Italian clients (the game has no Italian text)
+FRP.dropUntold() -- the packs are loaded
+
 local K = 6                                     -- axis = tanh(sum / K)
 local OLD = 60 * 24 * 3600                      -- a deed older than this is told in the past (rendering rule 6)
 local SHOW_CONFIDENCE, STRONG_CONFIDENCE = 3, 8 -- evidence needed to tell the character, then to assert it
@@ -356,7 +356,7 @@ function FRP.source(fact, s)
         local reaction, name = factionReaction(c.faction)
         local label = reaction and (s.sex == 3 and _G["FACTION_STANDING_LABEL" .. reaction .. "_FEMALE"]
             or _G["FACTION_STANDING_LABEL" .. reaction]) or "?"
-        return (FRP.lang == "fr" and "%s : %s" or "%s: %s"):format(name or c.faction, label)
+        return (FRP.grammar().label or "%s: %s"):format(name or c.faction, label)
     elseif c.skill then
         local rank, name = skillLine(c.skill)
         return ("%s %d"):format(name or c.skill, rank or 0)

@@ -1,25 +1,38 @@
 # Writing a language
 
-One file, `ForeverRP/Languages/<locale>.lua`, gives everything the addon says in that language. It is **written in the
-language, not translated**: an accent, a joke or an oath does not cross over. `enUS.lua` is the model for the layout,
-`Pieces.lua`, `PiecesGestures.lua` and `Voices.lua` (French) for the range of situations.
+A language is a **pack**: one folder, `ForeverRP/Languages/<locale>/`, gives everything the addon says in that language. No text
+is written anywhere else (`node dev/check_texts.mjs`). It is **written in the language, not translated**: an accent, a joke or
+an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for the range of situations.
 
-    local _, FRP = ...
+| File | Gives |
+|---|---|
+| `Interface.lua` | `ui`, `tones`, `gestures`, `emotes`, `kinds`, `salutations`, `grammar`, `roles`, `moves` |
+| `Legend.lua` | `catalog`, `character`, `characterFrame`, `enemy`, `unknownFace` |
+| `Pieces.lua` | `pieces`, `voices`, `accents` (French has more files: gestures, situations and voices apart) |
+| `Journal.lua` | `drafts`, `allusions`; optional, French only for now |
+| `EmoteTexts.lua` | the client's own emote texts, written by `gen_emote_texts.py`; never by hand |
+
+Each file ends with `FRP.addLanguage("de", { ... })` and what it gives; add the files to `ForeverRP.toc`, with
+`[AllowLoadTextLocale deDE]`. Put together:
+
     FRP.addLanguage("de", {
-        ui = { HELP = "...", ... },                     -- every key of Locale.lua, same %s and %d in the same order
+        ui = { HELP = "...", ... },                     -- every key of enUS/Interface.lua, same %s and %d in the same order
         tones = { noble = , rustre = , mysterious = , jovial = },             -- labels; rustre = rough
         gestures = { present = , greet = , friend = , toast = , battle = , victory = , thanks = , farewell = , npc = },
-        emotes = { WAVE = , ... },                      -- every key of FRP.EMOTE_LABELS (Phrases.lua)
+        emotes = { WAVE = , ... },                      -- every key of enUS/Interface.lua
         kinds = { greeting = , ... },                   -- every key of FRP.RESPONSE_KINDS (Phrases.lua)
         salutations = { "good day, from 5 am to 6 pm", "good evening", afternoon = { "text", 12, 18 } },  -- afternoon: optional
-        catalog = { city72_honored = { text = , epithet = , past = }, ... },  -- every fact id of Catalog.lua
+        catalog = { city72_honored = { text = , epithet = , past = , matter = }, ... },  -- every fact id of Catalog.lua; those of
+                                                        -- Deeds.lua when the language has them (a fact without text is left out)
         character = { [1] = { [1] = , [0] = , [-1] = }, [0] = { [1] = , [-1] = }, [-1] = { [1] = , [0] = , [-1] = } },
         characterFrame = { "They say {he|she} is %s.", "No one doubts that {he|she} is %s." },
         enemy = { Alliance = "the Horde", Horde = "the Alliance" }, unknownFace = "...",
-        grammar = { ... },  roles = { ... },            -- see Languages.lua and FRP.ROLES.fr
+        grammar = { ... },  roles = { ... },            -- see Languages.lua and frFR/Interface.lua
+        moves = { { "NOD", "pattern", ... }, ... },     -- words of a line that call for a movement, first match wins: see Moves.lua
         pieces = { noble = TONE, rustre = TONE, mysterious = TONE, jovial = TONE },
         voices = { Dwarf = VOICE, Gnome = , NightElf = , Human = , Orc = , Troll = , Tauren = , Scourge = , Skyborne = },
         accents = { rules = { worn = { { "pattern", "replacement", limit }, ... } }, tones = { worn = { rustre = true } } },
+        drafts = { ... }, allusions = { ... },          -- see frFR/Journal.lua
     })
 
 The chunk is Lua 5.1 with at most 200 local variables: keep the tables literal, or fill `local P = {}` cell by cell.
@@ -31,7 +44,7 @@ The chunk is Lua 5.1 with at most 200 local variables: keep the tables literal, 
 - A character says `/e` lines: the game writes the character's name, then the line. So a line starts with a verb, in the
   present, third person ("Borin *raises a mug to Orik.*"), or with what the language puts first.
 - Legend (`catalog`): whole sentences told by a witness about the character, `{masculine|feminine}` for agreement,
-  `{enemy}` for the other faction. `past` only where `Catalog.lua` has one, `epithet` likewise.
+  `{enemy}` for the other faction. `past` and `epithet` only where `enUS/Legend.lua` has one.
 - Nothing states what the addon cannot know: no wound, no loot, no reason for the thanks, no crowd, no weather beyond the
   flags. Natural, sober, varied. No modern words, nothing sexual, no slur, no mocking spelling.
 

@@ -1,8 +1,8 @@
 local _, FRP = ...
 
 -- Drafts of the journal (docs/conception.md 14): what the addon saw happen, told by the character in their own tone
--- (Memories.lua), on today's page, in pale ink until the player keeps or discards it. None out of character, none in a
--- language that has no texts for them. A draft one has not touched may still change during the day (one more death, one more
+-- (FRP.DRAFTS, from the language packs), on today's page, in pale ink until the player keeps or discards it. None out of
+-- character, none in a -- language that has no texts for them. A draft one has not touched may still change during the day (one more death, one more
 -- name); once kept, changed or discarded, it is the player's.
 -- entry.draft = { kind, names (of the people met), count (of the deaths), fact (id of the deed) }
 
@@ -84,7 +84,7 @@ local function arrived()
     if FRP.walkedZones()[map] then return end
     local side, mine = FRP.CAPITALS[map], UnitFactionGroup("player")
     local _, race = UnitRace("player")
-    draft(not side and "travel" or HOMES[race] == map and "home" or side ~= mine and FRP.ENEMY.fr[mine] and "enemy" or "capital", { lieu = info.name })
+    draft(not side and "travel" or HOMES[race] == map and "home" or side ~= mine and FRP.ENEMY.en[mine] and "enemy" or "capital", { lieu = info.name })
 end
 FRP.on("PLAYER_ENTERING_WORLD", arrived)
 FRP.on("ZONE_CHANGED_NEW_AREA", arrived)

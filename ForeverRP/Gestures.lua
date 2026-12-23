@@ -169,7 +169,7 @@ function FRP.namesMe(text)
     if FRP.isSecret(me) then return false end
     text = text:gsub("\194[\128-\191]", " "):gsub("\226\128[\128-\191]", " ")
     local names = { me }
-    if FRP.lang == "ru" and DeclineName then for _, form in ipairs(declined(me, UnitSex("player"))) do names[#names + 1] = form end end
+    if FRP.grammar().declines and DeclineName then for _, form in ipairs(declined(me, UnitSex("player"))) do names[#names + 1] = form end end
     for _, name in ipairs(names) do
         local from, to = text:find(name, 1, true)
         while from do

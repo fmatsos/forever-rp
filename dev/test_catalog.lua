@@ -4,7 +4,7 @@ local FORBIDDEN = {
     fr = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation", "points", "victoire honorable", "victoires honorables" },
     en = { "level", "exalted", "revered", "quest", "dungeon", "reputation", "points", "honorable kill" },
 }
--- The second edition is French only until its texts are settled (Deeds.lua).
+-- The second edition is French only until the other packs have its texts (Deeds.lua).
 local LANGS = { { "fr", "en" }, { "fr" } }
 local function check(text, where, edition)
     for _, lang in ipairs(LANGS[edition or 1]) do

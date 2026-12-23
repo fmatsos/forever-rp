@@ -140,7 +140,7 @@ Un panneau qui propose des gestes adaptés au moment présent. Ce n'est pas une 
 
 **Envoi** : des boutons simples. Un geste est **soit** une emote du jeu (`C_ChatInfo.PerformEmote(jeton, "Prénom Nom")`, dont le texte du jeu suffit), **soit** une phrase de l'addon, accompagnée ou non d'un mouvement (section 8, « Mouvements »). Les réponses proposent des emotes du jeu et une ligne du ton du joueur.
 
-**Reconnaissance des emotes reçues** : les textes exacts du client (« %s vous fait signe. »), tirés des tables `EmotesText` et `EmotesTextData` de WoW Forever (produit `wowf`, export wago.tools), versions dirigées vers « vous » seulement. `dev/gen_emote_texts.py` les écrit en motifs Lua (`EmoteTexts_frFR.lua`, `EmoteTexts_enUS.lua`).
+**Reconnaissance des emotes reçues** : les textes exacts du client (« %s vous fait signe. »), tirés des tables `EmotesText` et `EmotesTextData` de WoW Forever (produit `wowf`, export wago.tools), versions dirigées vers « vous » seulement. `dev/gen_emote_texts.py` les écrit en motifs Lua (`Languages/<langue>/EmoteTexts.lua`).
 
 **Correspondance des réponses** (`Phrases.lua`) : les 238 emotes que le client peut diriger vers vous sont classées en 22 catégories (salutations, respect, adieux, sourires, plaisanteries, moqueries, éloges, remerciements, tendresse, détresse, réconfort, danse, hostilité, grossièretés, peur, regards, discussion, désaccord, demandes, pitreries, boissons, autres). Chaque catégorie propose deux emotes du jeu et, parfois, un geste de la bibliothèque. Dans la fiche (Gestes), le joueur crée ses propres gestes et coche, pour n'importe quel geste, les catégories où il est aussi proposé en réponse. Dans la fiche (Réponses), le joueur choisit les emotes du jeu proposées (6 au plus, parmi toutes celles du client) et les phrases, pour une catégorie entière ou pour une emote reçue précise ; le niveau le plus fin l'emporte, « Rétablir » revient au niveau au-dessus. Les jetons absents du client (`TOAST` sur Forever) sont retirés au chargement. Le registre des rencontres ne garde que des joueurs (GUID `Player-`).
 
@@ -168,7 +168,7 @@ Les métiers et les réputations d'un **autre joueur** ne sont pas lisibles par 
 
 ### 3.6 La voix des peuples
 
-Le personnage parle comme les siens (`Voices.lua`), sans que le joueur ait rien à régler. La voix ne touche que ce qui est entre guillemets, jamais le geste, les noms ni les phrases du joueur.
+Le personnage parle comme les siens (voix des packs de langue), sans que le joueur ait rien à régler. La voix ne touche que ce qui est entre guillemets, jamais le geste, les noms ni les phrases du joueur.
 
 - **Des paroles du peuple**, pour chaque geste : jurons, saluts et images (« Ishnu-alah », « Throm-Ka », « Que la Terre-mère vous garde », « Khaz Modan »). Elles font une parole sur deux (trois sur dix à l'essai, et l'on n'entendait pas les peuples), une dizaine de choix par geste pour ne pas tourner au tic.
 - **Une façon de parler que l'on entend** : « et dit en roulant les r », « et gronde », « et dit d'une voix caverneuse ».
@@ -186,7 +186,7 @@ Le personnage parle comme les siens (`Voices.lua`), sans que le joueur ait rien 
 
 ### 3.7 Les langues
 
-Le client de Forever existe en anglais, français, allemand, espagnol (Espagne et Amérique latine), portugais du Brésil, russe, coréen, chinois simplifié et traditionnel ; l'italien y reste en anglais. Chaque langue a son fichier dans `ForeverRP/Languages/`, chargé seulement par le client concerné (l'anglais, langue de repli, toujours).
+Le client de Forever existe en anglais, français, allemand, espagnol (Espagne et Amérique latine), portugais du Brésil, russe, coréen, chinois simplifié et traditionnel ; l'italien y reste en anglais. **Aucun texte n'est écrit dans le code** : chaque langue a son pack, un dossier de `ForeverRP/Languages/` (`Interface.lua`, `Legend.lua`, `Pieces.lua`, `EmoteTexts.lua`, et `Journal.lua` quand elle a des brouillons), chargé seulement par le client concerné (l'anglais, langue de repli, toujours). Le code garde les conditions, les identifiants et les règles ; `dev/check_texts.mjs`, lancé avec les tests, refuse tout texte ailleurs. Le français, plus long, est réparti en davantage de fichiers ; l'espagnol sert aux deux clients, seuls les textes d'emotes du Mexique sont à part.
 
 - **Écrite, pas traduite.** Un accent, une blague ou un juron ne se traduisent pas (le nain anglais dit « ye » et « lass »). On lit d'abord les PNJ de la langue (`python3 -I dev/npc_voices.py <langue> <dossier>`), sauf en portugais, absent de cette base. Les noms de lieux, de peuples et de factions sont ceux du client.
 - **La grammaire est réglable** (`Languages.lua`) : guillemets, ordre du geste et de la manière (coréen, chinois), particules coréennes, cas russes, contractions, dates, répétitions sans espaces entre les mots.
@@ -416,7 +416,7 @@ Décidé le 22/12/2026. L'addon s'adresse à des inconnus et doit intéresser un
 
 ### Lot 1, gestes situés (français)
 
-`PiecesSituation.lua` ajoute aux gestes des actes, des manières et des paroles liés au moment ; `Generator.lua` fournit les drapeaux :
+`Languages/frFR/PiecesSituation.lua` ajoute aux gestes des actes, des manières et des paroles liés au moment ; `Generator.lua` fournit les drapeaux :
 - **temps**, dehors seulement : `pluie`, `neige`, `sable` ;
 - **moment** : `aprescombat` (une minute), `revenant` (dix minutes après le retour à la vie) ;
 - **équipement porté** : `cape`, `capuche` (coiffe de tissu ou de cuir), `casque` (mailles ou plaques), `coiffe`, `gants`, `ceinture`, `bottes`, `metal` (torse), `arme`, `epee`, `hache`, `masse`, `dague`, `baton`, `bouclier`.
@@ -435,9 +435,9 @@ Relu par deux agents indépendants : 12 lignes fausses sur 288, puis 6 sur 288 a
 
 **Trois faits racontés** : le plus renommé, le dernier daté, puis un d'un autre genre (`kind`). À renom égal, l'ordre est propre au personnage et stable.
 
-**Allusions** (`Memories.lua`, `Generator.lua`) : une parole sur dix dans les saluts, retrouvailles et toasts cite un acte racontable (`matter`), jamais un fait masqué ni trop grand pour le personnage.
+**Allusions** (`Languages/frFR/Journal.lua`, `Generator.lua`) : une parole sur dix dans les saluts, retrouvailles et toasts cite un acte racontable (`matter`), jamais un fait masqué ni trop grand pour le personnage.
 
-Les autres langues ne chargent ni `Deeds.lua` ni `Memories.lua` : elles gardent la première édition, sans brouillon ni allusion, jusqu'à leur tour.
+Les autres packs n'ont pas encore ces textes : leurs langues gardent la première édition, sans brouillon ni allusion, jusqu'à leur tour. Il suffira d'ajouter les textes au pack ; un fait sans texte n'existe pas pour la langue.
 
 ### Résultats de la sonde du 23/12/2026
 
@@ -464,7 +464,7 @@ Décidé le 23/12/2026. Un livre à part (`/frp journal`, bouton de la fiche et 
 - **Sorties** : tout copier en texte ; lire une entrée aux autres, une ligne par clic, en /dire par défaut (précédé d'un geste), en /e, au groupe ou à la guilde selon l'option ; sans groupe ni guilde, rien n'est dit ailleurs.
 - **Pertes** : le jeu n'enregistre qu'au `/reload` ou à la déconnexion. Le livre le rappelle tant que des pages ne sont pas enregistrées, avec un bouton, et propose de recharger l'interface quand on le ferme (option). Le texte en cours de frappe est gardé à la déconnexion. Supprimer, ou quitter un texte modifié, demande un second clic.
 
-**Brouillons** (`Drafts.lua`, textes dans `Memories.lua`, français) :
+**Brouillons** (`Drafts.lua`, textes dans `Languages/frFR/Journal.lua`) :
 - mort et retour : un seul brouillon par jour, complété tant qu'on n'y a pas touché ;
 - région parcourue pour la première fois, sauf en vol ; capitale de son camp, sans prétendre que c'est la première fois, et celle de son propre peuple, où l'on est chez soi ; capitale ennemie ;
 - joueurs avec qui les gestes sont allés dans les deux sens : un seul brouillon par jour, avec tous les prénoms ; compagnon de route, une fois ;

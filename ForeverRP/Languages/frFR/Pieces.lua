@@ -1,7 +1,7 @@
 local _, FRP = ...
 
--- Pieces of the generated lines (Generator.lua, docs/conception.md 3.5), French only: other languages keep the
--- whole lines of Phrases.lua. A line is an act, sometimes a manner, sometimes a speech.
+-- Pieces of the generated lines (Generator.lua, docs/conception.md 3.5): French, the model for the format.
+-- A line is an act, sometimes a manner, sometimes a speech.
 -- A piece: { text, needs, no, uses, w = weight, weak = true, mute = true }
 --   needs / no   flags of the situation that must all / must not be there (list in Generator.lua)
 --   uses         what the piece takes up (hand, voice, look...): two pieces of a line never share one
@@ -9,7 +9,7 @@ local _, FRP = ...
 --                voiced: a manner of speaking ("et souffle"), only with a speech; after: only with an act that takes this up;
 --                asks: only before a question; loud: only before an exclamation; quiet: never before one
 -- Manners are built on the character ("en ...", "sans ...", "d'un air ...", "et ..."): never a loose noun phrase, whose owner
--- would be unclear ("eyes X, looking tired"). Same markup as Phrases.lua, plus {moi}: one's own name.
+-- would be unclear ("eyes X, looking tired"). {cible}: the target; {m|f} agrees with them, [m|f] with oneself; {moi}: one's own name.
 
 local P = {}
 FRP.PIECES.fr = P

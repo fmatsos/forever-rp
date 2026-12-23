@@ -3,72 +3,51 @@ local _, FRP = ...
 -- Gesture library (docs/conception.md 3.4): the gestures, the tones, and what is offered in reply to a received emote.
 -- The lines are put together by Generator.lua and said with /e: the game puts the character's name first, so a line
 -- starts with a verb, in the present, third person (rendering rule 8). It never repeats an emote's own text.
--- icon: the emote token whose icon (EmoteIcons.lua) shows the gesture.
+-- Their labels are in the language packs. icon: the emote token whose icon (EmoteIcons.lua) shows the gesture.
 
 FRP.TONES = { "noble", "rustre", "mysterious", "jovial" }
-FRP.TONE_LABELS = {
-    noble = { fr = "Noble", en = "Noble" }, rustre = { fr = "Rustre", en = "Rough" },
-    mysterious = { fr = "Mystérieux", en = "Mysterious" }, jovial = { fr = "Jovial", en = "Jovial" },
-}
 
 FRP.GESTURES = {
-    present = { icon = "INTRODUCE", label = { fr = "Se présenter", en = "Introduce" } },
-    greet = { icon = "WAVE", label = { fr = "Saluer", en = "Greet" } },
-    friend = { icon = "HUG", label = { fr = "Retrouvailles", en = "Welcome back" } },
-    toast = { icon = "DRINK", label = { fr = "Lever son verre", en = "Raise a glass" } },
-    battle = { icon = "ROAR", label = { fr = "Avant le combat", en = "Before the fight" } },
-    victory = { icon = "CHEER", label = { fr = "Après le combat", en = "After the fight" } },
-    thanks = { icon = "THANK", label = { fr = "Remercier", en = "Thank" } },
-    farewell = { icon = "BYE", label = { fr = "Prendre congé", en = "Take leave" } },
-    npc = { icon = "BOW", label = { fr = "Saluer", en = "Greet" } },
+    present = { icon = "INTRODUCE" },
+    greet = { icon = "WAVE" },
+    friend = { icon = "HUG" },
+    toast = { icon = "DRINK" },
+    battle = { icon = "ROAR" },
+    victory = { icon = "CHEER" },
+    thanks = { icon = "THANK" },
+    farewell = { icon = "BYE" },
+    npc = { icon = "BOW" },
 }
 FRP.GESTURE_ORDER = { "present", "greet", "friend", "toast", "battle", "victory", "thanks", "farewell", "npc" }
 
-FRP.SALUTATIONS = { fr = { "Bonjour", "Bonsoir" }, en = { "Good day", "Good evening" } }
-
--- Replies with a game emote, aimed at whoever made the emote (its own text is the game's, already natural).
--- Only tokens the client has: checked at login against EMOTEn_TOKEN (TOAST, for one, is missing on Forever).
-FRP.EMOTE_LABELS = {
-    WAVE = { fr = "Faire signe", en = "Wave" }, BOW = { fr = "S'incliner", en = "Bow" },
-    SALUTE = { fr = "Salut militaire", en = "Salute" },
-    SMILE = { fr = "Sourire", en = "Smile" }, BLUSH = { fr = "Rougir", en = "Blush" },
-    LAUGH = { fr = "Rire", en = "Laugh" }, GRIN = { fr = "Sourire en coin", en = "Grin" },
-    ROLLEYES = { fr = "Rouler des yeux", en = "Roll eyes" }, SHRUG = { fr = "Hausser les épaules", en = "Shrug" },
-    THANK = { fr = "Remercier", en = "Thank" }, YW = { fr = "Ce n'était rien", en = "You're welcome" },
-    COMFORT = { fr = "Consoler", en = "Comfort" }, PAT = { fr = "Tapoter l'épaule", en = "Pat" },
-    DANCE = { fr = "Danser", en = "Dance" }, GLARE = { fr = "Toiser", en = "Glare" },
-    CALM = { fr = "Rassurer", en = "Calm" }, NOD = { fr = "Acquiescer", en = "Nod" },
-    AGREE = { fr = "Approuver", en = "Agree" }, SIGH = { fr = "Soupirer", en = "Sigh" },
-    NO = { fr = "Refuser", en = "Refuse" }, CONFUSED = { fr = "Rester perplexe", en = "Look confused" },
-}
-
--- Received emotes, by kind: replies (game emotes) and the library gesture that suits (a line of the player's tone).
+-- Received emotes, by kind: replies (game emotes, aimed at whoever made the emote; only tokens the client has, checked at
+-- login) and the library gesture that suits (a line of the player's tone).
 -- The player can add gestures to any kind (options, Lines and Replies).
 FRP.RESPONSE_ORDER = { "greeting", "respect", "farewell", "kindness", "joke", "mockery", "praise", "thanks", "affection",
     "distress", "comfort", "dance", "hostility", "rudeness", "fear", "looks", "talk", "disagree", "requests", "silly", "drinks", "other" }
 FRP.RESPONSE_KINDS = {
-    greeting = { label = { fr = "Salutations", en = "Greetings" }, emotes = { "WAVE", "BOW" }, gesture = "greet" },
-    respect = { label = { fr = "Respect", en = "Respect" }, emotes = { "BOW", "SALUTE" }, gesture = "greet" },
-    farewell = { label = { fr = "Adieux", en = "Farewells" }, emotes = { "WAVE", "BOW" }, gesture = "farewell" }, -- no GOODLUCK on Forever
-    kindness = { label = { fr = "Sourires", en = "Smiles" }, emotes = { "SMILE", "BLUSH" } },
-    joke = { label = { fr = "Plaisanteries", en = "Jokes" }, emotes = { "LAUGH", "GRIN" } },
-    mockery = { label = { fr = "Moqueries", en = "Mockery" }, emotes = { "ROLLEYES", "SHRUG" } },
-    praise = { label = { fr = "Éloges", en = "Praise" }, emotes = { "THANK", "BOW" }, gesture = "thanks" },
-    thanks = { label = { fr = "Remerciements", en = "Thanks" }, emotes = { "YW", "BOW" } },
-    affection = { label = { fr = "Tendresse", en = "Affection" }, emotes = { "BLUSH", "SMILE" } },
-    distress = { label = { fr = "Détresse", en = "Distress" }, emotes = { "COMFORT", "PAT" } },
-    comfort = { label = { fr = "Réconfort", en = "Comfort" }, emotes = { "THANK", "NOD" }, gesture = "thanks" },
-    dance = { label = { fr = "Danse", en = "Dancing" }, emotes = { "DANCE", "LAUGH" } },
-    hostility = { label = { fr = "Hostilité", en = "Hostility" }, emotes = { "GLARE", "SHRUG" } },
-    rudeness = { label = { fr = "Grossièretés", en = "Rudeness" }, emotes = { "ROLLEYES", "GLARE" } },
-    fear = { label = { fr = "Peur, méfiance", en = "Fear, distrust" }, emotes = { "CALM", "SMILE" } },
-    looks = { label = { fr = "Regards", en = "Looks" }, emotes = { "SHRUG", "WAVE" } },
-    talk = { label = { fr = "Discussion", en = "Talk" }, emotes = { "NOD", "AGREE" } },
-    disagree = { label = { fr = "Désaccord", en = "Disagreement" }, emotes = { "SHRUG", "SIGH" } },
-    requests = { label = { fr = "Demandes", en = "Requests" }, emotes = { "NOD", "NO" } },
-    silly = { label = { fr = "Pitreries", en = "Antics" }, emotes = { "LAUGH", "CONFUSED" } },
-    drinks = { label = { fr = "Boissons", en = "Drinks" }, emotes = { "THANK", "SMILE" }, gesture = "toast" },
-    other = { label = { fr = "Autres", en = "Other" }, emotes = { "NOD", "SMILE" } },
+    greeting = { emotes = { "WAVE", "BOW" }, gesture = "greet" },
+    respect = { emotes = { "BOW", "SALUTE" }, gesture = "greet" },
+    farewell = { emotes = { "WAVE", "BOW" }, gesture = "farewell" }, -- no GOODLUCK on Forever
+    kindness = { emotes = { "SMILE", "BLUSH" } },
+    joke = { emotes = { "LAUGH", "GRIN" } },
+    mockery = { emotes = { "ROLLEYES", "SHRUG" } },
+    praise = { emotes = { "THANK", "BOW" }, gesture = "thanks" },
+    thanks = { emotes = { "YW", "BOW" } },
+    affection = { emotes = { "BLUSH", "SMILE" } },
+    distress = { emotes = { "COMFORT", "PAT" } },
+    comfort = { emotes = { "THANK", "NOD" }, gesture = "thanks" },
+    dance = { emotes = { "DANCE", "LAUGH" } },
+    hostility = { emotes = { "GLARE", "SHRUG" } },
+    rudeness = { emotes = { "ROLLEYES", "GLARE" } },
+    fear = { emotes = { "CALM", "SMILE" } },
+    looks = { emotes = { "SHRUG", "WAVE" } },
+    talk = { emotes = { "NOD", "AGREE" } },
+    disagree = { emotes = { "SHRUG", "SIGH" } },
+    requests = { emotes = { "NOD", "NO" } },
+    silly = { emotes = { "LAUGH", "CONFUSED" } },
+    drinks = { emotes = { "THANK", "SMILE" }, gesture = "toast" },
+    other = { emotes = { "NOD", "SMILE" } },
 }
 
 -- Every emote the client can aim at you (EmotesTextData, 239 tokens), sorted by kind.

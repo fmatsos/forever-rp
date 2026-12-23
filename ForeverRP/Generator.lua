@@ -1,10 +1,10 @@
 local _, FRP = ...
 
--- Line generator (docs/conception.md 3.5): puts the pieces of Pieces.lua, PiecesGestures.lua and Voices.lua together
+-- Line generator (docs/conception.md 3.5): puts the pieces of the language packs (pieces, voices) together
 -- for one situation, which is a set of flags: what one knows of oneself, of the target, of the place and of the hour.
 -- The player's own gestures keep their own lines.
 
-local GREETINGS = { greet = true, present = true, npc = true } -- the tone's own lists; the other gestures: PiecesGestures.lua
+local GREETINGS = { greet = true, present = true, npc = true } -- the tone's own lists; the others have theirs, in tone.gestures
 
 -- Every flag a piece may ask for (checked by the tests).
 FRP.SITUATION_FLAGS = [[
@@ -226,9 +226,9 @@ local NO_VOICE = { speech = {}, manners = {} }
 local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 
 -- A deed of one's own legend, slipped into a greeting, a reunion or a toast: one of those the legend may tell (neither
--- hidden nor too great for the character), in a turn of phrase of the tone (Memories.lua).
+-- hidden nor too great for the character), in a turn of phrase of the tone (FRP.ALLUSIONS).
 local ALLUSION_SHARE = { none = 0, few = 0.1, many = 0.3 } -- setting "allusions"
-local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toast" } -- gesture -> list of Memories.lua
+local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toast" } -- gesture -> list of FRP.ALLUSIONS
 local allusions = {} -- text -> piece: the same table each time, so that draw() leaves out those already said
 local function recall(gesture, tone) -- the turns of phrase for one deed
     local source = FRP.ALLUSIONS and FRP.ALLUSIONS[FRP.lang]

@@ -1,0 +1,44 @@
+// No text in the code: what a player reads is in the language packs (ForeverRP/Languages/<locale>/). Fails on a string that
+// looks like one in any other file, and on a pack that misses a file or is not loaded. Run by run.mjs; alone: node check_texts.mjs
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { here } from "./addon.mjs";
+
+const addon = here + "../ForeverRP/";
+const FILES = ["Interface.lua", "Legend.lua", "Pieces.lua", "EmoteTexts.lua"];
+const SHARED = { esMX: ["EmoteTexts.lua"] }; // the rest comes from esES
+// Not read by the player: the technical log, and the names of the game's own things.
+const TECHNICAL = /FRP\.log(Error)?\(/;
+
+// The strings of a line, without its comment.
+function strings(line) {
+  const out = [];
+  for (const [token, text] of line.matchAll(/"((?:[^"\\]|\\.)*)"|--.*$/g)) if (!token.startsWith("--")) out.push(text);
+  return out;
+}
+
+export function checkTexts() {
+  const problems = [];
+  for (const file of readdirSync(addon).filter((f) => f.endsWith(".lua"))) {
+    readFileSync(addon + file, "utf8").split("\n").forEach((line, i) => {
+      if (TECHNICAL.test(line)) return;
+      for (const text of strings(line)) {
+        const foreign = /[^\x00-\x7F]/.test(text) && /\p{L}/u.test(text.replace(/[\x00-\x7F]/g, ""));
+        const sentence = /[a-z]{2,}[,.!?]? [a-z]{2,}/.test(text);
+        const label = /(SetText|AddLine|print)\("[^"]*[A-Za-z]{2}/.test(line) && !/^\|cff/.test(text) && /[A-Za-z]{2}/.test(text);
+        if (foreign || sentence || label) problems.push(`${file}:${i + 1}: text in the code: "${text}"`);
+      }
+    });
+  }
+  const toc = readFileSync(addon + "ForeverRP.toc", "utf8");
+  for (const locale of readdirSync(addon + "Languages")) {
+    for (const file of SHARED[locale] || FILES) if (!existsSync(`${addon}Languages/${locale}/${file}`)) problems.push(`${locale}: no ${file}`);
+    for (const file of readdirSync(addon + "Languages/" + locale)) if (!toc.includes(`Languages\\${locale}\\${file}`)) problems.push(`${locale}/${file} is not in the .toc`);
+  }
+  return problems;
+}
+
+if (process.argv[1]?.endsWith("check_texts.mjs")) {
+  const problems = checkTexts();
+  console.log(problems.join("\n") || "no text in the code");
+  process.exit(problems.length ? 1 : 0);
+}

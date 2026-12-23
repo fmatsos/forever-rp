@@ -2,14 +2,14 @@ local _, FRP = ...
 
 -- What the character says of their own story, French: the drafts of the journal (Drafts.lua) and the allusions slipped
 -- into the gestures (Generator.lua). First person. {lieu} is a place as the game writes it, article or not ("Les
--- Tarides", "Tanaris"): it stands alone, between two full stops. {Affaire} / {affaire} is a deed (fact.matter in
--- Deeds.lua), a noun phrase of any gender: nothing agrees with it, and nothing says
+-- Tarides", "Tanaris"): it stands alone, between two full stops. {Affaire} / {affaire} is a deed (matter in
+-- Legend.lua), a noun phrase of any gender: nothing agrees with it, and nothing says
 -- whether it was won, lost, happy or sad. A draft only says what the addon knows: no cause of death, no fight, no way back,
 -- no first time, nobody's reaction.
 
 ---------------------------------------------------------------- Drafts, by event and tone
 
-FRP.DRAFTS = { fr = {
+local drafts = {
 death = {
     rustre = { "{lieu}. J'y suis mort[|e]. Ça fait mal, et après ça fait plus rien.", "Mort[|e]. {lieu}. On m'a renvoyé[|e], faut croire que j'étais de trop là-haut aussi.", "{lieu}. Ça s'est mal fini pour moi. Je m'en souviendrai.",
         "Bon. Je suis mort[|e], et me revoilà. {lieu}. On va pas en faire un fromage.", "{lieu}. La mort m'a eu[|e] cette fois. Elle m'a pas gardé[|e].", "{lieu}. Mort[|e], pas longtemps. Juste assez pour que ça m'agace." },
@@ -136,12 +136,12 @@ trade = { -- by skill line
     [202] = { "Je bricole, et parfois cela marche du premier coup." }, [165] = { "Mes mains sentent le cuir, et je m'y suis fait[|e]." }, [197] = { "Je couds mieux que je ne parle." },
     [185] = { "Je sais faire un repas de presque rien." }, [129] = { "J'ai appris à panser les plaies, à force d'en voir." }, [356] = { "Quand tout va mal, je vais pêcher." },
 },
-} }
+}
 
 ---------------------------------------------------------------- Allusions: a deed slipped into what one says
 
 -- By tone, for the greetings and reunions, then for the toasts.
-FRP.ALLUSIONS = { fr = {
+local allusions = {
 greet = {
     rustre = { "{Affaire}, tu connais ? Moi, un peu trop bien.", "Faudra que je te raconte un truc : {affaire}.", "J'ai pas oublié, moi : {affaire}.", "Tu tombes bien, je pensais à un truc. {Affaire}.", "{Affaire} ? Me demande pas. Ou alors, paie à boire.", "Y a des histoires qui collent aux bottes. {Affaire}, par exemple." },
     noble = { "Vous ai-je déjà parlé de cela ? {Affaire}.", "Je pense souvent à cela : {affaire}.", "Pardonnez-moi, un souvenir me revient : {affaire}.", "Certains jours pèsent plus que d'autres. Le mien tient en peu de mots : {affaire}.", "On me demande souvent de raconter cela : {affaire}.", "Un jour, si vous avez le temps, je vous conterai une histoire : {affaire}." },
@@ -154,4 +154,6 @@ toast = {
     mysterious = { "{Affaire}. Buvons, et n'en parlons plus.", "Je bois à ce qu'on ne raconte pas. {Affaire}, entre autres.", "Une gorgée pour l'oubli. {Affaire}. Non, rien d'oublié. Une autre.", "Ce verre a une histoire. {Affaire}. Vous n'aurez que le verre." },
     jovial = { "À mes vieilles histoires ! {Affaire}, tiens, pour commencer !", "Je lève mon verre à un sacré souvenir : {affaire} !", "Remplissez, c'est une longue histoire : {affaire} !", "{Affaire} ! Si cela ne mérite pas un verre, je ne m'y connais pas !" },
 },
-} }
+}
+
+FRP.addLanguage("fr", { drafts = drafts, allusions = allusions })

@@ -19,11 +19,11 @@ export function loadAddon(locale) {
   run(`LOCALE = "${locale}"`, "locale");
   runFile("widget_methods.lua");
   runFile("stub.lua");
-  // The files this locale loads: "Pieces.lua [AllowLoadTextLocale frFR]".
+  // The files this locale loads: "Languages\\frFR\\Pieces.lua [AllowLoadTextLocale frFR]".
   for (const line of readFileSync(addon + "ForeverRP.toc", "utf8").split("\n")) {
     const [, path, locales] = line.trim().match(/^(\S+\.lua)(?: \[AllowLoadTextLocale (.*)\])?$/) || [];
     if (!path || (locales && !locales.split(/[, ]+/).includes(locale))) continue;
-    const file = path.replace("\\", "/");
+    const file = path.replaceAll("\\", "/");
     // The game passes (addon name, namespace) as the file's varargs: emulate it.
     run(`return (function(...) ${readFileSync(addon + file, "utf8")}\nend)("ForeverRP", FRP_NS)`, file);
   }

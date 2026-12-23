@@ -3,6 +3,7 @@
 import { readdirSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { here, loadAddon } from "./addon.mjs";
+import { checkTexts } from "./check_texts.mjs";
 
 const locale = process.argv[2] || "frFR";
 if (locale === "all") {
@@ -12,6 +13,12 @@ if (locale === "all") {
 }
 
 let failed = 0;
+if (locale === "frFR" && !process.argv[3]) {
+  for (const problem of checkTexts()) {
+    failed++;
+    console.log("FAIL", problem);
+  }
+}
 for (const test of readdirSync(here).filter((f) => /^test_.*\.lua$/.test(f) && (locale === "frFR" || f === "test_language.lua") && (!process.argv[3] || f === process.argv[3])).sort()) {
   try {
     loadAddon(locale).runFile(test);

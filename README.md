@@ -169,7 +169,8 @@ native speakers are welcome: see [how a language is written](dev/LANGUAGES.md).
 
 ## Development
 
-`ForeverRP/` is the addon, `dev/` its tests, which run outside the game against a fake client (Node.js):
+`ForeverRP/` is the addon, `ForeverRP/Languages/` its texts (one folder per language, nothing readable in the code itself),
+`dev/` its tests, which run outside the game against a fake client (Node.js):
 
 ```sh
 cd dev && npm install
@@ -187,5 +188,5 @@ Licensed under the [EUPL 1.2](LICENSE), the European Union Public Licence, which
 [equally valid in 23 languages](https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12). You may use,
 change and share the addon; a changed version that you distribute stays under the EUPL, or a licence it lists as compatible.
 
-The emote texts in `ForeverRP/EmoteTexts_*.lua` come from the game's data and belong to Blizzard Entertainment. This
+The emote texts in `ForeverRP/Languages/*/EmoteTexts.lua` come from the game's data and belong to Blizzard Entertainment. This
 project is not affiliated with Blizzard Entertainment.
