@@ -146,6 +146,33 @@ local vars = { cible = "Aldric", salutation = "Bonsoir", moi = "Borin" }
 local french = LANG == "fr"
 local NEVER_TOGETHER = { { "nuit", "soir" }, { "nuit", "jour" }, { "nuit", "matin" }, { "soir", "jour" }, { "soir", "matin" }, { "jour", "matin" },
     { "chaud", "froid" }, { "chaud", "nuit" }, { "chaud", "auberge" }, { "froid", "auberge" }, { "dehors", "auberge" }, { "ville", "auberge" }, { "petit", "grand" }, { "homme", "femme" }, { "capuche", "casque" }, { "epee", "masse" }, { "pluie", "neige" }, { "pluie", "auberge" }, { "neige", "auberge" }, { "neige", "chaud" } }
+-- Something for every moment and every piece of gear, in each tone for the weather, the fight and the return.
+do
+    local count = {}
+    for tone, source in pairs(FRP.PIECES[LANG]) do
+        local seen = {} -- a piece may be in several lists
+        local function look(lists)
+            for _, kind in ipairs({ "acts", "manners", "speech" }) do
+                for _, piece in ipairs(lists[kind]) do
+                    if not seen[piece] then
+                        seen[piece] = true
+                        local needs = piece.needs or piece[2] or ""
+                        for flag in (type(needs) == "table" and table.concat(needs, " ") or needs):gmatch("%a+") do
+                            count[flag] = (count[flag] or 0) + 1
+                            count[tone .. flag] = (count[tone .. flag] or 0) + 1
+                        end
+                    end
+                end
+            end
+        end
+        look(source)
+        for _, lists in pairs(source.gestures) do look(lists) end
+    end
+    for _, flag in ipairs({ "pluie", "neige", "sable", "aprescombat", "revenant" }) do
+        for _, tone in ipairs(FRP.TONES) do assert((count[tone .. flag] or 0) >= 4, tone .. " " .. flag .. ": " .. (count[tone .. flag] or 0)) end
+    end
+    for _, flag in ipairs({ "cape", "casque", "epee", "hache", "masse", "dague", "baton", "bouclier" }) do assert((count[flag] or 0) >= 2, flag .. ": " .. (count[flag] or 0)) end
+end
 local sources = {}
 for tone, source in pairs(FRP.PIECES[LANG]) do
     sources[tone] = source

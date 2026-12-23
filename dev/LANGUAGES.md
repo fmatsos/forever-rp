@@ -9,7 +9,8 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `Interface.lua` | `ui`, `tones`, `gestures`, `emotes`, `kinds`, `salutations`, `grammar`, `roles`, `moves` |
 | `Legend.lua` | `catalog` (first edition), `character`, `characterFrame`, `enemy`, `unknownFace` |
 | `Deeds.lua` | `catalog`: the deeds of the second and third editions, each with its `matter`, the name the character gives it |
-| `Pieces.lua` | `pieces`, `voices`, `accents` (French has more files: gestures, situations and voices apart) |
+| `Pieces.lua` | `pieces`, `voices`, `accents` (French has its gestures and its voices in files apart) |
+| `PiecesSituation.lua` | pieces added to these for the weather, the gear worn, a fight just over, a return from the dead |
 | `Journal.lua` | `drafts`, by event and tone, and `allusions` |
 | `Places.lua` | `places`: drafts that belong to a region or a capital, by map id |
 | `EmoteTexts.lua` | the client's own emote texts, written by `gen_emote_texts.py`; never by hand |

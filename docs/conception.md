@@ -414,14 +414,14 @@ Décidé le 22/12/2026. L'addon s'adresse à des inconnus et doit intéresser un
 
 **Publication** : après quelques soirées de jeu en français sans erreur au journal, sur GitHub et CurseForge, à la main. Les langues non relues par des natifs sont signalées.
 
-### Lot 1, gestes situés (français)
+### Lot 1, gestes situés
 
 `Languages/frFR/PiecesSituation.lua` ajoute aux gestes des actes, des manières et des paroles liés au moment ; `Generator.lua` fournit les drapeaux :
 - **temps**, dehors seulement : `pluie`, `neige`, `sable` ;
 - **moment** : `aprescombat` (une minute), `revenant` (dix minutes après le retour à la vie) ;
 - **équipement porté** : `cape`, `capuche` (coiffe de tissu ou de cuir), `casque` (mailles ou plaques), `coiffe`, `gants`, `ceinture`, `bottes`, `metal` (torse), `arme`, `epee`, `hache`, `masse`, `dague`, `baton`, `bouclier`.
 
-Un acte ou une manière qui cite une pièce d'équipement exige son drapeau, et un test le vérifie en français. Les autres langues gardent leurs morceaux sans cette condition jusqu'à leur tour.
+Un acte ou une manière qui cite une pièce d'équipement exige son drapeau, et un test le vérifie en français. Depuis le 23/12/2026, les dix langues ont leurs morceaux situés, et un test exige que chaque moment et chaque équipement soit servi.
 
 Relu par deux agents indépendants : 12 lignes fausses sur 288, puis 6 sur 288 après corrections ; les dernières remarques ont été appliquées. Pas encore essayé en jeu.
 
@@ -442,7 +442,7 @@ Relu par deux agents indépendants : 12 lignes fausses sur 288, puis 6 sur 288 a
 À la demande de l'utilisateur, sans attendre la validation complète du français : le plus de variété possible, tirée de tout le contenu du jeu.
 
 - **258 histoires de plus** (`edition = 3`), réparties par région et par camp, plus les classes et les métiers. Chacune vient du texte de sa quête, présente dans `QuestV2` ; ni quête répétable, ni simple course. L'édition 3 évite qu'un acte ancien, inconnu de l'édition 2, soit pris pour un acte du jour.
-- **Toutes les langues** racontent les trois éditions, ont leurs brouillons et leurs allusions. Un test refuse une langue incomplète (`FRP.untold`). Seuls les gestes situés restent en français.
+- **Toutes les langues** racontent les trois éditions, ont leurs brouillons et leurs allusions. Un test refuse une langue incomplète (`FRP.untold`). Les gestes situés aussi (`PiecesSituation.lua`).
 - **Noms** : tables du client (`AreaTable`, `Faction`, `Achievement` pour les maîtres de donjon), puis textes des quêtes (AzerothCore), puis Wowhead pour le portugais, le coréen et une partie du chinois traditionnel. En allemand, le client de Forever mêle noms traduits et noms anglais : certains noms de personnages peuvent différer de ceux du jeu.
 - **Limite** : les quêtes propres à Forever n'ont pas de texte dans ces sources ; seuls les noms et les lieux connus sont cités.
 

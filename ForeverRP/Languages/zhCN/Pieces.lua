@@ -127,12 +127,12 @@ speech = {
 battle = {
 acts = {
     { "在{cible}身旁把指节捏得咔咔响", nil, nil, "main hush" }, { "拿胳膊肘捅了捅{cible}", nil, "monte trophaut", "corps contact", weak = true },
-    { "抄起家伙挡在{cible}前头", nil, "monte", "main corps" },
+    { "抄起家伙挡在{cible}前头", "arme", "monte", "main corps" },
     { "打手势让{cible}跟在后面", nil, "aguerri", "main solo" }, { "朝敌人那边努努嘴提醒{cible}", nil, nil, "tete mine" },
     { "咬紧牙朝{cible}一点头", nil, nil, "mine yeux" }, { "跟{cible}对了对拳头", nil, "monte trophaut", "main contact" },
 },
 manners = {
-    { "紧了紧腰带，", nil, nil, "main solo" }, { "活动着肩膀", nil, nil, "corps solo" }, { "斗志昂扬地笑着", nil, nil, "mine solo" },
+    { "紧了紧腰带，", "ceinture", nil, "main solo" }, { "活动着肩膀", nil, nil, "corps solo" }, { "斗志昂扬地笑着", nil, nil, "mine solo" },
     { "两眼死盯着敌人，", nil, nil, "yeux solo" },
 },
 speech = {
@@ -150,7 +150,7 @@ victory = {
 acts = {
     { "在{cible}背上咚咚捶了两下", nil, "monte trophaut", "main contact" }, 
     { "冲{cible}竖起大拇指", nil, nil, "main" }, { "喘着粗气冲{cible}直乐", nil, "moimort", "mine voix solo deuil", weak = true },
-    { "收起家伙朝{cible}一点头", nil, nil, "main tete" }, { "跟{cible}啪地击了一掌", nil, "monte trophaut", "main contact solo" },
+    { "收起家伙朝{cible}一点头", "arme", nil, "main tete" }, { "跟{cible}啪地击了一掌", nil, "monte trophaut", "main contact solo" },
     { "一屁股坐下冲{cible}招手", nil, "monte", "corps main solo" }, { "把水袋抛给{cible}", nil, nil, "main chope water" },
 },
 manners = {
@@ -195,7 +195,7 @@ acts = {
 },
 manners = {
     { "头也不回地", nil, nil, "yeux solo", after = "depart" }, { "装作没啥舍不得的样子，", "connu", nil, "mine solo" }, { "吹着口哨", nil, "moimort", "voix solo", mute = true },
-    { "跺掉靴子上的泥，", "dehors", "monte moitauren moitroll", "corps solo" },
+    { "跺掉靴子上的泥，", "dehors bottes", "monte moitauren moitroll", "corps solo" },
 },
 speech = {
     { "就这样，撤了。" },
@@ -227,7 +227,7 @@ acts = {
     { "向{cible}伸出右手", nil, "monte trophaut pnj", "main contact", weak = true },
     { "为{cible}拉开一把椅子", "auberge", "monte pnj", "main", weak = true, w = 2 },
     { "在{cible}的柜台前停步", "comptoir", "monte", "corps hush", weak = true, w = 2 },
-    { "脱下手套向{cible}致意", nil, "monte", "main" },
+    { "脱下手套向{cible}致意", "gants", "monte", "main" },
     { "向{cible}深深一揖", "aguerri", "monte", "corps main" },
 },
 manners = {
@@ -310,13 +310,13 @@ speech = {
 } },
 battle = {
 acts = {
-    { "举起兵器向{cible}致意", nil, nil, "main" }, { "与{cible}并肩而立", nil, "monte", "corps solo" }, { "向{cible}沉着地颔首", nil, nil, "tete solo" },
+    { "举起兵器向{cible}致意", "arme", nil, "main" }, { "与{cible}并肩而立", nil, "monte", "corps solo" }, { "向{cible}沉着地颔首", nil, nil, "tete solo" },
     { "紧握{cible}的手", nil, "monte trophaut", "main contact" }, { "抚胸向{cible}郑重行礼", nil, nil, "main", weak = true },
     { "上前一步护在{cible}身侧", nil, "monte", "corps" }, { "低声为{cible}祈福", nil, nil, "voix hush deuil", mute = true },
     { "与{cible}对视片刻", nil, nil, "yeux", weak = true },
 },
 manners = {
-    { "神情凛然地", nil, nil, "mine solo" }, { "深吸一口气，", nil, "moimort", "voix solo" }, { "按住兵器，", nil, nil, "main solo" }, { "目视前方，", nil, nil, "yeux solo" },
+    { "神情凛然地", nil, nil, "mine solo" }, { "深吸一口气，", nil, "moimort", "voix solo" }, { "按住兵器，", "arme", nil, "main solo" }, { "目视前方，", nil, nil, "yeux solo" },
 },
 speech = {
     { "愿与您共进退。" }, { "请多加小心。" }, { "为了荣誉！", nil, nil, "hush" }, { "我必护您周全。" }, { "愿胜利属于我们。" },
@@ -329,7 +329,7 @@ speech = {
 } },
 victory = {
 acts = {
-    { "收起兵器向{cible}行礼", nil, nil, "main" }, { "抚胸向{cible}致敬", nil, nil, "main corps" }, { "向{cible}颔首", nil, nil, "tete deuil" },
+    { "收起兵器向{cible}行礼", "arme", nil, "main" }, { "抚胸向{cible}致敬", nil, nil, "main corps" }, { "向{cible}颔首", nil, nil, "tete deuil" },
     { "上前与{cible}握手相庆", nil, "monte trophaut", "main contact deuil" }, { "气息未平便向{cible}欠身", nil, "monte moimort", "corps voix solo", weak = true },
     { "以赞许的目光看向{cible}", nil, nil, "yeux solo" }, { "将水囊递给{cible}", nil, nil, "main chope water" }, { "为{cible}掸去肩上尘土", nil, "monte trophaut pnj", "main contact", weak = true },
 },
@@ -409,9 +409,9 @@ acts = {
 },
 manners = {
     { "不动声色地", nil, nil, "mine solo" }, { "似笑非笑地", nil, nil, "mine solo" }, { "眼帘半垂，", nil, nil, "yeux solo" },
-    { "先环顾了一圈，", nil, nil, "yeux tete solo" }, { "拢了拢斗篷，", nil, nil, "main solo" }, { "悄无声息地", nil, "monte", "corps solo hush" },
+    { "先环顾了一圈，", nil, nil, "yeux tete solo" }, { "拢了拢斗篷，", "cape", nil, "main solo" }, { "悄无声息地", nil, "monte", "corps solo hush" },
     { "仿佛早有预料似的，", "connu", nil, "mine solo" }, { "呵出一缕白雾，", "froid", "moimort", "froid voix solo", w = 2 },
-    { "压低帽檐避开烈日，", "chaud", nil, "main chaud tete solo", w = 2 }, { "借着夜色", "nuit dehors", nil, "corps solo", w = 2 },
+    { "压低帽檐避开烈日，", "chaud coiffe", nil, "main chaud tete solo", w = 2 }, { "借着夜色", "nuit dehors", nil, "corps solo", w = 2 },
     { "压低声音道", nil, nil, "voix hush", voiced = true, quiet = true },
     { "沉默良久，才开口道", nil, nil, "voix", voiced = true, quiet = true },
 },
@@ -489,7 +489,7 @@ acts = {
     { "朝{cible}比了个噤声的手势", nil, nil, "main hush" }, { "在{cible}身侧稳稳站定", nil, "monte", "corps" },
     { "朝{cible}缓缓点头", nil, nil, "tete" }, { "在{cible}臂上画了个记号", nil, "monte trophaut", "main contact" },
     { "以眼神向{cible}指明方向", nil, nil, "yeux solo hush", mute = true }, { "用古语低声为{cible}祈愿", nil, nil, "voix hush", mute = true },
-    { "握紧兵器朝{cible}一点头", nil, nil, "main yeux", weak = true }, 
+    { "握紧兵器朝{cible}一点头", "arme", nil, "main yeux", weak = true }, 
 },
 manners = {
     { "神色难辨地", nil, nil, "mine solo" }, { "侧耳倾听片刻，", nil, nil, "tete solo" }, { "屏住气息，", nil, "moimort", "voix solo" }, { "盯着暗处，", nil, nil, "yeux solo" },
@@ -505,13 +505,13 @@ speech = {
 } },
 victory = {
 acts = {
-    { "朝{cible}微微颔首", nil, nil, "tete" }, { "收起兵器后望向{cible}", nil, nil, "main yeux solo", weak = true },
+    { "朝{cible}微微颔首", nil, nil, "tete" }, { "收起兵器后望向{cible}", "arme", nil, "main yeux solo", weak = true },
     { "抬指朝{cible}虚虚一点", nil, nil, "main" }, { "扶了{cible}一把", nil, "monte trophaut", "main contact", weak = true },
     { "向{cible}投去赞许的一瞥", nil, nil, "yeux" }, { "把一小瓶清水递给{cible}", nil, nil, "main chope water" },
     { "朝{cible}行了个古怪的礼", nil, nil, "main corps" },
 },
 manners = {
-    { "气息丝毫不乱地", nil, "moimort", "voix solo" }, { "若无其事地", nil, nil, "mine solo" }, { "环顾了一圈，", nil, nil, "yeux tete solo" }, { "擦净兵器，", nil, nil, "main solo" },
+    { "气息丝毫不乱地", nil, "moimort", "voix solo" }, { "若无其事地", nil, nil, "mine solo" }, { "环顾了一圈，", nil, nil, "yeux tete solo" }, { "擦净兵器，", "arme", nil, "main solo" },
 },
 speech = {
     { "结束了。暂时而已。" }, { "不出所料。" }, { "你比看上去厉害。" }, { "刚才那一下，不是运气吧？" }, { "死神今天空手而归。" },
@@ -543,12 +543,13 @@ speech = {
 farewell = {
 acts = {
     { "朝{cible}点过头便拐进小巷", "ville", "monte", "tete depart solo", mute = true }, { "向{cible}一抬手便转身走远", nil, "monte", "main depart solo", mute = true },
-    { "拉低兜帽向{cible}告辞", nil, nil, "main tete hush", weak = true }, { "向{cible}颔首作别", nil, nil, "tete" },
+    { "朝{cible}抬了抬两指作别", nil, nil, "main", weak = true },
+    { "拉低兜帽向{cible}告辞", "capuche", nil, "main tete hush", weak = true }, { "向{cible}颔首作别", nil, nil, "tete" },
     { "在{cible}肩上轻轻一触", nil, "monte trophaut pnj", "main contact hush" }, { "临行前深深望了{cible}一眼", nil, nil, "yeux solo", weak = true },
     { "朝{cible}欠了欠身便隐入阴影", "nuit", "monte", "corps depart solo hush", mute = true, w = 2 }, 
 },
 manners = {
-    { "一如来时般安静，", nil, nil, "corps solo" }, { "若有所思地", nil, nil, "mine solo" }, { "拢紧斗篷，", nil, nil, "main solo" }, { "意味深长地", nil, nil, "mine solo" },
+    { "一如来时般安静，", nil, nil, "corps solo" }, { "若有所思地", nil, nil, "mine solo" }, { "拢紧斗篷，", "cape", nil, "main solo" }, { "意味深长地", nil, nil, "mine solo" },
 },
 speech = {
     { "再会。不会太久。" }, { "就当没见过我。" }, { "下次见面，或许换个名字。" }, { "保重。有人在看。", nil, "pnj" },

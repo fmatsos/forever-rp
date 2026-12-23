@@ -72,7 +72,7 @@ flowchart LR
 - **Your character.** Four tones (noble, rough, mysterious, jovial) have their own pieces, and each people has its own way of
   speaking. When your character speaks, about one time in two the words are those of their people.
 - **The moment.** A piece is only drawn if it is true: the time of day, the inn, the cold, your mount, your crafts, the class
-  or the people of the person in front of you, the trade of an NPC, whether you have met before. In French, also the rain or
+  or the people of the person in front of you, the trade of an NPC, whether you have met before. Also the rain or
   the snow, the gear you wear, a fight just over or a return from the dead.
 - **What fits the moment comes up more often.** Many of the pieces tied to a situation weigh more in the draw than those that
   suit any occasion.
@@ -204,7 +204,7 @@ Played by one person so far, in French.
 - [x] French read in game
 - [ ] Movements tried in game
 - [x] Full legend, allusions and journal drafts in every language
-- [ ] Lines that suit the weather, the gear and the moment in the other languages (French for now)
+- [x] Lines that suit the weather, the gear and the moment in every language
 - [ ] Legends shown to other players: yours stays on your side for now
 
 The other languages were written and proofread by AI models, against the client's own names and NPC texts. Corrections by

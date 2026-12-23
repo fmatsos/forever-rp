@@ -23,7 +23,7 @@ P.rustre.acts = {
     { "steps aside for {cible} with a nod", nil, "monte pnj present auberge", "corps" },
     { "grumbles a gruff hello to {cible}", nil, "present soir nuit", "voix mine", mute = true },
     { "raises [his|her] tankard to {cible}", "auberge", "pnj", "main chope", w = 2 },
-    { "hooks a stool out for {cible} with one boot", "auberge", "pnj monte moitauren", "corps chope", w = 2 },
+    { "hooks a stool out for {cible} with one boot", "auberge bottes", "pnj monte moitauren", "corps chope", w = 2 },
     { "leans on the bar beside {cible}", "auberge", "monte", "corps", weak = true, w = 2 },
     { "digs a friendly elbow into {cible}'s side", "ami", "monte trophaut", "corps contact", w = 2 },
     { "reins in beside {cible}", "monte", nil, "corps main", weak = true, w = 3 },
@@ -170,12 +170,12 @@ speech = {
 battle = {
 acts = {
     { "cracks [his|her] knuckles beside {cible}", nil, nil, "main yeux" }, { "nudges {cible} with an elbow", nil, "monte trophaut", "corps contact", weak = true },
-    { "spits in [his|her] palms and beckons {cible} to follow", nil, nil, "main" }, { "grips [his|her] weapon and steps between {cible} and the foe", nil, "monte", "main corps" },
+    { "spits in [his|her] palms and beckons {cible} to follow", nil, nil, "main" }, { "grips [his|her] weapon and steps between {cible} and the foe", "arme", "monte", "main corps" },
     { "signals {cible} to stay back", nil, "aguerri", "main" }, { "points out the trouble ahead to {cible} with a jerk of the chin", nil, nil, "tete" },
     { "grits [his|her] teeth and glances at {cible}", nil, nil, "mine yeux" }, { "bumps fists with {cible}", nil, "monte trophaut", "main contact" },
 },
 manners = {
-    { "hitching up [his|her] belt", nil, nil, "main" }, { "rolling [his|her] shoulders", nil, nil, "corps" }, { "grinning nastily", nil, nil, "mine" },
+    { "hitching up [his|her] belt", "ceinture", nil, "main" }, { "rolling [his|her] shoulders", nil, nil, "corps" }, { "grinning nastily", nil, nil, "mine" },
     { "without taking [his|her] eyes off the foe", nil, nil, "yeux" }, { "breathing hard through [his|her] nose", nil, "moimort", "voix", mute = true },
 },
 speech = {
@@ -191,9 +191,9 @@ speech = {
 } },
 victory = {
 acts = {
-    { "gives {cible} a friendly shove", nil, "monte trophaut", "corps contact" }, { "wipes [his|her] brow and looks over at {cible}", nil, "moimort", "main yeux", weak = true },
+    { "gives {cible} a friendly shove", nil, "monte trophaut", "corps contact" }, { "wipes [his|her] brow and looks over at {cible}", nil, "moimort neige pluie", "main yeux", weak = true },
     { "catches [his|her] breath beside {cible}", nil, "moimort", "corps", weak = true }, { "pumps a fist in triumph beside {cible}", nil, nil, "main" },
-    { "counts [his|her] bruises in front of {cible}", nil, "moimort", "mine", weak = true }, { "stows [his|her] weapon and nods to {cible}", nil, nil, "main tete" },
+    { "counts [his|her] bruises in front of {cible}", nil, "moimort", "mine", weak = true }, { "stows [his|her] weapon and nods to {cible}", "arme", nil, "main tete" },
     { "slaps palms with {cible}", nil, "monte trophaut moielfe", "main contact" }, { "gives {cible} a tired grin", nil, nil, "mine" },
 },
 manners = {
@@ -239,7 +239,7 @@ acts = {
     { "wheels [his|her] mount about with a wave to {cible}", "monte", nil, "corps main", w = 3 },
 },
 manners = {
-    { "tugging [his|her] belt straight", nil, nil, "main" }, { "without any fuss", nil, nil, "mine" }, { "yawning", "soir", "moimort", "voix", mute = true }, { "without looking back", nil, nil, "yeux", mute = true, after = "depart" },
+    { "tugging [his|her] belt straight", "ceinture", nil, "main" }, { "without any fuss", nil, nil, "mine" }, { "yawning", "soir", "moimort", "voix", mute = true }, { "without looking back", nil, nil, "yeux", mute = true, after = "depart" },
 },
 speech = {
     { "Right, be seeing you!" }, { "Can't stand here all day. So long." }, { "Look after yourself." }, { "Try and stay alive.", nil, "pnj mort" }, { "We'll cross paths again." }, { "Don't go dying of something stupid.", nil, "pnj mort" },
@@ -389,13 +389,13 @@ P.noble.acts = {
     { "steps forward to meet {cible}", nil, "monte comptoir", "corps", weak = true },
     { "salutes {cible} respectfully", nil, nil, "mine main" },
     { "makes way for {cible}", nil, "monte present pnj auberge ami", "corps" },
-    { "lowers the point of [his|her] weapon before {cible}", nil, "present pnj auberge ville", "main" },
+    { "lowers the point of [his|her] weapon before {cible}", "arme", "present pnj auberge ville", "main" },
     { "clasps {cible}'s forearm", "connu", "monte", "main contact" },
     { "rests a hand on {cible}'s shoulder", "ami", "monte trophaut", "main contact", w = 2 },
     { "rises from the table as {cible} draws near", "auberge", "pnj monte", "corps chope", w = 2 },
     { "invites {cible} to sit with a gesture", "auberge", "pnj monte", "main chope", w = 2 },
     { "salutes {cible} from the saddle", "monte", nil, "corps main", w = 3 },
-    { "draws off a glove and offers [his|her] hand to {cible}", "present", "monte", "main contact" },
+    { "draws off a glove and offers [his|her] hand to {cible}", "present gants", "monte", "main contact" },
     { "presents [himself|herself] before {cible}", "present", "monte", "corps", weak = true },
     { "returns {cible}'s salute in proper form", "garde", nil, "main", w = 3 },
     { "waits for {cible} to look up from the work at hand", "comptoir", "monte", "yeux", w = 2 },
@@ -404,7 +404,7 @@ P.noble.manners = {
     { "without haste", nil, nil, "mine", after = "corps" }, { "with a solemn air", nil, "ami", "mine" }, { "with some reserve", "inconnu", nil, "mine" },
     { "holding {his|her} gaze", nil, "pnj", "yeux" }, { "standing tall", nil, "monte", "corps" },
     { "with a quiet smile", "connu", nil, "mine" }, { "making no secret of [his|her] pleasure", "ami", nil, "mine", w = 2 },
-    { "drawing [his|her] cloak closer against the cold", "froid", "moimort", "main froid", w = 2 }, { "dabbing discreetly at [his|her] brow", "chaud", "moimort", "chaud main", w = 2 },
+    { "drawing [his|her] cloak closer against the cold", "froid cape", "moimort", "main froid", w = 2 }, { "dabbing discreetly at [his|her] brow", "chaud", "moimort", "chaud main", w = 2 },
     { "hiding [his|her] weariness", "soir", "moimort", "mine" }, { "and speaks low so as to wake no one", "nuit auberge", nil, "voix", w = 2, voiced = true, quiet = true },
     { "setting down [his|her] cup", "auberge", nil, "main chope", w = 2 }, { "brushing a smear of soot from [his|her] sleeve", "forge", nil, "main metier", w = 2 },
     { "and says in a measured voice", nil, nil, "voix", voiced = true }, { "and asks courteously", nil, nil, "voix", voiced = true, asks = true },
@@ -493,9 +493,9 @@ speech = {
 } },
 battle = {
 acts = {
-    { "draws [his|her] weapon and salutes {cible}", nil, "monte", "main" }, { "takes [his|her] place at {cible}'s side", nil, nil, "corps", weak = true },
+    { "draws [his|her] weapon and salutes {cible}", "arme", "monte", "main" }, { "takes [his|her] place at {cible}'s side", nil, nil, "corps", weak = true },
     { "lays a hand on {cible}'s arm", nil, "monte trophaut", "main contact", weak = true }, { "exchanges a solemn nod with {cible}", nil, nil, "tete" },
-    { "raises [his|her] weapon to {cible} in pledge", nil, nil, "main" }, { "steps forward to shield {cible}", nil, "monte aguerri", "corps" },
+    { "raises [his|her] weapon to {cible} in pledge", "arme", nil, "main" }, { "steps forward to shield {cible}", nil, "monte aguerri", "corps" },
     { "looks {cible} steadily in the eye", nil, nil, "yeux", weak = true }, { "makes a warding sign over {cible}", nil, "monte trophaut", "main mine" },
 },
 manners = {
@@ -513,8 +513,8 @@ speech = {
 } },
 victory = {
 acts = {
-    { "salutes {cible} with [his|her] weapon", nil, nil, "main" }, { "bows [his|her] head to {cible}", nil, nil, "tete" },
-    { "clasps {cible}'s forearm", nil, "monte", "main contact" }, { "sheathes [his|her] weapon and turns to {cible}", nil, nil, "main", weak = true },
+    { "salutes {cible} with [his|her] weapon", "arme", nil, "main" }, { "bows [his|her] head to {cible}", nil, nil, "tete" },
+    { "clasps {cible}'s forearm", nil, "monte", "main contact" }, { "sheathes [his|her] weapon and turns to {cible}", "arme", nil, "main", weak = true },
     { "catches [his|her] breath at {cible}'s side", nil, "moimort", "corps", weak = true }, { "bows to {cible} in tribute", nil, "monte", "corps" },
     { "looks over at {cible}", nil, nil, "yeux", weak = true }, { "lays a hand over [his|her] heart before {cible}", nil, nil, "main", weak = true },
 },
@@ -557,7 +557,7 @@ acts = {
     { "rises and bids {cible} farewell", "auberge", "monte", "corps", w = 2 }, { "gathers the reins and salutes {cible}", "monte", nil, "corps main", w = 3 },
 },
 manners = {
-    { "with some regret", nil, nil, "mine" }, { "adjusting [his|her] cloak", nil, nil, "main corps" }, { "without haste", nil, nil, "corps mine" }, { "with a last smile", nil, nil, "mine" },
+    { "with some regret", nil, nil, "mine" }, { "adjusting [his|her] cloak", "cape", nil, "main corps" }, { "without haste", nil, nil, "corps mine" }, { "with a last smile", nil, nil, "mine" },
 },
 speech = {
     { "Farewell." }, { "May the road be kind to you." }, { "Here our roads part. Fare you well." }, { "Until we meet again." }, { "Take care of yourself." },
@@ -575,14 +575,14 @@ P.mysterious.acts = {
     { "makes a discreet sign to {cible}", nil, nil, "main" }, { "greets {cible} with no more than a look", nil, nil, "yeux mine", mute = true },
     { "barely inclines [his|her] head to {cible}", nil, nil, "tete" }, { "watches {cible} for a long moment", nil, "pnj", "yeux", weak = true },
     { "goes still a few paces from {cible}", nil, "monte", "corps", weak = true }, { "appears without a sound beside {cible}", nil, "monte auberge pnj", "corps", weak = true },
-    { "sketches a salute to {cible}", nil, nil, "main" }, { "touches the edge of [his|her] hood as [he|she] passes {cible}", nil, nil, "main" },
+    { "sketches a salute to {cible}", nil, nil, "main" }, { "touches the edge of [his|her] hood as [he|she] passes {cible}", "capuche", nil, "main" },
     { "slowly turns [his|her] eyes to {cible}", nil, nil, "yeux" }, { "murmurs a greeting to {cible}", nil, nil, "voix", mute = true },
     { "circles {cible} without taking [his|her] eyes off {him|her}", "inconnu", "monte auberge", "corps yeux" }, { "salutes {cible} from a distance", nil, "pnj present", "corps main" },
     { "leans in toward {cible}", nil, "monte", "corps contact", weak = true },
     { "slips to {cible}'s side", "connu", "monte", "corps", weak = true }, { "briefly presses {cible}'s hand", "ami", "monte", "main contact", w = 2 },
     { "waves {cible} toward an empty chair", "auberge", "pnj monte", "main chope", w = 2 }, { "slides a cup toward {cible}", "auberge", "pnj monte", "main chope", w = 2 },
     { "brings [his|her] mount across {cible}'s path", "monte", "pnj", "corps", weak = true, w = 2 }, { "lets {cible} speak first", "comptoir", nil, "voix", mute = true, w = 2 },
-    { "gives {cible} a sign so slight it is nearly missed", "garde", nil, "main", w = 2 }, { "pushes back [his|her] hood before {cible}", "present", nil, "main mine" },
+    { "gives {cible} a sign so slight it is nearly missed", "garde", nil, "main", w = 2 }, { "pushes back [his|her] hood before {cible}", "present capuche", nil, "main mine" },
     { "turns at last to {cible}", "present", nil, "voix", weak = true },
 }
 P.mysterious.manners = {
@@ -643,7 +643,7 @@ acts = {
     { "bows [his|her] head to {cible} as to an old comrade", nil, nil, "tete" }, { "slows [his|her] mount to ride alongside {cible}", "monte", nil, "corps", weak = true, w = 2 },
 },
 manners = {
-    { "with something close to warmth", nil, nil, "mine" }, { "without seeming surprised", nil, nil, "mine yeux" }, { "lowering [his|her] hood", nil, nil, "main" }, { "with a glance about", nil, nil, "yeux" },
+    { "with something close to warmth", nil, nil, "mine" }, { "without seeming surprised", nil, nil, "mine yeux" }, { "lowering [his|her] hood", "capuche", nil, "main" }, { "with a glance about", nil, nil, "yeux" },
 },
 speech = {
     { "I knew you would come back." }, { "There you are. The waiting is over." }, { "Much has changed since we last spoke." }, { "You were missed. Do not repeat that." },
@@ -672,13 +672,13 @@ speech = {
 } },
 battle = {
 acts = {
-    { "gives {cible} a single nod", nil, nil, "tete" }, { "draws [his|her] blade without a sound beside {cible}", nil, "monte", "main" },
+    { "gives {cible} a single nod", nil, nil, "tete" }, { "draws [his|her] blade without a sound beside {cible}", "epee", "monte", "main" },
     { "holds up a hand to {cible} for silence", nil, nil, "main" }, { "exchanges a long look with {cible}", nil, nil, "yeux" },
     { "slips into position behind {cible}", nil, "monte", "corps", weak = true }, { "points out the danger to {cible}", nil, nil, "main" },
     { "traces a sign in the air toward {cible}", nil, nil, "main" }, { "shares a thin smile with {cible}", nil, nil, "mine" },
 },
 manners = {
-    { "drawing [his|her] hood low", nil, nil, "main" }, { "without a flicker of fear", nil, nil, "mine" }, { "with [his|her] eyes on the way ahead", nil, nil, "yeux" }, { "settling into a crouch", nil, "monte", "corps" },
+    { "drawing [his|her] hood low", "capuche", nil, "main" }, { "without a flicker of fear", nil, nil, "mine" }, { "with [his|her] eyes on the way ahead", nil, nil, "yeux" }, { "settling into a crouch", nil, "monte", "corps" },
 },
 speech = {
     { "They have not seen us." }, { "Strike when I move." }, { "Quietly. Then all at once." }, { "Trust nothing that falls too easily." }, { "I have seen how this goes. Mostly." },
@@ -690,13 +690,13 @@ speech = {
 } },
 victory = {
 acts = {
-    { "puts away [his|her] weapon with a glance at {cible}", nil, nil, "main yeux" }, { "gives {cible} the ghost of a smile", nil, nil, "mine" },
+    { "puts away [his|her] weapon with a glance at {cible}", "arme", nil, "main yeux" }, { "gives {cible} the ghost of a smile", nil, nil, "mine" },
     { "looks {cible} over from head to foot", nil, nil, "yeux", weak = true }, { "nods slowly at {cible}", nil, nil, "tete" },
-    { "cleans [his|her] blade while watching {cible}", nil, nil, "main", weak = true }, { "moves to {cible}'s side", nil, "monte", "corps", weak = true },
+    { "cleans [his|her] blade while watching {cible}", "epee", nil, "main", weak = true }, { "moves to {cible}'s side", nil, "monte", "corps", weak = true },
     { "salutes {cible} with two fingers", nil, nil, "main" }, { "surveys the field before turning to {cible}", nil, nil, "yeux corps", weak = true },
 },
 manners = {
-    { "not even out of breath", nil, "moimort", "voix mine" }, { "with a satisfied look", nil, nil, "mine" }, { "and says in a low voice", nil, nil, "voix", voiced = true, quiet = true }, { "brushing off [his|her] cloak", nil, nil, "main" },
+    { "not even out of breath", nil, "moimort", "voix mine" }, { "with a satisfied look", nil, nil, "mine" }, { "and says in a low voice", nil, nil, "voix", voiced = true, quiet = true }, { "brushing off [his|her] cloak", "cape", nil, "main" },
 },
 speech = {
     { "It is done." }, { "No witnesses but us.", nil, "moitauren" }, { "As I foresaw. Nearly." }, { "You hide your talents well." }, { "Let us not linger." },
@@ -709,7 +709,7 @@ thanks = {
 acts = {
     { "bows [his|her] head to {cible}", nil, nil, "tete", weak = true }, { "murmurs [his|her] thanks to {cible}", nil, nil, "voix", mute = true },
     { "lays a hand on [his|her] chest before {cible}", nil, nil, "main", weak = true }, { "meets {cible}'s eyes and holds them", nil, nil, "yeux", weak = true },
-    { "gives {cible} a slow nod of thanks", nil, nil, "tete" }, { "touches [his|her] hood to {cible} in thanks", nil, nil, "main" },
+    { "gives {cible} a slow nod of thanks", nil, nil, "tete" }, { "touches [his|her] hood to {cible} in thanks", "capuche", nil, "main" },
     { "thanks {cible} under [his|her] breath", nil, nil, "voix mine", mute = true }, { "presses {cible}'s hand in quiet thanks", nil, "monte", "main contact" },
 },
 manners = {
@@ -725,7 +725,7 @@ speech = {
 } },
 farewell = {
 acts = {
-    { "slips away with a last look at {cible}", nil, "monte", "corps yeux depart", mute = true }, { "pulls up [his|her] hood and nods to {cible}", nil, nil, "main tete" },
+    { "slips away with a last look at {cible}", nil, "monte", "corps yeux depart", mute = true }, { "pulls up [his|her] hood and nods to {cible}", "capuche", nil, "main tete" },
     { "takes a step back with a small bow to {cible}", nil, "monte", "corps", weak = true }, { "lifts two fingers to {cible} in parting", nil, nil, "main" },
     { "bows [his|her] head to {cible} in farewell", nil, nil, "tete" }, { "takes leave of {cible} with a single look", nil, nil, "yeux", mute = true },
     { "lays a coin on the table and nods to {cible}", "auberge", "pnj monte", "main", w = 2 }, { "turns [his|her] mount into the dusk after a sign to {cible}", "monte soir", nil, "corps main depart", mute = true, w = 2 },
@@ -834,7 +834,7 @@ speech = {
 } },
 battle = {
 acts = {
-    { "gives {cible} a wink", nil, nil, "yeux" }, { "twirls [his|her] weapon beside {cible}", nil, "monte", "main" },
+    { "gives {cible} a wink", nil, nil, "yeux" }, { "twirls [his|her] weapon beside {cible}", "arme", "monte", "main" },
     { "bumps fists with {cible}", nil, "monte trophaut", "main contact" }, { "grins over at {cible}", nil, nil, "mine", weak = true },
     { "bounces on [his|her] toes beside {cible}", nil, "monte moimort moitauren", "corps", weak = true }, { "salutes {cible} with a flourish", nil, nil, "main" },
     { "nudges {cible} and points at the trouble ahead", nil, "monte trophaut", "main contact", weak = true }, { "gives {cible} a thumbs-up", nil, nil, "main" },

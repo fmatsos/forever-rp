@@ -204,3 +204,28 @@ add("jovial", "farewell", "speech", {
     { "Restez au sec, si vous trouvez comment !", "pluie", nil, nil, w = 3 }, { "Gardez votre nez au chaud !", "neige", "mort", nil, w = 3 }, { "Secouez vos bottes en rentrant !", "sable", nil, nil, w = 3 },
     { "Cette fois, je regarde où je mets les pieds !", "revenant", nil, nil, w = 2 },
 })
+
+---------------------------------------------------------------- After a fight and back from the dead: more, for variety
+add("rustre", ALL, "manners", {
+    { "sans desserrer les poings depuis la bagarre", "aprescombat", nil, "main", w = 2 }, { "en remettant sa tenue d'aplomb", "aprescombat", nil, "main", w = 2 },
+    { "avec la tête de quelqu'un qu'on a réveillé trop tôt", "revenant", nil, "mine", w = 2 }, { "en vérifiant qu'il ne lui manque rien", "revenant", nil, "main yeux", w = 2 },
+})
+add("noble", ALL, "manners", {
+    { "avec encore un peu du combat dans les yeux", "aprescombat", nil, "yeux", w = 2 }, { "en remettant de l'ordre dans sa tenue", "aprescombat", nil, "main", w = 2 },
+    { "comme on savoure un jour de plus", "revenant", "moimort", "mine", w = 2 }, { "avec une douceur nouvelle", "revenant", nil, "mine", w = 2 },
+})
+add("mysterious", ALL, "manners", {
+    { "comme si le combat n'avait été qu'un détail", "aprescombat", nil, "mine", w = 2 }, { "en tendant encore l'oreille", "aprescombat", nil, "yeux", w = 2 },
+    { "comme si quelque chose l'avait suivi[|e]", "revenant", nil, "yeux", w = 2 }, { "avec un regard qui porte un peu trop loin", "revenant", nil, "yeux", w = 2 },
+})
+add("mysterious", MEET, "speech", {
+    { "Vous arrivez juste après la fin.", "aprescombat", nil, nil, w = 2 }, { "Le silence d'après en dit plus que le bruit.", "aprescombat", nil, nil, w = 2 },
+    { "On m'a rendu mon ombre. Je crois que c'est la mienne.", "revenant", nil, nil, w = 2 },
+})
+add("jovial", ALL, "manners", {
+    { "avec l'excitation d'une bagarre toute fraîche", "aprescombat", nil, "mine", w = 2 }, { "en mimant le dernier coup", "aprescombat", nil, "main corps", w = 2 },
+    { "comme au sortir d'une bonne sieste", "revenant", nil, "mine", w = 2 }, { "en se pinçant pour y croire", "revenant", "moimort", "main", w = 2 },
+})
+add("jovial", MEET, "speech", {
+    { "Vous avez manqué le meilleur, je rejoue la scène ?", "aprescombat", "pnj", nil, w = 2 }, { "J'ai fait un aller-retour, l'aller était raide !", "revenant", nil, nil, w = 2 },
+})

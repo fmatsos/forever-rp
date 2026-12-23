@@ -121,7 +121,7 @@ speech = {
 battle = {
 acts = {
     { "{cible} 옆에서 손마디를 우두둑 꺾는다", nil, nil, "main yeux myeo" }, { "팔꿈치로 {cible}(을/를) 쿡 찌른다", nil, "monte trophaut", "corps contact myeo", weak = true },
- { "{cible} 앞을 지키고 서서 무기를 움켜쥔다", nil, "monte", "main corps myeo" },
+ { "{cible} 앞을 지키고 서서 무기를 움켜쥔다", "arme", "monte", "main corps myeo" },
     { "{cible}에게 뒤에 있으라고 손짓한다", nil, "aguerri", "main myeo" }, { "{cible}에게 턱짓으로 적을 가리킨다", nil, nil, "tete myeo" },
     { "이를 악물고 {cible}에게 고개를 끄덕인다", nil, nil, "mine tete myeo" }, { "{cible}의 주먹에 주먹을 맞부딪친다", nil, "monte trophaut", "main contact" },
 },
@@ -145,7 +145,7 @@ victory = {
 acts = {
     { "{cible}의 등을 탕탕 두드린다", nil, "monte trophaut", "main contact yeux joy" }, { "주먹을 치켜들고 {cible}(을/를) 쳐다본다", nil, nil, "main yeux joy myeo", weak = true },
     { "{cible}에게 엄지를 척 세워 보인다", nil, nil, "main joy geste" }, { "가쁜 숨 사이로 {cible}에게 씩 웃는다", nil, "moimort", "mine voix joy myeo", weak = true },
-    { "무기를 거두고 {cible}에게 고개를 끄덕인다", nil, nil, "main tete myeo" }, { "{cible}의 손바닥을 짝 소리 나게 친다", nil, "monte trophaut", "main contact joy" },
+    { "무기를 거두고 {cible}에게 고개를 끄덕인다", "arme", nil, "main tete myeo" }, { "{cible}의 손바닥을 짝 소리 나게 친다", nil, "monte trophaut", "main contact joy" },
     { "털썩 주저앉아 {cible}에게 손을 흔든다", nil, "monte", "corps main joy myeo" }, { "{cible}에게 물주머니를 휙 던진다", nil, nil, "main chope joy" },
 },
 manners = {
@@ -223,7 +223,7 @@ acts = {
     { "안장 위에서 {cible}에게 정중히 목례한다", "monte", nil, "tete myeo", w = 2 },
     { "자리에서 일어나 {cible}(을/를) 맞이한다", "auberge", "monte pnj", "corps myeo", w = 2 },
     { "{cible}의 일이 끝나기를 잠자코 기다린다", "comptoir", "monte", "yeux", weak = true, w = 2 },
-    { "{cible}에게 투구를 벗는 시늉으로 인사한다", "moipaladin", nil, "main tete myeo", w = 2 },
+    { "{cible}에게 투구를 벗는 시늉으로 인사한다", "moipaladin casque", nil, "main tete myeo", w = 2 },
     { "눈높이를 맞추려 {cible} 앞에 몸을 낮춘다", "petit", "moipetit monte", "corps yeux myeo", weak = true, w = 2 },
 },
 manners = {
@@ -304,7 +304,7 @@ speech = {
 } },
 battle = {
 acts = {
-    { "{cible}에게 무기를 들어 예를 표한다", nil, nil, "main myeo" }, { "{cible} 앞에 나서서 무기를 고쳐 쥔다", nil, "monte aguerri", "main corps myeo" },
+    { "{cible}에게 무기를 들어 예를 표한다", "arme", nil, "main myeo" }, { "{cible} 앞에 나서서 무기를 고쳐 쥔다", "arme", "monte aguerri", "main corps myeo" },
     { "{cible}에게 결연히 고개를 끄덕인다", nil, nil, "tete myeo" }, { "주먹을 가슴에 대고 {cible}(을/를) 바라본다", nil, nil, "main yeux myeo", weak = true },
     { "{cible}의 어깨를 굳게 잡는다", nil, "monte trophaut", "main contact", weak = true }, { "{cible} 곁에 나란히 선다", nil, "monte", "corps", weak = true },
     { "{cible}(을/를) 위해 짧은 기도를 올린다", nil, nil, "voix myeo", mute = true }, { "{cible}에게 손을 들어 때가 됐음을 알린다", nil, nil, "main myeo" },
@@ -324,10 +324,10 @@ speech = {
 } },
 victory = {
 acts = {
-    { "가슴에 손을 얹고 {cible}에게 경의를 표한다", nil, nil, "main corps myeo" }, { "무기를 내리고 {cible}에게 목례한다", nil, nil, "main tete myeo" },
+    { "가슴에 손을 얹고 {cible}에게 경의를 표한다", nil, nil, "main corps myeo" }, { "무기를 내리고 {cible}에게 목례한다", "arme", nil, "main tete myeo" },
     { "{cible}의 손을 굳게 맞잡는다", nil, "monte trophaut", "main contact" }, { "하늘을 우러른 뒤 {cible}(을/를) 돌아본다", "dehors", nil, "tete yeux myeo", weak = true },
     { "{cible}에게 존경의 눈길을 보낸다", nil, nil, "yeux", weak = true }, { "다친 데는 없는지 {cible}의 안색을 살핀다", nil, "mort", "yeux", mute = true },
-    { "{cible}에게 정중히 물병을 내민다", nil, nil, "main chope", weak = true }, { "{cible}(을/를) 향해 무기를 들어 올린다", nil, nil, "main myeo" },
+    { "{cible}에게 정중히 물병을 내민다", nil, nil, "main chope", weak = true }, { "{cible}(을/를) 향해 무기를 들어 올린다", "arme", nil, "main myeo" },
 },
 manners = {
     { "차분하게", nil, nil, "myeo" },
@@ -475,7 +475,7 @@ speech = {
 battle = {
 acts = {
     { "{cible}에게 손가락을 입술에 대 보인다", nil, nil, "main mine geste", weak = true }, { "{cible}의 이마께에 표식을 그려 준다", nil, "monte trophaut", "main contact myeo" },
-    { "{cible}에게 적이 있는 쪽을 눈짓으로 알린다", nil, nil, "tete yeux myeo" }, { "무기의 날을 살피다가 {cible}(을/를) 본다", nil, nil, "main yeux myeo", weak = true },
+    { "{cible}에게 적이 있는 쪽을 눈짓으로 알린다", nil, nil, "tete yeux myeo" }, { "무기의 날을 살피다가 {cible}(을/를) 본다", "epee", nil, "main yeux myeo", weak = true },
     { "{cible}에게 치고 빠질 길을 일러 준다", nil, nil, "main myeo" }, { "{cible}의 뒤를 지켜 선다", nil, "monte", "corps hush", weak = true },
     { "{cible}(을/를) 위해 옛 기도문을 읊조린다", nil, nil, "voix myeo", mute = true }, { "{cible}에게 손가락 셋을 차례로 접어 보인다", nil, nil, "main geste myeo" },
 },
@@ -492,7 +492,7 @@ speech = {
 } },
 victory = {
 acts = {
-    { "{cible}에게 천천히 고개를 숙인다", nil, nil, "tete corps pace" }, { "무기를 거두고 {cible}(을/를) 지그시 본다", nil, nil, "main yeux myeo", weak = true },
+    { "{cible}에게 천천히 고개를 숙인다", nil, nil, "tete corps pace" }, { "무기를 거두고 {cible}(을/를) 지그시 본다", "arme", nil, "main yeux myeo", weak = true },
     { "{cible}에게 펼친 손을 높이 들어 보인다", nil, nil, "main geste myeo" }, { "주위를 살핀 뒤 {cible}에게 손짓한다", nil, nil, "corps main yeux myeo", weak = true },
     { "{cible}에게 옅은 미소를 건넨다", nil, nil, "mine" }, { "{cible}에게 슬쩍 물병을 내민다", nil, nil, "main chope", weak = true },
     { "{cible}의 어깨를 한 번 짚고 지나간다", nil, "monte trophaut", "main contact myeo" }, { "눈을 감고 {cible} 곁에서 숨을 고른다", nil, "monte moimort", "yeux corps myeo", weak = true },
@@ -645,7 +645,7 @@ speech = {
 battle = {
 acts = {
     { "{cible}에게 주먹을 불끈 쥐어 보인다", nil, nil, "main geste myeo" }, { "{cible}의 등을 짝 때려 기운을 북돋는다", nil, "monte trophaut", "main contact myeo" },
-    { "{cible}에게 씩씩하게 고개를 끄덕인다", nil, nil, "tete" }, { "무기를 빙글 돌리다가 {cible}(을/를) 본다", nil, "monte", "main yeux corps myeo", weak = true },
+    { "{cible}에게 씩씩하게 고개를 끄덕인다", nil, nil, "tete" }, { "무기를 빙글 돌리다가 {cible}(을/를) 본다", "arme", "monte", "main yeux corps myeo", weak = true },
     { "{cible} 곁에서 제자리뛰기를 한다", nil, "monte moiorc moitauren moimort", "corps myeo", weak = true }, { "{cible}에게 엄지를 치켜세운다", nil, nil, "main" },
     { "{cible}의 주먹에 주먹을 콩 부딪친다", nil, "monte trophaut", "main contact" }, { "{cible}에게 혀를 쏙 내밀어 보인다", nil, "pnj moiorc moitauren moimort", "mine joy myeo", weak = true },
 },
@@ -705,7 +705,8 @@ acts = {
     { "뒷걸음질을 치면서 {cible}에게 손을 흔든다", nil, "monte", "main corps yeux depart myeo", mute = true }, { "{cible}에게 손을 흔들고 총총 사라진다", nil, "monte moiorc moitauren", "main yeux depart myeo", mute = true },
     { "{cible}에게 크게 손을 흔들고 길을 나선다", nil, nil, "main depart myeo", mute = true }, { "{cible}에게 깊이 절하며 작별한다", nil, "monte", "corps bow myeo" },
     { "{cible}에게 눈물 닦는 시늉을 해 보인다", nil, "moiorc moitauren", "main yeux geste voix mine myeo", weak = true }, { "손뼉을 마주치자며 {cible}에게 손을 내민다", nil, "monte trophaut pnj", "main contact myeo" },
-    { "짐을 챙기다가 {cible}에게 웃어 보인다", nil, "monte", "corps main mine joy geste myeo", weak = true }, { "안장에서 {cible}에게 모자를 흔든다", "monte", nil, "main myeo", w = 2 },
+    { "짐을 챙기다가 {cible}에게 웃어 보인다", nil, "monte", "corps main mine joy geste myeo", weak = true }, { "안장에서 {cible}에게 모자를 흔든다", "monte coiffe", "casque", "main myeo", w = 2 },
+    { "{cible}에게 손을 번쩍 들어 작별 인사를 한다", nil, nil, "main myeo" },
 },
 manners = {
     { "스스럼없이", nil, nil, "myeo" },

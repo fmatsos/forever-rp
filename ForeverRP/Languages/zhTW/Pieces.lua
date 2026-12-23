@@ -118,7 +118,7 @@ speech = {
 battle = {
 acts = {
     { "在{cible}身旁把指節扳得喀喀響", nil, nil, "main" }, { "用手肘頂了頂{cible}", nil, "monte trophaut", "corps contact", weak = true },
-    { "在{cible}身旁掂了掂手裡的武器", nil, nil, "main" }, { "往{cible}身邊一站", nil, "monte", "corps", weak = true },
+    { "在{cible}身旁掂了掂手裡的武器", "arme", nil, "main" }, { "往{cible}身邊一站", nil, "monte", "corps", weak = true },
     { "朝{cible}使了個眼色", nil, nil, "yeux" }, { "朝{cible}抬抬下巴指向前頭", nil, nil, "tete", weak = true },
     { "捶了{cible}肩頭一拳", nil, "monte trophaut", "main contact" }, { "朝{cible}咧嘴一笑", nil, nil, "mine", weak = true },
 },
@@ -136,7 +136,7 @@ speech = {
 } },
 victory = {
 acts = {
-    { "往{cible}背上重重一拍", nil, "monte trophaut", "main contact" }, { "跟{cible}一起高舉武器", nil, nil, "main" },
+    { "往{cible}背上重重一拍", nil, "monte trophaut", "main contact" }, { "跟{cible}一起高舉武器", "arme", nil, "main" },
     { "朝{cible}豎起大拇指", nil, nil, "main" }, { "喘著粗氣朝{cible}點點頭", nil, nil, "tete voix" },
     { "一屁股坐下朝{cible}招手", nil, "monte", "corps main", weak = true }, { "朝{cible}咧開嘴笑", nil, nil, "mine" },
     { "上下檢查{cible}有沒有少塊肉", nil, "mort", "yeux", weak = true }, { "把水袋拋給{cible}", nil, nil, "main chope", weak = true },
@@ -210,7 +210,7 @@ acts = {
     { "在鞍上向{cible}頷首為禮", "monte", nil, "tete", w = 2 },
     { "起身迎向{cible}", "auberge", "monte pnj", "corps", w = 2 },
     { "靜靜等候{cible}忙完手邊的事", "comptoir", "monte", "yeux", weak = true, w = 2 },
-    { "作勢脫盔向{cible}行禮", "moipaladin", nil, "main tete", w = 2 },
+    { "作勢脫盔向{cible}行禮", "moipaladin casque", nil, "main tete", w = 2 },
     { "屈膝與{cible}平視", "petit", "moipetit monte", "corps", weak = true, w = 2 },
 },
 manners = {
@@ -293,7 +293,7 @@ speech = {
 } },
 battle = {
 acts = {
-    { "在{cible}身旁舉起武器致意", nil, nil, "main" }, { "擋到{cible}身前握緊武器", nil, "monte aguerri", "main corps" },
+    { "在{cible}身旁舉起武器致意", "arme", nil, "main" }, { "擋到{cible}身前握緊武器", "arme", "monte aguerri", "main corps" },
     { "毅然向{cible}點頭", nil, nil, "tete" }, { "握拳抵胸望向{cible}", nil, nil, "main yeux", weak = true },
     { "用力按住{cible}的肩頭", nil, "monte trophaut", "main contact", weak = true }, { "站到{cible}身側", nil, "monte", "corps", weak = true },
     { "為{cible}默唸一段禱詞", nil, nil, "voix", mute = true }, { "舉手向{cible}示意時候到了", nil, nil, "main" },
@@ -311,10 +311,10 @@ speech = {
 } },
 victory = {
 acts = {
-    { "手撫胸口向{cible}致敬", nil, nil, "main corps" }, { "收起兵刃向{cible}頷首", nil, nil, "main tete" },
+    { "手撫胸口向{cible}致敬", nil, nil, "main corps" }, { "收起兵刃向{cible}頷首", "arme", nil, "main tete" },
     { "緊緊握住{cible}的手", nil, "monte trophaut", "main contact" }, { "仰望蒼穹後轉向{cible}", nil, nil, "tete yeux", weak = true },
     { "向{cible}投以敬佩的目光", nil, nil, "yeux", weak = true }, { "細看{cible}的臉色", nil, "mort", "yeux", weak = true },
-    { "恭敬地向{cible}遞上水袋", nil, nil, "main chope", weak = true }, { "與{cible}一同舉起兵刃", nil, nil, "main" },
+    { "恭敬地向{cible}遞上水袋", nil, nil, "main chope", weak = true }, { "與{cible}一同舉起兵刃", "arme", nil, "main" },
 },
 manners = {
     { "氣息未定", nil, nil, "corps" }, { "整了整衣甲", nil, nil, "main" }, { "如釋重負", nil, nil, "mine" }, { "閉上眼又緩緩睜開", nil, nil, "yeux" },
@@ -467,7 +467,7 @@ speech = {
 } },
 battle = {
 acts = {
-    { "在{cible}身旁緩緩拔出武器", nil, nil, "main" }, { "向{cible}遞去一個眼神", nil, nil, "yeux" },
+    { "在{cible}身旁緩緩拔出武器", "arme", nil, "main" }, { "向{cible}遞去一個眼神", nil, nil, "yeux" },
     { "在{cible}身旁低聲唸誦", nil, nil, "voix", mute = true }, { "朝{cible}比出噤聲的手勢", nil, nil, "main", weak = true },
     { "與{cible}背靠背站定", nil, "monte trophaut petit", "corps contact" }, { "向{cible}微微頷首", nil, nil, "tete" },
     { "指了指前方讓{cible}留意", nil, nil, "main", weak = true }, { "悄悄移到{cible}側翼", nil, "monte", "corps", weak = true },
@@ -485,8 +485,8 @@ speech = {
 } },
 victory = {
 acts = {
-    { "拭淨兵刃後看向{cible}", nil, nil, "main yeux", weak = true }, { "向{cible}緩緩點了點頭", nil, nil, "tete" },
-    { "默默檢視{cible}的傷勢", nil, "mort", "yeux", weak = true }, { "在{cible}身旁輕舉兵刃", nil, nil, "main" },
+    { "拭淨兵刃後看向{cible}", "arme", nil, "main yeux", weak = true }, { "向{cible}緩緩點了點頭", nil, nil, "tete" },
+    { "默默檢視{cible}的傷勢", nil, "mort", "yeux", weak = true }, { "在{cible}身旁輕舉兵刃", "arme", nil, "main" },
     { "朝{cible}露出淡淡笑意", nil, nil, "mine" }, { "拍了拍{cible}的手臂", nil, "monte trophaut", "main contact" },
     { "把水袋遞到{cible}手邊", nil, nil, "main chope", weak = true }, { "環顧四周後朝{cible}一頷首", nil, nil, "tete yeux" },
 },
@@ -649,10 +649,10 @@ speech = {
 } },
 battle = {
 acts = {
-    { "在{cible}身旁興沖沖地揮舞武器", nil, nil, "main" }, { "跟{cible}擊掌打氣", nil, "monte trophaut", "main contact" },
+    { "在{cible}身旁興沖沖地揮舞武器", "arme", nil, "main" }, { "跟{cible}擊掌打氣", nil, "monte trophaut", "main contact" },
     { "朝{cible}擠眉弄眼", nil, nil, "yeux mine", weak = true }, { "朝{cible}比了個大拇指打氣", nil, nil, "main" },
     { "在{cible}身旁蹦來蹦去熱身", nil, "monte", "corps", weak = true }, { "朝{cible}秀了秀手臂肌肉", nil, "monte", "main corps", weak = true },
-    { "向{cible}咧嘴一笑", nil, nil, "mine" }, { "鄭重其事地朝{cible}點點頭", nil, nil, "tete" },
+    { "向{cible}咧嘴一笑", nil, nil, "mine" }, { "鄭重其事地朝{cible}點點頭", nil, nil, "tete mine" },
 },
 manners = {
     { "雙腿發抖還要逞強", nil, "monte", "corps" }, { "一臉興奮", nil, nil, "mine" }, { "拍了拍自己的臉頰", nil, nil, "main" },
@@ -730,7 +730,7 @@ speech = {
 V.Dwarf = {
 manners = {
     { "捋著鬍子", "barbe", nil, "main" }, { "拍了拍肚皮", nil, "noble", "main ventre" },
-    { "扯著洪亮的嗓門說", nil, nil, "voix", voiced = true },
+    { "扯著洪亮的嗓門說", nil, "mysterious", "voix", voiced = true, loud = true },
 },
 speech = {
     greet = { { "願爐火常旺！" }, { "以我的鬍子起誓，幸會啊！", "moihomme" }, { "鐵爐堡向你問好啦！", nil, "noble" }, { "石頭夠硬，朋友夠真！" }, { "嘿！有麥酒的地方就有交情！" },
@@ -740,7 +740,7 @@ speech = {
     friend = { { "老夥伴！鬍子都等白啦！", "moihomme" }, { "以鐵爐起誓，總算盼到啦！" }, { "這就是緣分，比秘銀還韌！" }, { "嗝！眼睛沒花吧，真是老朋友！", nil, "noble" },
         { "石頭會裂，交情不會。" } },
     toast = { { "敬鐵爐堡！" }, { "敬銅鬚一族！" }, { "乾啦！喝到爐火熄！", nil, "noble" }, { "敬麥酒、敬石頭、敬好交情！" }, { "嗝！再來一桶！", nil, "noble" } },
-    battle = { { "為了卡茲莫丹！" }, { "讓斧頭講話吧！" }, { "像山一樣站穩！" }, { "鐵爐堡的子民不退半步！" }, { "敲碎他們的腦殼！", nil, "noble" } },
+    battle = { { "為了卡茲莫丹！" }, { "讓斧頭講話吧！", "hache" }, { "像山一樣站穩！" }, { "鐵爐堡的子民不退半步！" }, { "敲碎他們的腦殼！", nil, "noble" } },
     victory = { { "哈哈！鐵打的就是耐用！", nil, "noble" }, { "這一仗夠配三桶酒！" }, { "祖先在上，贏啦！" }, { "打完收工，開桶！", nil, "noble" }, { "鬍子一根沒少！", "moihomme" } },
     thanks = { { "矮人記恩，比石頭記得久。" }, { "這恩情，我刻在石頭上！", nil, "noble" }, { "以我的鬍子起誓，定當回報！", "moihomme" }, { "哎唷，夠意思！", nil, "noble" }, { "鐵爐堡不忘這份情。" } },
     farewell = { { "爐火照著回家的路！" }, { "腳下踩穩，別撞到頭！", nil, "noble" }, { "下回酒館見！" }, { "願群山護佑一路。" }, { "別讓酒杯空著啊！" } },
@@ -820,7 +820,7 @@ speech = {
     toast = { { "敬部落！" }, { "敬大酋長！" }, { "敬倒下的戰士，先祖收留。" }, { "敬力量與榮耀！" }, { "大口喝，部落不養小鳥胃！", nil, "noble" } },
     battle = { { "血與雷霆！" }, { "為了部落！殺！" }, { "不勝利，毋寧死！" }, { "讓大地記住我們的戰吼！" }, { "砸爛他們！", nil, "noble" } },
     victory = { { "部落勝利！" }, { "榮耀屬於部落！" }, { "先祖看見了這一戰。" }, { "敵人的血，敬大地。" }, { "戰歌今晚要唱到天亮！" } },
-    thanks = { { "部落不忘恩情。" }, { "這份人情，以榮耀償還。" }, { "受人之助，獸人記一輩子。" }, { "夠義氣，謝了！", nil, "noble" }, { "這份情，我的斧頭記下了。" } },
+    thanks = { { "部落不忘恩情。" }, { "這份人情，以榮耀償還。" }, { "受人之助，獸人記一輩子。" }, { "夠義氣，謝了！", nil, "noble" }, { "這份情，我的斧頭記下了。", "hache" } },
     farewell = { { "力量與榮耀，再會！" }, { "願先祖看顧前路。" }, { "為了部落，活著回來。" }, { "願風沙不迷眼。" }, { "走吧，戰場上見！" } },
 },
 }
@@ -896,7 +896,7 @@ speech = {
     friend = { { "風兜了一大圈，又回到此地。" }, { "散開的雲，終會再聚。" }, { "蒼天又牽起這段緣分。", nil, "rustre" }, { "是熟悉的風的氣息！" }, { "這陣子飛到哪片雲上去了？" } },
     toast = { { "敬遼闊的天空！" }, { "敬微風島！" }, { "敬風的朋友們！" }, { "願人人永不墜落！" }, { "飲下此杯，身輕如雲！" } },
     battle = { { "願風暴站在我方！" }, { "迅如疾風！" }, { "蒼天正看著這一戰！" }, { "願狂風迷住敵眼！" }, { "乘風而上！" } },
-    victory = { { "風暴過去了！" }, { "榮耀歸於蒼天！" }, { "願風傳回捷報。" }, { "天空又放晴了！" }, { "一陣風，掃得乾乾淨淨！" } },
+    victory = { { "風暴過去了！" }, { "榮耀歸於蒼天！" }, { "願風傳回捷報。" }, { "天空又放晴了！", nil, "pluie neige sable" }, { "一陣風，掃得乾乾淨淨！" } },
     thanks = { { "這份情，願化作順風回報。" }, { "願風把這樁善行傳向遠方。" }, { "願恩人的天空沒有烏雲。" }, { "這恩情可不像羽毛那麼輕。" }, { "這份人情，風會記著。" } },
     farewell = { { "願風再把人帶回來。" }, { "願一路順風。" }, { "雲的那頭再見！" }, { "願天路平穩。" }, { "別被風吹遠了。" } },
 },
@@ -972,7 +972,7 @@ says("Orc", "noble", "greet", "部落的戰士向您致意。")
 says("Orc", "rustre", "greet", "喂，獸人跟你打聲招呼。")
 says("Orc", "rustre", "friend", "你這身骨頭還挺硬。")
 says("Orc", "rustre", "thanks", "欠你一次，記著了。")
-says("Orc", "rustre", "farewell", "走了，斧頭還沒磨。")
+says("Orc", "rustre", "farewell", { "走了，斧頭還沒磨。", "hache" })
 says("Orc", "mysterious", "greet", "先祖在看著這次相遇。")
 says("Orc", "mysterious", "friend", "火堆早告訴我，你會回來。")
 says("Orc", "mysterious", "thanks", "先祖會記得你。")
