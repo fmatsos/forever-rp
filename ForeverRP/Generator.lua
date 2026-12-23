@@ -233,11 +233,18 @@ local allusions = {} -- text -> piece: the same table each time, so that draw() 
 local function recall(gesture, tone) -- the turns of phrase for one deed
     local source = FRP.ALLUSIONS and FRP.ALLUSIONS[FRP.lang]
     local frames = source and source[ALLUDES[gesture]]
-    local matters, pieces = {}, {}
+    local pieces, total = {}, 0
     if not frames or not FRP.legend then return pieces end
-    for _, entry in ipairs(FRP.legend.tellable) do matters[#matters + 1] = entry.fact.matter end
-    if #matters == 0 then return pieces end
-    local matter = matters[math.random(#matters)]
+    local function weight(entry) return entry.fact.matter and entry.notoriety ^ 2 or 0 end -- the greater, the more often
+    for _, entry in ipairs(FRP.legend.tellable) do total = total + weight(entry) end
+    if total == 0 then return pieces end
+    local roll, matter = math.random() * total, nil
+    for _, entry in ipairs(FRP.legend.tellable) do
+        if weight(entry) > 0 then
+            matter, roll = entry.fact.matter, roll - weight(entry)
+            if roll < 0 then break end
+        end
+    end
     for i, frame in ipairs(frames[tone]) do
         local text = frame:gsub("{affaire}", matter):gsub("{Affaire}", (FRP.sentence(matter)))
         allusions[text] = allusions[text] or { text, needs = {}, no = {}, uses = {} }

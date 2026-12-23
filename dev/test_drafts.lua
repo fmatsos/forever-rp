@@ -146,6 +146,9 @@ do
     local told = 0
     for _, entry in ipairs(page.entries) do if entry.draft and entry.draft.kind == "deed" then told = told + 1 end end
     assert(told == 3, told)
+    deed("better", 2) -- takes the place of a lesser one
+    local best = page.entries[#page.entries]
+    assert(#page.entries == before + 2 and best.draft.notoriety == 2, #page.entries - before)
     deed("great", 3)
     assert(#page.entries == before + 3, #page.entries - before)
     while #page.entries > before do table.remove(page.entries) end

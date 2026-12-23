@@ -4,7 +4,7 @@ local _, FRP = ...
 -- (FRP.DRAFTS and FRP.PLACES, from the language packs), on today's page, in pale ink until the player keeps or discards it.
 -- None out of character. A draft one has not touched may still change during the day (one more death, one more name); once
 -- kept, changed or discarded, it is the player's.
--- entry.draft = { kind, names (of the people met), count (of the deaths), fact (id of the deed) }
+-- entry.draft = { kind, names (of the people met), count (of the deaths), notoriety (of the deed) }
 
 local function texts() return FRP.DRAFTS and FRP.DRAFTS[FRP.lang] end
 -- One text of a list, not one already used this session as long as another is left.
@@ -130,20 +130,37 @@ end
 
 ---------------------------------------------------------------- Deeds of the legend, as they happen (Engine.lua)
 
-local DEEDS_A_DAY = 3 -- the greatest are always told
-local function countToday(kind)
-    local day, n = FRP.todaysPage(), 0
-    for _, entry in ipairs(day and day.entries or {}) do if entry.draft and entry.draft.kind == kind then n = n + 1 end end
-    return n
-end
 local TEXTS = { deed = "deed", calling = "deed", craft = "craft", faction = "faction", war = "war" } -- the others are told otherwise, or not at all
+-- Small deeds of a day: three at most, the best of them; a greater one takes the place of the least, if one has not touched it.
+-- The great ones are always told.
+local DEEDS_A_DAY, GREAT = 3, 3
+local function smallDeeds()
+    local day, n, least = FRP.todaysPage(), 0, nil
+    for _, entry in ipairs(day and day.entries or {}) do
+        local about = entry.draft
+        if about and about.kind == "deed" and (about.notoriety or 1) < GREAT then
+            n = n + 1
+            if not least or (about.notoriety or 1) < (least.draft.notoriety or 1) then least = entry end
+        end
+    end
+    return n, least
+end
 function FRP.onDeed(fact)
     if fact.cond.max or fact.cond.dishonorable then return end -- hatred earned, innocents killed: not what these texts tell
     local kind = TEXTS[fact.kind]
     if not kind or kind == "deed" and not fact.matter then return end
-    if kind ~= "deed" and todays(kind) then return end -- once a day is enough
-    if kind == "deed" and fact.notoriety < 3 and countToday(kind) >= DEEDS_A_DAY then return end
-    draft(kind, { affaire = fact.matter })
+    if kind ~= "deed" then
+        if not todays(kind) then draft(kind, { affaire = fact.matter }) end -- once a day is enough
+        return
+    end
+    local n, least = smallDeeds()
+    if fact.notoriety < GREAT and n >= DEEDS_A_DAY then
+        if fact.notoriety <= (least.draft.notoriety or 1) or not wanted("Deeds") then return end
+        local unsaved = FRP.journalUnsaved -- a draft is not the player's: nothing to save
+        FRP.removeEntry(FRP.todaysPage(), least)
+        FRP.journalUnsaved = unsaved
+    end
+    draft(kind, { affaire = fact.matter }, nil, { notoriety = fact.notoriety })
 end
 
 ---------------------------------------------------------------- The first page

@@ -6,7 +6,7 @@ local catalog = {}
 local function tell(id, text, epithet, past) catalog[id] = { text = text, epithet = epithet, past = past } end
 
 local cities = {
-    [72] = { "Die Menschen von Sturmwind", "von Sturmwind" }, [47] = { "Die Zwerge von Ironforge", "von Ironforge" },
+    [72] = { "Die Menschen von Stormwind", "von Stormwind" }, [47] = { "Die Zwerge von Ironforge", "von Ironforge" },
     [69] = { "Die Nachtelfen von Darnassus", "von Darnassus" }, [54] = { "Die Gnome von Gnomeregan", "von Gnomeregan" },
     [76] = { "Die Orcs von Orgrimmar", "von Orgrimmar" }, [81] = { "Die Tauren von Thunder Bluff", "von Thunder Bluff" },
     [68] = { "Die Verlassenen von Undercity", "von Undercity" }, [530] = { "Die Trolle der Darkspear", "der Darkspear" },

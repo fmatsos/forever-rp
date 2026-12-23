@@ -263,7 +263,8 @@ local function recordHistory(history, active, s)
     return done
 end
 
--- The three facts told: the most renowned, the latest one with a date, then one of another kind.
+-- The three facts told: the most renowned, the latest one with a date, then one of another kind, not the same every day:
+-- people do not always talk of the same things.
 local function choose(tellable)
     local told, taken, kinds = {}, {}, {}
     local function tell(entry)
@@ -276,6 +277,9 @@ local function choose(tellable)
         if not taken[entry] and entry.since and (not latest or entry.since > latest.since) then latest = entry end
     end
     tell(latest)
+    local others = {}
+    for _, entry in ipairs(tellable) do if not taken[entry] and not kinds[entry.fact.kind] then others[#others + 1] = entry end end
+    tell(others[#others > 0 and hash(date("%Y-%m-%d")) % #others + 1 or 1])
     for _, other in ipairs({ true, false }) do -- another kind first, then whatever is left
         for _, entry in ipairs(tellable) do
             if not taken[entry] and not (other and kinds[entry.fact.kind]) then tell(entry) end

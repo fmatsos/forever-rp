@@ -685,9 +685,9 @@ people = {
         "Wo Teldrassil in den Himmel wächst, bin ich zu Hause.",
     },
     Human = {
-        "Sturmwind ist meine Stadt, was immer man über ihre Steuern sagt.",
-        "Ich stamme aus dem Königreich Sturmwind, wo man Stein auf Stein setzt und weitermacht.",
-        "Menschenschlag aus Sturmwind: dickköpfig, fleißig, selten leise.",
+        "Stormwind ist meine Stadt, was immer man über ihre Steuern sagt.",
+        "Ich stamme aus dem Königreich Stormwind, wo man Stein auf Stein setzt und weitermacht.",
+        "Menschenschlag aus Stormwind: dickköpfig, fleißig, selten leise.",
     },
     Orc = {
         "Durotar hat mich hart gemacht.",

@@ -30,7 +30,7 @@ local places = {
 [1417] = {
   rustre = { "Wind, Hügel, Wind. {lieu}. Man versteht sein eigenes Fluchen nicht.", "Raptoren. Die Viecher haben mehr Zähne, als nötig wäre." },
   noble = { "Die Steinkreise auf den grünen Höhen sind älter als unsere Gewissheiten. {lieu}.", "Stromgarde liegt in Trümmern. Selbst die stolzesten Mauern lehren am Ende Demut." },
-  mysterious = { "{lieu}. Der Thandolübergang ist geborsten. Nicht jede Verbindung reißt durch Zufall.", "Trolle leben hier. Sie haben ein längeres Gedächtnis als die Karten." },
+  mysterious = { "{lieu}. Der Thandol-Übergang ist geborsten. Nicht jede Verbindung reißt durch Zufall.", "Trolle leben hier. Sie haben ein längeres Gedächtnis als die Karten." },
   jovial = { "{lieu}! Der Wind frisiert hier umsonst. Über das Ergebnis reden wir nicht.", "Grüne Hügel, hübsche Steine, bissige Echsen. Zwei von drei, das lässt sich sehen!" },
 },
 [1418] = {
@@ -77,7 +77,7 @@ local places = {
 },
 [1425] = {
   rustre = { "Berge, Wald, Wasserfälle. {lieu}. Viel Kletterei.", "Eulenbestien. Halb Vogel, halb Bär, ganz schlecht gelaunt." },
-  noble = { "{lieu}. In Aerie Peak züchten die Wildhämmer ihre Greifen; eine edle Kunst.", "Hoch ragen die Klippen über das Meer. Vor solcher Größe wird man bescheiden." },
+  noble = { "{lieu}. In Aerie Peak züchten die Wildhammer ihre Greifen; eine edle Kunst.", "Hoch ragen die Klippen über das Meer. Vor solcher Größe wird man bescheiden." },
   mysterious = { "Die Waldtrolle kennen jeden Pfad. Auch die, die man für geheim hält. {lieu}.", "Das Tosen der Wasserfälle schluckt jedes Wort. Ein guter Ort für heimliche Worte." },
   jovial = { "{lieu}! Greifen! Ich winke, falls einer mich mitnehmen mag.", "Ein Wasserfall nach dem anderen. Hier muss man seine besten Witze brüllen." },
 },
@@ -101,7 +101,7 @@ local places = {
 },
 [1429] = {
   rustre = { "Wald, Höfe, ordentliche Straße. {lieu}. Fast schon langweilig. Gut so.", "Kobolde mit Kerzen auf dem Kopf. Deren Sorge, wenn's tropft." },
-  noble = { "{lieu}. Weinberge und stille Höfe zeugen von Fleiß. Möge ihnen der Friede erhalten bleiben.", "Die Straße führt über Goldhain zu den Toren von Sturmwind. Ein wohlbestellter Weg." },
+  noble = { "{lieu}. Weinberge und stille Höfe zeugen von Fleiß. Möge ihnen der Friede erhalten bleiben.", "Die Straße führt über Goldhain zu den Toren von Stormwind. Ein wohlbestellter Weg." },
   mysterious = { "An den Ufern gurgeln die Murlocs. Gewiss reden sie über Vorbeikommende. {lieu}.", "Sanfte Wälder sind die besten Verstecke, weil niemand darin etwas vermutet." },
   jovial = { "{lieu}. In Goldhain soll es ein Gasthaus geben. Meine Vorsätze ahnen schon Übles.", "Murlocs! Sie klingen wie mein Versuch, mit vollem Mund zu singen." },
 },
