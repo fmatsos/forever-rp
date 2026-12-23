@@ -1,13 +1,14 @@
 # Forever RP
 
-A roleplay addon for **World of Warcraft: Forever** (client 1.60.1). It gives your character a living legend, drawn from
-what you really did in game, and helps you act out your encounters without typing.
+A roleplay addon for **World of Warcraft: Forever**. It gives your character a living legend, drawn from
+what you really did in game, and helps you act out your encounters without typing. Its texts are generated from the data extracted
+from the game itself: its quests, its people, its places, its feasts.
 
 **Languages:** English, French, German, Spanish, Portuguese, Russian, Korean, Simplified and Traditional Chinese.
 
-**Contents:** [What it does](#what-it-does) · [How the lines are made](#how-the-lines-are-made) · [The journal](#the-journal) ·
-[Install](#install) · [Use](#use) · [Settings](#settings) · [State of this version](#state-of-this-version) · [Development](#development) ·
-[Licence](#licence)
+**Contents:** [What it does](#what-it-does) · [Where the texts come from](#where-the-texts-come-from) ·
+[How the lines are made](#how-the-lines-are-made) · [The journal](#the-journal) · [Install](#install) · [Use](#use) · [Settings](#settings) · [State](#state) ·
+[Development](#development) · [Licence](#licence)
 
 > [!IMPORTANT]
 > Nothing is ever said or played without a click or a key press.
@@ -30,6 +31,28 @@ way to a wheel on a key. It is hidden in combat, and when there is nothing to do
 > [!NOTE]
 > On Forever, only the game's own emotes move a character, and each one writes its own line in the chat. A gesture therefore
 > gives two lines by default: the game's, then yours. You can keep only the spoken words, or the line without the movement.
+
+## Where the texts come from
+
+What the addon says is generated from the data extracted from the game, so that it speaks of the world as it is on Forever:
+
+| From the game | In the addon |
+|---|---|
+| Quests: the 5,636 whose text or objective can be read, sorted one by one, those of Forever included | Nearly 1,500 facts of the legend, proven by quests, reputations, crafts and statistics |
+| People: 924 looked at, those with a role or something to say | Words written for 717 of them |
+| Named places: 920 looked at | A draft of the journal for about 600 of them, 44 regions and six capitals |
+| Calendar | Gestures, words and a page of the journal for the feasts |
+| Names in each language | The client's own, for places, peoples, factions and characters, even those it leaves in English |
+
+1. **Extract.** The tables of the client, and public databases for the texts of quests and people, give the facts: who, where, what.
+2. **Write.** AI models write each text in the language itself, in the voice of the world, from those facts. It is
+   not a translation of the English.
+3. **Check.** Another model reads each text against the data, then each language as a whole. Tests refuse a missing text, a
+   game term, leftover markup or a line too long for the chat.
+
+Nothing is generated while you play: the texts come with the addon, which only draws and assembles them. The texts of the quests
+themselves are not in this repository. Not everything in the game is used: books and famous items, for instance, are not yet, and
+some quests of Forever are only known by their title and objective.
 
 ## How the lines are made
 
@@ -81,7 +104,6 @@ flowchart LR
 - **Your legend.** About one speech in ten, in a greeting, a reunion or a toast, alludes to something you really did. Never to a
   fact you have hidden.
 - **The movement** follows the words: a nod if the line speaks of the head, a bow if it bows, a raised glass for a toast.
-
 - **The person.** Some 700 people of the world have words written for them: one does not talk to a king as one does to the
   brewer of Kharanos.
 - **The feasts.** Winter Veil, Hallow's End or the Midsummer Fire Festival bring their own acts and words while they last.
@@ -92,9 +114,9 @@ flowchart LR
 - The same line is not offered twice to the same person within 30 minutes, as long as another one can be found.
 - After each click, another line is ready.
 
-The library holds 1,600 to 2,400 pieces depending on the language. In a single situation (same place, same hour, same
-person), 2,000 greetings drawn in a row give between 550 and 700 different lines, depending on the tone, in French and in
-English.
+The library holds 2,400 to 2,900 pieces depending on the language, besides the words for well-known people. In a single
+situation (same place, same hour, same person), 2,000 greetings drawn in a row give about 550 to 750 different lines in French
+and in English, depending on the tone, and never fewer than 280 in the other languages.
 
 > [!TIP]
 > The line you read on hover is exactly the one that will be said: chance plays before the click, never after.
@@ -138,7 +160,7 @@ The addon writes what it saw happen, in the first person and in your character's
 | People met | When gestures went both ways with another player; one per day, with every name |
 | Deeds, crafts and factions | When a new fact enters your legend; three small deeds a day at most, the great ones always |
 
-Each language has about a thousand texts for them, spread over the four tones. Two times in three, the text for a region or a
+Each language has about 3,000 texts for them, spread over the four tones. Two times in three, the text for a region or a
 capital is one written for that very place: 44 regions and six capitals, seen by a visitor, by an enemy or by one of their own.
 
 Each one waits for you: **keep** it, **change** it or **discard** it. Once you have, the addon does not touch it again. A draft
@@ -162,13 +184,12 @@ The journal stays on your computer, one per character. Its settings are in *Opti
 
 ## Install
 
-1. Download `ForeverRP-x.y.z.zip` from the [releases](https://github.com/fmatsos/forever-rp/releases).
-2. Extract it into `World of Warcraft/_forever_/Interface/AddOns/`.
-3. Restart the game.
+1. Download the [`main` branch](https://github.com/fmatsos/forever-rp/archive/refs/heads/main.zip) and open the archive.
+2. Copy its `ForeverRP/` folder into `World of Warcraft/_forever_/Interface/AddOns/`.
+3. Restart the game: a reload of the interface is not enough when files have been added.
 
-> [!WARNING]
-> The latest release, 0.1.0, is older than this page: English and French only, without the line generator, the movements, the
-> journal or the options pages. To try them, copy the `ForeverRP/` folder of the `main` branch into `AddOns/`.
+This page describes the `main` branch. The packages of the [releases](https://github.com/fmatsos/forever-rp/releases) may be
+older than it.
 
 ## Use
 
@@ -203,7 +224,7 @@ Everything is set in *Options > AddOns > Forever RP*, never in the sheet or the 
 
 </details>
 
-## State of this version
+## State
 
 Played by one person so far, in French.
 
@@ -213,8 +234,7 @@ Played by one person so far, in French.
 - [x] Lines that suit the weather, the gear and the moment in every language
 - [ ] Legends shown to other players: yours stays on your side for now
 
-The other languages were written and proofread by AI models, against the client's own names and NPC texts. Corrections by
-native speakers are welcome: see [how a language is written](dev/LANGUAGES.md).
+No native speaker has proofread the other languages yet. Corrections are welcome: see [how a language is written](dev/LANGUAGES.md).
 
 > [!NOTE]
 > **Your data.** The addon keeps the players you met, the last emotes seen and a short log in its saved variables, on your
