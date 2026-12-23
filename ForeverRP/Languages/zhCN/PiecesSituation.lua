@@ -449,7 +449,7 @@ add("rustre", ALL, "manners", {
     { "一脸还没打过瘾的样子，", "aprescombat", nil, "mine combat solo", w = 2 },
     { "把脖子扭得嘎嘣一响，", "aprescombat", nil, "tete combat solo", w = 2 },
     { "抻抻胳膊腿看看零件齐不齐，", "revenant", "monte", "corps retour solo", w = 2 },
-    { "一脸“老子又回来了”的神气，", "revenant", nil, "mine retour solo", w = 2 },
+    { "一脸大难不死的神气，", "revenant", nil, "mine retour solo", w = 2 },
     { "掏掏还在嗡嗡响的耳朵，", "revenant", nil, "main retour solo", w = 2 },
     { "脚底下还有点打飘，", "revenant", "monte", "corps retour solo", w = 2 },
 })
@@ -475,7 +475,7 @@ add("mysterious", ALL, "manners", {
 })
 add("jovial", ALL, "manners", {
     { "意犹未尽地挥了两下拳头，", "aprescombat", nil, "main combat deuil solo", w = 2 },
-    { "一脸“看见我刚才多威风没”的表情，", "aprescombat", nil, "mine combat deuil solo", w = 2 },
+    { "一脸等人夸刚才那两下子的表情，", "aprescombat", nil, "mine combat deuil solo", w = 2 },
     { "哼着轻快的小调，", "aprescombat", nil, "voix combat deuil solo", w = 2 },
     { "脚下还踩着打架的步子，", "aprescombat", "monte moitauren", "corps combat solo", w = 2 },
     { "乐得像中了头彩似的，", "revenant", nil, "mine retour deuil solo", w = 2 },

@@ -213,6 +213,7 @@ for cell, source in pairs(sources) do
                 local first = text:match("^[^%s']+")
                 assert(({ en = 1, sans = 1, d = 1, avec = 1, comme = 1, du = 1, et = piece.voiced })[first] and (first == "et") == (piece.voiced == true), "whose? " .. where)
             end
+            if kind ~= "speech" then assert(not text:find(FRP.GRAMMAR[LANG].close, 1, true), "a speech in the act: " .. where) end
             if kind == "speech" then assert((text:find("[%.!%?]$") or text:find("。$") or text:find("！$") or text:find("？$")), where) end
             for _, pair in ipairs({ { 2, 2 }, { 2, 3 }, { 3, 2 }, { 3, 3 } }) do
                 playerSex = pair[2]

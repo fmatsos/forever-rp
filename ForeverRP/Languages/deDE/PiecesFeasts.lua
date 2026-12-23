@@ -1,0 +1,498 @@
+local _, FRP = ...
+
+-- German (deDE): pieces for the feasts of the game's calendar, written in the language. Same format as Pieces.lua;
+-- "greet" also stands for the introduction and for the NPCs.
+
+local P = FRP.PIECES.de
+local MEET = "greet friend"
+
+local function add(tone, gestures, kind, pieces)
+    for gesture in gestures:gmatch("%a+") do
+        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
+        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
+    end
+end
+
+---------------------------------------------------------------- Rustre (du)
+add("rustre", MEET, "acts", {
+    { "grüßt {cible} und klopft sich den Bauch wie Großvater Winter", "voiledhiver", "moitauren", "main", w = 4 },
+    { "grüßt {cible} mit zwei Fingern und strahlt wie ein Sonnwendfeuer", "solstice", "moimort", "main mine", w = 4 },
+    { "schneidet {cible} zum Gruß eine Kürbisfratze", "sanssaint", nil, "mine", w = 4 },
+    { "nickt {cible} zu und verdreht wegen all der Herzchen die Augen", "amour", nil, "tete yeux", w = 4 },
+    { "zeigt {cible} zum Gruß mit flacher Hand die Größe eines Waisenkindes", "enfants", nil, "main", weak = true, w = 4 },
+    { "ahmt vor {cible} mit beiden Händen eine platzende Rakete nach", "artifices", nil, "main", w = 4 },
+    { "lugt wie auf Eiersuche hinter {cible} und nickt dann", "jardin", nil, "yeux tete", w = 4 },
+    { "reckt vor {cible} zum Gruß die Faust zum Mond", "lunaire nuit dehors", nil, "main", w = 4 },
+    { "nickt {cible} ernst zu und legt die Faust an die Brust", "moissons", nil, "tete main mine", w = 4 },
+    { "winkt {cible} heran wie ein Schausteller vom Jahrmarkt", "sombrelune", nil, "main", w = 4 },
+})
+add("rustre", MEET, "speech", {
+    { "Frohes Winterhauchfest, du alter Griesgram.", "voiledhiver ami", nil, nil, w = 4 },
+    { "Frohes Winterhauchfest, oder was man da so sagt.", "voiledhiver", nil, nil, w = 4 },
+    { "Na, warst du brav? Großvater Winter fragt nach.", "voiledhiver", "pnj", nil, w = 4 },
+    { "Pass auf, ich hab gehört, hier fliegen Schneebälle.", "voiledhiver", nil, nil, w = 4 },
+
+    { "Schöne Sonnenwende. Verbrenn dir nichts.", "solstice", nil, nil, w = 4 },
+    { "Bei den Feuern wird sogar mir feierlich zumute. Fast.", "solstice", nil, nil, w = 4 },
+    { "Na, schon übers Feuer gesprungen?", "solstice", "pnj moitauren", nil, w = 4 },
+    { "Sonnenwende. Alle kokeln, keiner löscht.", "solstice", nil, nil, w = 4 },
+
+    { "Süßes oder Saures? Such dir was aus.", "sanssaint", nil, nil, w = 4 },
+    { "Hast du deinen Kopf noch? Der Reiter soll welche sammeln.", "sanssaint", "mort", nil, w = 4 },
+    { "Schlotternächte. Jeder Kürbis glotzt mich an.", "sanssaint", nil, nil, w = 4 },
+    { "Das sind unsere Nächte. Benimm dich.", "sanssaint moimort", "pnj", nil, w = 4 },
+
+    { "Liebe liegt in der Luft. Ich halt die Nase zu.", "amour", nil, nil, w = 4 },
+    { "Komm mir bloß nicht mit Pralinen.", "amour", "pnj", nil, w = 4 },
+    { "Na, schon ein Liebespfand eingesackt?", "amour", "pnj", nil, w = 4 },
+    { "Alle schenken sich Zeug und gucken dämlich.", "amour", nil, nil, w = 4 },
+
+    { "Kinderwoche. Überall kleine Leute, die Fragen stellen.", "enfants", "moignome", nil, w = 4 },
+    { "Die Waisen haben ihre Woche. Haben sie sich verdient.", "enfants", nil, nil, w = 4 },
+    { "Fluch jetzt nicht, es laufen Kinder rum.", "enfants", nil, nil, w = 4 },
+    { "So ein Knirps fragt einem Löcher in den Bauch. Ist auch mal schön.", "enfants", "moimort", nil, w = 4 },
+
+    { "Ein Fest mit Geknalle, so lob ich mir das.", "artifices", nil, nil, w = 4 },
+    { "Feuerwerk zu jeder Stunde. Schlafen kannst du vergessen.", "artifices", nil, nil, w = 4 },
+    { "Wenn's kracht, greif nicht gleich zur Waffe.", "artifices", nil, nil, w = 4 },
+    { "Ganz Azeroth verpulvert sein Geld. Recht so.", "artifices", nil, nil, w = 4 },
+
+    { "Na, wie viele Eier hast du schon gefunden?", "jardin", "pnj", nil, w = 4 },
+    { "Tritt nicht ins Gras, da liegen überall Eier.", "jardin dehors", nil, nil, w = 4 },
+    { "Nobelgartenfest. Erwachsene Leute kriechen durchs Gebüsch.", "jardin", nil, nil, w = 4 },
+    { "Finger weg von meinen Schatzeiern, klar?", "jardin", "pnj", nil, w = 4 },
+
+    { "Ein gutes Mondfest. Mögen deine Alten stolz auf dich sein.", "lunaire", nil, nil, w = 4 },
+    { "Mondfest. Sogar ich denk da an die Alten.", "lunaire", nil, nil, w = 4 },
+    { "Warst du schon bei den Ältesten? Die warten nicht ewig.", "lunaire", "pnj", nil, w = 4 },
+    { "Erst die Ahnen ehren, dann reinhauen. So gehört sich das.", "lunaire", "moimort", nil, w = 4 },
+
+    { "Erntedank. Heute denk ich an ein paar, die fehlen.", "moissons", nil, nil, w = 4 },
+    { "Vergiss die nicht, die für uns gefallen sind.", "moissons", "pnj", nil, w = 4 },
+    { "Die Tafel für die Gefallenen ist gedeckt. Gut so.", "moissons", nil, nil, w = 4 },
+    { "Ein ruhiges Erntedankfest wünsch ich.", "moissons", nil, nil, w = 4 },
+
+    { "Der Jahrmarkt ist da. Halt deinen Beutel fest.", "sombrelune", nil, nil, w = 4 },
+    { "Warst du bei Sayge? Mir hat der nichts Gescheites gesagt.", "sombrelune", "pnj", nil, w = 4 },
+    { "Silas Dunkelmond nimmt dir das letzte Kupfer, wirst sehen.", "sombrelune", nil, nil, w = 4 },
+    { "Dunkelmond-Jahrmarkt. Komische Vögel, gute Buden.", "sombrelune", nil, nil, w = 4 },
+})
+add("rustre", "toast", "speech", {
+    { "Auf Großvater Winter, den dicken Halunken!", "voiledhiver", nil, nil, w = 4 },
+    { "Auf volle Säcke und volle Krüge!", "voiledhiver", nil, nil, w = 4 },
+    { "Auf den längsten Tag und die kürzeste Reue!", "solstice", "pnj", nil, w = 4 },
+    { "Auf die Feuer, und dass die Bärte heil bleiben!", "solstice", nil, nil, w = 4 },
+    { "Auf alle, die ihren Kopf noch auf den Schultern haben!", "sanssaint", nil, nil, w = 4 },
+    { "Saures hatten wir genug. Jetzt was Ordentliches.", "sanssaint", "moimort", nil, w = 4 },
+    { "Auf die Liebe. Irgendwer muss ja.", "amour", nil, nil, w = 4 },
+    { "Auf alle, die diesmal leer ausgehen!", "amour", nil, nil, w = 4 },
+    { "Auf die kleinen Racker!", "enfants", nil, nil, w = 4 },
+    { "Auf dass jedes Waisenkind einen vollen Teller hat.", "enfants", nil, nil, w = 4 },
+    { "Auf alles, was knallt!", "artifices", nil, nil, w = 4 },
+    { "Trink, bevor die nächste Rakete dir in den Krug fliegt.", "artifices dehors", nil, nil, w = 4 },
+    { "Auf das größte Ei im Gebüsch!", "jardin", nil, nil, w = 4 },
+    { "Auf alle, die suchen und nichts finden. Also auf mich.", "jardin", nil, nil, w = 4 },
+    { "Auf die alten Knacker, denen wir alles verdanken!", "lunaire", nil, "laut", w = 4 },
+    { "Auf den Mond und die, die vor uns da waren.", "lunaire", nil, "laut", w = 4 },
+    { "Auf die, die nicht mehr mittrinken.", "moissons", nil, "laut", w = 4 },
+    { "Auf die Gefallenen. Ohne die stünden wir nicht hier.", "moissons", nil, "laut", w = 4 },
+    { "Auf den Jahrmarkt und alle, die da ihr Hemd verlieren!", "sombrelune", nil, nil, w = 4 },
+    { "Auf Silas, den größten Beutelschneider mit Zelt!", "sombrelune", "pnj", nil, w = 4 },
+})
+add("rustre", "farewell", "speech", {
+    { "Frohes Fest noch. Und friss nicht alle Plätzchen.", "voiledhiver", "moimort pnj", nil, w = 4 },
+    { "Ich verzieh mich, bevor mich ein Schneeball erwischt.", "voiledhiver", nil, nil, w = 4 },
+    { "Schöne Sonnenwende noch. Komm den Flammen nicht zu nah.", "solstice", nil, nil, w = 4 },
+    { "Ich geh Feuer gucken. Mach's gut.", "solstice", nil, nil, w = 4 },
+    { "Lass dich nicht vom Reiter ohne Kopf erwischen.", "sanssaint", nil, nil, w = 4 },
+    { "Gruselige Nächte noch. Und schlotter nicht so.", "sanssaint", "pnj", nil, w = 4 },
+    { "Ich hau ab, bevor mich noch einer lieb hat.", "amour", nil, nil, w = 4 },
+    { "Mach's gut. Und lass dir nichts Süßes ins Ohr säuseln.", "amour", "pnj", nil, w = 4 },
+    { "Mach's gut. Und sei den Kleinen ein Vorbild, falls du das kannst.", "enfants", "pnj", nil, w = 4 },
+    { "Ich muss weiter, sonst fragt mich noch ein Kind, warum.", "enfants", nil, nil, w = 4 },
+    { "Mach's gut, und lass dir nicht die Augenbrauen wegsprengen.", "artifices", "moimort", nil, w = 4 },
+    { "Viel Spaß beim Geknalle. Ich such mir einen guten Platz.", "artifices", nil, nil, w = 4 },
+    { "Ich geh Eier suchen. Sag's keinem.", "jardin", nil, nil, w = 4 },
+    { "Viel Glück im Gebüsch.", "jardin", nil, nil, w = 4 },
+    { "Gutes Mondfest noch. Grüß deine Alten.", "lunaire", nil, nil, w = 4 },
+    { "Ich geh ein paar Raketen für die Ahnen hochjagen.", "lunaire", nil, nil, w = 4 },
+    { "Mach's gut. Und bleib am Leben, Gefallene haben wir genug.", "moissons", "pnj", nil, w = 4 },
+    { "Ich geh still an jemanden denken. Bis dann.", "moissons", nil, nil, w = 4 },
+    { "Ich geh mein Glück an den Buden versenken.", "sombrelune", nil, nil, w = 4 },
+    { "Mach's gut. Und verspiel nicht deine Hosen.", "sombrelune", "pnj", nil, w = 4 },
+})
+add("rustre", "thanks", "speech", {
+    { "Danke. Besser als alles, was Großvater Winter im Sack hat.", "voiledhiver", nil, nil, w = 4 },
+    { "Danke. Dafür trag ich dir Holz zum Sonnwendfeuer.", "solstice", nil, nil, w = 4 },
+    { "Danke. Endlich mal Süßes ohne Saures.", "sanssaint", nil, nil, w = 4 },
+    { "Danke. Aber glaub ja nicht, dass du jetzt Pralinen kriegst.", "amour", "pnj", nil, w = 4 },
+    { "Danke. Da können sich die Kleinen was abgucken.", "enfants", "moignome", nil, w = 4 },
+    { "Danke. Dafür lass ich eine Rakete für dich steigen.", "artifices", nil, nil, w = 4 },
+    { "Danke. Wenn ich zwei Eier find, kriegst du eins.", "jardin", nil, nil, w = 4 },
+    { "Danke. Du kriegst einen Platz beim Festmahl neben mir.", "lunaire", "moimort", nil, w = 4 },
+    { "Danke. Gut, dass man nicht alles allein tragen muss.", "moissons", nil, nil, w = 4 },
+    { "Danke. Das war mehr wert als jede Bude auf dem Jahrmarkt.", "sombrelune", nil, nil, w = 4 },
+})
+
+---------------------------------------------------------------- Noble (Ihr)
+add("noble", MEET, "acts", {
+    { "entbietet {cible} mit einer Verneigung den Winterhauchgruß", "voiledhiver", "monte", "corps tete", w = 4 },
+    { "grüßt {cible} mit offener Hand im Zeichen der Sonnenwende", "solstice", nil, "main", w = 4 },
+    { "verneigt sich vor {cible} mit dem Ernst der Schlotternächte", "sanssaint", "monte", "corps tete mine", w = 4 },
+    { "schenkt {cible} ein artiges Lächeln wie ein Liebespfand", "amour", "pnj", "mine", w = 4 },
+    { "grüßt {cible} mit sanfter Stimme wie vor einem scheuen Kind", "enfants", nil, "voix mine", w = 4 },
+    { "beschreibt zum Gruß vor {cible} mit der Hand den Bogen einer Rakete", "artifices", nil, "main", w = 4 },
+    { "grüßt {cible} mit einer Geste wie beim Überreichen eines Schatzeies", "jardin", nil, "main", w = 4 },
+    { "verneigt sich vor {cible} nach der Sitte des Mondfestes", "lunaire", "monte", "corps tete", w = 4 },
+    { "legt im Gedenken die Hand auf die Brust und grüßt {cible}", "moissons", nil, "main mine", w = 4 },
+    { "begrüßt {cible} mit der schwungvollen Geste eines Jahrmarktsmeisters", "sombrelune", nil, "main corps", w = 4 },
+})
+add("noble", MEET, "speech", {
+    { "Ein gesegnetes Winterhauchfest wünsche ich Euch.", "voiledhiver", nil, nil, w = 4 },
+    { "Möge Großvater Winter Euch wohlgesinnt sein.", "voiledhiver", nil, nil, w = 4 },
+    { "In diesen Tagen öffnen sich Türen, die sonst verschlossen bleiben.", "voiledhiver", nil, nil, w = 4 },
+    { "Es tut gut, Azeroth einmal fröhlich zu sehen.", "voiledhiver", nil, nil, w = 4 },
+
+    { "Eine lichte Sonnenwende wünsche ich Euch.", "solstice", nil, nil, w = 4 },
+    { "Mögen die Sonnwendfeuer Euch Glück bringen.", "solstice", nil, nil, w = 4 },
+    { "Das Jahr steht auf seiner Höhe. Genießt es.", "solstice", nil, nil, w = 4 },
+    { "Wo die Feuer brennen, sind Fremde willkommen.", "solstice", nil, nil, w = 4 },
+
+    { "Ruhige Schlotternächte wünsche ich Euch.", "sanssaint", nil, nil, w = 4 },
+    { "In diesen Nächten gebührt den Verlassenen unsere Achtung.", "sanssaint", "moimort mort", nil, w = 4 },
+    { "Diese Nächte erinnern daran, wie wir uns von der Geißel losrissen.", "sanssaint moimort", "mort", nil, w = 4 },
+    { "Seid auf der Hut, in diesen Nächten treibt man Schabernack.", "sanssaint", nil, nil, w = 4 },
+
+    { "Möge Euch in diesen Tagen jemand eine Freude bereiten.", "amour", nil, nil, w = 4 },
+    { "Zuneigung offen zu zeigen, ist keine Schande.", "amour", nil, nil, w = 4 },
+    { "Selbst die Wachen tragen dieser Tage ein Lächeln.", "amour", "garde", nil, w = 4 },
+    { "Habt Ihr schon ein Zeichen der Zuneigung empfangen?", "amour", "pnj", nil, w = 4 },
+
+    { "Vergesst in dieser Woche die Waisen nicht.", "enfants", "pnj", nil, w = 4 },
+    { "Eine gesegnete Kinderwoche wünsche ich Euch.", "enfants", nil, nil, w = 4 },
+    { "Ein Kind an der Hand lehrt uns, langsamer zu gehen.", "enfants", nil, nil, w = 4 },
+    { "Wofür streiten wir, wenn nicht für die Kleinen?", "enfants", nil, nil, w = 4 },
+
+    { "Azeroth feiert. Möget Ihr Grund haben mitzufeiern.", "artifices", nil, nil, w = 4 },
+    { "Möge Euer Jahr so hell werden wie ein Feuerwerk.", "artifices", nil, nil, w = 4 },
+    { "In jeder Hauptstadt steigen nun Lichter auf.", "artifices", nil, nil, w = 4 },
+    { "Ein frohes Feuerwerksfestival wünsche ich Euch.", "artifices", nil, nil, w = 4 },
+
+    { "Ein gesegnetes Nobelgartenfest wünsche ich Euch.", "jardin", nil, nil, w = 4 },
+    { "Möge Euch beim Suchen das Glück hold sein.", "jardin", "pnj", nil, w = 4 },
+    { "Wer geduldig sucht, wird im Grase fündig.", "jardin", nil, nil, w = 4 },
+    { "Auch die Würdigsten bücken sich dieser Tage nach Eiern.", "jardin", nil, nil, w = 4 },
+
+    { "Mögen Eure Ältesten Euch segnen.", "lunaire", nil, nil, w = 4 },
+    { "Ein friedvolles Mondfest wünsche ich Euch.", "lunaire", nil, nil, w = 4 },
+    { "Die Weisheit der Alten leite Eure Schritte.", "lunaire", nil, nil, w = 4 },
+    { "Die Druiden der Mondlichtung laden uns alle ein. Welch Großmut.", "lunaire", nil, nil, w = 4 },
+
+    { "Gedenken wir derer, die für uns fielen.", "moissons", nil, nil, w = 4 },
+    { "Ein friedliches Erntedankfest wünsche ich Euch.", "moissons", nil, nil, w = 4 },
+    { "Kein Opfer soll vergessen sein.", "moissons", nil, nil, w = 4 },
+    { "Habt auch Ihr jemanden, dessen Ihr gedenkt?", "moissons", "pnj", nil, w = 4 },
+
+    { "Der Dunkelmond-Jahrmarkt ist eingekehrt. Gönnt Euch die Zerstreuung.", "sombrelune", "pnj", nil, w = 4 },
+    { "Möge Sayge Euch Gutes weissagen.", "sombrelune", nil, nil, w = 4 },
+    { "Man sagt, der Jahrmarkt zeige Wunder aus allen Himmelsrichtungen.", "sombrelune", nil, nil, w = 4 },
+    { "Auch ernste Gemüter dürfen einmal um einen Preis spielen.", "sombrelune", nil, nil, w = 4 },
+})
+add("noble", "toast", "speech", {
+    { "Auf Großvater Winter und alle, die gern geben!", "voiledhiver", nil, nil, w = 4 },
+    { "Auf ein friedliches Winterhauchfest für jedes Haus.", "voiledhiver", nil, nil, w = 4 },
+    { "Auf das Licht des längsten Tages!", "solstice", nil, nil, w = 4 },
+    { "Mögen die Feuer alles Unheil von uns fernhalten.", "solstice", nil, nil, w = 4 },
+    { "Auf die Freiheit der Verlassenen von der Geißel.", "sanssaint", nil, nil, w = 4 },
+    { "Auf dass kein Wille je wieder gebrochen werde.", "sanssaint", nil, nil, w = 4 },
+    { "Auf jene, denen unsere Gedanken gehören.", "amour", nil, nil, w = 4 },
+    { "Auf die Zuneigung, die keinen Lohn verlangt.", "amour", nil, nil, w = 4 },
+    { "Auf die Kinder Azeroths. Mögen sie in Frieden aufwachsen.", "enfants", nil, nil, w = 4 },
+    { "Auf alle, die ein fremdes Kind wie ihr eigenes hüten.", "enfants", nil, nil, w = 4 },
+    { "Auf Azeroth, das noch immer zu feiern weiß!", "artifices", nil, nil, w = 4 },
+    { "Möge unser Ruhm länger währen als eine Rakete.", "artifices", nil, nil, w = 4 },
+    { "Auf neues Grün und glückliche Funde.", "jardin", nil, nil, w = 4 },
+    { "Auf die jungen Helden, die sich nun beweisen wollen.", "jardin", nil, nil, w = 4 },
+    { "Auf die Ältesten und ihre Weisheit.", "lunaire", nil, "laut", w = 4 },
+    { "Auf den alten Sieg der Mondlichtung über das Unheil.", "lunaire", nil, "laut", w = 4 },
+    { "Auf die gefallenen Helden. Ihr Name bleibe.", "moissons", nil, "laut", w = 4 },
+    { "Auf jene, die alles gaben, damit uns etwas bleibt.", "moissons", nil, "laut", w = 4 },
+    { "Auf den Jahrmarkt und die Wunder, die er mit sich führt.", "sombrelune", nil, nil, w = 4 },
+    { "Möge das Schicksal Euch günstiger sein als die Spielbuden.", "sombrelune", nil, nil, w = 4 },
+})
+add("noble", "farewell", "speech", {
+    { "Kehrt wohlbehalten an ein warmes Feuer zurück. Frohes Fest.", "voiledhiver", "moimort mort pnj", nil, w = 4 },
+    { "Lebt wohl, und ein gnädiges Winterhauchfest.", "voiledhiver", nil, nil, w = 4 },
+    { "Lebt wohl. Möge die Sonne Euch gewogen bleiben.", "solstice", nil, nil, w = 4 },
+    { "Gehabt Euch wohl, und eine gute Sonnenwende.", "solstice", nil, nil, w = 4 },
+    { "Lebt wohl, und bleibt in diesen Nächten wachsam.", "sanssaint", nil, nil, w = 4 },
+    { "Möge Euch kein Reiter ohne Kopf begegnen. Lebt wohl.", "sanssaint", nil, nil, w = 4 },
+    { "Lebt wohl. Möge jemand an Euch denken.", "amour", nil, nil, w = 4 },
+    { "Ich empfehle mich. Grüßt, wen Ihr liebt.", "amour", nil, nil, w = 4 },
+    { "Lebt wohl, und habt ein offenes Ohr für die Kleinen.", "enfants", nil, nil, w = 4 },
+    { "Gehabt Euch wohl. Möge jedes Kind fröhlich sein.", "enfants", nil, nil, w = 4 },
+    { "Lebt wohl, und erfreut Euch an den Lichtern.", "artifices", nil, nil, w = 4 },
+    { "Ich verabschiede mich. Ein glanzvolles Fest Euch.", "artifices", nil, nil, w = 4 },
+    { "Lebt wohl, und findet, was verborgen liegt.", "jardin", nil, nil, w = 4 },
+    { "Gehabt Euch wohl. Noch viel Freude am Nobelgartenfest.", "jardin", nil, nil, w = 4 },
+    { "Lebt wohl. Die Ahnen mögen über Euch wachen.", "lunaire", nil, nil, w = 4 },
+    { "Ich gehe nun, die Ältesten zu ehren. Gehabt Euch wohl.", "lunaire", nil, nil, w = 4 },
+    { "Lebt wohl. Haltet Eure Lieben in Ehren.", "moissons", nil, nil, w = 4 },
+    { "Ich gehe, um der Gefallenen zu gedenken. Lebt wohl.", "moissons", nil, nil, w = 4 },
+    { "Lebt wohl. Möge das Glück an den Buden mit Euch sein.", "sombrelune", "pnj", nil, w = 4 },
+    { "Gehabt Euch wohl, vielleicht sieht man sich zwischen den Zelten.", "sombrelune", "pnj", nil, w = 4 },
+})
+add("noble", "thanks", "speech", {
+    { "Habt Dank. Ein schöneres Winterhauchgeschenk gibt es kaum.", "voiledhiver", nil, nil, w = 4 },
+    { "Habt Dank. Ihr macht diese Sonnenwende heller.", "solstice", nil, nil, w = 4 },
+    { "Habt Dank. Selbst in diesen Nächten gibt es gute Seelen.", "sanssaint", nil, nil, w = 4 },
+    { "Ich danke Euch. Solche Güte passt wohl zu diesem Fest.", "amour", nil, nil, w = 4 },
+    { "Habt Dank. Ein Kind könnte von Euch lernen.", "enfants", nil, nil, w = 4 },
+    { "Ich danke Euch. Das verdiente einen Gruß aus Feuer am Himmel.", "artifices", nil, nil, w = 4 },
+    { "Habt Dank. Ich habe Besseres gefunden als jedes Schatzei.", "jardin", nil, nil, w = 4 },
+    { "Habt Dank. Eure Ältesten haben Euch gut gelehrt.", "lunaire", nil, nil, w = 4 },
+    { "Ich danke Euch. Die Lebenden sollen füreinander einstehen.", "moissons", "moimort", nil, w = 4 },
+    { "Habt Dank. Das war mehr wert als jeder Preis vom Jahrmarkt.", "sombrelune", nil, nil, w = 4 },
+})
+
+---------------------------------------------------------------- Mysterious (Ihr)
+add("mysterious", MEET, "acts", {
+    { "späht erst über die Schulter nach Großvater Winter und grüßt dann {cible}", "voiledhiver", nil, "yeux tete", w = 4 },
+    { "zeichnet zum Gruß vor {cible} einen Kreis wie eine Sonnenscheibe in die Luft", "solstice", nil, "main", w = 4 },
+    { "grüßt {cible} mit dem starren Grinsen einer Kürbislaterne", "sanssaint", nil, "mine", w = 4 },
+    { "legt vor {cible} vielsagend einen Finger an die Lippen und nickt", "amour", nil, "main tete", w = 4 },
+    { "grüßt {cible} mit einer flinken Geste aus alten Kinderspielen", "enfants", nil, "main", w = 4 },
+    { "öffnet vor {cible} jäh die Faust wie einen Funkenregen", "artifices", nil, "main", w = 4 },
+    { "nickt {cible} mit der Miene [eines Versteckkenners|einer Versteckkennerin] zu", "jardin", nil, "tete", w = 4 },
+    { "hebt den Blick zum Mond und dann grüßend zu {cible}", "lunaire nuit dehors", nil, "yeux", w = 4 },
+    { "grüßt {cible} mit einem langen Nicken wie für die Abwesenden", "moissons", nil, "tete mine", w = 4 },
+    { "deutet vor {cible} eine Verbeugung an wie vor einem Zelt voller Wunder", "sombrelune", "monte", "corps", w = 4 },
+})
+add("mysterious", MEET, "speech", {
+    { "Großvater Winter weiß mehr, als er sagt.", "voiledhiver", nil, nil, w = 4 },
+    { "Wer füllt wohl all die Päckchen? Fragt nicht zu laut.", "voiledhiver", nil, nil, w = 4 },
+    { "Ein Schneemann hat mich angesehen. Ich sage nur, wie es ist.", "voiledhiver", nil, nil, w = 4 },
+    { "Winterhauch. Die Zeit der verschnürten Geheimnisse.", "voiledhiver", nil, nil, w = 4 },
+
+    { "Lest in den Flammen, so Ihr Geduld habt... Eine gute Sonnenwende.", "solstice", nil, nil, w = 4 },
+    { "Wenn die Feuer brennen, werden die Schatten länger.", "solstice", nil, nil, w = 4 },
+    { "Manches sagt man nur an einem Sonnwendfeuer.", "solstice", nil, nil, w = 4 },
+    { "Die Flammen flüstern dieser Tage. Hört Ihr sie?", "solstice", nil, nil, w = 4 },
+
+    { "Die Kürbisse haben Ohren. Sprecht leise.", "sanssaint", nil, nil, w = 4 },
+    { "Irgendwo sucht ein Reiter seinen Kopf.", "sanssaint", nil, nil, w = 4 },
+    { "Der Schleier ist dünn in den Schlotternächten.", "sanssaint", nil, nil, w = 4 },
+    { "Unsere Nächte. Die Lebenden spielen bloß Grusel.", "sanssaint moimort", "pnj", nil, w = 4 },
+
+    { "Jemand hat ein Geheimnis. Dieser Tage hat jeder eines.", "amour", nil, nil, w = 4 },
+    { "Nicht jedes Geschenk verrät, von wem es kommt.", "amour", nil, nil, w = 4 },
+    { "Die Liebe liegt in der Luft. Verdächtig süß.", "amour", "moimort", nil, w = 4 },
+    { "Ein Blick hier, ein Briefchen dort... Ich habe nichts gesehen.", "amour", nil, nil, w = 4 },
+
+    { "Kinder sehen, was wir längst übersehen.", "enfants", nil, nil, w = 4 },
+    { "Die Waisen wissen mehr über diese Städte, als man ahnt.", "enfants", nil, nil, w = 4 },
+    { "Eines dieser Kinder wird einst Geschichte schreiben. Welches wohl?", "enfants", nil, nil, w = 4 },
+    { "Hütet Eure Worte. Kleine Ohren sind überall.", "enfants", nil, nil, w = 4 },
+
+    { "Wo es ständig kracht, überhört man leicht die leisen Dinge.", "artifices", nil, nil, w = 4 },
+    { "Jedes Licht erlischt. Genießt es, solange es währt.", "artifices", nil, nil, w = 4 },
+    { "Ein guter Lärm, um Geheimnisse auszutauschen.", "artifices", nil, nil, w = 4 },
+    { "Wer zündet all diese Raketen? Niemand schläft, niemand fragt.", "artifices", nil, nil, w = 4 },
+
+    { "Alles Wertvolle liegt versteckt. Manchmal im Gras.", "jardin", nil, nil, w = 4 },
+    { "Ich kenne ein Versteck... Nein, das bleibt bei mir.", "jardin", nil, nil, w = 4 },
+    { "Wer hat all die Eier gelegt? Eine Henne war es wohl kaum.", "jardin", nil, nil, w = 4 },
+    { "Seht unter jeden Strauch. Irgendwer hat dort etwas verborgen.", "jardin", "pnj", nil, w = 4 },
+
+    { "Die Alten hören zu. Gerade jetzt.", "lunaire", nil, nil, w = 4 },
+    { "Der Mond vergisst keine Namen.", "lunaire", nil, nil, w = 4 },
+    { "Ein uraltes Unheil fiel einst. Die Druiden sprechen noch davon.", "lunaire", nil, nil, w = 4 },
+    { "Fragt die Ältesten, aber fragt mit Bedacht.", "lunaire", nil, nil, w = 4 },
+
+    { "Ein Platz an der Tafel bleibt für jene, die nicht kommen.", "moissons", nil, nil, w = 4 },
+    { "Die Gefallenen schweigen. Hören wir ihnen zu.", "moissons", nil, nil, w = 4 },
+    { "Jede Ernte hat ihren Preis. Manche zahlten alles.", "moissons", nil, nil, w = 4 },
+    { "Es gibt Namen, die man dieser Tage leise nennt.", "moissons", nil, nil, w = 4 },
+
+    { "Sayge sieht Dinge. Ob man sie wissen will, ist eine andere Frage.", "sombrelune", nil, nil, w = 4 },
+    { "Der Jahrmarkt kommt, der Jahrmarkt geht. Wohin, weiß keiner recht.", "sombrelune", nil, nil, w = 4 },
+    { "Hinter den Zelten liegt manches, das nicht zur Schau steht.", "sombrelune", nil, nil, w = 4 },
+    { "Silas Dunkelmond lächelt zu viel. Gebt acht.", "sombrelune", "pnj", nil, w = 4 },
+})
+add("mysterious", "toast", "speech", {
+    { "Auf das, was unter dem Winterhauchbaum wartet.", "voiledhiver", nil, nil, w = 4 },
+    { "Auf den alten Bärtigen und seine stillen Wege.", "voiledhiver", nil, nil, w = 4 },
+    { "Auf das, was die Flammen verschweigen.", "solstice", nil, nil, w = 4 },
+    { "Auf die kürzeste aller Nächte und was in ihr geschieht.", "solstice", nil, nil, w = 4 },
+    { "Auf alles, was nachts an die Tür klopft.", "sanssaint", nil, nil, w = 4 },
+    { "Auf die, die nicht ruhen. Sie wissen warum.", "sanssaint", nil, nil, w = 4 },
+    { "Auf den Namen, den Ihr nicht nennt.", "amour", nil, nil, w = 4 },
+    { "Auf Briefe ohne Absender.", "amour", nil, nil, w = 4 },
+    { "Auf die Kinder und ihre unbequemen Fragen.", "enfants", nil, nil, w = 4 },
+    { "Auf das, was wir ihnen eines Tages erzählen müssen.", "enfants", nil, nil, w = 4 },
+    { "Auf die Funken und die Stille danach.", "artifices", nil, nil, w = 4 },
+    { "Auf alles, was nur einmal aufleuchtet.", "artifices", nil, nil, w = 4 },
+    { "Auf das, was noch niemand gefunden hat.", "jardin", nil, nil, w = 4 },
+    { "Auf gute Verstecke.", "jardin", nil, nil, w = 4 },
+    { "Auf die Ahnen, die uns zusehen.", "lunaire", nil, "laut", w = 4 },
+    { "Auf den Mond. Er hat alles gesehen.", "lunaire", nil, "laut", w = 4 },
+    { "Auf die leeren Plätze.", "moissons", nil, "laut", w = 4 },
+    { "Auf jene, deren Geschichte niemand zu Ende hörte.", "moissons", nil, "laut", w = 4 },
+    { "Auf die Weissagungen, die nicht eintreffen.", "sombrelune", nil, nil, w = 4 },
+    { "Auf das, was Silas in seinen Kisten führt.", "sombrelune", nil, nil, w = 4 },
+})
+add("mysterious", "farewell", "speech", {
+    { "Schaut einmal in Eure Stiefel. Mehr sage ich nicht.", "voiledhiver", "tauren pnj", nil, w = 4 },
+    { "Ein frohes Winterhauchfest... und gebt auf die Päckchen acht.", "voiledhiver", nil, nil, w = 4 },
+    { "Geht, und mögen die Feuer Euch den Weg zeigen.", "solstice", "pnj", nil, w = 4 },
+    { "Wir sehen uns, wenn die Glut spricht.", "solstice", nil, nil, w = 4 },
+    { "Dreht Euch nicht um, wenn es hinter Euch wiehert.", "sanssaint", nil, nil, w = 4 },
+    { "Lebt wohl. Und zählt die Schatten.", "sanssaint", nil, nil, w = 4 },
+    { "Lebt wohl. Vielleicht wartet schon jemand, wer weiß.", "amour", nil, nil, w = 4 },
+    { "Ich verschwinde. Liebesboten soll man nicht aufhalten.", "amour", nil, nil, w = 4 },
+    { "Lebt wohl. Und hört zu, wenn ein Kind etwas flüstert.", "enfants", nil, nil, w = 4 },
+    { "Geht behutsam. Irgendwo spielt jemand Verstecken.", "enfants", "pnj", nil, w = 4 },
+    { "Beim nächsten Knall bin ich fort.", "artifices", nil, nil, w = 4 },
+    { "Lebt wohl. Achtet auf das, was die Lichter verraten.", "artifices", nil, nil, w = 4 },
+    { "Ich gehe. Manches Nest wartet nicht.", "jardin", nil, nil, w = 4 },
+    { "Lebt wohl, und schaut zweimal ins Gras.", "jardin", nil, nil, w = 4 },
+    { "Der Mond begleite Euch, ob Ihr wollt oder nicht.", "lunaire", nil, nil, w = 4 },
+    { "Lebt wohl. Die Ahnen wissen, wo Ihr seid.", "lunaire", nil, nil, w = 4 },
+    { "Geht in Frieden. Niemand geht ganz allein.", "moissons", nil, nil, w = 4 },
+    { "Lebt wohl und bewahrt die Erinnerung.", "moissons", nil, nil, w = 4 },
+    { "Die Karten sagen, wir sehen uns wieder.", "sombrelune", nil, nil, w = 4 },
+    { "Lebt wohl. Traut keinem Spiel, das leicht aussieht.", "sombrelune", nil, nil, w = 4 },
+})
+add("mysterious", "thanks", "speech", {
+    { "Meinen Dank. Großvater Winter wird davon erfahren.", "voiledhiver", nil, nil, w = 4 },
+    { "Ich danke Euch. Das Feuer merkt sich solche Taten.", "solstice", nil, nil, w = 4 },
+    { "Dank Euch. Euch soll kein Spuk behelligen.", "sanssaint", nil, nil, w = 4 },
+    { "Meinen Dank. Ich verrate niemandem, wie gütig Ihr seid.", "amour", nil, nil, w = 4 },
+    { "Ich danke Euch. Ein Kind hätte es Euch vorhergesagt.", "enfants", nil, nil, w = 4 },
+    { "Meinen Dank. Eure Tat leuchtet länger als jede Rakete.", "artifices", nil, nil, w = 4 },
+    { "Dank Euch. So etwas findet man selten, selbst wenn man sucht.", "jardin", nil, nil, w = 4 },
+    { "Ich danke Euch. Die Ahnen haben es gesehen.", "lunaire", nil, nil, w = 4 },
+    { "Meinen Dank. Auch das will erinnert sein.", "moissons", nil, nil, w = 4 },
+    { "Ich danke Euch. Das stand wohl in keiner Weissagung.", "sombrelune", nil, nil, w = 4 },
+})
+
+---------------------------------------------------------------- Jovial (Ihr)
+add("jovial", MEET, "acts", {
+    { "begrüßt {cible} mit einem dröhnenden Hoho wie Großvater Winter", "voiledhiver", nil, "voix", w = 4 },
+    { "wedelt sich Luft zu und winkt {cible} fröhlich herbei", "solstice", "moimort froid", "main", w = 4 },
+    { "erschreckt {cible} mit einem fröhlichen Buh", "sanssaint", "pnj", "voix", w = 4 },
+    { "formt vor {cible} mit den Händen ein Herz", "amour", "pnj", "main", w = 4 },
+    { "winkt {cible} mit beiden Händen zu wie ein aufgeregtes Kind", "enfants", "monte", "main", w = 4 },
+    { "ruft vor {cible} laut Peng und lacht zum Gruß", "artifices", nil, "voix mine", w = 4 },
+    { "zieht zum Gruß ein unsichtbares Ei hinter dem Ohr von {cible} hervor", "jardin", "pnj monte trophaut", "main contact", w = 4 },
+    { "verneigt sich vor {cible} so tief wie vor einem Ältesten und grinst", "lunaire", "monte", "corps mine", w = 4 },
+    { "prostet {cible} zum Erntedank mit einem unsichtbaren Krug zu", "moissons", nil, "main", w = 4 },
+    { "verbeugt sich vor {cible} wie ein Gaukler vom Jahrmarkt", "sombrelune", "monte", "corps", w = 4 },
+})
+add("jovial", MEET, "speech", {
+    { "Frohes Winterhauchfest! Ich habe nichts eingepackt, außer mir selbst.", "voiledhiver", nil, nil, w = 4 },
+    { "Falls Ihr Großvater Winter seht: Ich war brav. Größtenteils.", "voiledhiver", nil, nil, w = 4 },
+    { "Ein Schneemann und ich, wir haben dieselbe Figur.", "voiledhiver", "moimort moitauren", nil, w = 4 },
+    { "Geschenke überall, und keines mit meinem Namen. Noch!", "voiledhiver", nil, nil, w = 4 },
+
+    { "Schöne Sonnenwende! Bin ich schon so verräuchert wie alle anderen?", "solstice", nil, nil, w = 4 },
+    { "Überall Feuer, und endlich bin nicht ich schuld.", "solstice", nil, nil, w = 4 },
+    { "Fröhliches Sonnenwendfest! Lasst nichts anbrennen.", "solstice", nil, nil, w = 4 },
+    { "Ich wollte übers Feuer springen. Dann habe ich nachgedacht.", "solstice", nil, nil, w = 4 },
+
+    { "Süßes oder Saures! Ich nehme auch beides.", "sanssaint", "moimort", nil, w = 4 },
+    { "Fröhliches Schlottern allerseits!", "sanssaint", nil, nil, w = 4 },
+    { "Unser Fest! Gruselt Euch ruhig, wir haben Übung.", "sanssaint moimort", nil, nil, w = 4 },
+    { "Der Kopflose sucht Ersatz. Meiner passt ihm hoffentlich nicht.", "sanssaint", nil, nil, w = 4 },
+
+    { "Falls Ihr Pralinen loswerden müsst, ich opfere mich.", "amour", "moimort pnj", nil, w = 4 },
+    { "Alles rosa! Sogar die Wachen lächeln, das macht mir Sorgen.", "amour", "garde", nil, w = 4 },
+    { "Liebe liegt in der Luft. Ich muss davon niesen.", "amour", "moimort", nil, w = 4 },
+    { "Na, schon einen Verehrer abgewimmelt?", "amour", "pnj", nil, w = 4 },
+
+    { "Kinderwoche! Ich habe mich noch nie so erwachsen gefühlt.", "enfants", nil, nil, w = 4 },
+    { "Falls ein Kind fragt: ich bin ein großer Held.", "enfants", "moignome", nil, w = 4 },
+    { "Die Kleinen haben mehr Ausdauer als jedes Reittier.", "enfants", nil, nil, w = 4 },
+    { "Habt Ihr auch schon hundertmal ‚Warum‘ gehört?", "enfants", "pnj", nil, w = 4 },
+
+    { "Wumm! Schönes Feuerwerksfestival!", "artifices", nil, nil, w = 4 },
+    { "Jede Stunde Feuerwerk! Meine Ohren haben aufgegeben.", "artifices", nil, nil, w = 4 },
+    { "Ich durfte auch eine Rakete halten. Also fast.", "artifices", nil, nil, w = 4 },
+    { "Bunte Funken für alle, und keiner fragt, was das kostet!", "artifices", nil, nil, w = 4 },
+
+    { "Habt Ihr ein Ei übrig? Mein Fund ist... überschaubar.", "jardin", "pnj", nil, w = 4 },
+    { "Ich suche Eier. Würdevoll, versteht sich.", "jardin", nil, nil, w = 4 },
+    { "Frohes Nobelgartenfest! Vorsicht, wo Ihr Euch hinsetzt.", "jardin", nil, nil, w = 4 },
+    { "Ganz Azeroth im Gebüsch. Herrlich!", "jardin", nil, nil, w = 4 },
+
+    { "Frohes Mondfest! Meine Ahnen fänden mich sicher zu laut.", "lunaire", nil, nil, w = 4 },
+    { "Festmahl und Feuerwerk! Die Alten wussten zu leben.", "lunaire", nil, nil, w = 4 },
+    { "Bei den Ältesten lohnt sich Höflichkeit, die haben Münzen!", "lunaire", nil, nil, w = 4 },
+    { "Wenn Ihr mich sucht, ich bin beim Festmahl.", "lunaire", "moimort pnj", nil, w = 4 },
+
+    { "Frohes Erntedankfest! Schön, dass Ihr mit uns hier seid.", "moissons", nil, nil, w = 4 },
+    { "Die Helden von einst hätten gewollt, dass wir zulangen.", "moissons", "moimort", nil, w = 4 },
+    { "Eine lange Tafel und gute Erinnerungen, was will man mehr?", "moissons", nil, nil, w = 4 },
+    { "Erzählt mir von Euren Helden, ich erzähle von meinen.", "moissons", "pnj", nil, w = 4 },
+
+    { "Auf zum Jahrmarkt! Mein Geld will ohnehin weg.", "sombrelune", nil, nil, w = 4 },
+    { "Sayge hat mir Großes vorhergesagt. Oder Magenweh.", "sombrelune", "moimort", nil, w = 4 },
+    { "Ich bin ein Meister der Jahrmarktsspiele. Im Verlieren.", "sombrelune", nil, nil, w = 4 },
+    { "Der Jahrmarkt ist da! Habt Ihr schon alles bestaunt?", "sombrelune", "pnj", nil, w = 4 },
+})
+add("jovial", "toast", "speech", {
+    { "Auf Großvater Winter und seinen unerschöpflichen Sack!", "voiledhiver", nil, nil, w = 4 },
+    { "Auf Geschenke, die man nicht umtauschen möchte!", "voiledhiver", nil, nil, w = 4 },
+    { "Auf die Sonne! Sie darf länger bleiben.", "solstice jour", nil, nil, w = 4 },
+    { "Auf alle Augenbrauen, die das Fest überstehen!", "solstice", "mort moimort", nil, w = 4 },
+    { "Auf die Gänsehaut!", "sanssaint", "moimort", nil, w = 4 },
+    { "Hoch die Krüge, bevor ein Geist mittrinkt!", "sanssaint", nil, nil, w = 4 },
+    { "Auf die Liebe, und auf alle, die noch suchen!", "amour", nil, nil, w = 4 },
+    { "Auf meine zahllosen Verehrer. Wo immer sie stecken.", "amour", nil, nil, w = 4 },
+    { "Auf die Waisenmatronen und ihre Nerven!", "enfants", nil, nil, w = 4 },
+    { "Auf alle Kinder, auch die großgewordenen!", "enfants", nil, nil, w = 4 },
+    { "Auf den schönsten Knall des Festes!", "artifices", nil, nil, w = 4 },
+    { "Runter damit, bevor es wieder kracht!", "artifices", nil, nil, w = 4 },
+    { "Auf das Ei, das ich garantiert noch finde!", "jardin", nil, nil, w = 4 },
+    { "Auf alle Finder, und ein Trostschluck für den Rest!", "jardin", nil, nil, w = 4 },
+    { "Auf die Ältesten! Mögen wir auch einmal so weise werden.", "lunaire", nil, "laut", w = 4 },
+    { "Auf den Mond, unseren rundesten Gast!", "lunaire", nil, nil, w = 4 },
+    { "Auf unsere Helden. Mit einem Lächeln, so mochten sie es.", "moissons", nil, "laut", w = 4 },
+    { "Auf volle Tafeln und unvergessene Freunde.", "moissons", nil, "laut", w = 4 },
+    { "Auf Silas Dunkelmond und meine leeren Taschen!", "sombrelune", nil, nil, w = 4 },
+    { "Auf den Hauptpreis, den ich nie gewinne!", "sombrelune", nil, nil, w = 4 },
+})
+add("jovial", "farewell", "speech", {
+    { "Frohes Fest! Und lasst Euch reich beschenken.", "voiledhiver", nil, nil, w = 4 },
+    { "Ich muss los, Päckchen schütteln.", "voiledhiver", nil, nil, w = 4 },
+    { "Feiert schön, und kommt ohne Brandlöcher heim.", "solstice", "pnj", nil, w = 4 },
+    { "Ich geh ums Feuer tanzen, rette sich, wer kann!", "solstice", "moitauren", nil, w = 4 },
+    { "Schlottert schön weiter!", "sanssaint", nil, nil, w = 4 },
+    { "Bis bald, sofern mich kein Kürbis frisst.", "sanssaint", nil, nil, w = 4 },
+    { "Macht's gut, und brecht nicht zu viele Herzen.", "amour", "moimort mort", nil, w = 4 },
+    { "Ich geh nachsehen, ob mir jemand Blumen schickt.", "amour", nil, nil, w = 4 },
+    { "Macht's gut! Und versprecht den Kleinen nicht zu viel.", "enfants", "pnj", nil, w = 4 },
+    { "Ich muss weiter, bevor ich wieder eine Geschichte erzählen soll.", "enfants", nil, nil, w = 4 },
+    { "Macht's gut, und Kopf runter, wenn es pfeift!", "artifices", nil, nil, w = 4 },
+    { "Ich suche mir den besten Platz zum Staunen. Tschüss!", "artifices", nil, nil, w = 4 },
+    { "Frohes Suchen! Die besten lasst bitte mir.", "jardin", nil, nil, w = 4 },
+    { "Ich verschwinde in die Büsche. Rein festtechnisch!", "jardin dehors", nil, nil, w = 4 },
+    { "Macht's gut, und esst beim Festmahl für mich mit!", "lunaire", "moimort mort pnj", nil, w = 4 },
+    { "Ein fröhliches Mondfest noch, und grüßt die Alten!", "lunaire", nil, nil, w = 4 },
+    { "Lasst es Euch gut gehen, und hebt eine Erinnerung für mich auf.", "moissons", nil, nil, w = 4 },
+    { "Bis bald! Vergesst nicht, wie gut wir es haben.", "moissons", "pnj", nil, w = 4 },
+    { "Viel Glück an den Buden, ich habe meins verbraucht.", "sombrelune", "pnj", nil, w = 4 },
+    { "Ich muss zurück zu den Spielen. Nur noch eins, ehrlich!", "sombrelune", nil, nil, w = 4 },
+})
+add("jovial", "thanks", "speech", {
+    { "Danke! Ihr seid besser als jeder Geschenkesack.", "voiledhiver", nil, nil, w = 4 },
+    { "Danke! Da wird mir ganz sonnenwendig.", "solstice", nil, nil, w = 4 },
+    { "Danke! Ihr bekommt Süßes, das Saure behalte ich.", "sanssaint", nil, nil, w = 4 },
+    { "Danke! Vorsicht, gleich verliebe ich mich.", "amour", "pnj moimort", nil, w = 4 },
+    { "Danke! Das erzähle ich den Kindern, mit Ausschmückungen.", "enfants", nil, nil, w = 4 },
+    { "Danke! Dafür gebührt Euch ein Tusch aus Raketen.", "artifices", nil, nil, w = 4 },
+    { "Danke! Ihr seid ein echter Glücksfund.", "jardin", nil, nil, w = 4 },
+    { "Danke! Die Ältesten wären entzückt, ich bin es auch.", "lunaire", nil, nil, w = 4 },
+    { "Danke! An der Festtafel wäre Euch ein Ehrenplatz sicher.", "moissons", nil, nil, w = 4 },
+    { "Danke! Endlich mal ein Gewinn für mich.", "sombrelune", nil, nil, w = 4 },
+})
