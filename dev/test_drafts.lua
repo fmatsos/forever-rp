@@ -4,10 +4,14 @@ local day_ = "2026-12-21"
 function date(format, at) return format == "%Y-%m-%d" and day_ or "2026-12-21 12:00:00" end
 skillsByID = { [164] = { name = "Forge", rank = 60 }, [186] = { name = "Minage", rank = 86 } }
 completedQuests, playerLevel = { 314, 287, 783 }, 16
+C_Map.GetMapChildrenInfo = function() return { { mapID = 1425 }, { mapID = 1426 }, { mapID = 1446 } } end
+explored = {} -- the maps come after the login, without any event
 fire("ADDON_LOADED", "ForeverRP")
 fire("PLAYER_LOGIN")
 fire("PLAYER_ENTERING_WORLD")
+explored = { [1425] = { {}, {}, {} }, [1426] = { {}, {}, {} }, [1446] = { {} } }
 runTimers()
+assert(FRP.lastSnapshot.zoneCount == 2 and FRP.lastSnapshot.answered.map, "read again")
 local function last() local j = FRP.journal() local d = j[#j] return d and d.entries[#d.entries] end
 local function count() local n = 0 for _, d in ipairs(FRP.journal()) do n = n + #d.entries end return n end
 
@@ -41,6 +45,7 @@ assert(count() == 3 and kept.text == text and kept.draft == nil and FRP.journalU
 -- Regions: a new one, once; not from the back of a griffon; those known before are not new.
 local function go(map) currentMap = map fire("ZONE_CHANGED_NEW_AREA") end
 go(1426)
+go(1425)
 assert(count() == 3, "walked through before the addon")
 onTaxi = true
 go(1446)

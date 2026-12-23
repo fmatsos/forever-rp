@@ -69,15 +69,9 @@ end
 
 ---------------------------------------------------------------- Regions
 
--- ForeverRPCharDB.regions[map id] = true: known. Those walked through before the addon are, from the start.
-local function regions()
-    local char = ForeverRPCharDB
-    if not char.regions then
-        char.regions = {}
-        for map in pairs(FRP.walkedZones()) do char.regions[map] = true end
-    end
-    return char.regions
-end
+-- ForeverRPCharDB.regions[map id] = true: entered with the addon. Those walked through before it are known too, but the
+-- client only tells some time after the login.
+local function regions() return FRP.charTable("regions") end
 -- Where the character already stands is no news.
 FRP.on("PLAYER_ENTERING_WORLD", function()
     local map = FRP.currentMap()
@@ -88,6 +82,7 @@ local function arrived()
     local info = map and C_Map.GetMapInfo(map)
     if not info or info.mapType ~= Enum.UIMapType.Zone or UnitOnTaxi("player") or regions()[map] then return end
     regions()[map] = true
+    if FRP.walkedZones()[map] then return end
     local side, mine = FRP.CAPITALS[map], UnitFactionGroup("player")
     draft(not side and "travel" or side ~= mine and FRP.ENEMY.fr[mine] and "enemy" or "capital", { lieu = info.name })
 end

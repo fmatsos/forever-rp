@@ -120,9 +120,9 @@ end
 -- Zones walked through: pieces of their map uncovered. One piece proves nothing: some zones show it to everyone.
 local WALKED = 3
 FRP.CAPITALS = { [1453] = "Alliance", [1455] = "Alliance", [1457] = "Alliance", [1454] = "Horde", [1456] = "Horde", [1458] = "Horde" } -- their maps are never covered
-local zones -- map id -> true, read again when a map changes
+local zones -- map id -> true, read again when a map changes, and as long as there is none: they come after the login
 local function walkedZones()
-    if zones then return zones end
+    if zones and next(zones) then return zones end
     zones = {}
     for _, map in ipairs(C_Map.GetMapChildrenInfo(C_Map.GetFallbackWorldMapID(), Enum.UIMapType.Zone, true) or {}) do
         local pieces = C_MapExplorationInfo.GetExploredMapTextures(map.mapID)
