@@ -32,8 +32,8 @@ end
 
 local category, main -- the page being filled, the first one
 
-local function register(key, kind, name, default, get, set)
-    return Settings.RegisterProxySetting(category, "FOREVERRP_" .. key, kind, name, default, get, function(value)
+local function register(key, name, default, get, set) -- Settings.VarType: the names type() gives
+    return Settings.RegisterProxySetting(category, "FOREVERRP_" .. key, type(default), name, default, get, function(value)
         set(value)
         FRP.onLegend()
         FRP.updateGestures()
@@ -41,8 +41,8 @@ local function register(key, kind, name, default, get, set)
 end
 
 -- A setting shared by the characters.
-local function shared(key, kind, name)
-    return register(key, kind, name, DEFAULTS[key], function() return FRP.setting(key) end, function(value)
+local function shared(key, name)
+    return register(key, name, DEFAULTS[key], function() return FRP.setting(key) end, function(value)
         ForeverRPDB.settings = ForeverRPDB.settings or {}
         ForeverRPDB.settings[key] = value
     end)
@@ -54,12 +54,12 @@ local function only(when, ...)
 end
 
 local function checkbox(key, name, tooltip)
-    return Settings.CreateCheckbox(category, shared(key, Settings.VarType.Boolean, name), tooltip)
+    return Settings.CreateCheckbox(category, shared(key, name), tooltip)
 end
 
 -- choices: { { value, label, what it does }, ... }. get, set: for a setting of the character.
 local function dropdown(key, name, tooltip, choices, default, get, set)
-    local setting = get and register(key, Settings.VarType.String, name, default, get, set) or shared(key, Settings.VarType.String, name)
+    local setting = get and register(key, name, default, get, set) or shared(key, name)
     return Settings.CreateDropdown(category, setting, function()
         local container = Settings.CreateControlTextContainer()
         for _, choice in ipairs(choices) do container:Add(choice[1], choice[2], choice[3]) end
@@ -70,7 +70,7 @@ end
 local function slider(key, name, low, high, step, unit)
     local options = Settings.CreateSliderOptions(low, high, step)
     options:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(value) return math.floor(value + 0.5) .. (unit or "") end)
-    return Settings.CreateSlider(category, shared(key, Settings.VarType.Number, name), options)
+    return Settings.CreateSlider(category, shared(key, name), options)
 end
 
 local function add(initializer)
@@ -130,13 +130,13 @@ local function gestures()
         slider("wheelSize", L.OPT_SIZE, 70, 160, 5))
     only(function() return target() or wheel() end,
         dropdown("repliesAt", L.OPT_REPLIES_AT, L.OPT_REPLIES_AT_TIP, { { "bar", L.PLACE_BAR }, { "chat", L.PLACE_CHAT } }))
-    local function strip(at, label, sides, ...)
+    local function strip(at, label, sides)
         only(function() return used(at) end, header(label),
             dropdown(at .. "Side", L.OPT_SIDE, nil, sides),
             dropdown(at .. "Look", L.OPT_LOOK, nil, { { "names", L.LOOK_NAMES }, { "icons", L.LOOK_ICONS } }),
             slider(at .. "Size", L.OPT_SIZE, 18, 44, 2),
             slider(at .. "Rest", L.OPT_REST, 10, 100, 10, "%"),
-            checkbox(at .. "Back", L.OPT_BACK), ...)
+            checkbox(at .. "Back", L.OPT_BACK))
     end
     strip("bar", L.PLACE_BAR, { { "left", L.SIDE_LEFT }, { "center", L.SIDE_CENTER }, { "right", L.SIDE_RIGHT } })
     only(function() return used("bar") end, slider("barGap", L.OPT_GAP, 0, 200, 2))
