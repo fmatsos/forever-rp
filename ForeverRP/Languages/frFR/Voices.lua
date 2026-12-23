@@ -122,45 +122,45 @@ manners = {
 },
 speech = {
     greet = {
-        { "Ishnu-alah." }, { "Élune-adore." }, { "Ishnu-dal-dieb." }, { "Élune-adore. Les étoiles sont claires.", "nuit dehors", "sombre pluie neige sable", nil, w = 2 }, { "La forêt salue ceux qui marchent sans bruit.", "foret" }, { "Ishnu-alah. Le siècle a été long." },
-        { "Qu'Élune soit avec vous.", nil, "rustre" }, { "Qu'Élune soit avec toi.", "rustre" }, { "Par les étoiles, une âme amie.", "connu" },
+        { "Ishnu-alah." }, { "Elune-adore." }, { "Ishnu-dal-dieb." }, { "Elune-adore. Les étoiles sont claires.", "nuit dehors", "sombre pluie neige sable", nil, w = 2 }, { "La forêt salue ceux qui marchent sans bruit.", "foret" }, { "Ishnu-alah. Le siècle a été long." },
+        { "Qu'Elune soit avec vous.", nil, "rustre" }, { "Qu'Elune soit avec toi.", "rustre" }, { "Par les étoiles, une âme amie.", "connu" },
         { "Que la paix règne ici." }, { "J'ai vu tomber des chênes plus jeunes que moi.", nil, "noble pnj" }, { "Ishnu-alah. Les feuilles parlent de vous.", nil, "rustre pnj" },
-        { "Ishnu-alah. Rien ne presse sous les arbres.", "foret" }, { "De l'eau de lune, si la maison en a.", "aubergiste" }, { "Élune-adore. Le vent vient de la forêt.", "foret dehors" },
+        { "Ishnu-alah. Rien ne presse sous les arbres.", "foret" }, { "De l'eau de lune, si la maison en a.", "aubergiste" }, { "Elune-adore. Le vent vient de la forêt.", "foret dehors" },
     },
     present = {
         { "Ishnu-alah. Je suis {moi}." }, { "{moi}, [fils|fille] des étoiles." }, { "{moi}. Ce nom est plus vieux que bien des royaumes." }, { "{moi}. Les miens marchent sous la lune." },
-        { "Élune-adore. On me nomme {moi}." }, { "{moi}. J'ai gardé des bois qui n'existent plus." }, { "{moi}. Dans ma langue, ce nom a trois sens.", nil, "rustre" },
+        { "Elune-adore. On me nomme {moi}." }, { "{moi}. J'ai gardé des bois qui n'existent plus." }, { "{moi}. Dans ma langue, ce nom a trois sens.", nil, "rustre" },
         { "{moi}, de Teldrassil." },
     },
     friend = {
-        { "Élune-adore, {cible}." }, { "Entre nous, les années ne comptent pas." }, { "La lune m'avait annoncé ce retour." }, { "Ishnu-alah. La forêt était bien silencieuse." },
-        { "Élune soit louée." }, { "Par les étoiles ! Quelle joie !", nil, "mysterious rustre" }, { "Une saison sans amis dure mille ans." },
+        { "Elune-adore, {cible}." }, { "Entre nous, les années ne comptent pas." }, { "La lune m'avait annoncé ce retour." }, { "Ishnu-alah. La forêt était bien silencieuse." },
+        { "Elune soit louée." }, { "Par les étoiles ! Quelle joie !", nil, "mysterious rustre" }, { "Une saison sans amis dure mille ans." },
         { "Les vieilles racines tiennent toujours." }, { "Ishnu-alah. Même les hiboux s'inquiétaient." },
     },
     toast = {
-        { "À Élune, et à sa lumière.", nil, "jovial" }, { "À la forêt, qui nous survivra." }, { "À ceux qui dorment sous les racines." }, { "Les vignes de Teldrassil font mieux. Mais buvons." },
+        { "À Elune, et à sa lumière.", nil, "jovial" }, { "À la forêt, qui nous survivra." }, { "À ceux qui dorment sous les racines." }, { "Les vignes de Teldrassil font mieux. Mais buvons." },
         { "À la lune, et à ceux qui veillent sous elle." }, { "Aux dix mille ans passés, et au prochain verre." }, { "À Teldrassil, et à ses hautes branches." },
         { "Que ce verre soit aussi clair qu'un puits de lune." },
     },
     battle = {
-        { "Qu'Élune guide nos coups." }, { "Pour Élune !" }, { "Andu-falah-dor !" }, { "Même la forêt sait se défendre." },
-        { "La nuit combat avec les miens.", "nuit" }, { "Que nos pas soient silencieux, et nos coups sûrs." }, { "Élune, prête-nous ta lumière." },
+        { "Qu'Elune guide nos coups." }, { "Pour Elune !" }, { "Andu-falah-dor !" }, { "Même la forêt sait se défendre." },
+        { "La nuit combat avec les miens.", "nuit" }, { "Que nos pas soient silencieux, et nos coups sûrs." }, { "Elune, prête-nous ta lumière." },
         { "J'ai livré des guerres plus longues que leurs vies." }, { "Ils ont réveillé la forêt. Tant pis pour eux.", "foret" },
     },
     victory = {
-        { "L'équilibre est rétabli." }, { "Qu'Élune leur accorde le repos." }, { "La lune a tout vu.", "nuit" }, { "J'ai connu des siècles plus calmes." },
-        { "Que la forêt recouvre leurs traces.", "foret" }, { "Élune a veillé sur nous." }, { "Dix mille ans, et je n'aime toujours pas cela." },
+        { "L'équilibre est rétabli." }, { "Qu'Elune leur accorde le repos." }, { "La lune a tout vu.", "nuit" }, { "J'ai connu des siècles plus calmes." },
+        { "Que la forêt recouvre leurs traces.", "foret" }, { "Elune a veillé sur nous." }, { "Dix mille ans, et je n'aime toujours pas cela." },
         { "Le silence revient. La forêt l'attendait.", "foret" }, { "Une feuille de plus est tombée. L'arbre tient." },
     },
     thanks = {
-        { "Qu'Élune vous le rende.", nil, "rustre" }, { "La lune se souviendra de ce geste. Merci." }, { "Élune sourit aux cœurs généreux. Merci." }, { "Merci. Un tel geste ne vieillit pas." },
-        { "Merci. Dans mille ans, je m'en souviendrai encore." }, { "Merci. Ce geste a la douceur d'un clair de lune.", nil, "rustre" }, { "Élune soit témoin de ma gratitude." },
+        { "Qu'Elune vous le rende.", nil, "rustre" }, { "La lune se souviendra de ce geste. Merci." }, { "Elune sourit aux cœurs généreux. Merci." }, { "Merci. Un tel geste ne vieillit pas." },
+        { "Merci. Dans mille ans, je m'en souviendrai encore." }, { "Merci. Ce geste a la douceur d'un clair de lune.", nil, "rustre" }, { "Elune soit témoin de ma gratitude." },
         { "Merci. Les anciens arbres l'ont entendu." },
     },
     farewell = {
-        { "Ande'thoras-ethil." }, { "Élune-adore." }, { "Que les étoiles éclairent la route.", nil, "pnj" }, { "Ande'thoras-ethil. La lune nous réunira." },
-        { "Adieu, et qu'Élune marche à vos côtés.", nil, "rustre" }, { "Ishnu-dal-dieb." }, { "La lune connaît le chemin." },
-        { "Un siècle ou deux, et nous en reparlerons." }, { "Élune-adore. Les bois m'attendent." }, { "Que l'ombre des arbres soit accueillante." },
+        { "Ande'thoras-ethil." }, { "Elune-adore." }, { "Que les étoiles éclairent la route.", nil, "pnj" }, { "Ande'thoras-ethil. La lune nous réunira." },
+        { "Adieu, et qu'Elune marche à vos côtés.", nil, "rustre" }, { "Ishnu-dal-dieb." }, { "La lune connaît le chemin." },
+        { "Un siècle ou deux, et nous en reparlerons." }, { "Elune-adore. Les bois m'attendent." }, { "Que l'ombre des arbres soit accueillante." },
     },
 } }
 

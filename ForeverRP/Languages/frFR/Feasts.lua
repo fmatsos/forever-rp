@@ -161,12 +161,12 @@ FRP.addLanguage("fr", {
         lunaire = {
             rustre = {
                 "Fête lunaire. Les anciens ont des choses à dire, et pour une fois j'ai envie d'écouter.",
-                "Festin, fusées, et des histoires de Reflet-de-lune. Les vieux ont bien fait de gagner leur guerre.",
+                "Festin, fusées, et des histoires de Reflet-de-Lune. Les vieux ont bien fait de gagner leur guerre.",
                 "Je pense à mes anciens. Ils m'engueuleraient, et ça me manque.",
             },
             noble = {
                 "La Fête lunaire nous rappelle ce que nous devons à nos aînés. Je m'incline devant leur mémoire.",
-                "Reflet-de-lune célèbre une victoire sur un mal ancien. Que leur vigilance nous soit un exemple.",
+                "Reflet-de-Lune célèbre une victoire sur un mal ancien. Que leur vigilance nous soit un exemple.",
                 "Au milieu du festin, je songe aux conseils des anciens, et me promets d'en être digne.",
             },
             mysterious = {

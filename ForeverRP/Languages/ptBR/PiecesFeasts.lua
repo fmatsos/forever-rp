@@ -229,7 +229,7 @@ add("noble", MEET, "acts", {
 })
 add("noble", MEET, "speech", {
     { "Que o Véu de Inverno lhe traga paz.", "voiledhiver", nil, nil, w = 4 },
-    { "É um prazer encontrar-{o|a} nesta época de alegria.", "voiledhiver", nil, nil, w = 4 },
+    { "É um prazer encontrá-{lo|la} nesta época de alegria.", "voiledhiver", nil, nil, w = 4 },
     { "O Papai Inverno visita as cidades, e os ânimos se abrandam.", "voiledhiver", nil, nil, w = 4 },
     { "Que não falte a ninguém um lugar à mesa neste Véu de Inverno.", "voiledhiver", nil, nil, w = 4 },
 })
@@ -354,7 +354,7 @@ add("noble", MEET, "acts", {
     { "apresenta a {cible} um ovo imaginário com toda a cerimônia", "jardin", nil, "main", w = 4 },
 })
 add("noble", MEET, "speech", {
-    { "A Jardinova chega risonha. Que bom encontrar-{o|a} nela.", "jardin", nil, nil, w = 4 },
+    { "A Jardinova chega risonha. Que bom encontrá-{lo|la} nela.", "jardin", nil, nil, w = 4 },
     { "Que a Jardinova lhe renove o ânimo.", "jardin", nil, nil, w = 4 },
     { "A terra celebra a vida, e eu com ela.", "jardin", "moimort", nil, w = 4 },
     { "Que a sua busca pelos ovos seja afortunada.", "jardin", "pnj", nil, w = 4 },
@@ -754,7 +754,7 @@ add("jovial", MEET, "acts", {
 })
 add("jovial", MEET, "speech", {
     { "Bum! Desculpa, ando treinando para os fogos!", "artifices", nil, nil, w = 4 },
-    { "Fogos a noite toda! Meu sono que lute!", "artifices nuit", "moimort", nil, w = 4 },
+    { "Fogos a noite toda! Adeus, sono!", "artifices nuit", "moimort", nil, w = 4 },
     { "Azeroth em festa, e nem é por minha causa. Ainda!", "artifices", nil, nil, w = 4 },
     { "Festa com fogos! Meus ouvidos já estão pedindo clemência!", "artifices", nil, nil, w = 4 },
 })

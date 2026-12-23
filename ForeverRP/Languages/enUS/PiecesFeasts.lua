@@ -55,8 +55,8 @@ add("rustre", "toast", "speech", {
     { "To love. Somebody's got to drink to it.", "amour", w = 4 }, { "Here's to whoever puts up with us.", "amour", w = 4 },
     { "To the little 'uns. Milk for them, ale for us.", "enfants", "moimort", w = 4 }, { "To the brats. May they grow up tougher than us.", "enfants", w = 4 },
     { "To loud skies and full mugs!", "artifices", w = 4 }, { "Bang! That's the whole toast.", "artifices", w = 4 },
-    { "To eggs! Treasure that never bites back.", "jardin", w = 4 }, { "Noblegarden! Crack on, then.", "jardin", w = 4 },
-    { "To the old ones. They lasted, fair play.", "lunaire", w = 4 }, { "To the elders, and may we get that wrinkly.", "lunaire", "moimort moielfe", w = 4 },
+    { "To eggs! Treasure that never bites back.", "jardin", w = 4 }, { "Noblegarden! Get cracking.", "jardin", w = 4 },
+    { "To the old ones. They lasted, I'll give 'em that.", "lunaire", w = 4 }, { "To the elders, and may we get that wrinkly.", "lunaire", "moimort moielfe", w = 4 },
     { "To them as didn't come back.", "moissons", w = 4 }, { "The fallen. Drink, and no speeches.", "moissons", w = 4 },
     { "To the Faire, where my coin goes to die.", "sombrelune", w = 4 }, { "Darkmoon! Here's to winning something for once.", "sombrelune", w = 4 },
 })
@@ -73,7 +73,7 @@ add("rustre", "farewell", "speech", {
     { "Win me something at the Faire.", "sombrelune", "pnj", w = 4 }, { "Go on. Don't bet your boots at Darkmoon's.", "sombrelune", "moitauren", w = 4 },
 })
 add("rustre", "thanks", "speech", {
-    { "Ta. Best Winter Veil present going.", "voiledhiver", w = 4 }, { "Thanks. May your fire never fizzle.", "solstice", w = 4 },
+    { "Much obliged. Best Winter Veil present going.", "voiledhiver", w = 4 }, { "Thanks. May your fire never fizzle.", "solstice", w = 4 },
     { "Thanks. That's a treat, no trick.", "sanssaint", w = 4 }, { "Thanks. Don't make me go all mushy.", "amour", w = 4 },
     { "Thanks. A kid could learn from you.", "enfants", w = 4 }, { "Thanks! You're a proper rocket, you.", "artifices", w = 4 },
     { "Thanks. That beats finding an egg.", "jardin", w = 4 }, { "Thanks. Your elders raised you right.", "lunaire", w = 4 },

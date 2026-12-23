@@ -9,7 +9,7 @@ FRP.addLanguage("en", { feasts = {
         jovial = { "Winter Veil! I'm surrounded by presents and not one has my name shouting from it. Yet.", "Everyone's so jolly that I've caught it too. I may be humming. Send help.", "Talk of Smokywood Pastures goodies everywhere. My coin purse is trembling." },
     },
     solstice = {
-        rustre = { "Midsummer. Bonfire smoke on everything, and folk acting like fools. Suits me.", "Big fires, loud songs, not a quiet corner anywhere. Could be worse.", "Everyone's gawping at flames. I'll admit they're worth a gawp." },
+        rustre = { "Midsummer. Bonfire smoke on everything, and folk acting like fools. Suits me.", "Big fires, loud songs, not a quiet corner anywhere. Could be worse.", "Everyone's gawking at flames. I'll admit they're worth a gawk." },
         noble = { "The Midsummer Fire Festival brings out a gladness I had not thought so common.", "The bonfires burn high, and strangers gather round them as if they were kin.", "There is merriment on every side, and I find myself grateful for it." },
         mysterious = { "Midsummer. The flames lean and flicker as though they had something to say.", "All eyes are on the fire. I prefer to watch the shadows it throws.", "A festival of light, and yet so much is whispered just beyond it." },
         jovial = { "Midsummer! The air is all smoke and merriment, and I'm [the man|the woman] for it.", "So many bonfires. I fear for my eyebrows, which I'm rather attached to.", "Everyone's dancing round the flames with no shame at all. My sort of people." },
@@ -27,7 +27,7 @@ FRP.addLanguage("en", { feasts = {
         jovial = { "Love is in the Air! I keep checking my pockets for tokens. Just crumbs so far.", "Lovebirds left, lovebirds right. I'm perfectly content on my own, honest.", "So many smiles going about. Surely one's meant for me, and not the wall." },
     },
     enfants = {
-        rustre = { "Children's Week. Little ones gawping at every scar and blade. Makes a body stand straighter.", "The orphans are out and about. Gets to me more than I'll say out loud.", "So many small questions flying round. Glad I'm not the one answering." },
+        rustre = { "Children's Week. Little ones gawking at every scar and blade. Makes a body stand straighter.", "The orphans are out and about. Gets to me more than I'll say out loud.", "So many small questions flying round. Glad I'm not the one answering." },
         noble = { "It is Children's Week, and the sight of the orphans' wonder humbles me.", "A child looks upon every passerby as a hero. I would that we all deserved it.", "I see small hands held by strong ones, and I am much moved." },
         mysterious = { "Children's Week. The orphans watch us closely. What do they see that we hide?", "A small voice asked why, then why again. Few secrets would survive it.", "Somewhere among these orphans walks someone the world will remember." },
         jovial = { "Children's Week! The little ones outrun, outshout and outask everyone in sight.", "An orphan's idea of a hero involves a lot of snacks. I approve entirely.", "So much giggling about. I'd complain, but I'm the one doing half of it." },

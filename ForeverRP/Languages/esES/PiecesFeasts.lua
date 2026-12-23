@@ -726,7 +726,7 @@ add("jovial", MEET, "speech", {
     { "¡Me han dado un cohete y nadie ha pensado en las consecuencias!", "artifices", nil, nil, w = 4 },
 })
 add("jovial", "toast", "speech", {
-    { "¡Por los cohetes que suben y no vuelven a por mí!", "artifices", nil, nil, w = 4 },
+    { "¡Por los cohetes que suben y no vuelven a buscarme!", "artifices", nil, nil, w = 4 },
     { "¡Salud! Antes de que otro estallido me lo derrame.", "artifices", nil, nil, w = 4 },
 })
 add("jovial", "farewell", "speech", {
@@ -750,7 +750,7 @@ add("jovial", "toast", "speech", {
     { "¡Salud! Que el Jardín Noble no nos deje la espalda doblada.", "jardin", nil, nil, w = 4 },
 })
 add("jovial", "farewell", "speech", {
-    { "¡Me voy a por huevos antes de que los empollen!", "jardin", nil, nil, w = 4 },
+    { "¡Me voy a buscar huevos antes de que los empollen!", "jardin", nil, nil, w = 4 },
     { "¡Que no te salga pollo ninguno! Adiós.", "jardin", nil, nil, w = 4 },
 })
 add("jovial", "thanks", "speech", {

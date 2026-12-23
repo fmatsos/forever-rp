@@ -92,7 +92,7 @@ add("rustre", "victory", "speech", {
 })
 add("rustre", "thanks", "speech", {
     { "Thanks. In this weather and all.", "pluie", w = 3 }, { "Thanks. I had one foot in the grave.", "revenant", "moimort pnj", w = 2 },
-    { "Ta. That's me warmed up a bit.", "neige", "moimort", w = 3 },
+    { "Much obliged. That's me warmed up a bit.", "neige", "moimort", w = 3 },
 })
 add("rustre", "farewell", "speech", {
     { "Get under cover, it's coming down.", "pluie", "monte", w = 3 }, { "Get inside before you rust solid.", "pluie maille", "pnj", w = 3 }, { "Wrap up, it's coming down thick.", "neige", nil, w = 3 },

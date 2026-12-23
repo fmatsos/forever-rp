@@ -6,7 +6,7 @@ FRP.addLanguage("de", { feasts = {
 voiledhiver = {
     rustre = {
         "Winterhauch. Überall Schneemänner und gute Laune. Ich tu, als ging mich das nichts an.",
-        "Großvater Winter hat die Städte im Griff. Sogar die Griesgrame grinsen. Ich fast auch.",
+        "Altvater Winter hat die Städte im Griff. Sogar die Griesgrame grinsen. Ich fast auch.",
         "Päckchen, Lichter, Gebimmel. Zu viel Getue, aber ich bin ganz froh, dass ich's sehen darf.",
     },
     noble = {
@@ -17,7 +17,7 @@ voiledhiver = {
     mysterious = {
         "Verschnürte Päckchen überall. Jedes ein Geheimnis, und keines verrät, was in ihm steckt.",
         "Die Schneemänner stehen still. Zu still. Ich behalte sie im Auge.",
-        "Großvater Winter lacht laut. Wer so laut lacht, weiß etwas, das wir nicht wissen.",
+        "Altvater Winter lacht laut. Wer so laut lacht, weiß etwas, das wir nicht wissen.",
     },
     jovial = {
         "Winterhauch! Alles glitzert, alles bimmelt, und ich stecke [als fröhlichster Gast|als fröhlichste Seele] mittendrin.",

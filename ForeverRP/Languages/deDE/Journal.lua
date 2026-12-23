@@ -303,7 +303,7 @@ met = {
     },
     noble = {
         "Mit {noms} habe ich eine höfliche Geste gewechselt.",
-        "{noms}: diesen Namen will ich in Ehren halten.",
+        "{noms}: Diesen Namen will ich in Ehren halten.",
         "Eine kleine Höflichkeit, erwidert. Ich verdanke sie {noms}.",
         "Heute begegnete mir {noms}. Solche Augenblicke machen die Wege freundlicher.",
         "{noms}. Zwischen Unbekannten genügt bisweilen ein Zeichen.",
@@ -382,7 +382,7 @@ companion = {
         "{noms} gibt's auch noch. Schön zu wissen.",
     },
     noble = {
-        "{noms}: aus wiederholten Begegnungen wächst wohl eine Freundschaft.",
+        "{noms}: Aus wiederholten Begegnungen wächst wohl eine Freundschaft.",
         "Abermals durfte ich {noms} begrüßen. Ich habe darauf gehofft.",
         "{noms}. Beständigkeit ist ein seltenes Gut auf diesen Wegen.",
         "Unsere Pfade finden einander immer wieder. Ich danke {noms} dafür.",
@@ -491,7 +491,7 @@ craft = {
     },
     noble = {
         "In meinem Handwerk bin ich einen Schritt weiter gelangt.",
-        "Die Geduld trägt Früchte: meine Hände sind sicherer geworden.",
+        "Die Geduld trägt Früchte: Meine Hände sind sicherer geworden.",
         "Was mir gestern schwerfiel, gelang mir heute mit Ruhe.",
         "Noch bin ich [kein Meister|keine Meisterin], doch ich ahne nun, was dazu gehört.",
         "Fleiß ist eine stille Tugend. Heute hat er sich gezeigt.",
@@ -593,7 +593,7 @@ opening = {
     noble = {
         "Mit diesen Zeilen beginne ich, {moi}, mein Tagebuch.",
         "{moi} ist mein Name. Diese Blätter sollen aufrichtig von mir berichten.",
-        "Wer immer dies liest, wisse: hier schreibt {moi}.",
+        "Wer immer dies liest, wisse: Hier schreibt {moi}.",
         "Ehe die Erinnerung trügt, greife ich zur Feder. Man nennt mich {moi}.",
         "Dies sei die Chronik von {moi}, ohne Prunk und ohne Falsch.",
     },
@@ -608,7 +608,7 @@ opening = {
         "Hallo, Papier! Ich bin {moi}, und du hast jetzt zu tun.",
         "Gestatten, {moi}! Die besten Stellen unterstreiche ich selbst.",
         "{moi} führt jetzt Tagebuch. Ja, wirklich! Ich staune selbst.",
-        "Zunge zwischen den Zähnen, Stirn in Falten: so schreibt {moi}!",
+        "Zunge zwischen den Zähnen, Stirn in Falten: So schreibt {moi}!",
         "Trommelwirbel: Hier beginnen die gesammelten Werke von {moi}!",
     },
 },
@@ -677,7 +677,7 @@ people = {
     Gnome = {
         "Gnomeregan ist meine Heimat, auch wenn dort gerade nichts so ist, wie es sein sollte.",
         "Mein Volk stammt aus Gnomeregan: Geht ein Plan schief, folgt eben der nächste.",
-        "Klein von Wuchs, groß im Grübeln: so sind wir aus Gnomeregan nun mal.",
+        "Klein von Wuchs, groß im Grübeln: So sind wir aus Gnomeregan nun mal.",
     },
     NightElf = {
         "Die Wälder Kalimdors haben mich geprägt.",
@@ -747,7 +747,7 @@ trade = {
         "Wo andere eine alte Klinge sehen, sehe ich Platz für ein Glimmen.",
     },
     [202] = {
-        "Schrauben, Federn, ein Funke: daraus baue ich Dinge, die manchmal halten.",
+        "Schrauben, Federn, ein Funke: Daraus baue ich Dinge, die manchmal halten.",
         "Als [Tüftler|Tüftlerin] besitze ich mehr Ersatzteile als Verstand.",
         "Was ich baue, tickt. Wenn es zischt, ist Rennen angesagt.",
     },

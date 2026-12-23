@@ -15,7 +15,7 @@ end
 
 ---------------------------------------------------------------- Rustre (du)
 add("rustre", MEET, "acts", {
-    { "grüßt {cible} und klopft sich den Bauch wie Großvater Winter", "voiledhiver", "moitauren", "main", w = 4 },
+    { "grüßt {cible} und klopft sich den Bauch wie Altvater Winter", "voiledhiver", "moitauren", "main", w = 4 },
     { "grüßt {cible} mit zwei Fingern und strahlt wie ein Sonnwendfeuer", "solstice", "moimort", "main mine", w = 4 },
     { "schneidet {cible} zum Gruß eine Kürbisfratze", "sanssaint", nil, "mine", w = 4 },
     { "nickt {cible} zu und verdreht wegen all der Herzchen die Augen", "amour", nil, "tete yeux", w = 4 },
@@ -29,7 +29,7 @@ add("rustre", MEET, "acts", {
 add("rustre", MEET, "speech", {
     { "Frohes Winterhauchfest, du alter Griesgram.", "voiledhiver ami", nil, nil, w = 4 },
     { "Frohes Winterhauchfest, oder was man da so sagt.", "voiledhiver", nil, nil, w = 4 },
-    { "Na, warst du brav? Großvater Winter fragt nach.", "voiledhiver", "pnj", nil, w = 4 },
+    { "Na, warst du brav? Altvater Winter fragt nach.", "voiledhiver", "pnj", nil, w = 4 },
     { "Pass auf, ich hab gehört, hier fliegen Schneebälle.", "voiledhiver", nil, nil, w = 4 },
 
     { "Schöne Sonnenwende. Verbrenn dir nichts.", "solstice", nil, nil, w = 4 },
@@ -78,7 +78,7 @@ add("rustre", MEET, "speech", {
     { "Dunkelmond-Jahrmarkt. Komische Vögel, gute Buden.", "sombrelune", nil, nil, w = 4 },
 })
 add("rustre", "toast", "speech", {
-    { "Auf Großvater Winter, den dicken Halunken!", "voiledhiver", nil, nil, w = 4 },
+    { "Auf Altvater Winter, den dicken Halunken!", "voiledhiver", nil, nil, w = 4 },
     { "Auf volle Säcke und volle Krüge!", "voiledhiver", nil, nil, w = 4 },
     { "Auf den längsten Tag und die kürzeste Reue!", "solstice", "pnj", nil, w = 4 },
     { "Auf die Feuer, und dass die Bärte heil bleiben!", "solstice", nil, nil, w = 4 },
@@ -122,7 +122,7 @@ add("rustre", "farewell", "speech", {
     { "Mach's gut. Und verspiel nicht deine Hosen.", "sombrelune", "pnj", nil, w = 4 },
 })
 add("rustre", "thanks", "speech", {
-    { "Danke. Besser als alles, was Großvater Winter im Sack hat.", "voiledhiver", nil, nil, w = 4 },
+    { "Danke. Besser als alles, was Altvater Winter im Sack hat.", "voiledhiver", nil, nil, w = 4 },
     { "Danke. Dafür trag ich dir Holz zum Sonnwendfeuer.", "solstice", nil, nil, w = 4 },
     { "Danke. Endlich mal Süßes ohne Saures.", "sanssaint", nil, nil, w = 4 },
     { "Danke. Aber glaub ja nicht, dass du jetzt Pralinen kriegst.", "amour", "pnj", nil, w = 4 },
@@ -149,7 +149,7 @@ add("noble", MEET, "acts", {
 })
 add("noble", MEET, "speech", {
     { "Ein gesegnetes Winterhauchfest wünsche ich Euch.", "voiledhiver", nil, nil, w = 4 },
-    { "Möge Großvater Winter Euch wohlgesinnt sein.", "voiledhiver", nil, nil, w = 4 },
+    { "Möge Altvater Winter Euch wohlgesinnt sein.", "voiledhiver", nil, nil, w = 4 },
     { "In diesen Tagen öffnen sich Türen, die sonst verschlossen bleiben.", "voiledhiver", nil, nil, w = 4 },
     { "Es tut gut, Azeroth einmal fröhlich zu sehen.", "voiledhiver", nil, nil, w = 4 },
 
@@ -186,7 +186,7 @@ add("noble", MEET, "speech", {
     { "Mögen Eure Ältesten Euch segnen.", "lunaire", nil, nil, w = 4 },
     { "Ein friedvolles Mondfest wünsche ich Euch.", "lunaire", nil, nil, w = 4 },
     { "Die Weisheit der Alten leite Eure Schritte.", "lunaire", nil, nil, w = 4 },
-    { "Die Druiden der Mondlichtung laden uns alle ein. Welch Großmut.", "lunaire", nil, nil, w = 4 },
+    { "Die Druiden von Moonglade laden uns alle ein. Welch Großmut.", "lunaire", nil, nil, w = 4 },
 
     { "Gedenken wir derer, die für uns fielen.", "moissons", nil, nil, w = 4 },
     { "Ein friedliches Erntedankfest wünsche ich Euch.", "moissons", nil, nil, w = 4 },
@@ -199,7 +199,7 @@ add("noble", MEET, "speech", {
     { "Auch ernste Gemüter dürfen einmal um einen Preis spielen.", "sombrelune", nil, nil, w = 4 },
 })
 add("noble", "toast", "speech", {
-    { "Auf Großvater Winter und alle, die gern geben!", "voiledhiver", nil, nil, w = 4 },
+    { "Auf Altvater Winter und alle, die gern geben!", "voiledhiver", nil, nil, w = 4 },
     { "Auf ein friedliches Winterhauchfest für jedes Haus.", "voiledhiver", nil, nil, w = 4 },
     { "Auf das Licht des längsten Tages!", "solstice", nil, nil, w = 4 },
     { "Mögen die Feuer alles Unheil von uns fernhalten.", "solstice", nil, nil, w = 4 },
@@ -214,7 +214,7 @@ add("noble", "toast", "speech", {
     { "Auf neues Grün und glückliche Funde.", "jardin", nil, nil, w = 4 },
     { "Auf die jungen Helden, die sich nun beweisen wollen.", "jardin", nil, nil, w = 4 },
     { "Auf die Ältesten und ihre Weisheit.", "lunaire", nil, "laut", w = 4 },
-    { "Auf den alten Sieg der Mondlichtung über das Unheil.", "lunaire", nil, "laut", w = 4 },
+    { "Auf den alten Sieg von Moonglade über das Unheil.", "lunaire", nil, "laut", w = 4 },
     { "Auf die gefallenen Helden. Ihr Name bleibe.", "moissons", nil, "laut", w = 4 },
     { "Auf jene, die alles gaben, damit uns etwas bleibt.", "moissons", nil, "laut", w = 4 },
     { "Auf den Jahrmarkt und die Wunder, die er mit sich führt.", "sombrelune", nil, nil, w = 4 },
@@ -257,7 +257,7 @@ add("noble", "thanks", "speech", {
 
 ---------------------------------------------------------------- Mysterious (Ihr)
 add("mysterious", MEET, "acts", {
-    { "späht erst über die Schulter nach Großvater Winter und grüßt dann {cible}", "voiledhiver", nil, "yeux tete", w = 4 },
+    { "späht erst über die Schulter nach Altvater Winter und grüßt dann {cible}", "voiledhiver", nil, "yeux tete", w = 4 },
     { "zeichnet zum Gruß vor {cible} einen Kreis wie eine Sonnenscheibe in die Luft", "solstice", nil, "main", w = 4 },
     { "grüßt {cible} mit dem starren Grinsen einer Kürbislaterne", "sanssaint", nil, "mine", w = 4 },
     { "legt vor {cible} vielsagend einen Finger an die Lippen und nickt", "amour", nil, "main tete", w = 4 },
@@ -269,7 +269,7 @@ add("mysterious", MEET, "acts", {
     { "deutet vor {cible} eine Verbeugung an wie vor einem Zelt voller Wunder", "sombrelune", "monte", "corps", w = 4 },
 })
 add("mysterious", MEET, "speech", {
-    { "Großvater Winter weiß mehr, als er sagt.", "voiledhiver", nil, nil, w = 4 },
+    { "Altvater Winter weiß mehr, als er sagt.", "voiledhiver", nil, nil, w = 4 },
     { "Wer füllt wohl all die Päckchen? Fragt nicht zu laut.", "voiledhiver", nil, nil, w = 4 },
     { "Ein Schneemann hat mich angesehen. Ich sage nur, wie es ist.", "voiledhiver", nil, nil, w = 4 },
     { "Winterhauch. Die Zeit der verschnürten Geheimnisse.", "voiledhiver", nil, nil, w = 4 },
@@ -364,7 +364,7 @@ add("mysterious", "farewell", "speech", {
     { "Lebt wohl. Traut keinem Spiel, das leicht aussieht.", "sombrelune", nil, nil, w = 4 },
 })
 add("mysterious", "thanks", "speech", {
-    { "Meinen Dank. Großvater Winter wird davon erfahren.", "voiledhiver", nil, nil, w = 4 },
+    { "Meinen Dank. Altvater Winter wird davon erfahren.", "voiledhiver", nil, nil, w = 4 },
     { "Ich danke Euch. Das Feuer merkt sich solche Taten.", "solstice", nil, nil, w = 4 },
     { "Dank Euch. Euch soll kein Spuk behelligen.", "sanssaint", nil, nil, w = 4 },
     { "Meinen Dank. Ich verrate niemandem, wie gütig Ihr seid.", "amour", nil, nil, w = 4 },
@@ -378,7 +378,7 @@ add("mysterious", "thanks", "speech", {
 
 ---------------------------------------------------------------- Jovial (Ihr)
 add("jovial", MEET, "acts", {
-    { "begrüßt {cible} mit einem dröhnenden Hoho wie Großvater Winter", "voiledhiver", nil, "voix", w = 4 },
+    { "begrüßt {cible} mit einem dröhnenden Hoho wie Altvater Winter", "voiledhiver", nil, "voix", w = 4 },
     { "wedelt sich Luft zu und winkt {cible} fröhlich herbei", "solstice", "moimort froid", "main", w = 4 },
     { "erschreckt {cible} mit einem fröhlichen Buh", "sanssaint", "pnj", "voix", w = 4 },
     { "formt vor {cible} mit den Händen ein Herz", "amour", "pnj", "main", w = 4 },
@@ -391,7 +391,7 @@ add("jovial", MEET, "acts", {
 })
 add("jovial", MEET, "speech", {
     { "Frohes Winterhauchfest! Ich habe nichts eingepackt, außer mir selbst.", "voiledhiver", nil, nil, w = 4 },
-    { "Falls Ihr Großvater Winter seht: Ich war brav. Größtenteils.", "voiledhiver", nil, nil, w = 4 },
+    { "Falls Ihr Altvater Winter seht: Ich war brav. Größtenteils.", "voiledhiver", nil, nil, w = 4 },
     { "Ein Schneemann und ich, wir haben dieselbe Figur.", "voiledhiver", "moimort moitauren", nil, w = 4 },
     { "Geschenke überall, und keines mit meinem Namen. Noch!", "voiledhiver", nil, nil, w = 4 },
 
@@ -411,7 +411,7 @@ add("jovial", MEET, "speech", {
     { "Na, schon einen Verehrer abgewimmelt?", "amour", "pnj", nil, w = 4 },
 
     { "Kinderwoche! Ich habe mich noch nie so erwachsen gefühlt.", "enfants", nil, nil, w = 4 },
-    { "Falls ein Kind fragt: ich bin ein großer Held.", "enfants", "moignome", nil, w = 4 },
+    { "Falls ein Kind fragt: Ich bin [ein großer Held|eine große Heldin].", "enfants", "moignome", nil, w = 4 },
     { "Die Kleinen haben mehr Ausdauer als jedes Reittier.", "enfants", nil, nil, w = 4 },
     { "Habt Ihr auch schon hundertmal ‚Warum‘ gehört?", "enfants", "pnj", nil, w = 4 },
 
@@ -437,11 +437,11 @@ add("jovial", MEET, "speech", {
 
     { "Auf zum Jahrmarkt! Mein Geld will ohnehin weg.", "sombrelune", nil, nil, w = 4 },
     { "Sayge hat mir Großes vorhergesagt. Oder Magenweh.", "sombrelune", "moimort", nil, w = 4 },
-    { "Ich bin ein Meister der Jahrmarktsspiele. Im Verlieren.", "sombrelune", nil, nil, w = 4 },
+    { "Ich bin [ein Meister|eine Meisterin] der Jahrmarktsspiele. Im Verlieren.", "sombrelune", nil, nil, w = 4 },
     { "Der Jahrmarkt ist da! Habt Ihr schon alles bestaunt?", "sombrelune", "pnj", nil, w = 4 },
 })
 add("jovial", "toast", "speech", {
-    { "Auf Großvater Winter und seinen unerschöpflichen Sack!", "voiledhiver", nil, nil, w = 4 },
+    { "Auf Altvater Winter und seinen unerschöpflichen Sack!", "voiledhiver", nil, nil, w = 4 },
     { "Auf Geschenke, die man nicht umtauschen möchte!", "voiledhiver", nil, nil, w = 4 },
     { "Auf die Sonne! Sie darf länger bleiben.", "solstice jour", nil, nil, w = 4 },
     { "Auf alle Augenbrauen, die das Fest überstehen!", "solstice", "mort moimort", nil, w = 4 },

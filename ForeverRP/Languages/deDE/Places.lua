@@ -208,10 +208,10 @@ local places = {
   jovial = { "{lieu}. Ein Sandkasten ohne Rand! Das Kind in mir verlangt trotzdem nach Schatten.", "Hier verkauft einem ein Goblin glatt den eigenen Sand zurück." },
 },
 [1447] = {
-  rustre = { "Buntes Laub, Klippen, keiner da. {lieu}. Passt mir.", "Nagas am Strand. Die will ich nicht näher kennenlernen." },
+  rustre = { "Buntes Laub, Klippen, keiner da. {lieu}. Passt mir.", "Naga am Strand. Die will ich nicht näher kennenlernen." },
   noble = { "{lieu}. Die Elfenruinen leuchten im herbstlichen Laub und kaum jemand sieht sie.", "Ein blauer Drache soll hier weilen. Solchem Alter gebührt Bescheidenheit." },
   mysterious = { "Kaum eine Seele, und doch wirkt das Land nicht unbewohnt. {lieu}.", "Die Klippen fallen steil ab. Unten liegt, was niemand mehr sucht." },
-  jovial = { "{lieu}. So schön, und niemand schaut hin. Also mache ich extra laut Ah und Oh.", "Endlich Ruhe! Von Nagas, Drachen und meinem eigenen Geplapper abgesehen." },
+  jovial = { "{lieu}. So schön, und niemand schaut hin. Also mache ich extra laut Ah und Oh.", "Endlich Ruhe! Von Naga, Drachen und meinem eigenen Geplapper abgesehen." },
 },
 [1448] = {
   rustre = { "{lieu}. Die Bäche leuchten giftig. Trinken soll das, wer will.", "Kranke Viecher, kranke Bäume. Nix anfassen." },
@@ -244,7 +244,7 @@ local places = {
   jovial = { "{lieu}. In Everlook verkaufen Goblins gewiss Schnee. Zum Freundschaftspreis!", "Heiße Quellen! Falls jemand mich sucht: Ich bin bis zum Kinn beschäftigt." },
 },
 [2482] = {
-    rustre = { "{lieu}. Ganz oben steht der Weltbaum. Mir tut schon vom Hochgucken der Nacken weh.", "Archimondes Überreste liegen auf diesem Berg. Ordentlich tot, will ich hoffen.", "{lieu}. Zerfallene Lager vom großen Krieg. Da ist wohl nicht jeder heimgegangen.", "Bei den Furbolgs der Totenwaldfelle stimmt was nicht. Die können ihren Wald behalten.", "{lieu}. Harpyien nisten hier. Ein Auge bleibt oben." },
+    rustre = { "{lieu}. Ganz oben steht der Weltenbaum. Mir tut schon vom Hochgucken der Nacken weh.", "Archimondes Überreste liegen auf diesem Berg. Ordentlich tot, will ich hoffen.", "{lieu}. Zerfallene Lager vom großen Krieg. Da ist wohl nicht jeder heimgegangen.", "Bei den Furbolgs der Totenwaldfelle stimmt was nicht. Die können ihren Wald behalten.", "{lieu}. Harpyien nisten hier. Ein Auge bleibt oben." },
     noble = { "{lieu}. Der Schrein von Aviana wacht über diese Hänge. Hier ziemt sich Zurückhaltung.", "Den Nachtelfen ist dieser Berg heilig. So will ich ihn mit Bedacht betreten und nicht wie ein Eroberer.", "{lieu}. Das Besudelte Vorgebirge mahnt, dass ein Krieg lange über sein Ende hinaus wirkt.", "Manche Furbolgs sollen den Druiden freundlich gesinnt sein. Ein Bund, der mir Hoffnung macht.", "Große Hirsche und Hippogryphen leben auf diesen Höhen. Vor solcher Würde senkt man gern die Stimme." },
     mysterious = { "{lieu}. Tief unter den Wurzeln ruht ein uraltes Wasser. Besser, es bleibt ungestört.", "In Dae'gun lodern Feuer zwischen den Dämonen. Wer legt da eigentlich nach?", "{lieu}. Irrwische ziehen ihre Bahnen. Sie erinnern sich vermutlich für alle anderen mit.", "Die Eulen dieses Berges haben alles mit angesehen. Ihr Urteil behalten sie für sich.", "Ein Einsiedler soll hier oben leben. So weit zieht sich nur zurück, wer etwas zu verschweigen hat." },
     jovial = { "{lieu}. Ein Baum auf dem Gipfel! Wer hier das Laub fegt, hat mein ganzes Mitgefühl.", "Schimären! Zwei Köpfe pro Tier, und vermutlich grüßt keiner von beiden.", "{lieu}. Holderwild, das klingt nach einer Bank und etwas Warmem im Becher. Ich hoffe inständig.", "Da verspricht man mir einen heiligen Berg, und dann ist er voller Harpyien mit schlechtem Benehmen.", "Große Feuer hätte Dae'gun ja. Nur möchte ich bei dieser Gesellschaft keine Wurst darüber halten." },
@@ -263,9 +263,9 @@ local places = {
 },
 [2548] = {
     rustre = { "{lieu}. Flach und voller Flüsse. Das gibt nasse Füße.", "Burg Farholde hier, Rog'mar da. Die zwei lassen sich nicht aus den Augen.", "{lieu}. Oger in Bolder'ok, mit eigener Arena. Sollen sie sich gegenseitig hauen.", "Krokilisken und Murlocs. Bevor ich da was reinhalte, guck ich zweimal.", "{lieu}. Gnolle in den Borstenhügeln. Kichern und klauen, die Sorte kenn ich." },
-    noble = { "{lieu}. Zwei Festen stehen einander gegenüber. Möge die Besonnenheit über den Stolz siegen.", "Die Höfe von Wiesenbach nähren diese Ebenen. Solche Arbeit ist des Schutzes wert.", "{lieu}. Unter Sonnengrund sollen sich Anhänger der Twilight-Hammer verbergen. Ich will wachsam bleiben.", "An der Ostwindküste treiben Piraten ihr Unwesen. Auch das weite Meer wäscht solche Taten nicht rein.", "Löwen durchstreifen diese Weiten. Ihre Haltung gebietet Respekt, und gebührenden Abstand." },
+    noble = { "{lieu}. Zwei Festen stehen einander gegenüber. Möge die Besonnenheit über den Stolz siegen.", "Die Höfe von Wiesenbach nähren diese Ebenen. Solche Arbeit ist des Schutzes wert.", "{lieu}. Unter Sonnengrund sollen sich Anhänger des Twilight-Hammers verbergen. Ich will wachsam bleiben.", "An der Ostwindküste treiben Piraten ihr Unwesen. Auch das weite Meer wäscht solche Taten nicht rein.", "Löwen durchstreifen diese Weiten. Ihre Haltung gebietet Respekt, und gebührenden Abstand." },
     mysterious = { "{lieu}. Alle Flüsse ziehen zum Meer. Was sie dabei mitnehmen, steht auf einem anderen Blatt.", "Sonnengrund: ein heller Name für einen Ort, unter dem so finstere Höhlen liegen.", "{lieu}. Im Hafen von Powderfuse ist alles käuflich. Auch Schweigen, nehme ich an.", "Bei Turners Holzfällerlager fallen die Bäume. Irgendwann zeigt sich, was sie verdeckt haben.", "{lieu}. Die Kojoten streichen über die Ebene. Sie wissen, wo die Unvorsichtigen enden." },
-    jovial = { "{lieu}. Oger mit Arena! Ich applaudiere dann aus sehr, sehr großer Entfernung.", "Weitschreiter: nichts als Beine und Hinterteil. Ich urteile nicht, ich staune nur.", "{lieu}. Ein Hafen voll Pulver und Händler. Merke: Pfeife aus, Beutel zu.", "Piraten und Murlocs an derselben Küste! Mein Fußbad ist hiermit verschoben.", "Ebenes Land, so weit man gucken kann. Meine Knie lassen herzlich danken." },
+    jovial = { "{lieu}. Oger mit Arena! Ich applaudiere dann aus sehr, sehr großer Entfernung.", "Weitschreiter: nichts als Beine und Hinterteil. Ich urteile nicht, ich staune nur.", "{lieu}. Ein Hafen voll Pulver und Händler. Merke: Pfeife aus, Beutel zu.", "Piraten und Murlocs an derselben Küste! Mein Fußbad ist hiermit verschoben.", "Ebenes Land, so weit man gucken kann. Endlich mal nichts zum Klettern!" },
 },
 capital = {
   [1453] = {

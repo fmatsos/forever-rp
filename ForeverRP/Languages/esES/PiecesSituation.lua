@@ -83,7 +83,7 @@ add("rustre", MEET, "speech", {
     { "La muerte no me ha querido.", "revenant", "moimort", nil, w = 2 },
     { "Vuelvo de lejos. De muy lejos.", "revenant", nil, nil, w = 2 },
     { "He visto el otro lado. Está mal alumbrado.", "revenant", "moimort", nil, w = 2 },
-    { "Otra muerte más. Uno se acostumbra.", "revenant moimort", nil, nil, w = 3 },
+    { "Otra muerte más. [Uno|Una] se acostumbra.", "revenant moimort", nil, nil, w = 3 },
     { "Con esa armadura, mañana amaneces {oxidado|oxidada}.", "pluie maille", nil, nil, w = 3 },
     { "Menos mal que llevo la cabeza tapada.", "pluie coiffe", nil, nil, w = 3 },
     { "La capa pesa como un ternero muerto.", "pluie cape", nil, nil, w = 3 },

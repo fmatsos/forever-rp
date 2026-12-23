@@ -21,7 +21,7 @@ FRP.addLanguage("es", {
                 "Los muñecos de nieve parecen vigilar la puerta. Yo, por si acaso, los vigilo a ellos.",
             },
             jovial = {
-                "¡Festival de Invierno! Estoy rodeado de lazos y [dispuesto|dispuesta] a enredarme en todos.",
+                "¡Festival de Invierno! Estoy [rodeado|rodeada] de lazos y [dispuesto|dispuesta] a enredarme en todos.",
                 "Los Pastos de Bosquehumeante reparten dulces, dicen. Yo confieso que miro las cajas con descaro.",
                 "Hay quien canta fatal y con entusiasmo. Me siento en mi ambiente.",
             },
