@@ -67,6 +67,19 @@ assert(book.faces.write:IsShown() and book.cancel.text == FRP.L.JOURNAL_SURE)
 click(book.cancel)
 assert(book.faces.page:IsShown() and journal[1].entries[2].text == "Second.")
 
+-- A title alone counts too: going back asks, and it is saved without a new entry.
+click(book.rows[1])
+book.title:SetText("Au puits")
+click(book.cancel)
+assert(book.faces.write:IsShown() and book.cancel.text == FRP.L.JOURNAL_SURE and journal[1].title == "Le puits")
+click(book.cancel)
+click(book.next)
+click(book.write)
+book.title:SetText("Le retour")
+click(book.done)
+assert(journal[2].title == "Le retour" and #journal[2].entries == 1)
+click(book.previous)
+
 -- Deleting takes two clicks; a page without entries goes.
 click(book.next)
 click(book.rows[1])

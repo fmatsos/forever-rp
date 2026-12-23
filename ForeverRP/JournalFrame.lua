@@ -10,7 +10,7 @@ local TEXT_WIDTH = WIDTH - 2 * MARGIN - 34
 
 local book
 local page      -- number of the day shown
-local writing   -- { day, entry } being changed, { moment } for a new one, nil when nothing is written; text: as it was opened
+local writing   -- { day, entry } being changed, { moment } for a new one, nil when nothing is written; text, title: as they were opened
 local reading   -- { lines, next, channel }
 local show
 
@@ -165,15 +165,16 @@ local function keep()
     if writing.entry then
         FRP.changeEntry(writing.entry, text)
     else
-        writing.day, writing.entry = FRP.addEntry(text, writing.moment)
-        if writing.day then page = #journal end
+        local day, entry = FRP.addEntry(text, writing.moment)
+        if entry then writing.day, writing.entry, page = day, entry, #journal end
     end
     if writing.day then FRP.titleDay(writing.day, book.title:GetText()) end
 end
 
--- Is there a text typed and not kept yet? Compared with the text opened: the addon may have changed a draft since.
+-- Is there a text or a title typed and not kept yet? Compared with those opened: the addon may have changed a draft since.
 local function typing()
-    return writing ~= nil and FRP.cleanText(book.text:GetText(), FRP.JOURNAL_TEXT_BYTES) ~= writing.text
+    return writing ~= nil and (FRP.cleanText(book.text:GetText(), FRP.JOURNAL_TEXT_BYTES) ~= writing.text
+        or FRP.cleanText(book.title:GetText(), FRP.JOURNAL_TITLE_BYTES) ~= writing.title)
 end
 -- Leaving the game or reloading with the book open: nothing typed is lost, a draft only looked at stays one.
 FRP.on("PLAYER_LOGOUT", function() if typing() then keep() end end)
@@ -189,11 +190,10 @@ end
 
 local function showWriting()
     local entry, journal = writing.entry, FRP.journal()
-    local day = writing.day
-    if not day and journal[#journal] and FRP.isToday(journal[#journal]) then day = journal[#journal] end -- the new entry goes there
+    if not entry and journal[#journal] and FRP.isToday(journal[#journal]) then writing.day = journal[#journal] end -- the new entry goes there
     book.when:SetText(FRP.sentence(FRP.momentName(entry or writing.moment)))
-    book.title:SetText(day and day.title or "")
-    writing.text = entry and entry.text or ""
+    writing.text, writing.title = entry and entry.text or "", writing.day and writing.day.title or ""
+    book.title:SetText(writing.title)
     book.text:SetText(writing.text)
     book.delete:SetShown(entry ~= nil)
     book.read:SetShown(entry ~= nil and not entry.draft)
