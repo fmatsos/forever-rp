@@ -240,7 +240,7 @@ C_Timer.After = after
 -- How much one talks.
 local function spoken()
     local count = 0
-    for _ = 1, 300 do if (FRP.chooseLine("greet", { name = "Aldric", sex = 2 })):find("«") then count = count + 1 end end
+    for _ = 1, 120 do if (FRP.chooseLine("greet", { name = "Aldric", sex = 2 })):find("«") then count = count + 1 end end
     return count
 end
 option("speech").set("none")

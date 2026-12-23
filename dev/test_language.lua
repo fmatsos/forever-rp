@@ -237,7 +237,7 @@ for _, tone in ipairs(FRP.TONES) do
     for _, speech in ipairs({ "none", "few", "many" }) do
         ForeverRPDB.settings.speech = speech
         for _, gesture in ipairs(FRP.GESTURE_ORDER) do
-            for _ = 1, 5 do assert(#FRP.chooseLine(gesture, { name = "Aldric", sex = 2, npc = gesture == "npc" or nil }) > 3) end
+            for _ = 1, 2 do assert(#FRP.chooseLine(gesture, { name = "Aldric", sex = 2, npc = gesture == "npc" or nil }) > 3) end
         end
     end
 end

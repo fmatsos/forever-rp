@@ -1,5 +1,5 @@
 // Runs each test_*.lua against the addon loaded outside the game (addon.mjs).
-// cd dev && npm install && node run.mjs [locale]   (npm test: every language)
+// cd dev && npm install && node run.mjs [locale [test_x.lua]]   (npm test: every language)
 import { readdirSync } from "node:fs";
 import { spawn } from "node:child_process";
 import { here, loadAddon } from "./addon.mjs";
@@ -12,7 +12,7 @@ if (locale === "all") {
 }
 
 let failed = 0;
-for (const test of readdirSync(here).filter((f) => /^test_.*\.lua$/.test(f) && (locale === "frFR" || f === "test_language.lua")).sort()) {
+for (const test of readdirSync(here).filter((f) => /^test_.*\.lua$/.test(f) && (locale === "frFR" || f === "test_language.lua") && (!process.argv[3] || f === process.argv[3])).sort()) {
   try {
     loadAddon(locale).runFile(test);
     console.log(locale, "ok  ", test);
