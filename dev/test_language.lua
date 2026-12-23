@@ -230,6 +230,10 @@ end
 fire("PLAYER_TARGET_CHANGED")
 assert(ForeverRPRow.buttons[1].preview:find("Aldric", 1, true) or LANG == "ru", ForeverRPRow.buttons[1].preview)
 FRP.refresh()
+-- Only the editions this language has are looked for: the next one it gets will find old deeds, not new ones.
+local latest = 1
+for _, fact in ipairs(FRP.CATALOG) do latest = math.max(latest, fact.edition or 1) end
+assert(ForeverRPCharDB.lookedFor.quest == latest, ForeverRPCharDB.lookedFor.quest)
 FRP.toggleSheet()
 for _, mode in ipairs({ "identityButton", "gesturesButton", "repliesButton", "whyButton" }) do ForeverRPSheet[mode].scripts.OnClick() end
 FRP.toggleJournal()

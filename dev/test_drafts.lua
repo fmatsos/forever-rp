@@ -4,10 +4,17 @@ local day_ = "2026-12-21"
 function date(format, at) return format == "%Y-%m-%d" and day_ or "2026-12-21 12:00:00" end
 skillsByID = { [164] = { name = "Forge", rank = 60 }, [186] = { name = "Minage", rank = 86 } }
 completedQuests, playerLevel = { 314, 287, 783 }, 16
+C_Map.GetMapChildrenInfo = function() return { { mapID = 1425 }, { mapID = 1426 }, { mapID = 1446 } } end
+explored = {} -- the maps come after the login, without any event
 fire("ADDON_LOADED", "ForeverRP")
 fire("PLAYER_LOGIN")
-fire("PLAYER_ENTERING_WORLD")
+currentMap = nil -- nor does the client know at once where one stands: in a capital, here
+fire("PLAYER_ENTERING_WORLD", true, false)
+currentMap = 1453
+fire("ZONE_CHANGED_NEW_AREA")
+explored = { [1425] = { {}, {}, {} }, [1426] = { {}, {}, {} }, [1446] = { {} } }
 runTimers()
+assert(FRP.lastSnapshot.zoneCount == 2 and FRP.lastSnapshot.answered.map, "read again")
 local function last() local j = FRP.journal() local d = j[#j] return d and d.entries[#d.entries] end
 local function count() local n = 0 for _, d in ipairs(FRP.journal()) do n = n + #d.entries end return n end
 
@@ -41,6 +48,7 @@ assert(count() == 3 and kept.text == text and kept.draft == nil and FRP.journalU
 -- Regions: a new one, once; not from the back of a griffon; those known before are not new.
 local function go(map) currentMap = map fire("ZONE_CHANGED_NEW_AREA") end
 go(1426)
+go(1425)
 assert(count() == 3, "walked through before the addon")
 onTaxi = true
 go(1446)
@@ -73,11 +81,15 @@ wave("Pim", "Player-1-0020")
 bow("Pim", "Player-1-0020")
 assert(count() == 8 and last().draft.kind == "companion" and ForeverRPDB.encounters["Player-1-0020"].companion)
 
--- An insult makes no acquaintance.
-fire("CHAT_MSG_TEXT_EMOTE", "Zed vous crache dessus.", "Zed", "", "", "", "", 0, 0, "", 0, 42, "Player-1-0030")
-FRP.gestureReceived("Player-1-0030", "Zed", "SPIT")
-bow("Zed", "Player-1-0030")
+-- An insult makes no acquaintance: no draft, no name added to the day's.
+local rude = {}
+for token, kind in pairs(FRP.EMOTE_KIND) do rude[kind] = token end
+for i, kind in ipairs({ "hostility", "rudeness", "mockery" }) do
+    FRP.gestureReceived("Player-1-003" .. i, "Zed", rude[kind])
+    bow("Zed", "Player-1-003" .. i)
+end
 assert(count() == 8)
+for _, entry in ipairs(FRP.journal()[1].entries) do assert(not entry.text:find("Zed"), entry.text) end
 -- Nor does hatred: only what these texts tell.
 FRP.onDeed({ id = "x", kind = "faction", notoriety = 2, cond = { faction = 21, max = 1 } })
 FRP.onDeed({ id = "y", kind = "war", notoriety = 2, cond = { dishonorable = 1 } })
@@ -88,6 +100,30 @@ completedQuests = { 314, 287, 783, 256 }
 FRP.refresh()
 assert(count() == 9 and last().draft.kind == "deed" and last().text:lower():find("ogre chok'sul", 1, true), last().text)
 
+-- Honoured in one's own city: too common for the legend, and for the journal.
+for _, reaction in ipairs({ 5, 6 }) do
+    factions[5] = { factionID = 47, name = "Forgefer", reaction = reaction }
+    fire("CHAT_MSG_COMBAT_FACTION_CHANGE")
+    FRP.refresh()
+end
+assert(ForeverRPCharDB.facts.city47_honored.since and count() == 9, last().text)
+factions[5] = nil
+
+-- One found at login is told in the character's tone, which comes from a legend not computed yet.
+do
+    local onDeed, tone = FRP.onDeed, nil
+    FRP.legend, FRP.onDeed = nil, function() tone = FRP.tone() end
+    table.insert(factions, { factionID = 529, name = "Aube d'argent", reaction = 8 })
+    fire("CHAT_MSG_COMBAT_FACTION_CHANGE")
+    FRP.refresh()
+    assert(tone == "noble" and FRP.tone() == "noble", tone)
+    table.remove(factions)
+    fire("CHAT_MSG_COMBAT_FACTION_CHANGE")
+    FRP.onDeed = onDeed
+    FRP.refresh()
+    assert(FRP.tone() == "jovial")
+end
+
 -- Another day, another page.
 day_ = "2026-12-22"
 die()
@@ -97,11 +133,19 @@ assert(#FRP.journal() == 2 and #FRP.journal()[2].entries == 1)
 FRP.identity().status = "hrp"
 die()
 go(1451)
+wave("Odile", "Player-1-0040")
+bow("Odile", "Player-1-0040")
 FRP.identity().status = "rp"
 optionSettings.FOREVERRP_drafts.set(false)
 die()
 optionSettings.FOREVERRP_drafts.set(true)
 assert(#FRP.journal()[2].entries == 1)
+-- In character again, the same person may be met.
+wave("Odile", "Player-1-0040")
+assert(#FRP.journal()[2].entries == 1, "one gesture, the other was out of character")
+bow("Odile", "Player-1-0040")
+assert(#FRP.journal()[2].entries == 2 and last().text:find("Odile"))
+FRP.removeEntry(FRP.journal()[2], last())
 
 -- In the book: pale, kept or discarded in one click, neither copied nor read before that.
 FRP.toggleJournal()
@@ -122,6 +166,34 @@ click(book.previous)
 click(book.rows[1])
 click(book.delete)
 assert(#FRP.journal()[1].entries == 8 and book.faces.page:IsShown(), "discarded at once")
+
+-- By boat: behind a loading screen. A battleground is no region.
+local before = count()
+currentMap, instanceType = 1460, "pvp"
+fire("PLAYER_ENTERING_WORLD", false, false)
+fire("ZONE_CHANGED_NEW_AREA")
+assert(count() == before)
+currentMap, instanceType = 1445, "none"
+fire("PLAYER_ENTERING_WORLD", false, false)
+fire("ZONE_CHANGED_NEW_AREA")
+assert(count() == before + 1 and last().draft.kind == "travel", last().text)
+
+-- A draft that the addon changes while the book shows it: still a draft, nothing typed to ask about or to save.
+die()
+click(book.next)
+local shown = #book.rows
+while not book.rows[shown]:IsShown() do shown = shown - 1 end
+click(book.rows[shown])
+local open = last()
+assert(book.text.text == open.text and open.draft.kind == "death")
+die()
+assert(book.text.text ~= open.text)
+fire("PLAYER_LOGOUT")
+assert(open.draft and open.draft.count == 2 and book.text.text ~= open.text)
+click(book.cancel)
+assert(book.faces.page:IsShown(), "nothing typed: no question")
+die()
+assert(book.rows[shown].text.text == open.text, "the page shown follows")
 
 -- Every text, in every tone, for a man and a woman: nothing left of the markup, no game terms.
 local vars = { lieu = "Les Tarides", moi = "Borin", noms = "Aldric et Brenna", affaire = "le croc de Vagash", Affaire = "Le croc de Vagash", affaires = "le croc de Vagash et Froncechêne" }
@@ -160,6 +232,18 @@ end
 local rate = share("greet")
 assert(rate > 0.05 and rate < 0.15, rate)
 printed[#printed + 1] = rate
-for _, id in ipairs({ "vagash", "frostmane", "choksul", "q_deeprun_rats" }) do FRP.setHidden(id, true) end
+-- With a single deed to tell, never the same turn of phrase twice running.
+for _, id in ipairs({ "vagash", "frostmane", "choksul", "q_deeprun_rats" }) do FRP.setHidden(id, id ~= "vagash") end
+local previous, recalled = nil, 0
+for _ = 1, 3000 do
+    local line, pieces = FRP.chooseLine("greet", { name = "Aldric", sex = 2, race = "Human", guid = "x" })
+    FRP.markPieces(pieces)
+    if FRP.lower(line):find("vagash", 1, true) then
+        assert(pieces[#pieces] ~= previous, line)
+        previous, recalled = pieces[#pieces], recalled + 1
+    end
+end
+assert(recalled > 50, recalled)
+FRP.setHidden("vagash", true)
 assert(share("greet") == 0)
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

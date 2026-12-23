@@ -11,6 +11,9 @@ local CHAT_BYTES = 255 -- a letter takes two in Russian, three in Korean and Chi
 
 ---------------------------------------------------------------- Identity, status, tone
 
+FRP.STATUSES = { "rp", "open", "hrp" }
+function FRP.statusLabel(status) return L["STATUS_" .. status:upper()] end
+
 function FRP.identity()
     local char = ForeverRPCharDB
     char.identity = char.identity or { status = "rp" }

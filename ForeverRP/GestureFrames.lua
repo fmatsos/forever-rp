@@ -30,6 +30,18 @@ function FRP.textButton(parent, width, height)
     return b
 end
 
+-- A text on the left, on several lines when it has a width.
+function FRP.text(parent, font, width, colour)
+    local fs = parent:CreateFontString(nil, "OVERLAY", font)
+    if colour then fs:SetTextColor(colour[1], colour[2], colour[3]) end
+    fs:SetJustifyH("LEFT")
+    if width then
+        fs:SetWidth(width)
+        fs:SetWordWrap(true)
+    end
+    return fs
+end
+
 local BUTTON_WIDTH, COLUMN = 160, 164 -- three columns
 local WINDOW_WIDTH = 16 + 3 * COLUMN
 

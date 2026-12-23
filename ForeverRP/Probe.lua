@@ -60,8 +60,8 @@ local function restrictions()
     return states
 end
 
--- What gestures and legend could also draw on (docs/conception.md 13): gear worn, weather, health, maps uncovered,
--- the game's statistics, instances. Nothing in the addon uses it before a real client has answered.
+-- What gestures and legend also draw on, or could (docs/conception.md 13): gear worn, weather, health, maps uncovered,
+-- the game's statistics, instances.
 local SLOTS = { head = 1, shoulder = 3, chest = 5, hands = 10, back = 15, mainHand = 16, offHand = 17, ranged = 18 }
 local MAX_STATISTICS = 1500
 

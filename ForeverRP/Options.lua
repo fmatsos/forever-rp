@@ -13,7 +13,7 @@ function FRP.setting(key)
 end
 
 local function refresh()
-    if FRP.onLegend then FRP.onLegend() end
+    FRP.onLegend()
     FRP.updatePanel("target")
 end
 
@@ -49,28 +49,29 @@ local function add(initializer) SettingsPanel:GetLayout(category):AddInitializer
 local function header(text) add(CreateSettingsListSectionHeaderInitializer(text)) end
 local function button(name, text, onClick) add(CreateSettingsButtonInitializer(name, text, onClick, nil, true)) end
 
+-- A button that opens one of the addon's windows in place of the settings.
+local function opens(name, window, toggle)
+    button(name, L.OPT_OPEN, function()
+        if InCombatLockdown() then return end
+        HideUIPanel(SettingsPanel)
+        if not (_G[window] and _G[window]:IsShown()) then toggle() end
+    end)
+end
+
 local function build()
     category = Settings.RegisterVerticalLayoutCategory("Forever RP")
 
     header(L.OPT_CHARACTER)
-    dropdown("status", L.OPT_STATUS, L.OPT_STATUS_TIP, "rp", { { "rp", L.STATUS_RP }, { "open", L.STATUS_OPEN }, { "hrp", L.STATUS_HRP } },
+    local statuses = {}
+    for i, status in ipairs(FRP.STATUSES) do statuses[i] = { status, FRP.statusLabel(status) } end
+    dropdown("status", L.OPT_STATUS, L.OPT_STATUS_TIP, "rp", statuses,
         function() return FRP.identity().status end, function(value) FRP.identity().status = value end)
     local tones = { { "auto", L.TONE_AUTO } }
     for _, tone in ipairs(FRP.TONES) do tones[#tones + 1] = { tone, FRP.tr(FRP.TONE_LABELS[tone]) } end
     dropdown("tone", L.OPT_TONE, L.OPT_TONE_TIP, "auto", tones,
         function() return FRP.identity().tone or "auto" end, function(value) FRP.identity().tone = value ~= "auto" and value or nil end)
-    button(L.OPT_SHEET, L.OPT_OPEN, function()
-        if InCombatLockdown() then return end
-        HideUIPanel(SettingsPanel)
-        if not (ForeverRPSheet and ForeverRPSheet:IsShown()) then FRP.toggleSheet() end
-    end)
-
-    button(L.JOURNAL, L.OPT_OPEN, function()
-        if InCombatLockdown() then return end
-        HideUIPanel(SettingsPanel)
-        if not (ForeverRPJournal and ForeverRPJournal:IsShown()) then FRP.toggleJournal() end
-    end)
-
+    opens(L.OPT_SHEET, "ForeverRPSheet", FRP.toggleSheet)
+    opens(L.JOURNAL, "ForeverRPJournal", FRP.toggleJournal)
     checkbox("drafts", L.OPT_DRAFTS, L.OPT_DRAFTS_TIP)
     checkbox("journalAsk", L.OPT_JOURNAL_ASK, L.OPT_JOURNAL_ASK_TIP)
 

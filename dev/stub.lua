@@ -126,6 +126,7 @@ function GetZoneText() return zoneName end
 local AREAS = { [1537] = "Forgefer", [1519] = "Hurlevent", [1657] = "Darnassus", [1637] = "Orgrimmar", [1638] = "Thunder Bluff", [1497] = "Fossoyeuse", [1] = "Dun Morogh", [618] = "Berceau-de-l’Hiver", [36] = "Montagnes d'Alterac", [2597] = "Vallée d'Alterac", [440] = "Tanaris", [1377] = "Silithus", [14] = "Durotar", [17] = "Les Tarides", [3] = "Terres ingrates", [405] = "Désolace", [46] = "Steppes ardentes", [51] = "Gorge des Vents brûlants", [10] = "Bois de la Pénombre", [85] = "Clairières de Tirisfal", [28] = "Maleterres de l’ouest", [139] = "Maleterres de l'est", [4] = "Terres foudroyées", [8] = "Marais des Chagrins", [141] = "Teldrassil", [148] = "Sombrivage", [331] = "Orneval", [493] = "Reflet-de-Lune", [357] = "Feralas" }
 C_Map = { GetAreaInfo = function(id) return AREAS[id] end }
 instanceType = "none"
+function IsInInstance() return instanceType ~= "none", instanceType end
 function GetInstanceInfo() return "Eastern Kingdoms", instanceType, 0, "", 5, 0, false, 0 end
 honorKills, sessionDK = 12, 0
 function GetPVPLifetimeStats() return honorKills, 3 end

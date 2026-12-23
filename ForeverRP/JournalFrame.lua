@@ -10,20 +10,11 @@ local TEXT_WIDTH = WIDTH - 2 * MARGIN - 34
 
 local book
 local page      -- number of the day shown
-local writing   -- { day, entry } being changed, { moment } for a new one, nil when nothing is written
+local writing   -- { day, entry } being changed, { moment } for a new one, nil when nothing is written; text, title: as they were opened
 local reading   -- { lines, next, channel }
 local show
 
-local function ink(parent, colour, width)
-    local fs = parent:CreateFontString(nil, "OVERLAY", "QuestFont")
-    fs:SetTextColor(colour[1], colour[2], colour[3])
-    fs:SetJustifyH("LEFT")
-    if width then
-        fs:SetWidth(width)
-        fs:SetWordWrap(true)
-    end
-    return fs
-end
+local function ink(parent, colour, width) return FRP.text(parent, "QuestFont", width, colour) end
 
 local function button(parent, width, label, onClick)
     local b = FRP.textButton(parent, width)
@@ -120,11 +111,6 @@ local function showPage()
     book.list:SetHeight(math.max(top, 1))
 end
 
-local function turn(by)
-    page = page + by
-    showPage()
-end
-
 local function pageButton(parent, side, x, by)
     local b, art = CreateFrame("Button", nil, parent), "Interface\\Buttons\\UI-SpellbookIcon-" .. (by < 0 and "Prev" or "Next") .. "Page-"
     b:SetSize(28, 28)
@@ -132,7 +118,10 @@ local function pageButton(parent, side, x, by)
     b:SetNormalTexture(art .. "Up")
     b:SetPushedTexture(art .. "Down")
     b:SetDisabledTexture(art .. "Disabled")
-    b:SetScript("OnClick", function() turn(by) end)
+    b:SetScript("OnClick", function()
+        page = page + by
+        showPage()
+    end)
     return b
 end
 
@@ -158,24 +147,27 @@ end
 
 ---------------------------------------------------------------- An entry being written
 
--- Saves what is typed. Also done when leaving the game or reloading with the book open: nothing typed is lost.
+-- Saves what is in the boxes.
 local function keep()
     if not writing then return end
-    local text, journal = book.text:GetText(), FRP.journal()
+    local text, title, journal = book.text:GetText(), book.title:GetText(), FRP.journal()
     if writing.entry then
         FRP.changeEntry(writing.entry, text)
     else
-        writing.day, writing.entry = FRP.addEntry(text, writing.moment)
-        if writing.day then page = #journal end
+        local day, entry = FRP.addEntry(text, writing.moment)
+        if entry then writing.day, writing.entry, page = day, entry, #journal end
     end
-    if writing.day then FRP.titleDay(writing.day, book.title:GetText()) end
+    -- Only a title one has changed: an entry begun before the new day goes on a page of its own.
+    if writing.day and title ~= writing.title then FRP.titleDay(writing.day, title) end
 end
-FRP.on("PLAYER_LOGOUT", keep)
 
--- Is there a text typed and not kept yet?
+-- Is there a text or a title typed and not kept yet? Compared with those opened: the addon may have changed a draft since.
 local function typing()
-    return writing ~= nil and FRP.cleanText(book.text:GetText(), FRP.JOURNAL_TEXT_BYTES) ~= (writing.entry and writing.entry.text or "")
+    return writing ~= nil and (FRP.cleanText(book.text:GetText(), FRP.JOURNAL_TEXT_BYTES) ~= writing.text
+        or FRP.cleanText(book.title:GetText(), FRP.JOURNAL_TITLE_BYTES) ~= writing.title)
 end
+-- Leaving the game or reloading with the book open: nothing typed is lost, a draft only looked at stays one.
+FRP.on("PLAYER_LOGOUT", function() if typing() then keep() end end)
 
 -- What cannot be undone takes a second click on the same button.
 local asked
@@ -188,11 +180,11 @@ end
 
 local function showWriting()
     local entry, journal = writing.entry, FRP.journal()
-    local day = writing.day
-    if not day and journal[#journal] and FRP.isToday(journal[#journal]) then day = journal[#journal] end -- the new entry goes there
+    if not entry and journal[#journal] and FRP.isToday(journal[#journal]) then writing.day = journal[#journal] end -- the new entry goes there
     book.when:SetText(FRP.sentence(FRP.momentName(entry or writing.moment)))
-    book.title:SetText(day and day.title or "")
-    book.text:SetText(entry and entry.text or "")
+    writing.text, writing.title = entry and entry.text or "", writing.day and writing.day.title or ""
+    book.title:SetText(writing.title)
+    book.text:SetText(writing.text)
     book.delete:SetShown(entry ~= nil)
     book.read:SetShown(entry ~= nil and not entry.draft)
     book.done:SetText(entry and entry.draft and L.JOURNAL_KEEP or L.SAVE)

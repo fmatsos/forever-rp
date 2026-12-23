@@ -128,12 +128,13 @@ local AFTER_FIGHT, AFTER_DEATH = 60, 10 * 60
 local foughtAt, returnedAt, wasDead = nil, nil, false
 FRP.on("PLAYER_REGEN_ENABLED", function() if not wasDead then foughtAt = GetTime() end end)
 FRP.on("PLAYER_DEAD", function() wasDead, foughtAt = true, nil end)
-for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
-    FRP.on(event, function() -- PLAYER_ALIVE also comes when the spirit is released
-        if wasDead and not UnitIsDeadOrGhost("player") then wasDead, returnedAt = false, GetTime() end
-    end)
-end
+FRP.onReturn(function() if wasDead then wasDead, returnedAt = false, GetTime() end end)
 local function since(moment, limit) return moment ~= nil and GetTime() - moment <= limit end
+
+-- Also what the journal says of the hour.
+function FRP.partOfDay(hour)
+    return (hour < 5 or hour >= 22) and "nuit" or hour < 9 and "matin" or hour < 18 and "jour" or "soir"
+end
 
 -- The flags of a gesture toward a target, here and now.
 function FRP.situation(gesture, target)
@@ -177,15 +178,14 @@ function FRP.situation(gesture, target)
     f.auberge = resting and (not f.ville or isInn(place))
     if f.auberge then f.ville = false end
     f.dehors = not resting and not IsIndoors()
-    local hour = GetGameTime()
-    local day = hour >= 5 and hour < 22
-    f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and day and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
+    local part = FRP.partOfDay((GetGameTime()))
+    f[part] = true
+    f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and part ~= "nuit" and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
     f.foret = isIn(ELVEN_WOODS, zone)
     local weather = f.dehors and weatherFlag()
     if weather then f[weather], f.chaud = true, f.chaud and weather == "sable" end
     f.aprescombat, f.revenant = since(foughtAt, AFTER_FIGHT), since(returnedAt, AFTER_DEATH)
     gearFlags(f)
-    f[hour >= 5 and hour < 9 and "matin" or hour >= 9 and hour < 18 and "jour" or hour >= 18 and hour < 22 and "soir" or "nuit"] = true
     return f
 end
 
@@ -228,18 +228,22 @@ local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 -- A deed of one's own legend, slipped into a greeting, a reunion or a toast: one of those the legend may tell (neither
 -- hidden nor too great for the character), in a turn of phrase of the tone (Memories.lua).
 local ALLUSION_SHARE = 0.1
-local allusions = {} -- text -> piece: the same table each time, so that it is not said again too soon
-local function allusion(gesture, tone, fitsAct)
+local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toast" } -- gesture -> list of Memories.lua
+local allusions = {} -- text -> piece: the same table each time, so that draw() leaves out those already said
+local function recall(gesture, tone) -- the turns of phrase for one deed
     local source = FRP.ALLUSIONS and FRP.ALLUSIONS[FRP.lang]
-    local frames = source and source[gesture == "toast" and "toast" or gesture ~= "toast" and (gesture == "greet" or gesture == "friend" or gesture == "npc") and "greet" or ""]
-    if not frames or not FRP.legend then return nil end
-    local matters = {}
+    local frames = source and source[ALLUDES[gesture]]
+    local matters, pieces = {}, {}
+    if not frames or not FRP.legend then return pieces end
     for _, entry in ipairs(FRP.legend.tellable) do matters[#matters + 1] = entry.fact.matter end
-    if #matters == 0 then return nil end
+    if #matters == 0 then return pieces end
     local matter = matters[math.random(#matters)]
-    local text = frames[tone][math.random(#frames[tone])]:gsub("{affaire}", matter):gsub("{Affaire}", (FRP.sentence(matter)))
-    allusions[text] = allusions[text] or { text, needs = {}, no = {}, uses = {} }
-    return fitsAct(allusions[text]) and allusions[text] or nil
+    for i, frame in ipairs(frames[tone]) do
+        local text = frame:gsub("{affaire}", matter):gsub("{Affaire}", (FRP.sentence(matter)))
+        allusions[text] = allusions[text] or { text, needs = {}, no = {}, uses = {} }
+        pieces[i] = allusions[text]
+    end
+    return pieces
 end
 
 local function fits(piece, flags, used)
@@ -376,7 +380,7 @@ function FRP.generate(gesture, flags)
         return introduction == introducing and not echoes(act[1], piece[1])
     end
     local own = voice.speech[gesture == "npc" and "greet" or gesture]
-    local recalled = wantsSpeech and not introducing and math.random() < ALLUSION_SHARE and allusion(gesture, FRP.tone(), answers)
+    local recalled = wantsSpeech and not introducing and math.random() < ALLUSION_SHARE and draw(recall(gesture, FRP.tone()), flags, used, answers)
     local speech = wantsSpeech and (recalled or own and math.random() < VOICE_SHARE and draw(own, flags, used, answers)
         or draw(source.speech, flags, used, answers)) or nil
     local spoken = speech and FRP.accent(race, FRP.tone(), speech[1])

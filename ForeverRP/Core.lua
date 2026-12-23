@@ -87,6 +87,13 @@ function FRP.on(event, fn)
     table.insert(handlers[event], fn)
 end
 
+-- fn() once the character lives again. PLAYER_ALIVE also comes when the spirit is released.
+function FRP.onReturn(fn)
+    for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
+        FRP.on(event, function() if not UnitIsDeadOrGhost("player") then fn() end end)
+    end
+end
+
 ---------------------------------------------------------------- Commands
 
 FRP.commands = {}
@@ -102,7 +109,7 @@ SlashCmdList.FOREVERRP = function(message)
     command = command:lower()
     local fn = FRP.commands[command]
     if fn then return fn(rest) end
-    if command == "" and FRP.toggleSheet then return FRP.toggleSheet() end
+    if command == "" then return FRP.toggleSheet() end
     FRP.print("%s", L.HELP)
 end
 
@@ -114,5 +121,5 @@ FRP.on("ADDON_LOADED", function(_, name)
         ForeverRPDB[key] = ForeverRPDB[key] or {}
     end
     FRP.log("loaded %s", FRP.version)
-    if FRP.onLoaded then FRP.onLoaded() end
+    FRP.onLoaded()
 end)

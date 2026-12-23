@@ -27,6 +27,8 @@ local function write(source, vars)
     return FRP.renderGesture(source, 2, vars)
 end
 
+local function tell(kind, vars) return write(any(texts()[kind][FRP.tone()]), vars) end
+
 local function listed(names)
     if #names == 1 then return names[1] end
     return table.concat(names, ", ", 1, #names - 1) .. (FRP.grammar()["and"] or ", ") .. names[#names]
@@ -44,53 +46,45 @@ end
 
 local function draft(kind, vars, moment, about)
     if not wanted() then return end
-    local text = write(any(texts()[kind][FRP.tone()]), vars)
     about = about or {}
-    about.kind = about.kind or kind
-    FRP.addDraft(text, moment or FRP.journalMoment(), about)
+    about.kind = kind
+    FRP.addDraft(tell(kind, vars), moment or FRP.journalMoment(), about)
 end
 
 ---------------------------------------------------------------- Deaths: one draft a day
 
 local fell -- when and where, until one is back
 FRP.on("PLAYER_DEAD", function() fell = FRP.journalMoment() end)
-for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do
-    FRP.on(event, function() -- PLAYER_ALIVE also comes when the spirit is released
-        if not fell or UnitIsDeadOrGhost("player") then return end
-        local moment, before = fell, todays("death")
-        fell = nil
-        if not before then return draft("death", { lieu = moment.place }, moment, { count = 1 }) end
-        if not wanted() then return end
-        before.draft.count = before.draft.count + 1
-        before.text = write(any(texts().deaths[FRP.tone()]), { lieu = moment.place })
-        before.at, before.hour, before.place = moment.at, moment.hour, moment.place
-    end)
-end
+FRP.onReturn(function()
+    if not fell then return end
+    local moment, before = fell, todays("death")
+    fell = nil
+    if not before then return draft("death", { lieu = moment.place }, moment, { count = 1 }) end
+    if not wanted() then return end
+    before.draft.count = before.draft.count + 1
+    before.at, before.hour, before.place = moment.at, moment.hour, moment.place
+    FRP.rewriteDraft(before, tell("deaths", { lieu = moment.place }))
+end)
 
 ---------------------------------------------------------------- Regions
 
--- ForeverRPCharDB.regions[map id] = true: known. Those walked through before the addon are, from the start.
-local function regions()
-    local char = ForeverRPCharDB
-    if not char.regions then
-        char.regions = {}
-        for map in pairs(FRP.walkedZones()) do char.regions[map] = true end
-    end
-    return char.regions
-end
--- Where the character already stands is no news.
-FRP.on("PLAYER_ENTERING_WORLD", function()
-    local map = FRP.currentMap()
-    if map then regions()[map] = true end
-end)
+-- ForeverRPCharDB.regions[map id] = true: entered with the addon. Those walked through before it are known too, but the
+-- client only tells some time after the login.
+-- Where one stands after a login or a reload is no news: the first map the client gives, at PLAYER_ENTERING_WORLD or, when
+-- it knows none yet, at the ZONE_CHANGED_NEW_AREA that follows. A boat or a portal goes through a loading screen too.
+local placed = false
 local function arrived()
-    local map = FRP.currentMap()
-    local info = map and C_Map.GetMapInfo(map)
-    if not info or info.mapType ~= Enum.UIMapType.Zone or UnitOnTaxi("player") or regions()[map] then return end
-    regions()[map] = true
+    local map, regions = FRP.currentMap(), FRP.charTable("regions")
+    if not map or IsInInstance() then return end
+    if not placed then placed, regions[map] = true, true end
+    local info = C_Map.GetMapInfo(map)
+    if not info or info.mapType ~= Enum.UIMapType.Zone or UnitOnTaxi("player") or regions[map] then return end
+    regions[map] = true
+    if FRP.walkedZones()[map] then return end
     local side, mine = FRP.CAPITALS[map], UnitFactionGroup("player")
     draft(not side and "travel" or side ~= mine and FRP.ENEMY.fr[mine] and "enemy" or "capital", { lieu = info.name })
 end
+FRP.on("PLAYER_ENTERING_WORLD", arrived)
 FRP.on("ZONE_CHANGED_NEW_AREA", arrived)
 
 ---------------------------------------------------------------- People: when gestures went both ways
@@ -100,7 +94,7 @@ local function exchanged(guid, name)
     if not (gave[guid] and got[guid]) or told[guid] then return end
     told[guid] = true
     local e = FRP.encounter(guid)
-    if not e or not wanted() then return end
+    if not e then return end
     e.spoke = true
     name = name:match("^(%S+)") or name
     if e.days >= FRP.COMPANION_DAYS then
@@ -113,25 +107,25 @@ local function exchanged(guid, name)
     local names = before.draft.names
     for _, other in ipairs(names) do if other == name then return end end
     names[#names + 1] = name
-    before.text = write(any(texts().met_many[FRP.tone()]), { noms = listed(names) })
+    FRP.rewriteDraft(before, tell("met_many", { noms = listed(names) }))
 end
--- token: the game emote, nil for an /e line. A glare or an insult is no acquaintance.
+-- token: the game emote, nil for an /e line. A glare or an insult is no acquaintance, nor what is done out of character.
 local UNKIND = { hostility = true, rudeness = true, mockery = true }
-local function kind(token) return not UNKIND[FRP.EMOTE_KIND[token] or ""] end
+local function counts(token) return wanted() and not UNKIND[FRP.EMOTE_KIND[token] or ""] end
 function FRP.gestureGiven(guid, name, token)
-    if guid and guid:find("^Player%-") and kind(token) then gave[guid] = true exchanged(guid, name) end
+    if guid and guid:find("^Player%-") and counts(token) then gave[guid] = true exchanged(guid, name) end
 end
 function FRP.gestureReceived(guid, name, token)
-    if kind(token) then got[guid] = true exchanged(guid, name) end
+    if counts(token) then got[guid] = true exchanged(guid, name) end
 end
 
 ---------------------------------------------------------------- Deeds of the legend, as they happen (Engine.lua)
 
-local KINDS = { deed = "deed", calling = "deed", craft = "craft", faction = "faction", war = "war" } -- the others are told otherwise, or not at all
+local TEXTS = { deed = "deed", calling = "deed", craft = "craft", faction = "faction", war = "war" } -- the others are told otherwise, or not at all
 function FRP.onDeed(fact)
     if fact.cond.max or fact.cond.dishonorable then return end -- hatred earned, innocents killed: not what these texts tell
-    if fact.notoriety < 1 or not KINDS[fact.kind] or KINDS[fact.kind] == "deed" and not fact.matter then return end
-    local kind = KINDS[fact.kind]
+    local kind = TEXTS[fact.kind]
+    if not kind or kind == "deed" and not fact.matter then return end
     if kind ~= "deed" and todays(kind) then return end -- once a day is enough
     draft(kind, { affaire = fact.matter }, nil, { fact = fact.id })
 end
