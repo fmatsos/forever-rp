@@ -3,14 +3,17 @@ local _, FRP = ...
 -- What the addon's windows are made of.
 
 -- A window one can drag and close.
-function FRP.window(name, width, height, onDragStop)
+function FRP.window(name, width, height, title)
     local f = CreateFrame("Frame", name, UIParent, "BasicFrameTemplateWithInset")
     f:SetSize(width, height)
     f:SetMovable(true)
     f:EnableMouse(true)
     f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart", f.StartMoving)
-    f:SetScript("OnDragStop", onDragStop or f.StopMovingOrSizing)
+    f:SetScript("OnDragStop", f.StopMovingOrSizing)
+    local heading = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    heading:SetPoint("TOP", 0, -5)
+    heading:SetText(title)
     return f
 end
 
@@ -35,31 +38,6 @@ function FRP.text(parent, font, width, colour)
         fs:SetWordWrap(true)
     end
     return fs
-end
-
--- A window that opens hidden, where the player left it, else at the point given.
-local windows = {}
-function FRP.placedWindow(name, width, height, ...)
-    local f = FRP.window(name, width, height, function(self)
-        self:StopMovingOrSizing()
-        local point, _, relative, x, y = self:GetPoint()
-        ForeverRPDB.positions[name] = { point, relative, x, y }
-    end)
-    f:Hide()
-    f.place = { ... }
-    windows[#windows + 1] = f
-    local saved = ForeverRPDB.positions[name]
-    if saved then f:SetPoint(saved[1], UIParent, saved[2], saved[3], saved[4]) else f:SetPoint(...) end
-    return f
-end
-
--- Every window back where it first opens.
-function FRP.resetWindows()
-    ForeverRPDB.positions = {}
-    for _, f in ipairs(windows) do
-        f:ClearAllPoints()
-        f:SetPoint(unpack(f.place))
-    end
 end
 
 -- What shows the legend or the identity, called when they change.

@@ -140,13 +140,10 @@ local function showWhy(shown)
 end
 
 local function build()
-    local f = FRP.window("ForeverRPSheet", WIDTH, 300)
+    local f = FRP.window("ForeverRPSheet", WIDTH, 300, L.SHEET_TITLE)
     f:SetPoint("CENTER")
-    if UISpecialFrames then table.insert(UISpecialFrames, "ForeverRPSheet") end -- Escape closes it
+    table.insert(UISpecialFrames, "ForeverRPSheet") -- Escape closes it
 
-    local title = text(f, "GameFontHighlight")
-    title:SetPoint("TOP", 0, -5)
-    title:SetText(L.SHEET_TITLE)
     f.name = text(f, "GameFontHighlightLarge")
     f.name:SetPoint("TOPLEFT", 18, -34)
     f.titleLine = text(f, "GameFontHighlightSmall")

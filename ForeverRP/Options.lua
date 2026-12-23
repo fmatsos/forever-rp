@@ -104,7 +104,7 @@ local function general()
     header(L.OPT_WINDOWS)
     opens(L.OPT_SHEET, "ForeverRPSheet", FRP.toggleSheet)
     opens(L.JOURNAL, "ForeverRPJournal", FRP.toggleJournal)
-    button(L.OPT_JOURNAL_PLACE, L.RESET, FRP.resetWindows)
+    button(L.OPT_JOURNAL_PLACE, L.RESET, FRP.resetJournalPlace)
 end
 
 -- Is something shown there, as the settings are?

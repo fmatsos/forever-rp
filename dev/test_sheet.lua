@@ -64,7 +64,7 @@ assert(not sheet:IsShown())
 function ForeverRPJournal:GetPoint() return "LEFT", UIParent, "RIGHT", 7, 8 end
 ForeverRPJournal.scripts.OnDragStop(ForeverRPJournal)
 assert(table.concat(ForeverRPDB.positions.ForeverRPJournal, " ") == "LEFT RIGHT 7 8")
-FRP.resetWindows()
+FRP.resetJournalPlace()
 assert(next(ForeverRPDB.positions) == nil and ForeverRPJournal.point[1] == "CENTER")
 
 -- An /e line answers only to one's whole name.

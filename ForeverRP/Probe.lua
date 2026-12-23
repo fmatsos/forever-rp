@@ -298,11 +298,8 @@ local clickFrame
 FRP.commands.click = function()
     if clickFrame then return clickFrame:Show() end
     if InCombatLockdown() then return end -- the secure button cannot be created in combat
-    local f = FRP.window("ForeverRPClickTest", 300, 130)
+    local f = FRP.window("ForeverRPClickTest", 300, 130, L.CLICK_TITLE)
     f:SetPoint("CENTER")
-    local title = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    title:SetPoint("TOP", 0, -5)
-    title:SetText(L.CLICK_TITLE)
     local hint = f:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
     hint:SetPoint("TOPLEFT", 12, -30)
     hint:SetPoint("TOPRIGHT", -12, -30)

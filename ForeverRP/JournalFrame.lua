@@ -326,13 +326,18 @@ local function askToSave(self)
 end
 
 local function build()
-    book = FRP.placedWindow("ForeverRPJournal", WIDTH, HEIGHT, "CENTER", UIParent, "CENTER", 0, 0)
+    book = FRP.window("ForeverRPJournal", WIDTH, HEIGHT, L.JOURNAL)
+    book:Hide()
+    book:SetScript("OnDragStop", function(self)
+        self:StopMovingOrSizing()
+        local point, _, relative, x, y = self:GetPoint()
+        ForeverRPDB.positions.ForeverRPJournal = { point, relative, x, y }
+    end)
+    local saved = ForeverRPDB.positions.ForeverRPJournal -- where the player left it
+    if saved then book:SetPoint(saved[1], UIParent, saved[2], saved[3], saved[4]) else book:SetPoint("CENTER") end
     book.faces = {}
     book:SetScript("OnHide", askToSave)
-    if UISpecialFrames then table.insert(UISpecialFrames, "ForeverRPJournal") end -- Escape closes it
-    local title = book:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    title:SetPoint("TOP", 0, -5)
-    title:SetText(L.JOURNAL)
+    table.insert(UISpecialFrames, "ForeverRPJournal") -- Escape closes it
     local paper = book:CreateTexture(nil, "ARTWORK")
     paper:SetPoint("TOPLEFT", 8, -28)
     paper:SetPoint("BOTTOMRIGHT", -8, 34)
@@ -348,6 +353,14 @@ local function build()
         C_UI.Reload()
     end)
     book.reload:SetPoint("BOTTOMRIGHT", -12, 8)
+end
+
+-- The book back where it first opens.
+function FRP.resetJournalPlace()
+    ForeverRPDB.positions = {}
+    if not book then return end
+    book:ClearAllPoints()
+    book:SetPoint("CENTER")
 end
 
 -- A draft written while the page is open shows at once.
