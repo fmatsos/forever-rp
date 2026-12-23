@@ -115,7 +115,7 @@ local function update()
     sheet.titleLine:SetText(identity.title or "")
     sheet.epithet:SetText(legend.epithet or "")
     sheet.look:SetText(quoted(identity.look) or "")
-    sheet.status:SetText(L["STATUS_" .. identity.status:upper()])
+    sheet.status:SetText(FRP.statusLabel(identity.status))
     sheet.body:SetText(legend.unknown or table.concat(legend.shown, "\n"))
     sheet.character:SetText(legend.character or "")
     if sheet.mode == "why" then updateRows() end
@@ -200,8 +200,7 @@ local function cutLabels(checks, width)
     end
 end
 
-local STATUSES = { "rp", "open", "hrp" }
-local TONE_CHOICES = { false, "noble", "rustre", "mysterious", "jovial" }
+local TONE_CHOICES = { false, unpack(FRP.TONES) } -- false: the one that suits the character
 local function nextIn(list, value)
     for i, v in ipairs(list) do if v == value then return list[i % #list + 1] end end
     return list[1]
@@ -434,7 +433,7 @@ local function build()
     f.status:SetPoint("BOTTOMLEFT", 12, 12)
     f.status:SetScript("OnClick", function()
         local identity = FRP.identity()
-        identity.status = nextIn(STATUSES, identity.status)
+        identity.status = nextIn(FRP.STATUSES, identity.status)
         update()
         FRP.updatePanel("target")
     end)
