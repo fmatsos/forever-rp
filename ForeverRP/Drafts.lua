@@ -125,7 +125,7 @@ end
 local KINDS = { deed = "deed", calling = "deed", craft = "craft", faction = "faction", war = "war" } -- the others are told otherwise, or not at all
 function FRP.onDeed(fact)
     if fact.cond.max or fact.cond.dishonorable then return end -- hatred earned, innocents killed: not what these texts tell
-    if fact.notoriety < 1 or not KINDS[fact.kind] or KINDS[fact.kind] == "deed" and not fact.matter then return end
+    if not KINDS[fact.kind] or KINDS[fact.kind] == "deed" and not fact.matter then return end
     local kind = KINDS[fact.kind]
     if kind ~= "deed" and todays(kind) then return end -- once a day is enough
     draft(kind, { affaire = fact.matter }, nil, { fact = fact.id })

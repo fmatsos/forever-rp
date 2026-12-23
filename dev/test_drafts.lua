@@ -96,6 +96,15 @@ completedQuests = { 314, 287, 783, 256 }
 FRP.refresh()
 assert(count() == 9 and last().draft.kind == "deed" and last().text:lower():find("ogre chok'sul", 1, true), last().text)
 
+-- Honoured in one's own city: too common for the legend, and for the journal.
+for _, reaction in ipairs({ 5, 6 }) do
+    factions[5] = { factionID = 47, name = "Forgefer", reaction = reaction }
+    fire("CHAT_MSG_COMBAT_FACTION_CHANGE")
+    FRP.refresh()
+end
+assert(ForeverRPCharDB.facts.city47_honored.since and count() == 9, last().text)
+factions[5] = nil
+
 -- One found at login is told in the character's tone, which comes from a legend not computed yet.
 do
     local onDeed, tone = FRP.onDeed, nil

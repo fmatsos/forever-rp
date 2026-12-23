@@ -226,7 +226,7 @@ local function lookedFor(fact, seen, s)
     end)
     return before, ready
 end
--- Returns the deeds done since.
+-- Returns the ids of the deeds done since.
 local function recordHistory(history, active, s)
     local char, done = ForeverRPCharDB, {}
     local seen = char.lookedFor or {}
@@ -241,7 +241,7 @@ local function recordHistory(history, active, s)
             history[id] = { since = before and time() or false, active = true }
             if before then
                 FRP.log("fact %s", id)
-                done[#done + 1] = fact
+                done[id] = true
             end
         end
     end
@@ -284,11 +284,12 @@ function FRP.compose(s)
     local done = s.complete and recordHistory(history, active, s) or {}
 
     local cap, home = notorietyCap(s.level or 1), FRP.HOME_FACTION[s.race or ""]
-    local legend = { guid = s.guid, all = {}, shown = {}, confidence = 0, done = done }
+    local legend = { guid = s.guid, all = {}, shown = {}, confidence = 0, done = {} }
     local good, law = 0, 0
     for id, fact in pairs(active) do
         local notoriety = fact.notoriety
         if fact.homeNotoriety and fact.cond.faction == home then notoriety = fact.homeNotoriety end
+        if done[id] and notoriety >= 1 then legend.done[#legend.done + 1] = fact end -- worth telling, for this character
         local axes = fact.axes or {}
         good, law = good + (axes.good or 0), law + (axes.law or 0)
         legend.confidence = legend.confidence + math.abs(axes.good or 0) + math.abs(axes.law or 0)
