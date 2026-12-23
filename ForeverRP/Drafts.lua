@@ -46,10 +46,9 @@ end
 
 local function draft(kind, vars, moment, about)
     if not wanted() then return end
-    local text = tell(kind, vars)
     about = about or {}
     about.kind = kind
-    FRP.addDraft(text, moment or FRP.journalMoment(), about)
+    FRP.addDraft(tell(kind, vars), moment or FRP.journalMoment(), about)
 end
 
 ---------------------------------------------------------------- Deaths: one draft a day

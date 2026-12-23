@@ -228,10 +228,11 @@ local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 -- A deed of one's own legend, slipped into a greeting, a reunion or a toast: one of those the legend may tell (neither
 -- hidden nor too great for the character), in a turn of phrase of the tone (Memories.lua).
 local ALLUSION_SHARE = 0.1
+local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toast" } -- gesture -> list of Memories.lua
 local allusions = {} -- text -> piece: the same table each time, so that draw() leaves out those already said
 local function recall(gesture, tone) -- the turns of phrase for one deed
     local source = FRP.ALLUSIONS and FRP.ALLUSIONS[FRP.lang]
-    local frames = source and source[gesture == "toast" and "toast" or gesture ~= "toast" and (gesture == "greet" or gesture == "friend" or gesture == "npc") and "greet" or ""]
+    local frames = source and source[ALLUDES[gesture]]
     local matters, pieces = {}, {}
     if not frames or not FRP.legend then return pieces end
     for _, entry in ipairs(FRP.legend.tellable) do matters[#matters + 1] = entry.fact.matter end
