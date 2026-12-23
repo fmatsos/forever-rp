@@ -27,7 +27,7 @@ local function deed(id, quests, notoriety, text, matter, more)
     add(fact, text)
 end
 
-local FIRST_EDITION = { q_deeprun_rats = "les rats du tram des profondeurs", q_vancleef = "la fin de Van Cleef" }
+local FIRST_EDITION = { q_deeprun_rats = "les rats du tram des profondeurs", q_vancleef = "la fin de VanCleef" }
 for _, fact in ipairs(FRP.CATALOG) do fact.matter = FIRST_EDITION[fact.id] end
 
 ---------------------------------------------------------------- First steps
@@ -38,7 +38,7 @@ deed("frostmane", 287, 1, "{Il|Elle} est {entré|entrée} dans le repaire des Cr
 deed("macgrann", 312, 1, "On raconte qu'{il|elle} a retrouvé la viande volée de Tundra MacGrann.", "la réserve de Tundra MacGrann")
 deed("barrel", 310, 1, "On {le|la} soupçonne d'avoir échangé un tonneau chez Tonnebière.", "le tonneau de Tonnebière", { axes = { law = -1 } })
 deed("miners", 433, 1, "Des mineurs de Dun Morogh lui doivent d'avoir revu le jour.", "le sauvetage des mineurs de Dun Morogh", { axes = { good = 1 } })
-deed("pilot", 417, 1, "{Il|Elle} a vengé un pilote perdu dans les neiges de Dun Morogh.", "la griffe de Griffe galeuse")
+deed("pilot", 417, 1, "{Il|Elle} a vengé un pilote perdu dans les neiges de Dun Morogh.", "la mort de Griffe galeuse")
 deed("towers", 237, 1, "On {l'a vu|l'a vue} défendre les tours du Loch Modan contre les troggs.", "la défense des tours du Loch Modan", { axes = { law = 1 } })
 deed("grawmug", 217, 2, "Au Loch Modan, c'est {lui|elle} qu'on remercie pour la mort du chef des troggs.", "la mort du chef des troggs", { axes = { law = 1 } })
 deed("daryl", 258, 1, "Même Daryl le Jeune reconnaît qu'{il|elle} sait chasser.", "le défi de Daryl le Jeune")
@@ -49,7 +49,7 @@ deed("dam", 283, 2, "Si le barrage du Loch Modan tient encore, on dit qu'{il|ell
 deed("sooty", 531, 2, "Les pérégrins racontent encore comment {il|elle} a eu le vieux Noiraud.", "la chasse au vieux Noiraud")
 deed("choksul", 256, 2, "Au coin du feu, on raconte qu'{il|elle} a fait tomber Chok'sul, l'ogre du Loch Modan.", "la chute de l'ogre Chok'sul")
 -- Humans
-deed("princess_pig", 88, 1, "Du côté d'Elwynn, on parle encore de {lui|d'elle} et d'une truie nommée Princesse.", "l'affaire de la truie Princesse")
+deed("princess_pig", 88, 1, "Du côté d'Elwynn, on parle encore {de lui|d'elle} et d'une truie nommée Princesse.", "l'affaire de la truie Princesse")
 deed("lovers", 114, 1, "Deux amoureux d'Elwynn lui doivent leur fuite.", "la fuite des amoureux d'Elwynn", { axes = { good = 1, law = -1 } })
 deed("lost_guards", 37, 1, "{Il|Elle} a retrouvé la trace des gardes perdus d'Elwynn.", "la recherche des gardes perdus d'Elwynn")
 deed("lighthouse", 103, 1, "Si le phare de l'Ouest brille encore, c'est un peu grâce à {lui|elle}.", "la flamme du phare de l'Ouest")
@@ -93,7 +93,7 @@ deed("thule", 442, 2, "Au Sépulcre, on n'a pas oublié qu'{il|elle} a mené l'a
 deed("weaver", 480, 2, "On dit qu'un archimage de Dalaran {l'a croisé|l'a croisée} dans la forêt des Pins argentés, et n'a pu le raconter.", "l'archimage de la forêt des Pins argentés", { axes = { good = -1 } })
 deed("counterattack", 4021, 2, "À la Croisée, on raconte qu'{il|elle} a tenu tête à Krom'zar et à ses centaures.", "la bataille contre Krom'zar", { axes = { law = 1 } })
 deed("ishaawak", 873, 2, "Au coin du feu, on raconte qu'{il|elle} a tué Isha Awak dans les eaux des Tarides.", "la mort d'Isha Awak")
-deed("echeyakee", 881, 1, "On dit qu'{il|elle} a fait venir Echeyakee au son du cor, et que la bête n'en est pas repartie.", "la chasse d'Echeyakee")
+deed("echeyakee", 881, 1, "On dit qu'{il|elle} a fait venir Echeyakee au son du cor, et que la bête n'en est pas repartie.", "la chasse à Echeyakee")
 deed("within", 906, 2, "{Il|Elle} a rapporté le crâne de Lok à la Croisée, et l'on y a parlé de trahison.", "le crâne de Lok")
 deed("gerenzo", 1096, 2, "{Il|Elle} a pris son bras à Gerenzo Siffleclef, sans lui demander son avis.", "le bras de Gerenzo Siffleclef")
 deed("gathilzogg", 169, 2, "Comté-du-Lac dort mieux depuis qu'{il|elle} a rapporté la tête de Gath'Ilzogg.", "la tête de Gath'Ilzogg", { axes = { law = 1 } })
@@ -103,7 +103,7 @@ deed("sanders", 140, 2, "On dit qu'{il|elle} a trouvé le trésor du capitaine S
 deed("stalvan", 98, 2, "À Sombre-Comté, on dit que c'est {lui|elle} qui a mis fin à la légende de Stalvan.", "la légende de Stalvan", { axes = { good = 1 } })
 deed("ladimore", 231, 2, "On {l'a vu|l'a vue} déposer une bague sur une tombe de Colline-aux-Corbeaux.", "la bague des Ladimore", { axes = { good = 1 } })
 deed("morbent", 55, 2, "On raconte que Morbent Lagangrène a trouvé son maître à Colline-aux-Corbeaux.", "la fin de Morbent Lagangrène", { axes = { good = 1 } })
-deed("audience", 396, 2, "On dit qu'{il|elle} a parlé au roi, à Hurlevent, et que le roi a écouté.", "l'audience du roi", { axes = { law = 1 } })
+deed("audience", 396, 2, "On dit qu'{il|elle} a parlé au roi, à Hurlevent, et que le roi a écouté.", "l'audience auprès du roi", { axes = { law = 1 } })
 deed("diplomat", 1267, 3, "On murmure qu'{il|elle} a suivi la trace d'un diplomate disparu, jusqu'aux marais d'Âprefange.", "le diplomate disparu")
 deed("nekrosh", 474, 2, "Dans les Paluns, on sait qui a rapporté la tête de Nek'rosh.", "la tête de Nek'rosh", { axes = { law = 1 } })
 deed("cursed_crew", 293, 2, "On raconte qu'{il|elle} a levé la malédiction d'un équipage noyé.", "l'équipage maudit des Paluns", { axes = { good = 1 } })
@@ -124,7 +124,7 @@ deed("bangalash", 208, 3, "Dans la jungle de Strangleronce, on raconte qu'{il|el
     { epithet = "{le Chasseur|la Chasseresse} du tigre blanc" })
 deed("bloodsail_captains", 608, 3, "Baie-du-Butin lui doit la mort de trois chefs de la Voile sanglante.", "les chefs de la Voile sanglante", { axes = { law = 1 } })
 deed("tides", 611, 2, "Au coin du feu, on raconte qu'{il|elle} a brisé l'autel des Marées.", "l'autel des Marées")
-deed("negolash", "618 8554", 2, "{Il|Elle} a attiré Negolash sur une plage avec un festin, et que seul le géant n'en est pas revenu.", "le festin de Negolash")
+deed("negolash", "618 8554", 2, "{Il|Elle} a attiré Negolash sur une plage avec un festin. Le géant y est encore.", "le festin de Negolash")
 deed("maizoth", 206, 3, "On dit que Mai'Zoth, l'ogre-mage, est tombé sous ses coups.", "la chute de Mai'Zoth")
 deed("famretor", 778, 2, "Dans les Terres ingrates, on raconte qu'{il|elle} a vaincu le gardien Fam'retor.", "le combat contre Fam'retor")
 deed("corrupter", 1488, 2, "En Désolace, on raconte qu'{il|elle} a eu raison du seigneur Azrethoc.", "la mort du seigneur Azrethoc", { axes = { good = 1 } })
@@ -187,17 +187,17 @@ deed("zulfarrak", nil, 3, "À Gadgetzan, on raconte qu'{il|elle} a tenu tête au
 deed("maraudon", "7064 7065", 3, "{Il|Elle} a délivré Maraudon de l'emprise de la princesse Theradras.", "la chute de la princesse Theradras", { stat = 6143, axes = { good = 1 } })
 deed("sunken", nil, 3, "On dit qu'{il|elle} a troublé le rêve d'Eranikus, au fond du temple englouti.", "le combat contre l'ombre d'Eranikus", { stat = 6144 })
 deed("depths", "4363 4004", 3, "On raconte qu'{il|elle} est {allé|allée} jusqu'au trône des Sombrefers, et que l'empereur n'y est plus.", "la chute de l'empereur Thaurissan", { stat = 1095 })
-deed("direMaul", nil, 3, "On dit que les ogres Gordok se choisissent un roi, depuis son passage.", "la chute du roi des Gordok", { stat = 6146 })
+deed("direMaul", nil, 3, "Les ogres Gordok ont dû se choisir un nouveau roi, et l'on sait pourquoi.", "la chute du roi des Gordok", { stat = 6146 })
 deed("lower_spire", nil, 3, "Le seigneur Wyrmthalak ne donne plus d'ordres à personne, depuis qu'{il|elle} est {monté|montée} le voir.", "la mort du seigneur Wyrmthalak", { stat = 6145 })
 deed("upper_spire", "5102 6502 6602", 4, "On raconte que le général Drakkisath est tombé sous ses yeux, en haut du pic Rochenoire.", "la chute du général Drakkisath", { stat = 1096, axes = { good = 1 } })
 deed("scholomance", nil, 3, "{Il|Elle} a quitté la Scholomance sans saluer le maître Gandling.", "la dernière leçon de Gandling", { stat = 15030, axes = { good = 1 } })
 deed("stratholme", 5263, 3, "Au coin du feu, on raconte qu'{il|elle} a traversé Stratholme en flammes jusqu'au baron Vaillefendre.", "la fin du baron Vaillefendre", { stat = 15031, axes = { good = 1 } })
-deed("onyxia", "7490 7495", 4, "{Il|Elle} est {entré|entrée} dans l'antre d'Onyxia, et que la dragonne n'en est pas sortie.", "la chute d'Onyxia", { stat = 1098, axes = { good = 1, law = 1 } })
+deed("onyxia", "7490 7495", 4, "{Il|Elle} est {entré|entrée} dans l'antre d'Onyxia. La dragonne n'en est jamais sortie.", "la chute d'Onyxia", { stat = 1098, axes = { good = 1, law = 1 } })
 -- New in Forever: only their names and places are known.
 deed("thanes", nil, 3, "On raconte qu'{il|elle} a affronté Durgen Mornemartel dans la salle des Thanes.", "la chute de Durgen Mornemartel", { stat = 63573 })
 deed("lordaeron", nil, 3, "{Il|Elle} a fait taire Rath'mael dans les ruines de Lordaeron.", "la fin de Rath'mael", { stat = 63571 })
 deed("dalaran", nil, 3, "On dit qu'{il|elle} a croisé l'ombre d'un archimage, dans la cité de Dalaran.", "le combat contre l'ombre de l'archimage", { stat = 63572 })
-deed("dalaran_lyn", nil, 3, "À Dalaran, on dit que {lui seul|elle seule} se souvient de Lyn l'Ignoré.", "la fin de Lyn l'Ignoré", { stat = 63589 })
+deed("dalaran_lyn", nil, 3, "À Dalaran, on dit {que lui seul|qu'elle seule} se souvient de Lyn l'Ignoré.", "la fin de Lyn l'Ignoré", { stat = 63589 })
 deed("shaper", nil, 3, "On raconte que Nanaya régnait sur la terrasse du Façonneur, jusqu'à sa venue.", "la fin de Nanaya", { stat = 63574 })
 deed("alcaz", nil, 3, "Au coin du feu, on raconte qu'{il|elle} est {allé|allée} chercher Rugiflamme jusque dans la prison d'Alcaz.", "la fin de Rugiflamme", { stat = 63575 })
 deed("hyjal", nil, 4, "{Il|Elle} a gravi le sommet d'Hyjal, où régnait un roi sauvage.", "la chute du roi sauvage", { stat = 63580 })
@@ -219,7 +219,7 @@ calling("warlock_steed", 7631, 4, "On dit que son cheval vient d'un lieu où rie
 calling("druid_bear", "6001 6002", 1, "On raconte qu'un ours lui a parlé, sous la lune.", "la leçon de l'ours")
 calling("druid_seal", "31 5061", 2, "Des pêcheurs jurent {l'avoir vu|l'avoir vue} plonger et ne remonter qu'à l'autre rive.", "le pendentif du lion de mer")
 calling("hunter_beast", "6081 6086 6089 6103", 1, "On dit que les bêtes sauvages lui mangent dans la main.", "la première bête apprivoisée")
-calling("hunter_stave", 7636, 4, "On raconte que quatre démons ont cherché à {le|la} perdre, et que ses flèches les ont trouvés.", "le bâton des Anciens", { axes = { good = 1 } })
+calling("hunter_stave", 7636, 4, "On raconte que quatre démons ont cherché à {le|la} perdre, et que ses traits les ont trouvés.", "le bâton des Anciens", { axes = { good = 1 } })
 calling("shaman_call", 96, 2, "La terre, le feu et l'eau ont répondu à son appel.", "l'appel des éléments")
 calling("warrior_affray", 1719, 2, "Sur l'île de la Dispute, on se souvient de ses coups.", "le combat de l'île de la Dispute")
 calling("warrior_whirlwind", 1792, 3, "{Il|Elle} a arraché son arme au cœur d'un ouragan.", "l'arme de l'ouragan")
@@ -260,7 +260,7 @@ standing("bloodsail_exalted", 87, 8, 4, "On dit que la Voile sanglante lui obéi
 standing("gadgetzan_honored", 369, 6, 1, "À Gadgetzan, on lui sert à boire sans compter les gouttes.")
 standing("gadgetzan_exalted", 369, 8, 2, "À Gadgetzan, on dit qu'{il|elle} pourrait vendre du sable.", { axes = { law = -1 } })
 standing("ratchet_honored", 470, 6, 1, "Sur les quais de Cabestan, on lui garde les bonnes nouvelles.")
-standing("everlook_honored", 577, 6, 2, "À Long-Guet, on lui garde une chaise près du poêle.")
+standing("everlook_honored", 577, 6, 2, "À Long-Guet, le poêle ronfle plus fort quand {il|elle} arrive.")
 standing("everlook_exalted", 577, 8, 3, "À Long-Guet, on déneige devant sa porte.")
 standing("wildhammer_honored", 471, 6, 2, "Les Marteaux-hardis lui prêteraient un griffon, et ils n'en prêtent pas.")
 standing("syndicate_friendly", 70, 5, 3, "On murmure que le Syndicat {le|la} laisse passer.", { axes = { good = -2, law = -2 } })
@@ -269,7 +269,7 @@ standing("magram_friendly", 93, 5, 2, "Les centaures Magram ne {le|la} chargent 
 standing("frostsabers_honored", 589, 6, 3, "On {l'a vu|l'a vue} suivre les sabres-d'hiver dans la neige, et revenir.")
 standing("frostsabers_exalted", 589, 8, 4, "Un sabre-d'hiver {le|la} porte, et ne porterait personne d'autre.", { epithet = "{le Cavalier|la Cavalière} des neiges" })
 standing("shendralar_honored", 809, 6, 3, "Les Shen'dralar lui ont ouvert des livres que nul ne lit plus.")
-standing("darkmoon_honored", 909, 6, 1, "À la foire de Sombrelune, on lui garde un tour gratuit.")
+standing("darkmoon_honored", 909, 6, 1, "À la foire de Sombrelune, on {le|la} laisse gagner une fois sur deux.")
 standing("nozdormu_exalted", 910, 8, 4, "On dit que le temps passe autrement autour {de lui|d'elle}.", { epithet = "{l'Élu|l'Élue} des Sables" })
 standing("hydraxian_exalted", 749, 8, 4, "On raconte que les vagues se retirent pour {le|la} laisser passer.")
 -- New in Forever
@@ -317,10 +317,10 @@ far("roads_3", 38, 4, "On cherche encore une terre où {il|elle} ne soit pas {al
 local function gates(id, map, text) add({ id = "gates_" .. id, cond = { city = map }, notoriety = 3 }, text) end
 gates("stormwind", 1453, "On raconte qu'{il|elle} a passé les portes de Hurlevent, et qu'on ne l'y attendait pas.")
 gates("ironforge", 1455, "On raconte qu'{il|elle} est {entré|entrée} dans Forgefer sans y être {invité|invitée}.")
-gates("darnassus", 1457, "On raconte qu'{il|elle} a marché sous les arbres de Darnassus, au nez des sentinelles.")
+gates("darnassus", 1457, "On {l'a vu|l'a vue} marcher sous les arbres de Darnassus, au nez des sentinelles.")
 gates("orgrimmar", 1454, "On raconte qu'{il|elle} a franchi les portes d'Orgrimmar, et qu'{il|elle} en est {reparti|repartie} avec sa tête sur les épaules.")
-gates("thunderbluff", 1456, "On raconte qu'{il|elle} est {monté|montée} jusqu'aux Pitons-du-Tonnerre, et redescendu{|e} plus vite.")
-gates("undercity", 1458, "On raconte qu'{il|elle} est {descendu|descendue} dans Fossoyeuse, et que l'odeur {l'a suivi|l'a suivie}.")
+gates("thunderbluff", 1456, "{Il|Elle} est {monté|montée} jusqu'aux Pitons-du-Tonnerre, et redescendu{|e} plus vite.")
+gates("undercity", 1458, "{Il|Elle} est {descendu|descendue} dans Fossoyeuse, et l'odeur {l'a suivi|l'a suivie}.")
 
 ---------------------------------------------------------------- Habits, from the game's own statistics
 

@@ -204,8 +204,8 @@ add({ id = "q_deeprun_rats", cond = { quest = 6661 }, notoriety = 1,
     past = { fr = "On raconte qu'autrefois, {il|elle} a chassé les rats du tram des profondeurs.",
              en = "They say that long ago {he|she} chased the rats out of the Deeprun Tram." } })
 add({ id = "q_vancleef", cond = { any = { { quest = 166 }, { stat = 63570 } } }, notoriety = 3, axes = { good = 2, law = 1 },
-    fr = "On raconte qu'{il|elle} était là quand Van Cleef est tombé.", en = "They say {he|she} was there when VanCleef fell.",
-    past = { fr = "On raconte qu'autrefois, {il|elle} était là quand Van Cleef est tombé.",
+    fr = "On raconte qu'{il|elle} était là quand VanCleef est tombé.", en = "They say {he|she} was there when VanCleef fell.",
+    past = { fr = "On raconte qu'autrefois, {il|elle} était là quand VanCleef est tombé.",
              en = "They say that long ago {he|she} was there when VanCleef fell." } })
 
 FRP.CATALOG = facts

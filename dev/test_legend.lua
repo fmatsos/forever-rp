@@ -97,7 +97,7 @@ ForeverRPCharDB.facts.q_vancleef.since = time() - 61 * 24 * 3600
 FRP.refresh()
 local past
 for _, e in ipairs(FRP.legend.all) do if e.fact.id == "q_vancleef" then past = e.text end end
-assert(past == "On raconte qu'autrefois, il était là quand Van Cleef est tombé.", past)
+assert(past == "On raconte qu'autrefois, il était là quand VanCleef est tombé.", past)
 assert(FRP.legend.shown[1] == "On le compte parmi les champions de l'Aube d'argent.")
 
 -- A pirate and Booty Bay's enemy, who also saw Van Cleef fall: dark, but the evidence is mixed, so only said.
