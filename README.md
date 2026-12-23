@@ -5,8 +5,8 @@ what you really did in game, and helps you act out your encounters without typin
 
 **Languages:** English, French, German, Spanish, Portuguese, Russian, Korean, Simplified and Traditional Chinese.
 
-**Contents:** [What it does](#what-it-does) · [How the lines are made](#how-the-lines-are-made) · [Install](#install) ·
-[Use](#use) · [Settings](#settings) · [State of this version](#state-of-this-version) · [Development](#development) ·
+**Contents:** [What it does](#what-it-does) · [How the lines are made](#how-the-lines-are-made) · [The journal](#the-journal) ·
+[Install](#install) · [Use](#use) · [Settings](#settings) · [State of this version](#state-of-this-version) · [Development](#development) ·
 [Licence](#licence)
 
 > [!IMPORTANT]
@@ -20,7 +20,7 @@ what you really did in game, and helps you act out your encounters without typin
 | **Gestures** | Target a friendly player or NPC: a small bar offers what suits the moment, such as introducing yourself, greeting, raising a glass or taking leave. Hover to read the line, click to play it. |
 | **Movements** | Each gesture comes with a game emote that moves your character: a nod, a bow, a wave, a raised glass. |
 | **Replies** | When someone aims an emote at you, the same bar offers fitting answers, one click each. |
-| **Journal** | A book with a page for each day you play: write in it, read it aloud, copy it. In French, the addon drafts what happens to you, for you to keep, change or discard. |
+| **Journal** | A book with a page for each day you play: write in it, read it aloud, copy it. In French, the addon drafts what happens to you, for you to keep, change or discard. [More](#the-journal). |
 | **Encounters** | The tooltip of a player reminds you where and when you last met. |
 | **Identity** | A name, a title and a "first sight" line, and an *out of character* status that turns the suggestions off. |
 
@@ -105,6 +105,51 @@ English.
 | Your own lines: one of them is drawn each time, instead of the addon's | Lines |
 | Your own gestures, with their name and their lines | Lines |
 | Your own movements: with several, one is drawn each time | Movements |
+
+## The journal
+
+A book that belongs to your character, opened with `/frp journal`, with the *Journal* button of the sheet, or with a key. You
+write in it; in French, the addon also notes what happens to you.
+
+### Pages
+
+- **One page per day played.** Pages are counted, not calendar days: "Day 12" is the twelfth page, whatever time has gone by. A
+  day ends at 5 in the morning, so that an evening stays on its page. The real date is in the tooltip.
+- **Several entries per page**, each with its moment and its place ("in the evening, Thelsamar"), and an optional title for the
+  day.
+- **Yours to change.** Click an entry to rewrite or delete it. Deleting an entry, or leaving a text you have changed without
+  saving it, asks for a second click.
+
+### Drafts (French for now)
+
+The addon writes what it saw happen, in the first person and in your character's tone, in **pale ink**:
+
+| Draft | When |
+|---|---|
+| Prologue | Once, on a blank journal: who you are, your craft, what you have already done |
+| Deaths | One per day, completed if you die again |
+| Regions and cities | The first time you set foot in a region you had not explored, or in a capital with the addon; never from the back of a griffon |
+| People met | When gestures went both ways with another player; one per day, with every name |
+| Deeds, crafts and factions | When a new fact enters your legend |
+
+Each one waits for you: **keep** it, **change** it or **discard** it. Once you have, the addon does not touch it again. A draft
+only states what the addon knows: never how you died, nor what others said or did. Nothing is noted out of character, and each kind
+can be turned off.
+
+### Sharing it
+
+- **Read an entry aloud.** One line per click, so that people can follow. By default with `/say`, after your character has
+  opened the notebook; also with `/e`, or to your group or guild.
+- **Copy it all.** The whole journal as plain text, ready for Ctrl+C.
+
+Drafts are neither read aloud nor copied until you keep them.
+
+> [!WARNING]
+> The game only saves addon data when the interface reloads or when you log out: after a crash, what you wrote since then is
+> lost. The book tells you when some pages are not saved yet, has a button to save them (it reloads the interface), and can
+> offer it each time you close it. What you are typing is kept when you log out or reload.
+
+The journal stays on your computer, one per character. Its settings are in *Options > AddOns > Forever RP > Journal*.
 
 ## Install
 
