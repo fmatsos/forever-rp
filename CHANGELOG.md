@@ -1,0 +1,56 @@
+# Changelog
+
+What changes for the player, version by version.
+
+## 0.2.0 - 2026-12-23
+
+### New
+
+- **Nine languages**: German, Spanish, Portuguese, Russian, Korean, Simplified and Traditional Chinese join English and French.
+- **Journal**: a book with a page for each day you play. Write in it, read it aloud one line at a time, copy it. The addon
+  drafts what happens to you (deaths, regions, named places, people met, deeds, feasts), coloured by the moment: the weather,
+  the hour, the inn, the company. You keep, change or discard each draft.
+- **Sharing the journal**: hand pages to another player who has the addon and accepts them, or copy a page into a letter of
+  the game, which anyone can read.
+- **Movements**: each gesture comes with a game emote that moves your character. You can choose your own, or do without.
+- **Button on the minimap** for the journal, and key bindings for the gestures, the sheet and the journal.
+- **Settings** in *Options > AddOns > Forever RP*, one page per subject.
+
+### Changed
+
+- **Legend**: from some 80 facts to nearly 1,500, drawn from the quests, dungeons, crafts, factions and travels of the game,
+  the stories of Forever included. Your character's temper takes many small kindnesses less into account, and one of the facts
+  told changes from day to day.
+- **Gestures**: lines are now put together on the spot instead of being picked from a list. They suit the place, the hour, the
+  weather, your gear, a fight just over, the feasts, and the person: each people has its own way of speaking, and some 700
+  well-known characters have words meant for them alone. Some lines allude to your own deeds.
+- **Gesture bar**: it now sits above your action bars. It can also stand against the chat, become a button on the target's
+  frame, or a wheel on a key. Replies to emotes appear in the same place.
+- **Sheet**: it only shows your character. Everything that can be set has moved to the options.
+
+### Fixed
+
+- In English, the answer to thanks was "Welcome!" instead of "You're welcome".
+- Reputations could be missing from the legend after logging in.
+- Deleting one of your own gestures left traces in the replies.
+- Lines of your own that were too long for the chat are now cut to what it accepts.
+- Messages from other players that you never asked for are ignored.
+- The French tooltip of someone you had met put the wrong word before some places.
+
+### Known limits
+
+- Movements and letters have been tested outside the game only. Handing pages over has not been tried between two real players yet.
+- The languages other than French have not been proofread by native speakers.
+- Other players do not see your legend yet.
+
+## 0.1.0 - 2026-12-22
+
+First release, in English and French.
+
+- **Legend**: what your reputations, crafts and deeds say about you, told as people of the world would.
+- **Gestures**: a row of icons above your target's name, with lines that suit the moment, in four tones or in your own words.
+- **Replies**: fitting answers when someone aims an emote at you, adjustable per kind of emote or per emote.
+- **Encounters**: the tooltip of a player reminds you where and when you last met.
+- **Identity**: a name, a title, a first impression, and an *out of character* status.
+
+No bug fixed: this is the first version.

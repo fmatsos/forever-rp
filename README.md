@@ -8,7 +8,7 @@ from the game itself: its quests, its people, its places, its feasts.
 
 **Contents:** [What it does](#what-it-does) · [Where the texts come from](#where-the-texts-come-from) ·
 [How the lines are made](#how-the-lines-are-made) · [The journal](#the-journal) · [Install](#install) · [Use](#use) · [Settings](#settings) · [State](#state) ·
-[Development](#development) · [Licence](#licence)
+[Development](#development) · [Licence](#licence) · [Changelog](CHANGELOG.md)
 
 > [!IMPORTANT]
 > Nothing is ever said or played without a click or a key press.
@@ -21,7 +21,7 @@ from the game itself: its quests, its people, its places, its feasts.
 | **Gestures** | Target a friendly player or NPC: a small bar offers what suits the moment, such as introducing yourself, greeting, raising a glass or taking leave. Hover to read the line, click to play it. |
 | **Movements** | Each gesture comes with a game emote that moves your character: a nod, a bow, a wave, a raised glass. |
 | **Replies** | When someone aims an emote at you, the same bar offers fitting answers, one click each. |
-| **Journal** | A book with a page for each day you play: write in it, read it aloud, copy it. The addon drafts what happens to you, for you to keep, change or discard. [More](#the-journal). |
+| **Journal** | A book with a page for each day you play, one click away on the minimap: write in it, read it aloud, hand its pages to another player or send them by letter. The addon drafts what happens to you, for you to keep, change or discard. [More](#the-journal). |
 | **Encounters** | The tooltip of a player reminds you where and when you last met. |
 | **Identity** | A name, a title and a "first sight" line, and an *out of character* status that turns the suggestions off. |
 
@@ -192,12 +192,14 @@ The journal stays on your computer, one per character. Its settings are in *Opti
 
 ## Install
 
-1. Download the [`main` branch](https://github.com/fmatsos/forever-rp/archive/refs/heads/main.zip) and open the archive.
-2. Copy its `ForeverRP/` folder into `World of Warcraft/_forever_/Interface/AddOns/`.
+1. Download the addon from the [latest release](https://github.com/fmatsos/forever-rp/releases/latest).
+2. Extract it into `World of Warcraft/_forever_/Interface/AddOns/`. To update, delete the old `ForeverRP/` folder first: your
+   legend and your journal are kept elsewhere by the game.
 3. Restart the game: a reload of the interface is not enough when files have been added.
 
-This page describes the `main` branch. The packages of the [releases](https://github.com/fmatsos/forever-rp/releases) may be
-older than it.
+This page describes the `main` branch, which may be ahead of the latest release: to try it, copy the `ForeverRP/` folder of
+[its archive](https://github.com/fmatsos/forever-rp/archive/refs/heads/main.zip) instead. The [changelog](CHANGELOG.md) tells
+what each release brings.
 
 ## Use
 
@@ -228,7 +230,7 @@ Everything is set in *Options > AddOns > Forever RP*, never in the sheet or the 
 | Replies | The answers offered, for a whole kind of emote or for a single one |
 | Legend | The facts that may be told |
 | Tooltips | Your legend, the players you met |
-| Journal | The drafts, the channel for reading aloud |
+| Journal | The drafts, the channel for reading aloud, the button on the minimap, pages from other players |
 
 </details>
 
