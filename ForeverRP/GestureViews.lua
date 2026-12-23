@@ -177,11 +177,11 @@ local function buildStrip()
     strip:Hide()
 end
 
+local function underMouse() return strip and strip:IsShown() and strip:IsMouseOver() end
+
 local function showStrip(source, chosen)
-    local now = chosen or FRP.hasAnswered() or InCombatLockdown()
-    if strip and strip:IsShown() and strip.source ~= source and strip:IsMouseOver() and not now then
-        return strip:SetScript("OnUpdate", hovered)
-    end
+    local atOnce = chosen or FRP.hasAnswered() or InCombatLockdown()
+    if underMouse() and strip.source ~= source and not atOnce then return strip:SetScript("OnUpdate", hovered) end
     if not source then
         if strip then strip:Hide() end
         return
@@ -202,9 +202,8 @@ local function showStrip(source, chosen)
     strip:ClearAllPoints()
     if at == "chat" then byChat() else overBars() end
     strip:Show()
-    local under = strip:IsMouseOver()
-    strip:SetAlpha(under and 1 or FRP.setting(at .. "Rest") / 100)
-    if not under then return end
+    strip:SetAlpha(underMouse() and 1 or FRP.setting(at .. "Rest") / 100)
+    if not underMouse() then return end
     strip:SetScript("OnUpdate", hovered)
     for _, b in ipairs(strip.buttons) do -- the tooltip tells the line of the new entry
         if b:IsShown() and b:IsMouseOver() then lineTooltip(b, b.entry, "ANCHOR_TOP") end
@@ -401,7 +400,7 @@ function FRP.showGestures(chosen)
     local place = FRP.setting("place")
     local others, onTarget = sources.npc or sources.target, nil
     if place == "wheel" and GetBindingKey("FOREVERRP_WHEEL") then
-        others = others and not others.atTarget and others or nil -- an NPC who talks without being the target
+        if others and others.atTarget then others = nil end -- else an NPC who talks without being the target
     elseif place == "target" and targetNameBar() then
         if others and others.atTarget then
             others, onTarget = nil, others
@@ -411,7 +410,7 @@ function FRP.showGestures(chosen)
     end
     local source = sources.reply or others
     -- The new target is what the mouse is on: a reply that was waiting for it to leave still waits.
-    if chosen and others and strip and strip:IsShown() and strip:IsMouseOver() and not strip.source.reply then source = others end
+    if chosen and others and underMouse() and not strip.source.reply then source = others end
     showStrip(source, chosen)
     showTargetButton(onTarget)
 end
