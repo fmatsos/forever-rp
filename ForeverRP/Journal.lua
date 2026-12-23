@@ -7,7 +7,7 @@ local L = FRP.L
 
 local TITLE_BYTES, TEXT_BYTES = 80, 4000
 local NEW_DAY = 5 * 3600 -- an evening that goes past midnight stays on its page
-local CHAT_BYTES = 255
+local CHAT_BYTES = FRP.CHAT_BYTES
 FRP.JOURNAL_TITLE_BYTES, FRP.JOURNAL_TEXT_BYTES = TITLE_BYTES, TEXT_BYTES
 
 -- Written since the last loading: the game only saves at logout or reload.

@@ -7,7 +7,7 @@ local L = FRP.L
 local NO_REPEAT = 30 * 60            -- the same line is not offered again to the same person within 30 minutes
 local KEEP_DAYS, MAX_ENCOUNTERS = 60, 500
 FRP.COMPANION_DAYS = 3
-local CHAT_BYTES = 255 -- a letter takes two in Russian, three in Korean and Chinese
+FRP.CHAT_BYTES = 255 -- of a line said: a letter takes two in Russian, three in Korean and Chinese
 
 ---------------------------------------------------------------- Identity, status, tone
 
@@ -113,14 +113,14 @@ function FRP.chooseLine(gesture, target)
         for _, line in ipairs(own) do if not justSaid(target, line) then fresh[#fresh + 1] = line end end
         local pool = #fresh > 0 and fresh or own
         local raw = pool[math.random(#pool)]
-        return FRP.cleanText(FRP.renderGesture(raw, target.sex, vars), CHAT_BYTES), raw
+        return FRP.cleanText(FRP.renderGesture(raw, target.sex, vars), FRP.CHAT_BYTES), raw
     end
     if not FRP.GESTURES[gesture] then return nil end
     local flags, line, pieces = FRP.situation(gesture, target), nil, nil
     for try = 1, 20 do -- a line already said to this person, or too long for the chat: another draw
         line, pieces = FRP.generate(gesture, flags)
         line = FRP.renderGesture(line, target.sex, vars)
-        if #line <= CHAT_BYTES and (try > 10 or not justSaid(target, line)) then break end
+        if #line <= FRP.CHAT_BYTES and (try > 10 or not justSaid(target, line)) then break end
     end
     return line, pieces
 end
