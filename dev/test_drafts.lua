@@ -142,6 +142,21 @@ fire("PLAYER_ENTERING_WORLD", false, false)
 fire("ZONE_CHANGED_NEW_AREA")
 assert(count() == before + 1 and last().draft.kind == "travel", last().text)
 
+-- A draft that the addon changes while the book shows it: still a draft, nothing typed to ask about or to save.
+die()
+click(book.next)
+local shown = #book.rows
+while not book.rows[shown]:IsShown() do shown = shown - 1 end
+click(book.rows[shown])
+local open = last()
+assert(book.text.text == open.text and open.draft.kind == "death")
+die()
+assert(book.text.text ~= open.text)
+fire("PLAYER_LOGOUT")
+assert(open.draft and open.draft.count == 2 and book.text.text ~= open.text)
+click(book.cancel)
+assert(book.faces.page:IsShown(), "nothing typed: no question")
+
 -- Every text, in every tone, for a man and a woman: nothing left of the markup, no game terms.
 local vars = { lieu = "Les Tarides", moi = "Borin", noms = "Aldric et Brenna", affaire = "le croc de Vagash", Affaire = "Le croc de Vagash", affaires = "le croc de Vagash et Froncechêne" }
 local function check(source)

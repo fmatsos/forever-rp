@@ -10,7 +10,7 @@ local TEXT_WIDTH = WIDTH - 2 * MARGIN - 34
 
 local book
 local page      -- number of the day shown
-local writing   -- { day, entry } being changed, { moment } for a new one, nil when nothing is written
+local writing   -- { day, entry } being changed, { moment } for a new one, nil when nothing is written; text: as it was opened
 local reading   -- { lines, next, channel }
 local show
 
@@ -158,7 +158,7 @@ end
 
 ---------------------------------------------------------------- An entry being written
 
--- Saves what is typed. Also done when leaving the game or reloading with the book open: nothing typed is lost.
+-- Saves what is in the boxes.
 local function keep()
     if not writing then return end
     local text, journal = book.text:GetText(), FRP.journal()
@@ -170,12 +170,13 @@ local function keep()
     end
     if writing.day then FRP.titleDay(writing.day, book.title:GetText()) end
 end
-FRP.on("PLAYER_LOGOUT", keep)
 
--- Is there a text typed and not kept yet?
+-- Is there a text typed and not kept yet? Compared with the text opened: the addon may have changed a draft since.
 local function typing()
-    return writing ~= nil and FRP.cleanText(book.text:GetText(), FRP.JOURNAL_TEXT_BYTES) ~= (writing.entry and writing.entry.text or "")
+    return writing ~= nil and FRP.cleanText(book.text:GetText(), FRP.JOURNAL_TEXT_BYTES) ~= writing.text
 end
+-- Leaving the game or reloading with the book open: nothing typed is lost, a draft only looked at stays one.
+FRP.on("PLAYER_LOGOUT", function() if typing() then keep() end end)
 
 -- What cannot be undone takes a second click on the same button.
 local asked
@@ -192,7 +193,8 @@ local function showWriting()
     if not day and journal[#journal] and FRP.isToday(journal[#journal]) then day = journal[#journal] end -- the new entry goes there
     book.when:SetText(FRP.sentence(FRP.momentName(entry or writing.moment)))
     book.title:SetText(day and day.title or "")
-    book.text:SetText(entry and entry.text or "")
+    writing.text = entry and entry.text or ""
+    book.text:SetText(writing.text)
     book.delete:SetShown(entry ~= nil)
     book.read:SetShown(entry ~= nil and not entry.draft)
     book.done:SetText(entry and entry.draft and L.JOURNAL_KEEP or L.SAVE)
