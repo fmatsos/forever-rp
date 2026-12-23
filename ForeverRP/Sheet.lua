@@ -150,15 +150,13 @@ local function build()
     f.titleLine:SetPoint("TOPLEFT", f.name, "BOTTOMLEFT", 0, -3)
     f.epithet = text(f, "GameFontNormal")
     f.epithet:SetPoint("TOPLEFT", f.titleLine, "BOTTOMLEFT", 0, -4)
-    f.look = text(f, "GameFontHighlightSmall", WIDTH - 40)
+    f.look = text(f, "GameFontHighlightSmall", WIDTH - 40, GREY)
     f.look:SetPoint("TOPLEFT", f.epithet, "BOTTOMLEFT", 0, -6)
-    f.look:SetTextColor(GREY[1], GREY[2], GREY[3])
     f.body = text(f, "GameFontHighlight", WIDTH - 40)
     f.body:SetPoint("TOPLEFT", f.look, "BOTTOMLEFT", 0, -10)
     f.body:SetSpacing(4)
-    f.character = text(f, "GameFontHighlightSmall", WIDTH - 40)
+    f.character = text(f, "GameFontHighlightSmall", WIDTH - 40, GREY)
     f.character:SetPoint("TOPLEFT", f.body, "BOTTOMLEFT", 0, -10)
-    f.character:SetTextColor(GREY[1], GREY[2], GREY[3])
     f.status = text(f, "GameFontDisableSmall")
     f.status:SetPoint("BOTTOMLEFT", 18, 18)
 
@@ -179,7 +177,6 @@ local function build()
     f.why:SetPoint("TOPLEFT", f.character, "BOTTOMLEFT", -2, -14) -- right under the legend, whatever its length
     f.why:SetPoint("BOTTOMRIGHT", -34, 44)
     f.why:Hide()
-    f:SetScript("OnShow", update)
     sheet = f
 end
 
