@@ -318,13 +318,14 @@ end
 local latest, letter = false, nil -- the latest pages, or the one that was open; letter: { subject, texts, next }
 
 local function showSharing()
-    local name = UnitIsPlayer("target") and not UnitIsUnit("target", "player") and FRP.fullName("target") or nil
-    local text = FRP.packPages(latest and 1 or page, latest and #FRP.journal() or page)
+    local name = FRP.plain(UnitIsPlayer("target")) == true and FRP.fullName("target") or nil
+    if name == FRP.fullName("player") then name = nil end
+    local text, cut = FRP.packPages(latest and 1 or page, latest and #FRP.journal() or page)
     book.scope:SetText(latest and L.SHARE_LATEST or L.SHARE_PAGE)
     book.hand:SetEnabled(name ~= nil and text ~= "")
     book.letter:SetEnabled(FRP.pageText(page) ~= nil and MailFrame ~= nil and MailFrame:IsShown())
     book.letter:SetText(letter and #letter.texts > 1 and L.SHARE_LETTER_N:format(letter.next, #letter.texts) or L.SHARE_LETTER)
-    book.hint:SetText(text == "" and L.SHARE_EMPTY or L.SHARE_HINT)
+    book.hint:SetText(text == "" and L.SHARE_EMPTY or cut and L.SHARE_CUT .. "\n\n" .. L.SHARE_HINT or L.SHARE_HINT)
     return name, text
 end
 
@@ -349,10 +350,9 @@ local function buildSharing()
             local subject, texts = FRP.letters(page)
             letter = { subject = subject, texts = texts, next = 1 }
         end
-        if FRP.fillLetter(letter.subject, letter.texts[letter.next]) then
-            book.status:SetText(L.SHARE_FILLED)
-            letter.next = letter.next % #letter.texts + 1
-        end
+        local status, filled = FRP.fillLetter(letter.subject, letter.texts[letter.next])
+        book.status:SetText(status)
+        if filled then letter.next = letter.next % #letter.texts + 1 end
         showSharing()
     end)
     book.letter:SetPoint("LEFT", book.hand, "RIGHT", 4, 0)
@@ -362,7 +362,9 @@ function FRP.onShareStatus(text)
     if book and book:IsShown() and book.faces.share:IsShown() then book.status:SetText(text) else FRP.print("%s", text) end
 end
 for _, event in ipairs({ "PLAYER_TARGET_CHANGED", "MAIL_SHOW", "MAIL_CLOSED" }) do
-    FRP.on(event, function() if book and book:IsShown() and book.faces.share:IsShown() then showSharing() end end)
+    FRP.on(event, function()
+        C_Timer.After(0, function() if book and book:IsShown() and book.faces.share:IsShown() then showSharing() end end) -- once the mailbox is open
+    end)
 end
 
 ---------------------------------------------------------------- What others have handed
@@ -481,9 +483,9 @@ function FRP.toggleJournal()
 end
 FRP.commands.journal = FRP.toggleJournal
 
--- Pages have just come: they open, unless one is writing.
+-- Pages have just come: they open, unless one is busy with one's own.
 function FRP.showShelf()
-    if writing then return FRP.print("%s", L.SHARE_FROM:format(FRP.shelf()[#FRP.shelf()].from)) end
+    if writing or reading or book and book:IsShown() and book.faces.share:IsShown() then return FRP.print("%s", L.SHARE_FROM:format(FRP.shelf()[#FRP.shelf()].from)) end
     if not (book and book:IsShown()) then FRP.toggleJournal() end
     turned = nil
     show("others")

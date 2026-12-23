@@ -153,7 +153,7 @@ function FRP.moment(f)
     f.foret = isIn(ELVEN_WOODS, zone)
     local weather = f.dehors and weatherFlag()
     if weather then f[weather], f.chaud = true, f.chaud and weather == "sable" end
-    f.aprescombat, f.revenant = since(foughtAt, AFTER_FIGHT), since(returnedAt, AFTER_DEATH)
+    f.aprescombat, f.revenant = not InCombatLockdown() and since(foughtAt, AFTER_FIGHT), since(returnedAt, AFTER_DEATH)
     gearFlags(f)
     for feast in pairs(FRP.feasts()) do f[feast] = true end
     return f

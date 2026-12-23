@@ -46,7 +46,7 @@ local function mayAnswer()
     return answers <= ANSWERS_MAX
 end
 
-local function received(_, prefix, text, channel, sender, target)
+local function received(event, prefix, text, channel, sender, target)
     if prefix ~= FRP.PREFIX then return end
     if FRP.isSecret(text) or FRP.isSecret(sender) then
         FRP.log("addon message with secret fields on %s", tostring(channel))
@@ -55,7 +55,7 @@ local function received(_, prefix, text, channel, sender, target)
     local kind, id, payload = text:gsub("|", ""):match("^(%u+) (%S+) ?(.*)$")
     if not kind then return end
     if FRP.onShare[kind] then -- pages of the journal, from person to person (Share.lua)
-        if channel == "WHISPER" then FRP.onShare[kind](sender, id, payload) end
+        if channel == "WHISPER" and (kind ~= "PAGE" or event == "CHAT_MSG_ADDON_LOGGED") then FRP.onShare[kind](sender, id, payload) end
         return
     end
     FRP.keep("received", { kind = kind, channel = channel, sender = sender, target = FRP.plain(target), at = date("%H:%M:%S") }, 50)

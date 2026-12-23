@@ -9,8 +9,9 @@ local L = FRP.L
 local PART_BYTES, MAX_PARTS = 200, 60
 local SHELF = 30                          -- pages of others kept: the oldest go first
 local ANSWER_WAIT, PARTS_WAIT = 65, 20    -- seconds before giving up
-local PART_GAP, THROTTLED_GAP = 0.15, 1
-local ASK_AGAIN = 30                      -- the same person cannot ask more often
+local TOTAL_WAIT = 180                    -- for all the parts
+local PART_GAP, RETRY_GAP, TRIES = 0.15, 1, 15
+local ASK_AGAIN, AFTER_NO = 30, 300       -- the same person cannot ask more often
 
 ---------------------------------------------------------------- The pages, in plain text
 
@@ -22,9 +23,10 @@ local function record(...)
     return table.concat(fields, "\\,") .. "\\;"
 end
 
--- The pages from the number first to the number last, without the drafts, as many as fit: the latest first.
+-- The pages from the number first to the number last, without the drafts, as many whole ones as fit, the latest first. Also
+-- returns true when even the latest had to be cut.
 function FRP.packPages(first, last)
-    local days, room = {}, PART_BYTES * MAX_PARTS - 4 * MAX_PARTS -- a part may be cut short of a sign
+    local days, cut, room = {}, false, PART_BYTES * MAX_PARTS - 4 * MAX_PARTS -- a part may be cut short of a sign
     for n = last, first, -1 do
         local day = FRP.journal()[n]
         local out, full = { record("D", n, day.title) }, false
@@ -36,18 +38,21 @@ function FRP.packPages(first, last)
                 out[#out + 1], size = text, size + #text
             end
         end
+        if full and #days > 0 then break end
         if #out > 1 then
             table.insert(days, 1, table.concat(out))
             room = room - size
         end
-        if full then break end
+        if full then cut = true break end
     end
-    return table.concat(days)
+    return table.concat(days), cut
 end
 
 local MARKS = { n = "\n", ["\\"] = "\\" }
 function FRP.unpackPages(text)
     local days, fields, current = {}, {}, ""
+    local function short(value) return (FRP.cleanText(value, FRP.JOURNAL_TITLE_BYTES):gsub("\n", " ")) end
+    text = text:match("^(.*\\.)") or ""
     for plain, mark in text:gmatch("([^\\]*)\\(.)") do
         current = current .. plain
         if MARKS[mark] then
@@ -56,11 +61,12 @@ function FRP.unpackPages(text)
             fields[#fields + 1], current = current, ""
             if mark == ";" then
                 local kind, number = fields[1], tonumber(fields[2])
-                if kind == "D" and number then
-                    days[#days + 1] = { n = math.max(1, math.floor(number)), title = FRP.filled(FRP.cleanText(fields[3], FRP.JOURNAL_TITLE_BYTES)), entries = {} }
-                elseif kind == "E" and number and #days > 0 then
+                -- A stranger's numbers: neither endless nor "not a number", which the saved file of the character might not survive.
+                if kind == "D" and number and number >= 1 and number <= 9999 then
+                    days[#days + 1] = { n = math.floor(number), title = FRP.filled(short(fields[3])), entries = {} }
+                elseif kind == "E" and number and number >= 0 and number < 24 and #days > 0 then
                     local entries, said = days[#days].entries, FRP.cleanText(fields[4], FRP.JOURNAL_TEXT_BYTES)
-                    if said ~= "" then entries[#entries + 1] = { hour = math.floor(number) % 24, place = FRP.cleanText(fields[3], FRP.JOURNAL_TITLE_BYTES), text = said } end
+                    if said ~= "" then entries[#entries + 1] = { hour = math.floor(number), place = short(fields[3]), text = said } end
                 end
                 fields = {}
             end
@@ -87,51 +93,50 @@ local count = 0
 -- What becomes of it, for the window: FRP.onShareStatus(text).
 local function tell(message, name) FRP.onShareStatus(message:format(name)) end
 
-local function whisper(kind, id, payload, name, logged)
-    return FRP.send(kind .. " " .. id .. (payload and " " .. payload or ""), "WHISPER", name, logged)
-end
-
-function FRP.offerPages(name, text)
-    if offer and offer.sending then return end
-    count = count + 1
-    local mine = { id = ("%d%03d"):format(time() % 100000, count % 1000), to = name, parts = parts(text) }
-    local result = whisper("SHARE", mine.id, #mine.parts, name)
-    if result == "Lockdown" then return FRP.onShareStatus(L.LOCKDOWN) end
-    offer = mine
-    tell(L.SHARE_OFFERED, name)
-    C_Timer.After(ANSWER_WAIT, function()
-        if offer == mine and not mine.sending then
-            offer = nil
-            tell(L.SHARE_SILENT, name)
-        end
-    end)
+-- Whispers; again a little later when the client asks to slow down or closes the chat for a while. after(sent)
+local function whisper(name, text, logged, after, tries)
+    local result = FRP.send(text, "WHISPER", name, logged)
+    if result == "Success" or result == "nil" then return after and after(true) end
+    tries = (tries or 0) + 1
+    if tries > TRIES or not (result:find("Throttle") or result:find("Lockdown")) then return after and after(false) end
+    C_Timer.After(RETRY_GAP, function() whisper(name, text, logged, after, tries) end)
 end
 
 local function sendPart(mine, i)
     if offer ~= mine then return end
-    local part = mine.parts[i]
-    if not part then
-        C_Timer.After(PARTS_WAIT, function()
-            if offer == mine then offer = nil tell(L.SHARE_LOST, mine.to) end
-        end)
-        return
+    local function lost()
+        if offer == mine then offer = nil tell(L.SHARE_LOST, mine.to) end
     end
-    local result = whisper("PAGE", mine.id, i .. " " .. part, mine.to, true)
-    if result == "Lockdown" or result == "Error" then
-        offer = nil
-        return tell(L.SHARE_LOST, mine.to)
+    if not mine.parts[i] then return C_Timer.After(PARTS_WAIT, lost) end -- all sent: the reader says so
+    whisper(mine.to, ("PAGE %s %d %s"):format(mine.id, i, mine.parts[i]), true, function(sent)
+        if not sent then return lost() end
+        C_Timer.After(PART_GAP, function() sendPart(mine, i + 1) end)
+    end)
+end
+
+function FRP.offerPages(name, text)
+    if offer then return tell(L.SHARE_BUSY, offer.to) end
+    if C_ChatInfo.InChatMessagingLockdown() then return FRP.onShareStatus(L.LOCKDOWN) end
+    count = count + 1
+    local mine = { id = ("%d%03d"):format(time() % 100000, count % 1000), to = name, parts = parts(text) }
+    offer = mine
+    local function silent()
+        if offer == mine and not mine.sending then offer = nil tell(L.SHARE_SILENT, name) end
     end
-    local throttled = result:find("Throttle") ~= nil
-    C_Timer.After(throttled and THROTTLED_GAP or PART_GAP, function() sendPart(mine, throttled and i or i + 1) end)
+    whisper(name, ("SHARE %s %d"):format(mine.id, #mine.parts), false, function(sent)
+        if not sent then return silent() end
+        if offer == mine and not mine.sending then tell(L.SHARE_OFFERED, name) end
+        C_Timer.After(ANSWER_WAIT, silent)
+    end)
 end
 
 ---------------------------------------------------------------- Being handed pages
 
 local incoming   -- { id, from, parts, got, n, last } accepted, being received
-local asking     -- { id, from, n } the question on screen
-local askedAt = {}
+local asking     -- { id, from, n, at } the question on screen
+local quietUntil = {} -- name -> when one may be asked again by them
 
-local function answer(kind, question) whisper(kind, question.id, nil, question.from) end
+local function answer(kind, question) whisper(question.from, kind .. " " .. question.id) end
 
 StaticPopupDialogs.FOREVERRP_SHARE = { text = L.SHARE_ASK, button1 = YES, button2 = NO, timeout = 60, whileDead = true, hideOnEscape = true,
     OnAccept = function()
@@ -139,10 +144,10 @@ StaticPopupDialogs.FOREVERRP_SHARE = { text = L.SHARE_ASK, button1 = YES, button
         local mine = incoming
         answer("YES", asking)
         asking = nil
-        local seen = 0
+        local seen, since = 0, GetTime()
         local function watch() -- as long as something comes
             if incoming ~= mine then return end
-            if mine.got == seen then
+            if mine.got == seen or GetTime() - since > TOTAL_WAIT then
                 incoming = nil
                 return FRP.print("%s", L.SHARE_LOST:format(mine.from))
             end
@@ -152,7 +157,10 @@ StaticPopupDialogs.FOREVERRP_SHARE = { text = L.SHARE_ASK, button1 = YES, button
         C_Timer.After(PARTS_WAIT, watch)
     end,
     OnCancel = function()
-        if asking then answer("NO", asking) end
+        if asking then
+            quietUntil[asking.from] = GetTime() + AFTER_NO
+            answer("NO", asking)
+        end
         asking = nil
     end,
 }
@@ -163,12 +171,13 @@ FRP.onShare = {
     SHARE = function(from, id, payload)
         local n, now = tonumber(payload), GetTime()
         if not n or n < 1 or n > MAX_PARTS or n % 1 ~= 0 then return end
-        if askedAt[from] and now - askedAt[from] < ASK_AGAIN then return end
-        askedAt[from] = now
+        if now < (quietUntil[from] or 0) then return end
+        quietUntil[from] = now + ASK_AGAIN
+        if asking and now - asking.at > ANSWER_WAIT then asking = nil end -- the question was taken off the screen by something else
         if asking or incoming or not FRP.setting("receivePages") or InCombatLockdown() or C_FriendList.IsIgnored(from) then
             return answer("NO", { id = id, from = from })
         end
-        asking = { id = id, from = from, n = n }
+        asking = { id = id, from = from, n = n, at = now }
         StaticPopup_Show("FOREVERRP_SHARE", from)
     end,
     YES = function(from, id)
@@ -193,14 +202,15 @@ FRP.onShare = {
         incoming = nil
         answer("DONE", mine)
         local days = FRP.unpackPages(table.concat(mine.parts))
-        if #days == 0 then return end
+        if #days == 0 then return FRP.print("%s", L.SHARE_LOST:format(from)) end
         local shelf = FRP.shelf()
         shelf[#shelf + 1] = { from = from, at = time(), days = days }
         if #shelf > SHELF then table.remove(shelf, 1) end
+        FRP.journalUnsaved = true
         FRP.showShelf()
     end,
     DONE = function(from, id)
-        if not offer or offer.id ~= id or offer.to ~= from then return end
+        if not offer or offer.id ~= id or offer.to ~= from or not offer.sending then return end
         offer = nil
         tell(L.SHARE_DONE, from)
     end,
@@ -223,11 +233,13 @@ function FRP.letters(n)
     return L.SHARE_FROM:format(FRP.filled(FRP.identity().name) or UnitName("player")), list
 end
 
--- Fills the game's own letter; the player chooses who it is for and sends it. False without a mailbox.
+-- Fills the game's own letter; the player chooses who it is for and sends it, which empties it for the next one. Returns
+-- what to say. Nothing already typed is replaced.
 function FRP.fillLetter(subject, text)
-    if not (MailFrame and MailFrame:IsShown()) then return false end
+    if not (MailFrame and MailFrame:IsShown()) then return L.SHARE_HINT, false end
+    if SendMailBodyEditBox:GetText() ~= "" then return L.SHARE_TYPED, false end
     if not SendMailFrame:IsShown() then MailFrameTab_OnClick(nil, 2) end
-    SendMailSubjectEditBox:SetText(subject)
+    if SendMailSubjectEditBox:GetText() == "" then SendMailSubjectEditBox:SetText(subject) end
     SendMailBodyEditBox:SetText(text)
-    return true
+    return L.SHARE_FILLED, true
 end

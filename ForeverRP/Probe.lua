@@ -269,7 +269,10 @@ local function recap()
                     value = FRP.plain(value)
                     kept[key] = type(value) == "table" and "table" or value
                 end
-                if type(kept.sourceGUID) == "string" and kept.sourceGUID:find("^Player") then kept.sourceName, kept.sourceGUID = false, nil end
+                -- A name is only kept for a creature of the world; else, whether there was one.
+                if not (type(kept.sourceGUID) == "string" and kept.sourceGUID:find("^Creature")) and kept.sourceName ~= "<secret>" then
+                    kept.sourceName, kept.sourceGUID = kept.sourceName ~= nil, nil
+                end
                 blows[i] = kept
             end
             return blows

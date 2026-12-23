@@ -25,6 +25,9 @@ local days = FRP.unpackPages(FRP.packPages(1, 2))
 assert(#days == 2 and days[1].n == 1 and days[2].title == "La forge" and #days[2].entries == 1, #days)
 assert(days[2].entries[1].text == odd and days[2].entries[1].place == "Thelsamar" and days[2].entries[1].hour == 20, days[2].entries[1].text)
 assert(#FRP.unpackPages("n'importe quoi \\") == 0 and #FRP.unpackPages("E\\,3\\,x\\,y\\;") == 0 and #FRP.unpackPages("D\\,x\\,\\;") == 0)
+for _, n in ipairs({ "1e999", "-1e999", "nan", "0", "1e300", "-3" }) do assert(#FRP.unpackPages("D\\," .. n .. "\\,\\;E\\,3\\,x\\,y\\;") == 0, n) end
+for _, h in ipairs({ "1e999", "-1", "24", "nan" }) do assert(#FRP.unpackPages("D\\,1\\,\\;E\\," .. h .. "\\,x\\,y\\;") == 0, h) end
+assert(#FRP.unpackPages(("x"):rep(12000)) == 0)
 
 -- Offered, accepted, sent by the logged channel, kept apart, opened.
 FRP.toggleJournal()
@@ -37,7 +40,6 @@ assert(book.scope.text == FRP.L.SHARE_LATEST)
 local status
 local tell = FRP.onShareStatus
 function FRP.onShareStatus(text) status = text tell(text) end
-local function round() deliver() local t = timers timers = {} return t end
 local function send(text)
     FRP.offerPages(ME, text)
     deliver() -- the offer
@@ -45,6 +47,7 @@ end
 send(FRP.packPages(1, 2))
 assert(popup and popup.who == ME and status == FRP.L.SHARE_OFFERED:format(ME))
 timers = {}
+FRP.toggleJournal() -- closed: it opens on what comes
 yes()
 deliver() -- yes
 local logged = 0
@@ -66,12 +69,20 @@ assert(book.theirs.text:find("Le premier jour", 1, true))
 -- Declined; asked again too soon; declined for the player when the option is off, or from someone ignored.
 now, timers = now + 100, {}
 send(FRP.packPages(1, 1))
+FRP.offerPages("Aldric Ventegris", "x")
+assert(status == FRP.L.SHARE_BUSY:format(ME), "one at a time")
 no()
 deliver()
 assert(status == FRP.L.SHARE_REFUSED:format(ME), status)
 send(FRP.packPages(1, 1))
 assert(not popup, "too soon")
+runTimers()
+assert(status == FRP.L.SHARE_SILENT:format(ME), status)
 now = now + 100
+send(FRP.packPages(1, 1))
+assert(not popup, "said no a moment ago")
+runTimers()
+now = now + 300
 optionSettings.FOREVERRP_receivePages.set(false)
 send(FRP.packPages(1, 1))
 assert(not popup)
@@ -91,9 +102,13 @@ assert(status == FRP.L.SHARE_SILENT:format("Aldric Ventegris"), status)
 fire("CHAT_MSG_ADDON_LOGGED", FRP.PREFIX, "PAGE 77 1 D\\,1\\,\\;", "WHISPER", "Aldric Ventegris", ME)
 for _, n in ipairs({ "0", "61", "1.5", "x", "" }) do fire("CHAT_MSG_ADDON", FRP.PREFIX, "SHARE 78 " .. n, "WHISPER", "Brenna " .. n, ME) end
 assert(not popup and #FRP.shelf() == 1)
+now = now + 300
 fire("CHAT_MSG_ADDON", FRP.PREFIX, "SHARE 79 2", "WHISPER", "Aldric Ventegris", ME)
 yes()
 fire("CHAT_MSG_ADDON_LOGGED", FRP.PREFIX, "PAGE 79 1 D\\,1\\,\\;E\\,3\\,", "WHISPER", "Autre Personne", ME)
+fire("CHAT_MSG_ADDON", FRP.PREFIX, "PAGE 79 1 D\\,1\\,\\;E\\,3\\,", "WHISPER", "Aldric Ventegris", ME) -- past the log
+fire("CHAT_MSG_ADDON_LOGGED", FRP.PREFIX, "PAGE 78 1 D\\,1\\,\\;E\\,3\\,", "WHISPER", "Aldric Ventegris", ME)
+fire("CHAT_MSG_ADDON_LOGGED", FRP.PREFIX, "PAGE 79 3 x", "WHISPER", "Aldric Ventegris", ME)
 fire("CHAT_MSG_ADDON_LOGGED", FRP.PREFIX, "PAGE 79 1 D\\,1\\,\\;E\\,3\\,Ici\\,Bon", "WHISPER", "Aldric Ventegris", ME)
 fire("CHAT_MSG_ADDON_LOGGED", FRP.PREFIX, "PAGE 79 2 jour |cffff0000.\\;", "WHISPER", "Aldric Ventegris", ME)
 assert(#FRP.shelf() == 2 and FRP.shelf()[2].days[1].entries[1].text == "Bonjour cffff0000.", #FRP.shelf())
@@ -107,8 +122,9 @@ assert(#FRP.shelf() == 1)
 -- A long page: as many entries as fit, never more than the reader takes; in the middle of no sign.
 local long = page("2026-12-22", nil)
 for i = 1, 6 do long.entries[i] = { at = 1, hour = 9, place = "Ici", text = ("é"):rep(1900) .. i } end
-now, timers, sent, popup = now + 100, {}, {}, nil
-local packed = FRP.packPages(1, 3)
+now, timers, sent, popup = now + 400, {}, {}, nil
+local packed, wasCut = FRP.packPages(1, 3)
+assert(wasCut and not select(2, FRP.packPages(1, 2)))
 assert(#packed < 12000 and #FRP.unpackPages(packed) == 1 and #FRP.unpackPages(packed)[1].entries == 3, #packed)
 send(packed)
 assert(popup)
@@ -117,6 +133,35 @@ yes()
 deliver()
 carry()
 assert(#FRP.shelf() == 2 and FRP.shelf()[2].days[1].entries[3].text == ("é"):rep(1900) .. 3)
+
+-- The client asks to slow down: the same part again, not for ever; a page that comes while one writes does not take the book.
+do
+    now, timers, sent, popup, status = now + 400, {}, {}, nil, nil
+    click(book.others)
+    FRP.toggleJournal()
+    FRP.toggleJournal()
+    click(book.write)
+    book.text:SetText("Ce que j'écris.")
+    send(FRP.packPages(1, 1))
+    timers = {}
+    yes()
+    local real, refused = C_ChatInfo.SendAddonMessageLogged, 0
+    function C_ChatInfo.SendAddonMessageLogged(...) if refused < 5 then refused = refused + 1 return 3 end return real(...) end
+    deliver()
+    carry()
+    assert(refused == 5 and #FRP.shelf() == 3 and book.faces.write:IsShown() and book.text.text == "Ce que j'écris.", refused)
+    now, timers, sent, popup = now + 400, {}, {}, nil
+    send(FRP.packPages(1, 1))
+    timers = {}
+    yes()
+    function C_ChatInfo.SendAddonMessageLogged() refused = refused + 1 return 3 end
+    deliver()
+    runTimers()
+    assert(status == FRP.L.SHARE_LOST:format(ME) and refused < 30, status)
+    C_ChatInfo.SendAddonMessageLogged = real
+    book.text:SetText("")
+    click(book.cancel)
+end
 
 -- A letter: only with a mailbox open, in pieces the game takes, nothing lost.
 FRP.toggleJournal()
@@ -129,11 +174,18 @@ for _, text in ipairs(letters) do
     assert(signs <= 480, signs)
 end
 assert(#letters > 6 and subject:find("Borin"), #letters)
-assert(not FRP.fillLetter(subject, letters[1]), "no mailbox")
+assert(not select(2, FRP.fillLetter(subject, letters[1])), "no mailbox")
 MailFrame, SendMailFrame, SendMailSubjectEditBox, SendMailBodyEditBox = CreateFrame("Frame"), CreateFrame("Frame"), CreateFrame("EditBox"), CreateFrame("EditBox")
 fire("MAIL_SHOW")
+runTimers()
+SendMailBodyEditBox:SetText("Chère mère")
+SendMailSubjectEditBox:SetText("")
 click(book.letter)
-assert(SendMailBodyEditBox.text ~= "" and book.letter.text:find("2/"), book.letter.text)
+assert(SendMailBodyEditBox.text == "Chère mère" and book.status.text == FRP.L.SHARE_TYPED, "nothing typed is lost")
+SendMailBodyEditBox:SetText("")
+click(book.letter)
+assert(SendMailBodyEditBox.text == letters[1] and book.letter.text:find("2/"), book.letter.text)
+SendMailBodyEditBox:SetText("") -- sent
 click(book.letter)
 assert(SendMailBodyEditBox.text == letters[2] and SendMailSubjectEditBox.text == subject and book.letter.text:find("3/"))
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
