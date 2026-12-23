@@ -2,6 +2,14 @@
 
 What changes for the player, version by version.
 
+## Unreleased
+
+### Fixed
+
+- Reaching a city or a new region by griffon left no page in the journal, even after landing.
+- In French, some regions were written with their English name in brackets.
+- In French, bakers and a few other shopkeepers were not greeted as such.
+
 ## 0.2.0 - 2026-12-23
 
 ### New

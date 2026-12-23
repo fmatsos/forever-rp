@@ -94,7 +94,7 @@ local function variables(target)
     local guard = target.guard and FRP.grammar().guard
     return { cible = guard and guard[target.sex == 3 and 2 or 1] or target.name,
         moi = FRP.filled(FRP.identity().name) or UnitName("player"),
-        lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or GetZoneText(),
+        lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or FRP.placeName(FRP.plain(GetZoneText())),
         salutation = salutation(GetGameTime()) }
 end
 
@@ -398,7 +398,7 @@ function FRP.meet(guid, name)
     if not db[guid] then strangers[guid] = true end
     local e = db[guid] or { first = time(), days = 0 }
     if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end
-    e.last, e.name, e.zone = time(), name, FRP.plain(GetZoneText())
+    e.last, e.name, e.zone = time(), name, FRP.placeName(FRP.plain(GetZoneText()))
     db[guid] = e
 end
 

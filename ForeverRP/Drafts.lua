@@ -112,7 +112,10 @@ local HOMES = { Human = 1453, Dwarf = 1455, Gnome = 1455, NightElf = 1457, Orc =
 local function arrived()
     local map, regions = FRP.currentMap(), FRP.charTable("regions")
     if not map or IsInInstance() then return end
-    if not placed then placed, regions[map] = true, true end
+    if not placed then
+        placed = true
+        if not UnitOnTaxi("player") then regions[map] = true end -- in flight, one is not there yet
+    end
     local info = C_Map.GetMapInfo(map)
     if not info or info.mapType ~= Enum.UIMapType.Zone or UnitOnTaxi("player") or regions[map] then return end
     regions[map] = true
@@ -159,6 +162,15 @@ local function atSpot()
         end)
     end
 end
+-- Nothing is told from the back of a griffon: one looks again once landed, when no zone changes any more.
+FRP.on("PLAYER_CONTROL_GAINED", function()
+    C_Timer.After(1, function() -- the client still says one is flying
+        if UnitOnTaxi("player") then return end
+        arrived()
+        entered = nil
+        atSpot()
+    end)
+end)
 -- A feast of the calendar, once a year, where people are: in a city or at an inn. ForeverRPCharDB.feasts[flag] = when it was told.
 local SEASON = 20 * 86400 -- longer than any feast
 local function feast()
@@ -168,7 +180,7 @@ local function feast()
     for flag in pairs(FRP.feasts()) do
         if source[flag] and today - (told[flag] or 0) > SEASON then
             told[flag] = today
-            return FRP.addDraft(write(any(source[flag][FRP.tone()]), { lieu = FRP.plain(GetZoneText()) }), FRP.journalMoment(), { kind = "feast" })
+            return FRP.addDraft(write(any(source[flag][FRP.tone()]), { lieu = FRP.placeName(FRP.plain(GetZoneText())) }), FRP.journalMoment(), { kind = "feast" })
         end
     end
 end

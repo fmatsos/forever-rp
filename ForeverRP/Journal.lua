@@ -23,9 +23,12 @@ function FRP.todaysPage()
     return day and day.date == FRP.today() and day or nil
 end
 
+-- The French client gives some lands two names: "Marche de l'Ouest (Westfall)". Nobody speaks like that.
+function FRP.placeName(name) return name and (name:gsub(" %(.*%)$", "")) end
+
 -- When and where an entry begins.
 function FRP.journalMoment()
-    local place = FRP.filled(FRP.plain(GetSubZoneText())) or FRP.plain(GetZoneText())
+    local place = FRP.filled(FRP.plain(GetSubZoneText())) or FRP.placeName(FRP.plain(GetZoneText()))
     return { at = time(), hour = (GetGameTime()), place = place }
 end
 
@@ -101,7 +104,7 @@ end
 local MOMENTS = { matin = L.JOURNAL_MORNING, jour = L.JOURNAL_DAYTIME, soir = L.JOURNAL_EVENING, nuit = L.JOURNAL_NIGHT }
 function FRP.momentName(entry)
     local moment = MOMENTS[FRP.partOfDay(entry.hour)]
-    return FRP.filled(entry.place) and moment .. (FRP.grammar().list or ", ") .. entry.place or moment
+    return FRP.filled(entry.place) and moment .. (FRP.grammar().list or ", ") .. FRP.placeName(entry.place) or moment
 end
 
 -- A page as plain text, without the drafts; nil when nothing else is on it.

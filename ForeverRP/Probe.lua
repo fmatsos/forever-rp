@@ -280,10 +280,6 @@ local function recap()
         FRP.keep("world", record, 100)
     end)
 end
--- Loot: only the id of the item, and whether the line is readable.
-local function loot(text)
-    return { secret = FRP.isSecret(text), item = not FRP.isSecret(text) and text:match("item:(%d+)") or nil }
-end
 FRP.on("ADDON_LOADED", function(_, name)
     if name ~= addonName then return end
     local function weather() return call(C_Weather and C_Weather.GetCurrentWeather) end
@@ -296,7 +292,6 @@ FRP.on("ADDON_LOADED", function(_, name)
     for _, event in ipairs({ "ENCOUNTER_START", "ENCOUNTER_END", "BOSS_KILL" }) do watch(event, values) end
     FRP.on("PLAYER_DEAD", recap)
     watch("ITEM_TEXT_READY", book)
-    watch("CHAT_MSG_LOOT", loot)
     watch("PLAYER_EQUIPMENT_CHANGED", function(slot) return { slot = slot, item = FRP.plain((GetInventoryItemID("player", slot))) } end)
     for _, event in ipairs({ "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do watch(event, health) end
 end)

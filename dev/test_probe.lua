@@ -22,13 +22,12 @@ local w = ForeverRPDB.world
 assert(#w == 3 and w[1].data[1].type == 0 and w[2].data[2] == "Edwin VanCleef" and w[2].data[6] == "table" and w[3].data.secret == true)
 assert(table.concat(ForeverRPDB.log, " "):find("event unknown: BOSS_KILL", 1, true))
 
--- A book read, an item looted, a weapon changed: what the client lets one know.
+-- A book read, a weapon changed: what the client lets one know.
 fire("ITEM_TEXT_READY")
-fire("CHAT_MSG_LOOT", "You receive loot: |Hitem:17182::|h[Sulfuras]|h")
 fire("PLAYER_EQUIPMENT_CHANGED", 15)
-local read, looted, worn = w[4].data, w[5].data, w[6].data
+local read, worn = w[4].data, w[5].data
 assert(read.item[1] == "The Last Guardian" and read.length == 300 and #read.start == 80 and read.cursor.id == 175725 and read.secret == false)
-assert(looted.item == "17182" and worn.slot == 15 and worn.item == p.worn[15].id and p.worn[15].quality == 5)
+assert(worn.slot == 15 and worn.item == p.worn[15].id and p.worn[15].quality == 5)
 
 -- What killed one: a beast by name, never a player; a secret stays one.
 deathBlows = { { event = "SWING_DAMAGE", sourceName = "Vagash", sourceGUID = "Creature-0-1-2-3-1388-00", causedDeath = true }, { event = "ENVIRONMENTAL_DAMAGE", environmentalType = "Falling" },

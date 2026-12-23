@@ -506,3 +506,14 @@ Un brouillon gardé, changé ou jeté appartient au joueur : l'addon n'y revient
 - **À essayer** : aucun message d'addon n'a encore été échangé entre deux joueurs, et le débit réel du canal journalisé n'est pas connu.
 
 **Cause de la mort** : le client a un récapitulatif (`C_DeathRecap`) ; la sonde dira s'il est lisible. D'ici là, les brouillons n'en disent rien.
+
+### Sonde du 23 au 24/12/2026 (23 h 13 à 0 h 40)
+
+| Question | Résultat |
+|---|---|
+| Équipement porté | Lisible : identifiant, nom et qualité de chaque pièce. |
+| Butin | Lisible, y compris en combat ; l'enregistrement est retiré, il remplissait le relevé. |
+| Changement d'équipement | `PLAYER_EQUIPMENT_CHANGED` donne la pièce. |
+| Vol de griffon | Les zones changent en vol ; à l'atterrissage aucune zone ne change : l'addon regarde à nouveau sur `PLAYER_CONTROL_GAINED`. |
+| Noms de lieux | Le client français écrit « Marche de l'Ouest (Westfall) » pour sept régions. |
+| Livres, équipement d'un autre joueur, cause de la mort | Aucun relevé : pas encore essayés. |

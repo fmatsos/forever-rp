@@ -61,7 +61,13 @@ assert(count() == 3, "walked through before the addon")
 onTaxi = true
 go(1446)
 assert(count() == 3)
+fire("PLAYER_CONTROL_GAINED")
+runTimers()
+assert(count() == 3, "still in the air")
 onTaxi = false
+fire("PLAYER_CONTROL_GAINED") -- landed: no zone changes
+runTimers()
+assert(count() == 4 and last().draft.kind == "travel")
 go(1446)
 assert(count() == 4 and last().draft.kind == "travel")
 go(1446)
@@ -259,3 +265,5 @@ assert(recalled > 50, recalled)
 FRP.setHidden("vagash", true)
 assert(share("greet") == 0)
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
+-- A land with two names in the French client has one in the journal.
+assert(FRP.placeName("Marche de l'Ouest (Westfall)") == "Marche de l'Ouest" and FRP.placeName("Tanaris") == "Tanaris" and FRP.placeName(nil) == nil)

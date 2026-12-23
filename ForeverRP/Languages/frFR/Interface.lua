@@ -259,7 +259,7 @@ FRP.addLanguage("fr", {
     roles = {
         { "aubergiste", "aubergiste", "tavernier", "barman", "serveuse", "serveur" }, { "banquier", "banqu" }, { "ecurie", "écurie", "étable", "griffon", "hippogriff", "chauve%-souris" },
         { "pecheur", "pêche" }, { "forgeron", "forgeron", "forge%f[%A]", "armur" }, { "maitre", "maître", "maitre", "instruct", "entraîneur" },
-        { "marchand", "marchand", "vendeu", "fournitur", "négoc", "fabricant" }, { "garde", "garde", "sentinelle", "montagnard", "patrouill" },
+        { "marchand", "marchand", "vendeu", "fournitur", "négoc", "fabricant", "boulang", "bouch", "fromag", "fleurist" }, { "garde", "garde", "sentinelle", "montagnard", "patrouill" },
     },
     -- Words of a line that call for a movement (Moves.lua).
     moves = { { "NO", "secoue.- tête", "non de la tête" },
