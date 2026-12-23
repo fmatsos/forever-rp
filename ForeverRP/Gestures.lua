@@ -164,6 +164,9 @@ end
 -- library's or the player's, also offered in reply to that kind of received emote.
 local MAX_CUSTOM = 8
 function FRP.customGestures() return FRP.charTable("custom") end
+function FRP.customGesture(id)
+    for _, custom in ipairs(FRP.customGestures()) do if custom.id == id then return custom end end
+end
 
 -- Ids of every gesture: the library's, then the player's.
 function FRP.allGestures()
@@ -175,10 +178,8 @@ end
 
 function FRP.gestureLabel(gesture)
     if FRP.GESTURES[gesture] then return FRP.tr(FRP.GESTURES[gesture].label) end
-    for _, custom in ipairs(FRP.customGestures()) do
-        if custom.id == gesture then return custom.label end
-    end
-    return gesture
+    local custom = FRP.customGesture(gesture)
+    return custom and custom.label or gesture
 end
 
 -- Icon of a gesture: its emote's, or a speech bubble for the player's own gestures.
@@ -190,9 +191,8 @@ end
 function FRP.addCustomGesture(label)
     local list = FRP.customGestures()
     if #list >= MAX_CUSTOM then return nil end
-    local n, taken = 1, {}
-    for _, custom in ipairs(list) do taken[custom.id] = true end
-    while taken["c" .. n] do n = n + 1 end
+    local n = 1
+    while FRP.customGesture("c" .. n) do n = n + 1 end
     list[#list + 1] = { id = "c" .. n, label = FRP.cleanText(label, 40) }
     return "c" .. n
 end

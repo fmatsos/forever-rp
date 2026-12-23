@@ -44,8 +44,3 @@ end
 local views = {}
 function FRP.showsLegend(fn) views[#views + 1] = fn end
 function FRP.onLegend() for _, fn in ipairs(views) do fn() end end
-
-function FRP.nextIn(list, value)
-    for i, v in ipairs(list) do if v == value then return list[i % #list + 1] end end
-    return list[1]
-end
