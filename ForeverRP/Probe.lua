@@ -21,9 +21,12 @@ local APIS = {
     "C_Weather.GetCurrentWeather", "C_Item.GetItemInfoInstant", "GetInventoryItemID", "ShowingHelm", "ShowingCloak",
     "C_MapExplorationInfo.GetExploredMapTextures", "C_Map.GetMapChildrenInfo", "GetStatisticsCategoryList", "GetStatistic",
     "GetSavedInstanceInfo", "GetSavedInstanceEncounterInfo", "UnitIsDeadOrGhost",
+    "ItemTextGetItem", "ItemTextGetText", "ItemTextGetPage", "ItemTextHasNextPage", "ItemTextGetCreator", "C_TooltipInfo.GetWorldCursor",
+    "C_Item.GetItemInfo", "C_Item.GetItemCount", "CanInspect", "NotifyInspect",
 }
 
 local SELF_WAIT = 10
+local INSPECT_WAIT = 3
 
 local function call(fn, ...)
     if not fn then return "missing" end
@@ -110,6 +113,21 @@ local function health()
         dead = FRP.plain(UnitIsDeadOrGhost("player")) }
 end
 
+-- Every item worn by a unit, with what the client says of it: the famous ones could be told. Another player's come back
+-- empty until the game has inspected them.
+local function listWorn(unit)
+    local worn = {}
+    for slot = 1, 19 do
+        local id = GetInventoryItemID(unit, slot)
+        if FRP.isSecret(id) then worn[slot] = FRP.plain(id)
+        elseif id then
+            local name, _, quality = C_Item.GetItemInfo(id)
+            worn[slot] = { id = id, name = FRP.plain(name), quality = FRP.plain(quality) }
+        end
+    end
+    return worn
+end
+
 local function listOr(fn) -- a list, or why there is none
     local ok, result = pcall(fn)
     return ok and result or ("error: " .. tostring(result))
@@ -146,6 +164,17 @@ FRP.commands.probe = function()
         gear = listOr(listGear), weather = call(C_Weather and C_Weather.GetCurrentWeather), health = listOr(health),
         maps = listOr(listMaps), statistics = listOr(listStatistics), instances = listOr(listInstances),
     }
+    p.worn = listOr(function() return listWorn("player") end)
+    if UnitExists("target") and FRP.plain(UnitIsPlayer("target")) == true then
+        local other = { canInspect = call(CanInspect, "target"), before = listOr(function() return listWorn("target") end) }
+        p.other = other
+        if other.canInspect[1] == true and not InCombatLockdown() then
+            other.asked = call(NotifyInspect, "target")
+            C_Timer.After(INSPECT_WAIT, function()
+                other.after = UnitExists("target") and listOr(function() return listWorn("target") end) or false
+            end)
+        end
+    end
     p.factions, p.skills = listOr(listFactions), listOr(listSkills)
     local okQ, quests = pcall(C_QuestLog.GetAllCompletedQuestIDs)
     p.questCount = okQ and #quests or ("error: " .. tostring(quests))
@@ -212,6 +241,23 @@ local function watch(event, read)
         FRP.keep("world", record, 100)
     end)
 end
+-- A page of a book, a letter or a sign: its title, and what it is (UnitGUID("npc") may name the object, the tooltip under the
+-- cursor too). Only the start of the text is kept.
+local function book()
+    local text = ItemTextGetText()
+    local plain = FRP.plain(text)
+    return { item = call(ItemTextGetItem), page = call(ItemTextGetPage), more = call(ItemTextHasNextPage),
+        creator = call(ItemTextGetCreator), material = call(ItemTextGetMaterial), secret = FRP.isSecret(text),
+        length = type(plain) == "string" and #plain or 0, start = type(plain) == "string" and plain:sub(1, 80) or nil,
+        guid = call(UnitGUID, "npc"), cursor = listOr(function()
+            local tip = C_TooltipInfo.GetWorldCursor()
+            return tip and { type = FRP.plain(tip.type), id = FRP.plain(tip.id), guid = FRP.plain(tip.guid) } or false
+        end) }
+end
+-- Loot: only the id of the item, and whether the line is readable.
+local function loot(text)
+    return { secret = FRP.isSecret(text), item = not FRP.isSecret(text) and text:match("item:(%d+)") or nil }
+end
 FRP.on("ADDON_LOADED", function(_, name)
     if name ~= addonName then return end
     local function weather() return call(C_Weather and C_Weather.GetCurrentWeather) end
@@ -222,6 +268,9 @@ FRP.on("ADDON_LOADED", function(_, name)
         return list
     end
     for _, event in ipairs({ "ENCOUNTER_START", "ENCOUNTER_END", "BOSS_KILL" }) do watch(event, values) end
+    watch("ITEM_TEXT_READY", book)
+    watch("CHAT_MSG_LOOT", loot)
+    watch("PLAYER_EQUIPMENT_CHANGED", function(slot) return { slot = slot, item = FRP.plain((GetInventoryItemID("player", slot))) } end)
     for _, event in ipairs({ "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do watch(event, health) end
 end)
 

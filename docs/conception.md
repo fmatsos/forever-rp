@@ -451,12 +451,16 @@ Demande de l'utilisateur : exploiter toutes les quêtes et ressources du jeu, da
 
 - **Registre** : les 5 636 quêtes du client ont été lues et classées (à raconter, déjà racontée, étape, doublon, simple lieu, à écarter).
 - **906 histoires de plus** (`edition = 4`), quêtes propres à Forever comprises : 1 494 faits en tout. Une histoire que plusieurs quêtes peuvent prouver (`any`) doit être vraie avec chacune prise seule : variantes de camp ou de classe, jamais les étapes d'une suite.
-- **Caractère** : à partir de cette édition, un acte bienveillant pèse un quart (`ORDINARY`, `Engine.lua`) ; sinon, à force de rendre service, tout le monde serait « bon et généreux ».
+- **Caractère** : à partir de la troisième édition, un acte bienveillant pèse un quart, et tous ensemble 1,5 au plus (`ORDINARY`, `Engine.lua`) : ils ne suffisent jamais à rendre « bon et généreux ». Sur 60 personnages simulés avec 50 histoires, 18 le sont, contre 56 avec le quart seul.
 - **717 personnages** (`People.lua`) : des paroles écrites pour eux, reconnus par leur identifiant de créature, dites environ six fois sur dix ; sinon les paroles ordinaires.
-- **604 lieux nommés** (`Spots.lua`) : un brouillon quand on y reste 20 secondes, deux par jour au plus, une fois par lieu.
+- **604 lieux nommés** (`Spots.lua`) : un brouillon quand on y reste 20 secondes, deux par jour au plus, gardés ou non, une fois par lieu. En combat, il attend la fin.
 - **Fêtes** du calendrier : gestes, paroles et un brouillon par fête, selon la date de l'ordinateur.
 - **Noms** : ceux du client Forever (tables et infobulles de la version Forever de Wowhead, dans chaque langue), y compris ceux qu'il laisse en anglais. Aucun texte de quête n'est dans le dépôt.
 - **Méthode** : chaque texte écrit par un agent, relu par un autre face aux données du jeu. Pas de relecture par des locuteurs natifs. Certaines quêtes de Forever ne sont connues que par leur titre et leur objectif.
+
+### À sonder : livres et objets célèbres
+
+`/frp probe` et les relevés passifs (`Probe.lua`) disent désormais quel livre on lit (`ITEM_TEXT_READY`), ce qu'on porte, ce qu'on ramasse et si l'équipement d'un autre joueur est lisible. Selon les résultats : un brouillon à la lecture d'un des quelque 380 livres et écriteaux connus, et une centaine d'objets célèbres dans la légende et les gestes.
 
 ### Résultats de la sonde du 23/12/2026
 

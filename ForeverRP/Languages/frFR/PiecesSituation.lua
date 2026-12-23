@@ -5,17 +5,11 @@ local _, FRP = ...
 -- introduction and for the NPCs, whose pieces are the same.
 -- An act or a manner that names a piece of gear needs its flag: the addon knows what is worn, not what is shown.
 
-local P = FRP.PIECES.fr
 local MEET = "greet friend"
 local LEAVE = "greet friend farewell"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("fr")
 
 ---------------------------------------------------------------- Rustre
 add("rustre", MEET, "acts", {

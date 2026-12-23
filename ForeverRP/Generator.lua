@@ -32,7 +32,7 @@ local COUNTER = { aubergiste = true, banquier = true, marchand = true } -- who s
 -- What an NPC does, from the line under its name in the tooltip ("Aubergiste") or its name ("Garde de Forgefer"): the
 -- language's list { role, pattern, ... }, lower case; the first match wins.
 function FRP.roleOf(...)
-    local roles = FRP.ROLES[FRP.lang] or FRP.ROLES.en
+    local roles = FRP.tr(FRP.ROLES)
     for i = 1, select("#", ...) do
         local text = select(i, ...)
         if type(text) == "string" and not FRP.isSecret(text) then
@@ -235,7 +235,7 @@ local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toa
 local PERSONAL_SHARE = 0.6 -- of the speeches to someone everyone knows are for them alone
 local allusions = {} -- text -> piece: the same table each time, so that draw() leaves out those already said
 local function recall(gesture, tone) -- the turns of phrase for one deed
-    local source = FRP.ALLUSIONS and FRP.ALLUSIONS[FRP.lang]
+    local source = FRP.ALLUSIONS[FRP.lang]
     local frames = source and source[ALLUDES[gesture]]
     local pieces, total = {}, 0
     if not frames or not FRP.legend then return pieces end
@@ -267,8 +267,11 @@ end
 local CHAR = "[%z\1-\127\194-\244][\128-\191]*" -- one UTF-8 character
 -- What the ear keeps of a text: the beginnings of its words (salue, saluer; long, longue), or its pairs of signs in a
 -- language without spaces.
+local heardIn = {} -- text -> its sounds: the same pieces are weighed again and again
 local function sounds(text, grammar)
+    if heardIn[text] then return heardIn[text] end
     local set = {}
+    heardIn[text] = set
     if grammar.pairs then
         local last
         for char in text:gsub("{.-}", " "):gmatch(CHAR) do

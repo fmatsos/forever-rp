@@ -1,4 +1,5 @@
 local _, FRP = ...
+if FRP.lang ~= "en" then return end -- the other languages have their own
 
 -- Drafts of the journal during a feast, English, written in a city or at an inn.
 FRP.addLanguage("en", { feasts = {

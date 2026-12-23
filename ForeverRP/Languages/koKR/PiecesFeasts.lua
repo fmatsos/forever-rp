@@ -3,16 +3,10 @@ local _, FRP = ...
 -- The feasts of the calendar, Korean (koKR). Same levels as Pieces.lua; every piece needs its feast.
 -- "joy": merry acts and words for the fallen, never both in one line.
 
-local P = FRP.PIECES.ko
 local MEET = "greet friend"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("ko")
 
 ---------------------------------------------------------------- 거친 말투
 add("rustre", MEET, "acts", {

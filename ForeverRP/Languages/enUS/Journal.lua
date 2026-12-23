@@ -1,4 +1,5 @@
 local _, FRP = ...
+if FRP.lang ~= "en" then return end -- the other languages have their own
 
 -- Drafts of the journal (Drafts.lua), English. {lieu} and {affaire} stand alone: nothing agrees with them.
 

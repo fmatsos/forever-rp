@@ -4,17 +4,11 @@ local _, FRP = ...
 -- Same levels as Pieces.lua: rough 반말, noble 하십시오체, mysterious 하오체, jovial 해요체. Manners come before the act.
 -- "bi", "nun", "morae": one mention of the rain, snow or sand by line; "geom", "dungi"...: one of the weapon.
 
-local P = FRP.PIECES.ko
 local MEET = "greet friend"
 local LEAVE = "greet friend farewell"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("ko")
 
 ---------------------------------------------------------------- 거친 말투
 add("rustre", MEET, "acts", {

@@ -1,4 +1,5 @@
 local _, FRP = ...
+if FRP.lang ~= "en" then return end -- the other languages have their own
 
 -- English: what one says to the people everyone knows (World.lua), by creature id: rough, noble, mysterious, jovial; or rough,
 -- then the three other tones.

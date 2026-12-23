@@ -1,21 +1,16 @@
 local _, FRP = ...
+if FRP.lang ~= "en" then return end -- the other languages have their own
 
 -- Pieces that suit the moment, English: the weather, the gear worn, a fight just over, a return from the dead. Same
 -- format as Pieces.lua; each is added to the lists of the gestures it goes with. "greet" also stands for the
 -- introduction and for the NPCs, whose pieces are the same.
 -- An act or a manner that names a piece of gear needs its flag: the addon knows what is worn, not what is shown.
 
-local P = FRP.PIECES.en
 local MEET = "greet friend"
 local LEAVE = "greet friend farewell"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("en")
 
 ---------------------------------------------------------------- Rough
 add("rustre", MEET, "acts", {

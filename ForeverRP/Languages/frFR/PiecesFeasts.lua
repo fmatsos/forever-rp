@@ -2,15 +2,9 @@ local _, FRP = ...
 
 -- Pieces of the calendar's feasts, French. Same format as PiecesSituation.lua; every piece needs the feast's flag.
 
-local P = FRP.PIECES.fr
 local MEET = "greet friend"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("fr")
 
 ---------------------------------------------------------------- Rustre
 add("rustre", MEET, "acts", {

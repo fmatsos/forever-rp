@@ -198,3 +198,32 @@ ForeverRPCharDB.facts.shadowfang.since = time() - 61 * 24 * 3600
 FRP.refresh()
 for _, entry in ipairs(FRP.legend.all) do if entry.fact.id == "shadowfang" then assert(entry.text:find("^On raconte encore qu'Arugal"), entry.text) end end
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
+
+-- The third fact told: not the same every day, and in the end each of those that may be.
+do
+    local third, n = {}, 0
+    local start = now_
+    for day = 0, 29 do
+        now_ = start + day * 86400
+        FRP.refresh()
+        local entry = FRP.legend.told[3]
+        if entry and not third[entry.fact.id] then third[entry.fact.id], n = true, n + 1 end
+    end
+    now_ = start
+    assert(n > 1, n .. " facts in thirty days")
+end
+-- Hundreds of small kindnesses do not make one good: together they count for one great deed or so.
+do
+    completedQuests = {}
+    FRP.refresh()
+    local function sum() return 3 * math.log((1 + FRP.legend.good) / (1 - FRP.legend.good)) end -- of the axis, before the tanh
+    local before = sum()
+    for _, fact in ipairs(FRP.CATALOG) do
+        local axes = fact.axes or {}
+        if (fact.edition or 1) >= 3 and (axes.good or 0) > 0 and not axes.law and fact.cond.quest then completedQuests[#completedQuests + 1] = fact.cond.quest end
+    end
+    assert(#completedQuests > 100, #completedQuests)
+    FRP.refresh()
+    assert(sum() > before and sum() - before < 1.6, sum() - before)
+end
+assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

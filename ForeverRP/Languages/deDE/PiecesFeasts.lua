@@ -3,15 +3,9 @@ local _, FRP = ...
 -- German (deDE): pieces for the feasts of the game's calendar, written in the language. Same format as Pieces.lua;
 -- "greet" also stands for the introduction and for the NPCs.
 
-local P = FRP.PIECES.de
 local MEET = "greet friend"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("de")
 
 ---------------------------------------------------------------- Rustre (du)
 add("rustre", MEET, "acts", {

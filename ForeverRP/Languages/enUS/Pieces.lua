@@ -1,4 +1,5 @@
 local _, FRP = ...
+if FRP.lang ~= "en" then return end -- the other languages have their own
 
 -- The English lines of Forever RP (dev/LANGUAGES.md). A piece: { text, needs, no, uses, w = weight, ... }, see frFR/Pieces.lua.
 

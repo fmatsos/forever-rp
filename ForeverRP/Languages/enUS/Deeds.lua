@@ -1,4 +1,5 @@
 local _, FRP = ...
+if FRP.lang ~= "en" then return end -- the other languages have their own
 
 -- English: the deeds of the legend (Deeds.lua), told by people of the world. matter: the deed as the character names it, in the
 -- journal and in their speeches: a noun phrase that stands alone.

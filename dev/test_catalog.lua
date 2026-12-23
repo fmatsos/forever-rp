@@ -1,24 +1,17 @@
--- Every text of the catalogue, in both languages and both genders: no leftover markup, no game terms.
+-- Every text of the catalogue in both genders: no leftover markup, no game terms. The other languages: test_language.lua.
 local FRP = FRP_NS
-local FORBIDDEN = {
-    fr = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation", "points", "victoire honorable", "victoires honorables" },
-    en = { "level", "exalted", "revered", "%f[%a]quests?%f[%A]", "dungeon", "reputation", "points", "honorable kill" },
-}
-local LANGS = { { "fr", "en" }, { "fr", "en" }, { "fr", "en" }, { "fr", "en" } } -- by edition
-local function check(text, where, edition)
-    for _, lang in ipairs(LANGS[edition or 1]) do
-        local variants = type(text[lang]) == "table" and text[lang] or { text[lang] }
-        assert(#variants >= 1, where .. " has no " .. lang)
-        for _, source in ipairs(variants) do
-        assert(type(source) == "string" and source ~= "", where .. " has no " .. lang)
-        for _, sex in ipairs({ 2, 3 }) do
-            FRP.lang = lang
+local FORBIDDEN = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation", "points", "victoire honorable", "victoires honorables" }
+local function check(text, where)
+    local variants = type(text.fr) == "table" and text.fr or { text.fr }
+    assert(#variants >= 1, where .. " has no text")
+    for _, source in ipairs(variants) do
+        assert(source ~= "", where .. " has no text")
+        for sex = 2, 3 do
             local out = FRP.render(source, sex, "Alliance")
-            assert(not out:find("[{}|]"), where .. " " .. lang .. ": " .. out)
+            assert(not out:find("[{}|]"), where .. ": " .. out)
             local lower = out:lower()
             assert(not lower:find("%f[%a]xp%f[%A]"), where .. ": xp")
-            for _, word in ipairs(FORBIDDEN[lang]) do assert(not lower:find(word), where .. ": " .. word) end
-        end
+            for _, word in ipairs(FORBIDDEN) do assert(not lower:find(word, 1, true), where .. ": " .. word) end
         end
     end
 end
@@ -26,9 +19,9 @@ local ids = {}
 for _, fact in ipairs(FRP.CATALOG) do
     assert(not ids[fact.id], "duplicate " .. fact.id)
     ids[fact.id] = true
-    check(fact, fact.id, fact.edition)
-    if fact.epithet then check(fact.epithet, fact.id .. " epithet", fact.edition) end
-    if fact.past then check(fact.past, fact.id .. " past", fact.edition) end
+    check(fact, fact.id)
+    if fact.epithet then check(fact.epithet, fact.id .. " epithet") end
+    if fact.past then check(fact.past, fact.id .. " past") end
     assert(fact.kind and fact.group, fact.id)
     if fact.matter then assert(not fact.matter:find("[{}|%.!%?]"), fact.matter) end
     assert(fact.notoriety >= 1 and fact.notoriety <= 4, fact.id)
@@ -37,7 +30,6 @@ for g, row in pairs(FRP.CHARACTER) do
     for l, adjective in pairs(row) do check(adjective, "character " .. g .. "/" .. l) end
 end
 check(FRP.UNKNOWN_FACE, "unknown face")
-FRP.lang = "fr"
 assert(FRP.render("{Il|Elle} a croisé le fer avec {enemy}.", 3, "Horde") == "Elle a croisé le fer avec l'Alliance.")
 local count = 0
 for _ in pairs(ids) do count = count + 1 end

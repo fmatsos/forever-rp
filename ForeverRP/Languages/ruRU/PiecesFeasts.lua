@@ -3,16 +3,10 @@ local _, FRP = ...
 -- Pieces of the calendar's feasts, Russian (ruRU). Same format as PiecesSituation.lua; every piece needs the feast's flag.
 -- е is written for ё.
 
-local P = FRP.PIECES.ru
 local MEET = "greet friend"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("ru")
 
 ---------------------------------------------------------------- Rough: ты
 add("rustre", MEET, "acts", {

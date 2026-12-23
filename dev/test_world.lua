@@ -13,7 +13,10 @@ local function feasts(on)
     return table.concat(list, " ")
 end
 assert(feasts("2026-12-14") == "" and feasts("2026-12-15") == "voiledhiver" and feasts("2027-01-01") == "voiledhiver" and feasts("2027-01-02") == "", feasts("2027-01-01"))
-assert(feasts("2026-12-31") == "artifices voiledhiver" and feasts("2027-02-11") == "amour lunaire sombrelune" and feasts("2027-06-20") == "" and feasts("2027-07-04") == "artifices solstice")
+assert(feasts("2026-12-31") == "artifices voiledhiver" and feasts("2027-02-11") == "amour lunaire sombrelune" and feasts("2027-06-20") == "" and feasts("2027-07-04") == "solstice")
+function GetCurrentRegion() return 1 end
+feasts("2027-07-05")
+assert(feasts("2027-07-04") == "artifices solstice", "in America only")
 day = "2026-12-23"
 assert(FRP.situation("greet", { name = "x", sex = 2 }).voiledhiver)
 
@@ -37,7 +40,11 @@ local function spot(name) return { name = name, name .. " rustre.", name .. " no
 FRP.SPOTS.fr = { [1] = spot("Kharanos"), [2] = spot("Thelsamar"), [3] = spot("Anvilmar"), [4] = spot("Le Puits") }
 local function drafts() local n = 0 for _, d in ipairs(FRP.journal()) do for _, e in ipairs(d.entries) do if e.draft and e.draft.kind == "spot" then n = n + 1 end end end return n end
 local function go(name) place = name fire("ZONE_CHANGED") end
+local zone = GetZoneText
+function GetZoneText() return "" end
 fire("PLAYER_ENTERING_WORLD", true, false)
+GetZoneText = zone
+fire("ZONE_CHANGED_NEW_AREA")
 runTimers()
 assert(drafts() == 0, "no news after a login")
 go("Thelsamar")
@@ -46,12 +53,24 @@ go("Anvilmar")
 runTimers()
 assert(drafts() == 1, "only where one stayed")
 go("Thelsamar")
+fighting = true
+local lockdown = InCombatLockdown
+function InCombatLockdown() return fighting end
 runTimers()
-assert(drafts() == 2)
+assert(drafts() == 1, "not in a fight")
+fighting = false
+fire("PLAYER_REGEN_ENABLED")
+assert(drafts() == 2, "but after it")
+InCombatLockdown = lockdown
 go("Anvilmar")
 go("Le Puits")
 runTimers()
 assert(drafts() == 2, "two a day")
+for _, d in ipairs(FRP.journal()) do for _, e in ipairs(d.entries) do FRP.keepDraft(e) end end
+go("Kharanos")
+go("Le Puits")
+runTimers()
+assert(drafts() == 0, "two a day, kept or not")
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
 
 -- A feast: once, in a city or at an inn.

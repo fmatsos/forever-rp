@@ -9,7 +9,9 @@ printed = {}
 function print(s) printed[#printed + 1] = s end
 function date() return "2026-12-21 12:00:00" end
 local osTime = os.time
-function time(at) return at and osTime(at) or 1797850000 end
+function time(at) return at and osTime(at) or now_ end
+now_ = 1797850000
+function GetCurrentRegion() return 3 end
 clock = 100
 function GetTimePreciseSec() return clock end
 timers = {}
@@ -247,7 +249,7 @@ TargetFrame.TargetFrameContent = { TargetFrameContentMain = { ReputationColor = 
 -- gear[slot] = class * 100 + subclass, which also stands for the item's id: 401 is made of cloth, 205 a two-handed mace.
 gear = { [15] = 401 }
 function GetInventoryItemID(_, slot) return gear[slot] end
-C_Item = { GetItemInfoInstant = function(id) return id, "x", "x", "x", 1, math.floor(id / 100), id % 100 end }
+C_Item = { GetItemInfo = function(id) return "Item " .. id, "link", 5 end, GetItemInfoInstant = function(id) return id, "x", "x", "x", 1, math.floor(id / 100), id % 100 end }
 now = 1000
 function GetTime() return now end
 function ShowingHelm() return true end
@@ -347,3 +349,11 @@ MenuUtil = { CreateContextMenu = function(owner, fill)
         return row
     end })
 end }
+
+function ItemTextGetItem() return "The Last Guardian" end
+function ItemTextGetText() return ("x"):rep(300) end
+function ItemTextGetPage() return 1 end
+function ItemTextHasNextPage() return true end
+function ItemTextGetCreator() return nil end
+function ItemTextGetMaterial() return "Parchment" end
+C_TooltipInfo.GetWorldCursor = function() return { type = 6, id = 175725 } end

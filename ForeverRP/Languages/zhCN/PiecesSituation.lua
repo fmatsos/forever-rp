@@ -4,17 +4,11 @@ local _, FRP = ...
 -- Written in the language, same layout as frFR/PiecesSituation.lua. Noble says 您, the other tones 你.
 -- uses, beside those of Pieces.lua: meteo, arme, combat, retour keep an act and a manner from saying the same thing twice.
 
-local P = FRP.PIECES.zh
 local MEET = "greet friend"
 local LEAVE = "greet friend farewell"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("zh")
 
 ---------------------------------------------------------------- 粗犷
 add("rustre", MEET, "acts", {

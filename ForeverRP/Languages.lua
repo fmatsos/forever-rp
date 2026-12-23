@@ -16,6 +16,17 @@ for name in ([[PIECES VOICES ACCENTS ROLES GRAMMAR SALUTATIONS CHARACTER CHARACT
 function FRP.tr(texts) return texts[FRP.lang] or texts.en end
 function FRP.grammar() return FRP.GRAMMAR[FRP.lang] or FRP.GRAMMAR.en end
 
+-- For the files that add to Pieces.lua: add(tone, "greet friend", "acts", pieces).
+function FRP.addPieces(lang)
+    local P = FRP.PIECES[lang]
+    return function(tone, gestures, kind, pieces)
+        for gesture in gestures:gmatch("%a+") do
+            local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
+            for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
+        end
+    end
+end
+
 -- T: the whole of a pack, or the part one of its files gives.
 function FRP.addLanguage(lang, T)
     local function whole(target, texts) if texts then target[lang] = texts end end

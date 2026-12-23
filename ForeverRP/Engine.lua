@@ -8,7 +8,9 @@ FRP.dropUntold() -- the packs are loaded
 
 local K = 6                                     -- axis = tanh(sum / K)
 local OLD = 60 * 24 * 3600                      -- a deed older than this is told in the past (rendering rule 6)
-local ORDINARY = 4 -- from this edition of the catalogue on, every quest that holds a story: a kindness among hundreds says little of a character
+-- From this edition of the catalogue on, every quest that holds a story: a kindness among hundreds says little of a character. Together
+-- they never make one good on their own (a cell of the character begins at tanh(sum / K) = 0.3).
+local ORDINARY, KINDNESS, KINDNESS_MAX = 3, 0.25, 1.5
 local SHOW_CONFIDENCE, STRONG_CONFIDENCE = 3, 8 -- evidence needed to tell the character, then to assert it
 local MAX_SHOWN = 3
 
@@ -280,7 +282,7 @@ local function choose(tellable)
     tell(latest)
     local others = {}
     for _, entry in ipairs(tellable) do if not taken[entry] and not kinds[entry.fact.kind] then others[#others + 1] = entry end end
-    tell(others[#others > 0 and hash(date("%Y-%m-%d")) % #others + 1 or 1])
+    tell(others[#others > 0 and math.floor(time() / 86400) % #others + 1 or 1])
     for _, other in ipairs({ true, false }) do -- another kind first, then whatever is left
         for _, entry in ipairs(tellable) do
             if not taken[entry] and not (other and kinds[entry.fact.kind]) then tell(entry) end
@@ -316,15 +318,16 @@ local function compose(s)
 
     local cap, home = notorietyCap(s.level or 1), FRP.HOME_FACTION[s.race or ""]
     local legend = { guid = s.guid, all = {}, shown = {}, confidence = 0, done = {} }
-    local good, law = 0, 0
+    local good, law, kindness = 0, 0, 0
     for id, fact in pairs(active) do
         local notoriety = fact.notoriety
         if fact.homeNotoriety and fact.cond.faction == home then notoriety = fact.homeNotoriety end
         if done[id] and notoriety >= 1 then legend.done[#legend.done + 1] = fact end -- worth telling, for this character
         local axes = fact.axes or {}
-        local weight = (fact.edition or 1) >= ORDINARY and (axes.good or 0) > 0 and 0.25 or 1
-        good, law = good + (axes.good or 0) * weight, law + (axes.law or 0) * weight
-        legend.confidence = legend.confidence + (math.abs(axes.good or 0) + math.abs(axes.law or 0)) * weight
+        local toGood, toLaw = axes.good or 0, axes.law or 0
+        if (fact.edition or 1) >= ORDINARY and toGood > 0 then kindness, toGood = kindness + toGood * KINDNESS, 0 end
+        good, law = good + toGood, law + toLaw
+        legend.confidence = legend.confidence + math.abs(toGood) + math.abs(toLaw)
         local since = history[id] and history[id].since or false
         legend.all[#legend.all + 1] = {
             fact = fact, notoriety = notoriety, capped = notoriety > cap, hidden = hidden[fact.group] == true,
@@ -347,6 +350,8 @@ local function compose(s)
     legend.told = choose(legend.tellable)
     for i, entry in ipairs(legend.told) do legend.shown[i] = entry.text end
 
+    kindness = math.min(kindness, KINDNESS_MAX)
+    good, legend.confidence = good + kindness, legend.confidence + kindness
     -- Character: hidden facts still count, the player chooses what is told, not what was done.
     legend.good, legend.law = tanh(good / K), tanh(law / K)
     legend.character = character(legend, s)

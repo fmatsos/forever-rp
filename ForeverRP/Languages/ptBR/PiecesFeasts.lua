@@ -3,15 +3,9 @@ local _, FRP = ...
 -- Brazilian Portuguese (ptBR): pieces said while a feast of the game's calendar is on, written in the language.
 -- Same format as PiecesSituation.lua; every piece needs the flag of its feast.
 
-local P = FRP.PIECES.pt
 local MEET = "greet friend"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("pt")
 
 ---------------------------------------------------------------- rustre, voiledhiver
 add("rustre", MEET, "acts", {

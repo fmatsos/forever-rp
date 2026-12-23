@@ -165,7 +165,13 @@ do
     for id, texts in pairs(FRP.PEOPLE[LANG]) do look(texts, "people " .. id) end
     assert(n > 700, n .. " people")
     n = 0
+    -- One never gets the text of another place: a name found twice in a region would.
+    local seen, names = {}, GetLocale() == "esMX" and FRP.SPOT_NAMES.es or {}
     for id, spot in pairs(FRP.SPOTS[LANG]) do
+        local own = names[id] or { spot.name, spot.region }
+        local key = (own[2] or "") .. "|" .. own[1]
+        assert(not seen[key] or LANG == "es", id .. " and " .. (seen[key] or 0) .. ": " .. key)
+        seen[key] = id
         assert(spot.name and spot.name ~= "", "spot " .. id)
         look(spot, "spot " .. id, true)
     end

@@ -4,17 +4,11 @@ local _, FRP = ...
 -- over, a return from the dead. Same format as Pieces.lua; "tú" in every tone.
 -- An act or a manner that names a piece of gear needs its flag: the addon knows what is worn, not what is shown.
 
-local P = FRP.PIECES.es
 local MEET = "greet friend"
 local LEAVE = "greet friend farewell"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("es")
 
 ---------------------------------------------------------------- Rough
 add("rustre", MEET, "acts", {

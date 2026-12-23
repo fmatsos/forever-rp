@@ -1,17 +1,12 @@
 local _, FRP = ...
+if FRP.lang ~= "en" then return end -- the other languages have their own
 
 -- The feasts of the calendar, English. Same format as PiecesSituation.lua; every piece needs its feast.
 
-local P = FRP.PIECES.en
 local MEET = "greet friend"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("en")
 
 ---------------------------------------------------------------- Rough
 add("rustre", MEET, "acts", {

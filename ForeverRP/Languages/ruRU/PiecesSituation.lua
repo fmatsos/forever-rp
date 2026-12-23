@@ -4,17 +4,11 @@ local _, FRP = ...
 -- a return from the dead. Same format as Pieces.lua; "greet" also stands for the introduction and for the NPCs.
 -- "moment" in the uses: an act and a manner never both tell the same moment. е is written for ё.
 
-local P = FRP.PIECES.ru
 local MEET = "greet friend"
 local LEAVE = "greet friend farewell"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("ru")
 
 ---------------------------------------------------------------- Rough: ты
 add("rustre", MEET, "acts", {

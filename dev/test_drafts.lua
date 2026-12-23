@@ -147,8 +147,12 @@ do
     for _, entry in ipairs(page.entries) do if entry.draft and entry.draft.kind == "deed" then told = told + 1 end end
     assert(told == 3, told)
     deed("better", 2) -- takes the place of a lesser one
-    local best = page.entries[#page.entries]
-    assert(#page.entries == before + 2 and best.draft.notoriety == 2, #page.entries - before)
+    local best
+    for _, entry in ipairs(page.entries) do if entry.draft and entry.draft.notoriety == 2 and entry.text:find("croc") then best = entry end end
+    assert(#page.entries == before + 2 and best, "in place: the book may be open on it")
+    for _, entry in ipairs(page.entries) do if entry.draft and entry.draft.kind == "deed" then FRP.keepDraft(entry) end end
+    deed("later", 2)
+    assert(#page.entries == before + 2, "kept or not, three a day")
     deed("great", 3)
     assert(#page.entries == before + 3, #page.entries - before)
     while #page.entries > before do table.remove(page.entries) end

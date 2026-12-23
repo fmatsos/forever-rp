@@ -4,17 +4,11 @@ local _, FRP = ...
 -- the gear worn), written in the language. Same format as Pieces.lua; "greet" also stands for the introduction and the NPCs.
 -- An act or a manner that names a piece of gear needs its flag.
 
-local P = FRP.PIECES.pt
 local MEET = "greet friend"
 local LEAVE = "greet friend farewell"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("pt")
 
 ---------------------------------------------------------------- Rustre
 add("rustre", MEET, "acts", {

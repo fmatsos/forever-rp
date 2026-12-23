@@ -1,4 +1,5 @@
 local _, FRP = ...
+if FRP.lang ~= "en" then return end -- the other languages have their own
 
 -- English: drafts of the journal that belong to a place (Drafts.lua): by map id for the regions, then the capitals of one's own
 -- side, of one's own people and of the other side. They may tell the land, never what one does there. {lieu}: see Journal.lua.

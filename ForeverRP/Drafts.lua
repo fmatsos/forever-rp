@@ -6,7 +6,7 @@ local _, FRP = ...
 -- kept, changed or discarded, it is the player's.
 -- entry.draft = { kind, names (of the people met), count (of the deaths), notoriety (of the deed) }
 
-local function texts() return FRP.DRAFTS and FRP.DRAFTS[FRP.lang] end
+local function texts() return FRP.DRAFTS[FRP.lang] end
 -- One text of a list, not one already used this session as long as another is left.
 local used = {}
 local function any(list)
@@ -40,7 +40,7 @@ local function listed(names)
 end
 
 -- topic: the setting of what it tells (Options > Journal).
-local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", home = "Regions", enemy = "Regions", spot = "Regions", feast = "Regions", met = "People", companion = "People" }
+local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", home = "Regions", enemy = "Regions", met = "People", companion = "People" }
 local function wanted(topic) return texts() and FRP.inCharacter() and FRP.setting("drafts") and FRP.setting("drafts" .. topic) end
 
 -- Today's draft of a kind that the player has not touched.
@@ -78,6 +78,7 @@ end)
 -- Where one stands after a login or a reload is no news: the first map the client gives, at PLAYER_ENTERING_WORLD or, when
 -- it knows none yet, at the ZONE_CHANGED_NEW_AREA that follows. A boat or a portal goes through a loading screen too.
 local placed = false
+local regionAt = 0 -- when one last entered a new region
 local HOMES = { Human = 1453, Dwarf = 1455, Gnome = 1455, NightElf = 1457, Orc = 1454, Troll = 1454, Tauren = 1456, Scourge = 1458 }
 local function arrived()
     local map, regions = FRP.currentMap(), FRP.charTable("regions")
@@ -92,40 +93,42 @@ local function arrived()
     local kind = not side and "travel" or HOMES[race] == map and "home" or side ~= mine and FRP.ENEMY.en[mine] and "enemy" or "capital"
     local places = FRP.PLACES[FRP.lang]
     places = places and side and places[kind] or places
+    regionAt = time()
     draft(kind, { lieu = info.name }, nil, nil, places and places[map])
 end
 FRP.on("PLAYER_ENTERING_WORLD", arrived)
 FRP.on("ZONE_CHANGED_NEW_AREA", arrived)
 
 -- A place that has a name (World.lua): twice a day at most, not right after the region itself, nor before one has stayed a
--- moment: one rides through many. ForeverRPCharDB.spots[area id] = true once told, or where one stands after a login.
+-- moment: one rides through many. ForeverRPCharDB.spots[area id] = the day it was told, or true where one stands after a login.
 local SPOTS_A_DAY, STAY, AFTER_REGION = 2, 20, 120
 local entered, spotSeen
-local function toldLately(kinds)
-    local day = FRP.todaysPage()
-    local n, last = 0, 0
-    for _, entry in ipairs(day and day.entries or {}) do
-        if entry.draft and kinds[entry.draft.kind] then n, last = n + 1, math.max(last, entry.at or 0) end
-    end
-    return n, last
-end
-local function stayed()
+local visit, ripe = 0, false -- ripe: one has stayed long enough where one is
+local function tellSpot()
     local id, spot = FRP.spot()
-    if not id or id ~= entered or FRP.charTable("spots")[id] or IsInInstance() or UnitOnTaxi("player") or InCombatLockdown() then return end
-    if toldLately({ spot = true }) >= SPOTS_A_DAY or not wanted("Regions") then return end
-    local _, region = toldLately({ travel = true, capital = true, home = true, enemy = true })
-    if time() - region < AFTER_REGION then return end
-    FRP.charTable("spots")[id] = true
+    if not ripe or not id or InCombatLockdown() then return end -- after the fight, if one is still there
+    ripe = false
+    local told, today, n = FRP.charTable("spots"), FRP.today(), 0
+    for _, day in pairs(told) do if day == today then n = n + 1 end end
+    if told[id] or n >= SPOTS_A_DAY or IsInInstance() or UnitOnTaxi("player") or not wanted("Regions") then return end
+    told[id] = today
     FRP.addDraft(write(FRP.spotText(spot, FRP.tone()), { lieu = FRP.plain(GetSubZoneText()) }), FRP.journalMoment(), { kind = "spot" })
 end
+FRP.on("PLAYER_REGEN_ENABLED", tellSpot)
 local function atSpot()
+    if not FRP.filled(FRP.plain(GetZoneText())) then return end -- just logged in: the client does not know where yet
     local id = FRP.spot()
     if id == entered and spotSeen then return end
-    entered = id
+    entered, ripe, visit = id, false, visit + 1
     if not spotSeen then -- where one stands after a login is no news
         spotSeen = true
-        if id then FRP.charTable("spots")[id] = true end
-    elseif id then C_Timer.After(STAY, stayed) end
+        if id then FRP.charTable("spots")[id] = FRP.charTable("spots")[id] or true end
+    elseif id then
+        local this = visit
+        C_Timer.After(math.max(STAY, regionAt + AFTER_REGION - time()), function()
+            if visit == this then ripe = true tellSpot() end
+        end)
+    end
 end
 -- A feast of the calendar, once a year, where people are: in a city or at an inn. ForeverRPCharDB.feasts[flag] = when it was told.
 local SEASON = 20 * 86400 -- longer than any feast
@@ -178,19 +181,17 @@ end
 ---------------------------------------------------------------- Deeds of the legend, as they happen (Engine.lua)
 
 local TEXTS = { deed = "deed", calling = "deed", craft = "craft", faction = "faction", war = "war" } -- the others are told otherwise, or not at all
--- Small deeds of a day: three at most, the best of them; a greater one takes the place of the least, if one has not touched it.
--- The great ones are always told.
+-- Small deeds of a day: three at most, kept or not; a greater one takes the place of the least, if one has not touched it.
+-- The great ones are always told. ForeverRPCharDB.smallDeeds = { date, n }.
 local DEEDS_A_DAY, GREAT = 3, 3
-local function smallDeeds()
-    local day, n, least = FRP.todaysPage(), 0, nil
+local function leastDeed()
+    local day, least = FRP.todaysPage(), nil
     for _, entry in ipairs(day and day.entries or {}) do
         local about = entry.draft
-        if about and about.kind == "deed" and (about.notoriety or 1) < GREAT then
-            n = n + 1
-            if not least or (about.notoriety or 1) < (least.draft.notoriety or 1) then least = entry end
-        end
+        if about and about.kind == "deed" and (about.notoriety or 1) < GREAT
+            and (not least or (about.notoriety or 1) < (least.draft.notoriety or 1)) then least = entry end
     end
-    return n, least
+    return least
 end
 function FRP.onDeed(fact)
     if fact.cond.max or fact.cond.dishonorable then return end -- hatred earned, innocents killed: not what these texts tell
@@ -200,12 +201,18 @@ function FRP.onDeed(fact)
         if not todays(kind) then draft(kind, { affaire = fact.matter }) end -- once a day is enough
         return
     end
-    local n, least = smallDeeds()
-    if fact.notoriety < GREAT and n >= DEEDS_A_DAY then
-        if fact.notoriety <= (least.draft.notoriety or 1) or not wanted("Deeds") then return end
-        local unsaved = FRP.journalUnsaved -- a draft is not the player's: nothing to save
-        FRP.removeEntry(FRP.todaysPage(), least)
-        FRP.journalUnsaved = unsaved
+    if not wanted("Deeds") then return end
+    if fact.notoriety < GREAT then
+        local count, today = FRP.charTable("smallDeeds"), FRP.today()
+        if count.date ~= today then count.date, count.n = today, 0 end
+        if count.n >= DEEDS_A_DAY then
+            local least, moment = leastDeed(), FRP.journalMoment()
+            if not least or fact.notoriety <= (least.draft.notoriety or 1) then return end
+            -- In place: the book may be open on it.
+            least.draft.notoriety, least.at, least.hour, least.place = fact.notoriety, moment.at, moment.hour, moment.place
+            return FRP.rewriteDraft(least, tell(kind, { affaire = fact.matter }))
+        end
+        count.n = count.n + 1
     end
     draft(kind, { affaire = fact.matter }, nil, { notoriety = fact.notoriety })
 end

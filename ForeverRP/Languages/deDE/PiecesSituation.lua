@@ -4,17 +4,11 @@ local _, FRP = ...
 -- the language. Same format as Pieces.lua; "greet" also stands for the introduction and for the NPCs.
 -- The pseudo use "wetter" keeps two weather pieces out of the same line.
 
-local P = FRP.PIECES.de
 local MEET = "greet friend"
 local LEAVE = "greet friend farewell"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
+local add = FRP.addPieces("de")
 
 ---------------------------------------------------------------- Rustre (du)
 add("rustre", MEET, "acts", {

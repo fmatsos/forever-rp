@@ -15,12 +15,12 @@ FRP.journalUnsaved = false
 
 function FRP.journal() return FRP.charTable("journal") end
 
-local function today() return date("%Y-%m-%d", time() - NEW_DAY) end
+function FRP.today() return date("%Y-%m-%d", time() - NEW_DAY) end
 -- Today's page, once something is written on it.
 function FRP.todaysPage()
     local journal = FRP.journal()
     local day = journal[#journal]
-    return day and day.date == today() and day or nil
+    return day and day.date == FRP.today() and day or nil
 end
 
 -- When and where an entry begins.
@@ -33,7 +33,7 @@ local function add(text, moment, first)
     local journal = FRP.journal()
     local day = first and journal[1] or FRP.todaysPage()
     if not day then
-        day = { date = today(), entries = {} }
+        day = { date = FRP.today(), entries = {} }
         journal[#journal + 1] = day
     end
     moment.text = text

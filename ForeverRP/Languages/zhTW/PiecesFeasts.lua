@@ -3,17 +3,10 @@ local _, FRP = ...
 -- Traditional Chinese (zhTW), written for Taiwanese players: pieces of the feasts of the game's calendar. Same layout as
 -- PiecesSituation.lua. Noble says 您, the other tones 你. deuil keeps a merry gesture away from words of mourning.
 
-local P = FRP.PIECES.tw
 local MEET = "greet friend"
 local ALL = "greet friend toast battle victory thanks farewell"
 
-local function add(tone, gestures, kind, pieces)
-    for gesture in gestures:gmatch("%a+") do
-        local source = gesture == "greet" and P[tone] or P[tone].gestures[gesture]
-        for _, piece in ipairs(pieces) do source[kind][#source[kind] + 1] = piece end
-    end
-end
-
+local add = FRP.addPieces("tw")
 
 -- voiledhiver, 粗豪
 add("rustre", MEET, "speech", {

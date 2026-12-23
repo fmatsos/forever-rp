@@ -6,14 +6,14 @@ local _, FRP = ...
 ---------------------------------------------------------------- Feasts
 
 -- From the client's Holidays table: { flag, days, { month, day } every year } or { flag, days, "2027-02-02 ..." } for those that
--- move. Told by the date of the computer: the addon asks the calendar nothing.
+-- move. A last number: only on the realms of that region (1: America). Told by the date of the computer: the addon asks the calendar nothing.
 local FEASTS = {
     { "voiledhiver", 18, { 12, 15 } },
     { "solstice", 14, { 6, 21 } },
     { "sanssaint", 15, { 10, 18 } },
     { "amour", 5, { 2, 11 } },
     { "enfants", 7, { 5, 1 } },
-    { "artifices", 1, { 7, 4 } },
+    { "artifices", 1, { 7, 4 }, 1 },
     { "artifices", 1, { 12, 31 } },
     { "jardin", 1, "2026-04-06 2027-03-29 2028-04-17 2029-04-02 2030-04-22" },
     { "lunaire", 14, "2026-02-16 2027-02-02" },
@@ -34,6 +34,7 @@ function FRP.feasts()
     local function look(flag, days, start) if now >= start and now < start + days * DAY - DAY / 2 then flags[flag] = true end end
     for _, feast in ipairs(FEASTS) do
         local flag, days, when = feast[1], feast[2], feast[3]
+        if feast[4] and feast[4] ~= GetCurrentRegion() then when = "" end -- not held here
         if type(when) == "table" then
             for back = 0, 1 do look(flag, days, noon(tonumber(year) - back, when[1], when[2])) end -- one may span the new year
         else
@@ -65,10 +66,11 @@ end
 local byName
 local function index()
     byName = {}
-    for id, spot in pairs(FRP.SPOTS[FRP.lang] or {}) do
+    for id, spot in pairs(FRP.SPOTS[FRP.lang] or {}) do -- two of the same name in the same region: the first of the client's table
         local other = GetLocale() == "esMX" and FRP.SPOT_NAMES.es and FRP.SPOT_NAMES.es[id]
         local name, region = other and other[1] or spot.name, other and other[2] or spot.region
-        byName[region and region .. "|" .. name or name] = id
+        local key = region and region .. "|" .. name or name
+        if not byName[key] or id < byName[key] then byName[key] = id end
     end
 end
 -- The place one stands in and its texts: id, spot; nil when it has none.
