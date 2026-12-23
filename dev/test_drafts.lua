@@ -105,11 +105,19 @@ assert(#FRP.journal() == 2 and #FRP.journal()[2].entries == 1)
 FRP.identity().status = "hrp"
 die()
 go(1451)
+wave("Odile", "Player-1-0040")
+bow("Odile", "Player-1-0040")
 FRP.identity().status = "rp"
 optionSettings.FOREVERRP_drafts.set(false)
 die()
 optionSettings.FOREVERRP_drafts.set(true)
 assert(#FRP.journal()[2].entries == 1)
+-- In character again, the same person may be met.
+wave("Odile", "Player-1-0040")
+assert(#FRP.journal()[2].entries == 1, "one gesture, the other was out of character")
+bow("Odile", "Player-1-0040")
+assert(#FRP.journal()[2].entries == 2 and last().text:find("Odile"))
+FRP.removeEntry(FRP.journal()[2], last())
 
 -- In the book: pale, kept or discarded in one click, neither copied nor read before that.
 FRP.toggleJournal()

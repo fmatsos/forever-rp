@@ -95,7 +95,7 @@ local function exchanged(guid, name)
     if not (gave[guid] and got[guid]) or told[guid] then return end
     told[guid] = true
     local e = FRP.encounter(guid)
-    if not e or not wanted() then return end
+    if not e then return end
     e.spoke = true
     name = name:match("^(%S+)") or name
     if e.days >= FRP.COMPANION_DAYS then
@@ -110,14 +110,14 @@ local function exchanged(guid, name)
     names[#names + 1] = name
     FRP.rewriteDraft(before, write(any(texts().met_many[FRP.tone()]), { noms = listed(names) }))
 end
--- token: the game emote, nil for an /e line. A glare or an insult is no acquaintance.
+-- token: the game emote, nil for an /e line. A glare or an insult is no acquaintance, nor what is done out of character.
 local UNKIND = { hostility = true, rudeness = true, mockery = true }
-local function kind(token) return not UNKIND[FRP.EMOTE_KIND[token] or ""] end
+local function counts(token) return wanted() and not UNKIND[FRP.EMOTE_KIND[token] or ""] end
 function FRP.gestureGiven(guid, name, token)
-    if guid and guid:find("^Player%-") and kind(token) then gave[guid] = true exchanged(guid, name) end
+    if guid and guid:find("^Player%-") and counts(token) then gave[guid] = true exchanged(guid, name) end
 end
 function FRP.gestureReceived(guid, name, token)
-    if kind(token) then got[guid] = true exchanged(guid, name) end
+    if counts(token) then got[guid] = true exchanged(guid, name) end
 end
 
 ---------------------------------------------------------------- Deeds of the legend, as they happen (Engine.lua)
