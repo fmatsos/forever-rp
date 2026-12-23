@@ -37,6 +37,9 @@ local function edges(frame)
     return { left = left * scale, bottom = bottom * scale, right = (left + width) * scale, top = (bottom + height) * scale }
 end
 
+-- Do these edges reach into the room asked for?
+local function inTheWay(e, left, bottom, right, top) return e and e.left < right and e.right > left and e.bottom < top and e.top > bottom end
+
 ---------------------------------------------------------------- Strip: above the action bars, or against the chat
 
 local PAD, SPACE, TITLE, LONGEST = 5, 4, 16, 640
@@ -85,6 +88,11 @@ local BARS = { "MainActionBar", "MultiBarBottomLeft", "MultiBarBottomRight", "Mu
 local CAST_BAR, CAST_BAR_HALF = 42, 110
 local CHAT_TABS, CHAT_LINE, CHAT_SIDE = 30, 36, 24
 
+local function chatEdges()
+    local e = edges(ChatFrame1)
+    return e and { left = e.left, right = e.right + CHAT_SIDE, top = e.top + CHAT_TABS, bottom = e.bottom - CHAT_LINE }
+end
+
 -- The top of what is piled up between two edges, from a height up, until there is the room asked for: one storey at a time,
 -- whatever the order of the bars.
 local function pile(top, left, right, room)
@@ -94,7 +102,7 @@ local function pile(top, left, right, room)
         for _, name in ipairs(BARS) do
             local bar = _G[name]
             local e = bar and bar:IsVisible() and edges(bar)
-            if e and e.left < right and e.right > left and e.bottom < top + room and e.top > top then top = e.top end
+            if inTheWay(e, left, top, right, top + room) then top = e.top end
         end
     until top == before
     local cast, middle = PlayerCastingBarFrame, UIParent:GetWidth() / 2
@@ -111,25 +119,26 @@ local function overBars()
     if MainActionBar.IsInDefaultPosition and MainActionBar:IsInDefaultPosition() then right = math.max(right, screen - main.left) end
     local left = side == "left" and main.left or side == "right" and right - width or (main.left + right - width) / 2
     left = math.max(0, math.min(left, screen - width))
-    local bottom, chat = pile(main.top, left, left + width, gap + height) + gap, edges(ChatFrame1)
-    if chat and left < chat.right + CHAT_SIDE and left + width > chat.left and bottom < chat.top + CHAT_TABS and bottom + height > chat.bottom - CHAT_LINE then
-        if chat.right + CHAT_SIDE + width <= screen then left = chat.right + CHAT_SIDE elseif chat.left >= width then left = chat.left - width end
-        bottom = pile(main.top, left, left + width, gap + height) + gap
+    local function overPile() return pile(main.top, left, left + width, gap + height) + gap end
+    local bottom, chat = overPile(), chatEdges()
+    if inTheWay(chat, left, bottom, left + width, bottom + height) then
+        if chat.right + width <= screen then left = chat.right elseif chat.left >= width then left = chat.left - width end
+        bottom = overPile()
     end
     strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", left, bottom)
 end
 
 local function byChat()
-    local chat, side = edges(ChatFrame1), FRP.setting("chatSide")
+    local chat, side = chatEdges(), FRP.setting("chatSide")
     if not chat then return overBars() end
-    local below = chat.bottom - CHAT_LINE - strip:GetHeight()
+    local left, bottom, height = chat.left, chat.top, strip:GetHeight()
+    local below = chat.bottom - height
     if side == "right" then
-        strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", chat.right + CHAT_SIDE, chat.bottom)
-    elseif side == "bottom" and below >= 0 and pile(below, chat.left, chat.left + strip:GetWidth(), strip:GetHeight()) == below then -- free of the game's bars
-        strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", chat.left, below)
-    else
-        strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", chat.left, chat.top + CHAT_TABS)
+        left, bottom = chat.right, chat.bottom + CHAT_LINE
+    elseif side == "bottom" and below >= 0 and pile(below, left, left + strip:GetWidth(), height) == below then -- free of the game's bars
+        bottom = below
     end
+    strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", left, bottom)
 end
 
 -- Lays the buttons out in rows, or in one column; returns the size they take.
