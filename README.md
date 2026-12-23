@@ -1,34 +1,120 @@
 # Forever RP
 
 A roleplay addon for **World of Warcraft: Forever** (client 1.60.1). It gives your character a living legend, drawn from
-what you really did in game, and helps you act out your encounters without typing. In the languages of
-World of Warcraft: Forever: English, French, German, Spanish, Portuguese, Russian, Korean and Chinese.
+what you really did in game, and helps you act out your encounters without typing.
+
+**Languages:** English, French, German, Spanish, Portuguese, Russian, Korean, Simplified and Traditional Chinese.
+
+**Contents:** [What it does](#what-it-does) · [How the lines are made](#how-the-lines-are-made) · [Install](#install) ·
+[Use](#use) · [Settings](#settings) · [State of this version](#state-of-this-version) · [Development](#development) ·
+[Licence](#licence)
+
+> [!IMPORTANT]
+> Nothing is ever said or played without a click or a key press.
 
 ## What it does
 
-- **Your journal.** A book with a page for each day you play: write in it, read it aloud, copy it. In French, the addon drafts
-  what happens to you (deaths, new lands, people met, deeds), for you to keep, change or discard.
-- **Your legend.** The addon reads your reputations, crafts, deeds and honour, and tells them the way people of the world
-  would: "He is often heard at the anvil", never "Blacksmithing 60". A newcomer has a modest legend; an epithet and a
-  character come with time. *Why?* shows where each line comes from; the options can hide it.
-- **Gestures.** Target a friendly player or NPC: a small bar above your action bars offers what suits the moment
-  (introduce yourself, greet, raise a glass at an inn or in town, thank, take leave). Hover to read the line, click to play it:
-  the character makes the matching movement (the game writes its own line for it), then your line is told with `/e`. Per gesture, you can choose other movements,
-  keep only the spoken words, or have the line without any movement. Four tones: noble, rough, mysterious, jovial, or your own lines.
-- **Replies.** When someone aims an emote at you, the same bar offers fitting answers, one click each. The replies can be
-  changed for a whole kind of emote or for a single one.
-- **Encounters.** The tooltip of a player reminds you where and when you last met.
-- **Identity.** A name, a title and a "first sight" line, and an *out of character* status that turns the suggestions off.
+| | |
+|---|---|
+| **Legend** | Your reputations, crafts, deeds and honour, told the way people of the world would: "He is often heard at the anvil", never "Blacksmithing 60". A newcomer has a modest legend; an epithet and a character come with time. *Why?* shows where each line comes from. |
+| **Gestures** | Target a friendly player or NPC: a small bar offers what suits the moment, such as introducing yourself, greeting, raising a glass or taking leave. Hover to read the line, click to play it. |
+| **Movements** | Each gesture comes with a game emote that moves your character: a nod, a bow, a wave, a raised glass. |
+| **Replies** | When someone aims an emote at you, the same bar offers fitting answers, one click each. |
+| **Journal** | A book with a page for each day you play: write in it, read it aloud, copy it. In French, the addon drafts what happens to you, for you to keep, change or discard. |
+| **Encounters** | The tooltip of a player reminds you where and when you last met. |
+| **Identity** | A name, a title and a "first sight" line, and an *out of character* status that turns the suggestions off. |
 
-The bar can also sit against the chat, shrink to one button on the target's frame, or give way to a wheel on a key. It is
-hidden in combat, and when there is nothing to do.
+The bar sits above your action bars. It can also stand against the chat, shrink to one button on the target's frame, or give
+way to a wheel on a key. It is hidden in combat, and when there is nothing to do.
 
-Nothing is ever said without a click or a key press.
+> [!NOTE]
+> On Forever, only the game's own emotes move a character, and each one writes its own line in the chat. A gesture therefore
+> gives two lines by default: the game's, then yours. You can keep only the spoken words, or the line without the movement.
+
+## How the lines are made
+
+The addon has no list of ready-made sentences. Each time a gesture is offered, it draws a few pieces at random and puts them
+together, so that greeting ten people does not mean saying the same thing ten times.
+
+### Three pieces
+
+| Piece | Role | Example |
+|---|---|---|
+| **Act** | What your character does. Always there. | *stops in front of Aldric* |
+| **Manner** | How they do it, or how they speak. | *and says with a rolling burr* |
+| **Speech** | What they say. | *"Ye ain't from around here."* |
+
+> Borin stops in front of Aldric and says with a rolling burr: "Ye ain't from around here."
+
+Restraint is part of the draw. Toward a player, with the default settings, it gives about:
+
+| Line | Share |
+|---|---|
+| Act alone | 30 % |
+| Act and manner | 28 % |
+| Act and speech | 35 % |
+| All three | 7 % |
+
+An NPC is spoken to more often, and an introduction always gives a name.
+
+### Chance, but not anything
+
+```mermaid
+flowchart LR
+    A[All the pieces] --> B[Those of your tone and people]
+    B --> C[Those true here and now]
+    C --> D[Those not said lately]
+    D --> E[Random draw]
+    E --> F[Pieces that go together]
+    F --> G[Shown on hover, played on click]
+```
+
+- **Your character.** Four tones (noble, rough, mysterious, jovial) have their own pieces, and each people has its own way of
+  speaking. When your character speaks, about one time in two the words are those of their people.
+- **The moment.** A piece is only drawn if it is true: the time of day, the inn, the cold, your mount, your crafts, the class
+  or the people of the person in front of you, the trade of an NPC, whether you have met before. In French, also the rain or
+  the snow, the gear you wear, a fight just over or a return from the dead.
+- **What fits the moment comes up more often.** Many of the pieces tied to a situation weigh more in the draw than those that
+  suit any occasion.
+- **What goes together.** The pieces of a line are checked against each other: a silent act gets no speech, the same hand does
+  not do two things, a word is not repeated.
+- **Your legend.** In French, about one speech in ten, in a greeting, a reunion or a toast, alludes to something you really
+  did. Never to a fact you have hidden.
+- **The movement** follows the words: a nod if the line speaks of the head, a bow if it bows, a raised glass for a toast.
+
+### Few repeats
+
+- Pieces already used stay out of the draw until half of those that fit have been heard.
+- The same line is not offered twice to the same person within 30 minutes, as long as another one can be found.
+- After each click, another line is ready.
+
+The library holds 1,600 to 2,400 pieces depending on the language. In a single situation (same place, same hour, same
+person), 2,000 greetings drawn in a row give between 550 and 700 different lines, depending on the tone, in French and in
+English.
+
+> [!TIP]
+> The line you read on hover is exactly the one that will be said: chance plays before the click, never after.
+
+### What you control
+
+| You want | Where |
+|---|---|
+| Another tone, or the one that suits your character | Options > Forever RP |
+| To speak more, less, or never | Gestures |
+| More or fewer allusions to your legend (French) | Gestures |
+| Your own lines: one of them is drawn each time, instead of the addon's | Lines |
+| Your own gestures, with their name and their lines | Lines |
+| Your own movements: with several, one is drawn each time | Movements |
 
 ## Install
 
-Download `ForeverRP-x.y.z.zip` from the [releases](https://github.com/fmatsos/forever-rp/releases), extract it into
-`World of Warcraft/_forever_/Interface/AddOns/`, then restart the game.
+1. Download `ForeverRP-x.y.z.zip` from the [releases](https://github.com/fmatsos/forever-rp/releases).
+2. Extract it into `World of Warcraft/_forever_/Interface/AddOns/`.
+3. Restart the game.
+
+> [!WARNING]
+> The latest release, 0.1.0, is older than this page: English and French only, without the line generator, the movements, the
+> journal or the options pages. To try them, copy the `ForeverRP/` folder of the `main` branch into `AddOns/`.
 
 ## Use
 
@@ -36,28 +122,60 @@ Download `ForeverRP-x.y.z.zip` from the [releases](https://github.com/fmatsos/fo
 |---|---|
 | `/frp` | Character sheet: your legend, and where each fact comes from |
 | `/frp journal` | Your character's journal: write pages, read them aloud, copy them |
-| `/frp options` | All the settings, also in Options > AddOns > Forever RP: identity, gestures and where they are shown, your own lines, replies, legend, tooltips, journal |
+| `/frp options` | All the settings |
 | `/frp help` | All commands, including the diagnostic ones (`probe`, `rate`, `ping`, `click`, `simulate`, `log`) |
+
+The wheel, the first six gestures or replies, the sheet and the journal can each have a key, in the game's key bindings. None
+has one at first.
+
+## Settings
+
+Everything is set in *Options > AddOns > Forever RP*, never in the sheet or the journal.
+
+<details>
+<summary>The pages</summary>
+
+| Page | What it sets |
+|---|---|
+| Forever RP | Status, tone, position of the journal |
+| Identity | Name, title, first sight |
+| Gestures | Where the gestures are shown and how they look, when, which ones, how much you speak |
+| Lines | Your own lines and your own gestures |
+| Movements | For each gesture, its game emotes and what is written in the chat |
+| Replies | The answers offered, for a whole kind of emote or for a single one |
+| Legend | The facts that may be told |
+| Tooltips | Your legend, the players you met |
+| Journal | The drafts (French), the channel for reading aloud |
+
+</details>
 
 ## State of this version
 
-First release, played by one person so far.
+Played by one person so far, in French.
 
-- Only French has been read in game. The other languages were written and proofread by AI models, against the client's own
-  names and NPC texts: corrections by native speakers are welcome ([how a language is written](dev/LANGUAGES.md)).
-- The full legend, the lines that suit the moment and the drafts of the journal exist in French only for now; the other
-  languages have the first set of facts and gestures.
-- Legends stay on your side: other players do not see yours yet. That exchange is the next step.
-- The addon keeps the players you met, the last emotes seen and a short log in its saved variables, on your computer.
-  It only sends addon messages when you run a diagnostic command (`probe`, `rate`, `ping`, `simulate`), or to answer
-  another player's `ping` with its version and your faction.
+- [x] French read in game
+- [ ] Movements tried in game
+- [ ] Full legend, lines that suit the moment and journal drafts in the other languages, which have the first set of facts and
+  gestures for now
+- [ ] Legends shown to other players: yours stays on your side for now
+
+The other languages were written and proofread by AI models, against the client's own names and NPC texts. Corrections by
+native speakers are welcome: see [how a language is written](dev/LANGUAGES.md).
+
+> [!NOTE]
+> **Your data.** The addon keeps the players you met, the last emotes seen and a short log in its saved variables, on your
+> computer. It only sends addon messages when you run a diagnostic command (`probe`, `rate`, `ping`, `simulate`), or to answer
+> another player's `ping` with its version and your faction.
 
 ## Development
 
 `ForeverRP/` is the addon, `dev/` its tests, which run outside the game against a fake client (Node.js):
 
 ```sh
-cd dev && npm install && npm test
+cd dev && npm install
+npm test                                # every language
+node run.mjs frFR                       # one language
+node run.mjs frFR test_gestures.lua     # one test
 ```
 
 The design, the rules the texts follow and what was measured on the Forever client are in
