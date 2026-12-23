@@ -161,14 +161,15 @@ end
 -- Saves what is in the boxes.
 local function keep()
     if not writing then return end
-    local text, journal = book.text:GetText(), FRP.journal()
+    local text, title, journal = book.text:GetText(), book.title:GetText(), FRP.journal()
     if writing.entry then
         FRP.changeEntry(writing.entry, text)
     else
         local day, entry = FRP.addEntry(text, writing.moment)
         if entry then writing.day, writing.entry, page = day, entry, #journal end
     end
-    if writing.day then FRP.titleDay(writing.day, book.title:GetText()) end
+    -- Only a title one has changed: an entry begun before the new day goes on a page of its own.
+    if writing.day and title ~= writing.title then FRP.titleDay(writing.day, title) end
 end
 
 -- Is there a text or a title typed and not kept yet? Compared with those opened: the addon may have changed a draft since.

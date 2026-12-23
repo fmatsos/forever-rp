@@ -166,6 +166,28 @@ assert(not close(), "nothing typed")
 book.text:SetText("En cours")
 assert(close(), "a text typed and not kept")
 
+-- A page lasts until five in the morning; what was begun before and ends after goes on the new page, without the title of
+-- the old one.
+local day0 = now_ - now_ % 86400 + 20 * 86400
+function date(_, at) return "day " .. math.floor((at or now_) / 86400) end
+local function writeAt(hours, text, title, till)
+    now_ = day0 + hours * 3600
+    click(button(FRP.L.BACK))
+    click(book.write)
+    book.text:SetText(text)
+    if title then book.title:SetText(title) end
+    now_ = day0 + (till or hours) * 3600
+    click(book.done)
+    return journal[#journal]
+end
+FRP.toggleJournal()
+click(book.cancel)
+click(book.cancel)
+local evening = writeAt(23, "Le soir.", "La veillée")
+assert(writeAt(28.9, "La nuit.") == evening and #evening.entries == 2 and evening.title == "La veillée")
+local morning = writeAt(28.9, "L'aube.", nil, 29.1)
+assert(morning ~= evening and #morning.entries == 1 and morning.title == nil and evening.title == "La veillée", morning.title)
+
 -- Names of the days.
 for n, name in pairs({ "Premier jour", "Deuxième jour", [5] = "Cinquième jour", [9] = "Neuvième jour", [12] = "Douzième jour", [20] = "Vingtième jour", [21] = "Vingt-et-unième jour",
     [32] = "Trente-deuxième jour", [40] = "Quarantième jour", [69] = "Soixante-neuvième jour", [70] = "70e jour" }) do assert(FRP.dayName(n) == name, FRP.dayName(n)) end
