@@ -230,6 +230,18 @@ end
 fire("PLAYER_TARGET_CHANGED")
 local offered = FRP.gestureSources.target.entries[1].preview
 assert(offered:find("Aldric", 1, true) or LANG == "ru", offered)
+-- However much one wants to talk, every tone has a line for every gesture.
+ForeverRPDB.settings = {}
+for _, tone in ipairs(FRP.TONES) do
+    FRP.identity().tone = tone
+    for _, speech in ipairs({ "none", "few", "many" }) do
+        ForeverRPDB.settings.speech = speech
+        for _, gesture in ipairs(FRP.GESTURE_ORDER) do
+            for _ = 1, 5 do assert(#FRP.chooseLine(gesture, { name = "Aldric", sex = 2, npc = gesture == "npc" or nil }) > 3) end
+        end
+    end
+end
+ForeverRPDB.settings, FRP.identity().tone = nil, nil
 FRP.refresh()
 -- Only the editions this language has are looked for: the next one it gets will find old deeds, not new ones.
 local latest = 1

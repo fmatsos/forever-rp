@@ -70,6 +70,8 @@ UIParent.width, UIParent.height = 1600, 900
 -- The game's bars and chat window: { left, bottom, width, height }.
 MainActionBar, MultiBarBottomLeft, StanceBar, ChatFrame1, PlayerCastingBarFrame = CreateFrame("Frame"), CreateFrame("Frame"), CreateFrame("Frame"), CreateFrame("Frame"), CreateFrame("Frame")
 MainActionBar.rect, MultiBarBottomLeft.rect, StanceBar.rect, ChatFrame1.rect = { 500, 10, 500, 40 }, { 500, 55, 500, 40 }, { 1200, 60, 100, 30 }, { 30, 100, 400, 200 }
+MainStatusTrackingBarContainer = CreateFrame("Frame")
+MainStatusTrackingBarContainer.rect = { 500, -4, 500, 12 }
 castBarMoved = true
 function PlayerCastingBarFrame:IsInDefaultPosition() return not castBarMoved end
 function fire(event, ...)

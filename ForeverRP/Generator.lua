@@ -373,7 +373,10 @@ function FRP.generate(gesture, flags)
     local wantsSpeech = introducing or roll > silent
     local wantsManner = introducing and roll > 0.7 or not introducing and (roll > quiet and roll <= silent or roll > 0.93)
 
-    local act = draw(source.acts, flags, used, function(piece) return not (introducing and piece.mute or talk == "none" and not introducing and piece.weak) end)
+    local function opens(piece) return not (introducing and piece.mute) end
+    -- Without words, an act that is no greeting by itself will not do, unless there is no other.
+    local act = talk == "none" and not introducing and draw(source.acts, flags, used, function(piece) return not piece.weak end)
+        or draw(source.acts, flags, used, opens)
     if act.weak then wantsSpeech = true end
     if act.mute then wantsSpeech = false end
 

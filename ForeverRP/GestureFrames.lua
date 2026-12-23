@@ -5,7 +5,7 @@ local L = FRP.L
 -- for the target. GestureViews.lua shows it, where the player wants it. Plain buttons only: the probe showed that one click
 -- sends an emote or an /e line without a secure button (out of combat, out of instances).
 
--- A source: { title, entries, atTarget = it is about the target }. An entry: { label, icon, preview = the line it will
+-- A source: { title, entries, atTarget = it is about the target, reply = true }. An entry: { label, icon, preview = the line it will
 -- say, click }.
 local sources = {} -- reply, npc, target: the first one there wins
 FRP.gestureSources = sources
@@ -67,12 +67,12 @@ local talking = false
 local answered = false -- just now: a double click must not reach what comes next
 
 -- Looks again at the target and at the NPC who talks: they changed, or a setting did.
-function FRP.updateGestures()
+function FRP.updateGestures(chosen)
     if InCombatLockdown() then return end -- cleared when the fight starts; nothing touched during it
     sources.target = gesturesFor("target")
     sources.npc = talking and gesturesFor("npc") or nil
     if not FRP.inCharacter() or not FRP.setting("bubble") then sources.reply = nil end
-    FRP.showGestures()
+    FRP.showGestures(chosen)
 end
 
 -- The source the keys and the wheel act on: the one in sight.
@@ -83,8 +83,9 @@ end
 
 function FRP.playGesture(source, entry)
     entry.click()
-    if source ~= sources.reply then return end
-    sources.reply, answered = nil, true
+    if not source.reply then return end
+    if source == sources.reply then sources.reply = nil end -- else it is over, or another came, while the mouse was on it
+    answered = true
     FRP.showGestures()
     C_Timer.After(1, function()
         answered = false
@@ -107,7 +108,7 @@ local function offerReply(target, text, kind, token)
         entries[#entries + 1] = entry
     end
     entries[#entries + 1] = { label = L.IGNORE, icon = "Interface\\Buttons\\UI-GroupLoot-Pass-Up", click = function() end }
-    local reply = { title = text, entries = entries }
+    local reply = { title = text, entries = entries, reply = true }
     sources.reply, answered = reply, false
     FRP.showGestures()
     C_Timer.After(FRP.setting("bubbleTime"), function()
@@ -153,7 +154,7 @@ end)
 ---------------------------------------------------------------- Events
 
 FRP.on("PLAYER_TARGET_CHANGED", function()
-    FRP.updateGestures() -- before recording the encounter, so that a first meeting is offered "Introduce"
+    FRP.updateGestures(true) -- before recording the encounter, so that a first meeting is offered "Introduce"
     if UnitExists("target") and UnitIsPlayer("target") then FRP.meetUnit("target") end
 end)
 for _, event in ipairs({ "GOSSIP_SHOW", "QUEST_DETAIL", "QUEST_GREETING" }) do
@@ -172,4 +173,4 @@ FRP.on("PLAYER_REGEN_DISABLED", function()
     sources.reply, sources.npc, sources.target = nil, nil, nil
     FRP.showGestures()
 end)
-FRP.on("PLAYER_REGEN_ENABLED", FRP.updateGestures)
+FRP.on("PLAYER_REGEN_ENABLED", function() FRP.updateGestures() end)

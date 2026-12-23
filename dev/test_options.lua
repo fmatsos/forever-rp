@@ -41,6 +41,10 @@ assert(bar:IsShown() and point() == "BOTTOM 750 101", point())
 StanceBar.rect = { 510, 98, 100, 30 }
 fire("PLAYER_TARGET_CHANGED")
 assert(point() == "BOTTOM 750 134", point())
+MainStatusTrackingBarContainer.rect = { 500, 130, 500, 12 } -- the experience bar on top of them
+fire("PLAYER_TARGET_CHANGED")
+assert(point() == "BOTTOM 750 148", point())
+MainStatusTrackingBarContainer.rect = { 500, -4, 500, 12 }
 castBarMoved = false
 option("barSide").set("left")
 option("barGap").set(20)
@@ -81,6 +85,30 @@ assert(bar.source == FRP.gestureSources.reply and bar.title.text == "Aldric Vent
 -- The time to answer goes by: back to the target.
 runTimers()
 assert(bar.source == FRP.gestureSources.target)
+
+-- The time goes by, or someone else waves, while the mouse is on the replies: a click still answers once, then all closes.
+for _, during in ipairs({ runTimers, wave }) do
+    wave()
+    bar.mouse = true
+    bar.buttons[1].scripts.OnEnter(bar.buttons[1])
+    local old = bar.source
+    during()
+    assert(bar.source == old and old.reply)
+    emotesDone = {}
+    bar.buttons[1].scripts.OnClick(bar.buttons[1])
+    assert(#emotesDone == 1 and not bar:IsShown())
+    ForeverRP_Gesture(1)
+    assert(#emotesDone == 1)
+    bar.mouse = false
+    runTimers()
+    assert(bar:IsShown() and bar.source == FRP.gestureSources.target)
+end
+-- Another target under a resting mouse: the player's doing, shown at once.
+bar.mouse, unitName = true, "Brenna"
+fire("PLAYER_TARGET_CHANGED")
+assert(bar.source.entries[2].preview and bar.source == FRP.gestureSources.target)
+bar.mouse, unitName = false, "Aldric"
+fire("PLAYER_TARGET_CHANGED")
 
 -- Against the chat: along it, or in a column beside it.
 assert(shown("barGap") and not shown("chatSide") and not shown("wheelAt") and not shown("repliesAt"))

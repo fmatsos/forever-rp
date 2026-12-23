@@ -32,8 +32,8 @@ end
 local PAD, SPACE, TITLE, LONGEST = 5, 4, 16, 640
 local strip
 
--- The place at rest under the mouse: full opacity, and nothing changes there until it leaves, so that a click never
--- reaches another gesture, or another person, than the one aimed at.
+-- Under the mouse the strip is opaque, and what happens to you changes nothing there until it leaves: a click never
+-- reaches another gesture, or another person, than the one aimed at. Another target is the player's doing: shown at once.
 local function hovered(self)
     if self:IsMouseOver() then return end
     self:SetScript("OnUpdate", nil)
@@ -67,7 +67,8 @@ local function stripButton()
 end
 
 -- The game's bars that may stand on the main one, and the room its cast bar takes above them unless it was moved.
-local BARS = { "MultiBarBottomLeft", "MultiBarBottomRight", "StanceBar", "PetActionBar", "PossessActionBar", "MainMenuBarVehicleLeaveButton" }
+local BARS = { "MultiBarBottomLeft", "MultiBarBottomRight", "StanceBar", "PetActionBar", "PossessActionBar", "MainMenuBarVehicleLeaveButton",
+    "MultiCastActionBarFrame", "MainStatusTrackingBarContainer", "SecondaryStatusTrackingBarContainer" }
 local CAST_BAR = 42
 
 local function overBars()
@@ -126,7 +127,7 @@ local function layOut(entries, size, named, column)
     return widest, y + size
 end
 
-local function showStrip(source, at)
+local function showStrip(source, at, chosen)
     if not source then
         if strip then strip:Hide() end
         return
@@ -143,10 +144,10 @@ local function showStrip(source, at)
         strip.buttons = {}
         strip:Hide()
     end
-    if strip:IsShown() and strip.source ~= source and strip:IsMouseOver() then return strip:SetScript("OnUpdate", hovered) end
+    if strip:IsShown() and strip.source ~= source and strip:IsMouseOver() and not chosen then return strip:SetScript("OnUpdate", hovered) end
     strip.source = source
     -- Who it is about can be left out; what was done to you cannot.
-    local titled = source == sources.reply or FRP.setting("gestureTitle")
+    local titled = source.reply or FRP.setting("gestureTitle")
     strip.title:SetText(titled and source.title or "")
     strip.head = PAD + (titled and TITLE or 0)
     local width, height = layOut(source.entries, FRP.setting(at .. "Size"), FRP.setting(at .. "Look") == "names", at == "chat" and FRP.setting("chatSide") == "right")
@@ -336,7 +337,8 @@ function FRP.gesturesInSight() return strip and strip:IsShown() and strip.source
 
 function FRP.wheelReady() return GetBindingKey("FOREVERRP_WHEEL") ~= nil end
 
-function FRP.showGestures()
+-- chosen: the player has just taken another target.
+function FRP.showGestures(chosen)
     if InCombatLockdown() or not (sources.reply or sources.npc or sources.target) then
         if wheel then wheel:Hide() end
     end
@@ -356,10 +358,10 @@ function FRP.showGestures()
             onTarget = sources.target
         end
     end
-    showStrip(sources.reply or others, at)
+    showStrip(sources.reply or others, at, chosen)
     showTargetButton(onTarget)
 end
-FRP.on("UPDATE_BINDINGS", FRP.updateGestures)
+FRP.on("PLAYER_LOGIN", function() FRP.on("UPDATE_BINDINGS", function() FRP.updateGestures() end) end) -- not before the settings are read
 if EventRegistry then EventRegistry:RegisterCallback("EditMode.Exit", function() FRP.updateGestures() end, FRP) end
 
 ---------------------------------------------------------------- Keys (Bindings.xml), set in the game's own page
