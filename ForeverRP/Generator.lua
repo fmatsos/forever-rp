@@ -26,10 +26,10 @@ local CLASSES = { WARRIOR = "guerrier", PALADIN = "paladin", HUNTER = "chasseur"
 local HEALERS = { PRIEST = true, PALADIN = true, DRUID = true, SHAMAN = true }
 local PLATED = { WARRIOR = true, PALADIN = true } -- heavy armour at any level
 
+local COUNTER = { aubergiste = true, banquier = true, marchand = true } -- who stands behind one
+
 -- What an NPC does, from the line under its name in the tooltip ("Aubergiste") or its name ("Garde de Forgefer"): the
 -- language's list { role, pattern, ... }, lower case; the first match wins.
-local COUNTER = { aubergiste = true, banquier = true, marchand = true }
-
 function FRP.roleOf(...)
     local roles = FRP.ROLES[FRP.lang] or FRP.ROLES.en
     for i = 1, select("#", ...) do

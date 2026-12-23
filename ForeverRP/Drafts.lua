@@ -4,7 +4,7 @@ local _, FRP = ...
 -- (Memories.lua), on today's page, in pale ink until the player keeps or discards it. None out of character, none in a
 -- language that has no texts for them. A draft one has not touched may still change during the day (one more death, one more
 -- name); once kept, changed or discarded, it is the player's.
--- entry.draft = { kind, names (of the people met), count }
+-- entry.draft = { kind, names (of the people met), count (of the deaths), fact (id of the deed) }
 
 local function texts() return FRP.DRAFTS and FRP.DRAFTS[FRP.lang] end
 -- One text of a list, not one already used this session as long as another is left.

@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- Gestures (docs/conception.md 3.4), without their windows (GestureFrames.lua): identity and tone, the lines, the
+-- Gestures (docs/conception.md 3.4), without their buttons (GestureFrames.lua): identity and tone, the lines, the
 -- player's own gestures and replies, and the register of encounters.
 
 local NO_REPEAT = 30 * 60            -- the same line is not offered again to the same person within 30 minutes
@@ -159,9 +159,9 @@ end
 
 ---------------------------------------------------------------- The player's own gestures
 
--- ForeverRPCharDB.custom = { { id = "c1", label = "..." } }: gestures written entirely by the player (lines in
--- ForeverRPCharDB.lines[id], like the library's). ForeverRPCharDB.replies[gesture][kind] = true: a gesture, the
--- library's or the player's, also offered in reply to that kind of received emote.
+-- ForeverRPCharDB.custom = { { id = "c1", label = "...", bar = also offered with those for the target } }: gestures written
+-- entirely by the player (lines in ForeverRPCharDB.lines[id], like the library's). ForeverRPCharDB.replies[gesture][kind] =
+-- true: a gesture, the library's or the player's, also offered in reply to that kind of received emote.
 local MAX_CUSTOM = 8
 function FRP.customGestures() return FRP.charTable("custom") end
 function FRP.customGesture(id)
