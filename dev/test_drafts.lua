@@ -81,11 +81,15 @@ wave("Pim", "Player-1-0020")
 bow("Pim", "Player-1-0020")
 assert(count() == 8 and last().draft.kind == "companion" and ForeverRPDB.encounters["Player-1-0020"].companion)
 
--- An insult makes no acquaintance.
-fire("CHAT_MSG_TEXT_EMOTE", "Zed vous crache dessus.", "Zed", "", "", "", "", 0, 0, "", 0, 42, "Player-1-0030")
-FRP.gestureReceived("Player-1-0030", "Zed", "SPIT")
-bow("Zed", "Player-1-0030")
+-- An insult makes no acquaintance: no draft, no name added to the day's.
+local rude = {}
+for token, kind in pairs(FRP.EMOTE_KIND) do rude[kind] = token end
+for i, kind in ipairs({ "hostility", "rudeness", "mockery" }) do
+    FRP.gestureReceived("Player-1-003" .. i, "Zed", rude[kind])
+    bow("Zed", "Player-1-003" .. i)
+end
 assert(count() == 8)
+for _, entry in ipairs(FRP.journal()[1].entries) do assert(not entry.text:find("Zed"), entry.text) end
 -- Nor does hatred: only what these texts tell.
 FRP.onDeed({ id = "x", kind = "faction", notoriety = 2, cond = { faction = 21, max = 1 } })
 FRP.onDeed({ id = "y", kind = "war", notoriety = 2, cond = { dishonorable = 1 } })
