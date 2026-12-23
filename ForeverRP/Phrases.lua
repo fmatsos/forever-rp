@@ -30,7 +30,7 @@ FRP.SALUTATIONS = { fr = { "Bonjour", "Bonsoir" }, en = { "Good day", "Good even
 -- Only tokens the client has: checked at login against EMOTEn_TOKEN (TOAST, for one, is missing on Forever).
 FRP.EMOTE_LABELS = {
     WAVE = { fr = "Faire signe", en = "Wave" }, BOW = { fr = "S'incliner", en = "Bow" },
-    SALUTE = { fr = "Saluer", en = "Salute" },
+    SALUTE = { fr = "Salut militaire", en = "Salute" },
     SMILE = { fr = "Sourire", en = "Smile" }, BLUSH = { fr = "Rougir", en = "Blush" },
     LAUGH = { fr = "Rire", en = "Laugh" }, GRIN = { fr = "Sourire en coin", en = "Grin" },
     ROLLEYES = { fr = "Rouler des yeux", en = "Roll eyes" }, SHRUG = { fr = "Hausser les épaules", en = "Shrug" },

@@ -2,6 +2,14 @@
 ## Title: Forever RP
 ## Notes: The living legend of your character: what you say, what your deeds tell, what others say. /frp
 ## Notes-frFR: La légende vivante de votre personnage : ce que vous dites, ce que vos actes racontent, ce qu'on dit de vous. /frp
+## Notes-deDE: Die lebendige Legende Eures Charakters: was Ihr sagt und was Eure Taten erzählen. /frp
+## Notes-esES: La leyenda viva de tu personaje: lo que dices y lo que cuentan tus hazañas. /frp
+## Notes-esMX: La leyenda viva de tu personaje: lo que dices y lo que cuentan tus hazañas. /frp
+## Notes-ptBR: A lenda viva do seu personagem: o que você diz e o que seus feitos contam. /frp
+## Notes-ruRU: Живая легенда вашего персонажа: ваши слова и рассказ о ваших делах. /frp
+## Notes-koKR: 내 캐릭터의 살아 있는 전설: 내가 하는 말과 내 행적이 들려주는 이야기. /frp
+## Notes-zhCN: 你的角色的活传说：你说的话，你的事迹讲述的故事。/frp
+## Notes-zhTW: 你的角色的活傳說：你說的話，你的事蹟講述的故事。/frp
 ## Author: fmatsos
 ## Version: 0.2.1
 ## X-License: EUPL-1.2

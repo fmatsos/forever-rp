@@ -45,8 +45,14 @@ function CreateFrame(_, name)
     function f:SetChecked(v) self.checked = v and true or false end
     function f:GetChecked() return self.checked == true end
     function f:Show() self.shown = true end
-    function f:Hide() self.shown = false end
-    function f:SetShown(v) self.shown = v and true or false end
+    function f:SetFocus() self.focused = true end
+    function f:ClearFocus() -- also when it is hidden, like the client
+        if not self.focused then return end
+        self.focused = false
+        if self.scripts.OnEditFocusLost then self.scripts.OnEditFocusLost(self) end
+    end
+    function f:Hide() self.shown = false self:ClearFocus() end
+    function f:SetShown(v) if v then self:Show() else self:Hide() end end
     function f:IsVisible() return self:IsShown() end
     function f:GetRect() if self.rect then return unpack(self.rect) end end
     function f:GetEffectiveScale() return self.scale or 1 end

@@ -10,7 +10,7 @@ World of Warcraft: Forever: English, French, German, Spanish, Portuguese, Russia
   what happens to you (deaths, new lands, people met, deeds), for you to keep, change or discard.
 - **Your legend.** The addon reads your reputations, crafts, deeds and honour, and tells them the way people of the world
   would: "He is often heard at the anvil", never "Blacksmithing 60". A newcomer has a modest legend; an epithet and a
-  character come with time. *Why?* shows where each line comes from, and lets you hide it.
+  character come with time. *Why?* shows where each line comes from; the options can hide it.
 - **Gestures.** Target a friendly player or NPC: a small bar above your action bars offers what suits the moment
   (introduce yourself, greet, raise a glass at the inn, thank, take leave). Hover to read the line, click to say it with
   `/e`. Four tones: noble, rough, mysterious, jovial, or your own lines.

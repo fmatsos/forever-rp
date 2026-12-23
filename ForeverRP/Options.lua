@@ -77,7 +77,7 @@ local function add(initializer)
     SettingsPanel:GetLayout(category):AddInitializer(initializer)
     return initializer
 end
-local function header(text) return add(CreateSettingsListSectionHeaderInitializer(text)) end
+local function header(text, tooltip) return add(CreateSettingsListSectionHeaderInitializer(text, tooltip)) end
 local function button(name, text, onClick, tooltip) return add(CreateSettingsButtonInitializer(name, text, onClick, tooltip, true)) end
 
 -- A button that opens one of the addon's windows in place of the settings.
@@ -111,12 +111,14 @@ local function gestures()
     header(L.OPT_PLACE_HEADER)
     dropdown("place", L.OPT_PLACE, nil, { { "bar", L.PLACE_BAR, L.PLACE_BAR_TIP }, { "chat", L.PLACE_CHAT, L.PLACE_CHAT_TIP },
         { "target", L.PLACE_TARGET, L.PLACE_TARGET_TIP }, { "wheel", L.PLACE_WHEEL, L.PLACE_WHEEL_TIP } })
-    button(L.OPT_KEYS, L.OPT_OPEN, function() Settings.OpenToCategory(Settings.KEYBINDINGS_CATEGORY_ID, BINDING_HEADER_FOREVERRP) end, L.OPT_KEYS_TIP)
+    button(L.OPT_KEYS, L.OPT_OPEN, function()
+        if not InCombatLockdown() then Settings.OpenToCategory(Settings.KEYBINDINGS_CATEGORY_ID, BINDING_HEADER_FOREVERRP) end
+    end, L.OPT_KEYS_TIP)
 
     local function target() return FRP.setting("place") == "target" end
     local function wheel() return FRP.setting("place") == "wheel" end
     only(target, header(L.PLACE_TARGET),
-        dropdown("targetSide", L.OPT_SIDE, nil, { { "right", L.SIDE_PORTRAIT }, { "left", L.SIDE_LEFT }, { "top", L.SIDE_NAME } }),
+        dropdown("targetSide", L.OPT_SIDE, nil, { { "right", L.SIDE_PORTRAIT }, { "left", L.SIDE_NAME_LEFT }, { "top", L.SIDE_NAME } }),
         slider("targetSize", L.OPT_SIZE, 18, 40, 2))
     only(wheel, header(L.PLACE_WHEEL),
         dropdown("wheelOpen", L.OPT_WHEEL_OPEN, nil, { { "hold", L.WHEEL_HOLD }, { "press", L.WHEEL_PRESS } }),
@@ -135,6 +137,7 @@ local function gestures()
     strip("bar", L.PLACE_BAR, { { "left", L.SIDE_LEFT }, { "center", L.SIDE_CENTER }, { "right", L.SIDE_RIGHT } })
     only(function() return FRP.stripPlace() == "bar" end, slider("barGap", L.OPT_GAP, 0, 200, 2))
     strip("chat", L.PLACE_CHAT, { { "top", L.SIDE_TOP }, { "bottom", L.SIDE_BOTTOM }, { "right", L.SIDE_RIGHT } })
+    checkbox("gestureTitle", L.OPT_GESTURE_TITLE) -- of the strip, wherever it is
 
     header(L.OPT_WHEN)
     checkbox("players", L.OPT_PLAYERS)
@@ -142,9 +145,8 @@ local function gestures()
     checkbox("npcPanel", L.OPT_PANEL)
     checkbox("bubble", L.OPT_BUBBLE)
     only(function() return FRP.setting("bubble") end, slider("bubbleTime", L.OPT_BUBBLE_TIME, 5, 60, 5))
-    checkbox("gestureTitle", L.OPT_GESTURE_TITLE)
 
-    header(L.OPT_WHICH)
+    header(L.OPT_WHICH, L.OPT_WHICH_TIP)
     for _, gesture in ipairs(FRP.GESTURE_ORDER) do
         if gesture ~= "npc" then checkbox("gesture_" .. gesture, FRP.gestureLabel(gesture)) end -- NPCs are greeted like the others
     end

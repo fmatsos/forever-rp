@@ -181,6 +181,21 @@ c.box:SetText("ôte son bonnet.")
 c.pick.scripts.OnClick()
 assert(ForeverRPCharDB.lines[mine.id][1] == "ôte son bonnet." and c.pick.text == FRP.gestureLabel(FRP.GESTURE_ORDER[1]) .. "  >")
 assert(ForeverRPCharDB.lines[FRP.GESTURE_ORDER[1]] == nil)
+-- Leaving a gesture, or deleting it, with the cursor in its name: its lines never land on the next one.
+local first_ = FRP.GESTURE_ORDER[1]
+ForeverRPCharDB.lines[first_] = { "se présente." }
+open("lines")
+while c.pick.text ~= "Mon geste 1  >" do c.pick.scripts.OnClick() end
+c.label:SetFocus()
+c.pick.scripts.OnClick()
+assert(ForeverRPCharDB.lines[first_][1] == "se présente." and c.box.text == "se présente.")
+c.add.scripts.OnClick()
+c.box:SetText("éternue.")
+c.label:SetFocus()
+c.remove.scripts.OnClick()
+assert(ForeverRPCharDB.lines[first_][1] == "se présente." and #FRP.customGestures() == 1)
+ForeverRPCharDB.lines[first_] = nil
+c.box:SetText("")
 
 -- Replies chosen by the player: for a whole kind, then for one received emote (the finer level wins).
 FRP.removeCustomGesture(mine.id)

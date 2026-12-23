@@ -87,6 +87,21 @@ local function nextIn(list, value)
     return list[1]
 end
 
+-- A button that goes through a list, and says so.
+local function picker(parent, width, x)
+    local b = button(parent, width, x, 0)
+    b:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:AddLine(L.OPT_NEXT, 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    return b
+end
+
+-- NPCs are greeted with lines of their own, under the same name.
+local function listed(gesture) return FRP.gestureLabel(gesture) .. (gesture == "npc" and " (" .. L.NPC .. ")" or "") end
+
 ---------------------------------------------------------------- Pages
 
 local identity = page(L.IDENTITY, function(p, f)
@@ -98,6 +113,7 @@ local identity = page(L.IDENTITY, function(p, f)
         FRP.onLegend()
         FRP.updateGestures()
     end
+    caption(p, -#fields * 48 - 4, L.SAVED_ALONE)
     for i, field in ipairs(fields) do
         caption(p, -(i - 1) * 48, field[2])
         local box = input(p, WIDTH - 20, -(i - 1) * 48 - 14, field[3])
@@ -114,7 +130,7 @@ end)
 -- in reply to.
 local lines = page(L.OPT_LINES, function(p, f)
     local gesture = FRP.GESTURE_ORDER[1]
-    local pick = button(p, 200, 0, 0)
+    local pick = picker(p, 200, 0)
     local add = button(p, 90, 206, 0, L.NEW_GESTURE)
     local remove = button(p, 90, 300, 0, L.DELETE)
     local label = input(p, 200, -28, 40)
@@ -137,10 +153,13 @@ local lines = page(L.OPT_LINES, function(p, f)
         FRP.updateGestures()
     end).bar
     onBar.label:SetText(L.OPT_ON_BAR)
+    local saved = text(p, "GameFontNormalSmall")
+    saved:SetPoint("TOPRIGHT", 0, -6)
+    saved:SetText(L.SAVED_ALONE)
 
     local function load()
         local custom = FRP.customGesture(gesture) -- nil: the library's
-        pick:SetText(FRP.gestureLabel(gesture) .. "  >")
+        pick:SetText(listed(gesture) .. "  >")
         remove:SetShown(custom ~= nil)
         label:SetShown(custom ~= nil)
         onBar:SetShown(custom ~= nil)
@@ -149,7 +168,7 @@ local lines = page(L.OPT_LINES, function(p, f)
             onBar:SetChecked(custom.bar)
             hint:SetText(L.CUSTOM_HINT)
         else
-            hint:SetText(L.GESTURE_HINT:format(FRP.tr(FRP.TONE_LABELS[FRP.tone()]), table.concat(FRP.exampleLines(gesture, 3), "\n")))
+            hint:SetText(L.GESTURE_HINT:format(FRP.tr(FRP.TONE_LABELS[FRP.tone()]), table.concat(FRP.exampleLines(gesture, 1), "\n")))
         end
         box:SetText(table.concat(FRP.ownLines(gesture) or {}, "\n"))
         for kind, check in pairs(checks) do
@@ -172,13 +191,19 @@ local lines = page(L.OPT_LINES, function(p, f)
     end
     box:SetScript("OnEditFocusLost", save)
     label:SetScript("OnEditFocusLost", save)
-    pick:SetScript("OnClick", function() save() gesture = nextIn(FRP.allGestures(), gesture) load() end)
-    add:SetScript("OnClick", function()
+    local function leave() -- before showing another gesture: a box hidden with the focus would be saved under the new one
+        box:ClearFocus()
+        label:ClearFocus()
         save()
+    end
+    pick:SetScript("OnClick", function() leave() gesture = nextIn(FRP.allGestures(), gesture) load() end)
+    add:SetScript("OnClick", function()
+        leave()
         local id = FRP.addCustomGesture(L.NEW_GESTURE_NAME:format(#FRP.customGestures() + 1))
         if id then gesture = id load() end
     end)
     remove:SetScript("OnClick", function()
+        leave()
         FRP.removeCustomGesture(gesture)
         gesture = FRP.GESTURE_ORDER[1]
         load()
@@ -202,8 +227,8 @@ local replies = page(L.REPLIES, function(p, f)
         end
         return list
     end
-    local kindPick = button(p, 200, 0, 0)
-    local tokenPick = button(p, WIDTH - 250, 206, 0)
+    local kindPick = picker(p, 200, 0)
+    local tokenPick = picker(p, WIDTH - 250, 206)
     local current = text(p, "GameFontHighlightSmall", WIDTH - 60)
     current:SetPoint("TOPLEFT", 0, -28)
     local reset = button(p, 110, 0, -50, L.RESET)
@@ -244,7 +269,7 @@ local replies = page(L.REPLIES, function(p, f)
         current:SetText(L.REPLY_CURRENT:format(table.concat(names, FRP.grammar().list or ", "), L["REPLY_FROM_" .. level:upper()]))
         for emote, check in pairs(emoteChecks) do check:SetChecked(chosen[emote] == true) end
         for gesture, check in pairs(gestureChecks) do
-            check.label:SetText(FRP.gestureLabel(gesture))
+            check.label:SetText(listed(gesture))
             local library, ofKind = FRP.RESPONSE_KINDS[kind].gesture == gesture, FRP.isReply(gesture, kind)
             check:SetChecked(library or ofKind or FRP.isTokenGesture(token, gesture))
             -- Inherited gestures (the library's choice, the kind's when a single emote is shown) are fixed here.
@@ -264,7 +289,10 @@ local facts = page(L.LEGEND, function(p, f)
     f.list = FRP.factList(p, WIDTH, true)
     f.list:SetPoint("TOPLEFT", 0, 0)
     f.list:SetPoint("BOTTOMRIGHT", 0, 0)
-    return FRP.refresh -- which shows them
+    return function()
+        FRP.refresh() -- does nothing in combat
+        f.list.fill()
+    end
 end)
 FRP.showsLegend(function() if facts:IsShown() and facts.list then facts.list.fill() end end)
 

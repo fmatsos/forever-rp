@@ -77,39 +77,58 @@ local function stripButton(i)
     return b
 end
 
--- The game's bars that may stand on the main one, and the room its cast bar takes above them unless it was moved.
-local BARS = { "MultiBarBottomLeft", "MultiBarBottomRight", "StanceBar", "PetActionBar", "PossessActionBar", "MainMenuBarVehicleLeaveButton",
-    "MultiCastActionBarFrame", "MainStatusTrackingBarContainer", "SecondaryStatusTrackingBarContainer" }
-local CAST_BAR = 42
+-- What the strip must not cover: the game's bars, the chat with its tabs and the line one types in, and the cast bar, above
+-- the middle of the bars unless it was moved.
+local BARS = { "MainActionBar", "MultiBarBottomLeft", "MultiBarBottomRight", "MultiBarLeft", "MultiBarRight", "MultiBar5", "MultiBar6",
+    "MultiBar7", "StanceBar", "PetActionBar", "PossessActionBar", "MainMenuBarVehicleLeaveButton", "MultiCastActionBarFrame",
+    "MainStatusTrackingBarContainer", "SecondaryStatusTrackingBarContainer", "MicroMenuContainer", "BagsBar" }
+local CAST_BAR, CAST_BAR_HALF = 42, 110
+local CHAT_TABS, CHAT_LINE, CHAT_SIDE = 30, 36, 24
+
+-- The top of what is piled up between two edges, from a height up, until there is the room asked for: one storey at a time,
+-- whatever the order of the bars.
+local function pile(top, left, right, room)
+    local before
+    repeat
+        before = top
+        for _, name in ipairs(BARS) do
+            local bar = _G[name]
+            local e = bar and bar:IsVisible() and edges(bar)
+            if e and e.left < right and e.right > left and e.bottom < top + room and e.top > top then top = e.top end
+        end
+    until top == before
+    local cast, middle = PlayerCastingBarFrame, UIParent:GetWidth() / 2
+    local there = cast and cast.IsInDefaultPosition and cast:IsInDefaultPosition()
+    return there and left < middle + CAST_BAR_HALF and right > middle - CAST_BAR_HALF and top + CAST_BAR or top
+end
 
 local function overBars()
     local gap, side = FRP.setting("barGap"), FRP.setting("barSide")
     local main = MainActionBar and MainActionBar:IsVisible() and edges(MainActionBar)
     if not main then return strip:SetPoint("BOTTOM", UIParent, "BOTTOM", 0, 130 + gap) end
-    local top, before = main.top, nil
-    repeat -- one storey at a time, whatever their order
-        before = top
-        for _, name in ipairs(BARS) do
-            local bar = _G[name]
-            local e = bar and bar:IsVisible() and edges(bar)
-            if e and e.left < main.right and e.right > main.left and e.bottom < top + 20 and e.top > top then top = e.top end
-        end
-    until top == before
-    local cast = PlayerCastingBarFrame
-    if cast and cast.IsInDefaultPosition and cast:IsInDefaultPosition() then top = top + CAST_BAR end
-    local x = side == "left" and main.left or side == "right" and main.right or (main.left + main.right) / 2
-    strip:SetPoint(side == "left" and "BOTTOMLEFT" or side == "right" and "BOTTOMRIGHT" or "BOTTOM", UIParent, "BOTTOMLEFT", x, top + gap)
+    local width, height, screen, right = strip:GetWidth(), strip:GetHeight(), UIParent:GetWidth(), main.right
+    -- Where the game puts it, the main bar only opens a row centred on the screen, with the menu and the bags.
+    if MainActionBar.IsInDefaultPosition and MainActionBar:IsInDefaultPosition() then right = math.max(right, screen - main.left) end
+    local left = side == "left" and main.left or side == "right" and right - width or (main.left + right - width) / 2
+    left = math.max(0, math.min(left, screen - width))
+    local bottom, chat = pile(main.top, left, left + width, gap + height) + gap, edges(ChatFrame1)
+    if chat and left < chat.right + CHAT_SIDE and left + width > chat.left and bottom < chat.top + CHAT_TABS and bottom + height > chat.bottom - CHAT_LINE then
+        if chat.right + CHAT_SIDE + width <= screen then left = chat.right + CHAT_SIDE elseif chat.left >= width then left = chat.left - width end
+        bottom = pile(main.top, left, left + width, gap + height) + gap
+    end
+    strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", left, bottom)
 end
 
 local function byChat()
     local chat, side = edges(ChatFrame1), FRP.setting("chatSide")
     if not chat then return overBars() end
-    if side == "top" then -- above the tabs
-        strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", chat.left, chat.top + 30)
-    elseif side == "bottom" then -- below the line one types in
-        strip:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", chat.left, chat.bottom - 36)
+    local below = chat.bottom - CHAT_LINE - strip:GetHeight()
+    if side == "right" then
+        strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", chat.right + CHAT_SIDE, chat.bottom)
+    elseif side == "bottom" and below >= 0 and pile(below, chat.left, chat.left + strip:GetWidth(), strip:GetHeight()) == below then -- free of the game's bars
+        strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", chat.left, below)
     else
-        strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", chat.right + 24, chat.bottom)
+        strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", chat.left, chat.top + CHAT_TABS)
     end
 end
 
@@ -150,12 +169,15 @@ local function buildStrip()
 end
 
 local function showStrip(source, chosen)
+    local now = chosen or FRP.hasAnswered() or InCombatLockdown()
+    if strip and strip:IsShown() and strip.source ~= source and strip:IsMouseOver() and not now then
+        return strip:SetScript("OnUpdate", hovered)
+    end
     if not source then
         if strip then strip:Hide() end
         return
     end
     if not strip then buildStrip() end
-    if strip:IsShown() and strip.source ~= source and strip:IsMouseOver() and not chosen then return strip:SetScript("OnUpdate", hovered) end
     strip.source = source
     local at = FRP.stripPlace()
     -- Who it is about can be left out; what was done to you cannot.
@@ -171,7 +193,13 @@ local function showStrip(source, chosen)
     strip:ClearAllPoints()
     if at == "chat" then byChat() else overBars() end
     strip:Show()
-    strip:SetAlpha(strip:IsMouseOver() and 1 or FRP.setting(at .. "Rest") / 100)
+    local under = strip:IsMouseOver()
+    strip:SetAlpha(under and 1 or FRP.setting(at .. "Rest") / 100)
+    if not under then return end
+    strip:SetScript("OnUpdate", hovered)
+    for _, b in ipairs(strip.buttons) do -- the tooltip tells the line of the new entry
+        if b:IsShown() and b:IsMouseOver() then lineTooltip(b, b.entry, "ANCHOR_TOP") end
+    end
 end
 
 ---------------------------------------------------------------- Button on the target's frame
@@ -266,11 +294,12 @@ local function pick(i)
     wheel.back:SetShown(entry ~= nil and entry.preview ~= nil)
 end
 
--- The gesture the mouse points at: the direction counts, not the distance.
+-- The gesture the mouse points at: the direction counts, not the distance. It is taken from the place of the mouse when the
+-- key was pressed, else from the middle of the wheel, where the buttons are to be clicked.
 local function point(self)
     local scale = self:GetEffectiveScale()
     local x, y = GetCursorPosition()
-    x, y = x / scale - self.x, y / scale - self.y
+    x, y = x / scale - self.fromX, y / scale - self.fromY
     if x * x + y * y < DEAD_ZONE * DEAD_ZONE then return pick(nil) end
     local count = #self.source.entries
     pick(math.floor(math.atan2(x, y) / (2 * math.pi) * count + 0.5) % count + 1)
@@ -315,20 +344,21 @@ end
 local function openWheel()
     local source = FRP.currentGestures()
     if not source then
-        if not InCombatLockdown() then FRP.print("%s", L.NO_GESTURE) end
+        if not InCombatLockdown() and not FRP.hasAnswered() then FRP.print("%s", L.NO_GESTURE) end
         return
     end
     if not wheel then buildWheel() end
-    local radius, scale = FRP.setting("wheelSize"), UIParent:GetEffectiveScale()
-    if FRP.setting("wheelAt") == "mouse" then
-        wheel.x, wheel.y = GetCursorPosition()
-        wheel.x, wheel.y = wheel.x / scale, wheel.y / scale
-    else
-        wheel.x, wheel.y = UIParent:GetWidth() / 2, UIParent:GetHeight() / 2
-    end
+    -- Wide enough for the icons to stand side by side.
+    local radius = math.max(FRP.setting("wheelSize"), #source.entries * (WHEEL_ICON + 6) / (2 * math.pi))
+    local scale, x, y = UIParent:GetEffectiveScale(), GetCursorPosition()
+    x, y = x / scale, y / scale
+    local centerX, centerY = x, y
+    if FRP.setting("wheelAt") == "center" then centerX, centerY = UIParent:GetWidth() / 2, UIParent:GetHeight() / 2 end
+    if FRP.setting("wheelOpen") == "press" then x, y = centerX, centerY end
+    wheel.fromX, wheel.fromY = x, y
     wheel:SetSize(2 * radius + WHEEL_ICON, 2 * radius + WHEEL_ICON)
     wheel:ClearAllPoints()
-    wheel:SetPoint("CENTER", UIParent, "BOTTOMLEFT", wheel.x, wheel.y)
+    wheel:SetPoint("CENTER", UIParent, "BOTTOMLEFT", centerX, centerY)
     wheel.source = source
     for i, entry in ipairs(source.entries) do
         local b = wheel.buttons[i] or wheelButton(i)
@@ -354,7 +384,7 @@ end
 
 -- chosen: the player has just taken another target.
 function FRP.showGestures(chosen)
-    if wheel and (InCombatLockdown() or not (sources.reply or sources.npc or sources.target)) then wheel:Hide() end
+    if wheel and (chosen or InCombatLockdown() or not (sources.reply or sources.npc or sources.target)) then wheel:Hide() end
     if FRP.hasAnswered() then
         showStrip(nil)
         return showTargetButton(nil)
@@ -362,7 +392,7 @@ function FRP.showGestures(chosen)
     local place = FRP.setting("place")
     local others, onTarget = sources.npc or sources.target, nil
     if place == "wheel" and GetBindingKey("FOREVERRP_WHEEL") then
-        others = nil
+        others = others and not others.atTarget and others or nil -- an NPC who talks without being the target
     elseif place == "target" and targetNameBar() then
         if others and others.atTarget then
             others, onTarget = nil, others
@@ -370,7 +400,10 @@ function FRP.showGestures(chosen)
             onTarget = sources.target
         end
     end
-    showStrip(sources.reply or others, chosen)
+    local source = sources.reply or others
+    -- The new target is what the mouse is on: a reply that was waiting for it to leave still waits.
+    if chosen and others and strip and strip:IsShown() and strip:IsMouseOver() and not strip.source.reply then source = others end
+    showStrip(source, chosen)
     showTargetButton(onTarget)
 end
 FRP.on("PLAYER_LOGIN", function() FRP.on("UPDATE_BINDINGS", function() FRP.updateGestures() end) end) -- not before the settings are read

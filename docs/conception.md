@@ -314,8 +314,8 @@ C'est une limite connue et assumée : sans autorité centrale, le système rédu
 - **Info-bulle** au survol d'un joueur qui a l'addon : 3 ou 4 lignes (section 4). Pour un joueur qui ne l'a pas, une seule ligne tirée du registre local des rencontres, s'il y en a une (« Déjà rencontré : Forgefer, il y a 3 jours. »).
 - **Fiche** (`/frp`) : légende, identité, et le bouton « Pourquoi ? » pour la vue hors RP. Ni la fiche ni le journal n'ont de réglage : tout est dans les options.
 - **Gestes** : une seule source à la fois est proposée, dans cet ordre : réponse à une emote reçue (20 secondes), PNJ qui vous parle, cible (`GestureFrames.lua`). Le joueur choisit où elle s'affiche (`GestureViews.lua`), et chaque placement a ses options :
-  - **au-dessus des barres d'action** (par défaut) : une barre posée sur la plus haute des barres empilées sur la principale, au-dessus de la barre d'incantation si elle est à sa place d'origine ; elle suit le Mode Édition ;
-  - **contre la discussion** : la même barre, au-dessus, en dessous ou en colonne à droite ;
+  - **au-dessus des barres d'action** (par défaut) : une barre au milieu de la rangée du bas (barre principale, menu, sacs), posée sur la plus haute des barres qu'elle rencontre et sur la barre d'incantation si elle est à sa place d'origine, décalée si elle couvrait la discussion ; elle suit le Mode Édition ;
+  - **contre la discussion** : la même barre, au-dessus, en dessous (s'il y a la place) ou en colonne à droite ;
   - **bouton sur la cible** : un bouton rond, un menu ;
   - **roue** : rien à l'écran, une touche à maintenir (ou à presser) ouvre une roue autour de la souris.
 - Avec le bouton ou la roue, les réponses et le PNJ qui n'est pas la cible gardent une barre : celui qui vous fait signe n'est pas toujours votre cible. Sans touche attribuée, la roue laisse place à la barre.

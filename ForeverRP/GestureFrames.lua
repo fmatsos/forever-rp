@@ -52,10 +52,10 @@ local function suited(unit, target)
 end
 
 local function gesturesFor(unit)
-    if not UnitExists(unit) or not FRP.inCharacter() or not UnitIsFriend("player", unit) or UnitIsUnit(unit, "player") then return nil end
+    if not UnitExists(unit) or not FRP.inCharacter() then return nil end
+    local target = FRP.unitTarget(unit) -- none when the client keeps who it is secret
+    if not target or not UnitIsFriend("player", unit) or UnitIsUnit(unit, "player") then return nil end
     if not FRP.setting(unit == "npc" and "npcPanel" or UnitIsPlayer(unit) and "players" or "npcs") then return nil end
-    local target = FRP.unitTarget(unit)
-    if not target then return nil end
     local entries = {}
     for _, gesture in ipairs(suited(unit, target)) do entries[#entries + 1] = gestureEntry(gesture, target) end
     return #entries > 0 and { title = target.name, entries = entries, atTarget = unit == "target" or UnitIsUnit(unit, "target") } or nil
@@ -64,11 +64,12 @@ end
 ---------------------------------------------------------------- What is offered
 
 local talking = false
-local answered = false -- just now: a double click must not reach what comes next
+local answered -- the reply given just now: a double click must not reach what comes next
 
 -- Looks again at the target and at the NPC who talks: they changed, or a setting did.
 function FRP.updateGestures(chosen)
     if InCombatLockdown() then return end -- cleared when the fight starts; nothing touched during it
+    sources.target, sources.npc = nil, nil -- never someone else's, whatever happens below
     sources.target = gesturesFor("target")
     sources.npc = talking and gesturesFor("npc") or nil
     if not FRP.inCharacter() or not FRP.setting("bubble") then sources.reply = nil end
@@ -79,14 +80,15 @@ function FRP.playGesture(source, entry)
     entry.click()
     if not source.reply then return end
     if source == sources.reply then sources.reply = nil end -- else it is over, or another came, while the mouse was on it
-    answered = true
+    answered = source
     FRP.showGestures()
     C_Timer.After(1, function()
-        answered = false
+        if answered ~= source then return end -- another one since: its own second runs
+        answered = nil
         FRP.showGestures()
     end)
 end
-function FRP.hasAnswered() return answered end
+function FRP.hasAnswered() return answered ~= nil end
 
 local function offerReply(target, text, kind, token)
     local entries = {}
@@ -103,7 +105,7 @@ local function offerReply(target, text, kind, token)
     end
     entries[#entries + 1] = { label = L.IGNORE, icon = "Interface\\Buttons\\UI-GroupLoot-Pass-Up", click = function() end }
     local reply = { title = text, entries = entries, reply = true }
-    sources.reply, answered = reply, false
+    sources.reply = reply
     FRP.showGestures()
     C_Timer.After(FRP.setting("bubbleTime"), function()
         if sources.reply ~= reply then return end

@@ -36,27 +36,53 @@ assert(FRP.identity().tone == nil)
 -- A strip above the action bars: over the highest of those that stand on the main one, centred.
 fire("PLAYER_TARGET_CHANGED")
 local bar = ForeverRPBar
-local function point() return ("%s %d %d"):format(bar.point[1], bar.point[4], bar.point[5]) end
-assert(bar:IsShown() and point() == "BOTTOM 750 101", point())
-StanceBar.rect = { 510, 98, 100, 30 }
-fire("PLAYER_TARGET_CHANGED")
-assert(point() == "BOTTOM 750 134", point())
-MainStatusTrackingBarContainer.rect = { 500, 130, 500, 12 } -- the experience bar on top of them
-fire("PLAYER_TARGET_CHANGED")
-assert(point() == "BOTTOM 750 148", point())
-MainStatusTrackingBarContainer.rect = { 500, -4, 500, 12 }
+local function at() return bar.point[4], bar.point[5] end
+local function middle(x) return { x } end -- to be centred there, whatever the width
+local function moved(left, bottom, why)
+    fire("PLAYER_TARGET_CHANGED")
+    if type(left) == "table" then left = left[1] - bar.width / 2 end
+    local x, y = at()
+    assert(bar:IsShown() and math.abs(x - left) < 1 and math.abs(y - bottom) < 1, ("%s: %d %d"):format(why, x, y))
+end
+moved(middle(750), 101, "on the second bar")
+StanceBar.rect = { 510, 98, 200, 30 }
+moved(middle(750), 134, "a storey higher")
+MainStatusTrackingBarContainer.rect = { 500, 130, 500, 12 }
+moved(middle(750), 148, "the experience bar on top")
+MultiBar5 = CreateFrame("Frame")
+MultiBar5.rect = { 500, 145, 500, 30 }
+moved(middle(750), 181, "one more bar, put there in Edit Mode")
+MultiBar5.shown, MainStatusTrackingBarContainer.rect = false, { 500, -4, 500, 12 }
 castBarMoved = false
 option("barSide").set("left")
 option("barGap").set(20)
-assert(point() == "BOTTOMLEFT 500 190", "clear of the cast bar " .. point())
+moved(500, 190, "clear of the cast bar")
+MainActionBar.rect, MultiBarBottomLeft.shown, StanceBar.shown = { 100, 10, 200, 40 }, false, false
+ChatFrame1.rect = { 1000, 100, 400, 200 }
+moved(100, 70, "far from the cast bar")
 castBarMoved = true
-MainActionBar.scale, MultiBarBottomLeft.shown, StanceBar.shown = 0.5, false, false
+MainActionBar.rect, MainActionBar.scale = { 500, 10, 500, 40 }, 0.5
 registered["EditMode.Exit"]()
-assert(point() == "BOTTOMLEFT 250 45", "moved and scaled in Edit Mode " .. point())
+moved(250, 45, "moved and scaled in Edit Mode")
 MainActionBar.shown = false -- a vehicle
+moved(0, 150, "no bar at all")
+assert(bar.point[1] == "BOTTOM")
+-- As Forever lays it out on a small screen: the main bar opens a row centred on the screen, the chat is right above it.
+MainActionBar.shown, MainActionBar.scale, MainActionBar.rect = true, 1, { 150, 4, 450, 40 }
+function MainActionBar:IsInDefaultPosition() return true end
+MicroMenuContainer = CreateFrame("Frame")
+MicroMenuContainer.rect, ChatFrame1.rect, UIParent.width = { 610, 4, 400, 40 }, { 35, 145, 430, 170 }, 1365
+option("barSide").set("center")
+option("barGap").set(6)
+moved(middle(682.5), 50, "in the middle of the row")
+MultiBarBottomLeft.shown, MultiBarBottomLeft.rect = true, { 150, 72, 450, 40 }
+moved(middle(682.5), bar.width / 2 > 82.5 and 118 or 50, "on the second bar, if it reaches it")
+option("barSide").set("left")
+moved(489, 118, "beside the chat, not on it")
+option("barSide").set("center")
+MainActionBar.IsInDefaultPosition, MicroMenuContainer.shown, UIParent.width = nil, false, 1600
+MainActionBar.rect, MultiBarBottomLeft.rect, ChatFrame1.rect = { 500, 10, 500, 40 }, { 500, 55, 500, 40 }, { 30, 100, 400, 200 }
 fire("PLAYER_TARGET_CHANGED")
-assert(point() == "BOTTOM 0 150", point())
-MainActionBar.shown, MainActionBar.scale = true, 1
 
 -- Its look.
 assert(bar.buttons[1].label.text ~= "" and bar.buttons[1].width > 28 and bar.back.shown and bar.alpha == 1)
@@ -103,22 +129,68 @@ for _, during in ipairs({ runTimers, wave }) do
     runTimers()
     assert(bar:IsShown() and bar.source == FRP.gestureSources.target)
 end
--- Another target under a resting mouse: the player's doing, shown at once.
-bar.mouse, unitName = true, "Brenna"
+-- A click on the replies, someone else waves at once: the second click of a double click does not answer them.
+wave()
+bar.buttons[1].scripts.OnClick(bar.buttons[1])
+wave()
+assert(not bar:IsShown() and FRP.currentGestures() == nil)
+runTimers()
+assert(bar:IsShown())
+-- Two answers in the same second: each has its own.
+local waiting = {}
+local later = C_Timer.After
+C_Timer.After = function(_, fn) waiting[#waiting + 1] = fn end
+FRP.playGesture({ reply = true }, { click = function() end })
+FRP.playGesture({ reply = true }, { click = function() end })
+waiting[1]()
+assert(FRP.hasAnswered())
+waiting[2]()
+assert(not FRP.hasAnswered())
+C_Timer.After = later
+runTimers()
+-- Another target under a resting mouse: the player's doing, shown at once, tooltip included, even before a reply that waits.
+bar.mouse, bar.buttons[1].mouse, unitName = true, true, "Brenna"
+wave()
+GameTooltip.lines = {}
 fire("PLAYER_TARGET_CHANGED")
-assert(bar.source.entries[2].preview and bar.source == FRP.gestureSources.target)
-bar.mouse, unitName = false, "Aldric"
+assert(bar.source == FRP.gestureSources.target and bar.source.title == "Brenna")
+assert(GameTooltip.lines[2] == bar.source.entries[1].preview, "the line that will be said")
+bar.buttons[1].mouse = false
+-- The replies end under the mouse and there is no target: the strip stays until it leaves.
+local exists = UnitExists
+function UnitExists() return false end
+bar.mouse = false
+fire("PLAYER_TARGET_CHANGED")
+assert(bar.source.reply)
+bar.mouse = true
+runTimers()
+assert(bar:IsShown() and FRP.gestureSources.reply == nil)
+bar.mouse = false
+bar.scripts.OnUpdate(bar)
+assert(not bar:IsShown())
+UnitExists, unitName = exists, "Aldric"
+-- A client that keeps the unit secret: nobody rather than the last one.
+local isFriend = UnitIsFriend
+function UnitIsFriend() error("secret") end
+fire("PLAYER_TARGET_CHANGED")
+assert(FRP.gestureSources.target == nil and #FRP.errors == 1)
+UnitIsFriend, FRP.errors = isFriend, {}
 fire("PLAYER_TARGET_CHANGED")
 
 -- Against the chat: along it, or in a column beside it.
 assert(shown("barGap") and not shown("chatSide") and not shown("wheelAt") and not shown("repliesAt"))
 option("place").set("chat")
 assert(shown("chatSide") and not shown("barGap"))
-assert(point() == "BOTTOMLEFT 30 330", point())
+moved(30, 330, "above the tabs")
 option("chatSide").set("bottom")
-assert(point() == "TOPLEFT 30 64", point())
+moved(30, 64 - bar.height, "below the line one types in")
+MultiBarLeft = CreateFrame("Frame")
+MultiBarLeft.rect = { 30, 10, 300, 40 }
+moved(30, 330, "no room there: the game's bars")
+MultiBarLeft.shown = false
 option("chatSide").set("right")
-assert(point() == "BOTTOMLEFT 454 100" and bar.buttons[2].point[2] == bar.buttons[1].point[2] and bar.buttons[2].point[3] < bar.buttons[1].point[3])
+moved(454, 100, "beside it")
+assert(bar.buttons[2].point[2] == bar.buttons[1].point[2] and bar.buttons[2].point[3] < bar.buttons[1].point[3])
 
 -- A button on the target: a menu; the replies, and an NPC who is not the target, keep a strip.
 option("place").set("target")
@@ -174,6 +246,26 @@ assert(pointAt(0, 90) == entries[1].label and wheel.line.text == entries[1].prev
 ForeverRP_Wheel(false)
 assert(#chatSent == 1 and not wheel:IsShown())
 assert(pointAt(80, -40) == entries[2].label)
+unitName = "Brenna"
+fire("PLAYER_TARGET_CHANGED")
+assert(not wheel:IsShown(), "its gestures were for someone else")
+unitName = "Aldric"
+fire("PLAYER_TARGET_CHANGED")
+-- In the middle of the screen, the mouse elsewhere: pointing starts from where the mouse is.
+option("wheelAt").set("center")
+cursor = { 100, 100 }
+ForeverRP_Wheel(true)
+wheel.scripts.OnUpdate(wheel)
+assert(wheel.name.text == "Aldric" and wheel.point[4] == 800)
+ForeverRP_Wheel(false)
+assert(#chatSent == 1)
+option("wheelAt").set("mouse")
+-- An NPC who talks without being the target is not in the wheel alone.
+fire("GOSSIP_SHOW")
+assert(bar:IsShown() and bar.source == FRP.gestureSources.npc)
+fire("GOSSIP_CLOSED")
+assert(not bar:IsShown())
+assert(pointAt(80, -40) == entries[2].label)
 fire("PLAYER_REGEN_DISABLED") -- a fight starts, the key still down
 ForeverRP_Wheel(false)
 assert(#chatSent == 1 and not wheel:IsShown())
@@ -191,6 +283,9 @@ emotesDone = {}
 ForeverRP_Wheel(true)
 wheel.buttons[1].scripts.OnClick()
 assert(emotesDone[1].token == "WAVE" and not bar:IsShown())
+local told = #printed
+ForeverRP_Wheel(true)
+assert(#printed == told, "a gesture is possible, only not yet")
 ForeverRP_Gesture(1)
 assert(#chatSent == 2, "the same key pressed twice says nothing to the target")
 runTimers()
@@ -281,3 +376,9 @@ assert(pages() == count + 1)
 option("drafts").set(false)
 assert(not shown("draftsDeaths"))
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
+-- The page of the legend opens in combat too, with what is known.
+InCombatLockdown = function() return true end
+local page = FRP.optionPages.legend
+page:Show()
+page.scripts.OnShow()
+assert(#page.list.rows == #FRP.legend.all and #page.list.rows > 0)
