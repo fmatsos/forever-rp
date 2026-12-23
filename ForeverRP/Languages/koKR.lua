@@ -162,6 +162,10 @@ local ui = {
     JOURNAL_SURE = "정말로?",
     JOURNAL_UNSAVED = "아직 게임에 저장되지 않음",
     JOURNAL_RELOAD = "저장 (/reload)",
+    JOURNAL_ASK = "아직 게임에 저장되지 않은 일지가 있습니다. 지금 저장하시겠습니까? UI를 다시 불러옵니다.",
+    JOURNAL_LATER = "나중에",
+    OPT_JOURNAL_ASK = "일지를 닫을 때 저장할지 묻기",
+    OPT_JOURNAL_ASK_TIP = "게임은 UI를 다시 불러오거나 접속을 종료할 때만 애드온 데이터를 저장합니다.",
 }
 
 ---------------------------------------------------------------- Legend

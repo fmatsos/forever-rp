@@ -134,6 +134,10 @@ local ui = {
     JOURNAL_SURE = "确定吗？",
     JOURNAL_UNSAVED = "游戏尚未保存",
     JOURNAL_RELOAD = "保存（/reload）",
+    JOURNAL_ASK = "你的日志中有游戏尚未保存的内容。现在保存吗？界面将会重新加载。",
+    JOURNAL_LATER = "稍后",
+    OPT_JOURNAL_ASK = "关闭日志时询问是否保存",
+    OPT_JOURNAL_ASK_TIP = "游戏只会在重新加载界面或登出时保存插件数据。",
 }
 
 ---------------------------------------------------------------- Legend

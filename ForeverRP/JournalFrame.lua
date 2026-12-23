@@ -170,6 +170,11 @@ local function keep()
 end
 FRP.on("PLAYER_LOGOUT", keep)
 
+-- Is there a text typed and not kept yet?
+local function typing()
+    return writing ~= nil and FRP.cleanText(book.text:GetText(), FRP.JOURNAL_TEXT_BYTES) ~= (writing.entry and writing.entry.text or "")
+end
+
 -- What cannot be undone takes a second click on the same button.
 local asked
 local function sure(b)
@@ -219,8 +224,7 @@ local function buildWriting()
     end)
     book.done:SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
     book.cancel = button(f, 74, L.BACK, function(self)
-        local typed = FRP.cleanText(book.text:GetText(), FRP.JOURNAL_TEXT_BYTES)
-        if typed ~= (writing.entry and writing.entry.text or "") and not sure(self) then return end
+        if typing() and not sure(self) then return end
         show("page")
     end)
     book.cancel:SetPoint("LEFT", book.done, "RIGHT", 4, 0)
@@ -320,9 +324,18 @@ function show(name)
     book.reload:SetShown(FRP.journalUnsaved)
 end
 
+-- Closing the book with pages the game has not saved: reload now? What is being typed is kept on the way.
+StaticPopupDialogs.FOREVERRP_JOURNAL = { text = L.JOURNAL_ASK, button1 = YES, button2 = L.JOURNAL_LATER, OnAccept = function() C_UI.Reload() end,
+    timeout = 0, whileDead = true, hideOnEscape = true }
+local function askToSave(self)
+    if self:IsShown() then return end -- the whole interface was hidden, not the book
+    if (FRP.journalUnsaved or typing()) and FRP.setting("journalAsk") and not InCombatLockdown() then StaticPopup_Show("FOREVERRP_JOURNAL") end
+end
+
 local function build()
     book = FRP.placedWindow("ForeverRPJournal", WIDTH, HEIGHT, "CENTER", UIParent, "CENTER", 0, 0)
     book.faces = {}
+    book:SetScript("OnHide", askToSave)
     if UISpecialFrames then table.insert(UISpecialFrames, "ForeverRPJournal") end -- Escape closes it
     local title = book:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     title:SetPoint("TOP", 0, -5)

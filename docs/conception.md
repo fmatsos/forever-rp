@@ -441,7 +441,7 @@ Décidé le 23/12/2026. Un livre à part (`/frp journal`, bouton de la fiche et 
 - **Page** : un jour de jeu où quelque chose a été écrit, avec un titre facultatif et plusieurs entrées situées (« Au soir, Thelsamar »). Les pages se comptent, pas les jours écoulés : « Douzième jour » est la douzième page. Le jour change à 5 h, pour qu'une soirée reste sur sa page. La vraie date est dans l'infobulle.
 - **Auteur** : le joueur. L'addon ajoutera des **brouillons** à la première personne, dans le ton du personnage, en encre pâle tant qu'ils ne sont ni gardés ni jetés ; aucun en statut hors RP.
 - **Sorties** : tout copier en texte ; lire une entrée aux autres, une ligne par clic, en /dire par défaut (précédé d'un geste), en /e, au groupe ou à la guilde.
-- **Pertes** : le jeu n'enregistre qu'au `/reload` ou à la déconnexion. Le livre le rappelle tant que des pages ne sont pas enregistrées, avec un bouton. Le texte en cours de frappe est gardé à la déconnexion. Supprimer, ou quitter un texte modifié, demande un second clic.
+- **Pertes** : le jeu n'enregistre qu'au `/reload` ou à la déconnexion. Le livre le rappelle tant que des pages ne sont pas enregistrées, avec un bouton, et propose de recharger l'interface quand on le ferme (option). Le texte en cours de frappe est gardé à la déconnexion. Supprimer, ou quitter un texte modifié, demande un second clic.
 
 **Étapes** : le livre et les pages du joueur sont écrits, dans les dix langues, jamais essayés en jeu. Les brouillons viennent avec les lots de légende, dont ils partagent les événements : faits de légende, quêtes, boss, métiers ; régions et capitales vues pour la première fois ; rencontres ; morts et retours, regroupés par soirée. Un prologue en brouillon est tiré de la légende du moment.
 

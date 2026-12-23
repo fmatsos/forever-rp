@@ -133,6 +133,10 @@ local ui = {
     JOURNAL_SURE = "Wirklich?",
     JOURNAL_UNSAVED = "Vom Spiel noch nicht gespeichert",
     JOURNAL_RELOAD = "Speichern (/reload)",
+    JOURNAL_ASK = "Euer Tagebuch enthält Seiten, die das Spiel noch nicht gespeichert hat. Jetzt speichern? Die Benutzeroberfläche wird neu geladen.",
+    JOURNAL_LATER = "Später",
+    OPT_JOURNAL_ASK = "Beim Schließen des Tagebuchs Speichern anbieten",
+    OPT_JOURNAL_ASK_TIP = "Das Spiel speichert Addon-Daten nur beim Neuladen der Benutzeroberfläche oder beim Ausloggen.",
 }
 
 ---------------------------------------------------------------- Legend

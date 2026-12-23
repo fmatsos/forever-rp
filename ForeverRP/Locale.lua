@@ -103,6 +103,10 @@ local L = {
     JOURNAL_SURE = "Really?",
     JOURNAL_UNSAVED = "Not saved by the game yet",
     JOURNAL_RELOAD = "Save (reload)",
+    JOURNAL_ASK = "Your journal has pages the game has not saved yet. Save them now? The interface will reload.",
+    JOURNAL_LATER = "Later",
+    OPT_JOURNAL_ASK = "Offer to save when the journal closes",
+    OPT_JOURNAL_ASK_TIP = "The game only saves addon data when the interface reloads or when you log out.",
 }
 
 FRP.ENGLISH = {}
@@ -208,6 +212,10 @@ if GetLocale() == "frFR" then
     L.JOURNAL_SURE = "Vraiment ?"
     L.JOURNAL_UNSAVED = "Pas encore enregistré par le jeu"
     L.JOURNAL_RELOAD = "Enregistrer (/reload)"
+    L.JOURNAL_ASK = "Votre journal a des pages que le jeu n'a pas encore enregistrées. Les enregistrer maintenant ? L'interface va se recharger."
+    L.JOURNAL_LATER = "Plus tard"
+    L.OPT_JOURNAL_ASK = "Proposer d'enregistrer en fermant le journal"
+    L.OPT_JOURNAL_ASK_TIP = "Le jeu n'enregistre les données des addons qu'au rechargement de l'interface ou à la déconnexion."
 end
 
 FRP.L = L

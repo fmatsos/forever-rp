@@ -112,6 +112,10 @@ local ui = {
     JOURNAL_SURE = "Tem certeza?",
     JOURNAL_UNSAVED = "Ainda não salvo pelo jogo",
     JOURNAL_RELOAD = "Salvar (/reload)",
+    JOURNAL_ASK = "Seu diário tem páginas que o jogo ainda não salvou. Salvar agora? A interface será recarregada.",
+    JOURNAL_LATER = "Mais tarde",
+    OPT_JOURNAL_ASK = "Oferecer para salvar ao fechar o diário",
+    OPT_JOURNAL_ASK_TIP = "O jogo só salva os dados dos addons ao recarregar a interface ou ao sair.",
 }
 
 ---------------------------------------------------------------- Legend

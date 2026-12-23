@@ -277,3 +277,5 @@ function ScrollingEdit_OnCursorChanged() end
 function ScrollingEdit_OnUpdate() end
 SAY, EMOTE, GUILD = "Dire", "Emote", "Guilde"
 C_UI = { Reload = function() reloaded = true fire("PLAYER_LOGOUT") end }
+YES, StaticPopupDialogs = "Oui", {}
+function StaticPopup_Show(name) popup = StaticPopupDialogs[name] end

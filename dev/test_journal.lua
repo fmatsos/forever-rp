@@ -127,6 +127,32 @@ book.text:SetText("Pas fini")
 click(book.reload)
 assert(reloaded and journal[#journal].entries[#journal[#journal].entries].text == "Pas fini")
 
+-- Closing the book with unsaved pages asks to save them; not in combat, not when the whole interface is hidden, not when
+-- told not to, not when all is saved.
+local function close() popup = nil book:Hide() book.scripts.OnHide(book) return popup ~= nil end
+click(book.done)
+assert(close() and popup.button2 == "Plus tard")
+reloaded = false
+popup.OnAccept()
+assert(reloaded)
+popup = nil
+book:Show()
+book.scripts.OnHide(book)
+assert(popup == nil)
+InCombatLockdown = function() return true end
+assert(not close())
+InCombatLockdown = function() return false end
+optionSettings.FOREVERRP_journalAsk.set(false)
+assert(not close())
+optionSettings.FOREVERRP_journalAsk.set(true)
+FRP.journalUnsaved = false
+assert(not close())
+FRP.toggleJournal()
+click(book.write)
+assert(not close(), "nothing typed")
+book.text:SetText("En cours")
+assert(close(), "a text typed and not kept")
+
 -- Names of the days.
 for n, name in pairs({ "Premier jour", "Deuxième jour", [5] = "Cinquième jour", [9] = "Neuvième jour", [12] = "Douzième jour", [20] = "Vingtième jour", [21] = "Vingt-et-unième jour",
     [32] = "Trente-deuxième jour", [40] = "Quarantième jour", [69] = "Soixante-neuvième jour", [70] = "70e jour" }) do assert(FRP.dayName(n) == name, FRP.dayName(n)) end

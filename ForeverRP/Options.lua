@@ -4,7 +4,7 @@ local L = FRP.L
 -- Options > AddOns > Forever RP, with the game's own controls. Status and tone belong to the character (they are also
 -- in the sheet); what is shown on screen is the same for every character: ForeverRPDB.settings, only what was changed.
 
-local DEFAULTS = { row = true, npcPanel = true, bubble = true, bubbleTime = 20, legendTooltip = true, metTooltip = true }
+local DEFAULTS = { row = true, npcPanel = true, bubble = true, bubbleTime = 20, legendTooltip = true, metTooltip = true, journalAsk = true }
 
 function FRP.setting(key)
     local own = ForeverRPDB.settings and ForeverRPDB.settings[key]
@@ -70,6 +70,8 @@ local function build()
         HideUIPanel(SettingsPanel)
         if not (ForeverRPJournal and ForeverRPJournal:IsShown()) then FRP.toggleJournal() end
     end)
+
+    checkbox("journalAsk", L.OPT_JOURNAL_ASK, L.OPT_JOURNAL_ASK_TIP)
 
     header(L.OPT_SCREEN)
     checkbox("row", L.OPT_ROW)

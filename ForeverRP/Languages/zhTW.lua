@@ -130,6 +130,10 @@ local ui = {
     JOURNAL_SURE = "確定嗎？",
     JOURNAL_UNSAVED = "遊戲尚未儲存",
     JOURNAL_RELOAD = "儲存（/reload）",
+    JOURNAL_ASK = "你的日誌中有遊戲尚未儲存的內容。現在儲存嗎？介面將會重新載入。",
+    JOURNAL_LATER = "稍後",
+    OPT_JOURNAL_ASK = "關閉日誌時詢問是否儲存",
+    OPT_JOURNAL_ASK_TIP = "遊戲只會在重新載入介面或登出時儲存插件資料。",
 }
 
 ---------------------------------------------------------------- Legend

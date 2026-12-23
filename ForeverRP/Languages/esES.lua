@@ -116,6 +116,10 @@ local ui = {
     JOURNAL_SURE = "¿Seguro?",
     JOURNAL_UNSAVED = "El juego aún no lo ha guardado",
     JOURNAL_RELOAD = "Guardar (/reload)",
+    JOURNAL_ASK = "Tu diario tiene páginas que el juego aún no ha guardado. ¿Guardarlas ahora? La interfaz se recargará.",
+    JOURNAL_LATER = "Más tarde",
+    OPT_JOURNAL_ASK = "Ofrecer guardar al cerrar el diario",
+    OPT_JOURNAL_ASK_TIP = "El juego solo guarda los datos de los addons al recargar la interfaz o al desconectarte.",
 }
 
 ---------------------------------------------------------------- Legend
