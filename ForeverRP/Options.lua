@@ -107,12 +107,6 @@ local function general()
     button(L.OPT_JOURNAL_PLACE, L.RESET, FRP.resetJournalPlace)
 end
 
--- Is something shown there, as the settings are?
-local function used(at)
-    local place = FRP.setting("place")
-    return place == at or (place == "target" or place == "wheel") and FRP.setting("repliesAt") == at
-end
-
 local function gestures()
     header(L.OPT_PLACE_HEADER)
     dropdown("place", L.OPT_PLACE, nil, { { "bar", L.PLACE_BAR, L.PLACE_BAR_TIP }, { "chat", L.PLACE_CHAT, L.PLACE_CHAT_TIP },
@@ -131,7 +125,7 @@ local function gestures()
     only(function() return target() or wheel() end,
         dropdown("repliesAt", L.OPT_REPLIES_AT, L.OPT_REPLIES_AT_TIP, { { "bar", L.PLACE_BAR }, { "chat", L.PLACE_CHAT } }))
     local function strip(at, label, sides)
-        only(function() return used(at) end, header(label),
+        only(function() return FRP.stripPlace() == at end, header(label),
             dropdown(at .. "Side", L.OPT_SIDE, nil, sides),
             dropdown(at .. "Look", L.OPT_LOOK, nil, { { "names", L.LOOK_NAMES }, { "icons", L.LOOK_ICONS } }),
             slider(at .. "Size", L.OPT_SIZE, 18, 44, 2),
@@ -139,7 +133,7 @@ local function gestures()
             checkbox(at .. "Back", L.OPT_BACK))
     end
     strip("bar", L.PLACE_BAR, { { "left", L.SIDE_LEFT }, { "center", L.SIDE_CENTER }, { "right", L.SIDE_RIGHT } })
-    only(function() return used("bar") end, slider("barGap", L.OPT_GAP, 0, 200, 2))
+    only(function() return FRP.stripPlace() == "bar" end, slider("barGap", L.OPT_GAP, 0, 200, 2))
     strip("chat", L.PLACE_CHAT, { { "top", L.SIDE_TOP }, { "bottom", L.SIDE_BOTTOM }, { "right", L.SIDE_RIGHT } })
 
     header(L.OPT_WHEN)

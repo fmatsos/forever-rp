@@ -11,11 +11,21 @@ local L = FRP.L
 
 local sources = FRP.gestureSources
 
+local function describe(tooltip, entry)
+    tooltip:AddLine(entry.label, 1, 0.82, 0)
+    if entry.preview then tooltip:AddLine(entry.preview, 1, 1, 1, true) end
+end
+
 local function lineTooltip(owner, entry, anchor)
     GameTooltip:SetOwner(owner, anchor)
-    GameTooltip:AddLine(entry.label, 1, 0.82, 0)
-    if entry.preview then GameTooltip:AddLine(entry.preview, 1, 1, 1, true) end
+    describe(GameTooltip, entry)
     GameTooltip:Show()
+end
+
+-- Where the strip stands, "bar" or "chat": the button and the wheel need one too, for the replies.
+function FRP.stripPlace()
+    local place = FRP.setting("place")
+    return (place == "bar" or place == "chat") and place or FRP.setting("repliesAt")
 end
 
 -- A frame's edges, in UIParent's units.
@@ -40,7 +50,7 @@ local function hovered(self)
     FRP.showGestures()
 end
 
-local function stripButton()
+local function stripButton(i)
     local b = CreateFrame("Button", nil, strip)
     b.icon = b:CreateTexture(nil, "ARTWORK")
     b.icon:SetPoint("LEFT")
@@ -63,6 +73,7 @@ local function stripButton()
         FRP.playGesture(strip.source, self.entry)
         if strip:IsShown() then lineTooltip(self, self.entry, "ANCHOR_TOP") else GameTooltip:Hide() end
     end)
+    strip.buttons[i] = b
     return b
 end
 
@@ -104,16 +115,14 @@ end
 
 -- Lays the buttons out in rows, or in one column; returns the size they take.
 local function layOut(entries, size, named, column)
-    local x, y, widest, across = 0, 0, 0, 0
+    local x, y, widest = 0, 0, 0
     for i, entry in ipairs(entries) do
-        local b = strip.buttons[i] or stripButton()
-        strip.buttons[i] = b
+        local b = strip.buttons[i] or stripButton(i)
         b.entry = entry
         b.icon:SetSize(size, size)
         b.icon:SetTexture(entry.icon)
         b.label:SetText(named and entry.label or "")
         local width = named and size + 13 + math.ceil(b.label:GetStringWidth()) or size
-        across = math.max(across, width)
         if i > 1 and (column or x + width > LONGEST) then x, y = 0, y + size + SPACE end
         b:SetSize(width, size)
         b:ClearAllPoints()
@@ -122,35 +131,39 @@ local function layOut(entries, size, named, column)
         x = x + width + SPACE
         widest = math.max(widest, x - SPACE)
     end
-    if column then for i = 1, #entries do strip.buttons[i]:SetWidth(across) end end
+    if column then for i = 1, #entries do strip.buttons[i]:SetWidth(widest) end end
     for i = #entries + 1, #strip.buttons do strip.buttons[i]:Hide() end
     return widest, y + size
 end
 
-local function showStrip(source, at, chosen)
+local function buildStrip()
+    strip = CreateFrame("Frame", "ForeverRPBar", UIParent)
+    strip:SetClampedToScreen(true)
+    strip.back = strip:CreateTexture(nil, "BACKGROUND")
+    strip.back:SetAllPoints()
+    strip.back:SetColorTexture(0, 0, 0, 0.55)
+    strip.title = FRP.text(strip, "GameFontNormalSmall")
+    strip.title:SetPoint("TOPLEFT", PAD + 2, -PAD)
+    strip.title:SetWordWrap(false)
+    strip.buttons = {}
+    strip:Hide()
+end
+
+local function showStrip(source, chosen)
     if not source then
         if strip then strip:Hide() end
         return
     end
-    if not strip then
-        strip = CreateFrame("Frame", "ForeverRPBar", UIParent)
-        strip:SetClampedToScreen(true)
-        strip.back = strip:CreateTexture(nil, "BACKGROUND")
-        strip.back:SetAllPoints()
-        strip.back:SetColorTexture(0, 0, 0, 0.55)
-        strip.title = FRP.text(strip, "GameFontNormalSmall")
-        strip.title:SetPoint("TOPLEFT", PAD + 2, -PAD)
-        strip.title:SetWordWrap(false)
-        strip.buttons = {}
-        strip:Hide()
-    end
+    if not strip then buildStrip() end
     if strip:IsShown() and strip.source ~= source and strip:IsMouseOver() and not chosen then return strip:SetScript("OnUpdate", hovered) end
     strip.source = source
+    local at = FRP.stripPlace()
     -- Who it is about can be left out; what was done to you cannot.
     local titled = source.reply or FRP.setting("gestureTitle")
     strip.title:SetText(titled and source.title or "")
     strip.head = PAD + (titled and TITLE or 0)
-    local width, height = layOut(source.entries, FRP.setting(at .. "Size"), FRP.setting(at .. "Look") == "names", at == "chat" and FRP.setting("chatSide") == "right")
+    local column = at == "chat" and FRP.setting("chatSide") == "right"
+    local width, height = layOut(source.entries, FRP.setting(at .. "Size"), FRP.setting(at .. "Look") == "names", column)
     if titled then width = math.max(width, math.min(strip.title:GetUnboundedStringWidth() + 4, 300)) end
     strip.title:SetWidth(width)
     strip:SetSize(width + 2 * PAD, height + strip.head + PAD)
@@ -191,20 +204,19 @@ end
 
 local targetButton
 
-local function openMenu(owner)
-    local source = targetButton.source
-    MenuUtil.CreateContextMenu(owner, function(_, root)
+local function openMenu(self)
+    local source = self.source
+    MenuUtil.CreateContextMenu(self, function(_, root)
         root:CreateTitle(source.title)
         for _, entry in ipairs(source.entries) do
-            root:CreateButton(entry.label, function() FRP.playGesture(source, entry) end):SetTooltip(function(tooltip)
-                tooltip:AddLine(entry.label, 1, 0.82, 0)
-                if entry.preview then tooltip:AddLine(entry.preview, 1, 1, 1, true) end
-            end)
+            root:CreateButton(entry.label, function() FRP.playGesture(source, entry) end)
+                :SetTooltip(function(tooltip) describe(tooltip, entry) end)
         end
     end)
 end
 
-local function targetFrame()
+-- The bar under the target's name, nil when the game's target frame is not there.
+local function targetNameBar()
     local nameBar = FRP.resolve("TargetFrame.TargetFrameContent.TargetFrameContentMain.ReputationColor")
     return nameBar and TargetFrame:IsShown() and nameBar or nil
 end
@@ -214,7 +226,7 @@ local function showTargetButton(source)
         if targetButton then targetButton:Hide() end
         return
     end
-    local nameBar = targetFrame()
+    local nameBar = targetNameBar()
     if not targetButton then
         targetButton = roundButton(TargetFrame)
         targetButton.picture(FRP.EMOTE_ICONS.TALK)
@@ -280,13 +292,24 @@ local function buildWheel()
     wheel.back:SetPoint("TOPLEFT", wheel.line, -8, 6)
     wheel.back:SetPoint("BOTTOMRIGHT", wheel.line, 8, -6)
     wheel:SetScript("OnUpdate", point)
-    if UISpecialFrames then table.insert(UISpecialFrames, "ForeverRPWheel") end -- Escape closes it
+    table.insert(UISpecialFrames, "ForeverRPWheel") -- Escape closes it
 end
 
 local function playPicked()
     local source, entry = wheel.source, wheel.source.entries[wheel.picked]
     wheel:Hide()
     if entry then FRP.playGesture(source, entry) end
+end
+
+local function wheelButton(i)
+    local b = roundButton(wheel)
+    b:SetSize(WHEEL_ICON, WHEEL_ICON)
+    b:SetScript("OnClick", function()
+        pick(i)
+        playPicked()
+    end)
+    wheel.buttons[i] = b
+    return b
 end
 
 local function openWheel()
@@ -308,16 +331,7 @@ local function openWheel()
     wheel:SetPoint("CENTER", UIParent, "BOTTOMLEFT", wheel.x, wheel.y)
     wheel.source = source
     for i, entry in ipairs(source.entries) do
-        local b = wheel.buttons[i]
-        if not b then
-            b = roundButton(wheel)
-            b:SetSize(WHEEL_ICON, WHEEL_ICON)
-            b:SetScript("OnClick", function()
-                pick(i)
-                playPicked()
-            end)
-            wheel.buttons[i] = b
-        end
+        local b = wheel.buttons[i] or wheelButton(i)
         b.picture(entry.icon)
         local angle = 2 * math.pi * (i - 1) / #source.entries -- the first at the top, then clockwise
         b:ClearAllPoints()
@@ -332,33 +346,31 @@ end
 
 ---------------------------------------------------------------- Who goes where
 
--- The source in the strip, if there is one: what the keys act on.
-function FRP.gesturesInSight() return strip and strip:IsShown() and strip.source or nil end
-
-function FRP.wheelReady() return GetBindingKey("FOREVERRP_WHEEL") ~= nil end
+-- The source the keys and the wheel act on: the one in sight.
+function FRP.currentGestures()
+    if FRP.hasAnswered() or InCombatLockdown() then return nil end
+    return strip and strip:IsShown() and strip.source or sources.reply or sources.npc or sources.target
+end
 
 -- chosen: the player has just taken another target.
 function FRP.showGestures(chosen)
-    if InCombatLockdown() or not (sources.reply or sources.npc or sources.target) then
-        if wheel then wheel:Hide() end
-    end
+    if wheel and (InCombatLockdown() or not (sources.reply or sources.npc or sources.target)) then wheel:Hide() end
     if FRP.hasAnswered() then
         showStrip(nil)
         return showTargetButton(nil)
     end
     local place = FRP.setting("place")
-    local at = (place == "bar" or place == "chat") and place or FRP.setting("repliesAt")
     local others, onTarget = sources.npc or sources.target, nil
-    if place == "wheel" and FRP.wheelReady() then
+    if place == "wheel" and GetBindingKey("FOREVERRP_WHEEL") then
         others = nil
-    elseif place == "target" and targetFrame() then
+    elseif place == "target" and targetNameBar() then
         if others and others.atTarget then
             others, onTarget = nil, others
         else -- an NPC who talks: the target keeps its button
             onTarget = sources.target
         end
     end
-    showStrip(sources.reply or others, at, chosen)
+    showStrip(sources.reply or others, chosen)
     showTargetButton(onTarget)
 end
 FRP.on("PLAYER_LOGIN", function() FRP.on("UPDATE_BINDINGS", function() FRP.updateGestures() end) end) -- not before the settings are read

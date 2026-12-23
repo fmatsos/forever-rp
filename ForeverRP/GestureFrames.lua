@@ -75,12 +75,6 @@ function FRP.updateGestures(chosen)
     FRP.showGestures(chosen)
 end
 
--- The source the keys and the wheel act on: the one in sight.
-function FRP.currentGestures()
-    if answered or InCombatLockdown() then return nil end
-    return FRP.gesturesInSight() or sources.reply or sources.npc or sources.target
-end
-
 function FRP.playGesture(source, entry)
     entry.click()
     if not source.reply then return end
