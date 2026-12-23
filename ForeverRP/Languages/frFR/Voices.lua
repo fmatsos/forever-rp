@@ -275,8 +275,8 @@ speech = {
         { "Quelque chose qui pique, et beaucoup.", "aubergiste", "noble" }, { "Une belle tête à porter bonheur, ça.", nil, "noble pnj" }, { "Les tambours disent du bien de cet endroit.", nil, "sombre" },
     },
     present = {
-        { "{moi}. Les Sombrelances, c'est ma famille." }, { "Moi, c'est {moi}. Les loas me connaissent bien." }, { "Moi, c'est {moi}, mec.", "homme", "noble" },
-        { "{moi}, des Sombrelances. Le vaudou, c'est de famille." }, { "{moi}. Ma grand-mère l'a lu dans les os." }, { "{moi}. Les esprits m'appellent autrement.", nil, "jovial" },
+        { "{moi}. Les Darkspear, c'est ma famille." }, { "Moi, c'est {moi}. Les loas me connaissent bien." }, { "Moi, c'est {moi}, mec.", "homme", "noble" },
+        { "{moi}, des Darkspear. Le vaudou, c'est de famille." }, { "{moi}. Ma grand-mère l'a lu dans les os." }, { "{moi}. Les esprits m'appellent autrement.", nil, "jovial" },
         { "Taz'dingo ! C'est {moi} !", nil, "noble mysterious" },
     },
     friend = {
@@ -286,18 +286,18 @@ speech = {
     },
     toast = {
         { "Aux loas !" }, { "Une goutte pour les esprits, le reste pour nous." }, { "Ça, c'est du bon vaudou." }, { "Bois un coup, mec !", "homme rustre" },
-        { "Aux Sombrelances !" }, { "Un peu de feu dans le gosier, ça chasse les mauvais esprits." }, { "Aux ancêtres, qui ont soif aussi." },
+        { "Aux Darkspear !" }, { "Un peu de feu dans le gosier, ça chasse les mauvais esprits." }, { "Aux ancêtres, qui ont soif aussi." },
         { "Ça sent le bon mélange, ça." }, { "Celui-là, même un mort le finirait !", nil, "noble mysterious" },
     },
     battle = {
         { "Taz'dingo !", nil, "mysterious" }, { "On va leur montrer du vaudou, du vrai." }, { "Les loas ont faim." }, { "Doucement, doucement… Et là, on frappe." },
-        { "Les esprits sont de sortie." }, { "J'ai vu leurs os. Ils sont déjà cassés." }, { "Pour les Sombrelances !", nil, "mysterious" },
+        { "Les esprits sont de sortie." }, { "J'ai vu leurs os. Ils sont déjà cassés." }, { "Pour les Darkspear !", nil, "mysterious" },
         { "Le vaudou d'abord, les coups après." }, { "Le mauvais œil est sur eux." },
     },
     victory = {
         { "Taz'dingo ! Bien combattu !", nil, "mysterious" }, { "Le vaudou est avec nous." }, { "Les loas sont contents." }, { "Bien combattu, mec.", "homme", "noble" },
         { "Les esprits ont bien mangé." }, { "Joli travail, mec.", "homme", "noble" }, { "Le mauvais œil a fait son travail." },
-        { "Les Sombrelances savent encore se battre." }, { "C'était écrit dans les os." }, { "Tranquille. Tout ça, c'était tranquille.", nil, "noble" },
+        { "Les Darkspear savent encore se battre." }, { "C'était écrit dans les os." }, { "Tranquille. Tout ça, c'était tranquille.", nil, "noble" },
     },
     thanks = {
         { "Merci, mec.", "homme", "noble" }, { "Que les loas rendent ça au centuple. Merci." }, { "Les esprits ont tout vu. Merci." }, { "Merci. Ça, c'est du bon vaudou." },
@@ -336,7 +336,7 @@ speech = {
     },
     toast = {
         { "À la Terre-mère, qui nous nourrit." }, { "Aux plaines, et à ceux qui les parcourent." }, { "Buvons lentement. C'est meilleur." }, { "Aux ancêtres, et à leur patience." },
-        { "À la pluie, et à ceux qui l'attendent." }, { "À l'herbe haute et au ciel ouvert." }, { "Aux Pitons-du-Tonnerre." },
+        { "À la pluie, et à ceux qui l'attendent." }, { "À l'herbe haute et au ciel ouvert." }, { "À Thunder Bluff." },
         { "Une gorgée pour la terre, une gorgée pour nous." },
     },
     battle = {

@@ -21,15 +21,15 @@ tell("city54_exalted", "Les gnomes de Gnomeregan {le|la} comptent parmi les leur
 tell("city76_honored", "Les orcs d'Orgrimmar {le|la} saluent volontiers.")
 tell("city76_revered", "Les orcs d'Orgrimmar lui accordent leur confiance.")
 tell("city76_exalted", "Les orcs d'Orgrimmar {le|la} comptent parmi les leurs.", "{l'Ami|l'Amie} d'Orgrimmar")
-tell("city81_honored", "Les taurens des Pitons-du-Tonnerre {le|la} saluent volontiers.")
-tell("city81_revered", "Les taurens des Pitons-du-Tonnerre lui accordent leur confiance.")
-tell("city81_exalted", "Les taurens des Pitons-du-Tonnerre {le|la} comptent parmi les leurs.", "{l'Ami|l'Amie} des Pitons-du-Tonnerre")
+tell("city81_honored", "Les taurens de Thunder Bluff {le|la} saluent volontiers.")
+tell("city81_revered", "Les taurens de Thunder Bluff lui accordent leur confiance.")
+tell("city81_exalted", "Les taurens de Thunder Bluff {le|la} comptent parmi les leurs.", "{l'Ami|l'Amie} de Thunder Bluff")
 tell("city68_honored", "Les Réprouvés de Fossoyeuse {le|la} saluent volontiers.")
 tell("city68_revered", "Les Réprouvés de Fossoyeuse lui accordent leur confiance.")
 tell("city68_exalted", "Les Réprouvés de Fossoyeuse {le|la} comptent parmi les leurs.", "{l'Ami|l'Amie} de Fossoyeuse")
-tell("city530_honored", "Les trolls Sombrelance {le|la} saluent volontiers.")
-tell("city530_revered", "Les trolls Sombrelance lui accordent leur confiance.")
-tell("city530_exalted", "Les trolls Sombrelance {le|la} comptent parmi les leurs.", "{l'Ami|l'Amie} des Sombrelance")
+tell("city530_honored", "Les trolls Darkspear {le|la} saluent volontiers.")
+tell("city530_revered", "Les trolls Darkspear lui accordent leur confiance.")
+tell("city530_exalted", "Les trolls Darkspear {le|la} comptent parmi les leurs.", "{l'Ami|l'Amie} des Darkspear")
 
 -- Other factions
 tell("argent_honored", "L'Aube d'argent sait pouvoir compter sur {lui|elle}.")
@@ -48,7 +48,7 @@ tell("ravenholdt_exalted", "On dit que Ravenholdt n'a plus de secrets pour {lui|
 tell("thorium_honored", "La Confrérie du thorium apprécie son ouvrage.")
 tell("thorium_exalted", "La Confrérie du thorium {l'a reçu|l'a reçue} parmi ses membres.", "{le Frère|la Sœur} du thorium")
 tell("hydraxian_revered", "On dit que les Hydraxiens lui confient leurs secrets.")
-tell("zandalar_honored", "Les Zandalari reconnaissent sa valeur.")
+tell("zandalar_honored", "Les Zandalar reconnaissent sa valeur.")
 tell("darkmoon_exalted", "{Il|Elle} a ses habitudes à la foire de Sombrelune.")
 tell("nozdormu_honored", "On dit que le vol de bronze garde un œil sur {lui|elle}.")
 
@@ -57,8 +57,8 @@ tell("alterac_730", "{Il|Elle} a fait ses preuves dans les combats de la vallée
 tell("alterac_729", "{Il|Elle} a fait ses preuves dans les combats de la vallée d'Alterac.")
 tell("warsong_890", "{Il|Elle} a fait ses preuves dans les combats du goulet des Chanteguerres.")
 tell("warsong_889", "{Il|Elle} a fait ses preuves dans les combats du goulet des Chanteguerres.")
-tell("arathi_509", "{Il|Elle} a fait ses preuves dans les combats du bassin d'Arathi.")
-tell("arathi_510", "{Il|Elle} a fait ses preuves dans les combats du bassin d'Arathi.")
+tell("arathi_509", "{Il|Elle} a fait ses preuves dans les combats du bassin Arathi.")
+tell("arathi_510", "{Il|Elle} a fait ses preuves dans les combats du bassin Arathi.")
 
 -- Crafts
 tell("smith_1", { "On l'entend souvent frapper l'enclume.", "Ses mains connaissent le poids du marteau et la chaleur de la forge." })
