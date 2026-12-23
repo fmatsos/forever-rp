@@ -128,6 +128,7 @@ end
 -- target = { name = first name, sex, guid, full = "Name Surname" }; line chosen beforehand (shown on hover).
 function FRP.sendGesture(target, line, raw)
     if InCombatLockdown() then return end
+    if C_ChatInfo.InChatMessagingLockdown() then return FRP.print("%s", L.LOCKDOWN) end
     C_ChatInfo.SendChatMessage(line, "EMOTE")
     if type(raw) == "table" then -- generated: the pieces it is made of
         FRP.markPieces(raw)
@@ -135,6 +136,7 @@ function FRP.sendGesture(target, line, raw)
     end
     saidAt[target.name .. "\n" .. raw] = time()
     FRP.meet(target.guid, target.full)
+    FRP.greeted(target.guid)
     FRP.gestureGiven(target.guid, target.full)
 end
 
@@ -360,10 +362,16 @@ end
 
 ---------------------------------------------------------------- Encounters
 
+-- Seen for the first time in this session, and nothing said to them yet: one may still introduce oneself.
+local strangers = {}
+function FRP.isStranger(guid) return strangers[guid] or not FRP.encounter(guid) end
+function FRP.greeted(guid) if guid then strangers[guid] = nil end end
+
 function FRP.meet(guid, name)
     if not guid or not name or FRP.isSecret(guid) or FRP.isSecret(name) or guid == UnitGUID("player") then return end
     if not guid:find("^Player%-") then return end -- players only: NPCs greeted are not encounters
     local db, today = ForeverRPDB.encounters, date("%Y-%m-%d")
+    if not db[guid] then strangers[guid] = true end
     local e = db[guid] or { first = time(), days = 0 }
     if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end
     e.last, e.name, e.zone = time(), name, FRP.plain(GetZoneText())

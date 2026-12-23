@@ -189,7 +189,9 @@ while c.pick.text ~= "Mon geste 1  >" do c.pick.scripts.OnClick() end
 c.label:SetFocus()
 c.pick.scripts.OnClick()
 assert(ForeverRPCharDB.lines[first_][1] == "se présente." and c.box.text == "se présente.")
+c.label:SetFocus()
 c.add.scripts.OnClick()
+assert(ForeverRPCharDB.lines[first_][1] == "se présente.")
 c.box:SetText("éternue.")
 c.label:SetFocus()
 c.remove.scripts.OnClick()
@@ -269,4 +271,35 @@ linesPage.scripts.OnHide()
 local shown
 for _, b in ipairs(ForeverRPBar.buttons) do if b:IsShown() and b.entry.label == "Remercier" then shown = b.entry.preview end end
 assert(shown == "Remercie Brenna tout bas.", shown)
+assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
+
+-- A stranger stays one until something is said to them, whatever refreshes the bar meanwhile, or if they waved first.
+ForeverRPCharDB.lines = {}
+FRP.identity().tone = nil
+unitName, unitGUID = "Orik", "Player-1-0042"
+fire("PLAYER_TARGET_CHANGED")
+fire("PLAYER_REGEN_DISABLED")
+fire("PLAYER_REGEN_ENABLED")
+assert(labels():find("^Se présenter"), labels())
+unitName, unitGUID = "Mara", "Player-1-0043"
+FRP.meet(unitGUID, "Mara")
+fire("PLAYER_TARGET_CHANGED")
+assert(labels():find("^Se présenter"), labels())
+click(button(1))
+FRP.updateGestures()
+assert(labels():find("^Saluer"), labels())
+-- Chat locked by the client: said so, and it does not count as said.
+local locked, told = C_ChatInfo.InChatMessagingLockdown, #chatSent
+unitName, unitGUID = "Lena", "Player-1-0044"
+fire("PLAYER_TARGET_CHANGED")
+C_ChatInfo.InChatMessagingLockdown = function() return true end
+click(button(1))
+assert(#chatSent == told and FRP.isStranger("Player-1-0044"))
+C_ChatInfo.InChatMessagingLockdown = locked
+-- A name of its own for each new gesture.
+for _ = 1, 3 do c.add.scripts.OnClick() end
+FRP.removeCustomGesture(FRP.customGestures()[1].id)
+c.add.scripts.OnClick()
+local names = {}
+for _, custom in ipairs(FRP.customGestures()) do assert(not names[custom.label], custom.label) names[custom.label] = true end
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

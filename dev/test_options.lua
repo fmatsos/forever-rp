@@ -60,6 +60,10 @@ moved(500, 190, "clear of the cast bar")
 MainActionBar.rect, MultiBarBottomLeft.shown, StanceBar.shown = { 100, 10, 200, 40 }, false, false
 ChatFrame1.rect = { 1000, 100, 400, 200 }
 moved(100, 70, "far from the cast bar")
+MainActionBar.rect, MultiBar5.shown, MultiBar5.rect = { 700, 10, 200, 40 }, true, { 700, 130, 200, 30 }
+ChatFrame1.rect = { 1300, 100, 200, 200 }
+moved(700, 180, "a bar in the way of the place above the cast bar")
+MultiBar5.shown = false
 castBarMoved = true
 MainActionBar.rect, MainActionBar.scale = { 500, 10, 500, 40 }, 0.5
 registered["EditMode.Exit"]()
@@ -79,6 +83,9 @@ MultiBarBottomLeft.shown, MultiBarBottomLeft.rect = true, { 150, 72, 450, 40 }
 moved(middle(682.5), bar.width / 2 > 82.5 and 118 or 50, "on the second bar, if it reaches it")
 option("barSide").set("left")
 moved(489, 118, "beside the chat, not on it")
+ChatFrame1.rect = { 900, 120, 430, 170 } -- the chat on the right: beside it on the left
+option("barSide").set("right")
+moved({ 900 - bar.width / 2 }, 118, "on the left of the chat")
 option("barSide").set("center")
 MainActionBar.IsInDefaultPosition, MicroMenuContainer.shown, UIParent.width = nil, false, 1600
 MainActionBar.rect, MultiBarBottomLeft.rect, ChatFrame1.rect = { 500, 10, 500, 40 }, { 500, 55, 500, 40 }, { 30, 100, 400, 200 }
@@ -148,6 +155,35 @@ waiting[2]()
 assert(not FRP.hasAnswered())
 C_Timer.After = later
 runTimers()
+-- The mouse on the replies to one, another waves, then another target or none: the second one's never come under the mouse.
+local function brenna() fire("CHAT_MSG_TEXT_EMOTE", "Brenna Clairval vous fait signe.", "Brenna Clairval", "", "", "", "", 0, 0, "", 0, 43, "Player-1-0007") end
+wave()
+bar.mouse = true
+local first = bar.source
+brenna()
+fire("PLAYER_TARGET_CHANGED")
+assert(bar.source == first and first.reply and FRP.gestureSources.reply ~= first)
+bar.buttons[1].scripts.OnClick(bar.buttons[1])
+assert(emotesDone[#emotesDone].target == "Aldric Ventegris" and FRP.gestureSources.reply.title:find("Brenna"), "hers still waits")
+bar.mouse = false
+runTimers()
+fire("PLAYER_TARGET_CHANGED")
+bar.mouse = true
+brenna()
+local there = UnitExists
+function UnitExists() return false end
+fire("PLAYER_TARGET_CHANGED")
+assert(not bar.source.reply)
+UnitExists, bar.mouse = there, false
+runTimers()
+-- A fight starts with the mouse on the bar.
+fire("PLAYER_TARGET_CHANGED")
+bar.mouse = true
+fire("PLAYER_REGEN_DISABLED")
+assert(not bar:IsShown())
+bar.mouse = false
+fire("PLAYER_REGEN_ENABLED")
+assert(bar:IsShown())
 -- Another target under a resting mouse: the player's doing, shown at once, tooltip included, even before a reply that waits.
 bar.mouse, bar.buttons[1].mouse, unitName = true, true, "Brenna"
 wave()
@@ -170,10 +206,12 @@ bar.scripts.OnUpdate(bar)
 assert(not bar:IsShown())
 UnitExists, unitName = exists, "Aldric"
 -- A client that keeps the unit secret: nobody rather than the last one.
+fire("PLAYER_TARGET_CHANGED")
+assert(bar:IsShown() and FRP.gestureSources.target)
 local isFriend = UnitIsFriend
 function UnitIsFriend() error("secret") end
 fire("PLAYER_TARGET_CHANGED")
-assert(FRP.gestureSources.target == nil and #FRP.errors == 1)
+assert(FRP.gestureSources.target == nil and not bar:IsShown() and FRP.currentGestures() == nil and #FRP.errors == 1)
 UnitIsFriend, FRP.errors = isFriend, {}
 fire("PLAYER_TARGET_CHANGED")
 
@@ -188,6 +226,13 @@ MultiBarLeft = CreateFrame("Frame")
 MultiBarLeft.rect = { 30, 10, 300, 40 }
 moved(30, 330, "no room there: the game's bars")
 MultiBarLeft.shown = false
+ChatFrame1.rect = { 30, 690, 400, 200 }
+option("chatSide").set("top")
+moved(30, 654 - bar.height, "no room above: below")
+ChatFrame1.rect = { 1190, 100, 400, 200 }
+option("chatSide").set("right")
+moved({ 1190 - bar.width / 2 }, 100, "no room on the right: on the left")
+ChatFrame1.rect = { 30, 100, 400, 200 }
 option("chatSide").set("right")
 moved(454, 100, "beside it")
 assert(bar.buttons[2].point[2] == bar.buttons[1].point[2] and bar.buttons[2].point[3] < bar.buttons[1].point[3])
@@ -260,6 +305,21 @@ assert(wheel.name.text == "Aldric" and wheel.point[4] == 800)
 ForeverRP_Wheel(false)
 assert(#chatSent == 1)
 option("wheelAt").set("mouse")
+-- Near a corner, the wheel stays whole; many gestures make it wider.
+cursor = { 5, 5 }
+ForeverRP_Wheel(true)
+assert(wheel.point[4] == wheel.width / 2 and wheel.point[5] == wheel.height / 2 + 70)
+wheel.scripts.OnUpdate(wheel)
+assert(wheel.name.text == "Aldric", "pointing starts from the mouse")
+ForeverRP_Wheel(false)
+local few, many = wheel.width, {}
+for i = 1, 20 do many[i] = { label = "g" .. i, icon = 1, click = function() end } end
+local usual = FRP.gestureSources.target
+FRP.gestureSources.target = { title = "Aldric", entries = many, atTarget = true }
+ForeverRP_Wheel(true)
+assert(wheel.width > few and wheel.width - 38 > 20 * 38 / math.pi)
+ForeverRP_Wheel(false)
+FRP.gestureSources.target, cursor = usual, { 800, 450 }
 -- An NPC who talks without being the target is not in the wheel alone.
 fire("GOSSIP_SHOW")
 assert(bar:IsShown() and bar.source == FRP.gestureSources.npc)
@@ -274,6 +334,13 @@ option("wheelOpen").set("press")
 assert(pointAt(-80, -40) == FRP.gestureSources.target.entries[3].label)
 ForeverRP_Wheel(false)
 assert(wheel:IsShown() and #chatSent == 1, "stays open until a click")
+ForeverRP_Wheel(true)
+option("wheelAt").set("center")
+cursor = { 800, 550 }
+ForeverRP_Wheel(true)
+wheel.scripts.OnUpdate(wheel)
+assert(wheel.name.text == FRP.gestureSources.target.entries[1].label, "the mouse is on the first one, at the top")
+option("wheelAt").set("mouse")
 wheel.buttons[2].scripts.OnClick()
 assert(#chatSent == 2 and not wheel:IsShown())
 -- Someone waves: the notice is in the strip, the wheel answers.

@@ -37,7 +37,7 @@ local function suited(unit, target)
         add("npc")
     else
         local e = FRP.encounter(target.guid)
-        local hello = not e and "present" or e.days >= FRP.COMPANION_DAYS and "friend"
+        local hello = e and e.days >= FRP.COMPANION_DAYS and "friend" or FRP.isStranger(target.guid) and "present"
         add(hello and offered(hello) and hello or "greet")
         if IsResting() then add("toast") end
         if UnitInParty(unit) or UnitInRaid(unit) then
@@ -66,12 +66,17 @@ end
 local talking = false
 local answered -- the reply given just now: a double click must not reach what comes next
 
+-- What the client refuses to tell (a secret, in some places) leaves nothing offered, never the last person's gestures.
+local function look(unit)
+    local ok, result = pcall(gesturesFor, unit)
+    if ok then return result end
+    FRP.logError("gestures", result)
+end
+
 -- Looks again at the target and at the NPC who talks: they changed, or a setting did.
 function FRP.updateGestures(chosen)
     if InCombatLockdown() then return end -- cleared when the fight starts; nothing touched during it
-    sources.target, sources.npc = nil, nil -- never someone else's, whatever happens below
-    sources.target = gesturesFor("target")
-    sources.npc = talking and gesturesFor("npc") or nil
+    sources.target, sources.npc = look("target"), talking and look("npc") or nil
     if not FRP.inCharacter() or not FRP.setting("bubble") then sources.reply = nil end
     FRP.showGestures(chosen)
 end
@@ -150,7 +155,7 @@ end)
 ---------------------------------------------------------------- Events
 
 FRP.on("PLAYER_TARGET_CHANGED", function()
-    FRP.updateGestures(true) -- before recording the encounter, so that a first meeting is offered "Introduce"
+    FRP.updateGestures(true)
     if UnitExists("target") and UnitIsPlayer("target") then FRP.meetUnit("target") end
 end)
 for _, event in ipairs({ "GOSSIP_SHOW", "QUEST_DETAIL", "QUEST_GREETING" }) do
@@ -167,6 +172,6 @@ for _, event in ipairs({ "GOSSIP_CLOSED", "QUEST_FINISHED" }) do
 end
 FRP.on("PLAYER_REGEN_DISABLED", function()
     sources.reply, sources.npc, sources.target = nil, nil, nil
-    FRP.showGestures()
+    FRP.showGestures(true)
 end)
 FRP.on("PLAYER_REGEN_ENABLED", function() FRP.updateGestures() end)

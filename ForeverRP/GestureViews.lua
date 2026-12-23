@@ -95,7 +95,7 @@ end
 
 -- The top of what is piled up between two edges, from a height up, until there is the room asked for: one storey at a time,
 -- whatever the order of the bars.
-local function pile(top, left, right, room)
+local function pile(top, left, right, room, clear)
     local before
     repeat
         before = top
@@ -105,9 +105,11 @@ local function pile(top, left, right, room)
             if inTheWay(e, left, top, right, top + room) then top = e.top end
         end
     until top == before
+    if clear then return top end -- of the cast bar
     local cast, middle = PlayerCastingBarFrame, UIParent:GetWidth() / 2
     local there = cast and cast.IsInDefaultPosition and cast:IsInDefaultPosition()
-    return there and left < middle + CAST_BAR_HALF and right > middle - CAST_BAR_HALF and top + CAST_BAR or top
+    if not there or left >= middle + CAST_BAR_HALF or right <= middle - CAST_BAR_HALF then return top end
+    return pile(top + CAST_BAR, left, right, room, true)
 end
 
 local function overBars()
@@ -131,11 +133,13 @@ end
 local function byChat()
     local chat, side = chatEdges(), FRP.setting("chatSide")
     if not chat then return overBars() end
-    local left, bottom, height = chat.left, chat.top, strip:GetHeight()
+    local left, bottom, width, height = chat.left, chat.top, strip:GetWidth(), strip:GetHeight()
     local below = chat.bottom - height
     if side == "right" then
-        left, bottom = chat.right, chat.bottom + CHAT_LINE
-    elseif side == "bottom" and below >= 0 and pile(below, left, left + strip:GetWidth(), height) == below then -- free of the game's bars
+        bottom = chat.bottom + CHAT_LINE
+        left = chat.right + width <= UIParent:GetWidth() and chat.right or chat.left - width -- the other side when there is no room
+    elseif bottom + height > UIParent:GetHeight() -- no room above
+        or side == "bottom" and below >= 0 and pile(below, left, left + width, height) == below then -- free of the game's bars
         bottom = below
     end
     strip:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", left, bottom)
@@ -289,7 +293,7 @@ end
 
 ---------------------------------------------------------------- Wheel
 
-local DEAD_ZONE, WHEEL_ICON = 28, 38
+local DEAD_ZONE, WHEEL_ICON, LINE_ROOM = 28, 38, 70
 local wheel
 
 local function pick(i)
@@ -361,7 +365,11 @@ local function openWheel()
     local scale, x, y = UIParent:GetEffectiveScale(), GetCursorPosition()
     x, y = x / scale, y / scale
     local centerX, centerY = x, y
-    if FRP.setting("wheelAt") == "center" then centerX, centerY = UIParent:GetWidth() / 2, UIParent:GetHeight() / 2 end
+    local width, height, half = UIParent:GetWidth(), UIParent:GetHeight(), radius + WHEEL_ICON / 2
+    if FRP.setting("wheelAt") == "center" then centerX, centerY = width / 2, height / 2 end
+    -- Whole on the screen, with the line it tells below.
+    centerX = math.max(half, math.min(centerX, width - half))
+    centerY = math.max(half + LINE_ROOM, math.min(centerY, height - half))
     if FRP.setting("wheelOpen") == "press" then x, y = centerX, centerY end
     wheel.fromX, wheel.fromY = x, y
     wheel:SetSize(2 * radius + WHEEL_ICON, 2 * radius + WHEEL_ICON)
@@ -390,7 +398,7 @@ function FRP.currentGestures()
     return strip and strip:IsShown() and strip.source or sources.reply or sources.npc or sources.target
 end
 
--- chosen: the player has just taken another target.
+-- chosen: the player has just taken another target, or a fight starts. A reply never comes under the mouse that way.
 function FRP.showGestures(chosen)
     if wheel and (chosen or InCombatLockdown() or not (sources.reply or sources.npc or sources.target)) then wheel:Hide() end
     if FRP.hasAnswered() then
@@ -411,7 +419,7 @@ function FRP.showGestures(chosen)
     local source = sources.reply or others
     -- The new target is what the mouse is on: a reply that was waiting for it to leave still waits.
     if chosen and others and underMouse() and not strip.source.reply then source = others end
-    showStrip(source, chosen)
+    showStrip(source, chosen and source == others)
     showTargetButton(onTarget)
 end
 FRP.on("PLAYER_LOGIN", function() FRP.on("UPDATE_BINDINGS", function() FRP.updateGestures() end) end) -- not before the settings are read

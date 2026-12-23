@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: Forever RP
-## Notes: The living legend of your character: what you say, what your deeds tell, what others say. /frp
-## Notes-frFR: La légende vivante de votre personnage : ce que vous dites, ce que vos actes racontent, ce qu'on dit de vous. /frp
+## Notes: The living legend of your character: what you say and what your deeds tell. /frp
+## Notes-frFR: La légende vivante de votre personnage : ce que vous dites et ce que vos actes racontent. /frp
 ## Notes-deDE: Die lebendige Legende Eures Charakters: was Ihr sagt und was Eure Taten erzählen. /frp
 ## Notes-esES: La leyenda viva de tu personaje: lo que dices y lo que cuentan tus hazañas. /frp
 ## Notes-esMX: La leyenda viva de tu personaje: lo que dices y lo que cuentan tus hazañas. /frp

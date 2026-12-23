@@ -97,7 +97,6 @@ local function exchanged(guid, name)
     told[guid] = true
     local e = FRP.encounter(guid)
     if not e then return end
-    e.spoke = true
     name = name:match("^(%S+)") or name
     if e.days >= FRP.COMPANION_DAYS then
         if not e.companion then draft("companion", { noms = name }) end
@@ -129,7 +128,7 @@ function FRP.onDeed(fact)
     local kind = TEXTS[fact.kind]
     if not kind or kind == "deed" and not fact.matter then return end
     if kind ~= "deed" and todays(kind) then return end -- once a day is enough
-    draft(kind, { affaire = fact.matter }, nil, { fact = fact.id })
+    draft(kind, { affaire = fact.matter })
 end
 
 ---------------------------------------------------------------- The first page

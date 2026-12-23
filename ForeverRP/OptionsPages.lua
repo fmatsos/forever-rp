@@ -199,7 +199,10 @@ local lines = page(L.OPT_LINES, function(p, f)
     pick:SetScript("OnClick", function() leave() gesture = nextIn(FRP.allGestures(), gesture) load() end)
     add:SetScript("OnClick", function()
         leave()
-        local id = FRP.addCustomGesture(L.NEW_GESTURE_NAME:format(#FRP.customGestures() + 1))
+        local n, taken = 1, {}
+        for _, custom in ipairs(FRP.customGestures()) do taken[custom.label] = true end
+        while taken[L.NEW_GESTURE_NAME:format(n)] do n = n + 1 end
+        local id = FRP.addCustomGesture(L.NEW_GESTURE_NAME:format(n))
         if id then gesture = id load() end
     end)
     remove:SetScript("OnClick", function()

@@ -12,7 +12,7 @@ World of Warcraft: Forever: English, French, German, Spanish, Portuguese, Russia
   would: "He is often heard at the anvil", never "Blacksmithing 60". A newcomer has a modest legend; an epithet and a
   character come with time. *Why?* shows where each line comes from; the options can hide it.
 - **Gestures.** Target a friendly player or NPC: a small bar above your action bars offers what suits the moment
-  (introduce yourself, greet, raise a glass at the inn, thank, take leave). Hover to read the line, click to say it with
+  (introduce yourself, greet, raise a glass at an inn or in town, thank, take leave). Hover to read the line, click to say it with
   `/e`. Four tones: noble, rough, mysterious, jovial, or your own lines.
 - **Replies.** When someone aims an emote at you, the same bar offers fitting answers, one click each. The replies can be
   changed for a whole kind of emote or for a single one.
