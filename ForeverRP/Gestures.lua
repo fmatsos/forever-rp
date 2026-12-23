@@ -276,7 +276,7 @@ function FRP.sendEmote(token, target)
     if InCombatLockdown() then return end
     C_ChatInfo.PerformEmote(token, target.full)
     FRP.meet(target.guid, target.full)
-    FRP.gestureGiven(target.guid, target.full)
+    FRP.gestureGiven(target.guid, target.full, token)
 end
 
 ---------------------------------------------------------------- Replies chosen by the player

@@ -7,7 +7,19 @@ local _, FRP = ...
 -- entry.draft = { kind, names (of the people met), count }
 
 local function texts() return FRP.DRAFTS and FRP.DRAFTS[FRP.lang] end
-local function any(list) return list[math.random(#list)] end
+-- One text of a list, not one already used this session as long as another is left.
+local used = {}
+local function any(list)
+    local fresh = {}
+    for _, text in ipairs(list) do if not used[text] then fresh[#fresh + 1] = text end end
+    if #fresh == 0 then
+        for _, text in ipairs(list) do used[text] = nil end
+        fresh = list
+    end
+    local text = fresh[math.random(#fresh)]
+    used[text] = true
+    return text
+end
 
 local function write(source, vars)
     vars.moi = FRP.filled(FRP.identity().name) or UnitName("player")
@@ -66,13 +78,18 @@ local function regions()
     end
     return char.regions
 end
+-- Where the character already stands is no news.
+FRP.on("PLAYER_ENTERING_WORLD", function()
+    local map = FRP.currentMap()
+    if map then regions()[map] = true end
+end)
 local function arrived()
     local map = FRP.currentMap()
     local info = map and C_Map.GetMapInfo(map)
     if not info or info.mapType ~= Enum.UIMapType.Zone or UnitOnTaxi("player") or regions()[map] then return end
     regions()[map] = true
-    local side = FRP.CAPITALS[map]
-    draft(not side and "travel" or side == UnitFactionGroup("player") and "capital" or "enemy", { lieu = info.name })
+    local side, mine = FRP.CAPITALS[map], UnitFactionGroup("player")
+    draft(not side and "travel" or side ~= mine and FRP.ENEMY.fr[mine] and "enemy" or "capital", { lieu = info.name })
 end
 FRP.on("ZONE_CHANGED_NEW_AREA", arrived)
 
@@ -98,18 +115,21 @@ local function exchanged(guid, name)
     names[#names + 1] = name
     before.text = write(any(texts().met_many[FRP.tone()]), { noms = listed(names) })
 end
-function FRP.gestureGiven(guid, name)
-    if guid and guid:find("^Player%-") then gave[guid] = true exchanged(guid, name) end
+-- token: the game emote, nil for an /e line. A glare or an insult is no acquaintance.
+local UNKIND = { hostility = true, rudeness = true, mockery = true }
+local function kind(token) return not UNKIND[FRP.EMOTE_KIND[token] or ""] end
+function FRP.gestureGiven(guid, name, token)
+    if guid and guid:find("^Player%-") and kind(token) then gave[guid] = true exchanged(guid, name) end
 end
-function FRP.gestureReceived(guid, name)
-    got[guid] = true
-    exchanged(guid, name)
+function FRP.gestureReceived(guid, name, token)
+    if kind(token) then got[guid] = true exchanged(guid, name) end
 end
 
 ---------------------------------------------------------------- Deeds of the legend, as they happen (Engine.lua)
 
 local KINDS = { deed = "deed", calling = "deed", craft = "craft", faction = "faction", war = "war" } -- the others are told otherwise, or not at all
 function FRP.onDeed(fact)
+    if fact.cond.max or fact.cond.dishonorable then return end -- hatred earned, innocents killed: not what these texts tell
     if fact.notoriety < 1 or not KINDS[fact.kind] or KINDS[fact.kind] == "deed" and not fact.matter then return end
     local kind = KINDS[fact.kind]
     if kind ~= "deed" and todays(kind) then return end -- once a day is enough
@@ -118,12 +138,15 @@ end
 
 ---------------------------------------------------------------- The first page
 
--- Written once, over a blank journal, when the legend is known: who one is, what one has done.
+-- Written once, when the legend is known and as long as the player has written nothing: who one is, what one has done.
+-- It opens the first page, before what the addon may already have noted.
 function FRP.prologue()
     local char, legend = ForeverRPCharDB, FRP.legend
     if char.prologue or not legend or not FRP.lastSnapshot.complete or FRP.lastSnapshot.answered.stat == false or not wanted() then return end
     char.prologue = true
-    if #FRP.journal() > 0 then return end
+    for _, day in ipairs(FRP.journal()) do
+        for _, entry in ipairs(day.entries) do if not entry.draft then return end end
+    end
     local T, tone = texts(), FRP.tone()
     local parts = { any(T.opening[tone]) }
     local _, race = UnitRace("player")
@@ -140,5 +163,5 @@ function FRP.prologue()
     end
     if #matters > 0 then parts[#parts + 1] = any(T.done[tone]) end
     parts[#parts + 1] = any(T.closing[tone])
-    FRP.addDraft(write(table.concat(parts, " "), { affaires = #matters > 0 and listed(matters) or "" }), FRP.journalMoment(), { kind = "prologue" })
+    FRP.addDraft(write(table.concat(parts, " "), { affaires = #matters > 0 and listed(matters) or "" }), FRP.journalMoment(), { kind = "prologue" }, true)
 end

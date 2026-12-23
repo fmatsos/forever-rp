@@ -73,6 +73,16 @@ wave("Pim", "Player-1-0020")
 bow("Pim", "Player-1-0020")
 assert(count() == 8 and last().draft.kind == "companion" and ForeverRPDB.encounters["Player-1-0020"].companion)
 
+-- An insult makes no acquaintance.
+fire("CHAT_MSG_TEXT_EMOTE", "Zed vous crache dessus.", "Zed", "", "", "", "", 0, 0, "", 0, 42, "Player-1-0030")
+FRP.gestureReceived("Player-1-0030", "Zed", "SPIT")
+bow("Zed", "Player-1-0030")
+assert(count() == 8)
+-- Nor does hatred: only what these texts tell.
+FRP.onDeed({ id = "x", kind = "faction", notoriety = 2, cond = { faction = 21, max = 1 } })
+FRP.onDeed({ id = "y", kind = "war", notoriety = 2, cond = { dishonorable = 1 } })
+assert(count() == 8)
+
 -- A deed, as it happens.
 completedQuests = { 314, 287, 783, 256 }
 FRP.refresh()
@@ -126,6 +136,7 @@ end
 local seen = {}
 for _, group in ipairs({ FRP.DRAFTS.fr, FRP.ALLUSIONS.fr }) do
     for kind, lists in pairs(group) do
+        assert(kind ~= "deed" and kind ~= "travel" or #lists.rustre >= 8, kind)
         for key, list in pairs(lists) do
             for _, source in ipairs(list) do check(source) assert(not seen[source], source) seen[source] = true end
         end
@@ -142,7 +153,7 @@ local function share(gesture)
         local line, pieces = FRP.chooseLine(gesture, { name = "Aldric", sex = 2, race = "Human", guid = "x" })
         FRP.markPieces(pieces)
         if line:find("«") then spoken = spoken + 1 end
-        if FRP.lower(line):find("vagash", 1, true) or line:find("Chok'sul") or FRP.lower(line):find("repaire des crins", 1, true) then n = n + 1 end
+        if FRP.lower(line):find("vagash", 1, true) or line:find("Chok'sul") or FRP.lower(line):find("repaire des crins", 1, true) or line:find("ats du tram") then n = n + 1 end
     end
     return n / spoken
 end

@@ -153,7 +153,7 @@ end
 -- Someone addressed you: recorded, and the bubble offers replies when the moment allows.
 local function addressed(full, guid, title, token)
     FRP.meet(guid, full)
-    FRP.gestureReceived(guid, full)
+    FRP.gestureReceived(guid, full, token)
     if not FRP.inCharacter() or not FRP.setting("bubble") or InCombatLockdown() then return end
     showBubble(sender(full, guid), title, FRP.EMOTE_KIND[token] or "other", token)
 end

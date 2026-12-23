@@ -24,8 +24,13 @@ function FRP.journalMoment()
     return { at = time(), hour = (GetGameTime()), place = place }
 end
 
-local function add(text, moment)
+local function add(text, moment, first)
     local journal = FRP.journal()
+    if first and journal[1] then
+        moment.text = text
+        table.insert(journal[1].entries, 1, moment)
+        return journal[1], moment
+    end
     local day = journal[#journal]
     if not day or not FRP.isToday(day) then
         day = { date = today(), entries = {} }
@@ -44,10 +49,10 @@ function FRP.addEntry(text, moment)
     return add(text, moment)
 end
 
--- A draft of the addon's (Drafts.lua): it does not make the journal ask to be saved.
-function FRP.addDraft(text, moment, about)
+-- A draft of the addon's (Drafts.lua): it does not make the journal ask to be saved. first: at the head of the first page.
+function FRP.addDraft(text, moment, about, first)
     moment.draft = about
-    add(text, moment)
+    add(text, moment, first)
     if FRP.onJournal then FRP.onJournal() end
 end
 
