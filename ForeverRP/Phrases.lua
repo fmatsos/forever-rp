@@ -3,7 +3,7 @@ local _, FRP = ...
 -- Gesture library (docs/conception.md 3.4): the gestures, the tones, and what is offered in reply to a received emote.
 -- The lines are put together by Generator.lua and said with /e: the game puts the character's name first, so a line
 -- starts with a verb, in the present, third person (rendering rule 8). It never repeats an emote's own text.
--- icon: the emote token whose icon (EmoteIcons.lua) shows the gesture above the target's name.
+-- icon: the emote token whose icon (EmoteIcons.lua) shows the gesture.
 
 FRP.TONES = { "noble", "rustre", "mysterious", "jovial" }
 FRP.TONE_LABELS = {
@@ -43,7 +43,7 @@ FRP.EMOTE_LABELS = {
 }
 
 -- Received emotes, by kind: replies (game emotes) and the library gesture that suits (a line of the player's tone).
--- The player can add their own gestures to any kind (sheet, Gestures).
+-- The player can add gestures to any kind (options, Lines and Replies).
 FRP.RESPONSE_ORDER = { "greeting", "respect", "farewell", "kindness", "joke", "mockery", "praise", "thanks", "affection",
     "distress", "comfort", "dance", "hostility", "rudeness", "fear", "looks", "talk", "disagree", "requests", "silly", "drinks", "other" }
 FRP.RESPONSE_KINDS = {

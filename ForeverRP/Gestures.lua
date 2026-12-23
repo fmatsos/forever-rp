@@ -20,7 +20,7 @@ function FRP.identity()
     return char.identity
 end
 
--- Out of character: no reply bubble, no panel (docs/conception.md 9).
+-- Out of character: no gesture and no reply is offered (docs/conception.md 9).
 function FRP.inCharacter() return FRP.identity().status ~= "hrp" end
 
 -- The tone chosen by the player, or the one that suits the character (rendering rule 9).
@@ -362,7 +362,7 @@ end
 
 function FRP.meet(guid, name)
     if not guid or not name or FRP.isSecret(guid) or FRP.isSecret(name) or guid == UnitGUID("player") then return end
-    if not guid:find("^Player%-") then return end -- players only: NPCs greeted from the panel are not encounters
+    if not guid:find("^Player%-") then return end -- players only: NPCs greeted are not encounters
     local db, today = ForeverRPDB.encounters, date("%Y-%m-%d")
     local e = db[guid] or { first = time(), days = 0 }
     if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end

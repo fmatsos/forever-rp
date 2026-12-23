@@ -204,7 +204,6 @@ function GameTooltip:Hide() end
 function GameTooltip:GetUnit() return "Borin", self.unit end
 function GameTooltip:AddLine(text) self.lines[#self.lines + 1] = text end
 UISpecialFrames = {}
-FACTION_STANDING_LABEL6 = "Honoré"
 
 -- Gestures: place, time, group, emote tokens (a few of the client's EMOTEn_TOKEN), chat sends recorded.
 resting, gameHour, inParty = false, 21, false
@@ -231,16 +230,14 @@ chatSent, emotesDone = {}, {}
 C_ChatInfo.SendChatMessage = function(text, kind) chatSent[#chatSent + 1] = { text = text, kind = kind } end
 C_ChatInfo.PerformEmote = function(token, target) emotesDone[#emotesDone + 1] = { token = token, target = target } return false end
 
--- Target frame of Forever (Blizzard_UnitFrame/Mainline/TargetFrame.xml): name bar and mana bar. The points given
--- to SetPoint are recorded.
+-- Target frame of Forever (Blizzard_UnitFrame/Mainline/TargetFrame.xml) and its name bar.
 friendly = true
 function UnitIsFriend() return friendly end
 leader = false
 function UnitIsGroupLeader() return leader end
 TargetFrame = CreateFrame("Button", "TargetFrame")
 function TargetFrame:GetFrameLevel() return 5 end
-nameBar, manaBar = CreateFrame("Frame"), CreateFrame("Frame")
-TargetFrame.TargetFrameContent = { TargetFrameContentMain = { ReputationColor = nameBar, ManaBar = manaBar } }
+TargetFrame.TargetFrameContent = { TargetFrameContentMain = { ReputationColor = CreateFrame("Frame") } }
 
 -- What the probe looks at: gear, weather, maps uncovered, statistics, instances. Health is secret, as documented.
 -- gear[slot] = class * 100 + subclass, which also stands for the item's id: 401 is made of cloth, 205 a two-handed mace.
@@ -309,18 +306,18 @@ local function control(row)
     return row
 end
 for _, kind in ipairs({ "Checkbox", "Dropdown", "Slider" }) do
-    Settings["Create" .. kind] = function(category, setting, options)
+    Settings["Create" .. kind] = function(_, setting, options)
         setting.options = options
-        setting.row = control({ page = category.name, name = setting.name })
+        setting.row = control({ name = setting.name })
         optionRows[#optionRows + 1] = setting.row
         return setting.row
     end
 end
 MinimalSliderWithSteppersMixin = { Label = { Right = 2 } }
-function CreateSettingsListSectionHeaderInitializer(name) return control({ name = name, header = true }) end
+function CreateSettingsListSectionHeaderInitializer(name) return control({ name = name }) end
 function CreateSettingsButtonInitializer(name, text, click) return control({ name = name, text = text, click = click }) end
 SettingsPanel = CreateFrame("Frame")
-function SettingsPanel:GetLayout(category) return { AddInitializer = function(_, row) row.page = category.name optionRows[#optionRows + 1] = row end } end
+function SettingsPanel:GetLayout() return { AddInitializer = function(_, row) optionRows[#optionRows + 1] = row end } end
 function HideUIPanel(f) f:Hide() end
 
 -- Journal: the book's font, the reload it asks for.
