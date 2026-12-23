@@ -24,12 +24,12 @@ function FRP.send(text, chatType, target)
     return FRP.resultName(result)
 end
 
-FRP.pending = {} -- ping id -> { sent, channel, target }
+FRP.pending = {} -- ping id -> { sent, answers }
 local nextID, rateReceived = 0, 0
 function FRP.ping(chatType, target)
     nextID = nextID + 1
     local id = ("%d%03d"):format(time() % 100000, nextID)
-    FRP.pending[id] = { sent = GetTimePreciseSec(), channel = chatType, target = target }
+    FRP.pending[id] = { sent = GetTimePreciseSec() }
     local result = FRP.send("PING " .. id .. " " .. FRP.version, chatType, target)
     FRP.log("ping %s %s %s: %s", id, chatType, tostring(target), result)
     return id, result
