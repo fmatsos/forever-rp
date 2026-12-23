@@ -219,6 +219,18 @@ end
 local rate = share("greet")
 assert(rate > 0.05 and rate < 0.15, rate)
 printed[#printed + 1] = rate
-for _, id in ipairs({ "vagash", "frostmane", "choksul", "q_deeprun_rats" }) do FRP.setHidden(id, true) end
+-- With a single deed to tell, never the same turn of phrase twice running.
+for _, id in ipairs({ "vagash", "frostmane", "choksul", "q_deeprun_rats" }) do FRP.setHidden(id, id ~= "vagash") end
+local previous, recalled = nil, 0
+for _ = 1, 3000 do
+    local line, pieces = FRP.chooseLine("greet", { name = "Aldric", sex = 2, race = "Human", guid = "x" })
+    FRP.markPieces(pieces)
+    if FRP.lower(line):find("vagash", 1, true) then
+        assert(pieces[#pieces] ~= previous, line)
+        previous, recalled = pieces[#pieces], recalled + 1
+    end
+end
+assert(recalled > 50, recalled)
+FRP.setHidden("vagash", true)
 assert(share("greet") == 0)
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
