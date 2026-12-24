@@ -9,8 +9,7 @@ paths:
 
 **The client**
 - Lua 5.1. The modern engine under a classic world: `C_` namespaces, but Vanilla content. The documentation of *live* World of Warcraft is
-  often wrong here: look in Gethe/wow-ui-source, branches `forever` (and `forever_ptr` for what comes), folders
-  `Blizzard_APIDocumentationGenerated` and `Camelot`.
+  often wrong here: look in the client's own source, with the `client-source` skill (Context7, then GitHub).
 - Any value about another unit, and chat text, may be **secret**: comparing or testing it raises an error. Pass it through `FRP.isSecret` or
   `FRP.plain` first.
 - Speech and emotes need a click or a key. Nothing touches frames in combat.
