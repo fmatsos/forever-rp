@@ -252,13 +252,15 @@ end
 for _, scenes in pairs(FRP.SCENES) do
     for _, tones in pairs(scenes) do for _, steps in pairs(tones) do split(unpack(steps)) end end
 end
-local OWN_WEIGHT = 2 -- what one's way or a trait makes one do alone (Ways.lua, Traits.lua), against the acts of everyone
+local OWN_WEIGHT = 2 -- what one's way or a trait makes one do, alone or toward somebody (Ways.lua, Traits.lua), against the acts of everyone
 for _, packs in ipairs({ FRP.WAY_TEXTS, FRP.TRAIT_TEXTS }) do
     for _, texts in pairs(packs) do
         for _, own in pairs(texts) do
-            for _, acts in pairs(own.alone or {}) do
-                split(acts)
-                for _, act in ipairs(acts) do act.w = OWN_WEIGHT end
+            for _, kinds in ipairs({ own.alone or {}, own.toward or {} }) do
+                for _, acts in pairs(kinds) do
+                    split(acts)
+                    for _, act in ipairs(acts) do act.w = OWN_WEIGHT end
+                end
             end
         end
     end
@@ -444,9 +446,11 @@ local function ownSpeech(own)
     end
     return list
 end
-local function ownActs(gesture)
+-- kind: alone, or toward: one greets a friend and an NPC as anybody.
+local function ownActs(kind, gesture)
     local list = {}
-    for _, source in ipairs(FRP.ownTexts("alone")) do
+    if kind == "toward" and (gesture == "friend" or gesture == "npc") then gesture = "greet" end
+    for _, source in ipairs(FRP.ownTexts(kind)) do
         for _, act in ipairs(source[2][gesture] or {}) do list[#list + 1] = act end
     end
     return list
@@ -476,8 +480,9 @@ function FRP.generate(gesture, flags, aloud)
 
     local function opens(piece) return not ((introducing or aloud) and piece.mute) end
     -- Without words, an act that is no greeting by itself will not do, unless there is no other.
-    local act = talk == "none" and not introducing and draw(source.acts, flags, used, function(piece) return not piece.weak end)
-        or draw(source.acts, flags, used, opens, flags.alone and ownActs(gesture) or nil)
+    local acts = ownActs(flags.alone and "alone" or "toward", gesture)
+    local act = talk == "none" and not introducing and draw(source.acts, flags, used, function(piece) return not piece.weak end, acts)
+        or draw(source.acts, flags, used, opens, acts)
     if not act then return nil end -- a pack that has none for this moment
     if act.weak then wantsSpeech = true end
     if act.mute then wantsSpeech = false end

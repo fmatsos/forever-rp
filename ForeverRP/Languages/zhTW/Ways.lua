@@ -25,6 +25,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "在心裡把一套招式從頭到尾順了一遍", nil, nil, "head" }, { "沿著握柄的纏布慢慢摸過去", "weapon", nil, "hand eyes" } },
             tend = { { "把身上的金屬扣件一個個擦亮", "metal", nil, "hand" } },
         },
+        toward = {
+            greet = { { "朝{target}沉穩地微微頷首", nil, nil, "head" }, { "並步站定朝{target}行了個俐落的抱拳禮", nil, "mounted", "hand body" } },
+            battle = { { "走到{target}身側與對方並肩站定", nil, "mounted", "body" } },
+        },
     },
     fury = {
         legend = { "{他|她}一旦下定決心，便是一股腦兒衝上去，從不肯拐彎。", "{他|她}嗓門比誰都大，急起來話都趕著往外蹦。" },
@@ -33,6 +37,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "攥緊拳頭直到指節作響", nil, nil, "hand" }, { "原地來回踱步越踩越重", nil, "mounted", "body" } },
             tend = { { "把腰帶狠狠勒緊了一格", "belt", nil, "hand" } },
+        },
+        toward = {
+            greet = { { "朝{target}高高揚起手臂爽朗地笑了一聲", nil, nil, "hand voice" }, { "上前半步朝{target}用力拍了拍自己的胸口", nil, "mounted", "hand body" } },
+            battle = { { "握緊雙拳朝{target}低喝一聲鼓勁", nil, nil, "hand voice" } },
         },
     },
     bulwark = {
@@ -43,6 +51,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "雙腳分開把重心壓得低低的", nil, "mounted", "body" }, { "把盾牌靠在腿邊凝視遠處", "shield", nil, "hand eyes" } },
             tend = { { "轉著肩膀活動僵硬的筋骨", nil, nil, "body" } },
         },
+        toward = {
+            greet = { { "朝{target}挺起胸膛沉穩地抱了抱拳", nil, "mounted", "hand body" }, { "抬起小臂橫在胸前朝{target}致意", nil, nil, "hand body" } },
+            battle = { { "跨前半步側著肩膀替{target}擋在前頭", nil, "mounted outofreach", "body" } },
+        },
     },
     light = {
         legend = { "{他|她}見到誰帶著傷，總會先停下腳步，看過了才肯走。", "{他|她}說話輕聲細語，哪怕是責備人，也讓人聽得心裡舒服。" },
@@ -51,6 +63,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "掌心朝上攤開像捧著一點微光", nil, nil, "hand" }, { "閉上眼低聲念了一段禱詞", nil, nil, "eyes voice" } },
             tend = { { "用乾淨的布巾仔細擦拭雙手", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "讓指尖亮起一點微光朝{target}輕輕一揮", nil, nil, "hand" }, { "手撫心口朝{target}展露明亮的笑容", nil, nil, "hand face" } },
+            battle = { { "舉拳抵在胸前朝{target}朗然一笑示意同進同退", nil, nil, "hand face" } },
         },
     },
     aegis = {
@@ -61,6 +77,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "側身站定留意著背後", nil, "mounted", "body head" }, { "目光從一邊緩緩掃到另一邊", nil, nil, "eyes" } },
             tend = { { "把頭盔的繫帶重新拉緊", "helmet", nil, "hand" } },
         },
+        toward = {
+            greet = { { "抬臂在身前虛劃半圈朝{target}致意", nil, nil, "hand" }, { "一手按在心口另一手朝{target}緩緩抬起", nil, nil, "hand" } },
+            battle = { { "搶到{target}斜前方側身站定示意有自己照應", nil, "mounted", "body" } },
+        },
     },
     retribution = {
         legend = { "{他|她}一提起欺壓弱小的人，語氣就冷下來，誰都聽得出其中的火氣。", "{他|她}對不公之事從不含糊，哪怕只是一句閒話，也要分出個是非。" },
@@ -69,6 +89,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "咬緊牙關盯住前方某一點", nil, nil, "face eyes" }, { "手按在劍柄上遲遲不鬆開", "sword", nil, "hand" } },
             tend = { { "把手套的皮革重新抹上油", "gloves", nil, "hand" } },
+        },
+        toward = {
+            greet = { { "挺直腰背坦然迎著{target}的目光點頭致意", nil, nil, "body eyes head" }, { "朝{target}端正地舉起右手致意", nil, nil, "hand" } },
+            battle = { { "與{target}對視一眼鄭重地一點頭像立下約定", nil, nil, "eyes head" } },
         },
     },
     beasts = {
@@ -79,6 +103,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "學著鳥叫輕輕吹了兩聲口哨", nil, nil, "voice" }, { "蹲下身端詳地上的泥土", "outdoors", "mounted", "eyes body" } },
             tend = { { "把衣襬上的塵土拍打乾淨", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "朝{target}緩緩抬起手掌讓對方看得清清楚楚", nil, nil, "hand" }, { "放輕腳步朝{target}偏了偏頭致意", nil, "mounted", "body head" } },
+            battle = { { "朝{target}緩緩壓了壓手掌示意沉住氣", nil, "mounted", "hand" } },
+        },
     },
     marksman = {
         legend = { "{他|她}看東西時眼睛瞇成一條縫，像在量一段看不見的距離。", "{他|她}說話不多，但每一句都像瞄準過，沒有一個字落空。" },
@@ -87,6 +115,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "手搭在眉上眺望遠方", "outdoors", nil, "hand eyes" }, { "瞇起一隻眼默默估算距離", nil, nil, "eyes" } },
             tend = { { "閉目揉了揉眼角讓雙眼歇一歇", nil, nil, "hand eyes" } },
+        },
+        toward = {
+            greet = { { "朝{target}高抬手臂俐落地揚腕一揮", nil, nil, "hand" }, { "朝{target}併指在胸前一點再向外送出致意", nil, nil, "hand" } },
+            battle = { { "順著{target}的視線望向前方再沉穩地點頭", nil, "mounted", "eyes head" } },
         },
     },
     survival = {
@@ -97,6 +129,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "用兩根細繩反覆試打一個活結", nil, nil, "hand" }, { "撥開腳邊的草細看泥土", "outdoors", "mounted", "hand eyes" } },
             tend = { { "把行囊的繩結一個個重新打牢", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "朝來路望了一眼才向{target}點頭招呼", nil, nil, "head eyes" }, { "撣了撣手上的塵土朝{target}抬手問好", nil, nil, "hand" } },
+            battle = { { "蹲下用手指在地上給{target}畫出退路", nil, "mounted", "body hand" } },
+        },
     },
     assassin = {
         legend = { "{他|她}做任何事都慢條斯理，不到時機絕不開口。", "{他|她}臉上看不出什麼，卻讓人覺得{他|她}早把一切盤算好了。" },
@@ -105,6 +141,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "半闔著眼睛靜靜等候", nil, "mounted", "body eyes" }, { "用拇指在食指上慢慢捻著什麼", nil, nil, "hand" } },
             tend = { { "把匕首擦乾淨收回鞘中", "dagger", nil, "hand" } },
+        },
+        toward = {
+            greet = { { "朝{target}微微一點頭嘴角掛著很淺的笑", nil, nil, "head face" }, { "朝{target}欠身時連衣料都沒發出半點聲響", nil, "mounted", "body" } },
+            battle = { { "悄悄挨到{target}身側比了個放心的手勢", nil, "mounted", "body hand" } },
         },
     },
     combat = {
@@ -115,6 +155,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "吹著口哨手指在腿上敲出節拍", nil, nil, "hand voice" }, { "腳下前後挪了幾步比畫著架勢", nil, "mounted", "body" } },
             tend = { { "把袖子往上捲了兩折", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "朝{target}手腕一翻挽出手花順勢行了一禮", nil, nil, "hand body" }, { "朝{target}瀟灑地抬手一揚笑著致意", nil, nil, "hand face" } },
+            battle = { { "朝{target}遞出拳頭等著對方來碰", nil, "mounted outofreach", "hand contact" } },
+        },
     },
     subtlety = {
         legend = { "{他|她}進屋時幾乎沒有聲響，等旁人回過神來，{他|她}已經站在另一頭了。", "{他|她}喜歡待在角落聽人說話，自己卻很少開口。" },
@@ -123,6 +167,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "往陰影裡退了半步不作聲響", nil, "mounted", "body" }, { "把兜帽拉低遮住大半張臉", "hood", nil, "hand face" } },
             tend = { { "踮起腳試了試步子有沒有聲響", nil, "selftauren mounted", "body" } },
+        },
+        toward = {
+            greet = { { "從{target}身旁靜靜走過只在擦身時微微點頭", nil, "mounted", "head body" }, { "半轉過身朝{target}無聲地抬了抬兩指", nil, nil, "hand" } },
+            battle = { { "與{target}無聲地交換了一個眼神", nil, nil, "eyes" } },
         },
     },
     discipline = {
@@ -133,6 +181,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "雙手交疊在身前一動不動", nil, nil, "hand body" }, { "閉上眼默默誦念自己的戒條", nil, nil, "eyes voice" } },
             tend = { { "把衣襟的扣子逐一扣好", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "朝{target}一絲不苟地躬身行禮", nil, "mounted", "body head" }, { "微微垂下眼簾朝{target}致意", nil, nil, "eyes head" } },
+            battle = { { "朝{target}緩緩豎起一掌示意先定住心神", nil, nil, "hand" } },
+        },
     },
     holy = {
         legend = { "{他|她}安慰人的時候不急著講道理，只是陪著坐一會兒。", "{他|她}聽說哪裡有人病了，常常不顧天色就趕過去。" },
@@ -141,6 +193,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "雙手合攏低聲祈禱", nil, nil, "hand voice" }, { "抬眼望著天光久久不語", "outdoors", "night", "eyes" } },
             tend = { { "把隨身的繃帶一卷卷重新纏好", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "朝{target}平舉手掌無聲地送上祝福", nil, nil, "hand" }, { "朝{target}溫和地笑著點頭眉眼都舒展開", nil, nil, "face head" } },
+            battle = { { "把掌心輕輕覆上{target}的手背", nil, "mounted outofreach selfundead", "hand contact" } },
         },
     },
     shadow = {
@@ -151,6 +207,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "盯著自己的影子久久不移開目光", nil, nil, "eyes" }, { "嘴唇無聲地動著像在回答誰", nil, nil, "face voice" } },
             tend = { { "按著額角把紛亂的念頭一一理順", nil, nil, "hand head" } },
         },
+        toward = {
+            greet = { { "朝{target}緩緩抬眼像早有預感似的一點頭", nil, nil, "eyes head" }, { "朝{target}無聲地抬起手掌致意", nil, nil, "hand" } },
+            battle = { { "在{target}身側點了點自己的額角示意心裡有數", nil, "mounted", "hand head" } },
+        },
     },
     elements = {
         legend = { "{他|她}說起天氣來頭頭是道，哪裡會起風、哪裡會下雨，一說一個準。", "{他|她}跟火堆、跟流水說話的神情，像在跟熟人打招呼。" },
@@ -159,6 +219,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "把手掌貼向地面靜靜感受", nil, "mounted", "hand body" }, { "仰起頭分辨空氣裡的氣味", nil, nil, "head" } },
             tend = { { "把指縫裡的泥土慢慢搓掉", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "朝{target}抬手致意指間掠過一縷清風", nil, nil, "hand" }, { "朝{target}迎風似地昂首一笑", nil, nil, "head face" } },
+            battle = { { "在{target}身旁重重踏了兩下腳像在向大地借力", nil, "mounted", "body" } },
         },
     },
     enhancement = {
@@ -169,6 +233,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "握緊拳頭又慢慢鬆開", nil, nil, "hand" }, { "沉下肩膀虛虛揮出一拳", nil, nil, "hand body" } },
             tend = { { "活動著手腕和指節", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "朝{target}甩甩手腕爽快地高舉手掌", nil, nil, "hand" }, { "握拳往自己肩頭一捶向{target}致意", nil, nil, "hand body" } },
+            battle = { { "在{target}身旁甩開膀子熱身順勢朝對方一揚眉", nil, "mounted", "body eyes" } },
+        },
     },
     waters = {
         legend = { "{他|她}見了水總會停下來看一會兒，像在聽什麼聲音。", "{他|她}說話像河水流過石頭，不急也不緩，聽的人覺得舒服。" },
@@ -177,6 +245,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "晃了晃水囊聽著裡頭的水聲", nil, nil, "hand" }, { "閉上眼輕輕哼起一段潮汐般的調子", nil, nil, "eyes voice" } },
             tend = { { "用清水沖淨雙手", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "朝{target}舒緩如流水地欠身抬手致意", nil, "mounted", "body hand" }, { "目光柔和地朝{target}輕輕頷首", nil, nil, "eyes head" } },
+            battle = { { "朝{target}緩緩畫出一道水波似的手勢示意放寬心", nil, "mounted", "hand" } },
         },
     },
     arcane = {
@@ -187,6 +259,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "指尖在掌心描畫著看不見的符紋", nil, nil, "hand" }, { "喃喃複誦一段艱澀的音節", nil, nil, "voice" } },
             tend = { { "把指尖沾上的墨漬擦去", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "朝{target}抬手致意指尖帶出一道淡淡的光痕", nil, nil, "hand" }, { "朝{target}文質彬彬地欠身微笑", nil, "mounted", "body face" } },
+            battle = { { "扳著手指跟{target}把要緊處重新核對一遍", nil, "mounted", "hand" } },
+        },
     },
     fire = {
         legend = { "{他|她}做事急得很，旁人話還沒說完，{他|她}已經站起來了。", "{他|她}高興起來眼睛亮得嚇人，惱起來也一樣。" },
@@ -195,6 +271,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "手指一下下敲著腿按捺不住", nil, nil, "hand" }, { "來回走了三步又猛地停住", nil, "mounted", "body" } },
             tend = { { "拍掉袖口沾著的灰燼", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "朝{target}咧嘴一笑指尖冒出一點火星又熄了", nil, nil, "face hand" }, { "快步迎向{target}急匆匆地揮了揮手", nil, "mounted", "hand body" } },
+            battle = { { "朝{target}一揚眉迫不及待地往前一指", nil, nil, "eyes hand" } },
         },
     },
     frost = {
@@ -205,6 +285,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "望著指尖凝起的一點白霜", nil, nil, "hand eyes" }, { "把雙手攏進袖中紋絲不動", nil, nil, "hand body" } },
             tend = { { "把衣領的每一道摺痕撫平", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "斂起神色朝{target}平靜地點了一下頭", nil, nil, "head face" }, { "神色清冷地朝{target}從容欠身", nil, "mounted", "body" } },
+            battle = { { "站到{target}身側神色如常地朝對方淡淡一笑", nil, "mounted", "body face" } },
+        },
     },
     affliction = {
         legend = { "{他|她}不急著見分曉，一件事能耐著性子磨上好些日子。", "{他|她}記仇記得很久，臉上卻一直淡淡的，叫人猜不透。" },
@@ -213,6 +297,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "用指尖輕敲手背一下又一下", nil, nil, "hand" }, { "嘴角浮起一絲久久不退的冷笑", nil, nil, "face" } },
             tend = { { "慢慢地剔淨指甲縫", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "朝{target}緩緩彎起嘴角點頭示意", nil, nil, "face head" }, { "慢條斯理地朝{target}點頭手指在袖口輕輕一捻", nil, nil, "head hand" } },
+            battle = { { "用指節在{target}的肩頭輕叩兩下", nil, "mounted outofreach", "hand contact" } },
         },
     },
     demons = {
@@ -223,6 +311,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "默默翻來覆去推敲一段契文", nil, nil, "head" }, { "壓低聲音念了幾個拗口的真名", nil, nil, "voice" } },
             tend = { { "撫平袖口遮住腕上的舊印記", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "不遠不近地朝{target}抬手為禮", nil, nil, "hand" }, { "手撫衣襟矜持地朝{target}略一頷首", nil, nil, "hand head" } },
+            battle = { { "朝{target}伸出三根手指一一屈下敲定分工", nil, nil, "hand" } },
+        },
     },
     destruction = {
         legend = { "{他|她}做事向來狠，一旦決定了，便不留半點餘地。", "{他|她}看著東西燒起來時，神情平靜得讓人心裡發毛。" },
@@ -231,6 +323,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "彈了彈手指像要彈出一點火星", nil, nil, "hand" }, { "盯著虛空中某一點出神", nil, nil, "eyes" } },
             tend = { { "拍淨手上的焦灰", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "朝{target}俐落地把手一揮算作招呼", nil, nil, "hand" }, { "朝{target}揚了揚手手心閃過一點暗色的光就收了", nil, nil, "hand" } },
+            battle = { { "在{target}身旁搓了搓掌心朝對方狠狠一點頭", nil, "mounted", "hand head" } },
         },
     },
     balance = {
@@ -241,6 +337,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "抬頭默默辨認日月的方位", "outdoors", nil, "eyes head" }, { "兩手一上一下緩緩托平", nil, nil, "hand" } },
             tend = { { "閉目靜立把心緒調勻", nil, "mounted", "eyes body" } },
         },
+        toward = {
+            greet = { { "朝{target}不疾不徐地頷首", nil, nil, "head" }, { "雙手在身前合成一輪滿月朝{target}行禮", nil, nil, "hand body" } },
+            battle = { { "朝{target}伸平雙手示意穩住陣腳", nil, nil, "hand" } },
+        },
     },
     feral = {
         legend = { "{他|她}往往腦子還沒轉過來，身子已經先動了。", "{他|她}走進一個地方總先聞一聞、聽一聽，才肯放鬆下來。" },
@@ -250,6 +350,10 @@ FRP.addLanguage("tw", { ways = {
             think = { { "鼻翼微動嗅著四周的氣味", nil, nil, "face head" }, { "像野獸般伸了一個長長的懶腰", nil, "mounted", "body" } },
             tend = { { "用指甲撓了撓後頸", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "朝{target}晃了晃腦袋咧嘴一笑算是問好", nil, nil, "head face" }, { "朝{target}抬起下巴輕嗅一下隨即揚手致意", nil, nil, "head hand" } },
+            battle = { { "湊近一步用肩膀輕輕蹭了蹭{target}的手臂", nil, "mounted outofreach", "body contact" } },
+        },
     },
     restoration = {
         legend = { "{他|她}路過花圃總要蹲下看看，順手把歪了的枝子扶正。", "{他|她}說起親手種下的東西，語氣像在說自家孩子。" },
@@ -258,6 +362,10 @@ FRP.addLanguage("tw", { ways = {
         alone = {
             think = { { "俯身用指尖輕輕碰了碰草葉", "outdoors", "mounted", "hand body" }, { "掌心裡托著一粒種子細細端詳", nil, nil, "hand eyes" } },
             tend = { { "把指甲縫裡的泥剔乾淨", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "朝{target}俯身把手掌向上攤開致意", nil, "mounted", "hand body" }, { "朝{target}像扶起嫩枝那樣輕輕抬手微笑", nil, nil, "hand face" } },
+            battle = { { "輕輕拍了拍{target}的手臂示意放心", nil, "mounted outofreach", "hand contact" } },
         },
     },
 } })

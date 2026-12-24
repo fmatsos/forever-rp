@@ -80,6 +80,15 @@ FRP.addLanguage("ko", { ways = {
                 { "손목에 감은 띠를 풀었다가 다시 단단히 감는다", nil, nil, "hand" }
             },
         },
+        toward = {
+            greet = {
+                { "발뒤꿈치를 맞대고 허리를 곧게 펴 {target}에게 절도 있게 인사한다", nil, "mounted selftauren", "body while" },
+                { "{target}(을/를) 똑바로 바라보며 짧고 반듯하게 목례한다", nil, nil, "eyes head while" },
+            },
+            battle = {
+                { "{target}(와/과) 눈을 맞추며 함께 자세를 낮춘다", nil, "mounted", "body eyes while" },
+            },
+        },
     },
     fury = {
         legend = {
@@ -104,6 +113,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "뻣뻣해진 손목을 힘주어 주무른다", nil, nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "{target}에게 턱을 크게 들었다 내리며 시원스레 알은체한다", nil, nil, "head while" },
+                { "제 가슴을 주먹으로 쿵 치고 {target}에게 고갯짓한다", nil, nil, "hand body while" },
+            },
+            battle = {
+                { "{target}의 등을 손바닥으로 세차게 쳐 기세를 불어넣는다", nil, "mounted outofreach", "hand contact body" },
             },
         },
     },
@@ -132,6 +150,15 @@ FRP.addLanguage("ko", { ways = {
                 { "느슨해진 소매의 솔기를 대충 꿰맨다", nil, nil, "hand" }
             },
         },
+        toward = {
+            greet = {
+                { "{target}에게 어깨를 낮추며 묵직하게 고개를 숙인다", nil, nil, "head body while" },
+                { "{target}에게 빈 손바닥을 듬직하게 펴 보인다", nil, nil, "hand" },
+            },
+            battle = {
+                { "{target} 앞쪽으로 자리를 옮겨 넓은 등으로 앞을 가려 준다", nil, "mounted", "body" },
+            },
+        },
     },
     light = {
         legend = {
@@ -156,6 +183,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "지친 손을 천천히 맞비벼 푼다", nil, nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "손끝에 옅은 빛을 띄워 {target}에게 인사를 대신한다", nil, "selfundead", "hand" },
+                { "{target}에게 온화한 눈빛으로 고개를 끄덕여 인사한다", nil, nil, "head eyes" },
+            },
+            battle = {
+                { "{target}에게 괜찮을 거라는 듯 잔잔히 웃어 보인다", nil, nil, "face while joy" },
             },
         },
     },
@@ -184,6 +220,15 @@ FRP.addLanguage("ko", { ways = {
                 { "옷매무새를 살펴 끈을 하나씩 조인다", nil, nil, "hand body" }
             },
         },
+        toward = {
+            greet = {
+                { "{target} 쪽으로 몸을 온전히 돌려 가볍게 인사한다", nil, "mounted", "body head" },
+                { "주위를 한 번 둘러본 뒤 {target}에게 손을 들어 보인다", nil, nil, "hand eyes while" },
+            },
+            battle = {
+                { "{target}의 한 발 앞에 서며 곁을 지키겠다고 눈짓한다", nil, "mounted", "body eyes while" },
+            },
+        },
     },
     retribution = {
         legend = {
@@ -208,6 +253,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "뭉친 어깨를 손으로 눌러 푼다", nil, nil, "hand body" }
+            },
+        },
+        toward = {
+            greet = {
+                { "{target}에게 엄숙하게 목례를 건넨다", nil, nil, "head" },
+                { "두 손을 가슴 앞에 모으고 {target}에게 정중히 예를 올린다", nil, nil, "hand while" },
+            },
+            battle = {
+                { "{target}(와/과) 눈을 맞추고 옳은 편에 서자는 듯 고개를 깊이 끄덕인다", nil, nil, "head eyes while" },
             },
         },
     },
@@ -236,6 +290,15 @@ FRP.addLanguage("ko", { ways = {
                 { "장갑에 붙은 짐승 털을 하나씩 떼어 낸다", "gloves", nil, "hand" }
             },
         },
+        toward = {
+            greet = {
+                { "{target}에게 짐승을 달래듯 천천히 눈을 깜박여 인사한다", nil, nil, "eyes" },
+                { "{target}에게 놀라지 않게 손바닥을 낮게 들어 보인다", nil, nil, "hand while" },
+            },
+            battle = {
+                { "{target}(와/과) 숨을 맞추며 함께 어깨의 힘을 뺀다", nil, "selfundead selftauren", "body while" },
+            },
+        },
     },
     marksman = {
         legend = {
@@ -260,6 +323,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "감은 눈가를 손끝으로 지그시 누른다", nil, nil, "face hand eyes" }
+            },
+        },
+        toward = {
+            greet = {
+                { "이마에 손차양을 했다가 그 손을 {target}에게 흔들어 보인다", nil, nil, "hand eyes while" },
+                { "눈을 가늘게 뜨고 {target}(을/를) 알아보고는 가볍게 목례한다", nil, nil, "eyes head while" },
+            },
+            battle = {
+                { "{target}에게 제 눈과 등 뒤를 차례로 가리키며 뒤를 봐 주겠다고 한다", nil, nil, "hand eyes while" },
             },
         },
     },
@@ -288,6 +360,15 @@ FRP.addLanguage("ko", { ways = {
                 { "장화 밑창에 엉긴 흙을 막대로 긁어낸다", "boots", "selftauren", "hand body" }
             },
         },
+        toward = {
+            greet = {
+                { "{target}에게 길손끼리 하듯 손을 들어 인사를 건넨다", nil, nil, "hand while" },
+                { "두 손가락을 이마에 댔다 떼며 {target}에게 인사한다", nil, nil, "hand head while" },
+            },
+            battle = {
+                { "{target}에게 바닥을 짚어 보이며 발 디딜 곳을 함께 고른다", nil, "mounted", "hand eyes while" },
+            },
+        },
     },
     assassin = {
         legend = {
@@ -312,6 +393,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "손톱 밑에 낀 약재 가루를 조심히 털어 낸다", nil, nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "{target}에게 두 손을 소매에 넣은 채 조용히 목례한다", nil, nil, "hand head" },
+                { "{target}에게 짧게 눈인사를 건네고 시선을 거둔다", nil, nil, "eyes while" },
+            },
+            battle = {
+                { "{target}에게 손바닥을 아래로 천천히 내려 보이며 침착하자고 한다", nil, nil, "hand while" },
             },
         },
     },
@@ -340,6 +430,15 @@ FRP.addLanguage("ko", { ways = {
                 { "풀어진 옷의 매듭을 이로 물어 단단히 당긴다", nil, nil, "hand face" }
             },
         },
+        toward = {
+            greet = {
+                { "{target}에게 어깨를 으쓱하며 씩 웃어 인사를 대신한다", nil, nil, "body face while joy" },
+                { "{target}에게 한 손을 휙 돌려 들어 보인다", nil, nil, "hand while" },
+            },
+            battle = {
+                { "{target}의 팔을 툭 쳐 기운을 북돋운다", nil, "mounted outofreach", "contact hand" },
+            },
+        },
     },
     subtlety = {
         legend = {
@@ -364,6 +463,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "소매 끝에 묻은 먼지를 조용히 털어 낸다", nil, nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "{target}(을/를) 곁눈으로 알아보고 소리 없이 고개를 기울인다", nil, nil, "eyes head while" },
+                { "{target}에게 손가락 하나만 살짝 들었다 내린다", nil, nil, "hand while" },
+            },
+            battle = {
+                { "{target}에게 눈짓으로 좌우를 나눠 맡자고 알린다", nil, nil, "eyes while" },
             },
         },
     },
@@ -392,6 +500,15 @@ FRP.addLanguage("ko", { ways = {
                 { "흐트러진 옷주름을 손으로 가지런히 편다", nil, nil, "hand" }
             },
         },
+        toward = {
+            greet = {
+                { "두 손을 포개고 {target}에게 차분하게 고개를 숙인다", nil, nil, "hand head while" },
+                { "옷매무새를 바로잡고 {target}에게 잔잔한 눈인사를 보낸다", nil, nil, "hand eyes body while" },
+            },
+            battle = {
+                { "{target}에게 두 손을 펼쳐 지켜 주겠다는 뜻을 조용히 전한다", nil, nil, "hand" },
+            },
+        },
     },
     holy = {
         legend = {
@@ -416,6 +533,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "손을 깨끗이 문질러 닦고 소매를 걷어 올린다", nil, nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "{target}에게 따뜻하게 웃어 보이며 인사를 건넨다", nil, nil, "face while joy" },
+                { "{target}에게 가슴에서 손을 펼쳐 축복하듯 인사한다", nil, nil, "hand while" },
+            },
+            battle = {
+                { "{target}의 어깨에 손을 얹고 함께 마음을 가라앉힌다", nil, "mounted outofreach", "hand contact while" },
             },
         },
     },
@@ -444,6 +570,15 @@ FRP.addLanguage("ko", { ways = {
                 { "손끝으로 관자놀이를 천천히 누른다", nil, nil, "hand head" }
             },
         },
+        toward = {
+            greet = {
+                { "{target}에게 눈을 천천히 내리깔았다 뜨며 인사한다", nil, nil, "eyes while" },
+                { "{target}에게 그림자처럼 소리 없이 허리를 숙인다", nil, "mounted", "body" },
+            },
+            battle = {
+                { "{target}의 귓가에 몸을 기울여 힘이 될 말을 속삭인다", nil, "mounted outofreach", "body voice" },
+            },
+        },
     },
     elements = {
         legend = {
@@ -468,6 +603,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "손에 묻은 흙먼지를 탁탁 털어 낸다", nil, nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "땅을 가리켰던 손을 가슴으로 올려 {target}에게 예를 표한다", nil, nil, "hand" },
+                { "{target}에게 손가락 사이로 작은 번갯불을 튀겨 보이며 인사한다", nil, nil, "hand while" },
+            },
+            battle = {
+                { "{target}의 손을 짧게 맞잡아 기운을 나눈다", nil, "mounted outofreach", "hand contact" },
             },
         },
     },
@@ -496,6 +640,15 @@ FRP.addLanguage("ko", { ways = {
                 { "뻐근한 팔뚝을 천천히 주무른다", nil, nil, "hand" }
             },
         },
+        toward = {
+            greet = {
+                { "{target}에게 두 팔을 활짝 펴 보이며 기운차게 인사한다", nil, nil, "body hand while" },
+                { "손뼉을 한 번 힘차게 치고 {target}에게 고개를 숙인다", nil, nil, "hand head while" },
+            },
+            battle = {
+                { "{target}에게 주먹을 가볍게 쥐어 보이며 힘내자고 눈짓한다", nil, nil, "hand eyes while" },
+            },
+        },
     },
     waters = {
         legend = {
@@ -520,6 +673,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "물통의 마개를 확인하고 겉을 말끔히 닦는다", nil, nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "{target}에게 손으로 물결을 그리듯 부드럽게 인사한다", nil, nil, "hand" },
+                { "{target}에게 어깨의 힘을 풀고 여유롭게 웃으며 알은체한다", nil, nil, "body face while joy" },
+            },
+            battle = {
+                { "{target}에게 손바닥을 천천히 내리며 느긋하게 가자고 손짓한다", nil, nil, "hand while" },
             },
         },
     },
@@ -548,6 +710,15 @@ FRP.addLanguage("ko", { ways = {
                 { "잉크가 묻은 손가락을 헝겊으로 닦아 낸다", nil, nil, "hand" }
             },
         },
+        toward = {
+            greet = {
+                { "뒷짐을 지고 {target}에게 학자처럼 고개를 기울인다", nil, "mounted", "hand head while" },
+                { "{target}에게 손끝으로 허공에 빛나는 선을 그어 보인다", nil, nil, "hand while" },
+            },
+            battle = {
+                { "{target}에게 손가락으로 허공에 순서를 짚어 보이며 합을 맞춘다", nil, nil, "hand while" },
+            },
+        },
     },
     fire = {
         legend = {
@@ -572,6 +743,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "소매 끝에 붙은 재를 털어 낸다", nil, nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "손가락을 딱 튕기고 {target}에게 씩 웃어 보인다", nil, nil, "hand face while joy" },
+                { "{target}에게 바삐 손을 흔들며 화끈하게 인사를 던진다", nil, nil, "hand while" },
+            },
+            battle = {
+                { "{target}에게 눈을 빛내며 어서 해 보자고 턱짓한다", nil, nil, "head eyes while" },
             },
         },
     },
@@ -600,6 +780,15 @@ FRP.addLanguage("ko", { ways = {
                 { "곱은 손가락을 하나씩 폈다 오므린다", nil, nil, "hand" }
             },
         },
+        toward = {
+            greet = {
+                { "{target}에게 차분하게 고개를 한 번 숙인다", nil, nil, "head" },
+                { "{target}에게 손을 반쯤 들어 담담하게 인사한다", nil, nil, "hand while" },
+            },
+            battle = {
+                { "{target}에게 관자놀이를 톡톡 짚어 보이며 머리를 차갑게 하자고 한다", nil, nil, "hand head while" },
+            },
+        },
     },
     affliction = {
         legend = {
@@ -624,6 +813,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "옷자락에 밴 시든 풀 냄새를 털어 낸다", nil, nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "{target}에게 느릿하게 고개를 기울여 인사한다", nil, nil, "head" },
+                { "{target}(을/를) 한참 바라보고서야 천천히 인사를 건넨다", nil, nil, "eyes" },
+            },
+            battle = {
+                { "{target}에게 실을 감듯 손가락을 돌려 보이며 차근차근 하자고 한다", nil, nil, "hand while" },
             },
         },
     },
@@ -652,6 +850,15 @@ FRP.addLanguage("ko", { ways = {
                 { "옷에 밴 유황 냄새를 손으로 털어 낸다", nil, nil, "hand" }
             },
         },
+        toward = {
+            greet = {
+                { "{target}에게 거래 상대를 대하듯 능청스레 절한다", nil, "mounted", "body" },
+                { "{target}에게 입꼬리만 올리고 고개를 살짝 숙인다", nil, nil, "face head while" },
+            },
+            battle = {
+                { "{target}에게 다 내게 맡기라는 듯 느긋하게 고개를 끄덕여 보인다", nil, nil, "face head while" },
+            },
+        },
     },
     destruction = {
         legend = {
@@ -676,6 +883,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "장갑에 묻은 검댕을 문질러 닦는다", "gloves", nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "{target}에게 한쪽 눈썹을 치켜올리며 고개를 끄덕여 알은체한다", nil, nil, "face head while" },
+                { "{target}에게 거침없이 손을 크게 흔들어 보인다", nil, nil, "hand while" },
+            },
+            battle = {
+                { "{target}(와/과) 눈을 맞추고 쩌렁하게 기합을 넣는다", nil, nil, "voice eyes loud while" },
             },
         },
     },
@@ -704,6 +920,15 @@ FRP.addLanguage("ko", { ways = {
                 { "옷에 붙은 나뭇잎을 떼어 낸다", nil, nil, "hand" }
             },
         },
+        toward = {
+            greet = {
+                { "하늘을 한 번 올려다본 뒤 {target}에게 고개를 숙인다", nil, nil, "head eyes while" },
+                { "{target}에게 가슴 앞에 둥근 원을 그려 인사한다", nil, nil, "hand" },
+            },
+            battle = {
+                { "{target}(와/과) 어깨를 맞대고 함께 중심을 잡는다", nil, "mounted outofreach", "body contact while" },
+            },
+        },
     },
     feral = {
         legend = {
@@ -730,6 +955,15 @@ FRP.addLanguage("ko", { ways = {
                 { "헝클어진 머리를 손가락으로 대충 빗는다", nil, nil, "hand head" }
             },
         },
+        toward = {
+            greet = {
+                { "{target}에게 콧등을 찡긋해 인사를 대신한다", nil, "selfundead", "face" },
+                { "{target}에게 고개를 갸웃 기울이며 코끝으로 알은체한다", nil, nil, "head face while" },
+            },
+            battle = {
+                { "{target} 곁에서 낮게 그르렁거리며 함께 기세를 돋운다", nil, "mounted", "voice body while" },
+            },
+        },
     },
     restoration = {
         legend = {
@@ -754,6 +988,15 @@ FRP.addLanguage("ko", { ways = {
             },
             tend = {
                 { "손톱 밑에 낀 흙을 꼼꼼히 빼낸다", nil, nil, "hand" }
+            },
+        },
+        toward = {
+            greet = {
+                { "{target}에게 풀잎 하나를 가볍게 흔들어 인사한다", nil, nil, "hand while" },
+                { "{target}에게 입가를 풀고 싱긋 웃으며 목례한다", nil, nil, "face head while joy" },
+            },
+            battle = {
+                { "{target}의 팔을 가볍게 다독이며 힘을 실어 준다", nil, "mounted outofreach", "hand contact while" },
             },
         },
     },

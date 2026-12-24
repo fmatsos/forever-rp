@@ -77,7 +77,7 @@ function FRP.way()
     for _, way in ipairs(mine()) do if way[2] == chosen then return chosen end end
     return leading
 end
--- kind: legend, note, say, alone.
+-- kind: legend, note, say, alone, toward.
 function FRP.wayTexts(kind)
     local texts, way = FRP.WAY_TEXTS[FRP.lang], FRP.way()
     return texts and way and texts[way][kind] or nil

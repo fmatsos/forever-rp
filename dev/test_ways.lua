@@ -7,7 +7,7 @@ local function act(text) return { text, needs = {}, no = {}, uses = {}, w = 1000
 FRP.WAY_TEXTS.fr = { taken = tones("Une voie."), changed = tones("Une autre voie.") }
 for _, way in ipairs({ "light", "aegis", "retribution" }) do
     FRP.WAY_TEXTS.fr[way] = { legend = { "{Il|Elle} suit " .. way .. "." }, note = { "Note " .. way .. "." }, say = { { "Dis " .. way .. ".", "Dites " .. way .. "." } },
-        alone = { think = { act("pense " .. way) } } }
+        alone = { think = { act("pense " .. way) } }, toward = { greet = { act("salue {target} en " .. way:reverse()) }, battle = { act("exhorte {target} en " .. way:reverse()) } } }
 end
 
 -- The client: a paladin's three trees; the one without points is left out of the answer.
@@ -104,6 +104,10 @@ assert(heard("greet", someone):find("Dis light.", 1, true))
 FRP.identity().tone = "noble"
 assert(heard("greet", someone):find("Dites light.", 1, true) and not heard("toast", someone):find("Dites light.", 1, true))
 assert(heard("think", FRP.NOBODY):find("pense light", 1, true) and not heard("rest", FRP.NOBODY):find("light", 1, true))
+
+assert(heard("greet", someone):find("salue {target} en thgil", 1, true) and heard("friend", someone):find("salue {target} en thgil", 1, true))
+assert(heard("battle", someone):find("exhorte {target} en thgil", 1, true) and not heard("farewell", someone):find("en thgil", 1, true))
+assert(not heard("think", FRP.NOBODY):find("{target}", 1, true))
 
 -- The option: imposed, silenced, given back; an imposed way makes no page.
 local setting = optionSettings.FOREVERRP_way

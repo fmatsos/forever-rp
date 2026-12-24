@@ -62,10 +62,13 @@ function FRP.favours(flag)
     return false
 end
 
--- What makes one oneself, the way one follows (Ways.lua) and the traits: { { key, texts }, ... }, kind: note, say, alone.
+-- What makes one oneself, the way one follows (Ways.lua) and the traits: { { key, texts }, ... }, kind: note, say, alone, toward.
 function FRP.ownTexts(kind)
     local own, way = {}, FRP.wayTexts(kind)
     if way then own[1] = { "way", way } end
-    for _, trait in ipairs(FRP.traits()) do own[#own + 1] = { trait, texts()[trait][kind] } end
+    for _, trait in ipairs(FRP.traits()) do
+        local mine = texts()[trait][kind] -- no toward: a trait has no act of its own toward others
+        if mine then own[#own + 1] = { trait, mine } end
+    end
     return own
 end

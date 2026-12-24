@@ -23,6 +23,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "revê de olhos fechados a posição dos pés", nil, nil, "eyes body" }, { "gira o pulso devagar ensaiando um golpe que só existe na cabeça", nil, nil, "hand" } },
             tend = { { "passa a pedra de amolar no fio da espada com traços iguais", "sword", nil, "hand" } },
         },
+        toward = {
+            greet = { { "faz uma breve mesura com a cabeça para {target}", nil, nil, "head" }, { "ergue a mão à altura do ombro e olha com atenção para {target}", nil, nil, "hand" } },
+            battle = { { "bate duas vezes no próprio peito e assente para {target}", nil, nil, "hand head" } },
+        },
     },
     fury = {
         legend = { "Quando {ele|ela} decide fazer uma coisa, não há meio-termo nem segunda volta.", "Há um fogo nos olhos {dele|dela} que mesmo os valentes preferem não atiçar." },
@@ -31,6 +35,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "aperta os punhos e solta o ar entre os dentes", nil, "selfundead", "hand voice" }, { "anda de um lado para outro como se o chão estivesse quente", nil, "mounted", "body" } },
             tend = { { "aperta as correias com puxões secos", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "abre um sorriso e acena com entusiasmo para {target}", nil, nil, "hand face" }, { "avança alguns passos e saúda {target} com um sorriso aberto", nil, "mounted", "body face" } },
+            battle = { { "esfrega as mãos e sorri [animado|animada] para {target}", nil, "mounted", "hand face" } },
         },
     },
     bulwark = {
@@ -41,6 +49,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "testa o próprio equilíbrio com os pés bem afastados", nil, "mounted", "body" }, { "mede com os olhos por onde um perigo poderia chegar", nil, nil, "eyes" } },
             tend = { { "repassa a borda do escudo procurando amassados", "shield", nil, "hand eyes" } },
         },
+        toward = {
+            greet = { { "inclina o tronco num cumprimento firme diante de {target}", nil, "mounted", "body" }, { "chega o corpo para o lado e saúda {target} com a cabeça", nil, "mounted", "head body" } },
+            battle = { { "firma os pés no chão e olha para {target} sem vacilar", nil, "mounted", "body eyes" } },
+        },
     },
     light = {
         legend = { "Falar com {ele|ela} alivia como tirar as botas depois de uma longa marcha.", "As mãos {dele|dela} têm uma calma que passa para quem as toca." },
@@ -49,6 +61,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "pousa a mão sobre o peito e pede à Luz por quem sofre", nil, nil, "hand" }, { "contempla a palma da mão como se ainda sentisse um calor ali", nil, nil, "hand eyes" } },
             tend = { { "enrola com cuidado as faixas de linho que leva consigo", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "inclina a cabeça e sorri com brandura para {target}", nil, nil, "head face" }, { "ergue a mão aberta num gesto de paz para {target}", nil, nil, "hand" } },
+            battle = { { "sorri para {target} com a serenidade de quem confia na Luz", nil, nil, "face" } },
         },
     },
     aegis = {
@@ -59,6 +75,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "observa os arredores como sentinela em seu posto", nil, nil, "eyes" }, { "se planta de braços abertos como quem abriga alguém", nil, "mounted", "body" } },
             tend = { { "confere uma a uma as fivelas da armadura", "metal", nil, "hand" } },
         },
+        toward = {
+            greet = { { "faz uma reverência curta para {target}", nil, "mounted", "body" }, { "leva a mão à testa e saúda {target} como sentinela", nil, nil, "hand" } },
+            battle = { { "põe-se um passo à frente de {target} para lhe dar cobertura", nil, "mounted", "body" } },
+        },
     },
     retribution = {
         legend = { "Quem tem a consciência suja costuma desviar os olhos quando {ele|ela} se aproxima.", "Há coisas que ninguém se atreve a fazer na frente {dele|dela}, e com razão." },
@@ -67,6 +87,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "repete em voz baixa as palavras de um juramento", nil, nil, "voice" }, { "cerra o punho e ergue o queixo como diante de um culpado", nil, nil, "hand face" } },
             tend = { { "esfrega uma mancha da armadura até o metal voltar a brilhar", "metal", nil, "hand" } },
+        },
+        toward = {
+            greet = { { "inclina a cabeça com firmeza para {target} em sinal de respeito", nil, nil, "head" }, { "leva o punho fechado ao coração em saudação a {target}", nil, nil, "hand" } },
+            battle = { { "endireita os ombros e olha para {target} com a certeza de quem luta pelo que é justo", nil, nil, "body eyes" } },
         },
     },
     beasts = {
@@ -77,6 +101,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "imita baixinho o chamado de um pássaro", nil, nil, "voice" }, { "sorri como quem se lembra das manias de um bicho querido", nil, nil, "face" } },
             tend = { { "cata um por um os pelos presos na roupa", nil, nil, "hand eyes" } },
         },
+        toward = {
+            greet = { { "sorri para {target} e ergue a mão sem movimentos bruscos", nil, nil, "face hand" }, { "vira um pouco o corpo para não encarar {target} de frente e acena com a cabeça", nil, nil, "body head" } },
+            battle = { { "assobia baixinho duas notas para avisar {target} de que está a postos", nil, nil, "voice" } },
+        },
     },
     marksman = {
         legend = { "{Ele|Ela} enxerga o que os outros só percebem quando já está em cima.", "A calma no olhar {dele|dela} faz pensar que a distância não existe." },
@@ -85,6 +113,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "fecha um olho e mede um ponto distante com o polegar", nil, nil, "hand eyes" }, { "fixa o horizonte sem piscar", nil, nil, "eyes" } },
             tend = { { "massageia os dedos um a um para mantê-los ágeis", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "ergue dois dedos em saudação discreta para {target}", nil, nil, "hand" }, { "leva a mão acima dos olhos como quem avista longe e acena para {target}", nil, nil, "hand eyes" } },
+            battle = { { "mostra a {target} por gestos que vai dar cobertura de longe", nil, nil, "hand eyes" } },
         },
     },
     survival = {
@@ -95,6 +127,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "procura pegadas no chão por força do hábito", nil, nil, "eyes" }, { "trança e destrança um pedaço de corda sem olhar", nil, nil, "hand" } },
             tend = { { "remenda o alforje com pontos firmes", nil, nil, "hand eyes" } },
         },
+        toward = {
+            greet = { { "cumprimenta {target} com um aceno rápido e um meio sorriso", nil, nil, "hand face" }, { "acena para {target} como quem cruza com alguém numa trilha", nil, nil, "hand" } },
+            battle = { { "confere num olhar se {target} tem tudo de que precisa", nil, nil, "eyes" } },
+        },
     },
     assassin = {
         legend = { "Nunca se sabe há quanto tempo {ele|ela} está observando.", "Ninguém aceita uma bebida {dele|dela} sem pensar duas vezes, e {ele|ela} parece achar graça." },
@@ -103,6 +139,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "examina um frasquinho com atenção", nil, nil, "hand eyes" }, { "conta em silêncio nos dedos como quem calcula uma dose", nil, nil, "hand" } },
             tend = { { "limpa o fio da adaga sem tocar nele com a pele", "dagger", nil, "hand" } },
+        },
+        toward = {
+            greet = { { "sorri com discrição para {target} e inclina o queixo", nil, nil, "face head" }, { "leva um dedo à têmpora num cumprimento cortês a {target}", nil, nil, "hand" } },
+            battle = { { "troca com {target} um olhar de cumplicidade", nil, nil, "eyes" } },
         },
     },
     combat = {
@@ -113,6 +153,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "gira uma moeda entre os nós dos dedos", nil, nil, "hand" }, { "dá passos curtos para os lados como num duelo imaginário", nil, "mounted", "body" } },
             tend = { { "ajusta o cinto e confere se tudo sai fácil", nil, nil, "hand body" } },
         },
+        toward = {
+            greet = { { "faz um floreio ligeiro com os dedos para {target}", nil, nil, "hand" }, { "sorri de lado e faz meia mesura para {target}", nil, "mounted", "body face" } },
+            battle = { { "estala o pescoço e sorri para {target} de olho no que vem por aí", nil, "mounted", "head face eyes" } },
+        },
     },
     subtlety = {
         legend = { "Só se nota que {ele|ela} estava ali quando já foi embora.", "Há quem jure ter conversado com {ele|ela} e não consiga descrever por onde saiu." },
@@ -121,6 +165,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "puxa o capuz e deixa o rosto na sombra", "hood", nil, "head hand" }, { "experimenta um passo sem fazer o menor ruído", nil, "mounted", "body" } },
             tend = { { "envolve em pano as fivelas que tilintam", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "acena para {target} com a mão junto ao corpo", nil, nil, "hand" }, { "faz um aceno de cabeça breve e discreto para {target}", nil, nil, "head" } },
+            battle = { { "encosta o ombro no de {target} por um instante", nil, "mounted outofreach", "body contact" } },
         },
     },
     discipline = {
@@ -131,6 +179,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "conta cada respiração de olhos fechados", nil, "selfundead", "eyes body" }, { "recita em silêncio uma velha regra de conduta", nil, nil, "voice" } },
             tend = { { "alisa as dobras da roupa até não sobrar nenhuma", nil, nil, "hand body" } },
         },
+        toward = {
+            greet = { { "endireita a postura e faz uma saudação respeitosa a {target}", nil, nil, "body" }, { "fecha os olhos por um instante e inclina a cabeça para {target}", nil, nil, "eyes head" } },
+            battle = { { "junta o indicador e o polegar e pede a {target} atenção e paciência", nil, nil, "hand" } },
+        },
     },
     holy = {
         legend = { "Mesmo quem não crê em nada prefere a companhia {dele|dela} nas horas ruins.", "A fé {dele|dela} não faz sermão: senta ao lado e escuta." },
@@ -139,6 +191,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "junta as mãos e murmura uma prece curta", nil, nil, "hand voice" }, { "sorri com brandura ao recordar alguém que melhorou", nil, nil, "face" } },
             tend = { { "lava as mãos com o vagar de quem cumpre um rito", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "une as palmas e faz uma leve vênia a {target}", nil, nil, "hand head" }, { "recebe {target} com um sorriso acolhedor e a mão aberta", nil, nil, "hand face" } },
+            battle = { { "pousa a mão no ombro de {target} em sinal de apoio", nil, "mounted outofreach", "hand contact" } },
         },
     },
     shadow = {
@@ -149,6 +205,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "inclina a cabeça como quem escuta um sussurro", nil, nil, "head" }, { "murmura sílabas que não pertencem a conversa nenhuma", nil, nil, "voice" } },
             tend = { { "esfrega as têmporas até aquietar os pensamentos", nil, nil, "hand head" } },
         },
+        toward = {
+            greet = { { "inclina a cabeça bem devagar para {target}", nil, nil, "head" }, { "abre lentamente os dedos num aceno enigmático para {target}", nil, nil, "hand face" } },
+            battle = { { "põe-se ao lado de {target} e lhe passa com o olhar uma calma estranha", nil, "mounted", "body eyes" } },
+        },
     },
     elements = {
         legend = { "Dizem que o tempo muda de humor quando {ele|ela} se zanga.", "{Ele|Ela} fala da terra, do fogo e do raio como quem fala de parentes geniosos." },
@@ -157,6 +217,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "ergue o rosto como quem cheira uma tempestade", nil, nil, "head face" }, { "bate o pé no chão e espera a resposta da terra", nil, "mounted", "body" } },
             tend = { { "esfarela um torrão entre os dedos e o devolve ao chão", "outdoors", "mounted", "hand" } },
+        },
+        toward = {
+            greet = { { "acena para {target} de braço erguido como quem chama o vento", nil, nil, "hand" }, { "volta a palma para o céu e depois para a terra em saudação a {target}", nil, nil, "hand" } },
+            battle = { { "pisa firme no chão e convida {target} com um gesto a fazer o mesmo", nil, "mounted", "body hand" } },
         },
     },
     enhancement = {
@@ -167,6 +231,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "abre e fecha os dedos como se sentisse faíscas neles", nil, nil, "hand" }, { "gira os ombros para soltar a força presa nos braços", nil, nil, "body" } },
             tend = { { "enrola tiras de couro em volta dos punhos", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "ergue o punho bem alto num cumprimento alegre a {target}", nil, nil, "hand face" }, { "acena para {target} com um amplo e vigoroso movimento do braço", nil, nil, "body" } },
+            battle = { { "dá dois socos no ar para animar {target}", nil, nil, "hand" } },
+        },
     },
     waters = {
         legend = { "A voz {dele|dela} acalma como barulho de riacho em noite quente.", "{Ele|Ela} cuida dos outros sem pressa, do jeito que a maré lava a areia." },
@@ -175,6 +243,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "balança o cantil junto ao ouvido e escuta a água", nil, nil, "hand head" }, { "murmura uma cantiga que sobe e desce como a maré", nil, nil, "voice" } },
             tend = { { "molha um pano e o passa no rosto e no pescoço", nil, nil, "hand face" } },
+        },
+        toward = {
+            greet = { { "desenha uma onda no ar com a mão e sorri para {target}", nil, nil, "hand face" }, { "inclina-se com suavidade e sorri para {target}", nil, "mounted", "body face" } },
+            battle = { { "respira devagar junto de {target} para marcar um ritmo tranquilo", nil, "selfundead selftauren", "body" } },
         },
     },
     arcane = {
@@ -185,6 +257,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "traça no ar um diagrama que ninguém mais vê", nil, nil, "hand" }, { "refaz um cálculo de cabeça movendo os lábios", nil, nil, "head" } },
             tend = { { "limpa uma mancha de tinta dos dedos", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "acena com o ar pensativo e um sorriso para {target}", nil, nil, "hand face" }, { "traça com o dedo um pequeno floreio luminoso para saudar {target}", nil, nil, "hand" } },
+            battle = { { "levanta três dedos para {target} e vai baixando um a um em contagem", nil, nil, "hand" } },
+        },
     },
     fire = {
         legend = { "A paciência {dele|dela} dura o mesmo que um graveto seco.", "Quando {ele|ela} se anima, quem está perto jura que a sala esquentou." },
@@ -193,6 +269,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "tamborila os dedos com impaciência", nil, nil, "hand" }, { "estala os dedos como se quisesse tirar deles uma faísca", nil, nil, "hand" } },
             tend = { { "sacode a fuligem das mangas", nil, nil, "hand body" } },
+        },
+        toward = {
+            greet = { { "acende uma faísca entre os dedos em saudação a {target}", nil, nil, "hand" }, { "levanta as duas mãos ao ver {target} e sorri", nil, nil, "hand face" } },
+            battle = { { "bate a mão no próprio braço e mostra a {target} que está [pronto|pronta] para começar", nil, nil, "hand" } },
         },
     },
     frost = {
@@ -203,6 +283,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "observa a geada se formar na ponta dos dedos", nil, nil, "hand eyes" }, { "fica imóvel com o semblante liso de um lago congelado", nil, nil, "face" } },
             tend = { { "esfrega o cajado até tirar dele a última nódoa", "staff", nil, "hand" } },
         },
+        toward = {
+            greet = { { "saúda {target} com um aceno sereno de cabeça", nil, nil, "head" }, { "faz com dois dedos um gesto contido de cumprimento para {target}", nil, nil, "hand" } },
+            battle = { { "repassa com {target} o essencial em poucos gestos precisos", nil, nil, "hand" } },
+        },
     },
     affliction = {
         legend = { "Quem {o|a} contraria costuma ter uma semana péssima e não saber por quê.", "{Ele|Ela} sorri como quem pode esperar muito mais do que os outros." },
@@ -211,6 +295,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "esfrega uma folha seca até virar pó", nil, nil, "hand" }, { "sorri de leve ao repassar uma lista de desafetos", nil, nil, "face" } },
             tend = { { "ata com linha preta um saquinho de ervas secas", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "dirige a {target} um sorriso cortês e demorado em cumprimento", nil, nil, "face" }, { "recua um passo e faz uma reverência educada a {target}", nil, "mounted", "body head" } },
+            battle = { { "sorri com paciência para {target} como quem diz que tudo vem a seu tempo", nil, nil, "face" } },
         },
     },
     demons = {
@@ -221,6 +309,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "ensaia em voz baixa as palavras de um pacto", nil, nil, "voice" }, { "esboça com o dedo os traços de um círculo de contenção", nil, nil, "hand" } },
             tend = { { "limpa dos dedos o pó de giz", nil, nil, "hand" } },
         },
+        toward = {
+            greet = { { "descreve com a mão um gesto formal de saudação a {target}", nil, nil, "hand" }, { "ergue a cabeça e dirige a {target} um cumprimento de cortesia medida", nil, nil, "head" } },
+            battle = { { "assente para {target} como quem confirma um acordo", nil, nil, "head" } },
+        },
     },
     destruction = {
         legend = { "Onde {ele|ela} perde a paciência, costuma sobrar pouca coisa em pé.", "Há um cheiro de coisa chamuscada que parece {o|a} acompanhar." },
@@ -229,6 +321,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "fita as próprias mãos como quem vigia um incêndio", nil, nil, "hand eyes" }, { "solta um riso baixo com um brilho sombrio nos olhos", nil, nil, "voice eyes" } },
             tend = { { "espana a cinza das roupas", nil, nil, "hand body" } },
+        },
+        toward = {
+            greet = { { "abre um sorriso franco e acena sem cerimônia para {target}", nil, nil, "hand face" }, { "ergue o queixo depressa num cumprimento sem rodeios a {target}", nil, nil, "head" } },
+            battle = { { "estala os nós dos dedos e sorri confiante para {target}", nil, nil, "hand face" } },
         },
     },
     balance = {
@@ -239,6 +335,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "procura no céu a posição da lua", "night outdoors", nil, "eyes head" }, { "equilibra um graveto na ponta do dedo", nil, nil, "hand" } },
             tend = { { "separa sementes por cor e as guarda", nil, nil, "hand eyes" } },
         },
+        toward = {
+            greet = { { "cumprimenta {target} com um movimento calmo de cabeça e um sorriso sereno", nil, nil, "head face" }, { "leva a mão ao peito e depois a abre para {target} num cumprimento", nil, nil, "hand" } },
+            battle = { { "põe-se lado a lado com {target} e combina por gestos quem olha cada lado", nil, "mounted", "body" } },
+        },
     },
     feral = {
         legend = { "{Ele|Ela} fareja encrenca antes que ela dobre a esquina.", "Há algo no andar {dele|dela} que faz os cães latirem e os gatos prestarem respeito." },
@@ -248,6 +348,10 @@ FRP.addLanguage("pt", { ways = {
             think = { { "fareja o ar com o queixo erguido", nil, "selfundead", "head face" }, { "se espreguiça como um grande felino", nil, "mounted selfundead", "body" } },
             tend = { { "coça atrás da orelha com gosto", nil, nil, "hand head" } },
         },
+        toward = {
+            greet = { { "inclina a cabeça de lado como um animal curioso e ergue a mão para {target}", nil, nil, "head hand" }, { "toca o próprio nariz e acena amistosamente para {target}", nil, nil, "hand head" } },
+            battle = { { "sacode o corpo como uma fera antes da caçada e olha [animado|animada] para {target}", nil, "mounted", "body eyes" } },
+        },
     },
     restoration = {
         legend = { "Planta que {ele|ela} toca vinga, até a que já tinha sido dada por perdida.", "{Ele|Ela} cuida de gente como de canteiro: com terra nas unhas e sem alarde." },
@@ -256,6 +360,10 @@ FRP.addLanguage("pt", { ways = {
         alone = {
             think = { { "revira na palma um punhado de sementes", nil, nil, "hand eyes" }, { "se ajoelha para admirar um matinho que teima em crescer", "outdoors", "mounted", "body eyes" } },
             tend = { { "limpa a terra de baixo das unhas", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = { { "oferece a {target} uma semente na palma da mão à guisa de cumprimento", nil, nil, "hand face" }, { "dirige a {target} um aceno gentil com a cabeça", nil, nil, "head" } },
+            battle = { { "passa a {target} num sorriso a certeza de que tudo vai acabar bem", nil, nil, "face" } },
         },
     },
 } })

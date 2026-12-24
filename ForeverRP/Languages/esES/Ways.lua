@@ -79,6 +79,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "limpia el arma con un trapo sin dejar un rincón", "weapon", nil, "hand" } },
         },
+        toward = {
+            greet = {
+                { "endereza la espalda y saluda a {target} con la mano", nil, "mounted", "body hand" },
+                { "planta bien los pies y saluda a {target} con un cabeceo firme", nil, "mounted", "body head" },
+            },
+            battle = {
+                { "estrecha con fuerza el antebrazo de {target} para darle ánimo", nil, "mounted outofreach", "hand contact" },
+            },
+        },
     },
     fury = {
         legend = {
@@ -102,6 +111,15 @@ FRP.addLanguage("es", { ways = {
                 { "descarga una patada contra el suelo y resopla entre dientes", nil, nil, "body face" },
             },
             tend = { { "se aprieta las ataduras de la ropa a tirones", nil, nil, "hand body" } },
+        },
+        toward = {
+            greet = {
+                { "alza la mano con brío para saludar a {target}", nil, nil, "hand" },
+                { "saluda a {target} con un cabeceo enérgico", nil, nil, "head" },
+            },
+            battle = {
+                { "alza el puño junto a {target} con una sonrisa de puro arrojo", nil, nil, "hand face" },
+            },
         },
     },
     bulwark = {
@@ -127,6 +145,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "ajusta una a una las correas del escudo", "shield", nil, "hand eyes" } },
         },
+        toward = {
+            greet = {
+                { "se hace a un lado para dejar sitio a {target} y saluda con la mano", nil, "mounted", "body hand" },
+                { "saluda a {target} dándose con el puño en el pecho", nil, nil, "hand body" },
+            },
+            battle = {
+                { "se planta entre {target} y el peligro", nil, "mounted", "body" },
+            },
+        },
     },
     light = {
         legend = {
@@ -150,6 +177,15 @@ FRP.addLanguage("es", { ways = {
                 { "se lleva una mano al pecho y musita unas palabras de consuelo", nil, nil, "hand voice" },
             },
             tend = { { "se frota los dedos doloridos uno por uno", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = {
+                { "lleva la mano abierta al pecho e inclina un poco el cuerpo ante {target}", nil, nil, "hand body" },
+                { "sonríe a {target} y alza la mano como quien bendice el encuentro", nil, nil, "face hand" },
+            },
+            battle = {
+                { "entrelaza las manos y respira hondo al lado de {target}", nil, "selftauren selfundead", "hand body" },
+            },
         },
     },
     aegis = {
@@ -175,6 +211,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "revisa uno por uno los cierres de su atuendo y los aprieta bien", nil, nil, "hand" } },
         },
+        toward = {
+            greet = {
+                { "cede el paso a {target} con una cortés inclinación", nil, "mounted", "body" },
+                { "muestra a {target} la palma abierta en señal de bienvenida", nil, nil, "hand" },
+            },
+            battle = {
+                { "se sitúa a la par de {target} para cubrirle el costado", nil, "mounted", "body" },
+            },
+        },
     },
     retribution = {
         legend = {
@@ -198,6 +243,15 @@ FRP.addLanguage("es", { ways = {
                 { "sostiene el arma en alto un instante como si hiciera un juramento", "weapon", nil, "hand" },
             },
             tend = { { "bruñe el metal del arma hasta que no queda mancha", "weapon", nil, "hand eyes" } },
+        },
+        toward = {
+            greet = {
+                { "se cuadra y saluda a {target} con la barbilla alta", nil, nil, "head body" },
+                { "da un taconazo y saluda a {target} con toda formalidad", nil, "mounted selftauren", "body" },
+            },
+            battle = {
+                { "aprieta la mandíbula y asiente con firmeza mirando a {target}", nil, nil, "head face eyes" },
+            },
         },
     },
     beasts = {
@@ -223,6 +277,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "se quita de la capa los pelos de animal uno a uno", "cloak", nil, "hand" } },
         },
+        toward = {
+            greet = {
+                { "imita bajito el trino de un pájaro para saludar a {target}", nil, nil, "voice" },
+                { "se inclina un poco y saluda a {target} con una sonrisa tranquila", nil, "mounted", "body face" },
+            },
+            battle = {
+                { "da a {target} una palmada tranquila en el hombro", nil, "mounted outofreach", "hand contact" },
+            },
+        },
     },
     marksman = {
         legend = {
@@ -246,6 +309,15 @@ FRP.addLanguage("es", { ways = {
                 { "contiene el aliento y apunta con el arma a una marca imaginaria", "weapon", "selfundead", "hand body" },
             },
             tend = { { "revisa a contraluz cada pieza del arma", "weapon", nil, "hand eyes" } },
+        },
+        toward = {
+            greet = {
+                { "se lleva dos dedos a la ceja para saludar a {target}", nil, nil, "hand" },
+                { "entorna los ojos con simpatía y alza la mano hacia {target}", nil, nil, "eyes hand" },
+            },
+            battle = {
+                { "indica a {target} con un gesto que le guardará las espaldas", nil, nil, "hand" },
+            },
         },
     },
     survival = {
@@ -271,6 +343,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "remienda con hilo fuerte un roto de la capa", "cloak", nil, "hand" } },
         },
+        toward = {
+            greet = {
+                { "se sacude el polvo de la mano y saluda a {target}", nil, nil, "hand" },
+                { "se vuelve hacia {target} con una sonrisa franca", nil, nil, "body face" },
+            },
+            battle = {
+                { "señala a {target} el terreno más seguro donde pisar", nil, nil, "hand" },
+            },
+        },
     },
     assassin = {
         legend = {
@@ -294,6 +375,15 @@ FRP.addLanguage("es", { ways = {
                 { "hace rodar una moneda por los nudillos sin el menor ruido", nil, nil, "hand" },
             },
             tend = { { "limpia la hoja de la daga y la devuelve a su vaina", "dagger", nil, "hand" } },
+        },
+        toward = {
+            greet = {
+                { "hace a {target} una leve seña con la cabeza", nil, nil, "head" },
+                { "se inclina con elegancia ante {target} y sonríe de medio lado", nil, "mounted", "body face" },
+            },
+            battle = {
+                { "guiña un ojo a {target} con aire cómplice", nil, nil, "eyes face" },
+            },
         },
     },
     combat = {
@@ -319,6 +409,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "se ajusta el cinturón con dos tirones secos", "belt", nil, "hand" } },
         },
+        toward = {
+            greet = {
+                { "saluda a {target} de pasada con una sonrisa despreocupada", nil, nil, "hand face" },
+                { "dibuja una floritura ágil con la mano para saludar a {target}", nil, nil, "hand" },
+            },
+            battle = {
+                { "sacude las muñecas para soltarlas y sonríe a {target}", nil, nil, "hand face" },
+            },
+        },
     },
     subtlety = {
         legend = {
@@ -342,6 +441,15 @@ FRP.addLanguage("es", { ways = {
                 { "baja la capucha sobre los ojos y vigila desde la sombra", "hood", nil, "head eyes" },
             },
             tend = { { "se sacude de la ropa cualquier cosa que pueda tintinear", nil, nil, "hand body" } },
+        },
+        toward = {
+            greet = {
+                { "apenas mueve los dedos para saludar a {target}", nil, nil, "hand" },
+                { "dedica a {target} una reverencia apenas esbozada", nil, "mounted", "body" },
+            },
+            battle = {
+                { "se lleva un dedo a los labios e indica a {target} que irán a una", nil, nil, "hand face" },
+            },
         },
     },
     discipline = {
@@ -367,6 +475,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "alisa las arrugas de la ropa y remete cada pliegue", nil, nil, "hand body" } },
         },
+        toward = {
+            greet = {
+                { "cierra los ojos un instante y saluda a {target} con serenidad", nil, nil, "eyes hand" },
+                { "cruza las manos sobre el pecho y saluda a {target} sin prisa", nil, nil, "hand body" },
+            },
+            battle = {
+                { "posa una mano firme en el brazo de {target} para infundirle aplomo", nil, "mounted outofreach", "hand contact" },
+            },
+        },
     },
     holy = {
         legend = {
@@ -390,6 +507,15 @@ FRP.addLanguage("es", { ways = {
                 { "junta las manos e inclina la cabeza en recogimiento", nil, nil, "hand head" },
             },
             tend = { { "se lava las manos con esmero y las seca dedo a dedo", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = {
+                { "hace a {target} un gesto de bienvenida con el brazo", nil, nil, "hand" },
+                { "recibe a {target} con el rostro iluminado", nil, nil, "face" },
+            },
+            battle = {
+                { "promete a {target} con la mirada que velará por su vida", nil, nil, "eyes" },
+            },
         },
     },
     shadow = {
@@ -415,6 +541,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "encoge los hombros bajo la ropa como si le rozara un frío antiguo", nil, nil, "body" } },
         },
+        toward = {
+            greet = {
+                { "dedica a {target} una sonrisa tenue y enigmática", nil, nil, "face" },
+                { "ladea la cabeza al saludar a {target} como si escuchara algo lejano", nil, nil, "head" },
+            },
+            battle = {
+                { "se coloca junto a {target} y asiente despacio", nil, "mounted", "body head" },
+            },
+        },
     },
     elements = {
         legend = {
@@ -438,6 +573,15 @@ FRP.addLanguage("es", { ways = {
                 { "extiende la mano hacia el suelo y aguarda como quien toma un pulso", nil, "mounted", "hand body" },
             },
             tend = { { "se sacude la ceniza y el polvo de la ropa", nil, nil, "hand body" } },
+        },
+        toward = {
+            greet = {
+                { "saluda a {target} con el brazo extendido y los pies bien asentados", nil, "mounted", "body hand" },
+                { "deja que una chispa salte entre dos dedos al saludar a {target}", nil, nil, "hand" },
+            },
+            battle = {
+                { "apoya la mano en el suelo junto a {target} como quien pide fuerzas a la tierra", nil, "mounted", "hand body" },
+            },
         },
     },
     enhancement = {
@@ -463,6 +607,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "abre y cierra los puños para desentumecer los dedos", nil, nil, "hand" } },
         },
+        toward = {
+            greet = {
+                { "saluda a {target} con un movimiento corto y seguro del brazo", nil, nil, "hand body" },
+                { "saluda a {target} con la palma en alto y una sonrisa ancha", nil, nil, "hand face" },
+            },
+            battle = {
+                { "choca de buen humor su hombro contra el de {target}", nil, "mounted outofreach", "body contact" },
+            },
+        },
     },
     waters = {
         legend = {
@@ -486,6 +639,15 @@ FRP.addLanguage("es", { ways = {
                 { "tararea algo lento que suena a lluvia mansa", nil, nil, "voice" },
             },
             tend = { { "se refresca la cara con un poco de agua y suspira", nil, nil, "hand face" } },
+        },
+        toward = {
+            greet = {
+                { "saluda a {target} con un ademán lento y suave", nil, nil, "hand" },
+                { "saluda a {target} ahuecando las manos como quien ofrece agua", nil, nil, "hand" },
+            },
+            battle = {
+                { "respira despacio junto a {target} para contagiarle la calma", nil, "selftauren selfundead", "body" },
+            },
         },
     },
     arcane = {
@@ -511,6 +673,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "se limpia una mancha de tinta de los dedos", nil, nil, "hand" } },
         },
+        toward = {
+            greet = {
+                { "alza el índice en un saludo preciso a {target}", nil, nil, "hand" },
+                { "saluda a {target} haciendo girar un hilo de luz entre los dedos", nil, nil, "hand" },
+            },
+            battle = {
+                { "traza en el aire junto a {target} un esquema de lo que se avecina", nil, nil, "hand" },
+            },
+        },
     },
     fire = {
         legend = {
@@ -534,6 +705,15 @@ FRP.addLanguage("es", { ways = {
                 { "tamborilea con los dedos sin poder estarse [quieto|quieta]", nil, nil, "hand body" },
             },
             tend = { { "sacude el hollín de las mangas a manotazos", nil, nil, "hand body" } },
+        },
+        toward = {
+            greet = {
+                { "agita el brazo entero para saludar a {target}", nil, nil, "hand body" },
+                { "chasquea los dedos con alegría para saludar a {target}", nil, nil, "hand" },
+            },
+            battle = {
+                { "desentumece los hombros junto a {target} con ganas de que empiece la pelea", nil, nil, "body" },
+            },
         },
     },
     frost = {
@@ -559,6 +739,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "se frota las manos para devolverles el calor", nil, nil, "hand" } },
         },
+        toward = {
+            greet = {
+                { "alza la palma sin prisa para saludar a {target}", nil, nil, "hand" },
+                { "saluda a {target} con un cabeceo sereno", nil, nil, "head" },
+            },
+            battle = {
+                { "se queda inmóvil junto a {target} con la respiración lenta", nil, "mounted selftauren selfundead", "body" },
+            },
+        },
     },
     affliction = {
         legend = {
@@ -582,6 +771,15 @@ FRP.addLanguage("es", { ways = {
                 { "sonríe de medio lado como si algo lejano siguiera su curso", nil, nil, "face" },
             },
             tend = { { "se limpia bajo las uñas una mancha oscura que no sale", nil, nil, "hand eyes" } },
+        },
+        toward = {
+            greet = {
+                { "saluda a {target} con un gesto lento de quien tiene tiempo", nil, nil, "hand" },
+                { "inclina muy despacio la frente ante {target}", nil, nil, "head" },
+            },
+            battle = {
+                { "aguarda junto a {target} sin meter ninguna prisa", nil, nil, "body" },
+            },
         },
     },
     demons = {
@@ -607,6 +805,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "se ajusta los guantes dedo a dedo", "gloves", nil, "hand" } },
         },
+        toward = {
+            greet = {
+                { "hace a {target} una reverencia breve y precisa", nil, "mounted", "body" },
+                { "alza la mano con serena autoridad para saludar a {target}", nil, nil, "hand" },
+            },
+            battle = {
+                { "cierra el puño ante {target} como quien sella un pacto de ayuda", nil, nil, "hand" },
+            },
+        },
     },
     destruction = {
         legend = {
@@ -630,6 +837,15 @@ FRP.addLanguage("es", { ways = {
                 { "contempla sus manos como si aún humearan", nil, nil, "eyes" },
             },
             tend = { { "sacude las cenizas que se le han quedado en la ropa", nil, nil, "hand body" } },
+        },
+        toward = {
+            greet = {
+                { "saluda a {target} con un amplio ademán como quien abre un portón", nil, nil, "hand body" },
+                { "saluda a {target} agitando el puño con alborozo", nil, nil, "hand" },
+            },
+            battle = {
+                { "entrechoca los puños junto a {target} con ganas de arrasar", nil, nil, "hand" },
+            },
         },
     },
     balance = {
@@ -655,6 +871,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "se quita unas hojas enredadas en el pelo", nil, nil, "hand head" } },
         },
+        toward = {
+            greet = {
+                { "junta las manos y saluda a {target} con calma", nil, nil, "hand" },
+                { "señala el cielo y luego la tierra para saludar a {target}", nil, nil, "hand" },
+            },
+            battle = {
+                { "se planta junto a {target} con el peso repartido entre ambos pies", nil, "mounted", "body" },
+            },
+        },
     },
     feral = {
         legend = {
@@ -679,6 +904,15 @@ FRP.addLanguage("es", { ways = {
             },
             tend = { { "se rasca detrás de la oreja con muy poca ceremonia", nil, nil, "hand head" } },
         },
+        toward = {
+            greet = {
+                { "saluda a {target} con un movimiento juguetón de la cabeza", nil, nil, "head" },
+                { "saluda a {target} con un suave ronroneo", nil, nil, "voice" },
+            },
+            battle = {
+                { "roza con la frente el brazo de {target} como se hace en la manada", nil, "mounted outofreach", "head contact" },
+            },
+        },
     },
     restoration = {
         legend = {
@@ -702,6 +936,15 @@ FRP.addLanguage("es", { ways = {
                 { "acaricia una hoja con la yema del dedo como si le tomara el pulso", "outdoors", nil, "hand" },
             },
             tend = { { "se limpia la tierra de las uñas con una ramita", nil, nil, "hand" } },
+        },
+        toward = {
+            greet = {
+                { "se inclina hacia {target} y abre la mano como quien ofrece una semilla", nil, "mounted", "body hand" },
+                { "dedica a {target} una mirada cálida y un gesto amable de la mano", nil, nil, "eyes hand" },
+            },
+            battle = {
+                { "posa un instante la mano sobre la de {target} para darle sosiego", nil, "mounted outofreach", "hand contact" },
+            },
         },
     },
 }})

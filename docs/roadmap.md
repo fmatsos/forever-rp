@@ -135,7 +135,7 @@ Decided on 2026-12-24. One version, three subjects. The texts are written withou
 
 - **Source**: the points spent in each tree (`C_Traits.GetGroupCurrencyInfo`), by id, never by name. `GetSpecialization` knows one per class.
 - **Which way**: the tree with ten points and half of all those spent; else none, as with two equal trees. A setting imposes one of the three, or silence.
-- **Where**: speech and gestures, alone too; a page when a way is first taken and when another has lasted until the next day, once for each way; tinted sentences in the drafts; a witness's
+- **Where**: speech and gestures, toward others (greeting, before a fight) and alone; a page when a way is first taken and when another has lasted until the next day, once for each way; tinted sentences in the drafts; a witness's
   sentence in the legend, beside the three facts, which can be hidden.
 - **Trap**: a way taken before this version is no news. No text names a talent nor counts points.
 
@@ -156,7 +156,7 @@ By language, about: long stories 150, ways 400 (some 15 for each of 27 trees), t
 
 1. The probe (done, to be played on **two characters of one account**), the links and the mechanism of the long stories (done).
 2. Texts of the long stories (done: 152 in each language).
-3. Ways (done: some 440 texts in each language), then traits and challenges (done, some 240 texts in each language).
+3. Ways (done: some 520 texts in each language), then traits and challenges (done, some 240 texts in each language).
 4. The trial in the game, corrections, release.
 
 ### Done when

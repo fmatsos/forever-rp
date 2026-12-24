@@ -354,6 +354,12 @@ if FRP.WAY_TEXTS[LANG] or COMPLETE[LANG] then
                 end
             end
             sources["alone way " .. key] = { acts = own.alone.think, manners = {}, speech = speech }
+            for gesture, least in pairs({ greet = 2, battle = 1 }) do
+                local acts = own.toward and own.toward[gesture] or {}
+                assert(#acts >= least, "too few acts toward somebody, " .. gesture .. ", way " .. key)
+                for _, act in ipairs(acts) do once(act[1], key) end
+                sources["toward " .. gesture .. " way " .. key] = { acts = acts, manners = {}, speech = {} }
+            end
             sources["alone tend way " .. key] = { acts = own.alone.tend, manners = {}, speech = {} }
         end
     end
