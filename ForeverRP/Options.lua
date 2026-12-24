@@ -14,7 +14,7 @@ local DEFAULTS = {
     wheelOpen = "hold", wheelAt = "mouse", wheelSize = 95,
     -- Gestures: when and which
     players = true, npcs = true, npcPanel = true, gestureTitle = true, bubble = true, bubbleTime = 20,
-    telling = "full", speech = "some", allusions = "few",
+    telling = "full", speech = "some", allusions = "few", tongue = "none",
     -- Tooltips, journal
     legendTooltip = true, tooltipFacts = 2, metTooltip = true,
     drafts = true, draftsPrologue = true, draftsDeaths = true, draftsRegions = true, draftsPeople = true, draftsDeeds = true, draftsBooks = true,
@@ -160,6 +160,8 @@ local function gestures()
     if FRP.ALLUSIONS and FRP.ALLUSIONS[FRP.lang] then
         dropdown("allusions", L.OPT_ALLUSIONS, L.OPT_ALLUSIONS_TIP, { { "none", L.OFTEN_NEVER }, { "few", L.OFTEN_FEW }, { "many", L.OFTEN_MANY } })
     end
+    only(function() return FRP.tongue() ~= nil end, dropdown("tongue", L.OPT_TONGUE, L.OPT_TONGUE_TIP,
+        { { "none", L.OFTEN_NEVER }, { "few", L.OFTEN_FEW }, { "some", L.OFTEN_SOME }, { "many", L.OFTEN_MANY } }))
 end
 
 local function tooltips()

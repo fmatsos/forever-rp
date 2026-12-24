@@ -77,8 +77,13 @@ local function listed(names)
 end
 
 -- topic: the setting of what it tells (Options > Journal).
-local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", home = "Regions", enemy = "Regions", met = "People", companion = "People" }
-local function wanted(topic) return texts() and FRP.inCharacter() and FRP.setting("drafts") and FRP.setting("drafts" .. topic) end
+local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", home = "Regions", enemy = "Regions", met = "People", companion = "People",
+    hearth = "Regions", duel_won = "People", duel_lost = "People", duel_mortal = "People", mourning = "People" }
+-- last: the last page of all; after it, in Hardcore, a ghost writes nothing more.
+local function wanted(topic, last)
+    if not last and UnitIsDeadOrGhost("player") and FRP.hardcore() then return false end
+    return texts() and FRP.inCharacter() and FRP.setting("drafts") and FRP.setting("drafts" .. topic)
+end
 
 -- Today's draft of a kind that the player has not touched.
 local function todays(kind)
@@ -92,6 +97,10 @@ local function draft(kind, vars, moment, about, place)
     about.kind = kind
     FRP.addDraft(tell(kind, vars, place), moment or FRP.journalMoment(), about)
 end
+
+-- For the turns of a life (Turns.lua). draftOnce: once a day for each kind.
+FRP.draft = draft
+function FRP.draftOnce(kind, vars) if not todays(kind) then draft(kind, vars) end end
 
 ---------------------------------------------------------------- Deaths: one draft a day
 
@@ -133,12 +142,31 @@ end
 
 local fell -- { moment, flags, cause, killer, kind }: when, where and how, until one is back
 local function learnCause(death) if not death.cause then death.cause, death.killer, death.kind = causeOfDeath() end end
+-- In Hardcore nobody comes back to tell it: another hand writes the last page, at once. A few sentences drawn one by one: the book is
+-- found, how its owner died, it is closed.
+local function lastPage(death)
+    if fell ~= death then return end
+    fell = nil
+    local source = texts() and texts().last
+    if not source or not wanted("Deaths", true) then return end
+    local how = write(any(source[death.cause or "unknown"]), { killer = death.killer })
+    local space = FRP.grammar().pairs and "" or " "
+    FRP.addDraft(write(any(source.opening), {}) .. space .. how .. space .. write(any(source.closing), {}), death.moment, { kind = "last" })
+end
+FRP.on("PLAYER_LOGOUT", function() -- gone before the second had passed
+    if not fell or not FRP.hardcore() then return end
+    learnCause(fell)
+    lastPage(fell)
+end)
 FRP.on("PLAYER_DEAD", function()
     local flags = FRP.moment({}) -- the rain, the night, the company at that very moment; not the fight nor the mount, which would explain
     flags.afterfight, flags.returned, flags.mounted, flags.group = nil, nil, nil, IsInGroup()
     local death = { moment = FRP.journalMoment(), flags = flags }
     fell = death
-    C_Timer.After(1, function() learnCause(death) end)
+    C_Timer.After(1, function()
+        learnCause(death)
+        if FRP.hardcore() then lastPage(death) end
+    end)
 end)
 -- One time in two by its kind, when it is known and no other was at it.
 local function tellCause(death)
@@ -275,6 +303,7 @@ local function exchanged(guid, name)
     told[guid] = true
     local e = FRP.encounter(guid)
     if not e then return end
+    e.close = true
     name = name:match("^(%S+)") or name
     if e.days >= FRP.COMPANION_DAYS then
         if not e.companion then draft("companion", { names = name }) end

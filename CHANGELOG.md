@@ -4,7 +4,17 @@ What changes for the player, version by version.
 
 ## Unreleased
 
+### New
+
+- **The tongue of your people**: with someone of your own people, your character may speak aloud in Dwarvish, Darnassian, Troll... The others
+  hear it without understanding. Off at first: *Gestures > What you say*. Humans and orcs only have the common tongue of their side.
+- **New pages of the journal**: the inn you make your home, your first ride, a duel won or lost.
+- **Hardcore**: as nobody comes back there, another hand writes the last page of the journal, as soon as you die. The death of someone you had met
+  is mourned, and a duel to the death has its own words. If the character moves to another ruleset and lives again, the journal goes on.
+
 ### Changed
+
+- The dead are no longer offered gestures.
 
 - Ready for the next version of the game (1.60.2): the addon will not be listed as out of date.
 - In your own lines, the marks are now in English: `{target}`, `{me}`, `{place}`. Lines already written are converted by themselves.

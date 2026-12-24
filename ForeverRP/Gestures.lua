@@ -54,6 +54,7 @@ local function declined(name, sex)
     for case = 1, 5 do forms[case] = FRP.filled(forms[case]) or name end
     return forms
 end
+FRP.declined = declined
 
 -- {m|f} agrees with the target, [m|f] with one's own character; then {target}, {me}, {salutation}, {place}; {target:2}
 -- is the name in the second of the cases above.
@@ -127,13 +128,31 @@ function FRP.chooseLine(gesture, target, aloud)
     return line, pieces
 end
 
+-- The tongue of one's people, besides the one the whole side speaks: { its name, id }; nil when there is none (humans, orcs).
+function FRP.tongue()
+    local _, common = GetDefaultLanguage()
+    for i = 1, GetNumLanguages() do
+        local name, id = GetLanguageByIndex(i)
+        if id ~= common then return { name, id } end
+    end
+end
+-- To one's own people, now and then, as the player chose: whoever is of another people hears it without understanding.
+local TONGUE_SHARE = { none = 0, few = 0.2, some = 0.5, many = 0.8 } -- setting "tongue"
+local function tongueFor(target)
+    local _, race = UnitRace("player")
+    return not target.npc and target.race == race and math.random() < TONGUE_SHARE[FRP.setting("tongue")] and FRP.tongue() or nil
+end
+
 -- What a click will do, chosen beforehand to be shown on hover: { line, raw, move = game emote, text = what is written, in
--- channel }. Nothing when the gesture has no line any more.
+-- channel, tongue = in which language }. Another tongue only goes with what is said (/say), never with a line told (/e).
+-- Nothing when the gesture has no line any more.
 function FRP.prepareGesture(gesture, target)
     local how = FRP.telling(gesture)
-    local line, raw = FRP.chooseLine(gesture, target, how == "words")
+    local tongue = tongueFor(target)
+    local line, raw = FRP.chooseLine(gesture, target, how == "words" or tongue ~= nil)
     if not line then return nil end
     local move, words = how ~= "text" and FRP.moveFor(gesture, raw) or nil, FRP.spokenPart(line)
+    if tongue and words then return { line = line, raw = raw, move = move, text = words, channel = "SAY", tongue = tongue } end
     if how == "words" and (move or words) then return { line = line, raw = raw, move = move, text = words, channel = "SAY" } end
     return { line = line, raw = raw, move = move, text = line, channel = "EMOTE" }
 end
@@ -152,7 +171,7 @@ function FRP.sendGesture(target, prepared)
     if C_ChatInfo.InChatMessagingLockdown() then return FRP.print("%s", L.LOCKDOWN) end
     local line, raw = prepared.line, prepared.raw
     if prepared.move then perform(prepared.move, target) end
-    if prepared.text then C_ChatInfo.SendChatMessage(prepared.text, prepared.channel) end
+    if prepared.text then C_ChatInfo.SendChatMessage(prepared.text, prepared.channel, prepared.tongue and prepared.tongue[2]) end
     if type(raw) == "table" then -- generated: the pieces it is made of
         FRP.markPieces(raw)
         raw = line
@@ -444,7 +463,11 @@ end
 -- Group members met: recorded when their identity can be read (in town, before the dungeon).
 FRP.on("GROUP_ROSTER_UPDATE", function()
     local prefix, count = IsInRaid() and "raid" or "party", IsInRaid() and GetNumGroupMembers() or GetNumGroupMembers() - 1
-    for i = 1, count do FRP.meetUnit(prefix .. i) end
+    for i = 1, count do
+        FRP.meetUnit(prefix .. i)
+        local e = FRP.encounter(UnitGUID(prefix .. i))
+        if e then e.close = true end
+    end
 end)
 
 FRP.on("PLAYER_LOGIN", function()

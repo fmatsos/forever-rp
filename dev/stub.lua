@@ -376,3 +376,17 @@ function NotifyInspect() inspections = inspections + 1 end
 bags = {}
 C_Container = { GetContainerNumSlots = function(bag) return bag == 0 and #bags or 0 end, GetContainerItemID = function(_, slot) return bags[slot] end }
 C_Item.GetItemCount = function() return 0 end
+-- The tongues of a dwarf, the inn, the mounts, the ruleset, the end of a duel.
+languages = { { "Commun", 7 }, { "Nain", 6 } }
+function GetDefaultLanguage() return unpack(languages[1]) end
+function GetNumLanguages() return #languages end
+function GetLanguageByIndex(i) return unpack(languages[i]) end
+hearth = "Taverne du Brasseur"
+function GetBindLocation() return hearth end
+collectedMounts = {}
+C_MountJournal = { GetMountIDs = function() return { 6 } end, GetMountInfoByID = function(id)
+    return "Bélier", 1, 1, false, collectedMounts[id] ~= nil, 0, false, true, 1, false, collectedMounts[id] ~= nil, id
+end }
+hardcore = false
+C_GameRules.IsHardcoreActive = function() return hardcore end
+DUEL_WINNER_KNOCKOUT, DUEL_WINNER_RETREAT = "%1$s a triomphé de %2$s lors d'un duel", "%2$s s'enfuit de son duel contre %1$s"

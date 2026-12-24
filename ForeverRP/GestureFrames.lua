@@ -17,6 +17,7 @@ local function gestureEntry(gesture, target)
     local function choose()
         prepared = FRP.prepareGesture(gesture, target)
         entry.preview = prepared and prepared.text and FRP.sentence(prepared.text)
+        if prepared and prepared.tongue then entry.preview = ("[%s] %s"):format(prepared.tongue[1], entry.preview) end -- as the chat shows it
         entry.move = prepared and prepared.move
     end
     entry.click = function()
@@ -53,7 +54,7 @@ local function suited(unit, target)
 end
 
 local function gesturesFor(unit)
-    if not UnitExists(unit) or not FRP.inCharacter() then return nil end
+    if not UnitExists(unit) or not FRP.inCharacter() or UnitIsDeadOrGhost("player") then return nil end -- the dead make no gesture
     local target = FRP.unitTarget(unit) -- none when the client keeps who it is secret
     if not target or not UnitIsFriend("player", unit) or UnitIsUnit(unit, "player") then return nil end
     if not FRP.setting(unit == "npc" and "npcPanel" or UnitIsPlayer(unit) and "players" or "npcs") then return nil end
@@ -135,7 +136,7 @@ local function addressed(full, guid, title, token)
     -- Someone else's Forever RP: the movement, then the line that tells it. One gesture, and the movement says more of its kind.
     if token then moved[guid] = GetTime() elseif GetTime() - (moved[guid] or -10) < 2 then return end
     FRP.gestureReceived(guid, full, token)
-    if not FRP.inCharacter() or not FRP.setting("bubble") or InCombatLockdown() then return end
+    if not FRP.inCharacter() or not FRP.setting("bubble") or InCombatLockdown() or UnitIsDeadOrGhost("player") then return end
     offerReply(sender(full, guid), title, FRP.EMOTE_KIND[token] or "other", token)
 end
 
@@ -179,3 +180,8 @@ FRP.on("PLAYER_REGEN_DISABLED", function()
     FRP.showGestures(true)
 end)
 FRP.on("PLAYER_REGEN_ENABLED", function() FRP.updateGestures() end)
+FRP.on("PLAYER_DEAD", function()
+    sources.reply = nil
+    FRP.updateGestures()
+end)
+FRP.onReturn(function() FRP.updateGestures() end)

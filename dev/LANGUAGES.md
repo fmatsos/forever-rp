@@ -16,6 +16,7 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `PiecesFeasts.lua`, `Feasts.lua` | pieces and drafts for the feasts of the calendar (World.lua) |
 | `Moments.lua` | `moments`: the sentence of the moment added to a draft, by subject and tone: short, alone, true whenever the subject is (rain, inn, a feast...) |
 | `Deaths.lua` | `deaths`: how one died, by cause, by kind of creature and by tone; `{killer}` is the killer's name |
+| `Turns.lua` | `turns`: the turns of a life, by tone: a hearth, a first ride, duels, someone's death; and `last`, the last page in Hardcore, written by another hand: an opening, how the owner died, a closing |
 | `Books.lua` | `books`: a thought after reading, by object id: `name` as the client shows it, then `{ rough, noble, mysterious, jovial }` or `{ rough, polite }`; `{title}` |
 | `GearTexts.lua` | `gear` by item id and `fine` by type: `note` for the journal, `say` to who wears it; and the witness's sentence of each famous piece; `{item}` |
 | `Frames.lua` | `frames`: short sentences that go before (`open`) or after (`close`) the texts of these three files |

@@ -109,6 +109,8 @@ flowchart LR
 - **The person.** Some 700 people of the world have words written for them: one does not talk to a king as one does to the
   brewer of Kharanos.
 - **What they wear.** Greeting a player near you, your character may remark on a famous or an epic piece of theirs.
+- **Your tongue.** If you wish, your character sometimes speaks Dwarvish, Darnassian or Troll to their own people. The others
+  hear it without understanding.
 - **The feasts.** Winter Veil, Hallow's End or the Midsummer Fire Festival bring their own acts and words while they last.
 
 ### Few repeats
@@ -163,6 +165,8 @@ The addon writes what it saw happen, in the first person and in your character's
 | Feasts | Once per feast, when you rest |
 | Books, plaques, tombs | The first time you read one of 89 of them; three a day at most |
 | People met | When gestures went both ways with another player; one per day, with every name |
+| Turns of a life | An inn made your home, your first ride, a duel won or lost |
+| Hardcore | The last page, written by another hand when you die; the news that someone you had met is dead |
 | Deeds, crafts, factions, gear | When a new fact enters your legend, or the first time you wear a remarkable piece; three small ones a day at most, the great ones always |
 
 Each language has more than 5,000 texts for them, spread over the four tones. Two times in three, the text for a region or a
@@ -247,6 +251,8 @@ Played by one person so far, in French.
 - [x] Full legend, allusions and journal drafts in every language
 - [x] Lines that suit the weather, the gear and the moment in every language
 - [ ] Pages handed over between two players, letters
+- [ ] Speaking the tongue of one's people
+- [ ] Hardcore: prepared from the client's own code, before the ruleset opens
 - [ ] Legends shown to other players: yours stays on your side for now
 
 No native speaker has proofread the other languages yet. Corrections are welcome: see [how a language is written](dev/LANGUAGES.md).

@@ -70,6 +70,7 @@ function FRP.addLanguage(lang, T)
     whole(FRP.VOICES, T.voices)
     whole(FRP.ACCENTS, T.accents)
     whole(FRP.DRAFTS, T.drafts)
+    for kind, texts in pairs(T.turns or {}) do FRP.DRAFTS[lang][kind] = texts end -- after Journal.lua
     whole(FRP.PLACES, T.places)
     whole(FRP.ALLUSIONS, T.allusions)
     whole(FRP.PEOPLE, T.people)

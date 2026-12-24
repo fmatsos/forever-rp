@@ -119,6 +119,17 @@ do
             assert(#list >= least, "moment " .. flag .. " " .. tone .. ": " .. #list .. " sentences, " .. least .. " wanted")
         end
     end
+    -- The turns of a life, and the last page, which another hand writes.
+    for kind, need in pairs({ hearth = { 5, "place" }, mount = { 5 }, duel_won = { 5, "names" }, duel_lost = { 5, "names" }, duel_mortal = { 4, "names" }, mourning = { 5, "names" } }) do
+        for _, tone in ipairs(FRP.TONES) do
+            assert(#drafts[kind][tone] >= need[1], kind .. " " .. tone)
+            for _, source in ipairs(drafts[kind][tone]) do checkDraft(source, kind .. " " .. tone, need[2]) end
+        end
+    end
+    for part, least in pairs({ opening = 8, closing = 8, creature = 5, pack = 4, player = 4, fall = 4, drowning = 4, fire = 4, slime = 3, fatigue = 3, unknown = 4 }) do
+        assert(#drafts.last[part] >= least, "last " .. part)
+        for _, source in ipairs(drafts.last[part]) do checkDraft(source, "last " .. part, (part == "creature" or part == "pack") and "killer" or nil) end
+    end
     -- How one died, what one read, what is worn, and the frames around them.
     local function name(source, key, where) -- {key} at most, alone between two marks: any name, with or without an article
         assert(not source:gsub("{" .. key .. "}", ""):find("{%a+}"), where .. ": " .. source)

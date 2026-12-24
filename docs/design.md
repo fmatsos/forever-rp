@@ -525,5 +525,21 @@ A draft kept, changed or discarded belongs to the player: the addon does not com
 - **Deaths** (`Drafts.lua`, `Deaths.lua`): eight causes, and eight kinds of creatures as long as the client still sees the killer. A recap already told is not used again. Player, pet or totem of a player: never named. If nothing can be read, the general texts. The sentence of the moment is that of the instant of death, without the fight.
 - **Books** (`FRP.bookFor`, `Books.lua`): 89 works, recognized by the object, else by the title; once each, three a day.
 - **Gear** (`Gear.lua`, `GearTexts.lua`): 285 famous pieces, and any rare or epic piece by its type. In the journal, a page the first time, for the most remarkable one; neither what one wore when logging in, nor what lay in the bags. In the legend, as long as it is worn, without a date. On another player: inspection of the target, near, out of combat, once per person, never while the player inspects; only famous or epic pieces are remarked upon.
+- **Turns of a life** (`Turns.lua`): the inn one makes one's home (`HEARTHSTONE_BOUND`, once per inn), the first ride (in the saddle for the first time; whoever could already ride gets none), a duel won or lost, once a day each. The client only tells the end of a duel in a sentence, made from its own strings (`DUEL_WINNER_...`): one's own name is looked for in it.
 - **Variety** (`FRP.framed`, `Frames.lua`): twelve openings and twelve endings by tone and by subject, drawn at random around the text.
 - **Following the game**: `dev/update/`, guide in [`dev/UPDATING.md`](../dev/UPDATING.md).
+
+## 15. Hardcore
+
+The ruleset opens on 2027-02-04: death is final there, a dead character stays as a ghost who can only talk, and may be moved to another ruleset, where it lives again. `C_GameRules.IsHardcoreActive()` tells it (`FRP.hardcore`).
+
+- **The last page**: elsewhere a death is told on the return; here it is written one second after it, or on the way out if one leaves at once. The character can no longer hold the pen: another hand writes, whoever found the book. Three sentences drawn apart: the book is found, how its owner died, it is closed.
+- **A ghost** writes nothing more and is offered no gesture (this last one in every ruleset).
+- **Mourning**: `HARDCORE_DEATHS` announces deaths, those of the guild or of everybody as the options of the game say. Only someone one has known gets a page, once: gestures both ways, a group together, or met on several days.
+- **Duel to the death**: the one who is challenged gets `DUEL_TO_THE_DEATH_REQUESTED`; the one who asks gets nothing, so the loser lying dead tells it.
+- **Moved to another ruleset**: the journal goes on, if the client keeps what was saved. To be checked.
+- **None of this has been tried in the game**, since the ruleset is not open.
+
+## 16. The tongue of one's people
+
+The client knows the languages of a character (`GetNumLanguages`, `GetLanguageByIndex`): the common one of the side, and that of the people for all but humans and orcs. With someone of the same people, a share of the gestures chosen by the player (none at first) becomes the movement and the words alone, with /say in that language: a line told with /e has no language. The tooltip shows it as the chat does: "[Dwarvish] ...".
