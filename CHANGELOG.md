@@ -2,6 +2,21 @@
 
 What changes for the player, version by version.
 
+## Unreleased
+
+### Changed
+
+- **The journal is an open book**: two facing pages on old paper, with the binding of the game's own spellbook, instead of a grey window.
+- **A long day is read by turning the pages**, with the arrows in the corners or the mouse wheel: no more scrolling. What does not fit goes on
+  overleaf.
+- Titles and moments are in an ornate hand, and the buttons match the binding: above the pages to go somewhere, under the text for what one
+  does with it.
+- The box to tick an entry shows when the mouse is over it, or once it is ticked.
+
+### Known limits
+
+- The new book has not been seen in game yet.
+
 ## 0.5.0 - 2026-12-24
 
 ### New

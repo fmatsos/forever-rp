@@ -71,6 +71,7 @@ function CreateFrame(_, name)
     function f:IsMouseOver() return self.mouse == true end
     function f:SetSize(w, h) self.width, self.height = w, h end
     function f:SetWidth(w) self.width = w end
+    function f:SetHeight(h) self.height = h end
     function f:SetAlpha(a) self.alpha = a end
     function f:SetTexture(t) self.texture = t end
     function f:GetWidth() return self.width or 0 end
@@ -342,7 +343,8 @@ function SettingsPanel:GetLayout() return { AddInitializer = function(_, row) op
 function HideUIPanel(f) f:Hide() end
 
 -- Journal: the book's font, the reload it asks for.
-QuestFont = {}
+QuestFont, Fancy16Font = {}, {}
+C_Texture = { GetAtlasInfo = function() return { width = 810, height = 682 } end }
 function ScrollingEdit_OnCursorChanged() end
 function ScrollingEdit_OnUpdate() end
 SAY, EMOTE, GUILD = "Dire", "Emote", "Guilde"

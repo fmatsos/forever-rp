@@ -2,18 +2,22 @@ local _, FRP = ...
 
 -- What the addon's windows are made of.
 
--- A window one can drag and close.
+-- A window one can drag and close; without a title, it has no frame either: what it is made of is drawn by the caller.
 function FRP.window(name, width, height, title)
-    local f = CreateFrame("Frame", name, UIParent, "BasicFrameTemplateWithInset")
+    local f = CreateFrame("Frame", name, UIParent, title and "BasicFrameTemplateWithInset" or nil)
     f:SetSize(width, height)
     f:SetMovable(true)
     f:EnableMouse(true)
     f:RegisterForDrag("LeftButton")
     f:SetScript("OnDragStart", f.StartMoving)
     f:SetScript("OnDragStop", f.StopMovingOrSizing)
-    local heading = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
-    heading:SetPoint("TOP", 0, -5)
-    heading:SetText(title)
+    if title then
+        local heading = f:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+        heading:SetPoint("TOP", 0, -5)
+        heading:SetText(title)
+    else
+        CreateFrame("Button", nil, f, "UIPanelCloseButton"):SetPoint("TOPRIGHT", -8, -8)
+    end
     return f
 end
 

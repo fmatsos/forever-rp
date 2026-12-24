@@ -40,7 +40,10 @@ local function click(b) b.scripts.OnClick(b) end
 SlashCmdList.FOREVERRP("journal")
 local book = ForeverRPJournal
 assert(book:IsShown() and book.faces.page:IsShown() and book.blank:IsShown() and not book.unsaved:IsShown() and #FRP.journal() == 0)
+FRP.journalUnsaved = true
 click(book.write)
+assert(not book.reload:IsShown(), "a single button that saves")
+FRP.journalUnsaved = false
 assert(book.faces.write:IsShown() and not book.faces.page:IsShown() and book.when.text == "Au soir, Le Puits de la forge" and not book.delete:IsShown())
 book.text:SetText("  Rien de neuf.\nBu un |coup.  ")
 book.title:SetText("Le puits")
@@ -499,6 +502,58 @@ do
     click(book.index)
     assert(book.none:IsShown() and book.none.text == FRP.L.JOURNAL_BLANK)
     click(button(FRP.L.BACK))
+    ForeverRPCharDB.journal = kept
+end
+-- A long day runs over both sides, then overleaf: nothing is lost, no letter is cut, the arrows and the wheel go through it.
+do
+    local kept = ForeverRPCharDB.journal
+    function book.measure:GetStringHeight() return math.ceil(#self.text / 50) * 14 end
+    local function entry(text) return { at = 1, hour = 10, place = "Thelsamar", text = text } end
+    local function turn(by) book.faces.page.scripts.OnMouseWheel(book.faces.page, -by) end
+    for _, text in ipairs({ ("Une phrase assez courte. "):rep(158) .. "Fin.", ("山道。"):rep(440), ("é"):rep(1900) }) do
+        ForeverRPCharDB.journal = { { date = "a", entries = { entry("Avant.") } }, { date = "b", title = "Long", entries = { entry(text), entry("Ensuite.") } }, { date = "c", entries = { entry("Après.") } } }
+        book.search:SetText("")
+        click(book.index)
+        click(book.indexRows[2])
+        local said, turned, ticks = {}, 0, 0
+        while book.dayName.text == FRP.dayName(2) do
+            for _, row in ipairs(book.rows) do
+                if row:IsShown() then
+                    said[#said + 1] = row.text.text
+                    if row.pick:IsShown() then ticks = ticks + 1 end
+                    assert(-row.point[3] + row.height <= 520 - 78, "stays on the paper")
+                    assert(not row.text.text:find("^[\128-\191]") and not row.text.text:find("^。"), "cut in a letter, or before a full stop")
+                end
+            end
+            turned = turned + 1
+            click(book.next)
+        end
+        assert(turned == 2 and ticks == 2 and (table.concat(said):gsub(" ", "")) == (text .. "Ensuite."):gsub(" ", ""), turned .. " " .. ticks)
+        assert(book.dayName.text == FRP.dayName(3) and not book.next.enabled)
+        turn(1)
+        assert(book.dayName.text == FRP.dayName(3), "nothing after the last one")
+        turn(-1)
+        local last = 0
+        for _, row in ipairs(book.rows) do if row:IsShown() then last = last + 1 end end
+        assert(book.dayName.text == FRP.dayName(2) and book.rows[last].text.text == "Ensuite.", "back to the end of the day before")
+        turn(-1)
+        assert(book.dayName.text == FRP.dayName(2) and book.rows[1].moment.text ~= "" and book.previous.enabled)
+        turn(-1)
+        assert(book.dayName.text == FRP.dayName(1) and not book.previous.enabled)
+    end
+    -- The box of an entry: seen under the mouse, or ticked.
+    local row = book.rows[1]
+    row.showTick()
+    assert(row.pick.alpha == 0)
+    row.mouse = true
+    row.scripts.OnEnter(row)
+    assert(row.pick.alpha == 1)
+    row.mouse = false
+    pick(row.pick, true)
+    row.scripts.OnLeave(row)
+    assert(row.pick.alpha == 1)
+    pick(row.pick, false)
+    assert(row.pick.alpha == 0)
     ForeverRPCharDB.journal = kept
 end
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
