@@ -102,6 +102,26 @@ assert(not sources.target and not sources.alone)
 runTimers()
 assert(sources.alone)
 
+-- Told to say only the words: what one does alone, or the step of a scene, is still written when nobody speaks in it.
+do
+    local speech = FRP.setting("speech")
+    ForeverRPCharDB.telling = { rest = "words", halt = "words" }
+    ForeverRPDB.settings = ForeverRPDB.settings or {}
+    ForeverRPDB.settings.speech = "none"
+    local rest_, halt = FRP.prepareGesture("rest", FRP.NOBODY), FRP.prepareGesture("halt", FRP.NOBODY, 1)
+    assert(rest_.move == "SIT" and rest_.channel == "EMOTE" and rest_.text:find("^rest numéro"), rest_.text)
+    assert(halt.move == "SIT" and halt.channel == "EMOTE" and halt.text == "halt étape 1.", halt.text)
+    ForeverRPDB.settings.speech, ForeverRPCharDB.telling = speech, nil
+end
+
+-- A reply asked for while one stands still: once it is over, what one does alone comes, without a step.
+walk() stop()
+fire("CHAT_MSG_TEXT_EMOTE", "Aldric Ventegris vous fait signe.", "Aldric Ventegris", "", "", "", "", 0, 0, "", 0, 42, "Player-1-0002")
+assert(sources.reply)
+runTimers()
+assert(not sources.reply and sources.alone and ForeverRPBar:IsShown())
+ForeverRPDB.encounters = {}
+
 -- A scene: three steps, a click each, nothing by itself.
 local function scene() for _, entry in ipairs(sources.alone.entries) do if entry.label == "Une halte en chemin" then return entry end end end
 said = {}

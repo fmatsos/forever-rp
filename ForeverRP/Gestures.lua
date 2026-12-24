@@ -156,7 +156,8 @@ function FRP.prepareGesture(gesture, target, step)
     if not line then return nil end
     local move, words = how ~= "text" and FRP.moveFor(gesture, raw, step and FRP.GESTURES[gesture].scene.moves[step]) or nil, FRP.spokenPart(line)
     if tongue and words then return { line = line, raw = raw, move = move, text = words, channel = "SAY", tongue = tongue } end
-    if how == "words" and (move or words) then return { line = line, raw = raw, move = move, text = words, channel = "SAY" } end
+    -- Alone, or in a scene, nothing makes sure that something is said: the line is then told, rather than a movement without a word.
+    if how == "words" and (words or move and not target.alone and not step) then return { line = line, raw = raw, move = move, text = words, channel = "SAY" } end
     return { line = line, raw = raw, move = move, text = line, channel = "EMOTE" }
 end
 
@@ -420,7 +421,7 @@ function FRP.greeted(guid) if guid then strangers[guid] = nil end end
 function FRP.meet(guid, name)
     if not guid or not name or FRP.isSecret(guid) or FRP.isSecret(name) or guid == UnitGUID("player") then return end
     if not guid:find("^Player%-") then return end -- players only: NPCs greeted are not encounters
-    local db, today = ForeverRPDB.encounters, date("%Y-%m-%d")
+    local db, today = ForeverRPDB.encounters, FRP.today()
     if not db[guid] then strangers[guid] = true end
     local e = db[guid] or { first = time(), days = 0 }
     if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end
@@ -438,7 +439,7 @@ end
 function FRP.visit(guid)
     local id = not FRP.isSecret(guid) and FRP.creatureId(guid)
     if not id then return end
-    local regulars, today, now = FRP.charTable("regulars"), date("%Y-%m-%d"), time()
+    local regulars, today, now = FRP.charTable("regulars"), FRP.today(), time()
     local r = regulars[id] or { days = 0 }
     if r.lastDay ~= today then
         r.away = r.last and math.floor((now - r.last) / 86400) or 0
@@ -454,7 +455,7 @@ function FRP.regular(guid)
     local id = not FRP.isSecret(guid) and FRP.creatureId(guid)
     local r = id and ForeverRPCharDB.regulars and ForeverRPCharDB.regulars[id]
     if not r then return false, false end
-    local today = r.lastDay == date("%Y-%m-%d")
+    local today = r.lastDay == FRP.today()
     local away = today and r.away or math.floor((time() - r.last) / 86400)
     return r.days >= FRP.COMPANION_DAYS, r.days - (today and 1 or 0) >= FRP.COMPANION_DAYS and away >= LONG_AWAY
 end

@@ -63,7 +63,7 @@ A look back, written by the character, as a draft one keeps, changes or discards
 The character wishes for something; the journal tells the day it comes true.
 
 - **No new window**: the wish is a draft ("One day I will see {place}"). Keeping it adopts it, discarding it refuses it, deleting the entry
-  gives it up. One at a time, one offered a week at most, while resting, after five pages.
+  gives it up. None is offered while one is kept, and one a week at most, while resting, after five pages.
 - **Which ones**: a region never walked through and within reach, the mastery of a craft already begun. No capital: the client does not
   tell whether one had been there before the addon. No quest: it may be out of reach for this character, and would spoil the story. No dungeon in this version: some players never go.
 - **Come true**: the page of arrival, or of the craft, is then the one that recalls the wish: one draft, not two.

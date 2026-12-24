@@ -137,9 +137,9 @@ end
 
 -- As one looks for it: without capitals, accents, joined letters nor curly apostrophes. Kept for each entry: a search reads the whole
 -- book at each letter typed.
-local SAME = { ["\226\128\153"] = "'", ["\227\128\128"] = " ", ["\197\147"] = "oe", ["\197\146"] = "oe", ["\209\145"] = "\208\181" } -- ’, wide space, œ, Œ, ё
+local SAME = { ["\226\128\153"] = "'", ["\227\128\128"] = " ", ["\197\147"] = "oe", ["\197\146"] = "oe", ["\209\145"] = "\208\181", ["\195\159"] = "ss" } -- ’, wide space, œ, Œ, ё, ß
 local function simple(text)
-    return (FRP.fold(FRP.lower(text)):gsub("[\197\209\226\227][\128-\191][\128-\191]?", function(sign)
+    return (FRP.fold(FRP.lower(text)):gsub("[\195\197\209\226\227][\128-\191][\128-\191]?", function(sign)
         return SAME[sign] or SAME[sign:sub(1, 2)] and SAME[sign:sub(1, 2)] .. sign:sub(3)
     end))
 end

@@ -444,6 +444,11 @@ do
     at, day = at + 86400, "2027-01-31"
     FRP.sendGesture({ name = "Innkeeper", full = "Innkeeper", npc = true, guid = unitGUID }, { line = "salue.", raw = "salue.", text = "salue.", channel = "EMOTE" })
     assert(known().days == 3 and known().away == 1)
+    -- An evening that goes past midnight is one day.
+    function date(format, when) return format == "%Y-%m-%d" and (when and when < at and "2027-02-02" or "2027-02-03") or "" end
+    ForeverRPCharDB.regulars = nil
+    fire("GOSSIP_SHOW")
+    assert(known().lastDay == "2027-02-02", "the day changes at 5 in the morning")
     unitGUID, date, time = guid, date_, time_
     fire("GOSSIP_CLOSED")
 end

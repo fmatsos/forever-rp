@@ -101,7 +101,7 @@ function FRP.pauseGestures(source)
     C_Timer.After(1, function()
         if answered ~= source then return end -- another one since: its own second runs
         answered = nil
-        FRP.showGestures()
+        FRP.updateGestures() -- one may have stood still, or alone, since
     end)
 end
 function FRP.hasAnswered() return answered ~= nil end
@@ -126,7 +126,7 @@ local function offerReply(target, text, kind, token)
     C_Timer.After(FRP.setting("bubbleTime"), function()
         if sources.reply ~= reply then return end
         sources.reply = nil
-        FRP.showGestures()
+        FRP.updateGestures()
     end)
 end
 

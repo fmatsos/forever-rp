@@ -63,6 +63,13 @@ FRP.removeEntry(FRP.journal()[#FRP.journal()], last())
 fire("PLAYER_LEVEL_UP", 30)
 atRest()
 assert(last().text == "Relu. Mort une fois. Voilà." and last().draft.n == 2, last().text)
+-- Somebody named like a land is not left out.
+now = now + 1000
+page({ { text = "j", at = now, about = { kind = "travel", map = 1436 } }, { text = "k", at = now, about = { kind = "met", names = { "Terre 1436" } } } })
+fire("PLAYER_LEVEL_UP", 30)
+atRest()
+assert(last().text == "Relu. Terres : Terre 1436. Croisé Terre 1436. Voilà.", last().text)
+FRP.removeEntry(FRP.journal()[#FRP.journal()], last())
 -- A level with nothing to look back on.
 now = now + 1000
 local before = count()

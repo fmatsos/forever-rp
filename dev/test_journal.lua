@@ -247,6 +247,8 @@ do
     assert(line:find("lanterne") and draft == false, line)
     assert(found("jour") == "" and found("soir") == "" and found("COEUR") == "20" and found("cœur") == "20" and found("еще") == "21" and found("ЕЩЁ") == "21")
     assert(found("湖边　龙") == "22")
+    pages[23].entries = { entry("Die Straße nach Süden.", "Ici") }
+    assert(found("strasse") == "23" and found("STRAßE") == "23")
     pages[7].entries[2].text = "Une hache."
     assert(found("epee") == "9" and found("hache") == "7", "changed since")
     -- In the book.

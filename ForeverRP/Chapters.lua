@@ -28,32 +28,30 @@ FRP.on("PLAYER_LEVEL_UP", function(_, level)
     FRP.lookBack()
 end)
 
-local function add(list, seen, name)
-    if name and not seen[name] then
-        seen[name] = true
-        list[#list + 1] = name
-    end
+local function add(list, name) -- once each
+    for _, other in ipairs(list) do if other == name then return end end
+    list[#list + 1] = name
 end
 local function first(list, most) return D.listed({ unpack(list, 1, math.min(#list, most)) }) end
 
 -- What happened since then: names of lands and of people, deeds, the number of deaths; and the number of the next chapter.
 local function since(at)
-    local lands, people, deeds, seen, deaths, n = {}, {}, {}, {}, 0, 1
+    local lands, people, deeds, deaths, n = {}, {}, {}, 0, 1
     each(function(entry, about)
         if about.kind == "chapter" then n = math.max(n, (about.n or 0) + 1) end
         if (entry.at or 0) <= at then return end
         if about.map and about.kind ~= "dream_see" then
             local info = C_Map.GetMapInfo(about.map)
-            add(lands, seen, info and FRP.placeName(info.name))
+            add(lands, info and FRP.placeName(info.name))
         end
         if about.kind == "death" then deaths = deaths + (about.count or 1) end
-        if about.kind == "met" or about.kind == "companion" then for _, name in ipairs(about.names or {}) do add(people, seen, name) end end
+        if about.kind == "met" or about.kind == "companion" then for _, name in ipairs(about.names or {}) do add(people, name) end end
         if about.kind == "deed" and about.fact then deeds[#deeds + 1] = about end
     end)
     table.sort(deeds, function(a, b) return (a.notoriety or 1) > (b.notoriety or 1) end) -- the great ones first
     local matters, known = {}, {}
     for _, fact in ipairs(FRP.CATALOG) do known[fact.id] = fact.matter end
-    for _, about in ipairs(deeds) do add(matters, seen, known[about.fact]) end
+    for _, about in ipairs(deeds) do add(matters, known[about.fact]) end
     return lands, people, matters, deaths, n
 end
 
@@ -84,7 +82,7 @@ end
 ---------------------------------------------------------------- Wishes
 
 -- "One day I will see...": a draft. Kept, it is the character's wish, and the day it comes true is told; discarded or deleted, it is given
--- up. One kept at a time, one offered a week at most, and never the same again. ForeverRPCharDB.dreamtAt: when the last one was offered;
+-- up. One that is kept holds the next ones back; one left in pale ink does not. One offered a week at most, and never the same again. ForeverRPCharDB.dreamtAt: when the last one was offered;
 -- ForeverRPCharDB.wished[map id, or "skill" .. id] = true: those offered. about.done: come true, reached before one had kept it, or
 -- out of reach.
 local WEEK, ENOUGH = 7 * 86400, 5
