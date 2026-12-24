@@ -148,7 +148,16 @@ local lines = page(L.OPT_LINES, function(p, f)
     local checks = grid(p, FRP.RESPONSE_ORDER, -208, 140, function(kind, checked) FRP.setReply(gesture, kind, checked) end)
     for kind, check in pairs(checks) do check.label:SetText(FRP.tr(FRP.RESPONSE_KINDS[kind].label)) end
 
-    local onBar = grid(p, { "bar" }, -216 - math.ceil(#FRP.RESPONSE_ORDER / 3) * 19, WIDTH, function(_, checked)
+    local load, save
+    local below = -216 - math.ceil(#FRP.RESPONSE_ORDER / 3) * 19
+    local inOrder = grid(p, { "scene" }, below, WIDTH, function(_, checked)
+        save() -- the box may still have the cursor
+        FRP.customGesture(gesture).scene = checked or nil
+        FRP.updateGestures()
+        load()
+    end).scene
+    inOrder.label:SetText(L.OPT_IN_ORDER)
+    local onBar = grid(p, { "bar" }, below - 19, WIDTH, function(_, checked)
         FRP.customGesture(gesture).bar = checked or nil
         FRP.updateGestures()
     end).bar
@@ -157,16 +166,19 @@ local lines = page(L.OPT_LINES, function(p, f)
     saved:SetPoint("TOPRIGHT", 0, -6)
     saved:SetText(L.SAVED_ALONE)
 
-    local function load()
+    function load()
         local custom = FRP.customGesture(gesture) -- nil: the library's
+        local scene = custom ~= nil and custom.scene == true
         pick:SetText(listed(gesture) .. "  >")
         remove:SetShown(custom ~= nil)
         label:SetShown(custom ~= nil)
         onBar:SetShown(custom ~= nil)
+        inOrder:SetShown(custom ~= nil)
+        inOrder:SetChecked(scene)
         label:SetText(custom and custom.label or "")
         if custom then
             onBar:SetChecked(custom.bar)
-            hint:SetText(L.CUSTOM_HINT)
+            hint:SetText(scene and L.SCENE_HINT or L.CUSTOM_HINT)
         else
             hint:SetText(L.GESTURE_HINT:format(FRP.tr(FRP.TONE_LABELS[FRP.tone()]), table.concat(FRP.exampleLines(gesture, 1), "\n")))
         end
@@ -175,10 +187,10 @@ local lines = page(L.OPT_LINES, function(p, f)
             -- The library's own reply is always offered: shown ticked and fixed.
             local fixed = FRP.RESPONSE_KINDS[kind].gesture == gesture
             check:SetChecked(fixed or FRP.isReply(gesture, kind))
-            check:SetEnabled(not fixed)
+            check:SetEnabled(not fixed and not scene) -- a scene is no reply
         end
     end
-    local function save() -- what is typed for the gesture shown
+    function save() -- what is typed for the gesture shown
         local own = {}
         for line in (box:GetText() .. "\n"):gmatch("([^\n]*)\n") do
             line = FRP.cleanText(line, 200)
@@ -212,7 +224,7 @@ local lines = page(L.OPT_LINES, function(p, f)
         load()
         FRP.updateGestures()
     end)
-    f.controls = { pick = pick, add = add, remove = remove, label = label, box = box, checks = checks, onBar = onBar }
+    f.controls = { pick = pick, add = add, remove = remove, label = label, box = box, checks = checks, onBar = onBar, inOrder = inOrder }
     return load, save
 end)
 
@@ -276,7 +288,8 @@ local replies = page(L.REPLIES, function(p, f)
             local library, ofKind = FRP.RESPONSE_KINDS[kind].gesture == gesture, FRP.isReply(gesture, kind)
             check:SetChecked(library or ofKind or FRP.isTokenGesture(token, gesture))
             -- Inherited gestures (the library's choice, the kind's when a single emote is shown) are fixed here.
-            check:SetEnabled(not (library or token and ofKind))
+            local custom = FRP.customGesture(gesture)
+            check:SetEnabled(not (library or token and ofKind or custom and custom.scene)) -- nor is a scene a reply
         end
     end
     kindPick:SetScript("OnClick", function() kind, token = nextIn(FRP.RESPONSE_ORDER, kind), nil load() end)

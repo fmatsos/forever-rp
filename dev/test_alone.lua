@@ -259,6 +259,68 @@ optionSettings.FOREVERRP_scenes.set(false)
 assert(not labels(sources.target):find("Se séparer"))
 optionSettings.FOREVERRP_scenes.set(true)
 
+-- One's own: a gesture whose lines are played in order. Alone when no line names anybody, whatever the setting of the library's scenes.
+target = false
+fire("PLAYER_TARGET_CHANGED")
+stop() runTimers()
+now = now + 100
+local mine = FRP.addCustomGesture("Ma veillée")
+ForeverRPCharDB.lines = { [mine] = { "allume sa pipe.", "souffle la fumée.", "murmure : « Bonne nuit. »", "s'endort." } }
+local function own(source) for _, entry in ipairs(source.entries) do if entry.label == "Ma veillée" then return entry end end end
+FRP.updateGestures()
+assert(not own(sources.alone), "a gesture, not a scene")
+FRP.customGesture(mine).scene = true
+optionSettings.FOREVERRP_scenes.set(false)
+said = {}
+own(sources.alone).click()
+for n = 2, 4 do
+    assert(sources.scene.title == "Ma veillée (" .. n .. "/4)", sources.scene.title)
+    now = now + 2
+    sources.scene.entries[1].click()
+end
+assert(not sources.scene)
+local told = {}
+for _, line in ipairs(said) do if line:find("^EMOTE") then told[#told + 1] = line:sub(7) end end
+assert(table.concat(told, "|") == table.concat(ForeverRPCharDB.lines[mine], "|"), "in order: " .. table.concat(told, "|"))
+runTimers()
+-- Shortened, or deleted, while it is played: it ends, without an error.
+for _, change in ipairs({ function() ForeverRPCharDB.lines[mine] = { "allume sa pipe.", "souffle." } end, function() FRP.removeCustomGesture(mine) end }) do
+    FRP.updateGestures()
+    own(sources.alone).click()
+    now = now + 2
+    change()
+    sources.scene.entries[1].click()
+    assert(not sources.scene)
+    runTimers()
+end
+-- A line that names or agrees with somebody: with a target only, if one wants; never as a reply.
+assert(FRP.addCustomGesture("Ma veillée") == mine)
+for _, line in ipairs({ "sourit à {target}.", "{le|la} regarde." }) do
+    ForeverRPCharDB.lines[mine] = { "s'arrête.", line }
+    FRP.customGesture(mine).scene = true
+    FRP.updateGestures()
+    assert(not own(sources.alone), line)
+end
+ForeverRPCharDB.lines[mine][2] = "sourit à {target}."
+FRP.setReply(mine, "greeting", true)
+for _, id in ipairs(FRP.replyGestures("greeting", "WAVE")) do assert(id ~= mine) end
+target = true
+fire("PLAYER_TARGET_CHANGED")
+assert(not own(sources.target))
+FRP.customGesture(mine).bar = true
+FRP.updateGestures()
+said = {}
+own(sources.target).click()
+now = now + 2
+sources.scene.entries[1].click()
+assert(said[#said] == "EMOTE sourit à Brenna." and not sources.scene, said[#said])
+runTimers()
+fire("GOSSIP_SHOW")
+assert(not own(sources.npc), "it would be over at once")
+fire("GOSSIP_CLOSED")
+FRP.removeCustomGesture(mine)
+optionSettings.FOREVERRP_scenes.set(true)
+
 -- A language without these texts offers nothing.
 target = false
 FRP.SOLO.fr, FRP.SCENES.fr = nil, nil

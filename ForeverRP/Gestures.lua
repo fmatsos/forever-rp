@@ -76,6 +76,14 @@ function FRP.ownLines(gesture)
     return own and #own > 0 and own or nil
 end
 
+-- How many clicks a scene takes: one of the library's, or one of the player's own gestures whose lines are played in order (custom.scene).
+-- Nil for any other gesture, and for a scene of a single line, which is but a gesture.
+function FRP.sceneSteps(gesture)
+    local custom, own = FRP.customGesture(gesture), FRP.ownLines(gesture)
+    if custom then return custom.scene and own and #own > 1 and #own or nil end
+    return FRP.GESTURES[gesture] and FRP.GESTURES[gesture].scene and FRP.SCENE_STEPS or nil
+end
+
 -- A few lines of a gesture of the library, to show what to write: the name stays {target}.
 function FRP.exampleLines(gesture, count)
     local flags, lines = FRP.situation(gesture, { name = "", sex = 2, npc = gesture == "npc" or nil }), {}
@@ -118,6 +126,8 @@ function FRP.chooseLine(gesture, target, aloud, step)
         for _, line in ipairs(own) do if not justSaid(target, line) then fresh[#fresh + 1] = line end end
         local pool = #fresh > 0 and fresh or own
         local raw = pool[math.random(#pool)]
+        if step then raw = own[step] end
+        if not raw then return nil end -- a scene shortened while it is played
         return FRP.cleanText(FRP.renderGesture(raw, target.sex, vars), FRP.CHAT_BYTES), raw
     end
     if not FRP.GESTURES[gesture] then return nil end
@@ -154,7 +164,8 @@ function FRP.prepareGesture(gesture, target, step)
     local tongue = tongueFor(target)
     local line, raw = FRP.chooseLine(gesture, target, (how == "words" or tongue ~= nil) and not target.alone, step)
     if not line then return nil end
-    local move, words = how ~= "text" and FRP.moveFor(gesture, raw, step and FRP.GESTURES[gesture].scene.moves[step]) or nil, FRP.spokenPart(line)
+    local scene = step and FRP.GESTURES[gesture] and FRP.GESTURES[gesture].scene -- none for a scene of the player's
+    local move, words = how ~= "text" and FRP.moveFor(gesture, raw, scene and scene.moves[step]) or nil, FRP.spokenPart(line)
     if tongue and words then return { line = line, raw = raw, move = move, text = words, channel = "SAY", tongue = tongue } end
     -- Alone, or in a scene, nothing makes sure that something is said: the line is then told, rather than a movement without a word.
     if how == "words" and (words or move and not target.alone and not step) then return { line = line, raw = raw, move = move, text = words, channel = "SAY" } end
@@ -210,7 +221,8 @@ end
 
 ---------------------------------------------------------------- The player's own gestures
 
--- ForeverRPCharDB.custom = { { id = "c1", label = "...", bar = also offered with those for the target } }: gestures written
+-- ForeverRPCharDB.custom = { { id = "c1", label = "...", bar = also offered with those for the target, scene = its lines are played in
+-- order, a click each (Scenes.lua) } }: gestures written
 -- entirely by the player (lines in ForeverRPCharDB.lines[id], like the library's). ForeverRPCharDB.replies[gesture][kind] =
 -- true: a gesture, the library's or the player's, also offered in reply to that kind of received emote.
 local MAX_CUSTOM = 8
@@ -395,11 +407,11 @@ function FRP.isTokenGesture(token, gesture)
 end
 
 -- Gestures offered in reply: the library's own choice, then the player's for the kind and for the received
--- emote, each once, if it has lines.
+-- emote, each once, if it has lines. No scene: whoever made the emote is not always the target.
 function FRP.replyGestures(kind, token)
     local list, seen = {}, {}
     local function add(gesture)
-        if gesture and not seen[gesture] and (FRP.GESTURES[gesture] or FRP.ownLines(gesture)) then
+        if gesture and not seen[gesture] and not FRP.sceneSteps(gesture) and (FRP.GESTURES[gesture] or FRP.ownLines(gesture)) then
             seen[gesture] = true
             list[#list + 1] = gesture
         end

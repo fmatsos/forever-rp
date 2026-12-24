@@ -63,7 +63,13 @@ local function gesturesFor(unit)
     if not target or not UnitIsFriend("player", unit) or UnitIsUnit(unit, "player") then return nil end
     if not FRP.setting(unit == "npc" and "npcPanel" or UnitIsPlayer(unit) and "players" or "npcs") then return nil end
     local entries = {}
-    for _, gesture in ipairs(suited(unit, target)) do entries[#entries + 1] = gestureEntry(gesture, target) end
+    for _, gesture in ipairs(suited(unit, target)) do
+        if not FRP.sceneSteps(gesture) then
+            entries[#entries + 1] = gestureEntry(gesture, target)
+        elseif unit == "target" then -- not while an NPC talks: it would be over at once
+            entries[#entries + 1] = FRP.sceneEntry(gesture, target)
+        end
+    end
     if target.guid and not target.npc then FRP.addScenes(entries, target) end
     return #entries > 0 and { title = target.name, entries = entries, atTarget = unit == "target" or UnitIsUnit(unit, "target") } or nil
 end

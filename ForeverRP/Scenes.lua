@@ -2,7 +2,7 @@ local _, FRP = ...
 local L = FRP.L
 
 -- The small scenes, alone or with someone (docs/roadmap.md, 0.4.0). The texts are in the packs (Solo.lua, scenes); a language that has
--- none offers nothing.
+-- none offers nothing. The player's own (options, Lines): a gesture whose lines are the steps.
 
 local sources = FRP.gestureSources
 
@@ -20,7 +20,7 @@ end
 local function step(id, target, n)
     local steppedAt = GetTime()
     local entry, ready = FRP.gestureEntry(id, target, n, function()
-        if n < FRP.SCENE_STEPS and not (target.alone and IsPlayerMoving()) then offer(id, target, n + 1) else finish() end
+        if n < (FRP.sceneSteps(id) or 0) and not (target.alone and IsPlayerMoving()) then offer(id, target, n + 1) else finish() end
     end)
     local click = entry.click
     entry.click = function() if n == 1 or GetTime() - steppedAt >= AGAIN then click() end end
@@ -29,7 +29,7 @@ end
 function offer(id, target, n)
     local entry, offeredAt = step(id, target, n), GetTime()
     if not entry then return finish() end
-    local scene = { title = ("%s (%d/%d)"):format(FRP.gestureLabel(id), n, FRP.SCENE_STEPS), guid = target.guid, alone = target.alone,
+    local scene = { title = ("%s (%d/%d)"):format(FRP.gestureLabel(id), n, FRP.sceneSteps(id) or n), guid = target.guid, alone = target.alone,
         entries = { entry, { label = L.SCENE_STOP, icon = "Interface\\Buttons\\UI-GroupLoot-Pass-Up",
             click = function() if GetTime() - offeredAt >= AGAIN then finish() end end } } }
     sources.scene, sources.alone = scene, nil
@@ -41,8 +41,19 @@ function offer(id, target, n)
     end)
 end
 
--- Those that suit the moment, after the gestures. flags: of the moment, when they are known.
+function FRP.sceneEntry(id, target) return step(id, target, 1) end
+
+-- A line that names somebody, or agrees with them, is not for when one is alone.
+local function forNobody(id)
+    for _, line in ipairs(FRP.ownLines(id)) do if line:find("{target", 1, true) or line:find("{[^{}]*|") then return false end end
+    return true
+end
+
+-- Those that suit the moment, after the gestures. The player's own, when alone; with a target: GestureFrames.lua. flags: of the moment, when they are known.
 function FRP.addScenes(entries, target, flags)
+    for _, custom in ipairs(target.alone and FRP.customGestures() or {}) do
+        if FRP.sceneSteps(custom.id) and forNobody(custom.id) then entries[#entries + 1] = step(custom.id, target, 1) end
+    end
     if not FRP.SCENES[FRP.lang] or not FRP.setting("scenes") then return end
     flags = flags or FRP.moment({})
     local e = FRP.encounter(target.guid)

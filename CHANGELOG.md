@@ -12,11 +12,14 @@ What changes for the player, version by version.
   greet and hearten others, what you do alone, your journal and your legend. In the options, choose another way, or say nothing of it.
 - **Traits of character**: up to two among ten (love of food, prudence, melancholy...), in the options. Each has its own words and gestures, and
   tints the journal. What you have bought in the legacy trees suggests some.
+- **Write your own scenes**: in the options, page Lines, tick a box and the lines of your own gesture are played in order, one click each. Without
+  {target} in them, they are offered when you stand alone; with your target too, if you wish.
 - **Nineteen new facts in the legend**: the summit of each craft, the heroes of the Darkspear Islands, the high ranks of war.
 
 ### Known limits
 
-- Nothing of this has been seen in game yet: neither the long stories, nor the way read from the talents, nor what the legacy suggests, nor the ranks of war.
+- Nothing of this has been seen in game yet: neither the long stories, nor the way read from the talents, nor what the legacy suggests, nor the ranks of war,
+  nor the scenes you write.
 - Written by AI agents and read again by others; no native speaker has read the texts of the nine languages.
 
 ## 0.5.2 - 2026-12-24

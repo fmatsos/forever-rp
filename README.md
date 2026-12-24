@@ -21,7 +21,7 @@ from the game itself: its quests, its people, its places, its feasts.
 | **Legend** | Your reputations, crafts, deeds and honour, told the way people of the world would: "He is often heard at the anvil", never "Blacksmithing 60". Nearly 1,500 facts, from every land and both sides, the stories of Forever included. A newcomer has a modest legend; an epithet and a character come with time. *Why?* shows where each line comes from. |
 | **Gestures** | Target a friendly player or NPC: a small bar offers what suits the moment, such as introducing yourself, greeting, raising a glass or taking leave. Hover to read the line, click to play it. |
 | **Alone** | Stand still for a moment with nobody targeted: rest, look around, tend your gear, bear the rain. The bar goes away as soon as you walk. |
-| **Scenes** | Three steps, one click each: a halt on the road, an evening at the inn, a drink shared, a parting. |
+| **Scenes** | Three steps, one click each: a halt on the road, an evening at the inn, a drink shared, a parting. Or write your own, alone or with someone, with as many steps as you like. |
 | **Movements** | Each gesture comes with a game emote that moves your character: a nod, a bow, a wave, a raised glass. |
 | **Replies** | When someone aims an emote at you, the same bar offers fitting answers, one click each. |
 | **Journal** | A book with a page for each day you play, one click away on the minimap: write in it, read it aloud, hand its pages to another player or send them by letter. The addon drafts what happens to you, for you to keep, change or discard. [More](#the-journal). |
@@ -251,7 +251,7 @@ Everything is set in *Options > AddOns > Forever RP*, never in the sheet or the 
 | Forever RP | Status, tone, your way, your traits of character, position of the journal |
 | Identity | Name, title, first sight |
 | Gestures | Where the gestures are shown and how they look, when (alone too), which ones, the scenes, how much you speak |
-| Lines | Your own lines and your own gestures |
+| Lines | Your own lines, your own gestures and your own scenes |
 | Movements | For each gesture, its game emotes and what is written in the chat |
 | Replies | The answers offered, for a whole kind of emote or for a single one |
 | Legend | The facts that may be told |

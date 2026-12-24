@@ -78,7 +78,7 @@ Third use of the gestures ([design.md, 3.4](design.md)), never made. A sequence 
 - **How**: a scene is a gesture like the others; once begun, the bar shows its next step ("2/3") and a cross to stop. Each step is drawn
   among several texts, hence different scenes each time. Nothing follows without a click.
 - **It ends** with a fight, another target, a walk when alone, or a minute without a click.
-- Scenes written by the player: not in this version.
+- Scenes written by the player: not in this version (done in 0.6.0).
 
 ### Texts to write
 
@@ -117,7 +117,7 @@ Each step has its tests outside the game: `test_gestures.lua`, `test_drafts.lua`
 
 ## 0.6.0: long stories, the ways of a class, legacy
 
-Decided on 2026-12-24. One version, three subjects. The texts are written without waiting for the probe, an exception to the rule of
+Decided on 2026-12-24. One version, three subjects, and the scenes written by the player, added the same day. The texts are written without waiting for the probe, an exception to the rule of
 `AGENTS.md`: the code stays silent when the client does not answer as its source says, and **the release waits for the trial in the game**.
 
 ### 1. Long stories (done, to be tried in the game)
@@ -147,6 +147,12 @@ Decided on 2026-12-24. One version, three subjects. The texts are written withou
   melancholy, miserly. Each adds its own pieces and notes, and doubles the weight of the pieces and moments that suit it.
 - **The legacy trees only suggest**: the options mark the two traits that the ranks bought speak for. Nothing is chosen for the player, since the
   trees may be the whole account's (the probe will tell).
+
+### 4. Scenes written by the player (done, to be tried in the game)
+
+- **How**: a gesture of the player's own (options, Lines) whose lines are played in order, one click each: `custom.scene`. As many steps as lines, at
+  least two. The movement of each step comes from its words, as for any line.
+- **When**: alone, if no line names or agrees with a target; with the target, if the player ticks it. Never as a reply, nor while an NPC talks.
 
 ### Texts to write
 
@@ -190,7 +196,6 @@ its name, its kind and its death, as the client lets an addon read them, and whe
 ### Also
 
 - Proofreading by native speakers of the languages other than French.
-- Small scenes written by the player.
 
 ## Left aside
 
