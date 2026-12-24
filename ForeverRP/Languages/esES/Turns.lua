@@ -30,12 +30,12 @@ FRP.addLanguage("es", { turns = {
             "Ya puedo perderme con tranquilidad: sé adónde volver. {place}. Todo ventajas.",
             "{place}. Hogar, dulce hogar. Lo de dulce ya lo iré comprobando.",
             "Declaro oficialmente que vivo aquí. {place}. Las visitas, que traigan algo.",
-            "{place}. Un rincón donde dejar las botas embarradas sin que nadie me regañe. O casi nadie.",
+            "{place}. Un rincón donde dejar el barro del camino sin que nadie me regañe. O casi nadie.",
         },
     },
     mount = {
         rough = {
-            "Tengo montura propia. Se acabó gastar suelas. El trasero ya protestará por su cuenta.",
+            "Tengo montura propia. Se acabó andar a pie. El trasero ya protestará por su cuenta.",
             "He subido a mi montura por primera vez. No me he caído, que es lo que cuenta.",
             "Ahora voy sobre la silla y no sobre mis pies. Ya era hora, demonios.",
             "Mi primera montura. La miro de reojo y ella a mí. Nos entenderemos.",
@@ -127,7 +127,7 @@ FRP.addLanguage("es", { turns = {
         rough = {
             "Me cuentan que {names} ha muerto y que no volverá. Maldita sea.",
             "{names} ya no está. Nos cruzamos, poco más, y aun así se me ha torcido el día.",
-            "Malas noticias: {names} ha muerto. Para siempre, dicen. Esta noche bebo una a su memoria.",
+            "Malas noticias: {names} ha muerto. Para siempre, dicen. Bebo una a su memoria.",
             "Ha caído {names}. No sé cómo ni dónde. Solo sé que no va a levantarse.",
             "Apunto aquí el nombre de {names}, que ha muerto. Que no se diga que nadie lo apuntó.",
         },

@@ -21,7 +21,7 @@ local function added() local n = #entries() - count count = #entries() return n 
 
 -- The hearth: each inn once.
 fire("HEARTHSTONE_BOUND") runTimers()
-assert(added() == 1 and last().text == "Taverne du Brasseur. Foyer." and last().draft.kind == "hearth", last() and last().text)
+assert(added() == 1 and last().text == "Taverne du Brasseur. Foyer." and last().draft.kind == "hearth" and last().draft.place == "Taverne du Brasseur", last() and last().text)
 fire("HEARTHSTONE_BOUND") runTimers()
 assert(added() == 0)
 
@@ -63,14 +63,14 @@ count = #entries()
 unitName = "Nobody"
 fire("DUEL_TO_THE_DEATH_REQUESTED", "Zed Lefourbe")
 system(me .. " a triomphé de Zed lors d'un duel")
-assert(added() == 1 and last().text == "Zed, mort au duel.", last().text)
+assert(added() == 1 and last().text == "Zed, mort au duel." and last().draft.names[1] == "Zed", last().text)
 ForeverRPDB.encounters["Player-1-0042"] = { first = 1, last = 2, days = 1, close = true, name = "Lena Clairval" }
 ForeverRPDB.encounters["Player-1-0043"] = { first = 1, last = 2, days = 1, name = "Odo Passant" }
 fire("HARDCORE_DEATHS", "|Hplayer:Odo-Passant|h[Odo Passant]|h a trouvé la mort au niveau 9.") -- targeted once
 fire("HARDCORE_DEATHS", "|Hplayer:Inconnu|h[Inconnu]|h a trouvé la mort au niveau 9.")
 assert(added() == 0)
 for _ = 1, 2 do fire("HARDCORE_DEATHS", "|Hplayer:Lena-Clairval|h[Lena Clairval]|h a trouvé la mort au niveau 12.") end
-assert(added() == 1 and last().text == "Lena n'est plus." and ForeverRPDB.encounters["Player-1-0042"].dead)
+assert(added() == 1 and last().text == "Lena n'est plus." and last().draft.names[1] == "Lena" and ForeverRPDB.encounters["Player-1-0042"].dead)
 
 -- The last page: at once, in another hand; a ghost writes nothing more, and makes no gesture.
 deathBlows = { { sourceGUID = "Creature-0-1-2-3-1109-AA", sourceName = "Loup", timestamp = 50, sourceFlags = 2632 } }

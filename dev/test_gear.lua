@@ -110,7 +110,7 @@ function UnitGUID(unit) if unit == "npc" then return object end return realGUID(
 tomorrow()
 local before = count()
 fire("ITEM_TEXT_READY")
-assert(count() == before + 1 and last().text == "Lu : Kurdran Marteau-Hardi." and last().draft.kind == "book", last().text)
+assert(count() == before + 1 and last().text == "Lu : Kurdran Marteau-Hardi." and last().draft.kind == "book" and last().draft.book == 25329, last().text)
 fire("ITEM_TEXT_READY")
 object, titles = nil, "Kurdran Marteau-Hardi"
 fire("ITEM_TEXT_READY")
@@ -134,7 +134,7 @@ local function wear(id) gear[16] = id fire("PLAYER_EQUIPMENT_CHANGED", 16) runTi
 wear(100)
 assert(count() == before)
 wear(7230)
-assert(count() == before + 1 and last().text == "Objet 7230. Enfin.", last().text)
+assert(count() == before + 1 and last().text == "Objet 7230. Enfin." and last().draft.item == 7230, last().text)
 wear(200)
 assert(count() == before + 2 and last().text == "Objet 200. Une lame.", last().text)
 wear(300)

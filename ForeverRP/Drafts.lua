@@ -4,7 +4,9 @@ local _, FRP = ...
 -- (FRP.DRAFTS and FRP.PLACES, from the language packs), on today's page, in pale ink until the player keeps or discards it.
 -- None out of character. A draft one has not touched may still change during the day (one more death, one more name); once
 -- kept, changed or discarded, it is the player's.
--- entry.draft = { kind, names (of the people met), count (of the deaths), notoriety (of the deed) }
+-- entry.draft = { kind, and what it is about, by id: names (of people), count (of the deaths), map (region), spot, book, feast, place (of
+-- an inn), fact (of the legend), item, notoriety (of the deed), n (of the chapter), skill (of a craft wished for), done (a wish that is
+-- over) }. Those written up to 0.3.0 only have kind, names, count and notoriety.
 
 local function texts() return FRP.DRAFTS[FRP.lang] end
 -- One text of a list, not one already used this session as long as another is left.
@@ -51,7 +53,7 @@ local function withMoment(text, known)
     if #subjects == 0 then return text end
     local subject = subjects[math.random(#subjects)]
     mentioned[subject.flag] = today
-    local sentence, space = write(any(subject.list), {}), FRP.grammar().pairs and "" or " "
+    local sentence, space = write(any(subject.list), {}), FRP.space()
     if math.random() < BEFORE_SHARE then return sentence .. space .. text end
     return text .. space .. sentence
 end
@@ -78,17 +80,17 @@ end
 
 -- topic: the setting of what it tells (Options > Journal).
 local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", home = "Regions", enemy = "Regions", met = "People", companion = "People",
-    hearth = "Regions", duel_won = "People", duel_lost = "People", duel_mortal = "People", mourning = "People" }
+    chapter = "Chapters", dream_see = "Dreams", dream_learn = "Dreams", dream_land = "Dreams", dream_craft = "Dreams", hearth = "Regions", duel_won = "People", duel_lost = "People", duel_mortal = "People", mourning = "People" }
 -- last: the last page of all; after it, in Hardcore, a ghost writes nothing more.
 local function wanted(topic, last)
     if not last and UnitIsDeadOrGhost("player") and FRP.hardcore() then return false end
     return texts() and FRP.inCharacter() and FRP.setting("drafts") and FRP.setting("drafts" .. topic)
 end
 
--- Today's draft of a kind that the player has not touched.
+-- Today's draft of a kind that the player has not touched, nor a chapter counted (Chapters.lua).
 local function todays(kind)
-    local day = FRP.todaysPage()
-    for _, entry in ipairs(day and day.entries or {}) do if entry.draft and entry.draft.kind == kind then return entry end end
+    local day, told = FRP.todaysPage(), FRP.charTable("chapters").at or 0
+    for _, entry in ipairs(day and day.entries or {}) do if entry.draft and entry.draft.kind == kind and entry.at > told then return entry end end
 end
 
 local function draft(kind, vars, moment, about, place)
@@ -100,7 +102,8 @@ end
 
 -- For the turns of a life (Turns.lua). draftOnce: once a day for each kind.
 FRP.draft = draft
-function FRP.draftOnce(kind, vars) if not todays(kind) then draft(kind, vars) end end
+FRP.drafting = { write = write, any = any, listed = listed, wanted = wanted, texts = texts } -- for Chapters.lua
+function FRP.draftOnce(kind, vars, about) if not todays(kind) then draft(kind, vars, nil, about) end end
 
 ---------------------------------------------------------------- Deaths: one draft a day
 
@@ -150,7 +153,7 @@ local function lastPage(death)
     local source = texts() and texts().last
     if not source or not wanted("Deaths", true) then return end
     local how = write(any(source[death.cause or "unknown"]), { killer = death.killer })
-    local space = FRP.grammar().pairs and "" or " "
+    local space = FRP.space()
     FRP.addDraft(write(any(source.opening), {}) .. space .. how .. space .. write(any(source.closing), {}), death.moment, { kind = "last" })
 end
 FRP.on("PLAYER_LOGOUT", function() -- gone before the second had passed
@@ -163,7 +166,7 @@ FRP.on("PLAYER_DEAD", function()
     flags.afterfight, flags.returned, flags.mounted, flags.group = nil, nil, nil, IsInGroup()
     local death = { moment = FRP.journalMoment(), flags = flags }
     fell = death
-    C_Timer.After(1, function()
+    FRP.after(1, function()
         learnCause(death)
         if FRP.hardcore() then lastPage(death) end
     end)
@@ -188,7 +191,7 @@ FRP.onReturn(function()
     before.draft.count = before.draft.count + 1
     before.at, before.hour, before.place = moment.at, moment.hour, moment.place
     local again = tell("deaths", { place = moment.place })
-    FRP.rewriteDraft(before, how and again .. (FRP.grammar().pairs and "" or " ") .. FRP.framed("death", how) or again)
+    FRP.rewriteDraft(before, how and again .. FRP.space() .. FRP.framed("death", how) or again)
 end)
 
 ---------------------------------------------------------------- Books, plaques, tombs
@@ -204,7 +207,7 @@ FRP.on("ITEM_TEXT_READY", function()
     for _, day in pairs(read) do if day == today then n = n + 1 end end
     if n >= BOOKS_A_DAY then return end
     read[id] = today
-    FRP.addDraft(varied("book", write(text, { title = title })), FRP.journalMoment(), { kind = "book" })
+    FRP.addDraft(varied("book", write(text, { title = title })), FRP.journalMoment(), { kind = "book", book = id })
 end)
 
 ---------------------------------------------------------------- Regions
@@ -221,11 +224,19 @@ local function arrived()
     if not map or IsInInstance() then return end
     if not placed then
         placed = true
-        if not UnitOnTaxi("player") then regions[map] = true end -- in flight, one is not there yet
+        if not UnitOnTaxi("player") then -- in flight, one is not there yet
+            local info = not regions[map] and C_Map.GetMapInfo(map)
+            if info then FRP.dreamOfLand(map, info.name) end -- a wish comes true, even so
+            regions[map] = true
+        end
     end
     local info = C_Map.GetMapInfo(map)
     if not info or info.mapType ~= Enum.UIMapType.Zone or UnitOnTaxi("player") or regions[map] then return end
     regions[map] = true
+    if FRP.dreamOfLand(map, info.name) then
+        regionAt = time()
+        return
+    end
     if FRP.walkedZones()[map] then return end
     local side, mine = FRP.CAPITALS[map], UnitFactionGroup("player")
     local _, race = UnitRace("player")
@@ -233,7 +244,7 @@ local function arrived()
     local places = FRP.PLACES[FRP.lang]
     places = places and side and places[kind] or places
     regionAt = time()
-    draft(kind, { place = info.name }, nil, nil, places and places[map])
+    draft(kind, { place = info.name }, nil, { map = map }, places and places[map])
 end
 FRP.on("PLAYER_ENTERING_WORLD", arrived)
 FRP.on("ZONE_CHANGED_NEW_AREA", arrived)
@@ -242,7 +253,7 @@ FRP.on("ZONE_CHANGED_NEW_AREA", arrived)
 -- moment: one rides through many. ForeverRPCharDB.spots[area id] = the day it was told, or true where one stands after a login.
 local SPOTS_A_DAY, STAY, AFTER_REGION = 2, 20, 120
 local entered, spotSeen
-local visit, ripe = 0, false -- ripe: one has stayed long enough where one is
+local stay, ripe = 0, false -- ripe: one has stayed long enough where one is
 local function tellSpot()
     local id, spot = FRP.spot()
     if not ripe or not id or InCombatLockdown() then return end -- after the fight, if one is still there
@@ -251,27 +262,27 @@ local function tellSpot()
     for _, day in pairs(told) do if day == today then n = n + 1 end end
     if told[id] or n >= SPOTS_A_DAY or IsInInstance() or UnitOnTaxi("player") or not wanted("Regions") then return end
     told[id] = today
-    FRP.addDraft(withMoment(write(FRP.spotText(spot, FRP.tone()), { place = FRP.plain(GetSubZoneText()) })), FRP.journalMoment(), { kind = "spot" })
+    FRP.addDraft(withMoment(write(FRP.spotText(spot, FRP.tone()), { place = FRP.plain(GetSubZoneText()) })), FRP.journalMoment(), { kind = "spot", spot = id })
 end
 FRP.on("PLAYER_REGEN_ENABLED", tellSpot)
 local function atSpot()
     if not FRP.filled(FRP.plain(GetZoneText())) then return end -- just logged in: the client does not know where yet
     local id = FRP.spot()
     if id == entered and spotSeen then return end
-    entered, ripe, visit = id, false, visit + 1
+    entered, ripe, stay = id, false, stay + 1
     if not spotSeen then -- where one stands after a login is no news
         spotSeen = true
         if id then FRP.charTable("spots")[id] = FRP.charTable("spots")[id] or true end
     elseif id then
-        local this = visit
-        C_Timer.After(math.max(STAY, regionAt + AFTER_REGION - time()), function()
-            if visit == this then ripe = true tellSpot() end
+        local this = stay
+        FRP.after(math.max(STAY, regionAt + AFTER_REGION - time()), function()
+            if stay == this then ripe = true tellSpot() end
         end)
     end
 end
 -- Nothing is told from the back of a griffon: one looks again once landed, when no zone changes any more.
 FRP.on("PLAYER_CONTROL_GAINED", function()
-    C_Timer.After(1, function() -- the client still says one is flying
+    FRP.after(1, function() -- the client still says one is flying
         if UnitOnTaxi("player") then return end
         arrived()
         entered = nil
@@ -287,12 +298,12 @@ local function feast()
     for flag in pairs(FRP.feasts()) do
         if source[flag] and today - (told[flag] or 0) > SEASON then
             told[flag] = today
-            return FRP.addDraft(write(any(source[flag][FRP.tone()]), { place = FRP.placeName(FRP.plain(GetZoneText())) }), FRP.journalMoment(), { kind = "feast" })
+            return FRP.addDraft(write(any(source[flag][FRP.tone()]), { place = FRP.placeName(FRP.plain(GetZoneText())) }), FRP.journalMoment(), { kind = "feast", feast = flag })
         end
     end
 end
 FRP.on("PLAYER_UPDATE_RESTING", feast)
-FRP.on("PLAYER_ENTERING_WORLD", function() C_Timer.After(10, feast) end)
+FRP.on("PLAYER_ENTERING_WORLD", function() FRP.after(10, feast) end)
 for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED", "ZONE_CHANGED_INDOORS", "ZONE_CHANGED_NEW_AREA" }) do FRP.on(event, atSpot) end
 
 ---------------------------------------------------------------- People: when gestures went both ways
@@ -306,7 +317,7 @@ local function exchanged(guid, name)
     e.close = true
     name = name:match("^(%S+)") or name
     if e.days >= FRP.COMPANION_DAYS then
-        if not e.companion then draft("companion", { names = name }) end
+        if not e.companion then draft("companion", { names = name }, nil, { names = { name } }) end
         e.companion = true
         return
     end
@@ -342,9 +353,10 @@ local function leastDeed()
     end
     return least
 end
--- write_: the text, made only if it is told. Returns whether it was.
-local function tellDeed(notoriety, write_)
+-- about: { fact } or { item }. write_: the text, made only if it is told. Returns whether it was.
+local function tellDeed(notoriety, about, write_)
     if not wanted("Deeds") then return false end
+    about.kind, about.notoriety = "deed", notoriety
     if notoriety < GREAT then
         local count, today = FRP.charTable("smallDeeds"), FRP.today()
         if count.date ~= today then count.date, count.n = today, 0 end
@@ -352,28 +364,29 @@ local function tellDeed(notoriety, write_)
             local least, moment = leastDeed(), FRP.journalMoment()
             if not least or notoriety <= (least.draft.notoriety or 1) then return false end
             -- In place: the book may be open on it.
-            least.draft.notoriety, least.at, least.hour, least.place = notoriety, moment.at, moment.hour, moment.place
+            least.draft, least.at, least.hour, least.place = about, moment.at, moment.hour, moment.place
             FRP.rewriteDraft(least, write_())
             return true
         end
         count.n = count.n + 1
     end
-    FRP.addDraft(write_(), FRP.journalMoment(), { kind = "deed", notoriety = notoriety })
+    FRP.addDraft(write_(), FRP.journalMoment(), about)
     return true
 end
 function FRP.onDeed(fact)
     if fact.cond.max or fact.cond.dishonorable then return end -- hatred earned, innocents killed: not what these texts tell
     local kind = TEXTS[fact.kind]
     if not kind or kind == "deed" and not fact.matter then return end
+    if kind == "craft" and FRP.dreamOfCraft(fact) then return end
     if kind ~= "deed" then
-        if not todays(kind) then draft(kind, { deed = fact.matter }) end -- once a day is enough
+        if not todays(kind) then draft(kind, { deed = fact.matter }, nil, { fact = fact.id }) end -- once a day is enough
         return
     end
-    tellDeed(fact.notoriety, function() return tell(kind, { deed = fact.matter }) end)
+    tellDeed(fact.notoriety, { fact = fact.id }, function() return tell(kind, { deed = fact.matter }) end)
 end
 -- A fine or a famous piece worn for the first time (Gear.lua).
-function FRP.onGear(texts, name, notoriety)
-    return tellDeed(notoriety, function() return varied("gear", write(any(texts), { item = name })) end)
+function FRP.onGear(texts, item, notoriety)
+    return tellDeed(notoriety, { item = item.id }, function() return varied("gear", write(any(texts), { item = item.name })) end)
 end
 
 ---------------------------------------------------------------- The first page
@@ -405,6 +418,6 @@ function FRP.prologue()
     end
     if #matters > 0 then parts[#parts + 1] = any(T.done[tone]) end
     parts[#parts + 1] = any(T.closing[tone])
-    FRP.addDraft(write(table.concat(parts, FRP.grammar().pairs and "" or " "), { deeds = #matters > 0 and listed(matters) or "" }), moment, { kind = "prologue" }, true)
+    FRP.addDraft(write(table.concat(parts, FRP.space()), { deeds = #matters > 0 and listed(matters) or "" }), moment, { kind = "prologue" }, true)
 end
 FRP.on("ZONE_CHANGED_NEW_AREA", function() FRP.prologue() end)

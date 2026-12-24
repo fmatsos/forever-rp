@@ -37,6 +37,9 @@ Languages\enUS\PiecesFeasts.lua
 Languages\enUS\Feasts.lua
 Languages\enUS\Moments.lua
 Languages\enUS\Turns.lua
+Languages\enUS\Chapters.lua
+Languages\enUS\Solo.lua
+Languages\enUS\Regulars.lua
 Languages\enUS\Deaths.lua
 Languages\enUS\Books.lua
 Languages\enUS\GearTexts.lua
@@ -57,6 +60,9 @@ Languages\frFR\PiecesFeasts.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Feasts.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Moments.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Turns.lua [AllowLoadTextLocale frFR]
+Languages\frFR\Chapters.lua [AllowLoadTextLocale frFR]
+Languages\frFR\Solo.lua [AllowLoadTextLocale frFR]
+Languages\frFR\Regulars.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Deaths.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Books.lua [AllowLoadTextLocale frFR]
 Languages\frFR\GearTexts.lua [AllowLoadTextLocale frFR]
@@ -75,6 +81,9 @@ Languages\deDE\PiecesFeasts.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Feasts.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Moments.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Turns.lua [AllowLoadTextLocale deDE]
+Languages\deDE\Chapters.lua [AllowLoadTextLocale deDE]
+Languages\deDE\Solo.lua [AllowLoadTextLocale deDE]
+Languages\deDE\Regulars.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Deaths.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Books.lua [AllowLoadTextLocale deDE]
 Languages\deDE\GearTexts.lua [AllowLoadTextLocale deDE]
@@ -93,6 +102,9 @@ Languages\esES\PiecesFeasts.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Feasts.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Moments.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Turns.lua [AllowLoadTextLocale esES, esMX]
+Languages\esES\Chapters.lua [AllowLoadTextLocale esES, esMX]
+Languages\esES\Solo.lua [AllowLoadTextLocale esES, esMX]
+Languages\esES\Regulars.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Deaths.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Books.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\GearTexts.lua [AllowLoadTextLocale esES, esMX]
@@ -113,6 +125,9 @@ Languages\ptBR\PiecesFeasts.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Feasts.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Moments.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Turns.lua [AllowLoadTextLocale ptBR]
+Languages\ptBR\Chapters.lua [AllowLoadTextLocale ptBR]
+Languages\ptBR\Solo.lua [AllowLoadTextLocale ptBR]
+Languages\ptBR\Regulars.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Deaths.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Books.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\GearTexts.lua [AllowLoadTextLocale ptBR]
@@ -131,6 +146,9 @@ Languages\ruRU\PiecesFeasts.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Feasts.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Moments.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Turns.lua [AllowLoadTextLocale ruRU]
+Languages\ruRU\Chapters.lua [AllowLoadTextLocale ruRU]
+Languages\ruRU\Solo.lua [AllowLoadTextLocale ruRU]
+Languages\ruRU\Regulars.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Deaths.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Books.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\GearTexts.lua [AllowLoadTextLocale ruRU]
@@ -149,6 +167,9 @@ Languages\koKR\PiecesFeasts.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Feasts.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Moments.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Turns.lua [AllowLoadTextLocale koKR]
+Languages\koKR\Chapters.lua [AllowLoadTextLocale koKR]
+Languages\koKR\Solo.lua [AllowLoadTextLocale koKR]
+Languages\koKR\Regulars.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Deaths.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Books.lua [AllowLoadTextLocale koKR]
 Languages\koKR\GearTexts.lua [AllowLoadTextLocale koKR]
@@ -167,6 +188,9 @@ Languages\zhCN\PiecesFeasts.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Feasts.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Moments.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Turns.lua [AllowLoadTextLocale zhCN]
+Languages\zhCN\Chapters.lua [AllowLoadTextLocale zhCN]
+Languages\zhCN\Solo.lua [AllowLoadTextLocale zhCN]
+Languages\zhCN\Regulars.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Deaths.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Books.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\GearTexts.lua [AllowLoadTextLocale zhCN]
@@ -185,6 +209,9 @@ Languages\zhTW\PiecesFeasts.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Feasts.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Moments.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Turns.lua [AllowLoadTextLocale zhTW]
+Languages\zhTW\Chapters.lua [AllowLoadTextLocale zhTW]
+Languages\zhTW\Solo.lua [AllowLoadTextLocale zhTW]
+Languages\zhTW\Regulars.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Deaths.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Books.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\GearTexts.lua [AllowLoadTextLocale zhTW]
@@ -201,10 +228,13 @@ Gestures.lua
 Moves.lua
 Widgets.lua
 GestureFrames.lua
+Alone.lua
+Scenes.lua
 GestureViews.lua
 Journal.lua
 Drafts.lua
 Turns.lua
+Chapters.lua
 Share.lua
 JournalFrame.lua
 Sheet.lua

@@ -118,7 +118,7 @@ speech = {
     { "{me}. Siéntate, que de pie no hablo.", "present inn", "npc", "mug", w = 2 },
     { "{me}. Con que hechizos, ¿eh? Ya veremos.", "present mage", nil, nil, w = 2 }, { "{me}. Sabes por dónde se agarra una espada. Buen comienzo.", "present warrior", nil, nil, w = 2 },
     { "{me}. Procura no olvidarlo.", "present" }, { "Soy {me}. Lo demás, con una cerveza delante.", "present" },
-    { "{me}. Digo lo que pienso, y a quien le pique, que se rasque.", "present" }, { "Llámame {me}. O pega un grito, también sirve.", "present" },
+    { "{me}. Digo lo que pienso, y a quien no le guste, que no escuche.", "present" }, { "Llámame {me}. O pega un grito, también sirve.", "present" },
     { "{me}. Hablo alto, luego no digas que no avisé.", "present" },
 },
 gestures = {
@@ -402,7 +402,7 @@ manners = {
 speech = {
     { "Ha sido un honor." }, { "Has combatido bien." }, { "La jornada es nuestra." }, { "¿Estás {ileso|ilesa}?" }, { "Ya podemos respirar.", nil, "selfundead" },
     { "No habrá sido en vano." }, { "Luchar a tu lado es un privilegio." }, { "Demos gracias por seguir en pie." }, { "Que descansen los caídos." },
-    { "Has mostrado gran temple." }, { "Nuestros mayores estarían orgullosos." }, { "Tomemos aliento.", nil, "selfundead" }, { "Bien está lo que bien acaba." },
+    { "Has mostrado gran temple." }, { "Nuestros mayores estarían orgullosos." }, { "Tomemos aliento.", nil, "selfundead" }, { "Al final, todo ha salido bien." },
     { "Sin ti, otro gallo habría cantado." }, { "La Luz ha estado con nosotros.", "paladin selfpaladin", nil, nil, w = 2 },
     { "Tus cuidados nos han sostenido.", "healer", nil, nil, w = 2 }, { "Has crecido ante mis ojos.", "younger", "stranger", nil, w = 2 }, { "He aprendido mucho al verte.", "seasoned", nil, nil, w = 2 },
 } },

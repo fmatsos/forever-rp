@@ -137,7 +137,7 @@ add("noble", "thanks", "speech", {
     { "多謝相助，您的熱忱不遜於篝火。", "midsummer", nil, nil, w = 4 },
 })
 add("noble", MEET, "acts", {
-    { "朝篝火的方向抬手，再向{target}致禮", "midsummer", nil, "hand", w = 4 },
+    { "朝篝火方向抬手後再向{target}致禮", "midsummer", nil, "hand", w = 4 },
 })
 
 -- midsummer, mysterious
@@ -159,7 +159,7 @@ add("mysterious", "thanks", "speech", {
     { "多謝。這份情，火替我記著。", "midsummer", nil, nil, w = 4 },
 })
 add("mysterious", MEET, "acts", {
-    { "指尖虛虛描著火苗的形狀，望向{target}", "midsummer", nil, "hand eyes", w = 4, weak = true },
+    { "用指尖虛描火苗並望向{target}", "midsummer", nil, "hand eyes", w = 4, weak = true },
 })
 
 -- midsummer, jovial
@@ -269,7 +269,7 @@ add("jovial", "thanks", "speech", {
     { "謝啦！這次居然不是整人耶！", "hallowsend", nil, "shout laugh", w = 4 },
 })
 add("jovial", MEET, "acts", {
-    { "假裝頂著南瓜頭，朝{target}手舞足蹈", "hallowsend", "selftauren mounted", "body mourning", w = 4 },
+    { "假裝頂著南瓜頭朝{target}手舞足蹈", "hallowsend", "selftauren mounted", "body mourning", w = 4 },
 })
 
 -- love, rough
@@ -467,13 +467,13 @@ add("rough", "thanks", "speech", {
     { "謝啦，爽快得跟沖天炮一樣。", "fireworks", nil, "laugh", w = 4 },
 })
 add("rough", MEET, "acts", {
-    { "雙臂猛地一張，朝{target}學煙火轟了一聲", "fireworks", "mounted", "hand body voice", w = 4 },
+    { "雙臂猛地一張朝{target}學煙火轟了一聲", "fireworks", "mounted", "hand body voice", w = 4 },
 })
 
 -- fireworks, noble
 add("noble", MEET, "speech", {
     { "煙火慶典之際，願您盡興。", "fireworks", nil, nil, w = 4 },
-    { "主城煙火璀璨，各族同歡，實屬盛事。", "fireworks", nil, nil, w = 4 },
+    { "各大城煙火璀璨，各族同歡，實屬盛事。", "fireworks", nil, nil, w = 4 },
     { "艾澤拉斯歡慶佳節，謹向您道賀。", "fireworks", nil, nil, w = 4 },
     { "願您的喜悅如煙火般絢爛。", "fireworks", nil, nil, w = 4 },
 })
@@ -511,7 +511,7 @@ add("mysterious", "thanks", "speech", {
     { "多謝。這事比火花留得久。", "fireworks", nil, nil, w = 4 },
 })
 add("mysterious", MEET, "acts", {
-    { "指了指高處，向{target}遞了個眼色", "fireworks", nil, "hand eyes", w = 4 },
+    { "指了指高處向{target}遞了個眼色", "fireworks", nil, "hand eyes", w = 4 },
 })
 
 -- fireworks, jovial
@@ -555,7 +555,7 @@ add("rough", "thanks", "speech", {
     { "謝啦，下回撿到蛋分你半顆。", "noblegarden", nil, "laugh", w = 4 },
 })
 add("rough", MEET, "acts", {
-    { "掂了掂手裡的彩蛋，朝{target}一抬", "noblegarden", nil, "hand", w = 4 },
+    { "掂著手裡的彩蛋朝{target}一抬", "noblegarden", nil, "hand", w = 4 },
 })
 
 -- noblegarden, noble
@@ -709,7 +709,7 @@ add("jovial", "thanks", "speech", {
     { "謝啦！我要跟長者誇你三天！", "lunar", nil, "shout laugh", w = 4 },
 })
 add("jovial", MEET, "acts", {
-    { "學長者拄杖的模樣，朝{target}點頭", "lunar", nil, "body head mourning", w = 4 },
+    { "學著長者拄杖的模樣朝{target}點頭", "lunar", nil, "body head mourning", w = 4 },
 })
 
 -- harvest, rough

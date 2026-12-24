@@ -17,12 +17,18 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `Moments.lua` | `moments`: the sentence of the moment added to a draft, by subject and tone: short, alone, true whenever the subject is (rain, inn, a feast...) |
 | `Deaths.lua` | `deaths`: how one died, by cause, by kind of creature and by tone; `{killer}` is the killer's name |
 | `Turns.lua` | `turns`: the turns of a life, by tone: a hearth, a first ride, duels, someone's death; and `last`, the last page in Hardcore, written by another hand: an opening, how the owner died, a closing |
+| `Regulars.lua` | pieces added to the greetings of NPCs, for those one goes back to: `npc regular` (three different days), `npc longgone` (away for a month) |
+| `Chapters.lua` | `turns`: `chapter`, a look back in parts drawn apart (`opening lands deeds death deaths people closing`), and the wishes, `dream_see dream_learn` then `dream_land dream_craft` the day they come true |
 | `Books.lua` | `books`: a thought after reading, by object id: `name` as the client shows it, then `{ rough, noble, mysterious, jovial }` or `{ rough, polite }`; `{title}` |
 | `GearTexts.lua` | `gear` by item id and `fine` by type: `note` for the journal, `say` to who wears it; and the witness's sentence of each famous piece; `{item}` |
+| `Solo.lua` | `solo`: what one does with nobody there, by tone and gesture (`weather rest look tend think`): acts, manners and speech as in `Pieces.lua`, never `{target}`. `scenes`: small scenes (`halt hearthside drink parting`), by tone: three steps, each a list of whole lines `{ text, needs, no }`, quotation marks included. A language without them offers neither |
 | `Frames.lua` | `frames`: short sentences that go before (`open`) or after (`close`) the texts of these three files |
 | `People.lua` | `people`: what one says to the people everyone knows, by creature id: `{ rough, noble, mysterious, jovial }` or `{ rough, polite }` |
 | `Spots.lua` | `spots`: drafts for the places that have a name, by area id; `name` (and `region`) as the client shows them. `esMX/SpotNames.lua` gives the names that differ from `esES` |
 | `EmoteTexts.lua` | the client's own emote texts, written by `gen_emote_texts.py`; never by hand |
+
+`enUS/Interface.lua`, `Legend.lua` and `EmoteTexts.lua` are read in every language; each other file of `enUS` begins with
+`if FRP.lang ~= "en" then return end`.
 
 The files that add to `Pieces.lua` use `local add = FRP.addPieces("de")`, then `add(tone, "greet friend", "acts", { ... })`.
 
@@ -76,7 +82,7 @@ A line is an **act**, sometimes a **manner**, sometimes a **speech**: `{ text, n
   same guild, `younger` / `seasoned` much less / more seasoned than oneself, `man` `woman`, peoples `dwarf gnome elf human orc troll
   tauren undead skyborne`, `short` `tall`, `samepeople` as oneself, classes `warrior paladin hunter rogue priest shaman mage warlock
   druid`, `healer`, `armored` heavy armour; NPC: `liked` one is well liked there, `innkeeper smith merchant guard stables trainer
-  fisher banker`, `counter` stands behind one; oneself: `selfdwarf selfgnome selfelf selfhuman selforc selftroll selftauren selfundead
+  fisher banker`, `counter` stands behind one, `regular` one has seen them on three days, `longgone` and not for a month; oneself: `selfdwarf selfgnome selfelf selfhuman selforc selftroll selftauren selfundead
   selfskyborne selfshort selfpaladin selfman selfwoman`, `beard`, `smithing mining fishing herbs` knows that craft, `mounted`,
   `outofreach` the target's shoulder is too high; place and hour: `inn city outdoors cold hot`, `grim` land, `woods` of the elves,
   `morning day evening night`.
@@ -92,6 +98,8 @@ A line is an **act**, sometimes a **manner**, sometimes a **speech**: `{ text, n
 - **Speech** is what is between the quotes: one to three short sentences ending with a mark. In introductions
   (`needs = "present"`) and only there, it has `{me}`, one's name. `{salutation}` is good morning or good evening. Mark with `npc` what is said to an
   NPC, and exclude `npc` where it would be odd. It must suit nearly any situation its flags allow.
+- `{ rough, polite }` serves three tones with one text. Where these do not address people alike, either `grammar.familiar` changes the pronoun
+  for the mysterious and the jovial (Chinese), or the four texts are written (Korean, whose verbs carry it).
 - Agreement: `{m|f}` with the target, `[m|f]` with oneself. The rough tone is familiar, the others polite, in whatever way
   the language does it; keep the same address within a tone.
 - Tones: noble (courteous, grave), rough (warm under it), mysterious (hints, secrets, dry), jovial (cheerful, self-mocking).

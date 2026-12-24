@@ -442,4 +442,63 @@ assert(morning ~= evening and #morning.entries == 1 and morning.title == nil and
 -- Names of the days.
 for n, name in pairs({ "Premier jour", "Deuxième jour", [5] = "Cinquième jour", [9] = "Neuvième jour", [12] = "Douzième jour", [20] = "Vingtième jour", [21] = "Vingt-et-unième jour",
     [32] = "Trente-deuxième jour", [40] = "Quarantième jour", [69] = "Soixante-neuvième jour", [70] = "70e jour" }) do assert(FRP.dayName(n) == name, FRP.dayName(n)) end
+-- The contents: every page, the latest first; the search: titles, texts, places, whatever the capitals and the accents.
+do
+    local kept = ForeverRPCharDB.journal
+    local function entry(text, place, draft) return { at = 1, hour = 10, place = place, text = text, draft = draft } end
+    local pages = {}
+    for n = 1, 60 do pages[n] = { date = "d" .. n, entries = { entry("Rien.", "Thelsamar") } } end
+    pages[3].title = "La Forêt"
+    pages[7].entries[2] = entry("Il pleut. Chez l\226\128\153aubergiste, une ÉPÉE rouillée.", "Lakeshire")
+    pages[9].entries[1] = entry("Une épée neuve.", "Austrivage", { kind = "gear" })
+    ForeverRPCharDB.journal = pages
+    local function found(query)
+        local list = {}
+        for _, one in ipairs(FRP.findPages(query)) do list[#list + 1] = one.n end
+        return table.concat(list, " ")
+    end
+    assert(#FRP.findPages("") == 60 and FRP.findPages()[1].n == 60 and FRP.findPages("   ")[60].place == "Thelsamar")
+    assert(found("epee") == "9 7" and found("foret") == "3" and found("LAKESHIRE") == "7" and found("l'auberg") == "7" and found("dragon") == "")
+    assert(found("epee rouillee") == "7" and found("epee foret") == "" and found("%a") == "", "all the words, and nothing but text")
+    local one = FRP.findPages("rouillee")[1]
+    local line, draft = FRP.foundLine(one)
+    assert(line:find("rouillée") and draft == false and select(2, FRP.foundLine(FRP.findPages("epee")[1])) == true)
+    assert(FRP.foundLine(FRP.findPages("")[1]) == nil and FRP.foundLine(FRP.findPages("foret")[1]) == nil, "the title alone")
+    -- The entry that has all the words, not the first that has one of them; no word of the interface; joined letters, ё, a wide space.
+    pages[20].entries = { entry("La pluie tombe sur la route.", "Ici", { kind = "spot" }), entry("Rien. J'ai brisé la lanterne, le cœur lourd. Rien.", "Ici") }
+    pages[21].entries = { entry("Ещё один день.", "Ici") }
+    pages[22].entries = { entry("湖边有龙。", "Ici") }
+    line, draft = FRP.foundLine(FRP.findPages("la lanterne")[1])
+    assert(line:find("lanterne") and draft == false, line)
+    assert(found("jour") == "" and found("soir") == "" and found("COEUR") == "20" and found("cœur") == "20" and found("еще") == "21" and found("ЕЩЁ") == "21")
+    assert(found("湖边　龙") == "22")
+    pages[23].entries = { entry("Die Straße nach Süden.", "Ici") }
+    assert(found("strasse") == "23" and found("STRAßE") == "23")
+    pages[7].entries[2].text = "Une hache."
+    assert(found("epee") == "9" and found("hache") == "7", "changed since")
+    -- In the book.
+    if not book:IsShown() then SlashCmdList.FOREVERRP("journal") end
+    click(book.index)
+    assert(book.faces.index:IsShown() and not book.faces.page:IsShown() and book.indexRows[1].n == 60 and not book.newer.enabled and book.older.enabled)
+    click(book.older)
+    assert(book.indexRows[1].n == 10 and book.indexRows[10]:IsShown() and not book.indexRows[11]:IsShown() and book.newer.enabled and not book.older.enabled)
+    local function type_(text) book.search:SetText(text) book.search.hooks.OnTextChanged(book.search) end
+    type_("hache")
+    assert(book.indexRows[1].n == 7 and book.indexRows[1].line.text == "Une hache." and not book.indexRows[2]:IsShown() and not book.none:IsShown())
+    local late = entry("Une hache de plus.", "Ici", { kind = "gear" })
+    table.insert(pages[60].entries, late)
+    FRP.onJournal()
+    assert(book.indexRows[1].n == 60 and book.indexRows[1].line.text == "Une hache de plus.", "written while the contents are open")
+    table.remove(pages[60].entries)
+    type_("dragon")
+    assert(book.none:IsShown() and not book.indexRows[1]:IsShown())
+    type_("hache")
+    click(book.indexRows[1])
+    assert(book.faces.page:IsShown() and book.dayName.text == FRP.dayName(7))
+    ForeverRPCharDB.journal = {}
+    click(book.index)
+    assert(book.none:IsShown() and book.none.text == FRP.L.JOURNAL_BLANK)
+    click(button(FRP.L.BACK))
+    ForeverRPCharDB.journal = kept
+end
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

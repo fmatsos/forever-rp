@@ -22,7 +22,7 @@ local APIS = {
     "C_MapExplorationInfo.GetExploredMapTextures", "C_Map.GetMapChildrenInfo", "GetStatisticsCategoryList", "GetStatistic",
     "GetSavedInstanceInfo", "GetSavedInstanceEncounterInfo", "UnitIsDeadOrGhost",
     "ItemTextGetItem", "ItemTextGetText", "ItemTextGetPage", "ItemTextHasNextPage", "ItemTextGetCreator", "C_TooltipInfo.GetWorldCursor",
-    "C_Item.GetItemInfo", "C_Item.GetItemCount", "CanInspect", "NotifyInspect", "C_DeathRecap.HasRecapEvents", "C_DeathRecap.GetRecapEvents",
+    "C_Map.GetMapLevels", "IsPlayerMoving", "C_Item.GetItemInfo", "C_Item.GetItemCount", "CanInspect", "NotifyInspect", "C_DeathRecap.HasRecapEvents", "C_DeathRecap.GetRecapEvents",
 }
 
 local SELF_WAIT = 10
@@ -77,12 +77,14 @@ local function listGear()
     return gear
 end
 
--- Zones of the world map, with the number of pieces of map uncovered: also those seen before the addon.
+-- Zones of the world map, with the number of pieces of map uncovered: also those seen before the addon. levels: of its creatures, if the
+-- client tells them.
 local function listMaps()
     local maps = {}
     for _, map in ipairs(C_Map.GetMapChildrenInfo(C_Map.GetFallbackWorldMapID(), nil, true) or {}) do
         local pieces = C_MapExplorationInfo.GetExploredMapTextures(map.mapID)
-        maps[#maps + 1] = { id = map.mapID, name = map.name, type = map.mapType, uncovered = pieces and #pieces or 0 }
+        maps[#maps + 1] = { id = map.mapID, name = map.name, type = map.mapType, uncovered = pieces and #pieces or 0,
+            levels = call(C_Map.GetMapLevels, map.mapID) }
     end
     return maps
 end
@@ -170,7 +172,7 @@ FRP.commands.probe = function()
         p.other = other
         if other.canInspect[1] == true and not InCombatLockdown() then
             other.asked = call(NotifyInspect, "target")
-            C_Timer.After(INSPECT_WAIT, function()
+            FRP.after(INSPECT_WAIT, function()
                 other.after = UnitExists("target") and listOr(function() return listWorn("target") end) or false
             end)
         end
@@ -200,7 +202,7 @@ FRP.commands.probe = function()
         p.pings[id] = { channel = t[1], target = t[2], result = result }
     end
     ForeverRPDB.probe = p
-    C_Timer.After(SELF_WAIT, function()
+    FRP.after(SELF_WAIT, function()
         for id, ping in pairs(p.pings) do ping.answers = FRP.pending[id] and FRP.pending[id].answers or false end
         FRP.log("probe pings collected")
     end)
@@ -224,7 +226,7 @@ FRP.on("ADDON_RESTRICTION_STATE_CHANGED", function(_, kind, state)
 end)
 for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA" }) do
     FRP.on(event, function()
-        C_Timer.After(3, function() -- the lockdown state settles after the loading screen
+        FRP.after(3, function() -- the lockdown state settles after the loading screen
             local record = place()
             record.at, record.event = FRP.now(), event
             FRP.keep("restrictions", record, 50)
@@ -259,7 +261,7 @@ local RECAP_WAIT, BLOWS = 1, 5
 local function recap()
     local record = place()
     record.at, record.event = FRP.now(), "recap"
-    C_Timer.After(RECAP_WAIT, function() -- the client gathers it after the death
+    FRP.after(RECAP_WAIT, function() -- the client gathers it after the death
         record.data = listOr(function()
             local blows = {}
             for i, blow in ipairs(C_DeathRecap.GetRecapEvents()) do
@@ -294,6 +296,41 @@ FRP.on("ADDON_LOADED", function(_, name)
     watch("ITEM_TEXT_READY", book)
     watch("PLAYER_EQUIPMENT_CHANGED", function(slot) return { slot = slot, item = FRP.plain((GetInventoryItemID("player", slot))) } end)
     for _, event in ipairs({ "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do watch(event, health) end
+end)
+
+-- Standing still, for the gestures one makes alone: how long each halt lasts, and whether the client agrees that one no longer moves
+-- (a jump or a turn may count as a move). The last halts, kept apart from the other records.
+local HALT = 5
+local halt
+FRP.on("PLAYER_STOPPED_MOVING", function()
+    local this = { at = FRP.now(), from = GetTime(), moving = call(IsPlayerMoving), mounted = IsMounted(), combat = InCombatLockdown() }
+    halt = this
+    FRP.after(HALT, function() if halt == this then this.movingLater = call(IsPlayerMoving) end end)
+end)
+local function moved()
+    if not halt then return end
+    halt.lasted, halt.from = GetTime() - halt.from, nil
+    if halt.lasted >= 1 then FRP.keep("stillness", halt, 30) end
+    halt = nil
+end
+FRP.on("PLAYER_STARTED_MOVING", moved)
+FRP.on("PLAYER_LOGOUT", moved)
+
+-- A merchant, once a session: who, and did they speak before showing their goods?
+local spoke, words, merchants = false, 0, {}
+FRP.on("GOSSIP_SHOW", function() spoke, words = true, words + 1 end)
+FRP.on("GOSSIP_CLOSED", function() -- the goods may come after
+    local these = words
+    FRP.after(1, function() if words == these then spoke = false end end)
+end)
+FRP.on("MERCHANT_SHOW", function()
+    local guid = UnitGUID("npc")
+    local id = FRP.isSecret(guid) and "secret" or guid and (FRP.creatureId(guid) or guid:match("^%a+")) or "none"
+    if merchants[id] then return end
+    merchants[id] = true
+    local record = place()
+    record.at, record.event, record.data = FRP.now(), "MERCHANT_SHOW", { npc = id, spoke = spoke }
+    FRP.keep("world", record, 100)
 end)
 
 -- Are other players' GUID, name and sex secret? Counted per context ("party", "none/combat"...).
@@ -355,7 +392,7 @@ local CLICK_WAIT = 4
 local function startClickTest(kind)
     local test = { kind = kind, at = FRP.now(), echoes = 0, blocked = 0, place = place() }
     clickTest = test
-    C_Timer.After(CLICK_WAIT, function()
+    FRP.after(CLICK_WAIT, function()
         clickTest = nil
         ForeverRPDB.clicks = ForeverRPDB.clicks or {}
         ForeverRPDB.clicks[kind] = test
@@ -432,10 +469,10 @@ FRP.commands.timer = function()
     for _, timed in ipairs(TIMED) do
         if not timed[4] or timed[4]() then
             at = at + CLICK_WAIT + 1
-            C_Timer.After(at, function() try(startClickTest(timed[1]), timed[2], timed[3]) end)
+            FRP.after(at, function() try(startClickTest(timed[1]), timed[2], timed[3]) end)
         end
     end
-    C_Timer.After(at + CLICK_WAIT + 1, function()
+    FRP.after(at + CLICK_WAIT + 1, function()
         listener:Show()
         FRP.print("%s", L.CLICK_KEY)
     end)
@@ -495,11 +532,11 @@ FRP.commands.simulate = function()
             return step()
         end
         FRP.simulating = kind
-        C_Timer.After(SIMULATE_SETTLE, function()
+        FRP.after(SIMULATE_SETTLE, function()
             run.phases[kind] = simulationSample(kind)
             pcall(C_CVar.SetCVar, cvar, before)
             FRP.simulating = "none"
-            C_Timer.After(SIMULATE_GAP, step) -- room for the message to come back before the next setting
+            FRP.after(SIMULATE_GAP, step) -- room for the message to come back before the next setting
         end)
     end
     step()

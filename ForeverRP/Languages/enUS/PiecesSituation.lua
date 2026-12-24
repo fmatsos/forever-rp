@@ -57,7 +57,7 @@ add("rough", ALL, "manners", {
 add("rough", MEET, "speech", {
     { "Filthy weather, eh?", "rain", w = 3 }, { "I'm soaked to the bone.", "rain", "selfundead", w = 3 }, { "Only the ducks are happy.", "rain", w = 3 },
     { "My beard weighs double.", "rain beard", w = 3 }, { "This lot's gonna rust, you watch.", "rain metal", w = 3 },
-    { "Wet right through to my smalls.", "rain", w = 3 },
+    { "Wet right through to my drawers.", "rain", w = 3 },
     { "Can't feel my toes.", "snow", "selfundead selftauren", w = 3 }, { "Weather for staying by the fire.", "snow", w = 3 }, { "Reminds me of home.", "snow selfdwarf", w = 3 },
     { "Snow down my neck. Lovely.", "snow", "selfundead", w = 3 },
     { "I've got sand in my teeth.", "sand", w = 3 }, { "Blasted sand gets everywhere.", "sand", w = 3 }, { "Can't see my own nose in this.", "sand", w = 3 },

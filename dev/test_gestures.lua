@@ -85,7 +85,7 @@ InCombatLockdown = function() return false end
 unitName, unitGUID, resting, inParty = "Brenna", "Player-1-0005", true, true
 UnitExists = everybody
 fire("PLAYER_TARGET_CHANGED")
-assert(labels() == "Se présenter, Lever son verre, Avant le combat, Après le combat, Remercier, Prendre congé", labels())
+assert(labels() == "Se présenter, Lever son verre, Avant le combat, Après le combat, Remercier, Prendre congé, Partager un verre", labels())
 assert(ForeverRPBar.title.text == "Brenna")
 local first = button(1)
 GameTooltip.lines = {}
@@ -177,7 +177,7 @@ assert(mine and ForeverRPCharDB.lines[mine.id][1] == "ôte son chapeau devant {t
 assert(not labels():find("Mon geste"))
 c.onBar:SetChecked(true)
 c.onBar.scripts.OnClick(c.onBar)
-assert(labels():find("Mon geste 1$"), labels())
+assert(labels():find("Mon geste 1", 1, true), labels())
 c.box:SetText("ôte son bonnet.")
 c.pick.scripts.OnClick()
 assert(ForeverRPCharDB.lines[mine.id][1] == "ôte son bonnet." and c.pick.text == FRP.gestureLabel(FRP.GESTURE_ORDER[1]) .. "  >")
@@ -418,4 +418,38 @@ FRP.meet("Player-1-0060", "Orik")
 ForeverRPDB.encounters["Player-1-0060"].first = time() - 7200
 local flags = FRP.situation("present", { name = "Orik", sex = 2, guid = "Player-1-0060" })
 assert(flags.stranger and not flags.known)
+-- The NPCs one goes back to: a visit a day, and how long one had been away.
+do
+    local at, day, guid, date_, time_ = 1797850000, "2026-12-21", unitGUID, date, time
+    function time() return at end
+    function date(format) return format == "%Y-%m-%d" and day or "2026-12-21 12:00:00" end
+    local function known() return ForeverRPCharDB.regulars and ForeverRPCharDB.regulars[1247] end
+    ForeverRPCharDB.regulars = nil
+    for _, other in ipairs({ "Player-1-0002", "GameObject-0-1-2-3-1247-00", "Item-1-0-400", secretwrap("Creature-0-1-2-3-1247-00") }) do
+        unitGUID = other
+        fire("QUEST_DETAIL")
+    end
+    unitGUID = nil
+    fire("QUEST_DETAIL")
+    assert(next(ForeverRPCharDB.regulars or {}) == nil, "a player, an object, an item, a secret, nobody")
+    unitGUID = "Creature-0-1-2-3-1247-00"
+    fire("GOSSIP_SHOW")
+    unitGUID = "Creature-0-1-2-3-1247-01" -- the same one, come back to the world
+    fire("MERCHANT_SHOW")
+    assert(known().days == 1 and known().away == 0 and known().lastDay == day)
+    at, day = at + 40 * 86400, "2027-01-30"
+    fire("GOSSIP_SHOW")
+    fire("QUEST_GREETING")
+    assert(known().days == 2 and known().away == 40, "still told after the visit itself is written down")
+    at, day = at + 86400, "2027-01-31"
+    FRP.sendGesture({ name = "Innkeeper", full = "Innkeeper", npc = true, guid = unitGUID }, { line = "salue.", raw = "salue.", text = "salue.", channel = "EMOTE" })
+    assert(known().days == 3 and known().away == 1)
+    -- An evening that goes past midnight is one day.
+    function date(format, when) return format == "%Y-%m-%d" and (when and when < at and "2027-02-02" or "2027-02-03") or "" end
+    ForeverRPCharDB.regulars = nil
+    fire("GOSSIP_SHOW")
+    assert(known().lastDay == "2027-02-02", "the day changes at 5 in the morning")
+    unitGUID, date, time = guid, date_, time_
+    fire("GOSSIP_CLOSED")
+end
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

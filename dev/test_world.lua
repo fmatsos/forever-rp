@@ -38,7 +38,7 @@ local place = "Kharanos"
 function GetSubZoneText() return place end
 local function spot(name) return { name = name, name .. " rustre.", name .. " noble.", name .. " mystère.", name .. " jovial." } end
 FRP.SPOTS.fr = { [1] = spot("Kharanos"), [2] = spot("Thelsamar"), [3] = spot("Anvilmar"), [4] = spot("Le Puits") }
-local function drafts() local n = 0 for _, d in ipairs(FRP.journal()) do for _, e in ipairs(d.entries) do if e.draft and e.draft.kind == "spot" then n = n + 1 end end end return n end
+local function drafts() local n = 0 for _, d in ipairs(FRP.journal()) do for _, e in ipairs(d.entries) do if e.draft and e.draft.kind == "spot" and e.text:find(FRP.SPOTS.fr[e.draft.spot].name, 1, true) then n = n + 1 end end end return n end
 local function go(name) place = name fire("ZONE_CHANGED") end
 local zone = GetZoneText
 function GetZoneText() return "" end
@@ -75,7 +75,7 @@ assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
 
 -- A feast: once, in a city or at an inn.
 FRP.FEAST_DRAFTS.fr = { winterveil = { rough = { "Fête." }, noble = { "Fête." }, mysterious = { "Fête." }, jovial = { "Fête." } } }
-local function feastDrafts() local n = 0 for _, d in ipairs(FRP.journal()) do for _, e in ipairs(d.entries) do if e.draft and e.draft.kind == "feast" then n = n + 1 end end end return n end
+local function feastDrafts() local n = 0 for _, d in ipairs(FRP.journal()) do for _, e in ipairs(d.entries) do if e.draft and e.draft.kind == "feast" and e.draft.feast == "winterveil" then n = n + 1 end end end return n end
 local resting = IsResting
 function IsResting() return false end
 fire("PLAYER_UPDATE_RESTING")

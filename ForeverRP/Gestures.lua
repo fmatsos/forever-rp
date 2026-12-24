@@ -100,6 +100,8 @@ local function variables(target)
         salutation = salutation(GetGameTime()) }
 end
 
+FRP.NOBODY = { alone = true, name = "" } -- the target of what one does alone
+
 local saidAt = {} -- "who\nline" -> time, in memory only
 local function justSaid(target, line)
     local last = saidAt[target.name .. "\n" .. line]
@@ -108,8 +110,8 @@ end
 
 -- A line for this gesture, and what it comes from: the player's own line, or the pieces the generator put together.
 -- Nothing for a gesture of the player's that lost its lines or was deleted while its button was shown.
--- aloud: something should be said in it.
-function FRP.chooseLine(gesture, target, aloud)
+-- aloud: something should be said in it. step: of a scene.
+function FRP.chooseLine(gesture, target, aloud, step)
     local vars, own = variables(target), FRP.ownLines(gesture)
     if own then
         local fresh = {}
@@ -121,7 +123,8 @@ function FRP.chooseLine(gesture, target, aloud)
     if not FRP.GESTURES[gesture] then return nil end
     local flags, line, pieces = FRP.situation(gesture, target), nil, nil
     for try = 1, 20 do -- a line already said to this person, or too long for the chat: another draw
-        line, pieces = FRP.generate(gesture, flags, aloud)
+        if step then line, pieces = FRP.drawStep(gesture, step, flags) else line, pieces = FRP.generate(gesture, flags, aloud) end
+        if not line then return nil end
         line = FRP.renderGesture(line, target.sex, vars)
         if #line <= FRP.CHAT_BYTES and (try > 10 or not justSaid(target, line)) then break end
     end
@@ -146,14 +149,15 @@ end
 -- What a click will do, chosen beforehand to be shown on hover: { line, raw, move = game emote, text = what is written, in
 -- channel, tongue = in which language }. Another tongue only goes with what is said (/say), never with a line told (/e).
 -- Nothing when the gesture has no line any more.
-function FRP.prepareGesture(gesture, target)
+function FRP.prepareGesture(gesture, target, step)
     local how = FRP.telling(gesture)
     local tongue = tongueFor(target)
-    local line, raw = FRP.chooseLine(gesture, target, how == "words" or tongue ~= nil)
+    local line, raw = FRP.chooseLine(gesture, target, (how == "words" or tongue ~= nil) and not target.alone, step)
     if not line then return nil end
-    local move, words = how ~= "text" and FRP.moveFor(gesture, raw) or nil, FRP.spokenPart(line)
+    local move, words = how ~= "text" and FRP.moveFor(gesture, raw, step and FRP.GESTURES[gesture].scene.moves[step]) or nil, FRP.spokenPart(line)
     if tongue and words then return { line = line, raw = raw, move = move, text = words, channel = "SAY", tongue = tongue } end
-    if how == "words" and (move or words) then return { line = line, raw = raw, move = move, text = words, channel = "SAY" } end
+    -- Alone, or in a scene, nothing makes sure that something is said: the line is then told, rather than a movement without a word.
+    if how == "words" and (words or move and not target.alone and not step) then return { line = line, raw = raw, move = move, text = words, channel = "SAY" } end
     return { line = line, raw = raw, move = move, text = line, channel = "EMOTE" }
 end
 
@@ -161,11 +165,12 @@ end
 -- when it is the one; else the emote is for nobody, since its name alone may not be enough and the present target would get it.
 local function perform(token, target)
     local name = target.full
+    if target.alone then name = "none" end
     if target.npc then name = not (UnitExists("target") and UnitGUID("target") == target.guid) and "none" or nil end
     C_ChatInfo.PerformEmote(token, name, true)
 end
 
--- target = { name = first name, sex, guid, full = "Name Surname" }; prepared: FRP.prepareGesture.
+-- target = { name = first name, sex, guid, full = "Name Surname" }, or FRP.NOBODY; prepared: FRP.prepareGesture. True once it is sent.
 function FRP.sendGesture(target, prepared)
     if InCombatLockdown() then return end
     if C_ChatInfo.InChatMessagingLockdown() then return FRP.print("%s", L.LOCKDOWN) end
@@ -178,8 +183,10 @@ function FRP.sendGesture(target, prepared)
     end
     saidAt[target.name .. "\n" .. raw] = time()
     FRP.meet(target.guid, target.full)
+    FRP.visit(target.guid)
     FRP.greeted(target.guid)
     FRP.gestureGiven(target.guid, target.full, prepared.move)
+    return true
 end
 
 -- Is your name in the text, as a whole word where words are apart, in any Russian case? Signs outside ASCII (« “ ¡ …) are
@@ -414,7 +421,7 @@ function FRP.greeted(guid) if guid then strangers[guid] = nil end end
 function FRP.meet(guid, name)
     if not guid or not name or FRP.isSecret(guid) or FRP.isSecret(name) or guid == UnitGUID("player") then return end
     if not guid:find("^Player%-") then return end -- players only: NPCs greeted are not encounters
-    local db, today = ForeverRPDB.encounters, date("%Y-%m-%d")
+    local db, today = ForeverRPDB.encounters, FRP.today()
     if not db[guid] then strangers[guid] = true end
     local e = db[guid] or { first = time(), days = 0 }
     if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end
@@ -425,6 +432,40 @@ end
 function FRP.encounter(guid)
     if not guid or FRP.isSecret(guid) then return nil end
     return ForeverRPDB.encounters[guid]
+end
+
+-- The NPCs one goes back to: ForeverRPCharDB.regulars[creature id] = { days, lastDay, last, away = days gone by before the latest visit }.
+-- One visit a day; away says nothing of today until the visit is counted (lastDay). Guards are counted like the others, although hundreds
+-- of them share an id: it is for who reads this to leave them out.
+function FRP.visit(guid)
+    local id = not FRP.isSecret(guid) and FRP.creatureId(guid)
+    if not id then return end
+    local regulars, today, now = FRP.charTable("regulars"), FRP.today(), time()
+    local r = regulars[id] or { days = 0 }
+    if r.lastDay ~= today then
+        r.away = r.last and math.floor((now - r.last) / 86400) or 0
+        r.days, r.lastDay = r.days + 1, today
+    end
+    r.last = now
+    regulars[id] = r
+end
+-- What that makes of them: someone one goes back to (three different days), and whether one had been away for long.
+local LONG_AWAY = 30
+function FRP.regular(guid)
+    local id = not FRP.isSecret(guid) and FRP.creatureId(guid)
+    local r = id and ForeverRPCharDB.regulars and ForeverRPCharDB.regulars[id]
+    if not r then return false, false end
+    local today = r.lastDay == FRP.today()
+    local away = today and r.away or math.floor((time() - r.last) / 86400)
+    local before = r.days - (today and 1 or 0) -- without today's visit
+    local regular, longGone = r.days >= FRP.COMPANION_DAYS, before >= FRP.COMPANION_DAYS and away >= LONG_AWAY
+    return regular, longGone
+end
+-- Many open their goods, their quest or their map without a word first. Before GestureFrames.lua's handler of the same events (order of the
+-- .toc), which draws the line.
+for _, event in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "MERCHANT_SHOW", "TAXIMAP_OPENED",
+    "TRAINER_SHOW", "BANKFRAME_OPENED", "AUCTION_HOUSE_SHOW", "PET_STABLE_SHOW" }) do
+    FRP.on(event, function() FRP.visit(UnitGUID("npc")) end)
 end
 
 local function prune()

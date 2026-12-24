@@ -10,11 +10,11 @@ function FRP.hardcore() return C_GameRules.IsHardcoreActive ~= nil and C_GameRul
 
 -- Each inn once: ForeverRPCharDB.hearths[its name] = true.
 FRP.on("HEARTHSTONE_BOUND", function()
-    C_Timer.After(1, function() -- the client gives the name a moment later
+    FRP.after(1, function() -- the client gives the name a moment later
         local place, hearths = FRP.filled(FRP.placeName(FRP.plain(GetBindLocation()))), FRP.charTable("hearths")
         if not place or hearths[place] then return end
         hearths[place] = true
-        FRP.draft("hearth", { place = place })
+        FRP.draft("hearth", { place = place }, nil, { place = place })
     end)
 end)
 
@@ -34,7 +34,7 @@ local function rides()
     return false
 end
 FRP.on("PLAYER_ENTERING_WORLD", function()
-    C_Timer.After(LOOK_AFTER, function()
+    FRP.after(LOOK_AFTER, function()
         if ForeverRPCharDB.rode == nil then ForeverRPCharDB.rode = rides() end
     end)
 end)
@@ -93,7 +93,7 @@ FRP.on("CHAT_MSG_SYSTEM", function(_, text)
             local name = plainName(other)
             local asked = mortal and first(rival or "") == name
             rival, mortal = nil, nil
-            return C_Timer.After(1, function()
+            return FRP.after(1, function()
                 if UnitIsDeadOrGhost("player") then return end -- the last page tells it
                 -- To the death only in Hardcore: the loser lies there. Their word is enough when one no longer looks at them; a
                 -- challenge may also have been declined, and a friendly duel fought later.
@@ -101,7 +101,7 @@ FRP.on("CHAT_MSG_SYSTEM", function(_, text)
                 local toDeath = asked
                 if seen then toDeath = FRP.plain(UnitIsDeadOrGhost("target")) == true end
                 toDeath = toDeath and FRP.hardcore()
-                FRP.draftOnce(won and (toDeath and "duel_mortal" or "duel_won") or "duel_lost", { names = name })
+                FRP.draftOnce(won and (toDeath and "duel_mortal" or "duel_won") or "duel_lost", { names = name }, { names = { name } })
             end)
         end
     end
@@ -118,7 +118,7 @@ FRP.on("HARDCORE_DEATHS", function(_, text)
     for _, e in pairs(ForeverRPDB.encounters) do
         if e.name and not e.dead and (e.close or e.days >= 2) and plainly(e.name) == plainly(name) then
             e.dead = true
-            return FRP.draft("mourning", { names = first(e.name) })
+            return FRP.draft("mourning", { names = first(e.name) }, nil, { names = { first(e.name) } })
         end
     end
 end)

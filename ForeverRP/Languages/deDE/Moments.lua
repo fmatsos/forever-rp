@@ -110,7 +110,7 @@ morning = {
         "Guten Morgen, liebes Buch! Du siehst auch noch zerknittert aus.",
         "So früh schon auf den Beinen. Wer hat das erlaubt?",
         "Ich bin wach! Zumindest die Schreibhand ist es.",
-        "Morgenstund hat Gold im Mund, heißt es. Ich finde bloß Krümel.",
+        "Früh auf, reich belohnt, heißt es. Ich finde bloß Krümel.",
         "Ein Morgenlied gefällig? Ich singe auch ungefragt.",
     },
 },
@@ -459,7 +459,7 @@ metal = {
         "Kaltes Metall behält Geheimnisse besser als ich.",
     },
     jovial = {
-        "Ich klirre, also bin ich!",
+        "Ich klirre, ich klimpere, mich überhört niemand!",
         "Anschleichen in diesem Scheppergewand? Sehr lustig.",
         "Meine Rüstung quietscht. Sie will wohl auch etwas sagen.",
     },

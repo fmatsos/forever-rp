@@ -146,6 +146,10 @@ function UnitClass(unit) return "x", unit == "player" and playerClass or targetC
 function UnitReaction() return targetReaction end
 function UnitIsInMyGuild() return false end
 mounted, indoors = false, false
+moving, swimming = false, false
+function GetMaxPlayerLevel() return 60 end
+function IsSwimming() return swimming end
+function IsPlayerMoving() return moving end
 function IsMounted() return mounted end
 function IsIndoors() return indoors end
 C_TooltipInfo = { GetUnit = function() return { lines = { { leftText = unitName }, { leftText = npcTitle or "Niveau 20" } } } end }

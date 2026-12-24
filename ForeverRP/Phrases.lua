@@ -17,8 +17,22 @@ FRP.GESTURES = {
     thanks = { icon = "THANK" },
     farewell = { icon = "BYE" },
     npc = { icon = "BOW" },
+    -- With nobody in front of one (Alone.lua)
+    weather = { icon = "SHIVER" },
+    rest = { icon = "SIT" },
+    look = { icon = "GAZE" },
+    tend = { icon = "WORK" },
+    think = { icon = "PONDER" },
+    -- Small scenes, played step by step (Scenes.lua). alone: with nobody; moves: the usual emote of each step
+    halt = { icon = "SIT", scene = { alone = true, moves = { "SIT" } } },
+    hearthside = { icon = "SIT", scene = { alone = true, moves = { "SIT" } } },
+    drink = { icon = "DRINK", scene = { moves = { "HAIL", "DRINK" } } },
+    parting = { icon = "BYE", scene = { moves = { nil, nil, "BYE" } } },
 }
 FRP.GESTURE_ORDER = { "present", "greet", "friend", "toast", "battle", "victory", "thanks", "farewell", "npc" }
+FRP.ALONE_ORDER = { "weather", "rest", "look", "tend", "think" }
+FRP.SCENE_ORDER = { "halt", "hearthside", "drink", "parting" }
+FRP.SCENE_STEPS = 3
 
 -- Received emotes, by kind: replies (game emotes, aimed at whoever made the emote; only tokens the client has, checked at
 -- login) and the library gesture that suits (a line of the player's tone).

@@ -312,7 +312,7 @@ FRP.addLanguage("es", { moments = {
         rough = {
             "Tierra lúgubre. No aparto la mano del arma.",
             "Aquí hasta los árboles tienen mala cara.",
-            "Da grima este paraje, para qué negarlo.",
+            "Da escalofríos este paraje, para qué negarlo.",
             "Huele a moho y a cosas viejas. Qué alegría.",
         },
         noble = {
@@ -499,7 +499,7 @@ FRP.addLanguage("es", { moments = {
             "Me honra formar parte de esta compañía.",
             "He unido mi suerte, por ahora, a la de unos compañeros.",
             "Quien viaja acompañado debe velar por los suyos.",
-            "Aunque la distancia nos separe, seguimos siendo un grupo.",
+            "Cerca o lejos, seguimos siendo un grupo.",
         },
         mysterious = {
             "Viajo en compañía. Cada cual con sus silencios.",

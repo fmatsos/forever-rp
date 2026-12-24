@@ -99,7 +99,7 @@ local function whisper(name, text, logged, after, tries)
     if result == "Success" or result == "nil" then return after and after(true) end
     tries = (tries or 0) + 1
     if tries > TRIES or not (result:find("Throttle") or result:find("Lockdown")) then return after and after(false) end
-    C_Timer.After(RETRY_GAP, function() whisper(name, text, logged, after, tries) end)
+    FRP.after(RETRY_GAP, function() whisper(name, text, logged, after, tries) end)
 end
 
 local function sendPart(mine, i)
@@ -107,10 +107,10 @@ local function sendPart(mine, i)
     local function lost()
         if offer == mine then offer = nil tell(L.SHARE_LOST, mine.to) end
     end
-    if not mine.parts[i] then return C_Timer.After(PARTS_WAIT, lost) end -- all sent: the reader says so
+    if not mine.parts[i] then return FRP.after(PARTS_WAIT, lost) end -- all sent: the reader says so
     whisper(mine.to, ("PAGE %s %d %s"):format(mine.id, i, mine.parts[i]), true, function(sent)
         if not sent then return lost() end
-        C_Timer.After(PART_GAP, function() sendPart(mine, i + 1) end)
+        FRP.after(PART_GAP, function() sendPart(mine, i + 1) end)
     end)
 end
 
@@ -126,7 +126,7 @@ function FRP.offerPages(name, text)
     whisper(name, ("SHARE %s %d"):format(mine.id, #mine.parts), false, function(sent)
         if not sent then return silent() end
         if offer == mine and not mine.sending then tell(L.SHARE_OFFERED, name) end
-        C_Timer.After(ANSWER_WAIT, silent)
+        FRP.after(ANSWER_WAIT, silent)
     end)
 end
 
@@ -152,9 +152,9 @@ StaticPopupDialogs.FOREVERRP_SHARE = { text = L.SHARE_ASK, button1 = YES, button
                 return FRP.print("%s", L.SHARE_LOST:format(mine.from))
             end
             seen = mine.got
-            C_Timer.After(PARTS_WAIT, watch)
+            FRP.after(PARTS_WAIT, watch)
         end
-        C_Timer.After(PARTS_WAIT, watch)
+        FRP.after(PARTS_WAIT, watch)
     end,
     OnCancel = function()
         if asking then

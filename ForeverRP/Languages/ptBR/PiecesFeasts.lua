@@ -736,7 +736,7 @@ add("jovial", "toast", "speech", {
     { "Aos órfãos, os únicos que acreditam nas minhas façanhas!", "children", nil, nil, w = 4 },
 })
 add("jovial", "farewell", "speech", {
-    { "Vou indo! Herói de órfão não se atrasa!", "children", nil, nil, w = 4 },
+    { "Vou indo! [Herói|Heroína] de órfão não se atrasa!", "children", nil, nil, w = 4 },
     { "Se um guri perguntar, diga que sou incrível!", "children", nil, nil, w = 4 },
 })
 add("jovial", "thanks", "speech", {

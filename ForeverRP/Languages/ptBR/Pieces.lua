@@ -199,7 +199,7 @@ victory = {
 acts = {
     { "dá um empurrão amistoso em {target}", nil, "mounted outofreach", "body contact" }, { "enxuga a testa e olha para {target}", nil, "selfundead", "hand eyes", weak = true },
     { "recupera o fôlego ao lado de {target}", nil, "selfundead", "body", weak = true }, { "soca o ar em triunfo ao lado de {target}", nil, nil, "hand" },
-    { "conta os hematomas na frente de {target}", nil, nil, "face", weak = true }, { "guarda a arma e acena com a cabeça para {target}", "weapon", nil, "hand head" },
+    { "sacode a poeira na frente de {target}", nil, nil, "hand", weak = true }, { "guarda a arma e acena com a cabeça para {target}", "weapon", nil, "hand head" },
     { "bate a palma da mão na de {target}", nil, "mounted outofreach", "hand contact" }, { "dá um sorriso cansado a {target}", nil, nil, "face" },
 },
 manners = {
@@ -853,7 +853,7 @@ acts = {
     { "cutuca {target} e aponta a encrenca adiante", nil, "mounted outofreach", "hand contact", weak = true }, { "faz sinal de positivo para {target}", nil, nil, "hand" },
 },
 manners = {
-    { "assobiando enquanto confere as correias", nil, nil, "voice hand", mute = true }, { "com um sorriso destemido", nil, nil, "face" }, { "pulando de um pé para o outro", nil, "mounted", "body" }, { "soltando os ombros", nil, nil, "body" },
+    { "assobiando enquanto confere as correias", nil, nil, "voice hand", mute = true }, { "com um sorriso destemido", nil, nil, "face" }, { "pulando de um pé para o outro", nil, "mounted selftauren", "body" }, { "soltando os ombros", nil, nil, "body" },
 },
 speech = {
     { "Quem cair primeiro paga a rodada!", nil, "mysterious" }, { "Vamos, é bom para esticar as pernas!", nil, "mysterious" }, { "Vê se deixa um ou dois para mim!", nil, "mysterious" }, { "Sorria, eles odeiam isso!", nil, "mysterious" }, { "O que poderia dar errado?" },
@@ -868,7 +868,7 @@ acts = {
     { "ergue um punho triunfante para {target}", nil, nil, "hand" }, { "aplaude {target} com força", nil, nil, "hand" },
     { "sacode a poeira e sorri para {target}", nil, nil, "face hand" }, { "se larga no chão ao lado de {target}", nil, "mounted", "body", weak = true },
     { "bate a palma da mão na de {target}", nil, "mounted outofreach", "hand contact" }, { "faz a dança da vitória em volta de {target}", nil, "mounted selfundead selforc selftauren", "body" },
-    { "faz a {target} uma grande reverência", nil, "mounted", "body" }, { "solta o ar com força e olha para {target}", nil, nil, "face eyes voice", weak = true },
+    { "faz a {target} uma grande reverência", nil, "mounted", "body" }, { "solta o ar com força e olha para {target}", nil, "selfundead", "face eyes voice", weak = true },
 },
 manners = {
     { "rindo", nil, nil, "voice face" }, { "ainda sem fôlego", nil, "selfundead", "voice" }, { "fazendo pose de [herói|heroína]", nil, "mounted", "body" }, { "de olhos brilhando", nil, nil, "eyes" },
@@ -912,7 +912,7 @@ manners = {
 },
 speech = {
     { "Boa viagem e boa sorte!", nil, "npc mysterious" }, { "E tente voltar {inteiro|inteira}!", nil, "npc mysterious" }, { "Tchau! Não faça nada que eu não faria!", nil, "mysterious" }, { "Adeus! Morra de saudade!", nil, "selforc mysterious" }, { "Até a próxima! Traga petiscos!", nil, "mysterious" },
-    { "Pode ir! Tchau!", nil, "mysterious" }, { "Até já, criatura esplêndida!", nil, "selforc mysterious" }, { "Vê se não some!", nil, "mysterious" }, { "Eu ficaria, mas meu estômago tem outros planos! Tchau!", nil, "selfundead mysterious" }, { "Boa estrada e meias secas!", nil, "selftauren npc mysterious" },
+    { "Pode ir! Tchau!", nil, "mysterious" }, { "Até já, criatura esplêndida!", nil, "selforc mysterious" }, { "Vê se não some!", nil, "mysterious" }, { "Eu ficaria, mas meu estômago tem outros planos! Tchau!", nil, "selfundead mysterious" }, { "Boa estrada e meias secas!", nil, "tauren npc mysterious" },
     { "Bons sonhos! Cuidado com os percevejos!", "night", "npc mysterious" }, { "Tchauzinho! O jantar me espera!", "evening", "selfundead selforc mysterious" }, { "Fique no quentinho, ou pelo menos faça barulho! Tchau!", "cold", "mysterious", "cold", w = 2 }, { "Não deixe nada por aqui devorar você! Tchau!", "grim", "npc mysterious", w = 3 },
     { "Que sua cerveja nunca fique choca! Adeus!", "innkeeper", "mysterious", w = 4 }, { "Dê umas marteladas por mim! Tchau!", "smith", "mysterious", w = 4 }, { "Volto quando meus bolsos se recuperarem! Tchau!", "merchant", "mysterious", w = 4 },
     { "Nada de cochilar! Adeus!", "guard", "mysterious", w = 4 }, { "Dê boa-noite aos bichos por mim! Tchau!", "stables night", "mysterious", w = 3 }, { "Até a próxima lição! Adeus!", "trainer", "mysterious", w = 4 },
@@ -1146,7 +1146,7 @@ speech = {
         { "Aos ventos que nos levam." }, { "A Zefras, lá no alto." }, { "À tempestade que passa, e a quem fica." }, { "Aos que abrem as portas a quem chega." }, { "Às boas descobertas." }, { "A tudo o que ainda não vimos." },
     },
     battle = {
-        { "O vento está aumentando.", "outdoors" }, { "Lado a lado, até o fim." }, { "Fique atento, e não se afaste." }, { "Vamos mostrar quem somos." }, { "Os espíritos do vento estão conosco." }, { "Por Zefras!", nil, "mysterious" },
+        { "O vento está aumentando.", "outdoors" }, { "Lado a lado, até o fim." }, { "Fique {atento|atenta}, e não se afaste." }, { "Vamos mostrar quem somos." }, { "Os espíritos do vento estão conosco." }, { "Por Zefras!", nil, "mysterious" },
     },
     victory = {
         { "A tempestade passou." }, { "Aprendi muito com esta luta." }, { "Lutamos bem." }, { "Todos de pé? Ótimo." }, { "O ar ficou mais leve." }, { "Zefras vai saber disso." },

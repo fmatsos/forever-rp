@@ -79,11 +79,10 @@ local function textsFor(item, what)
     if fine and (known or (item.quality or 0) >= (what == "say" and EPIC or RARE)) then return fine[what] end
 end
 -- The list of texts that suits the tone.
-local ORDER = { rough = 1, noble = 2, mysterious = 3, jovial = 4 }
 function FRP.gearTexts(item, what)
     local texts = textsFor(item, what)
     if not texts then return nil end
-    local mine = texts[ORDER[FRP.tone()]] or texts[2] or texts[1]
+    local mine = FRP.byTone(texts, FRP.tone()) or texts[1]
     return type(mine) == "table" and { unpack(mine) } or { mine }
 end
 
@@ -96,7 +95,7 @@ local function key(id) return famous[id] and famous[id].id or id end
 local ready = false
 local function settle(tries)
     local first, worn = ForeverRPCharDB.worn == nil, FRP.wornItems()
-    if not next(worn) and tries < 3 then return C_Timer.After(5, function() settle(tries + 1) end) end -- not told by the client yet
+    if not next(worn) and tries < 3 then return FRP.after(5, function() settle(tries + 1) end) end -- not told by the client yet
     local known = FRP.charTable("worn")
     for id in pairs(worn) do known[key(id)] = true end
     if first then
@@ -121,18 +120,18 @@ local function look()
             if notoriety > renown and FRP.gearTexts(item, "note") then greatest, renown = item, notoriety end
         end
     end
-    if greatest and not FRP.onGear(FRP.gearTexts(greatest, "note"), greatest.name, renown) then return end
+    if greatest and not FRP.onGear(FRP.gearTexts(greatest, "note"), greatest, renown) then return end
     for _, id in ipairs(new) do known[id] = true end
 end
 local settling = false
 FRP.on("PLAYER_ENTERING_WORLD", function()
     if settling then return end -- once a session
     settling = true
-    C_Timer.After(5, function() settle(1) end)
+    FRP.after(5, function() settle(1) end)
 end)
 FRP.on("PLAYER_EQUIPMENT_CHANGED", function()
     if not ready then return end
-    C_Timer.After(1, look) -- several pieces at once: a single look
+    FRP.after(1, look) -- several pieces at once: a single look
     FRP.scheduleRefresh()
 end)
 
@@ -171,7 +170,7 @@ local function ask(guid, again)
     if target() ~= guid or seenOn[guid] ~= nil or InCombatLockdown() or not FRP.inCharacter() then return end
     if InspectFrame and (InspectFrame:IsShown() or InspectFrame.unit) or not CanInspect("target") then return end
     if GetTime() - lastAsk < WAIT then
-        if again then C_Timer.After(WAIT, function() ask(guid) end) end
+        if again then FRP.after(WAIT, function() ask(guid) end) end
         return
     end
     asked = guid
@@ -189,9 +188,9 @@ FRP.on("INSPECT_READY", function(_, guid)
     local function read(tries) -- the names come after the ids
         if target() ~= guid then return end
         local item = best("target")
-        if item == nil and tries > 0 then return C_Timer.After(2, function() read(tries - 1) end) end
+        if item == nil and tries > 0 then return FRP.after(2, function() read(tries - 1) end) end
         seenOn[guid] = item
         if item then FRP.updateGestures() end
     end
-    C_Timer.After(1, function() read(2) end)
+    FRP.after(1, function() read(2) end)
 end)

@@ -789,7 +789,7 @@ greet = {
         "Yo de esto no me olvido, ¿eh? {Deed}.",
         "Llegas a punto, andaba rumiando algo: {deed}.",
         "¿{Deed}? No preguntes. O pregunta, pero pagas tú el trago.",
-        "Hay historias que se pegan a las botas. {Deed}, por ejemplo.",
+        "Hay historias que se pegan como el barro. {Deed}, por ejemplo.",
         "¿No sabes con quién hablas? Pues apunta: {deed}.",
         "¿Que de dónde salgo? No busques más: {deed}.",
         "Sin rodeos, que no tengo todo el día: {deed}.",

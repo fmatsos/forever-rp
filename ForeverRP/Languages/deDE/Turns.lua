@@ -57,7 +57,7 @@ FRP.addLanguage("de", { turns = {
         jovial = {
             "Mein erstes eigenes Reittier! Ich habe so breit gegrinst, dass ich jetzt Mücken zwischen den Zähnen habe.",
             "Aufsteigen: geglückt. Würdevoll aussehen: daran arbeiten wir noch.",
-            "Meine Stiefel sind beleidigt. Sie haben jetzt viel weniger zu tun.",
+            "Meine Beine sind beleidigt. Sie haben jetzt viel weniger zu tun.",
             "Wir zwei sind jetzt ein Gespann. Wer von uns lenkt, klären wir unterwegs.",
             "Zum ersten Mal hoch zu Ross, oder was immer mich da trägt. Ich winke allen, ob sie wollen oder nicht.",
         },
@@ -203,11 +203,11 @@ FRP.addLanguage("de", { turns = {
             "Wer diesem Leben ein Ende setzte, sei hier genannt. {killer}. Es gab kein Entrinnen.",
             "Ich vermerke, was diesen Tod brachte. {killer}. Andere seien davor gewarnt.",
             "[Er|Sie] fiel im Kampf. {killer}. Der Gegner war stärker.",
-            "Was [ihn|sie] erschlug, hat einen Namen. {killer}. Merkt ihn euch.",
+            "Was [ihn|sie] erschlug, hat einen Namen. {killer}. Merkt ihn Euch.",
             "Diesem Kampf war [er|sie] nicht gewachsen. {killer}. Mehr Kraft blieb nicht.",
         },
         pack = {
-            "Es waren zu viele. {killer}. Und das nicht allein.",
+            "Es waren zu viele. {killer}. Und dahinter noch mehr.",
             "Allein stand [er|sie] gegen eine Übermacht. {killer}. Dazu weitere, von überall her.",
             "Nicht ein Feind allein brachte [ihn|sie] zu Fall. {killer}. Und was sonst noch kam.",
             "Umringt ging [er|sie] zu Boden. {killer}. Nebst weiteren Gegnern.",

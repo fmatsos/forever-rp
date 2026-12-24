@@ -13,11 +13,12 @@ local DEFAULTS = {
     targetSide = "right", targetSize = 26,
     wheelOpen = "hold", wheelAt = "mouse", wheelSize = 95,
     -- Gestures: when and which
-    players = true, npcs = true, npcPanel = true, gestureTitle = true, bubble = true, bubbleTime = 20,
+    players = true, npcs = true, npcPanel = true, gestureTitle = true, bubble = true, bubbleTime = 20, alone = true, scenes = true,
     telling = "full", speech = "some", allusions = "few", tongue = "none",
     -- Tooltips, journal
     legendTooltip = true, tooltipFacts = 2, metTooltip = true,
     drafts = true, draftsPrologue = true, draftsDeaths = true, draftsRegions = true, draftsPeople = true, draftsDeeds = true, draftsBooks = true,
+    draftsChapters = true, draftsDreams = true,
     journalAsk = true, readChannel = "SAY", readGestures = "match", receivePages = true, minimap = true, minimapAngle = 200,
 }
 for _, gesture in ipairs(FRP.GESTURE_ORDER) do DEFAULTS["gesture_" .. gesture] = true end
@@ -147,6 +148,9 @@ local function gestures()
     checkbox("bubble", L.OPT_BUBBLE)
     only(function() return FRP.setting("bubble") end, slider("bubbleTime", L.OPT_BUBBLE_TIME, 5, 60, 5))
 
+    if FRP.SOLO[FRP.lang] then checkbox("alone", L.OPT_ALONE, L.OPT_ALONE_TIP) end
+    if FRP.SCENES[FRP.lang] then checkbox("scenes", L.OPT_SCENES, L.OPT_SCENES_TIP) end
+
     header(L.OPT_WHICH, L.OPT_WHICH_TIP)
     for _, gesture in ipairs(FRP.GESTURE_ORDER) do
         if gesture ~= "npc" then checkbox("gesture_" .. gesture, FRP.gestureLabel(gesture)) end -- NPCs are greeted like the others
@@ -176,6 +180,9 @@ local function journal()
         checkbox("drafts", L.OPT_DRAFTS_ON, L.OPT_DRAFTS_TIP)
         only(function() return FRP.setting("drafts") end, checkbox("draftsPrologue", L.OPT_PROLOGUE), checkbox("draftsDeaths", L.OPT_DEATHS),
             checkbox("draftsRegions", L.OPT_REGIONS), checkbox("draftsPeople", L.OPT_PEOPLE), checkbox("draftsDeeds", L.OPT_DEEDS), checkbox("draftsBooks", L.OPT_BOOKS))
+        if FRP.DRAFTS[FRP.lang].chapter then
+            only(function() return FRP.setting("drafts") end, checkbox("draftsChapters", L.OPT_CHAPTERS, L.OPT_CHAPTERS_TIP), checkbox("draftsDreams", L.OPT_DREAMS, L.OPT_DREAMS_TIP))
+        end
     end
     header(L.JOURNAL)
     checkbox("receivePages", L.OPT_RECEIVE, L.OPT_RECEIVE_TIP)

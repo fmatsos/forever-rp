@@ -195,7 +195,7 @@ bar.buttons[1].mouse = false
 -- The replies end under the mouse and there is no target: the strip stays until it leaves.
 local exists = UnitExists
 function UnitExists() return false end
-bar.mouse = false
+bar.mouse, moving = false, true -- on the way: what one does alone does not come after it
 fire("PLAYER_TARGET_CHANGED")
 assert(bar.source.reply)
 bar.mouse = true
@@ -204,14 +204,15 @@ assert(bar:IsShown() and FRP.gestureSources.reply == nil)
 bar.mouse = false
 bar.scripts.OnUpdate(bar)
 assert(not bar:IsShown())
-UnitExists, unitName = exists, "Aldric"
+UnitExists, unitName, moving = exists, "Aldric", false
 -- A client that keeps the unit secret: nobody rather than the last one.
 fire("PLAYER_TARGET_CHANGED")
 assert(bar:IsShown() and FRP.gestureSources.target)
 local isFriend = UnitIsFriend
 function UnitIsFriend() error("secret") end
 fire("PLAYER_TARGET_CHANGED")
-assert(FRP.gestureSources.target == nil and not bar:IsShown() and FRP.currentGestures() == nil and #FRP.errors == 1)
+assert(FRP.gestureSources.target == nil and not bar:IsShown() and FRP.currentGestures() == nil)
+assert(#FRP.errors == 1 and FRP.errors[1]:find("^gestures: .*secret"), table.concat(FRP.errors, "\n")) -- that one, and no other before it
 UnitIsFriend, FRP.errors = isFriend, {}
 fire("PLAYER_TARGET_CHANGED")
 
@@ -268,6 +269,7 @@ assert(bar:IsShown() and not target:IsShown())
 TargetFrame.shown = true
 
 -- The wheel: without a key, the strip; with one, nothing until it is pressed.
+option("scenes").set(false) -- three gestures, whose directions are known
 option("place").set("wheel")
 assert(bar:IsShown() and not target:IsShown() and shown("wheelAt"))
 bindings.FOREVERRP_WHEEL = "G"

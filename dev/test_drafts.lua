@@ -52,6 +52,11 @@ FRP.keepDraft(kept)
 local text = kept.text
 die()
 assert(count() == 3 and kept.text == text and kept.draft == nil and FRP.journalUnsaved)
+-- What it was about is remembered, however often it is changed.
+FRP.changeEntry(kept, "Trois fois.")
+FRP.changeEntry(kept, "Trois fois, déjà.")
+assert(kept.about.kind == "death" and kept.about.count == 3 and not kept.draft)
+FRP.changeEntry(kept, text)
 
 -- Regions: a new one, once; not from the back of a griffon; those known before are not new.
 local function go(map) currentMap = map fire("ZONE_CHANGED_NEW_AREA") end
@@ -67,7 +72,7 @@ assert(count() == 3, "still in the air")
 onTaxi = false
 fire("PLAYER_CONTROL_GAINED") -- landed: no zone changes
 runTimers()
-assert(count() == 4 and last().draft.kind == "travel")
+assert(count() == 4 and last().draft.kind == "travel" and last().draft.map == 1446)
 go(1446)
 assert(count() == 4 and last().draft.kind == "travel")
 go(1446)
@@ -156,12 +161,23 @@ do
     local best
     for _, entry in ipairs(page.entries) do if entry.draft and entry.draft.notoriety == 2 and entry.text:find("croc") then best = entry end end
     assert(#page.entries == before + 2 and best, "in place: the book may be open on it")
+    assert(best.draft.fact == "better", "it is about the new deed, not the one it replaces")
     for _, entry in ipairs(page.entries) do if entry.draft and entry.draft.kind == "deed" then FRP.keepDraft(entry) end end
     deed("later", 2)
     assert(#page.entries == before + 2, "kept or not, three a day")
     deed("great", 3)
     assert(#page.entries == before + 3, #page.entries - before)
     while #page.entries > before do table.remove(page.entries) end
+end
+
+-- A draft from before 0.4.0 says less of what it is about: kept or replaced all the same.
+do
+    local old = { text = "Le croc.", at = 1, hour = 3, draft = { kind = "deed", notoriety = 1 } }
+    table.insert(FRP.todaysPage().entries, old)
+    ForeverRPCharDB.smallDeeds = { date = FRP.today(), n = 3 }
+    FRP.onDeed({ id = "newer", kind = "deed", notoriety = 2, matter = "le croc", cond = { quest = 1 } })
+    assert(old.draft.fact == "newer" and old.draft.kind == "deed")
+    table.remove(FRP.todaysPage().entries)
 end
 
 -- Another day, another page.
@@ -234,6 +250,22 @@ click(book.cancel)
 assert(book.faces.page:IsShown(), "nothing typed: no question")
 die()
 assert(book.rows[shown].text.text == open.text, "the page shown follows")
+
+-- A draft replaced while the book shows it, then kept as it was read: it is about what one read.
+do
+    local entry = { text = "Le loup.", at = 1, hour = 3, draft = { kind = "deed", notoriety = 1, fact = "wolf" } }
+    table.insert(FRP.todaysPage().entries, entry)
+    FRP.onJournal()
+    local row
+    for _, r in ipairs(book.rows) do if r.entry == entry and r:IsShown() then row = r end end
+    row.scripts.OnClick(row)
+    ForeverRPCharDB.smallDeeds = { date = FRP.today(), n = 3 }
+    FRP.onDeed({ id = "newer", kind = "deed", notoriety = 2, matter = "le croc", cond = { quest = 1 } })
+    assert(entry.draft.fact == "newer")
+    book.done.scripts.OnClick(book.done)
+    assert(entry.text == "Le loup." and entry.about.fact == "wolf" and not entry.draft)
+    FRP.removeEntry(FRP.todaysPage(), entry)
+end
 
 -- Allusions: rarely, never to a hidden deed.
 local function share(gesture)

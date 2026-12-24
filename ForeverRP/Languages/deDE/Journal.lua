@@ -96,7 +96,7 @@ deaths = {
     jovial = {
         "{place}. Schon wieder tot! Allmählich beherrsche ich die Nummer.",
         "Sterben, aufstehen, sterben: mein heutiges Tagewerk. {place}.",
-        "Übung macht den Meister, sagt man. {place}. Ich sterbe inzwischen wirklich flüssig.",
+        "Mit der Übung geht alles leichter, sagt man. {place}. Ich sterbe inzwischen wirklich flüssig.",
         "{place}. Ich bin öfter tot als pünktlich. Das will etwas heißen!",
         "Heute im Angebot: mein Ableben, gleich mehrfach. {place}.",
         "{place}. Falls das ein Scherz sein soll, lache ich frühestens morgen.",
@@ -197,7 +197,7 @@ capital = {
         "{place}. Wer für etwas streitet, sollte bisweilen sehen, wofür.",
         "Inmitten der Menge bin ich nur eine Stimme. {place}. Das ist heilsam.",
         "{place}. Ich will den Verbündeten die Ehre erweisen, die ihnen gebührt.",
-        "Hier werden Entscheidungen getroffen, die weit hinaus reichen. {place}.",
+        "Hier werden Entscheidungen getroffen, die weit hinausreichen. {place}.",
     },
     mysterious = {
         "{place}. In der Menge verschwindet man am besten.",
@@ -463,7 +463,7 @@ deed = {
     },
     jovial = {
         "{Deed}! Das glaubt mir nicht einmal mein Spiegelbild.",
-        "Haltet euch fest, hier kommt es: {deed}!",
+        "Haltet Euch fest, hier kommt es: {deed}!",
         "{Deed}. Ich übe schon die dramatischen Pausen.",
         "Hört, hört, Neues aus meinem Leben: {deed}!",
         "{Deed}! Ich muss mich erst einmal setzen.",
@@ -739,7 +739,7 @@ trade = {
     [171] = {
         "Aus Kräutern braue ich Tränke, die meistens tun, was sie sollen.",
         "Meine Fläschchen klirren, also lieber nicht schubsen.",
-        "Alchimie heißt: rühren, warten, hoffen und niemals kosten.",
+        "Alchemie heißt: rühren, warten, hoffen und niemals kosten.",
     },
     [333] = {
         "Ich binde Zauber an Dinge, die vorher ganz gewöhnlich waren.",
@@ -935,7 +935,7 @@ more(drafts.deed, {
         "{Deed}. Den Rest schreibe ich mit Wasser auf den Rand.",
         "Diese Seite werde ich an der Ecke knicken: {deed}.",
         "{Deed}. Warum gerade heute? Die Frage lasse ich offen stehen.",
-        "Was auch immer ihr sucht, die ihr heimlich blättert, hier findet ihr nur: {deed}.",
+        "Was auch immer Ihr sucht, die Ihr heimlich blättert, hier findet Ihr nur: {deed}.",
         "{Deed}. Drei Worte dazu habe ich geschrieben und wieder geschwärzt.",
         "Die Kerze flackert, während ich Folgendes festhalte: {deed}.",
         "{Deed}. Wer das für eine Kleinigkeit hält, darf es gern weiter tun.",

@@ -32,4 +32,7 @@ stools; dwarves and gnomes do not reach a tall one's shoulder (`outofreach`). On
 - The tone's own level of address, kept from one text to the next.
 - No game term (`grammar.forbidden`), no modern word, no proverb of our world, no god of one people in a text for all.
 - A joke that falls flat costs more than a plain sentence. In grave kinds even the jovial tone is grave.
+- **One's own death**: the jovial tone may joke about the return ("back, and in a foul mood"), never about dying itself, and nothing in any
+  tone may read as a death that was chosen, wished for or practised: no farewell to the world, no "decided to stay down there", no set phrase
+  for suicide.
 - The same people does not bring its beer, its beard or its wind into every sentence.

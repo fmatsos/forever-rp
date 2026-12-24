@@ -166,7 +166,7 @@ travel = {
         "{place}. Se eu me perder, finjo que era um passeio.",
         "Novidade no roteiro! {place}. Meus pés não foram consultados.",
         "{place}. Alguém sabe onde fica a taverna? Pergunto por motivos culturais.",
-        "Vim, vi e não entendi nada ainda. {place}.",
+        "Dei uma olhada e não entendi nada ainda. {place}.",
         "{place}. Com meu senso de direção, sair daqui vai ser outra aventura.",
         "Cheguei boiando completamente. {place}. Alguém me explique tudo!",
         "{place}. Já estou andando como quem sempre viveu por aqui.",
@@ -265,7 +265,7 @@ enemy = {
         "Aqui eu sou visita que ninguém chamou. {place}.",
     },
     noble = {
-        "{place}. Piso o coração do adversário, e encontro nele uma cidade como outra.",
+        "{place}. Chego ao coração das terras do adversário, e encontro nele uma cidade como outra.",
         "Vejo de perto o que se esconde atrás das bandeiras deles. {place}. Não o esquecerei.",
         "{place}. Também aqui há quem espere por alguém.",
         "Estou em território hostil. {place}. Que a cautela fale mais alto que o brio.",

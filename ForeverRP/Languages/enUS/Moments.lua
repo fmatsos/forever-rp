@@ -25,7 +25,7 @@ FRP.addLanguage("en", { moments = {
         rough = { "Too early for fine words.", "Barely morning and my head's still full of fog.", "Early start. Back's already moaning.", "First scrawl of the morning. Don't expect neat.", "Up with the roosters, and about as cheerful." },
         noble = { "I take up my pen while the day is still young.", "These early hours lend my thoughts a rare clarity.", "A quiet morning is a gift I do not squander.", "May the hours ahead be spent with some purpose.", "Before the day makes its claims, a few honest lines." },
         mysterious = { "Early hours. Few are watching yet.", "The morning has not yet decided what it will be.", "Early thoughts slip away. Some ought to be noted.", "What the night hid, early risers sometimes find.", "Morning. The quiet will not survive long." },
-        jovial = { "Good morning, journal! You look as flat as ever.", "I'm up, mostly. The left half is still negotiating.", "An early bird, that's me. Where's my worm?", "Dipped my quill in the wrong thing already.", "Morning! I've already mislaid something, so we're on schedule." },
+        jovial = { "Good morning, journal! You look as flat as ever.", "I'm up, mostly. The left half is still negotiating.", "Up before the birds, that's me. Where's my medal?", "Dipped my quill in the wrong thing already.", "Morning! I've already mislaid something, so we're on schedule." },
     },
     day = {
         rough = { "Broad daylight. No excuse for sitting around.", "Good daylight for getting dirty.", "Daytime, and my belly won't stop talking.", "Quick note. Daytime's for doing, not scribbling." },
@@ -67,7 +67,7 @@ FRP.addLanguage("en", { moments = {
         rough = { "Hot as an oven out here.", "Heat's beating my skull flat.", "Dust and heat. Throat like old leather.", "Ink dries before I finish the word. Blasted heat." },
         noble = { "The heat is severe, and shade a rare mercy.", "In this fierce heat I write with what patience I have.", "This parched land tries the most resolute.", "One learns here the true worth of water." },
         mysterious = { "The heat makes the distance tremble. It plays me false.", "Dry land. Bones keep well here.", "In such heat, even the shadows look for shade.", "Thirst has a voice. I try not to listen." },
-        jovial = { "I'm slowly turning into a raisin.", "Hot! I'd kiss a puddle if I found one.", "My kingdom for a shady rock.", "Even the lizards look like they want a nap." },
+        jovial = { "I'm slowly turning into a raisin.", "Hot! I'd kiss a puddle if I found one.", "I'd trade my last coin for one shady rock.", "Even the lizards look like they want a nap." },
     },
     grim = {
         rough = { "Grim country. Keeping my eyes open.", "Gloomy patch of the world. Suits some, I s'pose.", "Ugly trees, sour air. Charming spot.", "Not a place for a picnic, out here." },
@@ -121,7 +121,7 @@ FRP.addLanguage("en", { moments = {
         rough = { "Page is filling up. Busy day.", "Running out of room on today's sheet.", "Hand's cramping from all today's scribbles.", "Lot going on since the date went at the top." },
         noble = { "Today's page is already well filled.", "The day has given my pen scarcely any rest.", "So much to record before a single day is out.", "I see how crowded this leaf has grown since the first line." },
         mysterious = { "A crowded page. Days like these hide patterns.", "Entry upon entry. Something is gathering.", "Today will not stop offering things to note.", "The margins shrink. The day is not finished with me." },
-        jovial = { "At this rate I'll need a second journal before the week's out.", "My quill is begging for a holiday.", "Look at all these entries! I'm practically a chronicler.", "Such a chatty page today. Who is this scribbler?" },
+        jovial = { "At this rate I'll need a second journal before the week's out.", "My quill is begging for a day off.", "Look at all these entries! I'm practically a chronicler.", "Such a chatty page today. Who is this scribbler?" },
     },
     winterveil = {
         rough = { "Winter Veil's on. Don't expect me to sing.", "Garlands and sweet cakes for Winter Veil. Fine by me.", "Winter Veil. Grinning for no reason is allowed, apparently." },

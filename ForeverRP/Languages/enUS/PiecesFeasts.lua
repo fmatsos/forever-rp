@@ -65,7 +65,7 @@ add("rough", "farewell", "speech", {
     { "Happy hunting. Them eggs won't find themselves.", "noblegarden", w = 4 }, { "Go on. Look under every tuft.", "noblegarden", w = 4 },
     { "Go pay your elders a visit.", "lunar", w = 4 }, { "Good festival. Don't go getting old on me.", "lunar", "npc undead", w = 4 },
     { "Go well. Remember who got you here.", "harvest", w = 4 }, { "Off you go. Raise one for the fallen.", "harvest", w = 4 },
-    { "Win me something at the Faire.", "darkmoon", "npc", w = 4 }, { "Go on. Don't bet your boots at Darkmoon's.", "darkmoon", "selftauren", w = 4 },
+    { "Win me something at the Faire.", "darkmoon", "npc", w = 4 }, { "Go on. Don't bet your boots at Darkmoon's.", "darkmoon", "tauren troll", w = 4 },
 })
 add("rough", "thanks", "speech", {
     { "Much obliged. Best Winter Veil present going.", "winterveil", w = 4 }, { "Thanks. May your fire never fizzle.", "midsummer", w = 4 },
@@ -105,7 +105,7 @@ add("noble", MEET, "speech", {
     { "A happy Noblegarden to you and yours.", "noblegarden", w = 4 }, { "Even a grave soul may stoop for a hidden egg.", "noblegarden", w = 4 },
     { "A wise and peaceful Lunar Festival to you.", "lunar", w = 4 }, { "May the elders look upon you with favor.", "lunar", w = 4 },
     { "Let us honor those whose years have taught them much.", "lunar", w = 4 }, { "Moonglade remembers a great triumph. Let us rejoice.", "lunar", w = 4 },
-    { "In this Harvest Festival, let us remember the fallen.", "harvest", w = 4 }, { "May the heroes we have lost never want for remembrance.", "harvest", w = 4 },
+    { "At this Harvest Festival, let us remember the fallen.", "harvest", w = 4 }, { "May the heroes we have lost never want for remembrance.", "harvest", w = 4 },
     { "What we enjoy, others gave their lives to keep.", "harvest", w = 4 }, { "May your Harvest Festival bring gratitude and peace.", "harvest", w = 4 },
     { "The Darkmoon Faire is here. I wish you fortune at it.", "darkmoon", w = 4 }, { "Silas Darkmoon promises wonders. May you find them.", "darkmoon", w = 4 },
     { "Have you had your fortune from Sayge at the Faire?", "darkmoon", "npc", w = 4 }, { "May your mind and nerve serve you well at the Faire.", "darkmoon", w = 4 },

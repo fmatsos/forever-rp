@@ -210,7 +210,7 @@ local places = {
 [1447] = {
     rough = { "Quase não mora ninguém por aqui. Já gostei do lugar.", "{place}. Naga na praia. Banho de mar tá cancelado." },
     noble = { "{place}. Ruínas élficas coroam falésias tingidas de ouro e cobre.", "Fala-se de um dragão azul nestas solidões. Curiosa solidão a de quem poderia ter qualquer céu." },
-    mysterious = { "Onde quase ninguém vive, as nagas sobem à praia sem pedir licença. Que buscam?", "{place}. Há lugares esquecidos de propósito. Este tem todo o jeito." },
+    mysterious = { "Onde quase ninguém vive, os nagas sobem à praia sem pedir licença. Que buscam?", "{place}. Há lugares esquecidos de propósito. Este tem todo o jeito." },
     jovial = { "{place}. Que vista! Pena não ter ninguém a quem dizer \"que vista\".", "Folhas cor de fogo por todo lado. A floresta se arrumou toda para plateia nenhuma." },
 },
 [1448] = {

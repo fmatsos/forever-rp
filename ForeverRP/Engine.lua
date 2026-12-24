@@ -425,7 +425,7 @@ function FRP.refresh()
     elseif retries < 6 then -- data still arriving: look again shortly
         retries = retries + 1
         listed = nil -- read too early, it may have been empty
-        C_Timer.After(5, FRP.refresh)
+        FRP.after(5, FRP.refresh)
     end
     recompose()
 end
@@ -440,7 +440,7 @@ local scheduled
 function FRP.scheduleRefresh()
     if scheduled then return end
     scheduled = true
-    C_Timer.After(2, function()
+    FRP.after(2, function()
         scheduled = false
         FRP.refresh()
     end)
