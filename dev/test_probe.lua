@@ -81,6 +81,30 @@ SlashCmdList.FOREVERRP("click")
 assert(ForeverRPClickTestSecure:GetAttribute("macrotext"):find("\n/e ", 1, true))
 assert(#FRP_NS.errors == 0, table.concat(FRP_NS.errors, "\n"))
 
+-- What a timer may do, then a key: every try is told, also the refused ones; the group and the guild only when there is one.
+timers = {}
+SlashCmdList.FOREVERRP("timer")
+assert(#timers == 4)
+for _ = 1, 3 do -- each try, before its result
+    local fn = table.remove(timers, 1)
+    local later = timers
+    timers = { fn }
+    tick()
+    runTimers()
+    timers = later
+end
+local clicks = ForeverRPDB.clicks
+assert(clicks["timer NOD"].blocked == 1 and clicks["timer /e"].blocked == 1 and clicks["timer /say"].blocked == 1 and not clicks["timer /party"])
+runTimers()
+do
+    local listener
+    local before = #chatSent
+    for _, f in ipairs(allFrames()) do if f.scripts.OnKeyDown and f:IsShown() then listener = f end end
+    listener.scripts.OnKeyDown(listener, "W")
+    runTimers()
+    assert(clicks.key.blocked == 0 and #chatSent == before + 1 and not listener:IsShown())
+end
+
 -- Simulated restrictions: one phase per setting, every setting restored, the chat phase locked down.
 sent, timers = {}, {}
 SlashCmdList.FOREVERRP("simulate")

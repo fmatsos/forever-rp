@@ -10,7 +10,7 @@ FRP.lang = LANGS[GetLocale()] or "en" -- English and Italian clients (the game h
 FRP.L = {} -- the interface, in the player's language: L.KEY
 -- By language: { fr = ..., en = ... }, or by key and then by language for the labels.
 for name in ([[PIECES VOICES ACCENTS ROLES GRAMMAR SALUTATIONS CHARACTER CHARACTER_FRAME ENEMY UNKNOWN_FACE TONE_LABELS EMOTE_LABELS
-    MOVE_WORDS DRAFTS PLACES ALLUSIONS PEOPLE SPOTS SPOT_NAMES FEAST_DRAFTS MOMENTS DEATHS BOOKS GEAR FINE FRAMES]]):gmatch("%S+") do FRP[name] = {} end
+    MOVE_WORDS READ_WORDS DRAFTS PLACES ALLUSIONS PEOPLE SPOTS SPOT_NAMES FEAST_DRAFTS MOMENTS DEATHS BOOKS GEAR FINE FRAMES]]):gmatch("%S+") do FRP[name] = {} end
 
 -- The text of the player's language in { fr = ..., en = ... }.
 function FRP.tr(texts) return texts[FRP.lang] or texts.en end
@@ -66,6 +66,7 @@ function FRP.addLanguage(lang, T)
     whole(FRP.GRAMMAR, T.grammar)
     whole(FRP.ROLES, T.roles)
     whole(FRP.MOVE_WORDS, T.moves)
+    whole(FRP.READ_WORDS, T.readMoves)
     whole(FRP.PIECES, T.pieces)
     whole(FRP.VOICES, T.voices)
     whole(FRP.ACCENTS, T.accents)

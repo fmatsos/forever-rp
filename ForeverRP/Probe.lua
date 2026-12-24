@@ -403,6 +403,44 @@ FRP.commands.click = function()
     clickFrame = f
 end
 
+-- What the reading of the journal rests on (docs/design.md 14). Without any click, what does the client let a timer do? One try every
+-- five seconds, told like the click test; then the next key pressed, does it allow an emote and a line?
+local TIMED = {
+    { "timer NOD", "emote", function() return C_ChatInfo.PerformEmote("NOD", "none", true) end },
+    { "timer /e", "chat", function() return C_ChatInfo.SendChatMessage(L.CLICK_TEXT, "EMOTE") end },
+    { "timer /say", "chat", function() return C_ChatInfo.SendChatMessage(L.CLICK_TEXT, "SAY") end },
+    { "timer /party", "chat", function() return C_ChatInfo.SendChatMessage(L.CLICK_TEXT, "PARTY") end, function() return IsInGroup() end },
+    { "timer /guild", "chat", function() return C_ChatInfo.SendChatMessage(L.CLICK_TEXT, "GUILD") end, function() return IsInGuild() end },
+}
+for _, event in ipairs({ "CHAT_MSG_SAY", "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_GUILD" }) do
+    FRP.on(event, function(_, _, sender) if clickTest and isMine(sender) then clickTest.echoes = clickTest.echoes + 1 end end)
+end
+local function try(test, part, fn)
+    local ok, result = pcall(fn)
+    test[part] = ok and tostring(result) or ("error: " .. tostring(result))
+end
+local listener
+FRP.commands.timer = function()
+    if InCombatLockdown() then return end -- the keys cannot be let through
+    listener = listener or FRP.keyListener(function()
+        listener:Hide()
+        local test = startClickTest("key")
+        try(test, "emote", TIMED[1][3])
+        try(test, "chat", TIMED[3][3])
+    end)
+    local at = 0
+    for _, timed in ipairs(TIMED) do
+        if not timed[4] or timed[4]() then
+            at = at + CLICK_WAIT + 1
+            C_Timer.After(at, function() try(startClickTest(timed[1]), timed[2], timed[3]) end)
+        end
+    end
+    C_Timer.After(at + CLICK_WAIT + 1, function()
+        listener:Show()
+        FRP.print("%s", L.CLICK_KEY)
+    end)
+end
+
 ---------------------------------------------------------------- Simulated restrictions
 
 -- Each forced-restriction setting in turn (not saved by the client): restriction state, a raw addon message to

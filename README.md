@@ -11,7 +11,8 @@ from the game itself: its quests, its people, its places, its feasts.
 [Development](#development) · [Licence](#licence) · [Changelog](CHANGELOG.md)
 
 > [!IMPORTANT]
-> Nothing is ever said or played without a click or a key press.
+> Nothing is ever said or played until you ask for it with a click or a key press. Only a reading of the journal, once you have
+> launched it, goes on by itself, until its end or until you stop it.
 
 ## What it does
 
@@ -181,8 +182,14 @@ can be turned off.
 
 ### Sharing it
 
-- **Read an entry aloud.** One line per click, so that people can follow. By default with `/say`, after your character has
-  opened the notebook; also with `/e`, or to your group or guild.
+- **Read aloud.** Tick one or several entries, or whole pages, and launch the reading; with nothing ticked, the page shown is
+  read. It then goes on by itself, at a pace people can follow. By default with `/say`, after your character has opened the
+  notebook; also with `/e`, or to your group or guild. *Back*, or closing the book, stops it.
+  - **With gestures**, as you choose: those that suit what is read (tears, laughter, a raised glass...), only the one of
+    telling a story, or none.
+  - **What the game asks for**: it wants a key or a click for each line said with `/say` or `/e`, and for each gesture. When its
+    time comes, the line goes with the next key you press, even to walk. The other lines, to your group or guild, need nothing.
+    If you leave the group or the guild on the way, it stops until you click again.
 - **Hand pages over.** Target a player who has the addon and offer the page you are on, or the latest ones. They are asked
   first; if they accept, the pages open in their own book, apart from their journal.
 - **Write a letter.** With a mailbox open, the page is copied into a letter of the game: whoever gets it can read it, with or
@@ -216,7 +223,7 @@ what each release brings.
 | `/frp` | Character sheet: your legend, and where each fact comes from |
 | `/frp journal` | Your character's journal: write pages, read them aloud, copy them |
 | `/frp options` | All the settings |
-| `/frp help` | All commands, including the diagnostic ones (`probe`, `rate`, `ping`, `click`, `simulate`, `log`) |
+| `/frp help` | All commands, including the diagnostic ones (`probe`, `rate`, `ping`, `click`, `timer`, `simulate`, `log`) |
 
 The wheel, the first six gestures or replies, the sheet and the journal can each have a key, in the game's key bindings. None
 has one at first.
@@ -238,7 +245,7 @@ Everything is set in *Options > AddOns > Forever RP*, never in the sheet or the 
 | Replies | The answers offered, for a whole kind of emote or for a single one |
 | Legend | The facts that may be told |
 | Tooltips | Your legend, the players you met |
-| Journal | The drafts, the channel for reading aloud, the button on the minimap, pages from other players |
+| Journal | The drafts, the channel and the gestures for reading aloud, the button on the minimap, pages from other players |
 
 </details>
 
@@ -250,6 +257,7 @@ Played by one person so far, in French.
 - [ ] Movements tried in game
 - [x] Full legend, allusions and journal drafts in every language
 - [x] Lines that suit the weather, the gear and the moment in every language
+- [ ] The journal read aloud by itself, with its gestures
 - [ ] Pages handed over between two players, letters
 - [ ] Speaking the tongue of one's people
 - [ ] Hardcore: prepared from the client's own code, before the ruleset opens

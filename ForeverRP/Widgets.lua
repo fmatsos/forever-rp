@@ -28,6 +28,16 @@ function FRP.textButton(parent, width, height)
     return b
 end
 
+-- Hears the next key pressed while it is shown, whatever it is for: fn(key). To be made out of combat.
+function FRP.keyListener(fn)
+    local f = CreateFrame("Frame")
+    f:Hide()
+    f:SetPropagateKeyboardInput(true) -- first of all: the key also does what it is for
+    f:EnableKeyboard(true)
+    f:SetScript("OnKeyDown", function(_, key) fn(key) end)
+    return f
+end
+
 -- A text on the left, on several lines when it has a width.
 function FRP.text(parent, font, width, colour)
     local fs = parent:CreateFontString(nil, "OVERLAY", font)

@@ -6,7 +6,7 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 
 | File | Gives |
 |---|---|
-| `Interface.lua` | `ui`, `tones`, `gestures`, `emotes`, `kinds`, `salutations`, `grammar`, `roles`, `moves` |
+| `Interface.lua` | `ui`, `tones`, `gestures`, `emotes`, `kinds`, `salutations`, `grammar`, `roles`, `moves`, `readMoves` |
 | `Legend.lua` | `catalog` (first edition), `character`, `characterFrame`, `enemy`, `unknownFace` |
 | `Deeds.lua` | `catalog`: the deeds of the second, third and fourth editions, each with its `matter`, the name the character gives it |
 | `Pieces.lua` | `pieces`, `voices`, `accents` (French has its gestures and its voices in files apart) |
@@ -43,6 +43,8 @@ Each file ends with `FRP.addLanguage("de", { ... })` and what it gives; add the 
         enemy = { Alliance = "the Horde", Horde = "the Alliance" }, unknownFace = "...",
         grammar = { ... },  roles = { ... },            -- see Languages.lua and frFR/Interface.lua
         moves = { { "NOD", "pattern", ... }, ... },     -- words of a line that call for a movement, first match wins: see Moves.lua
+        readMoves = { { "CRY", " tear", ... }, ... },   -- words of the journal that call for a movement when it is read aloud: plain text, lower
+                                                        -- case, a space for the edge of a word; same movements, same order in every language
         pieces = { noble = TONE, rough = TONE, mysterious = TONE, jovial = TONE },
         voices = { Dwarf = VOICE, Gnome = , NightElf = , Human = , Orc = , Troll = , Tauren = , Scourge = , Skyborne = },
         accents = { rules = { worn = { { "pattern", "replacement", limit }, ... } }, tones = { worn = { rough = true } } },

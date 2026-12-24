@@ -154,3 +154,22 @@ function FRP.spokenLines(text)
     end
     return lines
 end
+
+-- Entries read aloud: { { text, move = game emote }, ... }, a line of chat each. Setting "readGestures": match, the emote that suits the
+-- line, else the one of telling as an entry begins; tell, only that one; none. The same is not played twice in a row for its words.
+function FRP.readingSteps(entries)
+    local how, steps, last = FRP.setting("readGestures"), {}, nil
+    for _, entry in ipairs(entries) do
+        for i, line in ipairs(FRP.spokenLines(entry.text)) do
+            local move = how == "match" and FRP.readingMove(line) or nil
+            if move and move == last then
+                move = nil -- rather than telling with zest what is sad again
+            elseif not move and i == 1 and how ~= "none" and FRP.canEmote(FRP.TELLING_MOVE) then
+                move = FRP.TELLING_MOVE
+            end
+            last = move or last
+            steps[#steps + 1] = { text = line, move = move }
+        end
+    end
+    return steps
+end

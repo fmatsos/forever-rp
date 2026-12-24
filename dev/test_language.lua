@@ -477,6 +477,20 @@ for _, tone in ipairs(FRP.TONES) do
 end
 FRP.identity().tone = nil
 assert(called.NOD and called.BOW and moves > 25, moves .. " acts with a movement of their own")
+-- Words of the journal that call for a movement when it is read: the same movements in every language, that the client has.
+do
+    local known, rows = {}, {}
+    for _, token in ipairs(FRP.MOVES) do known[token] = true end
+    for _, row in ipairs(FRP.READ_WORDS[FRP.lang]) do
+        assert(known[row[1]] and #row > 1, row[1])
+        for i = 2, #row do
+            assert(FRP.lower(row[i]) == row[i] and not row[i]:find("%p"), row[i])
+            assert(FRP.readingMove(row[i]) == row[1], row[i])
+        end
+        rows[#rows + 1] = row[1]
+    end
+    assert(table.concat(rows, " ") == "MOURN CRY LAUGH DRINK PRAY VICTORY ANGRY GASP THANK WAVE PONDER", table.concat(rows, " "))
+end
 local EXPECTED = { -- act -> its movement
     fr = { ["hoche la tête"] = "NOD", ["fait signe à {target} de se taire"] = "NOD", ["s'incline devant {target}"] = "BOW" },
     en = { ["bows [his|her] head to {target}"] = "NOD", ["shakes [his|her] head"] = "NO", ["bows to {target}"] = "BOW", ["rises with [his|her] cup to salute {target}"] = "DRINK",

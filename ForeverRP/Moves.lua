@@ -63,6 +63,21 @@ local function called(raw)
     end
 end
 
+-- The movement that suits a line of the journal read aloud, by its words, if any. FRP.READ_WORDS[lang]: { { "EMOTE", "word", ... },
+-- ... }, plain texts in lower case, looked for in the line without its punctuation and with a space at both ends; the first one found
+-- wins. Else a question is pondered.
+-- The others read what the client writes of an emote for nobody ("cries.", "ponders the situation."): it must suit someone who reads.
+FRP.TELLING_MOVE = "TALKEX" -- "talks excitedly with everyone"; TALK would "talk to himself since no one else seems interested"
+function FRP.readingMove(line)
+    local tail = "[%s%p\194\160\187\226\128\153\156\157\171\227\141\143]*$" -- spaces and closing marks: » « ” “ ’ 」 』
+    local asks = line:find("%?" .. tail) or line:find("\239\188\159" .. tail) -- ？
+    line = " " .. FRP.lower(line):gsub("\226\128[\128-\191]", " "):gsub("\194[\128-\191]", " "):gsub("[%p%s]+", " ") .. " "
+    for _, row in ipairs(FRP.READ_WORDS[FRP.lang] or {}) do
+        for i = 2, #row do if line:find(row[i], 1, true) then return FRP.canEmote(row[1]) and row[1] or nil end end
+    end
+    return asks and FRP.canEmote("PONDER") and "PONDER" or nil
+end
+
 function FRP.ownMoves(gesture) return ForeverRPCharDB.moves and ForeverRPCharDB.moves[gesture] end
 function FRP.usualMove(gesture) return USUAL[gesture] end
 

@@ -1,9 +1,9 @@
-local _, FRP = ...
+local addonName, FRP = ...
 local L = FRP.L
 
--- The journal's window: a book like the game's own, with six faces: the page of a day, an entry being written, an
--- entry read to the players around (one click per line, as the game requires), the whole text to copy, pages to hand over,
--- pages others have handed (Share.lua).
+-- The journal's window: a book like the game's own, with six faces: the page of a day, an entry being written,
+-- entries read to the players around (going on by itself once launched, as far as the game allows), the whole text to copy, pages to
+-- hand over, pages others have handed (Share.lua).
 
 local WIDTH, HEIGHT, MARGIN = 400, 520, 26
 local INK, PALE = { 0.18, 0.12, 0.06 }, { 0.42, 0.33, 0.22 }
@@ -12,8 +12,9 @@ local TEXT_WIDTH = WIDTH - 2 * MARGIN - 34
 local book
 local page      -- number of the day shown
 local writing   -- { day, entry } being changed, { moment } for a new one, nil when nothing is written; text, title: as they were opened
-local reading   -- { lines, next, channel }
-local show
+local reading   -- { entries, steps = { { text, move, channel }, ... }, next, channel, turn = of the timer that counts, byHand = the client refused a line }
+local picked = {} -- [entry] = true: ticked to be read, on any page
+local show, startReading
 
 local function ink(parent, colour, width) return FRP.text(parent, "QuestFont", width, colour) end
 
@@ -59,11 +60,55 @@ end
 
 ---------------------------------------------------------------- The page of a day
 
+local function kept(day) -- the entries that may be read: not the drafts
+    local out = {}
+    for _, entry in ipairs(day and day.entries or {}) do if not entry.draft then out[#out + 1] = entry end end
+    return out
+end
+-- What the button reads: the entries ticked, in the order of the journal, else the page shown. How many are ticked.
+local function toRead()
+    local out = {}
+    for _, day in ipairs(FRP.journal()) do
+        for _, entry in ipairs(kept(day)) do if picked[entry] then out[#out + 1] = entry end end
+    end
+    if #out > 0 then return out, #out end
+    return kept(FRP.journal()[page]), 0
+end
+local function showPicked()
+    local entries, count = toRead()
+    book.readPage:SetText(count > 0 and L.JOURNAL_READ_PICKED:format(count) or L.JOURNAL_READ_PAGE)
+    book.readPage:SetEnabled(#entries > 0)
+    local mine, all = kept(FRP.journal()[page]), true
+    for _, entry in ipairs(mine) do all = all and picked[entry] == true end
+    book.pickPage:SetShown(#mine > 0)
+    book.pickPage:SetChecked(all)
+    for _, row in ipairs(book.rows) do row.pick:SetChecked(picked[row.entry] == true) end
+end
+
+local function tick(parent, tip, onClick)
+    local check = CreateFrame("CheckButton", nil, parent, "UICheckButtonTemplate")
+    check:SetSize(22, 22)
+    check:SetScript("OnClick", function(self)
+        onClick(self:GetChecked() == true or nil)
+        showPicked()
+    end)
+    check:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:AddLine(tip, 1, 1, 1)
+        GameTooltip:Show()
+    end)
+    check:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    return check
+end
+
+local PICK = 24 -- room for the box to tick
 local function entryRow(i)
     local row = CreateFrame("Button", nil, book.list)
     row:SetWidth(TEXT_WIDTH)
-    row.moment, row.text = ink(row, PALE, TEXT_WIDTH), ink(row, INK, TEXT_WIDTH)
-    row.moment:SetPoint("TOPLEFT")
+    row.pick = tick(row, L.JOURNAL_PICK, function(on) picked[row.entry] = on end)
+    row.pick:SetPoint("TOPLEFT") -- inside the scroll frame, that cuts the rest
+    row.moment, row.text = ink(row, PALE, TEXT_WIDTH - PICK), ink(row, INK, TEXT_WIDTH - PICK)
+    row.moment:SetPoint("TOPLEFT", PICK, 0)
     row.text:SetPoint("TOPLEFT", row.moment, "BOTTOMLEFT", 0, -3)
     local glow = row:CreateTexture(nil, "HIGHLIGHT")
     glow:SetAllPoints()
@@ -99,6 +144,7 @@ local function showPage()
     for i, entry in ipairs(entries) do
         local row = book.rows[i] or entryRow(i)
         row.day, row.entry = day, entry
+        row.pick:SetShown(not entry.draft)
         row.moment:SetText(FRP.sentence(FRP.momentName(entry)))
         row.text:SetText(entry.text)
         local colour = entry.draft and PALE or INK
@@ -112,6 +158,7 @@ local function showPage()
     end
     for i = #entries + 1, #book.rows do book.rows[i]:Hide() end
     book.list:SetHeight(math.max(top, 1))
+    showPicked()
 end
 
 local function pageButton(parent, side, x, by, onClick)
@@ -138,7 +185,15 @@ local function buildPage()
     book.blank:SetPoint("TOP", 0, -90)
     book.blank:SetText(L.JOURNAL_BLANK)
     book.list, book.rows = CreateFrame("Frame"), {}
-    scrolled(f, -56, 40, book.list)
+    scrolled(f, -56, 66, book.list)
+    book.pickPage = tick(f, L.JOURNAL_PICK_PAGE, function(on)
+        for _, entry in ipairs(kept(FRP.journal()[page])) do picked[entry] = on end
+    end)
+    book.pickPage:SetPoint("TOPLEFT", 40, -11)
+    book.readPage = button(f, 172, L.JOURNAL_READ_PAGE, function()
+        startReading((toRead()))
+    end)
+    book.readPage:SetPoint("BOTTOMLEFT", MARGIN - 8, 36)
     book.write = button(f, 84, L.JOURNAL_WRITE, function()
         writing = { moment = FRP.journalMoment() }
         show("write")
@@ -233,8 +288,7 @@ local function buildWriting()
     book.cancel:SetPoint("LEFT", book.done, "RIGHT", 4, 0)
     book.read = button(f, 84, L.JOURNAL_READ, function()
         keep()
-        reading = { lines = FRP.spokenLines(writing.entry.text), next = 0, channel = FRP.setting("readChannel") }
-        show("read")
+        startReading({ writing.entry })
     end)
     book.read:SetPoint("LEFT", book.cancel, "RIGHT", 4, 0)
     book.delete = button(f, 84, L.DELETE, function(self)
@@ -258,39 +312,125 @@ local function unheard(channel)
     if channel == "GUILD" and not IsInGuild() then return ERR_GUILD_PLAYER_NOT_IN_GUILD or "" end
 end
 
--- Before the first line, said aloud, the character opens the notebook.
+-- Once launched, the reading goes on by itself, at the pace of someone listening. But outside instances the client wants a key or a
+-- click for /say, /e and the emotes (docs/design.md 2): such a line waits for the next key pressed, whatever it is for.
+local BYTES_A_SECOND, LEAST, RETRY = 18, 3, 2
+local keys -- the frame that hears them, shown only while a line waits
+local MUTE = { ESCAPE = true, LSHIFT = true, RSHIFT = true, LCTRL = true, RCTRL = true, LALT = true, RALT = true } -- the last six begin a shortcut
+
+local function channelOf(step) return step.channel or reading.channel end
+local function needsKey(step) return step.move ~= nil or channelOf(step) == "SAY" or channelOf(step) == "EMOTE" end
+local function hindered() return InCombatLockdown() or C_ChatInfo.InChatMessagingLockdown() end
+
 local function showReading()
-    local line = reading.next == 0 and (reading.channel == "SAY" and L.JOURNAL_OPENS or reading.lines[1]) or reading.lines[reading.next]
-    book.line:SetText(line or "")
-    local nobody = unheard(reading.channel)
+    local step, nobody = reading.steps[reading.next], unheard(reading.channel)
+    book.line:SetText(step and step.text or "")
     book.channel:SetText(nobody or FRP.channelName(reading.channel))
-    book.say:SetEnabled(line ~= nil and not nobody)
-    book.say:SetText(L.JOURNAL_SAY:format(math.min(math.max(reading.next, 1), #reading.lines), #reading.lines))
+    book.keysHint:SetShown(keys ~= nil and keys:IsShown())
+    book.say:SetEnabled(step ~= nil and not nobody)
+    book.say:SetText(L.JOURNAL_SAY:format(math.min(reading.next, #reading.steps), #reading.steps))
 end
 
-local function sayNext()
-    if C_ChatInfo.InChatMessagingLockdown() then return FRP.print("%s", L.LOCKDOWN) end
-    if unheard(reading.channel) then return showReading() end -- the group was left meanwhile
-    if reading.next == 0 then
-        reading.next = 1
-        if reading.channel == "SAY" then
-            C_ChatInfo.SendChatMessage(L.JOURNAL_OPENS, "EMOTE")
-            return showReading()
+-- Nothing more goes by itself, until the next click on the button.
+local function pause()
+    reading.turn = reading.turn + 1
+    if keys then keys:Hide() end
+end
+local function stopReading()
+    if reading then pause() end
+    reading = nil
+end
+
+-- The key that closes the book must not say one more line: its own, and the one that hides the interface and closes every window.
+local function closes(key)
+    for _, binding in ipairs({ "FOREVERRP_JOURNAL", "TOGGLEUI" }) do
+        for _, bound in ipairs({ GetBindingKey(binding) }) do if bound:match("[^-]*.$") == key then return true end end -- "CTRL--" is on "-"
+    end
+end
+
+local sayNext
+local function listen()
+    keys = keys or FRP.keyListener(function(key)
+        if reading and not MUTE[key] and not closes(key) and not hindered() then sayNext() end
+    end)
+    keys:Show()
+    showReading()
+end
+
+local function wait(seconds)
+    pause()
+    local mine, turn = reading, reading.turn
+    C_Timer.After(seconds, function()
+        if mine.turn ~= turn then return end -- stopped, or said by a click meanwhile
+        if hindered() then return wait(RETRY) end
+        if needsKey(mine.steps[mine.next]) then listen() else sayNext() end
+    end)
+end
+
+function sayNext()
+    local step = reading.steps[reading.next]
+    if not step then return end
+    if unheard(reading.channel) then
+        pause()
+        return showReading()
+    end
+    if C_ChatInfo.InChatMessagingLockdown() then
+        FRP.print("%s", L.LOCKDOWN)
+        if not reading.byHand then wait(RETRY) end
+        return showReading()
+    end
+    pause()
+    local channel = channelOf(step)
+    if channel == "GROUP" then channel = IsInRaid() and "RAID" or "PARTY" end
+    if step.move then C_ChatInfo.PerformEmote(step.move, "none", true) end -- for nobody, not for the present target
+    reading.sending, reading.refused = true, false
+    C_ChatInfo.SendChatMessage(step.text, channel)
+    reading.sending = false
+    if reading.refused then
+        reading.byHand = true
+    else
+        reading.next = reading.next + 1
+        if not reading.steps[reading.next] then
+            for _, entry in ipairs(reading.entries) do picked[entry] = nil end
+        elseif not reading.byHand then
+            wait(math.max(LEAST, #step.text / BYTES_A_SECOND))
         end
     end
-    local channel = reading.channel == "GROUP" and (IsInRaid() and "RAID" or "PARTY") or reading.channel
-    C_ChatInfo.SendChatMessage(reading.lines[reading.next], channel)
-    reading.next = reading.next + 1
     showReading()
+end
+
+-- The client refuses a line while it is sent (both are synchronous events): it is not lost, the button says it, and the following ones.
+-- A refused emote is only missing.
+for _, event in ipairs({ "ADDON_ACTION_BLOCKED", "ADDON_ACTION_FORBIDDEN" }) do
+    FRP.on(event, function(_, who) if who == addonName and reading and reading.sending then reading.refused = true end end)
+end
+-- Another group or guild is not the one it was launched for: only a click starts it again.
+for _, event in ipairs({ "GROUP_LEFT", "GROUP_ROSTER_UPDATE", "PLAYER_GUILD_UPDATE" }) do
+    FRP.on(event, function()
+        if not reading then return end
+        if event == "GROUP_LEFT" and reading.channel == "GROUP" or unheard(reading.channel) then pause() end
+        showReading()
+    end)
+end
+
+-- Before the first line, said aloud, the character opens the notebook.
+function startReading(entries)
+    reading = { entries = entries, steps = FRP.readingSteps(entries), next = 1, turn = 0, channel = FRP.setting("readChannel") }
+    if reading.channel == "SAY" then table.insert(reading.steps, 1, { text = L.JOURNAL_OPENS, channel = "EMOTE" }) end
+    writing = nil
+    show("read")
+    sayNext()
 end
 
 local function buildReading()
     local f = face("read")
     book.line = ink(f, INK, TEXT_WIDTH)
     book.line:SetPoint("TOPLEFT", MARGIN - 8, -24)
-    book.channel = ink(f, PALE, TEXT_WIDTH)
+    book.channel, book.keysHint = ink(f, PALE, TEXT_WIDTH), ink(f, PALE, TEXT_WIDTH)
     book.channel:SetPoint("BOTTOMLEFT", MARGIN - 8, 40)
-    book.say = button(f, 120, "", sayNext)
+    book.keysHint:SetPoint("BOTTOMLEFT", book.channel, "TOPLEFT", 0, 10)
+    book.keysHint:SetText(L.JOURNAL_KEYS)
+    book.say = button(f, 120, "", function() sayNext() end)
     book.say:SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
     button(f, 84, L.BACK, function() show("page") end):SetPoint("LEFT", book.say, "RIGHT", 4, 0)
 end
@@ -411,7 +551,10 @@ end
 
 local SHOW = { page = showPage, write = showWriting, read = showReading, copy = showCopy, share = showSharing, others = showOthers }
 function show(name)
-    if name == "page" then writing, reading = nil, nil end
+    if name == "page" then
+        writing = nil
+        stopReading()
+    end
     for face_, f in pairs(book.faces) do f:SetShown(face_ == name) end
     SHOW[name]()
     book.unsaved:SetShown(FRP.journalUnsaved)
@@ -423,6 +566,7 @@ StaticPopupDialogs.FOREVERRP_JOURNAL = { text = L.JOURNAL_ASK, button1 = YES, bu
     timeout = 0, whileDead = true, hideOnEscape = true }
 local function askToSave(self)
     if self:IsShown() then return end -- the whole interface was hidden, not the book
+    stopReading()
     if (FRP.journalUnsaved or typing()) and FRP.setting("journalAsk") and not InCombatLockdown() then StaticPopup_Show("FOREVERRP_JOURNAL") end
 end
 
@@ -476,6 +620,7 @@ function FRP.toggleJournal()
     if not book then
         build()
     elseif book:IsShown() then
+        stopReading() -- OnHide does not come when the whole interface is hidden
         return book:Hide()
     end
     book:Show()

@@ -107,38 +107,263 @@ assert(#journal == 2)
 click(book.delete)
 assert(#journal == 1 and book.dayName.text == "Premier jour")
 
--- Read aloud: a gesture, then one line per click; the group only when there is one.
+-- Read aloud: once launched it goes on by itself; /say, /e and the emotes wait for a key when their time comes.
+local reading = FRP.L.JOURNAL_READ_PAGE
+local function heard() local out = {} for i, said in ipairs(chatSent) do out[i] = said.kind .. " " .. said.text end return table.concat(out, "/") end
+local function moved() local out = {} for i, emote in ipairs(emotesDone) do out[i] = emote.token end return table.concat(out, " ") end
+local function keys() for _, f in ipairs(made) do if f.scripts.OnKeyDown then return f end end end
+local function press(key) if keys():IsShown() then keys().scripts.OnKeyDown(keys(), key) end end
+local function fresh() chatSent, emotesDone, timers = {}, {}, {} end
+fresh()
 click(book.rows[1])
 click(book.read)
-chatSent = {}
-for _ = 1, 3 do click(book.say) end
-assert(#chatSent == 3 and chatSent[1].kind == "EMOTE" and chatSent[2].text == "Rien de neuf." and chatSent[2].kind == "SAY" and chatSent[3].text == "Bu un coup.")
-assert(book.say.enabled == false)
+assert(book.faces.read:IsShown() and book.channel.text == "Dire" and heard() == "EMOTE " .. FRP.L.JOURNAL_OPENS and not book.keysHint:IsShown() and lastDelay == 3)
+tick()
+assert(#chatSent == 1 and keys():IsShown() and book.keysHint:IsShown())
+assert(keys().propagates == true and keys().keyboard == true, "the key still does what it is for")
+bindings.FOREVERRP_JOURNAL, bindings.TOGGLEUI = "SHIFT-J", "ALT-Z"
+for _, key in ipairs({ "ESCAPE", "LSHIFT", "J", "Z" }) do press(key) end -- those that close, or begin a shortcut
+bindings.FOREVERRP_JOURNAL, bindings.TOGGLEUI = "CTRL--", nil
+press("-")
+bindings.FOREVERRP_JOURNAL = nil
+do
+    local combat = InCombatLockdown
+    function InCombatLockdown() return true end
+    press("W")
+    InCombatLockdown = combat
+    lockdown = true
+    press("W")
+    lockdown = false
+end
+assert(#chatSent == 1)
+press("W")
+assert(chatSent[2].kind == "SAY" and chatSent[2].text == "Rien de neuf." and moved() == "TALKEX" and emotesDone[1].target == "none")
+press("W")
+assert(#chatSent == 2, "not before its time")
+click(book.say) -- or at once, by a click
+assert(chatSent[3].text == "Bu un coup." and moved() == "TALKEX DRINK" and book.say.enabled == false and not book.keysHint:IsShown())
+runTimers()
+press("W")
+assert(#chatSent == 3 and not keys():IsShown())
 click(button(FRP.L.BACK))
-click(book.rows[1])
-click(book.read)
-assert(book.channel.text == "Dire")
+
 -- Where it is read is an option; nobody there to hear: said so, and nothing is sent elsewhere.
-ForeverRPDB.settings = { readChannel = "GUILD" }
-click(button(FRP.L.BACK))
-click(book.rows[1])
-click(book.read)
+ForeverRPDB.settings = { readChannel = "GUILD", readGestures = "none" }
+fresh()
+click(book.readPage)
 assert(book.channel.text == ERR_GUILD_PLAYER_NOT_IN_GUILD and book.say.enabled == false)
-chatSent = {}
 click(book.say)
 assert(#chatSent == 0)
-function IsInGuild() return true end
 click(button(FRP.L.BACK))
-click(book.rows[1])
-click(book.read)
-assert(book.channel.text == "Guilde")
-chatSent = {}
+-- To the guild without gestures: no key at all. Without a tick, the page shown.
+function IsInGuild() return true end
+click(book.readPage)
+assert(book.channel.text == "Guilde" and heard() == "GUILD Rien de neuf." and not book.keysHint:IsShown())
+lockdown = true
+tick()
 click(book.say)
-assert(chatSent[1].kind == "GUILD" and chatSent[1].text == "Rien de neuf.")
-lockdown, chatSent = true, {}
+assert(#chatSent == 1)
+lockdown = false
+local combat = InCombatLockdown
+function InCombatLockdown() return true end
+tick()
+assert(#chatSent == 1, "waits for the end of the fight")
+InCombatLockdown = combat
+runTimers()
+assert(heard() == "GUILD Rien de neuf./GUILD Bu un coup./GUILD Second." and #emotesDone == 0)
+click(button(FRP.L.BACK))
+-- Going back or closing the book stops it; a line said by a click is not said again by its timer.
+fresh()
+click(book.readPage)
 click(book.say)
+tick()
+assert(#chatSent == 3 and #timers == 0)
+click(button(FRP.L.BACK))
+fresh()
+click(book.readPage)
+click(button(FRP.L.BACK))
+runTimers()
+assert(#chatSent == 1)
+click(book.readPage)
+FRP.journalUnsaved = false
+book:Hide()
+book.scripts.OnHide(book)
+runTimers()
+assert(#chatSent == 2)
+FRP.toggleJournal()
+assert(book.faces.page:IsShown())
+
+-- A line the client refuses is not lost: the reading goes on by the button. It may refuse the emote and the line, one event each.
+ForeverRPDB.settings.readGestures = "match"
+fresh()
+click(book.readPage)
+local send = C_ChatInfo.SendChatMessage
+C_ChatInfo.SendChatMessage = function()
+    fire("ADDON_ACTION_BLOCKED", "ForeverRP", "UNKNOWN()")
+    fire("ADDON_ACTION_BLOCKED", "ForeverRP", "UNKNOWN()")
+end
+tick()
+press("W")
+assert(#chatSent == 1)
+C_ChatInfo.SendChatMessage = send
+assert( book.line.text == "Bu un coup." and book.say.enabled and not book.keysHint:IsShown())
+runTimers()
+press("W")
+assert(#chatSent == 1)
+click(book.say)
+runTimers()
+press("W")
+assert(#chatSent == 2, "one click a line from then on")
+lockdown = true
+click(book.say)
+lockdown = false
+runTimers()
+press("W")
+assert(#chatSent == 2)
+click(book.say)
+assert(heard() == "GUILD Rien de neuf./GUILD Bu un coup./GUILD Second.")
+click(button(FRP.L.BACK))
+assert(FRP.readingMove("Qui sait ?") == "PONDER" and FRP.readingMove("Rien.") == nil)
+
+-- The emote refused, the line heard: it is not said twice. A refusal of something else changes nothing.
+do
+    fresh()
+    click(book.readPage)
+    local perform = C_ChatInfo.PerformEmote
+    C_ChatInfo.PerformEmote = function() fire("ADDON_ACTION_BLOCKED", "ForeverRP", "UNKNOWN()") return false end
+    tick()
+    press("W")
+    C_ChatInfo.PerformEmote = perform
+    fire("ADDON_ACTION_BLOCKED", "ForeverRP", "UNKNOWN()")
+    fire("ADDON_ACTION_FORBIDDEN", "Another", "UNKNOWN()")
+    assert(heard() == "GUILD Rien de neuf./GUILD Bu un coup." and book.line.text == "Second.")
+    runTimers()
+    press("W")
+    assert(#chatSent == 3 and book.line.text == "")
+    click(button(FRP.L.BACK))
+end
+
+-- To the group: what was meant for one group never goes by itself to the next one, neither by the timer nor by a key.
+do
+    local inGroup, inRaid = IsInGroup, IsInRaid
+    function IsInGroup() return true end
+    for _, gestures in ipairs({ "none", "match" }) do
+        ForeverRPDB.settings = { readChannel = "GROUP", readGestures = gestures }
+        fresh()
+        click(book.readPage)
+        assert(heard() == "PARTY Rien de neuf.")
+        if gestures == "match" then tick() assert(keys():IsShown()) end
+        fire("GROUP_LEFT", 1, "Party-1") -- the client may not say yet that there is no group
+        press("W")
+        runTimers()
+        assert(#chatSent == 1)
+        function IsInGroup() return false end
+        fire("GROUP_ROSTER_UPDATE")
+        assert(not book.say.enabled and book.channel.text == ERR_NOT_IN_GROUP)
+        function IsInGroup() return true end
+        fire("GROUP_ROSTER_UPDATE")
+        press("W")
+        runTimers()
+        press("W")
+        assert(#chatSent == 1 and book.say.enabled, "only a click goes on")
+        function IsInRaid() return true end
+        click(book.say)
+        assert(chatSent[2].kind == "RAID")
+        IsInRaid = inRaid
+        click(button(FRP.L.BACK))
+    end
+    IsInGroup = inGroup
+end
+
+-- The same for the guild; and nobody to hear while the chat is locked: nothing is launched for later.
+do
+    local inGuild = IsInGuild
+    ForeverRPDB.settings = { readChannel = "GUILD", readGestures = "none" }
+    fresh()
+    click(book.readPage)
+    function IsInGuild() return false end
+    fire("PLAYER_GUILD_UPDATE", "player")
+    IsInGuild = inGuild
+    fire("PLAYER_GUILD_UPDATE", "player")
+    runTimers()
+    assert(#chatSent == 1 and book.say.enabled)
+    click(button(FRP.L.BACK))
+    function IsInGuild() return false end
+    lockdown = true
+    click(book.readPage)
+    IsInGuild, lockdown = inGuild, false
+    runTimers()
+    assert(#chatSent == 1)
+    -- Another addon is refused something just as a line is sent.
+    local send_ = C_ChatInfo.SendChatMessage
+    C_ChatInfo.SendChatMessage = function(...) fire("ADDON_ACTION_BLOCKED", "Another", "UNKNOWN()") return send_(...) end
+    click(book.say)
+    runTimers()
+    C_ChatInfo.SendChatMessage = send_
+    assert(#chatSent == 4)
+    click(button(FRP.L.BACK))
+end
+
+-- Launched while the chat is locked: it begins by itself afterwards. A long line leaves time to be read.
+ForeverRPDB.settings = { readChannel = "GUILD", readGestures = "none" }
+fresh()
+lockdown = true
+click(book.readPage)
+tick()
 assert(#chatSent == 0)
 lockdown = false
+runTimers()
+assert(#chatSent == 3)
+click(button(FRP.L.BACK))
+fresh()
+journal[1].entries[1].text = ("a"):rep(180) .. "\nFin."
+click(book.readPage)
+assert(lastDelay == 10)
+journal[1].entries[1].text = "Rien de neuf.\nBu un coup."
+-- Its key or its button closes the book: no more of it, even when the interface is hidden and OnHide does not come.
+FRP.toggleJournal()
+runTimers()
+assert(#chatSent == 1)
+FRP.toggleJournal()
+
+-- Sad again is not told with zest; a question may end with a closing mark.
+do
+    ForeverRPDB.settings = { readGestures = "match" }
+    local steps = FRP.readingSteps({ { text = "Adieu." }, { text = "Adieu encore." }, { text = "Rien." } })
+    assert(steps[1].move == "WAVE" and steps[2].move == nil and steps[3].move == "TALKEX")
+    assert(FRP.readingMove("Il a dit : « Qui sait ? »") == "PONDER" and FRP.readingMove("Qui sait ? Moi.") == nil)
+    for _, asked in ipairs({ "„Wer?“", "»Wer?«", "『？』", "‘?’", "？」" }) do assert(FRP.readingMove(asked) == "PONDER", asked) end
+    ForeverRPDB.settings = { readChannel = "GUILD", readGestures = "none" }
+end
+
+-- Ticked: entries of several pages, in the order of the journal, never the drafts; one tick for a whole page.
+local function pick(check, on) check:SetChecked(on) click(check) end
+table.insert(journal, { date = "later", entries = { { at = now_, hour = 9, text = "Troisième." }, { at = now_, hour = 9, text = "Brouillon.", draft = { kind = "spot" } } } })
+click(book.next)
+assert(book.rows[1].pick:IsShown() and not book.rows[2].pick:IsShown() and not book.pickPage.checked)
+pick(book.pickPage, true)
+assert(book.rows[1].pick.checked and book.readPage.text == FRP.L.JOURNAL_READ_PICKED:format(1))
+click(book.previous)
+pick(book.rows[2].pick, true)
+assert(not book.pickPage.checked and book.readPage.text == FRP.L.JOURNAL_READ_PICKED:format(2))
+pick(book.rows[1].pick, true)
+assert(book.pickPage.checked)
+pick(book.rows[1].pick, false)
+ForeverRPDB.settings.readGestures = "tell"
+click(book.readPage)
+click(button(FRP.L.BACK))
+assert(book.rows[2].pick.checked, "stopped on the way: still ticked")
+fresh()
+click(book.readPage)
+tick()
+assert(#chatSent == 1, "a gesture wants a key, even with the guild")
+press("W")
+assert(heard() == "GUILD Second./GUILD Troisième." and moved() == "TALKEX TALKEX")
+click(button(FRP.L.BACK))
+assert(book.readPage.text == reading and not book.rows[2].pick.checked, "read: nothing is ticked any more")
+table.remove(journal)
+FRP.onJournal()
+ForeverRPDB.settings, FRP.journalUnsaved = nil, true
 
 -- Long texts are cut after a sentence, between words, between letters; every byte is said.
 local long = ("Une phrase assez courte pour tenir. "):rep(20)

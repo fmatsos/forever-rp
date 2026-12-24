@@ -15,8 +15,17 @@ function GetCurrentRegion() return 3 end
 clock = 100
 function GetTimePreciseSec() return clock end
 timers = {}
-C_Timer = { After = function(_, fn) timers[#timers + 1] = fn end }
-function runTimers() while #timers > 0 do local t = timers; timers = {}; for _, fn in ipairs(t) do fn() end end end
+lastDelay = nil -- of the last timer
+C_Timer = { After = function(seconds, fn) lastDelay = seconds timers[#timers + 1] = fn end }
+-- One round of the timers. Outside instances the client wants a key or a click for /say, /e and the emotes: refused here, by its event.
+local fromTimer = false
+function tick() local t = timers; timers = {}; fromTimer = true; for _, fn in ipairs(t) do fn() end fromTimer = false end
+function runTimers() while #timers > 0 do tick() end end
+local function refused()
+    if not (fromTimer and instanceType == "none") then return false end
+    fire("ADDON_ACTION_BLOCKED", "ForeverRP", "UNKNOWN()")
+    return true
+end
 -- Settings: the forced chat restriction acts like a real chat lockdown.
 cvars = { addonChatRestrictionsForced = "0", addonEncounterRestrictionsForced = "0", addonCombatRestrictionsForced = "0" }
 C_CVar = { GetCVar = function(n) return cvars[n] end, SetCVar = function(n, v) cvars[n] = tostring(v) end }
@@ -69,11 +78,14 @@ function CreateFrame(_, name)
     function f:GetStringWidth() return 6 * #(self.text or "") end
     f.GetUnboundedStringWidth = f.GetStringWidth
     function f:IsShown() return self.shown ~= false end
+    function f:SetPropagateKeyboardInput(v) self.propagates = v end
+    function f:EnableKeyboard(v) self.keyboard = v end
     function f:GetText() return self.text end
     if name then _G[name] = f end
     frames[#frames + 1] = f
     return f
 end
+function allFrames() return frames end
 UIParent = CreateFrame("Frame")
 UIParent.width, UIParent.height = 1600, 900
 -- The game's bars and chat window: { left, bottom, width, height }.
@@ -226,15 +238,15 @@ ChatFontNormal = {}
 -- No TOAST: missing on Forever, as the 0.4.0 log showed.
 local TOKENS = { "WAVE", "BOW", "SALUTE", "SMILE", "BLUSH", "LAUGH", "GRIN", "ROLLEYES", "SHRUG", "THANK", "YW",
     "COMFORT", "PAT", "DANCE", "GLARE", "CALM", "NOD", "AGREE", "SIGH", "NO", "CONFUSED", "CHEER", "KNEEL", "HUG",
-    "HAIL", "HELLO", "DRINK", "VICTORY", "BYE", "CLAP", "KISS", "PRAY" }
+    "HAIL", "HELLO", "DRINK", "VICTORY", "BYE", "CLAP", "KISS", "PRAY", "TALKEX", "MOURN", "CRY", "ANGRY", "GASP", "PONDER" }
 MAXEMOTEINDEX = #TOKENS
 for i, token in ipairs(TOKENS) do
     _G["EMOTE" .. i .. "_TOKEN"] = token
     _G["EMOTE" .. i .. "_CMD1"] = token == "CHEER" and "/acclamer" or "/" .. token:lower() -- one in French
 end
 chatSent, emotesDone = {}, {}
-C_ChatInfo.SendChatMessage = function(text, kind) chatSent[#chatSent + 1] = { text = text, kind = kind } end
-C_ChatInfo.PerformEmote = function(token, target) emotesDone[#emotesDone + 1] = { token = token, target = target } return false end
+C_ChatInfo.SendChatMessage = function(text, kind) if (kind == "SAY" or kind == "EMOTE") and refused() then return end chatSent[#chatSent + 1] = { text = text, kind = kind } end
+C_ChatInfo.PerformEmote = function(token, target) if refused() then return false end emotesDone[#emotesDone + 1] = { token = token, target = target } return false end
 
 -- Target frame of Forever (Blizzard_UnitFrame/Mainline/TargetFrame.xml) and its name bar.
 friendly = true

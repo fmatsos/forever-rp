@@ -2,6 +2,22 @@
 
 What changes for the player, version by version.
 
+## Unreleased
+
+### New
+
+- **Reading the journal aloud**: tick one or several entries, or whole pages, or read the page shown. Once launched, the reading goes on by
+  itself.
+- **Gestures while reading**: those that suit what is read, only the one of telling a story, or none. New setting: *Journal > Gestures while
+  reading*.
+
+### Known limits
+
+- The game wants a key or a click for each line said with /say or /e, and for each gesture: when its time comes, the line goes with the next key
+  you press, even to walk. The other lines, to the group or the guild, need nothing.
+- The new reading has not been tried in game yet.
+- The words that call for a gesture have not been proofread by native speakers.
+
 ## 0.4.0 - 2026-12-24
 
 ### New

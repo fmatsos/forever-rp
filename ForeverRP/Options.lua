@@ -18,7 +18,7 @@ local DEFAULTS = {
     -- Tooltips, journal
     legendTooltip = true, tooltipFacts = 2, metTooltip = true,
     drafts = true, draftsPrologue = true, draftsDeaths = true, draftsRegions = true, draftsPeople = true, draftsDeeds = true, draftsBooks = true,
-    journalAsk = true, readChannel = "SAY", receivePages = true, minimap = true, minimapAngle = 200,
+    journalAsk = true, readChannel = "SAY", readGestures = "match", receivePages = true, minimap = true, minimapAngle = 200,
 }
 for _, gesture in ipairs(FRP.GESTURE_ORDER) do DEFAULTS["gesture_" .. gesture] = true end
 
@@ -184,6 +184,7 @@ local function journal()
     local channels = {}
     for i, channel in ipairs(FRP.CHANNELS) do channels[i] = { channel, FRP.channelName(channel) } end
     dropdown("readChannel", L.OPT_READ, nil, channels)
+    dropdown("readGestures", L.OPT_READ_GESTURES, L.OPT_READ_GESTURES_TIP, { { "match", L.READ_MATCH }, { "tell", L.READ_TELL }, { "none", L.READ_NONE } })
 end
 
 FRP.on("PLAYER_LOGIN", function()
