@@ -79,7 +79,7 @@ speech = {
 } },
 victory = {
 acts = {
-    { "donne une bourrade à {target}", nil, "mounted", "body contact" }, { "s'essuie le front et regarde {target}", nil, nil, "hand eyes", weak = true },
+    { "donne une bourrade à {target}", nil, "mounted", "body contact" }, { "s'essuie le front et regarde {target}", nil, "selfundead", "hand eyes", weak = true },
     { "reprend son souffle à côté de {target}", nil, "selfundead", "body", weak = true }, { "brandit un poing victorieux vers {target}", nil, nil, "hand" },
     { "fait craquer ses épaules devant {target}", nil, nil, "body", weak = true }, { "range son arme et hoche la tête vers {target}", "weapon", nil, "hand head" },
     { "tape dans la main de {target}", nil, "mounted", "hand contact" }, { "adresse un sourire fatigué à {target}", nil, nil, "face" },
@@ -94,7 +94,7 @@ speech = {
     { "Elle a mérité un os, ta bête.", "hunter", nil, nil, w = 2 }, { "J'ai même pas vu ton coup partir.", "rogue", nil, nil, w = 2 }, { "Ton démon a bien bossé.", "warlock", nil, nil, w = 2 },
     { "Tu t'en es bien {tiré|tirée}, toi.", "younger", nil, nil, w = 2 }, { "T'as fait le plus gros, faut le reconnaître.", "seasoned", nil, nil, w = 2 }, { "Va falloir redresser tout ça au marteau.", "smithing", nil, "craft" },
     { "Qui a encore ses dents ?" }, { "Voilà, ça, c'est fait." }, { "On a l'air de quoi, maintenant ?" }, { "J'ai connu des siestes plus reposantes." },
-    { "T'as gardé ton sang-froid. Bien." }, { "Bon. On mange ?" }, { "Ça leur apprendra." }, { "J'en ai plein les bottes, mais je recommencerais." },
+    { "T'as gardé ton sang-froid. Bien." }, { "Bon. On mange ?" }, { "Ça leur apprendra." }, { "J'en ai plein les pattes, mais je recommencerais." },
     { "Faudra la raconter, celle-là." },
 } },
 thanks = {
@@ -126,10 +126,10 @@ acts = {
     { "fait faire demi-tour à sa monture et salue {target}", "mounted", nil, "body hand", w = 3 },
 },
 manners = {
-    { "en rajustant sa ceinture", "belt", nil, "hand" }, { "sans faire de manières", nil, nil, "face" }, { "en bâillant", "evening", nil, "voice", mute = true }, { "sans se retourner", nil, nil, "eyes", mute = true, after = "gone" },
+    { "en rajustant sa ceinture", "belt", nil, "hand" }, { "sans faire de manières", nil, nil, "face" }, { "en bâillant", "evening", "selfundead", "voice", mute = true }, { "sans se retourner", nil, nil, "eyes", mute = true, after = "gone" },
 },
 speech = {
-    { "Allez, à la revoyure !" }, { "Bon, c'est pas tout ça, mais j'ai à faire." }, { "Fais gaffe à toi." }, { "Tâche de rester en vie.", nil, "npc" }, { "On se recroisera bien." }, { "Va pas mourir bêtement.", nil, "npc" },
+    { "Allez, à la revoyure !" }, { "Bon, c'est pas tout ça, mais j'ai à faire." }, { "Fais gaffe à toi." }, { "Tâche de rester en vie.", nil, "npc undead" }, { "On se recroisera bien." }, { "Va pas mourir bêtement.", nil, "npc undead" },
     { "Allez, je file." }, { "À la prochaine. Et c'est toi qui paies.", nil, "npc" }, { "Bon vent !" }, { "Va dormir, t'as une sale mine.", "night", "npc" }, { "Il se fait tard, je rentre.", "evening" },
     { "Couvre-toi, ça pince.", "cold", nil, "cold", w = 2 }, { "Reste pas ici {tout seul|toute seule}.", "grim", "npc", nil, w = 3 }, { "Regarde où tu mets les pieds.", "outdoors", "npc" },
     { "Te fais pas marcher dessus.", "short", "selfshort", nil, w = 2 }, { "Et joue pas trop avec le feu.", "mage", nil, nil, w = 2 }, { "Et garde tes mains dans tes poches.", "rogue", nil, nil, w = 2 },
@@ -215,7 +215,7 @@ acts = {
     { "tend la main à {target}", nil, "mounted", "hand contact", weak = true },
 },
 manners = {
-    { "en reprenant son souffle", nil, "selfundead", "voice" }, { "avec respect", nil, nil, "face" }, { "sans triompher", nil, nil, "face" }, { "en s'essuyant le front", nil, nil, "hand" },
+    { "en reprenant son souffle", nil, "selfundead", "voice" }, { "avec respect", nil, nil, "face" }, { "sans triompher", nil, nil, "face" }, { "en s'essuyant le front", nil, "selfundead", "hand" },
 },
 speech = {
     { "Bien combattu." }, { "Ce fut un honneur de lutter à vos côtés." }, { "Nous pouvons être fiers." }, { "Votre courage a fait la différence." }, { "Reposez-vous, vous l'avez mérité." },
@@ -413,7 +413,7 @@ speech = {
 toast = {
 acts = {
     { "trinque joyeusement avec {target}", nil, nil, "hand mug face" }, { "lève bien haut son verre à la santé de {target}", nil, nil, "hand mug" }, { "offre une tournée à {target}", "inn", nil, "hand mug", w = 2 },
-    { "lève son verre et entonne une chanson pour {target}", nil, nil, "voice hand mug", mute = true }, { "remplit le verre de {target} et trinque", nil, "mounted", "hand mug" }, { "grimpe sur un tabouret pour porter un toast à {target}", "inn", "mounted", "body mug", w = 2 },
+    { "lève son verre et entonne une chanson pour {target}", nil, nil, "voice hand mug", mute = true }, { "remplit le verre de {target} et trinque", nil, "mounted", "hand mug" }, { "grimpe sur un tabouret pour porter un toast à {target}", "inn", "mounted selftauren", "body mug", w = 2 },
     { "tend sa gourde à {target}", nil, "inn", "hand mug" }, { "fait tinter son verre contre celui de {target}", nil, "mounted", "hand mug" },
 },
 manners = {

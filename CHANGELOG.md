@@ -7,16 +7,22 @@ What changes for the player, version by version.
 ### New
 
 - **Moments alone**: stand still for five seconds with nobody targeted, and the bar offers gestures for yourself: rest, look around, tend your
-  gear, bear the weather, get lost in thought. It goes away as soon as you walk. The wheel offers them at any time.
+  gear, bear the weather, get lost in thought. It goes away as soon as you walk. The wheel offers them
+  without the wait, on foot and out of combat.
 - **Small scenes**: three steps, one click each. Alone, a halt on the road or an evening at the inn; with someone, a drink or a parting.
 - **People one goes back to**: an innkeeper or a smith seen on three different days is greeted as someone you know, and otherwise after a month away.
-- **Chapters** in the journal: every ten levels, at the next rest, your character looks back on the pages written since: lands, deeds, deaths,
+- **Chapters** in the journal: every ten levels, at the next rest, then every thirty pages at the highest level, your character looks back on the pages written since: lands, deeds, deaths,
   people met. What you have discarded is left out.
 - **Wishes** in the journal: now and then, a land to see or a craft to master. Keep the draft and it becomes your character's wish: the day it
   comes true is told.
 - **Contents and search in the journal**: the magnifying glass at the top of the book lists every page. Type a word to find it in the titles, the
   texts and the places, whatever its capitals and accents; a click opens the page.
 - The moments alone, the scenes, the chapters and the wishes can each be turned off in the options.
+
+### Fixed
+
+- Texts of every language, after a reading of the whole: deaths told as if they had been chosen, wrong agreements, names written in two ways, an
+  hour or a fine weather claimed when nothing says so.
 
 ### Known limits
 

@@ -8,7 +8,7 @@ FRP.addLanguage("pt", { turns = {
             "Falei com quem cuida da estalagem e pronto. {place}. Minha casa, até segunda ordem.",
             "{place}. Não sou de frescura, mas é bom ter pra onde voltar.",
             "A Pedra de Regresso já sabe o caminho. {place}. Eu também.",
-            "Chega de andar sem rumo certo. {place}. É aqui que eu tiro as botas.",
+            "Chega de andar sem rumo certo. {place}. É aqui que eu largo a tralha.",
         },
         noble = {
             "{place}. Chamarei este lugar de lar, e a ele hei de regressar.",
@@ -35,7 +35,7 @@ FRP.addLanguage("pt", { turns = {
     mount = {
         rough = {
             "Montaria minha. Minha mesmo. Subi e não quis mais descer.",
-            "Chega de gastar bota. Hoje montei no que é meu, e que coisa boa.",
+            "Chega de andar a pé. Hoje montei no que é meu, e que coisa boa.",
             "Balancei um bocado na sela, mas não caí. Pra primeira vez, tá ótimo.",
             "A estrada ficou curta de repente. Vou me acostumar fácil com isso.",
             "Passei a mão na sela antes de subir. Ninguém viu, e se viu, fica quieto.",
@@ -57,7 +57,7 @@ FRP.addLanguage("pt", { turns = {
         jovial = {
             "Minha primeira montaria! Subi com toda a pompa, na terceira tentativa.",
             "Estou [montado|montada]! Alguém faça um retrato antes que eu escorregue.",
-            "Adeus, bolhas nos pés! Olá, dores que eu nem conhecia!",
+            "Adeus, canseira nas pernas! Olá, dores que eu nem conhecia!",
             "Dei voltas sem ir a lugar nenhum, só pelo gosto de estar na sela.",
             "Acenei para todo mundo lá de cima. Poucos responderam. Inveja, é claro.",
         },

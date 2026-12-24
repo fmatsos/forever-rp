@@ -577,7 +577,7 @@ FRP.addLanguage("fr", {
                     { "J'aurai du sable jusqu'à la fin de mes jours.", "sand" },
                     { "Je ne sens plus mon nez. Il me manque déjà.", "cold", "selfundead" },
                     { "Brr ! Qui a laissé la porte ouverte ?", "cold" },
-                    { "Adieu, monde cruel, je fonds.", "hot" },
+                    { "Au secours, je fonds !", "hot" },
                     { "Quel temps superbe, pour qui aime souffrir." },
                 },
             },
@@ -952,14 +952,14 @@ FRP.addLanguage("fr", {
             },
             jovial = {
                 {
-                    { "interpelle {target} : « J'ai soif, et boire seul me rend bavard[|e] ! »" },
+                    { "interpelle {target} : « J'ai soif, et boire seul[|e] me rend bavard[|e] ! »" },
                     { "offre à {target} une place et son plus beau sourire." },
                     { "propose à {target} : « Une petite goutte ? Une toute petite ? »" },
                     { "agite la main vers {target} pour l'attirer à boire." },
                 },
                 {
                     { "lève sa chope si haut que la mousse déborde, en l'honneur de {target}." },
-                    { "s'écrie : « À ta santé, et à la mienne qui en a besoin ! »" },
+                    { "s'écrie : « À votre santé, et à la mienne qui en a besoin ! »" },
                     { "tend sa chope vers {target} et improvise un toast interminable." },
                     { "boit à la santé de {target} et se fait une moustache de mousse." },
                 },
@@ -982,7 +982,7 @@ FRP.addLanguage("fr", {
                 },
                 {
                     { "ajoute : « Que la fortune veille sur vous. »" },
-                    { "pose la main sur son cœur : « J'emporte le souvenir de la route faite ensemble. »" },
+                    { "pose la main sur son cœur : « J'emporte le souvenir de la route faite ensemble. »", "companion" },
                     { "reprend : « Puissions-nous nous revoir en des jours paisibles. »" },
                     { "confie : « Vous avez été de bonne compagnie, et je ne l'oublierai pas. »" },
                 },
@@ -1002,7 +1002,7 @@ FRP.addLanguage("fr", {
                 },
                 {
                     { "ajoute : « Te fais pas trouer la peau, hein. »" },
-                    { "bougonne : « On a quand même bien rigolé, des fois. »" },
+                    { "bougonne : « On a quand même bien rigolé, des fois. »", "companion" },
                     { "marmonne : « Si t'as des emmerdes, tu sais qui chercher. »" },
                     { "lâche : « Bonne route. Et mange un peu. »" },
                 },
@@ -1025,7 +1025,7 @@ FRP.addLanguage("fr", {
                     { "ajoute : « Gardez un œil derrière vous. »" },
                     { "confie : « Je me souviendrai de ce que nous n'avons pas dit. »" },
                     { "reprend : « Le hasard nous remettra en présence, s'il en a envie. »" },
-                    { "glisse : « Que l'ombre vous soit légère. »" },
+                    { "glisse : « Que l'ombre vous garde. »" },
                 },
                 {
                     { "recule d'un pas, puis s'en va sans bruit.", nil, "mounted" },
@@ -1038,15 +1038,15 @@ FRP.addLanguage("fr", {
             jovial = {
                 {
                     { "prend un air tragique devant {target} : « Il faut qu'on se quitte ! »" },
-                    { "annonce à {target} : « Je m'en vais, retiens tes larmes. »" },
+                    { "annonce à {target} : « Je m'en vais, retenez vos larmes. »" },
                     { "soupire à l'adresse de {target} : « Mes pieds veulent partir, je les suis. »", nil, "selftauren selfundead" },
-                    { "tape dans ses mains : « Allez, je te rends ta tranquillité ! »" },
+                    { "tape dans ses mains : « Allez, je vous rends votre tranquillité ! »" },
                 },
                 {
-                    { "ajoute : « Ne fais rien d'amusant sans moi. »" },
-                    { "reprend : « On n'a pas fait que des bêtises. Presque, mais pas que. »" },
-                    { "lance : « Bonne route, et garde-moi une part de gâteau ! »" },
-                    { "renifle : « J'ai une poussière dans l'œil, ne te fais pas d'idées. »" },
+                    { "ajoute : « Ne faites rien d'amusant sans moi. »" },
+                    { "reprend : « On n'a pas fait que des bêtises. Presque, mais pas que. »", "companion" },
+                    { "lance : « Bonne route, et gardez-moi une part de gâteau ! »" },
+                    { "renifle : « J'ai une poussière dans l'œil, ne vous faites pas d'idées. »" },
                 },
                 {
                     { "s'éloigne à reculons en faisant de grands signes.", nil, "mounted" },

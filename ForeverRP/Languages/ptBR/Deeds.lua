@@ -410,7 +410,7 @@ deed("k_redrocks", "No Rochedo Vermelho, onde repousam os taurens mais valentes,
 deed("k_sharptusk", "Na Aldeia Narache ninguém esquece que {ele|ela} voltou com a cabeça do Chefe Presadura Mantospinho.", "a cabeça do Chefe Presadura")
 deed("k_clarice", "Sobre o túmulo de Yuriv, em Pinhaprata, {ele|ela} deixou um pingente que Clarice não queria ver nunca mais.", "o pingente da Clarice")
 deed("k_steelsnap", "Até o Penhasco do Trovão, {ele|ela} carregou a costela de Estalaço, a hiena que mandava e desmandava em Mil Agulhas.", "a costela do Estalaço")
-deed("k_frostmaw", "Nas neves de Alterac, {ele|ela} fez o iéti Bocarragelo sair da toca, branco no branco, e o venceu.", "a juba de Bocarragelo")
+deed("k_frostmaw", "Nas neves de Alterac, {ele|ela} fez o yeti Bocarragelo sair da toca, branco no branco, e o venceu.", "a juba de Bocarragelo")
 deed("k_mankrik", "Mankrik procurava a mulher. {Ele|Ela} seguiu o rastro e voltou para contar ao marido o que houve.", "a mulher de Mankrik")
 deed("k_gilthares", "Gilthares Galhareda, marujo de um navio de birita, deve a {ele|ela} ter visto Vila Catraca de novo.", "a escolta de Gilthares até Vila Catraca")
 deed("k_garvey", "A cabeça do Barão Longacosta, pedida nos cartazes, chegou a Vila Catraca pelas mãos {dele|dela}.", "a cabeça do Barão Longacosta")

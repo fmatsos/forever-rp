@@ -104,20 +104,20 @@ FRP.addLanguage("de", { turns = {
             noble = {
                 "Einmal überschritt ich die Schwelle des Todes und durfte doch zurückkehren.",
                 "Der Tod hat mich einmal ereilt, doch er durfte mich nicht behalten.",
-                "Ein einziges Mal habe ich den Tod erfahren, und er ließ mich wieder frei.",
+                "Ich habe den Tod erfahren, und er ließ mich wieder frei.",
                 "Ich habe das Sterben kennengelernt und bin seither dankbar für jeden Morgen.",
             },
             mysterious = {
                 "Einmal riss der Faden. Jemand oder etwas hat ihn neu geknüpft.",
                 "Es gab eine Stunde ohne mich. Sie ging vorüber.",
-                "Ein Mal sah ich die andere Seite. Was dort ist, bleibt unerzählt.",
+                "Ich sah die andere Seite. Was dort ist, bleibt unerzählt.",
                 "Ich war tot und bin es nicht geblieben. Mehr muss hier nicht stehen.",
             },
             jovial = {
                 "Einmal war ich mausetot. Seither weiß ich ein weiches Bett erst richtig zu schätzen.",
                 "Der Tod und ich hatten ein Missverständnis. Es ließ sich zum Glück klären.",
                 "Gestorben bin ich schon, und zwar gründlich. Weiterempfehlen kann ich es nicht.",
-                "Ein Mal war ich tot. Die Rückkehr war das Beste daran.",
+                "Ich war tot. Die Rückkehr war das Beste daran.",
             },
         },
         deaths = {
@@ -148,21 +148,21 @@ FRP.addLanguage("de", { turns = {
         },
         people = {
             rough = {
-                "Mit {names} bin ich schon ein gutes Stück Weg gegangen.",
-                "Ohne {names} wäre mir so manche Geschichte entgangen.",
+                "{names} kenn ich jetzt. Ist doch was.",
+                "Mir über den Weg gelaufen: {names}. Gibt Schlimmere.",
                 "Nicht vergessen werd ich: {names}.",
                 "Glück gehabt hab ich mit {names}.",
                 "Auf {names} bin ich unterwegs gestoßen, und das war kein Schaden.",
             },
             noble = {
                 "Die Bekanntschaft mit {names} weiß ich zu schätzen.",
-                "Ich habe {names} gern um mich gehabt, wann immer es sich fügte.",
+                "Ich bin {names} gern begegnet.",
                 "Ich denke mit Achtung an {names}.",
                 "Gute Gesellschaft fand ich bei {names}, und ich vergesse es nicht.",
-                "Für die Wege, die ich mit {names} ging, bin ich dankbar.",
+                "Auch {names} will ich auf diesen Seiten genannt wissen.",
             },
             mysterious = {
-                "Manche Wege wurden kürzer mit {names}.",
+                "Unsere Wege haben sich gekreuzt: {names}.",
                 "Nicht jede Begegnung verblasst: {names}.",
                 "Über {names} schreibe ich nicht viel, und das mit Absicht.",
                 "Wen ich nicht aus den Gedanken bekomme: {names}.",
@@ -172,8 +172,8 @@ FRP.addLanguage("de", { turns = {
                 "Gesellschaft hatte ich auch: {names}. Beschwerden sind bisher ausgeblieben.",
                 "Ein Hoch auf {names}, und zwar ohne Widerrede.",
                 "Es hätte mich weit schlimmer treffen können als mit {names}.",
-                "Mit {names} gab es mehr Lachen, als ich zugeben mag.",
-                "Ich hab mich mit {names} durch so manche Pfütze gekämpft.",
+                "{names} getroffen, und ich hab mich sogar benommen.",
+                "Neu auf meiner Liste netter Leute: {names}. Die Liste freut sich.",
             },
         },
         closing = {

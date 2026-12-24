@@ -30,7 +30,7 @@ death = {
         "Note pour plus tard : éviter de mourir. {place}. C'est très surfait.", "{place}. Par terre tantôt, debout à présent. On ne s'ennuie jamais avec moi.", "J'ai failli ne pas finir cette page. {place}. Mais il en faut plus !",
         "{place}. J'ai testé la mort pour vous : franchement, passez votre tour.", "Petite interruption de ma part ! {place}. Je reprends où j'en étais, si je retrouve où.",
         "{place}. Mon trépas a été bref, mais je le crois très réussi.", "J'étais mort[|e], et maintenant je râle. {place}. La santé revient !",
-        "{place}. Adieu, monde cruel ! Ah non, rebonjour.", "{place}. J'ai une mine affreuse. Pour une fois, j'ai une excellente excuse." },
+        "{place}. Je faisais déjà mes adieux ! Ah non, rebonjour.", "{place}. J'ai une mine affreuse. Pour une fois, j'ai une excellente excuse." },
 },
 deaths = { -- several times the same day; {place}: the last one
     rough = { "{place}. Mort[|e], encore. Ça commence à bien faire.", "Je suis mort[|e] plus d'une fois aujourd'hui. La dernière : {place}. Demain, je fais attention.", "{place}. Encore raté. Mes vieux os demandent grâce.", "Mauvaise journée pour rester en vie. {place}. J'insiste quand même.",
@@ -47,7 +47,7 @@ deaths = { -- several times the same day; {place}: the last one
         "{place}. Encore une fois, pour ceux qui n'auraient pas suivi.", "Mes adieux sont de moins en moins émouvants. {place}. Trop de répétitions." },
 },
 travel = { -- a region one hardly knows
-    rough = { "{place}. Je connais mal ce coin. Ça me change d'air.", "{place}. Du pays, encore du pays. Mes bottes tiennent.", "{place}. On verra bien ce qu'il y a derrière la colline.", "J'ai pris la route, et la route m'a mis[|e] là. {place}.", "{place}. Ça sent pas comme chez nous.",
+    rough = { "{place}. Je connais mal ce coin. Ça me change d'air.", "{place}. Du pays, encore du pays. Mes jambes tiennent.", "{place}. On verra bien ce qu'il y a derrière la colline.", "J'ai pris la route, et la route m'a mis[|e] là. {place}.", "{place}. Ça sent pas comme chez nous.",
         "{place}. Faut bien que quelqu'un aille voir.", "Des cailloux, un chemin, et moi dessus. {place}.", "{place}. Si c'est aussi mal fréquenté qu'on le dit, je vais me plaire.",
         "{place}. Connais pas. Ça viendra, ou pas.", "{place}. J'ouvre l'œil. Un coin qu'on connaît pas, ça se surveille.",
         "On m'attendait pas, et ça tombe bien. {place}.", "{place}. J'ai suivi mon nez. Je dis pas qu'il a raison.",
@@ -146,7 +146,7 @@ met_many = {
     mysterious = { "{names}. J'écris ces noms pour m'en souvenir. Ou pour qu'on les retrouve.", "Des visages, aujourd'hui : {names}. L'un d'eux comptera. Je ne sais pas encore lequel.", "{names}. Les fils se croisent. Le motif viendra plus tard.",
         "{names}. Une seule journée, et la liste s'allonge. Je veille.", "Qu'ont en commun ces noms ? {names}. Moi, pour l'instant.",
         "Aujourd'hui, les rencontres se sont donné le mot : {names}." },
-    jovial = { "Quelle compagnie, aujourd'hui ! {names}. Et je n'avais même pas brossé mes bottes.", "{names} : et dire que je sortais seulement prendre l'air !", "Une journée à saluer tout le monde : {names} ! J'adore ces journées-là.",
+    jovial = { "Quelle compagnie, aujourd'hui ! {names}. Et je n'avais même pas fait un brin de toilette.", "{names} : et dire que je sortais seulement prendre l'air !", "Une journée à saluer tout le monde : {names} ! J'adore ces journées-là.",
         "{names} : à ce rythme, il me faudra une troisième main pour saluer !", "{names} : mon carnet va croire que je me suis fait des relations !",
         "{names}. Me voilà populaire ! Je tâcherai de rester simple." },
 },

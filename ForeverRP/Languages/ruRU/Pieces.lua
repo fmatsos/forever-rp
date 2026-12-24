@@ -287,7 +287,7 @@ acts = {
     { "потрясает кулаком", nil, nil, "hand joy", weak = true },
     { "утирает лоб рукавом", nil, "selfundead", "hand head", weak = true },
     { "тяжело опирается руками о колени", nil, "mounted selfundead", "body voice hand", weak = true },
-    { "разглядывает свежие синяки", nil, "selfundead", "face eyes joy", weak = true },
+    { "разглядывает свои кулаки", nil, "selfundead", "hand face eyes joy", weak = true },
 },
 manners = {
     { "растирая плечо", nil, nil, "hand" },
@@ -1109,7 +1109,7 @@ speech = {
 } },
 farewell = {
 acts = {
-    { "кивает {target:2} и растворяется в толпе", "city", "mounted selftauren", "body gone head", mute = true },
+    { "кивает {target:2} и скрывается за ближайшим углом", "city", "mounted selftauren", "body gone head", mute = true },
     { "кивает {target:2} и исчезает без звука", nil, "mounted selftauren", "head gone voice", mute = true },
     { "на прощание подает {target:2} тайный знак", nil, nil, "hand last" },
     { "бросает на {target:3} прощальный взгляд", nil, nil, "eyes" },
@@ -1214,7 +1214,7 @@ speech = {
     { "Мрачновато тут. Давайте шутить погромче!", "grim", nil, nil, w = 2 },
     { "Чур, первая кружка — за знакомство!", "inn stranger", "npc", "mug cup", w = 2 },
     { "Садитесь, в ногах правды нет!", "inn", "npc mounted", w = 2 },
-    { "Ну и толчея! Обожаю!", "city", "counter" },
+    { "Большой город! Обожаю!", "city", "counter" },
     { "Если доспех помнется — молоток при мне!", "smithing armored", "npc", "craft", w = 2 },
     { "Рыбку не желаете? Свежайшая!", "fishing", "npc", "craft" },
     { "Ого, вот это борода! Завидую!", "dwarf man", "selfdwarf npc", nil, w = 3 },
@@ -2159,7 +2159,7 @@ speech = {
         { "{me}, из небеснорожденных.", "selfskyborne" },
         { "{me}. Ветер знает это имя." },
         { "{me}. Рад[|а] знакомству." },
-        { "{me}, с Острова Зефрис.", "selfskyborne" },
+        { "{me}, с острова Зефрис.", "selfskyborne" },
         { "Меня зовут {me}. Мой дом — выше облаков.", "selfskyborne" },
         { "Я {me}. Спускаюсь поглядеть на мир." },
     },

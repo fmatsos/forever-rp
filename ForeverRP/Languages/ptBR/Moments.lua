@@ -164,7 +164,7 @@ FRP.addLanguage("pt", { moments = {
         rough = { "A capa arrasta e junta tudo que é porcaria.", "Capa serve de pano, de coberta e de travesseiro.", "Essa capa ainda vai aguentar o diabo comigo." },
         noble = { "Ajusto a capa e recobro a compostura.", "Que este manto me acompanhe por muitas léguas.", "Uma dobra da capa resguarda estas folhas." },
         mysterious = { "Debaixo da capa ainda cabe um segredo.", "Capa bem fechada atrai menos perguntas.", "A barra do manto tem manchas cuja história calo." },
-        jovial = { "Admirem o rodopio da capa! Ninguém? Que pena.", "Sentei em cima da capa e quase me enforquei. Muito [digno|digna].", "Com esta capa, ao menos pareço gente heroica." },
+        jovial = { "Admirem o rodopio da capa! Ninguém? Que pena.", "Sentei em cima da capa e quase fui ao chão. Muito [digno|digna].", "Com esta capa, ao menos pareço gente heroica." },
     },
     group = {
         rough = { "Tô andando em bando. Quem diria.", "Se alguém da turma espiar o que escrevo, leva um cutucão.", "Em turma, até escolher o rumo dá trabalho.",
@@ -187,7 +187,7 @@ FRP.addLanguage("pt", { moments = {
     },
     winterveil = {
         rough = { "Véu de Inverno, e não embrulhei nada pra ninguém.", "Enfeite pra todo lado. Finjo que não gosto.", "Uma musiquinha de festa grudou no coco, misericórdia." },
-        noble = { "Neste Véu de Inverno, meu pensamento vai aos meus.", "Alcance a doçura do Véu de Inverno os corações solitários.", "A quadra dos presentes convida à generosidade." },
+        noble = { "Neste Véu de Inverno, meu pensamento vai aos meus.", "Que a doçura do Véu de Inverno alcance os corações solitários.", "A época dos presentes convida à generosidade." },
         mysterious = { "No Véu de Inverno, todo laço amarra algum segredo.", "Será que o Papai Inverno sabe também o que calei?", "Embrulho sem nome pede atenção dobrada." },
         jovial = { "Feliz Véu de Inverno, caderno! Presente não tem.", "Me comportei muito bem, salvo dois ou três detalhes.", "Quanta fita! Eu me enrosco nisso por bem menos." },
     },
@@ -198,7 +198,7 @@ FRP.addLanguage("pt", { moments = {
         jovial = { "Minhas sobrancelhas correm perigo. Viva o Festival do Fogo!", "Quem pula a fogueira? Eu é que não vou na frente!" },
     },
     hallowsend = {
-        rough = { "Noturnália, e as abóboras me olhando torto.", "Doce ou encrenca: fico com o doce." },
+        rough = { "Noturnália, e as abóboras me olhando torto.", "Gostosura ou travessura: fico com a gostosura." },
         noble = { "As lanternas da Noturnália pedem alegria, e alguma vigilância.", "Na Noturnália, dedico um pensamento aos que partiram." },
         mysterious = { "Na Noturnália, nem toda máscara é de papel.", "Uma vela dentro da abóbora: e se for para nos vigiar?" },
         jovial = { "Levei um susto com uma abóbora. Foi ela que começou!", "Viva a Noturnália, bendita estação da barriga cheia de doce!" },
@@ -217,7 +217,7 @@ FRP.addLanguage("pt", { moments = {
     },
     fireworks = {
         rough = { "Foguete estourando pra tudo que é lado.", "Mais fogos. Meus ouvidos já deram o que tinham." },
-        noble = { "Os fogos celebram o que o silêncio não saberia dizer.", "Tragam estas festas de mil clarões alguma esperança." },
+        noble = { "Os fogos celebram o que o silêncio não saberia dizer.", "Que estas festas de mil clarões tragam alguma esperança." },
         mysterious = { "Enquanto os foguetes sobem, quem olha para baixo?", "O estrondo dos fogos encobre muita coisa." },
         jovial = { "Bum! Pulei de susto e fiz um borrão.", "Foguetes! Fico de boca aberta feito peixe." },
     },
@@ -241,7 +241,7 @@ FRP.addLanguage("pt", { moments = {
     },
     darkmoon = {
         rough = { "Feira de Negraluna, velho sumidouro de cobre.", "A Negraluna voltou. Escondam as economias." },
-        noble = { "A Feira de Negraluna traz uma alegria bem-vinda.", "Alegrem os artistas de Negraluna os ânimos cansados." },
+        noble = { "A Feira de Negraluna traz uma alegria bem-vinda.", "Que os artistas de Negraluna alegrem os ânimos cansados." },
         mysterious = { "A vidente da Negraluna sabe mais do que vende?", "O povo da Negraluna sempre parte levando segredos." },
         jovial = { "Negraluna! Já me vejo com três prêmios grandes.", "Essa feira me leva até a última moeda, e eu ainda sorrio." },
     },

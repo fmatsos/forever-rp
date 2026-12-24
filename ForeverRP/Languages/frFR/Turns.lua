@@ -5,7 +5,7 @@ FRP.addLanguage("fr", { turns = {
     hearth = {
         rough = {
             "{place}. C'est chez moi, maintenant. Faudra que je m'y fasse, et ça devrait aller vite.",
-            "Bon. {place}. Quand j'en aurai plein les bottes, c'est là que je reviendrai.",
+            "Bon. {place}. Quand j'en aurai plein le dos, c'est là que je reviendrai.",
             "{place}. L'aubergiste a pris note. Y a plus qu'à revenir.",
             "Un toit où rentrer, ça se refuse pas. {place}. Voilà l'adresse.",
             "{place}. Des murs, une porte, et le droit d'y revenir. J'en demande pas davantage.",
@@ -35,7 +35,7 @@ FRP.addLanguage("fr", { turns = {
     mount = {
         rough = {
             "Première fois sur ma propre monture. J'ai serré les rênes comme un[|e] imbécile heureu[x|se].",
-            "Fini de m'user les semelles. J'ai une selle à moi, et le premier qui rit ira à pied.",
+            "Fini de m'user les jambes. J'ai une selle à moi, et le premier qui rit ira à pied.",
             "J'ai enfourché ma monture. Elle m'a porté[|e]. On va s'entendre, je crois.",
             "La route défile plus vite, vue de là-haut. J'ai grogné, pour pas sourire.",
             "Ma monture à moi. J'en aurai des courbatures, et je m'en plaindrai avec plaisir.",
@@ -115,7 +115,7 @@ FRP.addLanguage("fr", { turns = {
             "{names} a eu le dernier geste. Je garde la dernière pensée.",
         },
         jovial = {
-            "{names} m'a battu[|e] à plate couture. J'en suis encore tout[|e] aplati[|e].",
+            "{names} m'a battu[|e] à plate couture. J'en suis encore tout aplati[|e].",
             "J'ai perdu contre {names} ! Mais avec quel style je me suis relevé[|e] !",
             "Grande leçon offerte par {names}. Gratuite, en plus, sauf pour mon amour-propre.",
             "{names} a gagné. J'exige une revanche, un autre jour, très loin d'aujourd'hui.",
@@ -200,10 +200,10 @@ FRP.addLanguage("fr", { turns = {
             "Adieu, inconnu[|e]. Tes mots, au moins, resteront.",
         },
         creature = {
-            "Voici ce qui a pris sa vie : {killer}. Ce fut son dernier combat.",
+            "Voici ce qui lui a coûté la vie : {killer}. Ce fut son dernier combat.",
             "Son dernier adversaire portait ce nom : {killer}. [Il|Elle] n'y a pas survécu.",
             "La mort lui est venue ainsi : {killer}. Rien n'a pu [le|la] sauver.",
-            "Une bête ou pire a mis fin à ses jours. {killer}. Retenez ce nom et prenez garde.",
+            "Une bête ou pire lui a ôté la vie. {killer}. Retenez ce nom et prenez garde.",
             "[Il|Elle] est [tombé|tombée] face à un ennemi sans pitié. {killer}. La lutte s'est arrêtée là.",
         },
         pack = {
@@ -213,7 +213,7 @@ FRP.addLanguage("fr", { turns = {
             "[Il|Elle] a fait face à trop d'ennemis à la fois. {killer}. Les autres ont fait le reste.",
         },
         player = {
-            "Quelqu'un de l'autre camp a mis fin à ses jours.",
+            "Quelqu'un de l'autre camp lui a ôté la vie.",
             "[Il|Elle] est [tombé|tombée] sous les coups de quelqu'un d'en face.",
             "La guerre entre les deux camps lui a coûté la vie, comme à tant d'autres.",
             "C'est l'ennemi, l'autre bannière, qui l'a [abattu|abattue].",
@@ -239,7 +239,7 @@ FRP.addLanguage("fr", { turns = {
         slime = {
             "Une fange corrosive l'a [rongé|rongée] jusqu'à la fin.",
             "[Il|Elle] s'est [aventuré|aventurée] dans une vase empoisonnée et n'en est pas [sorti|sortie] en vie.",
-            "Une eau viciée, âcre et mordante, a pris sa vie.",
+            "Une eau viciée, âcre et mordante, lui a coûté la vie.",
         },
         fatigue = {
             "[Il|Elle] a nagé trop loin de toute côte, et la mer a fini par l'épuiser.",

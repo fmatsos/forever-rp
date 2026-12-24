@@ -7,7 +7,7 @@ local add = FRP.addPieces("fr")
 ---------------------------------------------------------------- Noble
 add("noble", "greet", "acts", {
     { "salue {target} en habitué[|e]", "npc regular", "longgone present", "voice", w = 3 },
-    { "adresse à {target} le signe de tête des visages familiers", "npc regular", "longgone", "head", w = 3 },
+    { "adresse à {target} le signe de tête qu'on réserve aux visages familiers", "npc regular", "longgone", "head", w = 3 },
     { "revient auprès de {target} avec un plaisir visible", "npc regular", "longgone present", "body face", w = 3 },
     { "s'incline devant {target} comme au retour d'un long voyage", "npc regular longgone", "mounted", "body", w = 3 },
 })
@@ -84,16 +84,16 @@ add("jovial", "greet", "acts", {
 })
 add("jovial", "greet", "speech", {
     { "Coucou, c'est encore moi !", "npc regular", "longgone", nil, w = 3 },
-    { "Devine qui revient ? Oui, toujours la même tête.", "npc regular", "longgone", nil, w = 3 },
+    { "Devinez qui revient ? Oui, toujours la même tête.", "npc regular", "longgone", nil, w = 3 },
     { "Je commence à faire partie des meubles.", "npc regular", "longgone", nil, w = 3 },
     { "On ne se débarrasse pas de moi comme ça.", "npc regular", "longgone", nil, w = 3 },
-    { "Me revoilà ! Fais semblant d'être ravi{|e}.", "npc regular", "longgone", nil, w = 3 },
-    { "Ton plancher reconnaît déjà mon pas.", "npc regular inn", "longgone selftauren mounted", nil, w = 3 },
+    { "Me revoilà ! Faites semblant d'être ravi{|e}.", "npc regular", "longgone", nil, w = 3 },
+    { "Votre plancher reconnaît déjà mon pas.", "npc regular inn", "longgone selftauren mounted", nil, w = 3 },
     { "Ma chaise préférée m'appelait.", "npc regular innkeeper", "longgone", nil, w = 3 },
     { "Ma bourse tremble, et pourtant je reviens.", "npc regular merchant", "longgone", nil, w = 3 },
-    { "[Ton meilleur|Ta meilleure] élève est de retour. Enfin, [le plus assidu|la plus assidue].", "npc regular trainer", "longgone", nil, w = 3 },
+    { "Votre [meilleur|meilleure] élève est de retour. Enfin, [le plus assidu|la plus assidue].", "npc regular trainer", "longgone", nil, w = 3 },
     { "Surprise ! Je ne me suis pas perdu[|e] pour toujours.", "npc regular longgone", nil, nil, w = 3 },
-    { "Tu as vu ? [Un revenant|Une revenante] avec toutes ses dents.", "npc regular longgone", "selfundead", nil, w = 3 },
+    { "Vous avez vu ? [Un revenant|Une revenante] avec toutes ses dents.", "npc regular longgone", "selfundead", nil, w = 3 },
     { "J'ai pris un petit détour. Un très long petit détour.", "npc regular longgone", nil, nil, w = 3 },
     { "Ça fait une éternité ! J'ai voulu compter les jours, puis j'ai abandonné.", "npc regular longgone", nil, nil, w = 3 },
     { "Je reviens de si loin que j'ai perdu mes excuses en chemin.", "npc regular longgone", nil, nil, w = 3 },

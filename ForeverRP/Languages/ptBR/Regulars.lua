@@ -25,9 +25,9 @@ add("noble", "greet", "speech", {
 
 ---------------------------------------------------------------- Rough
 add("rough", "greet", "acts", {
-    { "dá um tapinha de leve no braço de {target}", "npc regular", "longgone outofreach", "hand contact", w = 3 },
+    { "dá um tapinha de leve no braço de {target}", "npc regular", "longgone outofreach mounted", "hand contact", w = 3 },
     { "acena pra {target} na maior confiança", "npc regular", "longgone", "hand", w = 3 },
-    { "encosta no balcão de {target} como quem é de casa", "npc regular counter", "longgone", "body", w = 3 },
+    { "encosta no balcão de {target} como quem é de casa", "npc regular counter", "longgone mounted", "body", w = 3 },
     { "coça a nuca diante de {target} meio sem jeito", "npc longgone", nil, "body", w = 3 },
 })
 add("rough", "greet", "speech", {

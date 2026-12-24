@@ -222,7 +222,7 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Avec les artifices, mes pâtés d'encre sont tout excusés.", "Vivent les artifices ! Je m'émerveille rien que d'y penser." },
     },
     noblegarden = {
-        rough = { "Jardin des nobles : chercher des œufs, à mon âge...", "Paraît qu'il y a des œufs planqués. J'ouvre l'œil." },
+        rough = { "Jardin des nobles : chercher des œufs, à mon âge…", "Paraît qu'il y a des œufs planqués. J'ouvre l'œil." },
         noble = { "Le Jardin des nobles offre d'innocents plaisirs, dont je souris.", "Chercher des œufs sied même aux plus dignes." },
         mysterious = { "Un œuf trop bien caché attend peut-être autre chose.", "Au Jardin des nobles, tout buisson devient suspect." },
         jovial = { "J'ai fouillé très noblement un buisson. Le Jardin des nobles est avare.", "Si je couve un œuf, est-ce que je deviens noble ?" },

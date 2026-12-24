@@ -164,13 +164,13 @@ The addon writes what it saw happen, in the first person and in your character's
 |---|---|
 | Prologue | Once, on a blank journal: who you are, your craft, what you have already done |
 | Deaths | One per day, completed if you die again: a fall, drowning, fire, or the creature that did it, by its name |
-| Regions and cities | The first time you set foot in a region you had not explored, or in a capital with the addon; never from the back of a griffon |
+| Regions and cities | The first time you set foot in a region you had not explored, or in a capital with the addon; never from the back of a gryphon |
 | Named places | When you linger somewhere that has a story: about 600 villages, ruins, mines and camps; two a day at most |
 | Feasts | Once per feast, when you rest |
 | Books, plaques, tombs | The first time you read one of 89 of them; three a day at most |
 | People met | When gestures went both ways with another player; one per day, with every name |
 | Turns of a life | An inn made your home, your first ride, a duel won or lost |
-| Chapters | Every ten levels, at the next rest: a look back on the pages written since, without what you have discarded |
+| Chapters | Every ten levels, at the next rest, then every thirty pages at the highest level: a look back on the pages written since, without what you have discarded |
 | Wishes | One a week at most, a land to see or a craft to master. Keep it, and the day it comes true is told |
 | Hardcore | The last page, written by another hand when you die; the news that someone you had met is dead |
 | Deeds, crafts, factions, gear | When a new fact enters your legend, or the first time you wear a remarkable piece; three small ones a day at most, the great ones always |

@@ -44,7 +44,7 @@ FRP.addLanguage("en", { turns = {
         jovial = { "I have a mount of my own! I waved at everything, including a fence post.",
             "First ride! My backside has some remarks, but my spirits are soaring.",
             "I sat up there like a great hero. A slightly sideways great hero.",
-            "No more walking everywhere! My boots and I are celebrating separately.",
+            "No more walking everywhere! My feet and I are celebrating separately.",
             "We set off splendidly. Steering is something I'll look into later." },
     },
     duel_won = {

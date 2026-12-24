@@ -36,7 +36,7 @@ add("noble", "greet", "acts", {
 add("noble", "greet", "speech", {
     { "Erneut führt mich mein Weg zu Euch.", "npc regular", nil, nil, w = 3 },
     { "Da bin ich wieder, wie es mir zur Gewohnheit wurde.", "npc regular", "longgone", nil, w = 3 },
-    { "Ich kehre stets gern bei Euch ein.", "npc regular", nil, nil, w = 3 },
+    { "Ich komme stets gern zu Euch.", "npc regular", nil, nil, w = 3 },
     { "Gut, dass ich Euch antreffe. Ich komme gewiss nicht zum letzten Mal.", "npc regular", "longgone", nil, w = 3 },
     { "Euer Haus ist mir lieb geworden, das darf ich sagen.", "npc regular innkeeper", nil, nil, w = 3 },
     { "Ich vertraue Euch abermals meine Klinge an.", "npc regular smith sword", nil, nil, w = 3 },

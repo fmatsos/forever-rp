@@ -470,7 +470,7 @@ add("jovial", "farewell", "speech", {
     { "Macht's gut, und Kopf runter, wenn es pfeift!", "fireworks", nil, nil, w = 4 },
     { "Ich suche mir den besten Platz zum Staunen. Tschüss!", "fireworks", nil, nil, w = 4 },
     { "Frohes Suchen! Die besten lasst bitte mir.", "noblegarden", nil, nil, w = 4 },
-    { "Ich verschwinde in die Büsche. Rein festtechnisch!", "noblegarden outdoors", nil, nil, w = 4 },
+    { "Ich verschwinde in die Büsche. Dem Fest zuliebe!", "noblegarden outdoors", nil, nil, w = 4 },
     { "Macht's gut, und esst beim Festmahl für mich mit!", "lunar", "selfundead undead npc", nil, w = 4 },
     { "Ein fröhliches Mondfest noch, und grüßt die Alten!", "lunar", nil, nil, w = 4 },
     { "Lasst es Euch gut gehen, und hebt eine Erinnerung für mich auf.", "harvest", nil, nil, w = 4 },

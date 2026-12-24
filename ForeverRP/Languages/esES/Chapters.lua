@@ -123,7 +123,7 @@ FRP.addLanguage("es", { turns = {
         deaths = {
             noble = {
                 "Más de una vez me alcanzó el final, y más de una me fue dado volver.",
-                "No ha sido una sola vez la que caí y regresé. Lo consigno con respeto.",
+                "Varias veces he caído, y todas he regresado. Lo consigno con respeto.",
                 "He caído en más de una ocasión, y en cada una me he vuelto a levantar.",
                 "La vida me ha sido devuelta más de una vez, y no la tengo en poco.",
             },
@@ -151,8 +151,8 @@ FRP.addLanguage("es", { turns = {
                 "Me he cruzado con {names}, y lo recuerdo con gusto.",
                 "Entre mis encuentros cuento a {names}.",
                 "Hay nombres que se quedan en la memoria: {names}.",
-                "Compartí camino con {names}, y no lo olvido.",
-                "Con {names} he hecho un trecho en buena compañía.",
+                "Mi camino se cruzó con el de {names}, y no lo olvido.",
+                "Tuve el gusto de conocer a {names}.",
             },
             rough = {
                 "Con {names} he tratado, y eso no se borra así como así.",
@@ -171,7 +171,7 @@ FRP.addLanguage("es", { turns = {
             jovial = {
                 "Me he topado con {names}, y no he salido corriendo. Buena señal.",
                 "Para mi colección de buenos recuerdos: {names}.",
-                "Que conste que no siempre viajo en soledad: {names}.",
+                "Que conste que no siempre hablo con las paredes: {names}.",
                 "A ver si no se me olvida que he conocido a {names}.",
                 "Brindo, aunque sea sobre el papel, por {names}.",
             },

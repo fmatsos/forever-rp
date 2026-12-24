@@ -397,7 +397,7 @@ add("noble", MEET, "speech", {
     { "빗길에 고생이 많으셨겠습니다.", "rain", "npc", "rain", w = 3 },
     { "눈길에 발이 묶이지는 않으셨습니까?", "snow", "stranger npc", "snow", w = 3 },
     { "모래바람에 눈이 상하지 않으셨습니까?", "sand", "stranger npc", "sand eyes", w = 3 },
-    { "소란을 보였다면 용서하십시오. 이제 끝났습니다.", "afterfight", nil, "front", w = 2 },
+    { "소란을 피웠다면 용서하십시오. 이제 끝났습니다.", "afterfight", nil, "front", w = 2 },
     { "다시는 못 뵐 줄 알았습니다.", "returned companion", nil, "death", w = 2 },
 })
 add("noble", "battle", "speech", {

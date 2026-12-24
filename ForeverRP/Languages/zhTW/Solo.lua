@@ -61,7 +61,7 @@ FRP.addLanguage("tw", {
                     { "緊了緊肩上的背帶", nil, nil, "hand" }, { "整理行囊裡的東西", nil, nil, "hand" }, { "把錢袋數過一遍又仔細收好", nil, nil, "hand" },
                     { "檢查衣服的縫線有沒有鬆脫", nil, nil, "hand eyes" }, { "拍掉衣襬上的塵土", nil, nil, "hand" }, { "重新打好包袱的結", nil, nil, "hand" },
                     { "清點乾糧與水", nil, nil, "hand" }, { "擦拭隨身的武器", "weapon", nil, "hand" }, { "抽出佩劍細細磨利", "sword", nil, "hand" },
-                    { "把斗篷的扣子扣好", "cloak", nil, "hand" }, { "抖出靴中的碎石", "boots", nil, "body" }, { "把盾牌的皮帶重新繫緊", "shield", nil, "hand" },
+                    { "把斗篷的扣子扣好", "cloak", nil, "hand" }, { "抖出靴中的碎石", "boots", "selftauren", "body" }, { "把盾牌的皮帶重新繫緊", "shield", nil, "hand" },
                 },
                 manners = {
                     { "反覆端詳", nil, nil, "eyes" }, { "低聲念念有詞", nil, nil, "voice" }, { "抿著嘴動作很仔細", nil, nil, "face" },
@@ -144,7 +144,7 @@ FRP.addLanguage("tw", {
                     { "把背帶往上拉了拉", nil, nil, "hand" }, { "翻了翻行囊確認東西都在", nil, nil, "hand eyes" }, { "把錢袋揣回懷裡拍了兩下", nil, nil, "hand" },
                     { "摸摸衣服有沒有脫線", nil, nil, "hand eyes" }, { "把衣襬上的土拍掉", nil, nil, "hand" }, { "重新綁緊包袱", nil, nil, "hand" },
                     { "數了數乾糧和水袋", nil, nil, "hand eyes" }, { "抹抹武器看有沒有缺口", "weapon", nil, "hand eyes" }, { "抽出劍來拿磨刀石猛磨", "sword", nil, "hand" },
-                    { "把斗篷抖了抖拍掉上面的草屑", "cloak", nil, "hand" }, { "把靴帶繫緊狠狠踩了兩下", "boots", nil, "body" }, { "把盾牌的帶子緊了緊", "shield", nil, "hand" },
+                    { "把斗篷抖了抖拍掉上面的草屑", "cloak", nil, "hand" }, { "把靴帶繫緊狠狠踩了兩下", "boots", "selftauren", "body" }, { "把盾牌的帶子緊了緊", "shield", nil, "hand" },
                 },
                 manners = {
                     { "邊翻邊念", nil, nil, "voice" }, { "沒好氣地哼了一聲", nil, nil, "voice" }, { "手忙嘴也不閒", nil, nil, "voice" },
@@ -227,7 +227,7 @@ FRP.addLanguage("tw", {
                     { "把背包的帶子重新扣好", nil, nil, "hand" }, { "把錢袋藏到最裡層", nil, nil, "hand" }, { "拉了拉衣服的接縫確認它還牢固", nil, nil, "hand eyes" },
                     { "摸了摸行囊的暗袋什麼也沒拿出來", nil, nil, "hand" }, { "把乾糧收進袋子深處", nil, nil, "hand" }, { "用布條把水袋纏緊", nil, nil, "hand" },
                     { "點了點身上的東西數目一樣不少", nil, nil, "hand eyes" }, { "用指腹摩挲兵器的握柄", "weapon", nil, "hand" }, { "把劍插回鞘中動作很輕", "sword", nil, "hand" },
-                    { "把斗篷的扣子悄悄扣緊", "cloak", nil, "hand" }, { "低頭把靴子裡的沙子抖出來", "boots", nil, "body" }, { "拿布擦著盾牌的邊緣", "shield", nil, "hand" },
+                    { "把斗篷的扣子悄悄扣緊", "cloak", nil, "hand" }, { "低頭把靴子裡的沙子抖出來", "boots", "selftauren", "body" }, { "拿布擦著盾牌的邊緣", "shield", nil, "hand" },
                 },
                 manners = {
                     { "神色不動", nil, nil, "face" }, { "眼睛沒離開過手上的活", nil, nil, "eyes" }, { "低聲自語像在對誰交代", nil, nil, "voice" },
@@ -260,7 +260,7 @@ FRP.addLanguage("tw", {
                 acts = {
                     { "甩著灌滿雨水的袖子玩", "rain", nil, "hand" }, { "被雨淋成落湯雞還有心情笑", "rain", nil, "face" }, { "原地蹦了一下濺起一圈水花", "rain", "selftauren", "body" },
                     { "抓起一把雪捏成圓滾滾的一團", "snow", nil, "hand" }, { "被鼻尖上的雪花癢得直打噴嚏", "snow", "selfundead", "face" }, { "在雪上蓋了個腳印端詳得很得意", "snow", nil, "body" },
-                    { "搓著手把自己抱成一團", "cold", nil, "hand body" }, { "凍得牙齒打顫還要哼歌", "cold", nil, "voice" }, { "原地蹦個不停取暖", "cold", "selftauren", "body" },
+                    { "搓著手把自己抱成一團", "cold", nil, "hand body" }, { "凍得牙齒打顫還要哼歌", "cold", "selfundead", "voice" }, { "原地蹦個不停取暖", "cold", "selftauren", "body" },
                     { "熱得把袖子一路捲到肩膀", "hot", nil, "hand body" }, { "熱得吐著舌頭直哈氣", "hot", "selfundead", "body" }, { "拿手當扇子搧個不停", "hot", nil, "hand" },
                     { "張嘴吃進一口沙連呸好幾聲", "sand", nil, "face voice" }, { "抖著滿身沙活像剛出土的寶貝", "sand", nil, "body" },
                 },
@@ -311,7 +311,7 @@ FRP.addLanguage("tw", {
                     { "拉緊背帶順便扭兩下", nil, nil, "hand body" }, { "拍拍行囊確定它還在", nil, nil, "hand" }, { "掂掂錢袋聽個響", nil, nil, "hand eyes" },
                     { "逮到一根線頭扯了下來", nil, nil, "hand" }, { "拍著衣服上的灰卻越拍越多", nil, nil, "hand" }, { "把包袱打成一個誰也解不開的結", nil, nil, "hand" },
                     { "把乾糧點了一遍手指頭都數累了", nil, nil, "hand eyes" }, { "拿武器威風地比劃兩下", "weapon", nil, "hand" }, { "把劍擦得能照出自己的臉", "sword", nil, "hand face" },
-                    { "抖抖斗篷抖出一把草屑", "cloak", nil, "hand" }, { "把靴子倒過來敲敲掉出一粒石子", "boots", nil, "body" }, { "拍拍盾牌像在誇獎老搭檔", "shield", nil, "hand" },
+                    { "抖抖斗篷抖出一把草屑", "cloak", nil, "hand" }, { "把靴子倒過來敲敲掉出一粒石子", "boots", "selftauren", "body" }, { "拍拍盾牌像在誇獎老搭檔", "shield", nil, "hand" },
                 },
                 manners = {
                     { "越弄越起勁", nil, nil, "face" }, { "念念有詞又自己笑了", nil, nil, "voice" }, { "哼著歌手腳不停", nil, nil, "voice" },
@@ -410,7 +410,7 @@ FRP.addLanguage("tw", {
         parting = {
             noble = {
                 { { "向{target}說道：「時候不早，就此別過吧。」" }, { "把行囊背上肩，對{target}說道：「我該上路了。」" }, { "輕聲向{target}說道：「同行至此，容我告辭。」", "companion" } },
-                { { "誠心祝願：「願您一路平安，前路順遂。」" }, { "感慨道：「想起同行的那段路，仍覺十分難得。」" }, { "許下心願：「盼有朝一日，能再與您並肩同行。」", "companion" } },
+                { { "誠心祝願：「願您一路平安，前路順遂。」" }, { "感慨道：「此番相會，十分難得。」" }, { "許下心願：「盼有朝一日，能再與您並肩同行。」", "companion" } },
                 { { "朝{target}揮了揮手，便轉身離去。" }, { "頷首作別，身影漸漸消失在路的盡頭。" }, { "最後回頭望了一眼，才邁步離開。" } },
             },
             rough = {
@@ -420,12 +420,12 @@ FRP.addLanguage("tw", {
             },
             mysterious = {
                 { { "向{target}說道：「有些路，得各自去走。」" }, { "把手攏進袖子裡：「時候到了。」" }, { "低聲向{target}道別：「影子要分岔了。」", "companion" } },
-                { { "留下一句：「願風只把好消息帶給你。」" }, { "淡淡地說：「這一路的事，風知道就夠了。」" }, { "壓低聲音：「有些話不必說，我記得就好。」", "companion" } },
+                { { "留下一句：「願風只把好消息帶給你。」" }, { "淡淡地說：「方才的事，風知道就夠了。」" }, { "壓低聲音：「有些話不必說，我記得就好。」", "companion" } },
                 { { "轉過身，影子先一步離開。" }, { "朝{target}微微一抬手，便隱入暗處，不再回頭。" }, { "揮了揮手，一聲不響地走了。" } },
             },
             jovial = {
                 { { "誇張地嘆氣：「哎呀，我得先溜啦。」" }, { "拍拍{target}的肩咧嘴一笑：「該走嘍！」", nil, "mounted outofreach" }, { "背好行囊朝{target}喊：「再見啦，別太想我！」" } },
-                { { "笑嘻嘻地說：「祝你天天撿到好天氣！」" }, { "掰著手指說：「這一路的糗事，夠我笑好幾天啦。」" }, { "擠擠眼說：「下回碰上，記得請我喝一杯。」" } },
+                { { "笑嘻嘻地說：「祝你天天撿到好天氣！」" }, { "掰著手指說：「這一路的糗事，夠我笑好幾天啦。」", "companion" }, { "擠擠眼說：「下回碰上，記得請我喝一杯。」" } },
                 { { "轉身揮了揮手，一蹦一跳地走了。", nil, "selftauren" }, { "走了幾步還不忘回頭扮個鬼臉，這才走遠。" }, { "朝{target}比了個大拇指，然後溜得飛快。" } },
             },
         },

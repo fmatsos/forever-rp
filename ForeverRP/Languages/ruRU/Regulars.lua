@@ -27,7 +27,7 @@ add("noble", "greet", "speech", {
 -- rough: ты
 add("rough", "greet", "acts", {
     { "по-свойски хлопает {target:3} по плечу", "npc regular", "longgone outofreach", "hand contact", w = 3 },
-    { "машет {target:2} издалека", "npc regular", "longgone", "hand", w = 3 },
+    { "машет {target:2} в знак привета", "npc regular", "longgone", "hand", w = 3 },
     { "приветственно кивает {target:2}", "npc regular", "longgone", "head", w = 3 },
     { "расплывается в улыбке при виде {target:1}", "npc longgone", nil, "face", w = 3 },
 })

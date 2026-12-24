@@ -96,7 +96,7 @@ local ui = {
     SOURCE_DK = "%d ruchlose Morde",
     OPT_CHARACTER = "Euer Charakter",
     OPT_STATUS = "Status",
-    OPT_STATUS_TIP = "Außerhalb der Rolle: weder Gesten noch Antworten. Die beiden anderen Status wirken derzeit gleich.",
+    OPT_STATUS_TIP = "Außerhalb der Rolle: weder Gesten noch Antworten noch Entwürfe im Tagebuch. Die beiden anderen Status wirken derzeit gleich.",
     OPT_TONE = "Tonfall",
     OPT_TONE_TIP = "Wie Eure Gesten formuliert sind.",
     OPT_SHEET = "Charakterbogen",
@@ -224,7 +224,7 @@ local ui = {
     OPT_DEEDS = "Taten, Berufe, Fraktionen, Ausrüstung",
     OPT_BOOKS = "Gelesene Bücher und Tafeln",
     OPT_CHAPTERS = "Kapitel",
-    OPT_CHAPTERS_TIP = "Alle zehn Stufen blickt Euer Charakter bei der nächsten Rast auf die seither geschriebenen Seiten zurück: Länder, Taten, Tode, Begegnungen.",
+    OPT_CHAPTERS_TIP = "Alle zehn Stufen blickt Euer Charakter bei der nächsten Rast auf die seither geschriebenen Seiten zurück: Länder, Taten, Tode, Begegnungen. Auf der höchsten Stufe alle dreißig Seiten.",
     OPT_DREAMS = "Wünsche",
     OPT_DREAMS_TIP = "Hin und wieder etwas, das Euer Charakter gern sehen oder meistern würde. Behaltet den Entwurf, und es wird sein Wunsch: Der Tag, an dem er sich erfüllt, wird erzählt.",
     OPT_READ = "Kanal zum Vorlesen",
@@ -258,7 +258,7 @@ local ui = {
     SAVED_ALONE = "Wird automatisch gespeichert.",
     NPC = "NSC",
     OPT_DRAFTS = "Entwürfe im Tagebuch",
-    OPT_DRAFTS_TIP = "Was Eurem Charakter widerfährt, wird in blasser Tinte notiert. Außerhalb der Rolle wird nichts notiert.",
+    OPT_DRAFTS_TIP = "Was Eurem Charakter widerfährt, wird in blasser Tinte notiert, zum Behalten oder Verwerfen. Außerhalb der Rolle wird nichts notiert.",
     SOURCE_ZONES = "%d durchwanderte Regionen",
 }
 

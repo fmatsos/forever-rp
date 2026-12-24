@@ -219,11 +219,11 @@ add("jovial", MEET, "speech", {
     { "死神嫌我话多，把我退回来了！", "returned", nil, "hush", w = 2 },
 })
 add("jovial", "toast", "speech", {
-    { "外头下雨，肚里也得下点！", "rain", nil, "hush", w = 3 }, { "来一口，把冻住的脑子化开！", "snow", "selfundead", "hush water", w = 3 }, { "敬我从阴间凯旋归来！", "returned", nil, "hush", w = 2 },
+    { "外头下雨，肚里也得下点！", "rain", nil, "hush", w = 3 }, { "来一口，把冻住的脑子化开！", "snow", "selfundead", "hush water", w = 3 }, { "敬我从那边凯旋归来！", "returned", nil, "hush", w = 2 },
 })
 add("jovial", "battle", "speech", {
     { "谁先滑倒谁请客！", "rain", nil, "hush", w = 3 }, { "我本来只想打雪仗的！", "snow", nil, "hush", w = 3 }, { "闭上嘴，睁大眼！", "sand", nil, "hush", w = 3 },
-    { "我的盾多了个坑，它还想再来一个！", "shield", nil, "hush" }, { "我的锤子最爱交新朋友！", "mace", nil, "hush" }, { "这回我争取不死！", "returned", nil, "hush", w = 2 },
+    { "我的盾还没过瘾，想再挨一下！", "shield", nil, "hush" }, { "我的锤子最爱交新朋友！", "mace", nil, "hush" }, { "这回我争取不死！", "returned", nil, "hush", w = 2 },
 })
 add("jovial", "victory", "speech", {
     { "打扫的活儿就交给雨啦！", "rain", nil, "hush", w = 3 }, { "现在谁陪我堆雪人？", "snow", nil, nil, w = 3 }, { "快看，这回我还站着呢！", "returned", "mounted", "hush body", w = 2 },
@@ -270,7 +270,7 @@ add("rough", "battle", "speech", {
 })
 add("rough", "victory", "speech", {
     { "淋着雨也照样收拾他们。", "rain", nil, "hush", w = 3 }, { "打完就冻上了，快走。", "snow", "selfundead", nil, w = 3 }, { "下回挑个没沙子的地儿打。", "sand", nil, nil, w = 3 },
-    { "死过一回的人，打架就是硬气。", "returned", nil, nil, w = 2 }, { "头盔瘪了一块，脑袋没事。", "helmet" },
+    { "死过一回的人，打架就是硬气。", "returned", nil, nil, w = 2 }, { "脑袋没事，头盔记一功。", "helmet" },
 })
 add("rough", "thanks", "speech", {
     { "淋成这样还搭把手，够意思。", "rain", "npc", nil, w = 3 }, { "刚爬回来就碰上好人，谢了。", "returned", "selfundead", nil, w = 2 },
@@ -400,7 +400,7 @@ add("jovial", "victory", "speech", {
     { "我的盾说它也要记一功。", "shield" },
 })
 add("jovial", "thanks", "speech", {
-    { "谢啦！雪这么大，你的心是热的！", "snow", nil, "hush", w = 3 }, { "谢啦！刚回阳间就有人疼我！", "returned", "selfundead", "hush", w = 2 },
+    { "谢啦！雪这么大，你的心是热的！", "snow", nil, "hush", w = 3 }, { "谢啦！刚活过来就有人疼我！", "returned", "selfundead", "hush", w = 2 },
 })
 add("jovial", "farewell", "speech", {
     { "我游回去啦，回头见！", "rain", nil, "hush", w = 3 }, { "走啦，趁我还没变成雪人！", "snow", nil, "hush", w = 3 }, { "走啦，回去把自己倒一倒！", "sand", nil, "hush", w = 3 },

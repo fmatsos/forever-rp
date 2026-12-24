@@ -160,7 +160,7 @@ add("mysterious", "farewell", "speech", {
 
 ---------------------------------------------------------------- Jovial
 add("jovial", MEET, "acts", {
-    { "tire la langue pour goûter la pluie et salue {target}", "rain", nil, "hand voice", w = 2 }, { "saute à pieds joints dans une flaque devant {target}", "rain", "mounted", "body hand", weak = true, w = 2 },
+    { "tire la langue pour goûter la pluie et salue {target}", "rain", nil, "hand voice", w = 2 }, { "saute à pieds joints dans une flaque devant {target}", "rain", "mounted selftauren", "body hand", weak = true, w = 2 },
     { "lance une boule de neige aux pieds de {target}", "snow", "mounted npc", "hand", weak = true, w = 3 }, { "dessine un sourire dans la neige devant {target}", "snow", "mounted", "hand", weak = true, w = 3 },
     { "vide ses bottes pleines de sable devant {target}", "sand boots", "mounted", "hand", weak = true, w = 3 }, { "lève les bras devant {target} comme après un beau spectacle", "afterfight", nil, "hand", weak = true },
     { "soulève son casque pour saluer {target}", "helmet", nil, "hand", w = 2 }, { "tambourine sur son bouclier en voyant {target}", "shield", nil, "hand eyes" },
@@ -195,7 +195,7 @@ add("jovial", "thanks", "speech", {
     { "Merci ! Et sous la pluie, ça compte double !", "rain", nil, nil, w = 3 }, { "Merci ! Je ne suis pas revenu[|e] pour rien !", "returned", nil, nil, w = 2 },
 })
 add("jovial", "farewell", "speech", {
-    { "Restez au sec, si vous trouvez comment !", "rain", nil, nil, w = 3 }, { "Gardez votre nez au chaud !", "snow", "undead", nil, w = 3 }, { "Secouez vos bottes en rentrant !", "sand", nil, nil, w = 3 },
+    { "Restez au sec, si vous trouvez comment !", "rain", nil, nil, w = 3 }, { "Gardez votre nez au chaud !", "snow", "undead", nil, w = 3 }, { "Secouez vos habits en rentrant !", "sand", nil, nil, w = 3 },
     { "Cette fois, je regarde où je mets les pieds !", "returned", nil, nil, w = 2 },
 })
 

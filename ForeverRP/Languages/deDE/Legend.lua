@@ -52,7 +52,7 @@ tell("herbs_2", "Keine Pflanze hat ein Geheimnis vor {ihm|ihr}.")
 tell("skinning_1", "{Er|Sie} weiß ein Tier zu häuten, ohne das Fell zu verderben.")
 tell("skinning_2", "Fallensteller sprechen mit Achtung von {seinem|ihrem} Messer.")
 tell("alchemy_1", "{Seine|Ihre} Kleider riechen nach Schwefel und Phiolen.")
-tell("alchemy_2", "{Seine|Ihre} Elixiere werden mit Gold aufgewogen.", "{der Alchimist|die Alchimistin}")
+tell("alchemy_2", "{Seine|Ihre} Elixiere werden mit Gold aufgewogen.", "{der Alchemist|die Alchemistin}")
 tell("enchanting_1", "An {seinen|ihren} Fingern schimmert noch der Glanz der Runen.")
 tell("enchanting_2", "Man sagt, {er|sie} könne Magie an Stahl binden.")
 tell("engineering_1", "{Er|Sie} hat stets ein Werkzeug in der Hand und einen Einfall im Kopf.")
@@ -78,11 +78,11 @@ tell("dk_2", "Man sagt, an {seinen|ihren} Händen klebe unschuldiges Blut.", nil
     "Man sagt, {er|sie} habe einst unschuldiges Blut vergossen.")
 tell("q_deeprun_rats", "Man erzählt, {er|sie} habe die Ratten aus der Tiefenbahn vertrieben.", nil,
     "Man erzählt, {er|sie} habe einst die Ratten aus der Tiefenbahn vertrieben.")
-tell("q_vancleef", "Man erzählt, {er|sie} sei dabei gewesen, als VanCleef fiel.", nil,
-    "Man erzählt, {er|sie} sei einst dabei gewesen, als VanCleef fiel.")
+tell("q_vancleef", "Man erzählt, {er|sie} sei dabei gewesen, als van Cleef fiel.", nil,
+    "Man erzählt, {er|sie} sei einst dabei gewesen, als van Cleef fiel.")
 -- The deed as the character names it, in the journal.
 catalog.q_deeprun_rats.matter = "die Ratten der Tiefenbahn"
-catalog.q_vancleef.matter = "der Fall VanCleefs"
+catalog.q_vancleef.matter = "der Fall van Cleefs"
 
 local character = {
     [1] = { [1] = "aufrecht und treu", [0] = "gütig und großherzig", [-1] = "großherzig, aber aufsässig" },

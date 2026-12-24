@@ -5,7 +5,7 @@ FRP.addLanguage("fr", { turns = {
     chapter = {
         opening = {
             noble = {
-                "J'ai relu mes dernières notes. Il convient d'en tirer le compte avec honnêteté.",
+                "J'ai relu mes dernières notes. Il convient d'en faire le compte avec honnêteté.",
                 "En parcourant ce que j'ai consigné naguère, je mesure le temps écoulé.",
                 "Je m'arrête un instant sur mes écrits récents, comme on fait halte au sommet d'une côte.",
                 "Voici venu le moment de rassembler ce que mes dernières lignes dispersaient.",
@@ -148,7 +148,7 @@ FRP.addLanguage("fr", { turns = {
         people = {
             noble = {
                 "J'ai trouvé de la compagnie que je tiens à honorer : {names}.",
-                "Ma reconnaissance va à qui je dois de bons moments : {names}.",
+                "Je me réjouis d'avoir croisé : {names}.",
                 "Je veux garder en mémoire : {names}.",
                 "Nul ne chemine tout à fait seul. {names}.",
                 "Le sort fait parfois de beaux présents. {names}.",

@@ -499,7 +499,7 @@ FRP.addLanguage("es", { moments = {
             "Me honra formar parte de esta compañía.",
             "He unido mi suerte, por ahora, a la de unos compañeros.",
             "Quien viaja acompañado debe velar por los suyos.",
-            "Aunque la distancia nos separe, seguimos siendo un grupo.",
+            "Cerca o lejos, seguimos siendo un grupo.",
         },
         mysterious = {
             "Viajo en compañía. Cada cual con sus silencios.",
