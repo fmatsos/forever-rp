@@ -85,7 +85,7 @@ InCombatLockdown = function() return false end
 unitName, unitGUID, resting, inParty = "Brenna", "Player-1-0005", true, true
 UnitExists = everybody
 fire("PLAYER_TARGET_CHANGED")
-assert(labels() == "Se présenter, Lever son verre, Avant le combat, Après le combat, Remercier, Prendre congé", labels())
+assert(labels() == "Se présenter, Lever son verre, Avant le combat, Après le combat, Remercier, Prendre congé, Partager un verre", labels())
 assert(ForeverRPBar.title.text == "Brenna")
 local first = button(1)
 GameTooltip.lines = {}
@@ -177,7 +177,7 @@ assert(mine and ForeverRPCharDB.lines[mine.id][1] == "ôte son chapeau devant {t
 assert(not labels():find("Mon geste"))
 c.onBar:SetChecked(true)
 c.onBar.scripts.OnClick(c.onBar)
-assert(labels():find("Mon geste 1$"), labels())
+assert(labels():find("Mon geste 1", 1, true), labels())
 c.box:SetText("ôte son bonnet.")
 c.pick.scripts.OnClick()
 assert(ForeverRPCharDB.lines[mine.id][1] == "ôte son bonnet." and c.pick.text == FRP.gestureLabel(FRP.GESTURE_ORDER[1]) .. "  >")

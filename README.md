@@ -19,6 +19,8 @@ from the game itself: its quests, its people, its places, its feasts.
 |---|---|
 | **Legend** | Your reputations, crafts, deeds and honour, told the way people of the world would: "He is often heard at the anvil", never "Blacksmithing 60". Nearly 1,500 facts, from every land and both sides, the stories of Forever included. A newcomer has a modest legend; an epithet and a character come with time. *Why?* shows where each line comes from. |
 | **Gestures** | Target a friendly player or NPC: a small bar offers what suits the moment, such as introducing yourself, greeting, raising a glass or taking leave. Hover to read the line, click to play it. |
+| **Alone** | Stand still for a moment with nobody targeted: rest, look around, tend your gear, bear the rain. The bar goes away as soon as you walk. |
+| **Scenes** | Three steps, one click each: a halt on the road, an evening at the inn, a drink shared, a parting. |
 | **Movements** | Each gesture comes with a game emote that moves your character: a nod, a bow, a wave, a raised glass. |
 | **Replies** | When someone aims an emote at you, the same bar offers fitting answers, one click each. |
 | **Journal** | A book with a page for each day you play, one click away on the minimap: write in it, read it aloud, hand its pages to another player or send them by letter. The addon drafts what happens to you, for you to keep, change or discard. [More](#the-journal). |
@@ -111,6 +113,7 @@ flowchart LR
 - **What they wear.** Greeting a player near you, your character may remark on a famous or an epic piece of theirs.
 - **Your tongue.** If you wish, your character sometimes speaks Dwarvish, Darnassian or Troll to their own people. The others
   hear it without understanding.
+- **Someone you go back to.** An innkeeper, a smith or a trainer seen on three different days is no longer greeted like a stranger.
 - **The feasts.** Winter Veil, Hallow's End or the Midsummer Fire Festival bring their own acts and words while they last.
 
 ### Few repeats
@@ -167,6 +170,8 @@ The addon writes what it saw happen, in the first person and in your character's
 | Books, plaques, tombs | The first time you read one of 89 of them; three a day at most |
 | People met | When gestures went both ways with another player; one per day, with every name |
 | Turns of a life | An inn made your home, your first ride, a duel won or lost |
+| Chapters | Every ten levels, at the next rest: a look back on the pages written since, without what you have discarded |
+| Wishes | One a week at most, a land to see or a craft to master. Keep it, and the day it comes true is told |
 | Hardcore | The last page, written by another hand when you die; the news that someone you had met is dead |
 | Deeds, crafts, factions, gear | When a new fact enters your legend, or the first time you wear a remarkable piece; three small ones a day at most, the great ones always |
 
@@ -233,7 +238,7 @@ Everything is set in *Options > AddOns > Forever RP*, never in the sheet or the 
 |---|---|
 | Forever RP | Status, tone, position of the journal |
 | Identity | Name, title, first sight |
-| Gestures | Where the gestures are shown and how they look, when, which ones, how much you speak |
+| Gestures | Where the gestures are shown and how they look, when (alone too), which ones, the scenes, how much you speak |
 | Lines | Your own lines and your own gestures |
 | Movements | For each gesture, its game emotes and what is written in the chat |
 | Replies | The answers offered, for a whole kind of emote or for a single one |
@@ -249,6 +254,7 @@ Played by one person so far, in French.
 
 - [x] French read in game
 - [ ] Movements tried in game
+- [ ] Gestures alone, scenes, chapters, wishes, search in the journal
 - [x] Full legend, allusions and journal drafts in every language
 - [x] Lines that suit the weather, the gear and the moment in every language
 - [ ] Pages handed over between two players, letters

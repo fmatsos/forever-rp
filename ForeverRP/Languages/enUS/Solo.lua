@@ -1,0 +1,565 @@
+local _, FRP = ...
+if FRP.lang ~= "en" then return end -- the other languages have their own
+
+-- English: what one does with nobody there, by tone and gesture, then the small scenes, three steps of whole lines (Alone.lua).
+FRP.addLanguage("en", {
+    solo = {
+        noble = {
+            weather = {
+                acts = {
+                    { "bows [his|her] head against the rain and waits", "rain", nil, "head" },
+                    { "lifts a hand to shield [his|her] eyes from the rain", "rain", nil, "hand eyes" },
+                    { "lets the rain run off [his|her] collar", "rain", nil, "body" },
+                    { "brushes the raindrops from [his|her] sleeves with care", "rain", nil, "hand" },
+                    { "watches the drops gather along [his|her] sleeve", "rain", nil, "eyes" },
+                    { "stands a while under the gray downpour", "rain", nil, "body" },
+                    { "brushes the snow from [his|her] shoulders", "snow", nil, "hand" },
+                    { "lets the snow gather on [his|her] shoulders for a moment", "snow", nil, "head" },
+                    { "regards the falling snow in silence", "snow", nil, "eyes" },
+                    { "draws the sharp air deep into [his|her] chest", "cold", "selfundead", "body" },
+                    { "tucks [his|her] hands into [his|her] sleeves against the cold", "cold", nil, "hand" },
+                    { "bears the chill with composure", "cold", nil, "body" },
+                    { "wipes a bead of sweat from [his|her] brow", "hot", "selfundead", "hand face" },
+                    { "loosens the collar at [his|her] throat", "hot", nil, "body" },
+                    { "rolls [his|her] sleeves above the elbow", "hot", nil, "body" },
+                    { "shields [his|her] eyes from the blowing sand", "sand", nil, "eyes" },
+                    { "pulls a cloth across [his|her] face against the sand", "sand", nil, "face" },
+                    { "waits for the sand to pass", "sand", nil, "body" },
+                },
+                manners = {
+                    { "in quiet resignation", nil, nil, "face" }, { "unhurriedly", nil, nil, "body" },
+                    { "sighing softly", nil, nil, "voice" }, { "eyes narrowed against the rain", "rain", nil, "eyes" },
+                    { "teeth set against the chill", "cold", "selfundead", "face" }, { "cheeks flushed from the heat", "hot", "selfundead", "face" },
+                    { "eyes narrowed against the grit", "sand", nil, "eyes" },
+                },
+                speech = {
+                    { "Rain again. Of course.", "rain" }, { "Snow. Patience will serve.", "snow" }, { "A bitter chill, this.", "cold" },
+                    { "This heat dulls the mind.", "hot" }, { "The sand is in everything, my teeth included.", "sand" },
+                    { "Rain teaches patience, if nothing else.", "rain" }, { "The sky will do as it pleases." }, { "I have known kinder skies." },
+                    { "Very well. One endures." },
+                },
+            },
+            rest = {
+                acts = {
+                    { "sits down with quiet dignity", nil, nil, "body" }, { "lowers [himself|herself] onto [his|her] pack", nil, nil, "body" },
+                    { "sits against [his|her] pack and closes [his|her] eyes", nil, nil, "body eyes" },
+                    { "takes a seat on the floor with [his|her] pack at [his|her] side", "inn", nil, "body" },
+                    { "sits down on the paving well out of the way", "city", nil, "body" },
+                    { "loosens [his|her] collar and takes a seat", nil, nil, "hand" },
+                    { "sits back with [his|her] weight on [his|her] hands", nil, nil, "body hand" },
+                    { "sits cross-legged with [his|her] back very straight", nil, "selftauren", "body" },
+                    { "settles down where [he|she] is to rest a while", nil, nil, "body" },
+                    { "eases [his|her] boots off one at a time while seated", "boots", "selftauren", "body hand" },
+                    { "lets out a long breath and sits", nil, "selfundead", "voice body" },
+                    { "folds [himself|herself] down with unhurried grace", nil, "selftauren", "body" },
+                    { "sits and stretches [his|her] legs out before [him|her]", nil, nil, "body" },
+                },
+                manners = {
+                    { "sighing at length", nil, nil, "voice" }, { "stretching [his|her] back", nil, nil, "body" },
+                    { "rolling [his|her] shoulders", nil, nil, "body" }, { "letting [his|her] shoulders drop", nil, nil, "body" },
+                    { "eyes half closed", nil, nil, "eyes" }, { "one hand resting on [his|her] knee", nil, nil, "hand" },
+                },
+                speech = {
+                    { "Ah. That is better." }, { "A moment's rest, and then I shall go on." }, { "I have earned this rest, I think." },
+                    { "Let something else bear my weight a while." }, { "Stillness is its own kind of progress." },
+                    { "No duty will suffer for a short rest." }, { "Here will serve very well." },
+                },
+            },
+            look = {
+                acts = {
+                    { "looks around unhurriedly" }, { "turns to take in the surroundings" }, { "surveys the surroundings with a grave eye" },
+                    { "lifts [his|her] chin and studies what lies ahead" }, { "glances back the way [he|she] came" },
+                    { "gazes out toward the horizon", "outdoors", nil, "eyes" }, { "raises [his|her] eyes to the sky", "outdoors", nil, "eyes head" },
+                    { "looks up at the stars for a long moment", "night outdoors", "rain snow", "eyes" },
+                    { "looks over the room with measured courtesy", "inn", nil, "eyes" }, { "takes in the city with quiet interest", "city", nil, "eyes" },
+                    { "turns [his|her] head slowly from left to right" }, { "considers [his|her] surroundings in silence" },
+                    { "lets [his|her] gaze rest on nothing in particular" },
+                },
+                manners = {
+                    { "thoughtfully", nil, nil, "face" }, { "frowning a little", nil, nil, "face" },
+                    { "calmly attentive", nil, nil, "eyes" }, { "missing nothing", nil, nil, "body" }, { "eyes narrowed", nil, nil, "eyes" },
+                    { "shading [his|her] eyes with one hand", "day outdoors", nil, "hand eyes" },
+                },
+                speech = {
+                    { "Let us see how things stand." }, { "One does well to look about." }, { "Nothing I need trouble myself with." }, { "A moment to take my bearings." },
+                    { "There is always something one overlooks." }, { "How steady the stars are.", "night outdoors", "rain snow" }, { "Evening already.", "evening" },
+                },
+            },
+            tend = {
+                acts = {
+                    { "checks the straps of [his|her] pack one by one" }, { "re-ties a loose buckle with care" },
+                    { "pats [his|her] pockets to be certain of [his|her] things" }, { "counts the coins back into [his|her] purse one at a time" },
+                    { "turns [his|her] pack upright and settles the load" }, { "brushes a speck of dust from [his|her] sleeve" },
+                    { "smooths a crease from [his|her] clothes" }, { "re-laces [his|her] boots good and snug", "boots", "selftauren", "hand" },
+                    { "wipes the blade of [his|her] sword clean", "sword", nil, "hand" }, { "tests the edge of [his|her] axe", "axe", nil, "hand" },
+                    { "draws [his|her] cloak around [his|her] shoulders once more", "cloak", nil, "body" },
+                    { "tends the metal of [his|her] armor with a soft cloth", "metal", nil, "hand" },
+                    { "polishes the buckle of [his|her] belt", "belt", nil, "hand" },
+                },
+                manners = {
+                    { "giving it full attention" }, { "patiently" }, { "frowning faintly" }, { "the fingers deft and sure" },
+                    { "eyes lowered to the task" }, { "taking [his|her] time over it" }, { "as if it were a small ceremony" },
+                },
+                speech = {
+                    { "There. Sound once more." }, { "It will serve for a while yet." }, { "Care now saves trouble later." },
+                    { "A little attention goes a long way." }, { "Nothing seems to be missing." }, { "A sound strap is worth much." },
+                    { "Order in small things steadies the mind." },
+                },
+            },
+            think = {
+                acts = {
+                    { "lets [his|her] thoughts settle" }, { "reflects on the road that led here" }, { "considers a matter long set aside" },
+                    { "gazes into the middle distance and is lost in thought" }, { "turns a memory over slowly and with care" },
+                    { "recalls a promise that was never spoken aloud" }, { "weighs an old decision against the present one" },
+                    { "weighs how little has changed against how much" }, { "thinks of what might have been without bitterness" },
+                    { "dwells on a thought that will not leave" }, { "considers which of [his|her] duties still remain" },
+                    { "counts the years since [his|her] youth" }, { "takes a moment to remember who [he|she] was" },
+                    { "lets a sense of duty settle back into place" },
+                },
+                manners = {
+                    { "in silence" }, { "hands clasped behind [his|her] back" }, { "quite motionless" }, { "gravely" }, { "at some length" }, { "with composure and a slow nod" },
+                },
+                speech = {
+                    { "Some things are better remembered than repeated." }, { "I was not always this patient." },
+                    { "There was a reason, once. I have not forgotten all of it." }, { "Time has a way of rearranging what we meant." },
+                    { "What is past is past. Still, I keep it." }, { "Such thoughts are a poor companion, but a faithful one." },
+                },
+            },
+        },
+        rough = {
+            weather = {
+                acts = {
+                    { "hunches up and glares at the rain", "rain", nil, "body" },
+                    { "tugs [his|her] hood lower against the rain", "rain hood", nil, "head" },
+                    { "wipes the rain off [his|her] face with a grimy sleeve", "rain", nil, "hand face" },
+                    { "gives up on staying dry and just stands there dripping", "rain", nil, "body" },
+                    { "spits out rainwater and squints at the sky", "rain", "selfundead", "face" },
+                    { "stamps the snow off [his|her] feet", "snow", nil, "body" },
+                    { "knocks the snow off [his|her] shoulders with a fist", "snow", nil, "hand body" },
+                    { "squints at the snow coming in sideways", "snow", nil, "eyes" },
+                    { "grumbles at the snow piling up on [his|her] collar", "snow", nil, "face" },
+                    { "flexes [his|her] stiff fingers and curses", "cold", "selfundead", "hand" },
+                    { "pulls [his|her] arms in against the cold", "cold", "selfundead", "body" },
+                    { "curses the bitter sky under [his|her] breath", "cold", nil, "voice" },
+                    { "stamps [his|her] feet against the cold", "cold", "selfundead", "body" },
+                    { "mops [his|her] brow with a sleeve", "hot", "selfundead", "hand face" },
+                    { "fans [his|her] face with one broad swipe after another", "hot", nil, "hand face" },
+                    { "yanks [his|her] collar open", "hot", nil, "body" },
+                    { "takes a long pull from [his|her] waterskin", "hot", nil, "mug" },
+                    { "turns [his|her] face from the blowing sand and grits [his|her] teeth", "sand", nil, "face" },
+                    { "pulls a rag over [his|her] nose", "sand", nil, "face" },
+                },
+                manners = {
+                    { "looking put out" }, { "jaw set", nil, nil, "face" }, { "mostly not complaining" }, { "grunting", nil, nil, "voice" },
+                    { "the rain dripping off [his|her] nose", "rain", nil, "face" }, { "shivering, and not saying so", "cold", "selfundead", "body" },
+                    { "squinting against the grit", "sand", nil, "eyes" },
+                },
+                speech = {
+                    { "Rain. Lovely.", "rain" }, { "Snow. Just what I needed.", "snow" }, { "Cold enough to freeze an ale.", "cold" },
+                    { "Hot as a forge, this.", "hot" }, { "Sand in my teeth. Sand everywhere.", "sand" }, { "Wet through. Marvelous.", "rain" },
+                    { "Weather. Bah." }, { "Could be worse. Could always be worse." }, { "Seen worse. Didn't like that neither." },
+                },
+            },
+            rest = {
+                acts = {
+                    { "drops down on [his|her] rump with a grunt", nil, nil, "body voice" }, { "flops onto [his|her] pack and stretches out", nil, nil, "body" },
+                    { "plops right down where [he|she] stands", nil, nil, "body" },
+                    { "sprawls with both legs shoved out straight", nil, nil, "body" },
+                    { "sits to haul off a boot and knead [his|her] foot", "boots", "selftauren", "hand" },
+                    { "drops onto [his|her] backside and groans", nil, nil, "body voice" },
+                    { "slumps to the floor like a sack of grain", "inn", nil, "body" },
+                    { "parks [himself|herself] on the cobbles out of the way", "city", nil, "body" },
+                    { "sinks down with a grumble of relief", nil, nil, "body voice" },
+                    { "kicks off [his|her] boots and sits down", "boots", "selftauren", "body" },
+                    { "sits hunched with both arms across [his|her] knees", nil, nil, "body" },
+                    { "thumps [his|her] pack into shape and settles on it", nil, nil, "body" },
+                    { "eases down and mutters about [his|her] knees", nil, nil, "body voice" },
+                },
+                manners = {
+                    { "grunting", nil, nil, "voice" }, { "wincing" }, { "rubbing [his|her] lower back", nil, nil, "body" },
+                    { "letting out a long breath", nil, "selfundead", "voice" }, { "silent for once", nil, nil, "voice" }, { "looking well pleased" },
+                },
+                speech = {
+                    { "Ah, that's the stuff." }, { "A short one. Then I'm up." }, { "Oof. Needed that." },
+                    { "Rest now, gripe later." }, { "Ground's hard. Better than standing." }, { "Not moving. Don't care who knows it." },
+                },
+            },
+            look = {
+                acts = {
+                    { "takes a sharp look around" }, { "eyeballs the surroundings with suspicion" }, { "casts a glance one way and then the other" },
+                    { "takes a quick look over [his|her] shoulder" }, { "scans the area like something might jump out" },
+                    { "squints at the far horizon", "outdoors", nil, "eyes" }, { "looks up at the sky to check the weather", "outdoors", nil, "eyes head" },
+                    { "peers up at the stars and grunts", "night outdoors", "rain snow", "eyes" },
+                    { "gives the room a once-over", "inn", nil, "eyes" }, { "sizes up the city", "city", nil, "eyes" },
+                    { "turns a slow full circle and trusts none of it" }, { "grunts and then looks around once more" },
+                },
+                manners = {
+                    { "one eye narrowed", nil, nil, "eyes" }, { "chin stuck out" }, { "scratching [his|her] chin" }, { "sniffing once" },
+                    { "squinting, one hand shading [his|her] eyes", "day outdoors", nil, "hand eyes" }, { "lips pressed flat" },
+                },
+                speech = {
+                    { "Let's have a look, then." }, { "Never hurts to check." }, { "All right, then." }, { "Keep your eyes open, that's all." },
+                    { "Eyes first. Trouble after." }, { "Huh. Right." }, { "Big old sky.", "outdoors" },
+                },
+            },
+            tend = {
+                acts = {
+                    { "checks every strap on [his|her] pack twice over" }, { "tugs a buckle tight" },
+                    { "pats [his|her] pockets to make sure the coin's still there" }, { "counts [his|her] coin and mutters at the total", nil, nil, "voice" },
+                    { "shakes out [his|her] pack and packs it again" }, { "rubs a grease rag over [his|her] gear" },
+                    { "re-laces [his|her] boots while swearing at the knots", "boots", "selftauren", "hand voice face" },
+                    { "sharpens the edge of [his|her] sword", "sword", nil, "hand" }, { "frowns at the edge on [his|her] axe", "axe", nil, "hand" },
+                    { "beats the dust out of [his|her] cloak", "cloak", nil, "body" }, { "yanks [his|her] gloves on one finger at a time", "gloves", nil, "hand" },
+                    { "buffs [his|her] armor until it stops looking sorry", "metal", nil, "hand" }, { "spits on a rag and rubs at a stain" },
+                    { "rubs the grime off everything in the pack" },
+                },
+                manners = {
+                    { "grunting", nil, nil, "voice" }, { "without looking up" }, { "sucking [his|her] teeth", nil, nil, "face" }, { "taking [his|her] time over it" },
+                    { "nodding to [himself|herself]" }, { "tongue between [his|her] teeth", nil, nil, "face" },
+                },
+                speech = {
+                    { "That'll hold a while." }, { "Good enough, for now." }, { "Blasted buckle." }, { "Not bad, for an old strap." },
+                    { "Nothing a bit of grease won't fix." }, { "There. That's the job done." },
+                },
+            },
+            think = {
+                acts = {
+                    { "chews [his|her] lip and stares off" }, { "thinks back and does not much like what [he|she] finds" },
+                    { "chews on a thought like a stubborn bone" }, { "turns a thought over with a scowl and puts it back" },
+                    { "gets caught in a memory and then shakes it off" }, { "goes over an old mistake one more time" },
+                    { "wonders how the years got away" }, { "thinks about home and goes very quiet" },
+                    { "pulls a face at a thought that will not go away" }, { "rubs [his|her] eyes and thinks about nothing", nil, nil, "hand eyes" },
+                    { "counts back the years on [his|her] fingers", nil, nil, "hand" }, { "lets a memory come and lets it go" },
+                    { "frowns hard at the ground between [his|her] feet", nil, nil, "face" },
+                },
+                manners = {
+                    { "brow knotted", nil, nil, "face" }, { "arms folded", nil, nil, "hand" }, { "lost in it" }, { "sighing through [his|her] nose" }, { "not quite smiling" }, { "miles away" },
+                },
+                speech = {
+                    { "Don't ask." }, { "That's done with. Mostly." }, { "I was younger, and stupider." },
+                    { "Some mistakes you keep, like a bad coat." }, { "Enough of that." }, { "Mm. Never mind." },
+                },
+            },
+        },
+        mysterious = {
+            weather = {
+                acts = {
+                    { "turns [his|her] back on the rain and keeps [his|her] own counsel", "rain", nil, "body" },
+                    { "watches the rain as if counting the drops", "rain", nil, "eyes" },
+                    { "listens to what the rain covers", "rain", nil, "body" },
+                    { "waits under the downpour and does not mind it", "rain", nil, "body" },
+                    { "stands while the snow gathers on [him|her]", "snow", nil, "body" },
+                    { "listens to the hush of the falling snow", "snow", nil, "head" },
+                    { "allows the snowflakes to settle on [his|her] sleeve and does not brush them off", "snow", nil, "hand" },
+                    { "draws [his|her] hands in close and keeps what warmth there is", "cold", nil, "hand" },
+                    { "greets the cold as an old acquaintance", "cold", nil, "body" },
+                    { "notes which way the wind is blowing and says nothing", "cold", nil, "head" },
+                    { "blinks slowly at the heat", "hot", nil, "eyes" },
+                    { "feels the heat slow [his|her] thoughts to a crawl", "hot", nil, "head" },
+                    { "finds the coolest breath of air and keeps it", "hot", nil, "body" },
+                    { "turns [his|her] face from the grit and waits", "sand", nil, "face" },
+                    { "lets the sand settle on [him|her] without complaint", "sand", nil, "body" },
+                    { "studies the shapes the blown sand makes", "sand", nil, "eyes" },
+                },
+                manners = {
+                    { "giving nothing away" }, { "soundlessly" }, { "as if it had been expected" },
+                    { "eyes half shut against the rain", "rain", nil, "eyes" }, { "the snow melting on [his|her] lashes", "snow", nil, "face" },
+                    { "teeth set against the chill", "cold", "selfundead", "face" }, { "eyes narrowed against the grit", "sand", nil, "eyes" },
+                },
+                speech = {
+                    { "Rain. No trail will last.", "rain" }, { "The snow keeps secrets well.", "snow" }, { "The cold has a long memory.", "cold" },
+                    { "Too hot for anything but waiting.", "hot" }, { "The sand is thorough. It always is.", "sand" },
+                    { "The rain takes everything, in time.", "rain" }, { "The sky has its own reasons." }, { "Better not to ask what the sky intends." },
+                    { "There are omens, if one cares to read them." },
+                },
+            },
+            rest = {
+                acts = {
+                    { "settles on the ground and goes still" }, { "lowers [himself|herself] onto [his|her] pack with hardly a rustle" },
+                    { "sits down and somehow draws no eye at all" }, { "folds down with [his|her] back guarded by [his|her] pack" },
+                    { "takes a seat and lets the silence gather" }, { "sits with [his|her] head bowed and face hidden", nil, nil, "body head" },
+                    { "rests against [his|her] pack and waits for the world to move on", nil, nil, "body" },
+                    { "sits on the floor in the dimmest spot", "inn", nil, "body" },
+                    { "takes a seat on the paving and keeps very still", "city", nil, "body" },
+                    { "sinks down and laces [his|her] fingers together", nil, nil, "hand body" },
+                    { "sits cross-legged in no hurry at all", nil, "selftauren" }, { "sits and lets [his|her] shoulders go slack" },
+                    { "eases down and keeps one eye open", nil, nil, "eyes body" },
+                },
+                manners = {
+                    { "breathing slowly" }, { "as though by appointment" }, { "taking all the time there is" },
+                    { "gaze veiled", nil, nil, "eyes" }, { "one hand resting on [his|her] knee", nil, nil, "hand" }, { "head tilted as if to listen", nil, nil, "head" },
+                },
+                speech = {
+                    { "Here no one asks questions." }, { "Good. Here, for a while." }, { "One hears more sitting down." },
+                    { "Let them wonder where I am." }, { "Waiting is an art." }, { "A place to sit. Nothing more." },
+                },
+            },
+            look = {
+                acts = {
+                    { "looks long at something only [he|she] can name" }, { "notes everything and says nothing" },
+                    { "looks about without seeming to look" }, { "lets [his|her] eyes roam while [his|her] face stays still", nil, nil, "eyes face" },
+                    { "marks the place and then looks away" }, { "takes one quick glance and seems satisfied" },
+                    { "gazes out toward the horizon", "outdoors", nil, "eyes" }, { "looks up as if the sky had said something", "outdoors", nil, "eyes head" },
+                    { "studies the stars with more care than they deserve", "night outdoors", "rain snow", "eyes" },
+                    { "takes in the room one corner at a time", "inn", nil, "eyes" }, { "takes the measure of the city", "city", nil, "eyes" },
+                    { "turns [his|her] head by a fraction and no more" }, { "keeps a patient watch" },
+                },
+                manners = {
+                    { "face unreadable", nil, nil, "face" }, { "eyes narrowed, faintly", nil, nil, "eyes" }, { "feet planted" }, { "lips moving as if counting" },
+                    { "shading [his|her] eyes with one hand", "day outdoors", nil, "hand eyes" }, { "listening, though nothing speaks" },
+                },
+                speech = {
+                    { "Let us see what shows itself." }, { "There is always a second thing to see." }, { "I am looking. Am I seen?" },
+                    { "Every place hides something." }, { "Hm. As I thought." }, { "The stars keep their own counsel.", "night outdoors", "rain snow" },
+                    { "Evening. The hour of half-seen things.", "evening" },
+                },
+            },
+            tend = {
+                acts = {
+                    { "checks each buckle as if it might be lying" }, { "counts [his|her] coins twice and gives a thin smile", nil, nil, "face" },
+                    { "runs a thumb along a seam in search of secrets" }, { "moves the knife in its sheath a finger's width and no more", "dagger", nil, "hand" },
+                    { "sets [his|her] shield where [he|she] can reach it", "shield", nil, "hand" }, { "turns [his|her] pack over and back again" },
+                    { "tucks something small deeper into [his|her] pocket" }, { "wraps [his|her] provisions again neatly and without hurry" },
+                    { "checks the cord on [his|her] bundle knot by knot" }, { "smooths the lining of [his|her] pocket" },
+                    { "looks over [his|her] gloves for a stain that is not there", "gloves", nil, "hand eyes" },
+                    { "sights along [his|her] staff in search of a crack", "staff", nil, "hand" },
+                    { "rubs a rag along the metal of [his|her] armor", "metal", nil, "hand" },
+                    { "arranges [his|her] cloak so that it hides [his|her] hands", "cloak", nil, "body" },
+                },
+                manners = {
+                    { "fingers moving lightly" }, { "by touch alone", nil, nil, "eyes" }, { "smiling privately", nil, nil, "face" }, { "very slowly" },
+                    { "as if it were a message" }, { "evidently satisfied" },
+                },
+                speech = {
+                    { "There. Everything is where it was." }, { "It will do. For now." }, { "Nothing has been taken. Not yet." },
+                    { "A loose thread, that is all. Probably." }, { "Good. Still holding." }, { "A careless knot tells tales." },
+                },
+            },
+            think = {
+                acts = {
+                    { "dismisses a thought with a tiny shake of the head" }, { "looks at a question from the far side" },
+                    { "turns a thought inside out to see what it hides" }, { "lets a half-remembered thing surface and does not speak it", nil, nil, "voice" },
+                    { "stares at a spot where there may be something" }, { "drifts off somewhere behind [his|her] eyes" },
+                    { "counts the steps of a journey already made" }, { "traces a line in the dust with a finger" },
+                    { "smiles at a thought that is nobody's business" }, { "fiddles with a coin over and over without looking at it" },
+                    { "closes [his|her] eyes and remembers more than was asked", nil, nil, "eyes" }, { "weighs a silence and finds it heavier than expected" },
+                    { "remembers something [he|she] was not meant to" },
+                },
+                manners = {
+                    { "from very far off" }, { "absently" }, { "eyes unfocused", nil, nil, "eyes" }, { "lips sealed", nil, nil, "voice" }, { "for rather too long" }, { "frowning slightly" },
+                },
+                speech = {
+                    { "Strange how things come back." }, { "Long ago, that." }, { "It was not as simple as I told myself." },
+                    { "Best not to dwell on it." }, { "Mm. No. That is enough." }, { "Some doors are better left closed." },
+                },
+            },
+        },
+        jovial = {
+            weather = {
+                acts = {
+                    { "lifts [his|her] face to the rain and calls it a free bath", "rain", nil, "face" },
+                    { "tries to catch a raindrop on [his|her] tongue", "rain", nil, "face" },
+                    { "wrings out a sleeve with the pride of a washerwoman", "rain", nil, "hand" },
+                    { "shakes [his|her] head like a dog fresh from the river", "rain", "selfundead", "head" },
+                    { "glares at the clouds as if they started it", "rain", nil, "eyes face" },
+                    { "tries to catch a snowflake on [his|her] tongue", "snow", nil, "face" },
+                    { "admires a snowflake on [his|her] sleeve until it gives up", "snow", nil, "hand" },
+                    { "stamps both feet in the snow with great enthusiasm", "snow", nil, "body" },
+                    { "dances on the spot to keep warm", "cold", "selfundead", "body" },
+                    { "hugs [himself|herself] and pretends it is someone else", "cold", nil, "hand" },
+                    { "blows on [his|her] fingers and pretends it is a spell", "cold", nil, "hand" },
+                    { "fans [himself|herself] with enormous drama", "hot", "selfundead", "hand" },
+                    { "tugs at [his|her] collar and pants like a hound", "hot", nil, "body" },
+                    { "droops like a week-old lettuce", "hot", "selfundead", "body" },
+                    { "covers [his|her] nose against the sand and winks at nothing", "sand", nil, "face" },
+                    { "sneezes grandly at the blowing sand", "sand", "selfundead", "face" },
+                },
+                manners = {
+                    { "grinning hugely", nil, nil, "face" }, { "quite undefeated" }, { "dignity abandoned" }, { "beaming" },
+                    { "eyes shut, delighted", "rain", nil, "eyes" }, { "gasping, and loving it", "hot", "selfundead", "face" },
+                    { "teeth chattering in a cheerful way", "cold", "selfundead", "face" },
+                },
+                speech = {
+                    { "Rain! Splendid, truly.", "rain" }, { "Who needs a washtub? I have the sky!", "rain" }, { "Snow! Somebody stop me from playing in it.", "snow" },
+                    { "Brrr! The cold is very pleased with itself.", "cold" }, { "You could fry an egg on my forehead!", "hot" },
+                    { "Sand in my ears. Delightful.", "sand" }, { "Weather! At least it gives a person something to say." },
+                    { "Lovely. Perfectly lovely. I am lying." }, { "The sky is showing off again." },
+                },
+            },
+            rest = {
+                acts = {
+                    { "lands on [his|her] pack like a sack of turnips" }, { "drops into a seat and sighs for the back row", nil, nil, "voice body" },
+                    { "settles down and declares the spot excellent" }, { "plops down and tips over backwards with both legs in the air", nil, "selftauren" },
+                    { "sprawls out to give [his|her] toes a good wiggle", nil, "selftauren selfundead", "body" },
+                    { "sits down to sniff one boot and instantly regrets it", "boots", "selftauren", "hand" },
+                    { "sits on the floorboards and holds court with [himself|herself] alone", "inn", nil, "body" },
+                    { "perches on the paving as if it were a velvet cushion", "city", nil, "body" },
+                    { "slides down into a happy heap", nil, nil, "body" },
+                    { "folds up on the ground and admires [his|her] own two feet", nil, nil, "body" },
+                    { "sits down to stretch and gets a crick for it", nil, nil, "body" }, { "takes a seat and hums a tune nobody asked for" },
+                    { "sinks down and grins at the ground for taking it", nil, nil, "face body" },
+                },
+                manners = {
+                    { "sighing grandly", nil, nil, "voice" }, { "beaming", nil, nil, "face" }, { "cheerfully" }, { "looking terribly accomplished" },
+                    { "stretching out to the maximum", nil, nil, "body" }, { "rubbing [his|her] hands together in anticipation", nil, nil, "hand" },
+                },
+                speech = {
+                    { "Ah! The ground and I are getting along splendidly." }, { "A little sit, and then back to heroics." },
+                    { "My legs voted to sit. It was unanimous." }, { "A throne! Low, lumpy, and all mine." },
+                    { "I could sit like this for ages, and I shall." }, { "Do not tell my feet I am sitting. They would be insulted." },
+                },
+            },
+            look = {
+                acts = {
+                    { "beams at everything in sight", nil, nil, "face" }, { "spins slowly on the spot to see it all" },
+                    { "turns this way and that with a cheerful squint", nil, nil, "eyes" }, { "hunts high and low for anything silly" },
+                    { "cranes [his|her] neck as high as it will go" }, { "looks back just to be sure" },
+                    { "looks out at the horizon and waves at it", "outdoors", nil, "hand eyes" },
+                    { "looks up at the sky and says hello to it", "outdoors", nil, "eyes head" },
+                    { "counts the stars and happily loses count", "night outdoors", "rain snow", "eyes" },
+                    { "inspects the room like a fussy innkeeper", "inn", nil, "eyes" }, { "looks the city over and nods approvingly", "city", nil, "eyes head" },
+                    { "turns in a circle and nearly falls over" }, { "peers about with enormous suspicion just for fun" },
+                },
+                manners = {
+                    { "grinning from ear to ear" }, { "beaming", nil, nil, "face" }, { "eyes bright", nil, nil, "eyes" }, { "quite shamelessly" },
+                    { "shading [his|her] eyes with a hand", "day outdoors", nil, "hand eyes" }, { "wobbling slightly" },
+                },
+                speech = {
+                    { "What have we here?" }, { "Come on, world, surprise me." }, { "Everything seems to be where someone left it." },
+                    { "Just looking. Nobody panic." }, { "Ooh. Or maybe not." }, { "I am an expert at looking. Watch me." },
+                    { "Evening! My favorite time for gawking.", "evening" },
+                },
+            },
+            tend = {
+                acts = {
+                    { "checks [his|her] pack straps and finds them proudly intact" }, { "re-ties a buckle with a flourish" },
+                    { "pats [his|her] pockets to be sure the coins still love [him|her]" },
+                    { "counts [his|her] coins and counts them again with pleasure" }, { "stuffs everything back into [his|her] pack with great purpose" },
+                    { "buffs [his|her] gear with a rag and admires the result" }, { "tightens the belt and then loosens it and tightens it again", "belt", nil, "body" },
+                    { "congratulates each pocket on holding its contents" },
+                    { "gives [his|her] axe a loving pat", "axe", nil, "hand" }, { "shakes the dust out of [his|her] cloak with great ceremony", "cloak", nil, "body" },
+                    { "re-laces [his|her] boots and tells them a joke", "boots", "selftauren", "hand" },
+                    { "pokes each finger of a glove in search of holes", "gloves", nil, "hand" }, { "polishes the shield and sees [his|her] face in it", "shield", nil, "hand" },
+                },
+                manners = {
+                    { "terribly seriously" }, { "puffed up with pride" }, { "tongue poking out" }, { "humming under [his|her] breath" },
+                    { "winking at nobody" }, { "as if it were the most important job in the world" },
+                },
+                speech = {
+                    { "Everything holds! I am a genius." }, { "Only one buckle left to fail. Brave little thing." }, { "Ha! Still in one piece!" },
+                    { "A fine pack for a fine owner." }, { "Behold! Order! Briefly." }, { "This strap was born to be useful. Good strap." },
+                },
+            },
+            think = {
+                acts = {
+                    { "wonders very seriously about supper" }, { "forgets what [he|she] was thinking and starts again" },
+                    { "hums a tune and loses the thread halfway" }, { "tries to remember a joke and gets the ending wrong" },
+                    { "imagines a crowd of admirers and waves at them" }, { "tries to count to a hundred and loses the way" },
+                    { "plans a feast that will never happen" }, { "daydreams of a fatter purse and shorter roads" },
+                    { "gives up on thinking seriously at once" }, { "ponders so deeply that [he|she] nearly dozes off" },
+                    { "remembers something funny and snorts", nil, nil, "voice" }, { "plots a grand scheme and forgets the first step" },
+                    { "frowns hard at a thought and the thought frowns back", nil, nil, "face" },
+                },
+                manners = {
+                    { "frowning enormously", nil, nil, "face" }, { "all dreamy" }, { "chuckling to [himself|herself]", nil, nil, "voice" }, { "eyes wide and empty" },
+                    { "heaving a comical sigh" }, { "one finger on [his|her] chin" },
+                },
+                speech = {
+                    { "Hm. Was I thinking? I am sure I was." }, { "My best ideas come when I do nothing whatsoever." },
+                    { "There. A brilliant thought. Gone again." }, { "Ha! Even my thoughts run off without me." },
+                    { "That would make a great story, if I could remember it." }, { "No more thinking. My head is full enough." },
+                },
+            },
+        },
+    },
+    scenes = {
+        halt = {
+            noble = {
+                { { "stops and sits down by the wayside.", nil, nil }, { "halts and finds a seat with a grateful sigh.", "outdoors", nil }, { "breaks the journey and settles on [his|her] pack.", nil, nil } },
+                { { "rests both hands on [his|her] knees and enjoys the pause.", nil, nil }, { "lets the stillness settle, and is glad of it.", nil, nil }, { 'says: "This pause was well earned."', nil, nil } },
+                { { "rises, brushes off the dust, and sets off again.", nil, nil }, { "gets up, takes the pack, and returns to the road.", nil, nil }, { 'says, rising: "Onward, then."', nil, nil } },
+            },
+            rough = {
+                { { "calls a halt and sits with a grunt.", nil, nil }, { "quits walking and drops onto [his|her] pack.", "outdoors", nil }, { "sits down hard and kneads [his|her] calves.", nil, nil } },
+                { { "leans back on both elbows and grins at the sky.", "outdoors", nil }, { "does nothing whatever, and does it well.", nil, nil }, { 'mutters: "Could get used to this."', nil, nil } },
+                { { "hauls [himself|herself] up, shoulders the pack, and trudges off.", nil, nil }, { "gets up with a groan and pushes on.", nil, nil }, { 'grumbles: "Road won\'t walk itself."', nil, nil } },
+            },
+            mysterious = {
+                { { "leaves off walking and sinks to the ground.", nil, nil }, { "halts without warning and takes a seat.", "outdoors", nil }, { "pauses, chooses a spot, and sits.", nil, nil } },
+                { { "lets the time pass without counting it.", nil, nil }, { "listens to whatever there is to hear.", nil, nil }, { 'murmurs: "The road can wait."', nil, nil } },
+                { { "gets up, unhurried, and goes on as if [he|she] had never stopped.", nil, nil }, { "rises, shoulders the pack, and slips away.", nil, nil }, { 'says under [his|her] breath: "Enough. Onward."', nil, nil } },
+            },
+            jovial = {
+                { { "stops and sits with a happy thump.", nil, nil }, { "sits on [his|her] pack and declares a holiday.", nil, nil }, { "takes a seat and shakes out [his|her] legs.", nil, nil } },
+                { { "leans back and admires [his|her] own two feet.", nil, nil }, { "twiddles [his|her] thumbs with tremendous skill.", nil, nil }, { 'chuckles: "I am a marvel of a traveler when sitting."', nil, nil } },
+                { { "jumps up far too quickly, wobbles, and sets off.", nil, nil }, { "gets up with a groan and a grin, and marches on.", nil, nil }, { 'laughs: "Legs, we\'re leaving!"', nil, nil } },
+            },
+        },
+        hearthside = {
+            noble = {
+                { { "takes a seat at a small table.", nil, nil }, { "sits down and asks for something to drink.", nil, nil }, { "settles in with a quiet sigh.", nil, nil } },
+                { { "rests [his|her] hands and lets the day settle.", nil, nil }, { "passes a while in quiet contentment.", nil, nil }, { 'murmurs: "It is good to be indoors."', nil, nil } },
+                { { "rises, leaves a coin, and retires.", nil, nil }, { "rises and wishes the house good night.", "night", nil }, { 'says: "I shall take my rest now."', nil, nil } },
+            },
+            rough = {
+                { { "drops into a seat in the corner.", nil, nil }, { "pulls up a chair and sighs heavily.", nil, nil }, { "sits down and calls for an ale.", nil, nil } },
+                { { "cracks [his|her] knuckles and says nothing.", nil, nil }, { "sits slumped and lets the day drain off.", nil, nil }, { 'mutters: "Beats sleeping in a ditch."', nil, nil } },
+                { { "slaps a coin on the table and calls it done.", nil, nil }, { "gets up and stretches until something cracks.", "night", nil }, { 'grunts: "That\'s me for bed."', nil, nil } },
+            },
+            mysterious = {
+                { { "takes a seat where the light is poor.", nil, nil }, { "sits down, half turned from the light.", nil, nil }, { "draws a chair into the shadows.", nil, nil } },
+                { { "says nothing and keeps [his|her] thoughts close.", nil, nil }, { "lets the hours go by without a word.", nil, nil }, { 'murmurs: "Walls hear more than people think."', nil, nil } },
+                { { "leaves a coin on the table and slips away.", nil, nil }, { "stands, and is gone before anyone can ask why.", nil, nil }, { 'says softly: "Until another evening."', nil, nil } },
+            },
+            jovial = {
+                { { "bounces into a seat, delighted.", nil, nil }, { "parks [himself|herself] in a corner with a happy wiggle.", nil, nil }, { "sits down and orders something with great confidence.", nil, nil } },
+                { { "toasts the evening with whatever is handy.", nil, nil }, { "kicks [his|her] heels and hums contentedly.", nil, nil }, { 'chirps: "Evenings! Best invention ever."', nil, nil } },
+                { { "leans back too far, nearly topples, and calls it a night.", nil, nil }, { "stretches, waves at nobody, and heads for bed.", nil, nil }, { 'laughs: "Bed, here I come! Try to hold still."', nil, nil } },
+            },
+        },
+        drink = {
+            noble = {
+                { { "invites {target} to share a drink.", nil, nil }, { "sets a full mug before {target} by way of invitation.", nil, nil }, { 'says: "Will you join me, {target}?"', nil, nil } },
+                { { "lifts [his|her] mug, and drinks.", nil, nil }, { "raises [his|her] mug to {target} before drinking.", nil, nil }, { 'says: "To your good health."', nil, nil } },
+                { { "sets the mug down and nods courteously to {target}.", nil, nil }, { "puts down the empty mug and lays a coin beside it.", nil, nil }, { 'sets down the mug: "I thank you for this moment."', nil, nil } },
+            },
+            rough = {
+                { { "waves {target} over and shoves a mug across.", nil, nil }, { "kicks out a chair and jerks [his|her] head at {target} to sit.", nil, nil }, { 'says: "Sit, {target}. Ale\'s on me."', nil, nil } },
+                { { "knocks [his|her] mug on the table and drinks.", nil, nil }, { "takes a long swallow and wipes [his|her] mouth.", nil, nil }, { 'says: "Now that\'s more like it."', nil, nil } },
+                { { "puts the mug down with a thump and gets up.", nil, nil }, { "drains the mug, bangs it down, and nods to {target}.", nil, nil }, { 'puts the mug down: "Right, that\'s me done."', nil, nil } },
+            },
+            mysterious = {
+                { { "tilts a jug toward {target} in silent invitation.", nil, nil }, { "slides a mug toward {target}, unhurried.", nil, nil }, { 'says: "Sit, {target}. Drink with me."', nil, nil } },
+                { { "lifts [his|her] mug and says nothing for a long moment.", nil, nil }, { "drinks, and lets the silence do the rest.", nil, nil }, { 'murmurs: "To things left unsaid."', nil, nil } },
+                { { "puts the mug down and nods, with no more than a glance.", nil, nil }, { "turns the empty mug upside down and rises.", nil, nil }, { 'sets down the mug: "We never had this drink."', nil, nil } },
+            },
+            jovial = {
+                { { "hails {target} with both arms and a brimming mug.", nil, nil }, { "presents {target} with a mug and a deep flourish.", nil, nil }, { 'says: "Sit down, {target}, I insist!"', nil, nil } },
+                { { "raises [his|her] mug so high that it nearly spills.", nil, nil }, { "drinks, and then tries to say something clever.", nil, nil }, { 'says: "Cheers! To whatever we\'re cheering!"', nil, nil } },
+                { { "sets the mug down with a big grin and gets up.", nil, nil }, { "thumps down the mug and bows grandly to {target}.", nil, nil }, { 'puts the mug down: "That was fun. Let\'s do it again!"', nil, nil } },
+            },
+        },
+        parting = {
+            noble = {
+                { { "bows [his|her] head and admits that it is time to part.", "companion", nil }, { 'says: "It is time we went our separate ways, {target}."', nil, nil }, { 'says: "Here I must take my leave."', nil, nil } },
+                { { "smiles at the memory of the road they shared.", "companion", nil }, { 'says: "May your road be kind, {target}."', nil, nil }, { "wishes {target} a safe journey with a steady look.", nil, nil } },
+                { { "lifts a hand in a last farewell.", nil, nil }, { "turns and walks away without looking back.", nil, nil }, { 'says: "Keep well, {target}."', nil, nil } },
+            },
+            rough = {
+                { { "jerks a thumb down the road to show it's time.", "companion", nil }, { 'says: "Right, {target}, I am off this way."', nil, nil }, { 'says: "This is where I shove off."', nil, nil } },
+                { { "claps {target} on the shoulder and grins.", "companion", "mounted outofreach" }, { 'says: "Don\'t get lost. I ain\'t coming to find you."', nil, nil }, { 'says: "Good luck out there, {target}."', nil, nil } },
+                { { "gives a last wave and walks off.", nil, nil }, { "walks off and raises a fist in farewell.", nil, nil }, { 'calls over one shoulder: "Mind yourself!"', nil, nil } },
+            },
+            mysterious = {
+                { { "observes that the road divides here.", "companion", nil }, { 'says: "Here our paths part, {target}. Quietly."', nil, nil }, { 'says: "This is where I vanish."', nil, nil } },
+                { { "recalls something from the road, and leaves it unsaid.", "companion", nil }, { 'murmurs: "Some roads cross twice."', nil, nil }, { "wishes {target} well with a nod that holds something back.", nil, nil } },
+                { { "walks away, and is soon hard to make out.", nil, nil }, { "lifts a hand without turning around.", nil, nil }, { 'says, barely aloud: "Watch your shadow, {target}."', nil, nil } },
+            },
+            jovial = {
+                { { "announces with enormous sorrow that it is time to part.", "companion", nil }, { 'says: "I must leave you, {target}! Be brave!"', nil, nil }, { 'says: "Off I must go. Do not weep too loudly."', nil, nil } },
+                { { "pretends to wipe a tear and fails to look sad.", "companion", nil }, { 'says: "Who will laugh at my jokes now?"', nil, nil }, { "wishes {target} dry boots and full pockets.", nil, nil } },
+                { { "waves a big cheerful wave and walks off.", nil, nil }, { "walks off backwards, waving with both hands.", nil, nil }, { 'shouts: "Farewell, {target}! Mind the mud!"', nil, nil } },
+            },
+        },
+    },
+})

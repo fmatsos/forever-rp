@@ -6,19 +6,24 @@ What changes for the player, version by version.
 
 ### New
 
-- **Moments alone** (texts to come): stand still for five seconds with nobody targeted, and the bar offers gestures for yourself. It goes away as
-  soon as you walk. Off in one click: *Gestures*.
-- **Small scenes** (texts to come): three steps, one click each, alone or with someone.
-- **People one goes back to** (texts to come): an innkeeper or a smith seen on three different days is greeted as someone one knows.
-- **Chapters** (texts to come): every ten levels, at the next rest, your character looks back on the pages written since.
-- **Wishes** (texts to come): a land to see, a craft to master. Keep the draft, and the day it comes true is told.
+- **Moments alone**: stand still for five seconds with nobody targeted, and the bar offers gestures for yourself: rest, look around, tend your
+  gear, bear the weather, get lost in thought. It goes away as soon as you walk. The wheel offers them at any time.
+- **Small scenes**: three steps, one click each. Alone, a halt on the road or an evening at the inn; with someone, a drink or a parting.
+- **People one goes back to**: an innkeeper or a smith seen on three different days is greeted as someone you know, and otherwise after a month away.
+- **Chapters** in the journal: every ten levels, at the next rest, your character looks back on the pages written since: lands, deeds, deaths,
+  people met. What you have discarded is left out.
+- **Wishes** in the journal: now and then, a land to see or a craft to master. Keep the draft and it becomes your character's wish: the day it
+  comes true is told.
 - **Contents and search in the journal**: the magnifying glass at the top of the book lists every page. Type a word to find it in the titles, the
   texts and the places, whatever its capitals and accents; a click opens the page.
+- The moments alone, the scenes, the chapters and the wishes can each be turned off in the options.
 
 ### Known limits
 
-- The journal now remembers what each page it keeps is about, and the character the people of the world they go back to: nothing shows yet, but what
-  comes next will only know what happened from this version on.
+- None of this has been tried in game yet.
+- Chapters, wishes and people one knows only count what happens from this version on.
+- No wish speaks of the lands added by Forever: their levels are not known yet.
+- The languages other than French have not been proofread by native speakers.
 
 ## 0.4.0 - 2026-12-24
 

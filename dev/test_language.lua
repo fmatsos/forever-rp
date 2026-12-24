@@ -7,6 +7,7 @@ local LANG = FRP.lang
 assert(FRP.PIECES[LANG] and FRP.VOICES[LANG] and FRP.ACCENTS[LANG] and FRP.GRAMMAR[LANG] and FRP.ROLES[LANG], "language not loaded: " .. LANG)
 -- Game terms never told by a character (rendering rule 1), lower case.
 local FORBIDDEN = FRP.GRAMMAR[LANG].forbidden
+local COMPLETE = { en = true, fr = true, de = true, es = true, pt = true, ru = true, ko = true, zh = true, tw = true } -- the languages that must have what one does alone, the scenes, the chapters and the wishes
 
 -- Legend, labels: all there, no markup left, both genders.
 local function check(texts, where)
@@ -57,7 +58,7 @@ local NEEDED = { travel = "place", capital = "place", home = "place", enemy = "p
     companion = "names", deed = "deed", opening = "me", done = "deeds" }
 local MARKS = { ".", "!", "?", "…", "。", "！", "？" }
 local function ends(text, marks) for _, mark in ipairs(marks) do if text:sub(-#mark) == mark then return true end end end
-local told, journalVars = {}, { place = "Tanaris", me = "Borin", names = "Aldric, Brenna", deed = "le croc", Deed = "Le croc", deeds = "le croc", killer = "Vagash", title = "Le dernier Gardien", item = "Sulfuras" }
+local told, journalVars = {}, { place = "Tanaris", me = "Borin", names = "Aldric, Brenna", deed = "le croc", Deed = "Le croc", deeds = "le croc", killer = "Vagash", title = "Le dernier Gardien", item = "Sulfuras", places = "Tanaris, Durotar", craft = "Forge" }
 local function checkDraft(source, where, key, free)
     where = where .. ": " .. source
     assert(not told[source], "twice, " .. where)
@@ -67,7 +68,7 @@ local function checkDraft(source, where, key, free)
         found, before, after = found:sub(2, -2), source:sub(1, before - 1):gsub("%s+$", ""), source:sub(after):gsub("^%s+", "")
         assert(found:lower() == key, "{" .. found .. "}, " .. where)
         keys = keys + 1
-        if not free and (key == "place" or key == "deed" or key == "killer" or key == "title" or key == "item") then
+        if not free and (key == "place" or key == "deed" or key == "killer" or key == "title" or key == "item" or key == "places" or key == "craft") then
             local colon = ends(before, { ":", "：" })
             assert(before == "" or colon or ends(before, MARKS), "before {" .. found .. "}, " .. where)
             local stop
@@ -129,6 +130,21 @@ do
     for part, least in pairs({ opening = 8, closing = 8, creature = 5, pack = 4, player = 4, fall = 4, drowning = 4, fire = 4, slime = 3, fatigue = 3, unknown = 4 }) do
         assert(#drafts.last[part] >= least, "last " .. part)
         for _, source in ipairs(drafts.last[part]) do checkDraft(source, "last " .. part, (part == "creature" or part == "pack") and "killer" or nil) end
+    end
+    -- Looking back, and ahead (Chapters.lua): a language has all of it or none.
+    if drafts.chapter or COMPLETE[LANG] then
+        for part, need in pairs({ opening = { 4 }, lands = { 4, "places" }, deeds = { 4, "deeds" }, death = { 3 }, deaths = { 3 }, people = { 4, "names" }, closing = { 4 } }) do
+            for _, tone in ipairs(FRP.TONES) do
+                assert(#drafts.chapter[part][tone] >= need[1], "chapter " .. part .. " " .. tone)
+                for _, source in ipairs(drafts.chapter[part][tone]) do checkDraft(source, "chapter " .. part .. " " .. tone, need[2]) end
+            end
+        end
+        for kind, need in pairs({ dream_see = { 6, "place" }, dream_learn = { 4, "craft" }, dream_land = { 6, "place" }, dream_craft = { 4, "craft" } }) do
+            for _, tone in ipairs(FRP.TONES) do
+                assert(#drafts[kind][tone] >= need[1], kind .. " " .. tone)
+                for _, source in ipairs(drafts[kind][tone]) do checkDraft(source, kind .. " " .. tone, need[2]) end
+            end
+        end
     end
     -- How one died, what one read, what is worn, and the frames around them.
     local function name(source, key, where) -- {key} at most, alone between two marks: any name, with or without an article
@@ -275,6 +291,9 @@ do
     for _, flag in ipairs({ "rain", "snow", "sand", "afterfight", "returned" }) do
         for _, tone in ipairs(FRP.TONES) do assert((count[tone .. flag] or 0) >= 4, tone .. " " .. flag .. ": " .. (count[tone .. flag] or 0)) end
     end
+    for flag, least in pairs({ regular = 6, longgone = 3 }) do -- the NPCs one goes back to
+        for _, tone in ipairs(FRP.TONES) do assert(not COMPLETE[LANG] or (count[tone .. flag] or 0) >= least, tone .. " " .. flag) end
+    end
     for _, flag in ipairs({ "cloak", "helmet", "sword", "axe", "mace", "dagger", "staff", "shield" }) do assert((count[flag] or 0) >= 2, flag .. ": " .. (count[flag] or 0)) end
 end
 local sources = {}
@@ -282,12 +301,13 @@ for tone, source in pairs(FRP.PIECES[LANG]) do
     sources[tone] = source
     for gesture, own in pairs(source.gestures) do sources[tone .. " " .. gesture] = own end
 end
+for tone, gestures in pairs(FRP.SOLO[LANG] or {}) do for gesture, own in pairs(gestures) do sources["alone " .. tone .. " " .. gesture] = own end end
 for race, voice in pairs(FRP.VOICES[LANG]) do -- the voices: same rules, no act
     for gesture, speech in pairs(voice.speech) do sources[race .. " " .. gesture] = { acts = {}, manners = {}, speech = speech } end
     sources[race] = { acts = {}, manners = voice.manners, speech = {} }
 end
 for cell, source in pairs(sources) do
-    local seen = {}
+    local seen, solo = {}, cell:find("^alone") ~= nil
     for _, kind in ipairs({ "acts", "manners", "speech" }) do
         for _, piece in ipairs(source[kind]) do
             local text, where = piece[1], cell .. " " .. kind .. ": " .. piece[1]
@@ -304,7 +324,7 @@ for cell, source in pairs(sources) do
             assert(not (has(piece.no, "short") and has(piece.no, "tall")) or has(piece.needs, "npc"), "never fits a player: " .. where)
             -- No comma in an act: "..., half serious" and "et lâche : ..." would read as one description.
             if kind == "acts" then
-                assert(not text:find(",") and (text:find("{target", 1, true) or LANG == "ru") and not text:find("^%u"), where)
+                assert(not text:find(",") and (solo or text:find("{target", 1, true) or LANG == "ru") and not text:find("^%u"), where)
                 for _, thing in ipairs(piece.uses) do assert(thing ~= "depart" or piece.mute, "speaks once gone: " .. where) end
             end
             if kind ~= "speech" and french then -- gear is only named when it is worn
@@ -327,6 +347,71 @@ for cell, source in pairs(sources) do
     end
 end
 playerSex = 2
+
+-- What one does alone: nobody in it, something for every weather, and for the barest moments. The scenes: three steps, whole lines.
+assert(not COMPLETE[LANG] or FRP.SOLO[LANG] and FRP.SCENES[LANG], "nothing to do alone")
+local function fitting(pieces, f)
+    local n = 0
+    for _, piece in ipairs(pieces) do
+        local ok = true
+        for _, flag in ipairs(piece.needs) do ok = ok and f[flag] end
+        for _, flag in ipairs(piece.no) do ok = ok and not f[flag] end
+        if ok then n = n + 1 end
+    end
+    return n
+end
+local ABOUT_ONE = {} -- the flags that tell of somebody else
+for flag in ([[npc stranger known companion guild younger seasoned liked man woman short tall samepeople dwarf gnome elf human orc troll tauren undead skyborne warrior
+    paladin hunter rogue priest shaman mage warlock druid healer armored counter outofreach regular longgone]]):gmatch("%a+") do ABOUT_ONE[flag] = true end
+if FRP.SOLO[LANG] then
+    for _, tone in ipairs(FRP.TONES) do
+        for _, gesture in ipairs(FRP.ALONE_ORDER) do
+            local source, where = FRP.SOLO[LANG][tone][gesture], "alone " .. tone .. " " .. gesture
+            assert(#source.acts >= (gesture == "weather" and 14 or 12) and #source.manners >= 5 and #source.speech >= 5, where)
+            for _, kind in ipairs({ "acts", "manners", "speech" }) do for _, piece in ipairs(source[kind]) do
+                assert(not piece[1]:find("{%a") and not piece.weak, "to nobody: " .. where .. ": " .. piece[1])
+                for _, flag in ipairs(piece.needs) do assert(not ABOUT_ONE[flag], flag .. ", " .. where) end
+            end end
+            local skies = gesture == "weather" and { rain = 3, snow = 3, cold = 3, hot = 3, sand = 2 } or { outdoors = 6 }
+            for sky, least in pairs(skies) do
+                for _, part in ipairs({ "morning", "day", "evening", "night" }) do
+                    if not (sky == "hot" and part == "night") then
+                        local f = { alone = true, outdoors = true, [sky] = true, [part] = true, [tone] = true }
+                        assert(fitting(source.acts, f) >= least and fitting(source.speech, f) >= (gesture == "weather" and 1 or 3), where .. " " .. sky .. " " .. part)
+                    end
+                end
+            end
+            if gesture ~= "weather" then for _, place in ipairs({ "inn", "city" }) do assert(fitting(source.acts, { alone = true, [place] = true, night = true }) >= 5, where .. " " .. place) end end
+        end
+    end
+    local linesOf = {}
+    for _, id in ipairs(FRP.SCENE_ORDER) do
+        for _, tone in ipairs(FRP.TONES) do
+            local steps = FRP.SCENES[LANG][id][tone]
+            assert(#steps == FRP.SCENE_STEPS, id .. " " .. tone)
+            for n, step in ipairs(steps) do
+                local free = 0
+                for _, piece in ipairs(step) do
+                    local text, where = piece[1], ("%s %s %d: %s"):format(id, tone, n, piece[1])
+                    assert(not linesOf[text], "twice: " .. where)
+                    linesOf[text] = true
+                    if #piece.needs + #piece.no == 0 then free = free + 1 end
+                    for _, list in ipairs({ piece.needs, piece.no }) do for _, flag in ipairs(list) do assert(flags[flag] and not (FRP.GESTURES[id].scene.alone and ABOUT_ONE[flag]), flag .. ", " .. where) end end
+                    assert(not text:gsub("{target:?%d?}", ""):find("{%a+}") and not (FRP.GESTURES[id].scene.alone and text:find("{target", 1, true)), where)
+                    for sex = 2, 3 do
+                        playerSex = sex
+                        local out = FRP.renderGesture(text, 5 - sex, vars)
+                        assert(not out:find("[{}%[%]|]") and #out <= 220 and not out:find("^%u"), where)
+                        assert(ends(out, MARKS) or ends(out, { FRP.GRAMMAR[LANG].close:gsub("^%s+", "") .. "" }), "end, " .. where)
+                        for _, word in ipairs(FORBIDDEN) do assert(not FRP.lower(out):find(word, 1, true), word .. ", " .. where) end
+                    end
+                    playerSex = 2
+                end
+                assert(#step >= 3 and free >= 2, ("%s %s %d: %d lines, %d for any moment"):format(id, tone, n, #step, free))
+            end
+        end
+    end
+end
 
 -- Every speech in every accent: none is broken by a rule, and a people that speaks in full never drops a "ne".
 for race, voice in pairs(FRP.VOICES[LANG]) do
@@ -354,16 +439,6 @@ for race, voice in pairs(FRP.VOICES[LANG]) do
 end
 -- The barest situations (nothing known of the target, on horseback or not, at the inn or not) leave a choice of acts,
 -- and a speech for each of them.
-local function fitting(pieces, f)
-    local n = 0
-    for _, piece in ipairs(pieces) do
-        local ok = true
-        for _, flag in ipairs(piece.needs) do ok = ok and f[flag] end
-        for _, flag in ipairs(piece.no) do ok = ok and not f[flag] end
-        if ok then n = n + 1 end
-    end
-    return n
-end
 for _, tone in ipairs(FRP.TONES) do
     FRP.identity().tone = tone
     for gesture in ("friend toast battle victory thanks farewell"):gmatch("%a+") do
@@ -406,7 +481,10 @@ for _ = 1, 4000 do
     else
         target.race, target.class, target.level = any({ "Dwarf", "Gnome", "Human", "NightElf", "Orc", "Troll", "Tauren", "Scourge", "Skyborne" }), any({ "ROGUE", "MAGE", "PALADIN", "DRUID" }), math.random(1, 60)
     end
-    local gesture = npc and any({ "npc", "thanks", "farewell" }) or any({ "greet", "present", "friend", "toast", "battle", "victory", "thanks", "farewell" })
+    if FRP.SOLO[LANG] and math.random() < 0.25 then
+        target, npc = FRP.NOBODY, false
+    end
+    local gesture = target.alone and any({ "rest", "look", "tend", "think" }) or npc and any({ "npc", "thanks", "farewell" }) or any({ "greet", "present", "friend", "toast", "battle", "victory", "thanks", "farewell" })
     local line, pieces = FRP.chooseLine(gesture, target)
     FRP.markPieces(pieces)
     count = count + 1

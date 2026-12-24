@@ -5,7 +5,7 @@ What comes next, and what is kept for later. Why the addon is made as it is: [de
 
 ## 0.5.0: playing alone
 
-Written on 2026-12-24. Most players are alone in having the addon, and much of their time is spent with nobody in
+Written on 2026-12-24; coded and written in the nine languages the same day, nothing tried in the game yet. Most players are alone in having the addon, and much of their time is spent with nobody in
 front of them: this version is for them. It starts once 0.4.0 has been tried in the game and released.
 
 ### 1. Gestures without a target
@@ -97,10 +97,10 @@ Third use of the gestures ([design.md, 3.4](design.md)), never made. A sequence 
 1. **What must start counting early, and the probe** (done, to be tried in the game): `entry.about`, `regulars`; records in `Probe.lua` for standing still, the levels of the
    regions, and the identity of merchants.
 2. **Contents and search** (done, to be tried in the game): no text to wait for.
-3. **Gestures without a target**, then **scenes**, which rest on them (done but for the texts, to be tried in the game).
-4. **NPCs one knows**, **chapters**, **aspirations** (done but for the texts, to be tried in the game).
-5. The French texts, proofread, then tried in the game.
-6. The eight other languages, reviews, changelog, release.
+3. **Gestures without a target**, then **scenes**, which rest on them (done, to be tried in the game).
+4. **NPCs one knows**, **chapters**, **aspirations** (done, to be tried in the game).
+5. The texts, in the nine languages at once: written, proofread by someone else, then read again as assembled lines (done).
+6. The trial in the game, corrections, release.
 
 Each step has its tests outside the game: `test_gestures.lua`, `test_drafts.lua`, `test_journal.lua`, `test_saved.lua`, and the counts of
 `test_language.lua`.

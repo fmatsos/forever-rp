@@ -27,6 +27,9 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `Spots.lua` | `spots`: drafts for the places that have a name, by area id; `name` (and `region`) as the client shows them. `esMX/SpotNames.lua` gives the names that differ from `esES` |
 | `EmoteTexts.lua` | the client's own emote texts, written by `gen_emote_texts.py`; never by hand |
 
+`enUS/Interface.lua`, `Legend.lua` and `EmoteTexts.lua` are read in every language; each other file of `enUS` begins with
+`if FRP.lang ~= "en" then return end`.
+
 The files that add to `Pieces.lua` use `local add = FRP.addPieces("de")`, then `add(tone, "greet friend", "acts", { ... })`.
 
 Each file ends with `FRP.addLanguage("de", { ... })` and what it gives; add the files to `ForeverRP.toc`, with
