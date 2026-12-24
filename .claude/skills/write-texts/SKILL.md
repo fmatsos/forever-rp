@@ -1,0 +1,23 @@
+---
+name: write-texts
+description: Write or enrich the texts of the addon in the nine languages with writers and proofreaders. Use when a feature needs new texts, when the user wants more variety, or to add a language.
+---
+
+# Writing texts in nine languages
+
+Texts are written by one agent per language and proofread by another, who corrects. Proofreading has always found something: 20 to 65 corrections
+for 160 texts.
+
+1. **Settle the mechanism first**, in the code and its test, with invented texts. Decide how the texts combine: parts drawn apart and set side
+   by side give more variety for fewer texts than whole ones.
+2. **Extend `dev/test_language.lua`**: counts per kind and tone, marks allowed. Done when it fails for want of the texts.
+3. **Collect the facts** if the texts speak of the game: who, where, what, from the client's data (`dev/UPDATING.md`), never from memory. Names in
+   the nine languages come with the brief.
+4. **Write one brief** in the scratchpad, for all: file to create, kinds with what is *known* and what is *not known* at that moment, marks,
+   counts, one check command. Point to `dev/LANGUAGES.md` and [PITFALLS.md](PITFALLS.md) instead of repeating them. Every agent may only touch the
+   files of its language and runs no git command.
+5. **Tell the user the number of agents, of texts, and an estimate of the cost** before launching.
+6. **Launch the nine writers** (Sonnet), then, as each ends, its **proofreader**: another agent, a fresh one, with a short brief: read BRIEF and
+   PITFALLS, correct in the file, give the number of texts changed and the three worst problems.
+7. **Read the French or the English yourself**, whole, and draw some assembled texts in the others.
+8. Done when `dev/fast.py` is green, each language has been proofread by someone else, and the CHANGELOG tells it.

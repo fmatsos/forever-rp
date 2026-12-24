@@ -272,6 +272,7 @@ No native speaker has proofread the other languages yet. Corrections are welcome
 cd dev && npm install
 npm test                                # every language
 node run.mjs frFR                       # one language
+python3 fast.py                         # the same on Lua 5.1, much faster; its header says how to install it
 node run.mjs frFR test_gestures.lua     # one test
 ```
 

@@ -2,3 +2,8 @@ node_modules/
 __pycache__/
 *.zip
 dev/update/cache/
+dev/.venv/
+CLAUDE.local.md
+.claude/settings.local.json
+.claude/private-words.txt
+.claude/skills/local-*/
