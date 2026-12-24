@@ -252,12 +252,14 @@ end
 for _, scenes in pairs(FRP.SCENES) do
     for _, tones in pairs(scenes) do for _, steps in pairs(tones) do split(unpack(steps)) end end
 end
-local WAY_WEIGHT = 2 -- what one's way makes one do alone (Ways.lua), against the acts of everyone
-for _, texts in pairs(FRP.WAY_TEXTS) do
-    for _, way in pairs(texts) do
-        for _, acts in pairs(way.alone or {}) do
-            split(acts)
-            for _, act in ipairs(acts) do act.w = WAY_WEIGHT end
+local OWN_WEIGHT = 2 -- what one's way or a trait makes one do alone (Ways.lua, Traits.lua), against the acts of everyone
+for _, packs in ipairs({ FRP.WAY_TEXTS, FRP.TRAIT_TEXTS }) do
+    for _, texts in pairs(packs) do
+        for _, own in pairs(texts) do
+            for _, acts in pairs(own.alone or {}) do
+                split(acts)
+                for _, act in ipairs(acts) do act.w = OWN_WEIGHT end
+            end
         end
     end
 end
@@ -275,7 +277,7 @@ local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 local ALLUSION_SHARE = { none = 0, few = 0.1, many = 0.3 } -- setting "allusions"
 local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toast" } -- gesture -> list of FRP.ALLUSIONS
 local PERSONAL_SHARE = 0.6 -- of the speeches to someone everyone knows are for them alone
-local WAY_SHARE = 0.12 -- of those said in greeting speak of the way one follows (Ways.lua)
+local OWN_SHARE, OWN_LEAST = 0.08, 0.04 -- of those said in greeting speak of one's way or of a trait (Traits.lua): so much for each
 local NOTICED_SHARE = 0.35 -- of those to someone who wears a famous or an epic piece speak of it
 local allusions = {} -- text -> piece: the same table each time, so that draw() leaves out those already said
 local function recall(gesture, tone) -- the turns of phrase for one deed
@@ -368,6 +370,12 @@ function FRP.markPieces(pieces)
     for _, piece in ipairs(pieces) do said[piece] = clock end
 end
 
+-- A piece that a trait likes comes twice as often.
+local function weight(piece)
+    for _, flag in ipairs(piece.needs) do if FRP.favours(flag) then return (piece.w or 1) * 2 end end
+    return piece.w or 1
+end
+
 local function draw(pieces, flags, used, accept, more)
     local fitting = {}
     for _, list in ipairs({ pieces, more }) do
@@ -378,7 +386,7 @@ local function draw(pieces, flags, used, accept, more)
     table.sort(fitting, function(a, b) return (said[a] or 0) < (said[b] or 0) end)
     local pool, keep = {}, math.ceil(#fitting / 2)
     for i, piece in ipairs(fitting) do
-        if i <= keep or not said[piece] then for _ = 1, piece.w or 1 do pool[#pool + 1] = piece end end
+        if i <= keep or not said[piece] then for _ = 1, weight(piece) do pool[#pool + 1] = piece end end
     end
     if #pool == 0 then return nil end
     local piece = pool[math.random(#pool)]
@@ -428,9 +436,19 @@ local function assemble(act, manner, speech)
     return speech and line .. grammar.open .. speech .. grammar.close or line .. grammar.stop
 end
 
-local function waySpeech(pairs_)
+-- What one's way and one's traits make one say, or do alone.
+local function ownSpeech(own)
     local list = {}
-    for i, texts in ipairs(pairs_) do list[i] = FRP.spokenPiece(FRP.byTone(texts, FRP.tone())) end
+    for _, source in ipairs(own) do
+        for _, texts in ipairs(source[2]) do list[#list + 1] = FRP.spokenPiece(FRP.byTone(texts, FRP.tone())) end
+    end
+    return list
+end
+local function ownActs(gesture)
+    local list = {}
+    for _, source in ipairs(FRP.ownTexts("alone")) do
+        for _, act in ipairs(source[2][gesture] or {}) do list[#list + 1] = act end
+    end
     return list
 end
 
@@ -459,7 +477,7 @@ function FRP.generate(gesture, flags, aloud)
     local function opens(piece) return not ((introducing or aloud) and piece.mute) end
     -- Without words, an act that is no greeting by itself will not do, unless there is no other.
     local act = talk == "none" and not introducing and draw(source.acts, flags, used, function(piece) return not piece.weak end)
-        or draw(source.acts, flags, used, opens, flags.alone and (FRP.wayTexts("alone") or {})[gesture] or nil)
+        or draw(source.acts, flags, used, opens, flags.alone and ownActs(gesture) or nil)
     if not act then return nil end -- a pack that has none for this moment
     if act.weak then wantsSpeech = true end
     if act.mute then wantsSpeech = false end
@@ -472,8 +490,8 @@ function FRP.generate(gesture, flags, aloud)
     local recalled = wantsSpeech and not introducing and math.random() < ALLUSION_SHARE[FRP.setting("allusions")] and draw(recall(gesture, FRP.tone()), flags, used, answers)
     local named = wantsSpeech and personal and math.random() < PERSONAL_SHARE and draw(personal, flags, used, answers)
     local remark = wantsSpeech and not introducing and noticed and math.random() < NOTICED_SHARE and draw(noticed, flags, used, answers)
-    local calling = wantsSpeech and not introducing and (gesture == "greet" or gesture == "npc" or gesture == "friend") and math.random() < WAY_SHARE and FRP.wayTexts("say")
-    calling = calling and draw(waySpeech(calling), flags, used, answers)
+    local mine = wantsSpeech and not introducing and (gesture == "greet" or gesture == "npc" or gesture == "friend") and FRP.ownTexts("say") or {}
+    local calling = #mine > 0 and math.random() < OWN_LEAST + OWN_SHARE * #mine and draw(ownSpeech(mine), flags, used, answers)
     local speech = wantsSpeech and (named or remark or recalled or calling or own and math.random() < VOICE_SHARE and draw(own, flags, used, answers)
         or draw(source.speech, flags, used, answers)) or nil
     local spoken = speech and FRP.accent(race, FRP.tone(), speech == remark and FRP.framed("say", speech[1]) or speech[1])

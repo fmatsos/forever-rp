@@ -225,7 +225,7 @@ Those who have travelled with him call him reliable and taciturn.
 | Reputations: standing, `atWarWith` | `C_Reputation.GetFactionDataByIndex` / `GetFactionDataByID` | Snapshot at each login |
 | Reputation lost and gained | `FACTION_STANDING_CHANGED`, `CHAT_MSG_COMBAT_FACTION_CHANGE` (not secret) | Live |
 | Quests handed in | `C_QuestLog.GetAllCompletedQuestIDs` (whole history, without dates), `QUEST_TURNED_IN` | Snapshot and live |
-| PvP | `GetPVPLifetimeStats` (honorable kills, rank), `GetPVPSessionStats` (with `dishonorableKills`) | Difference over the session at each logout |
+| PvP | `GetPVPLifetimeStats` (honorable kills, highest rank ever held, counted from `Enum.PvPRanks.Rank_1`; read in the source, not yet seen in play), `GetPVPSessionStats` (with `dishonorableKills`) | Difference over the session at each logout |
 | Boss encounters | `ENCOUNTER_END` | Live |
 | Crafts | `C_SkillInfo` | Snapshot |
 

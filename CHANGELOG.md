@@ -9,10 +9,13 @@ What changes for the player, version by version.
 - **Long stories in the journal**: some 350 of the game's stories, in several steps, now have a thread. A page says to whom and where one began;
   the page of its end recalls it; a chapter may name one left unfinished. Written by tone, by class and by the moment, in the nine languages.- **The way you follow in your class**: a holy paladin and an avenging one no longer speak alike. Your talents tint what you say, what you do
   alone, your journal and your legend. In the options, choose another way, or say nothing of it.
+- **Traits of character**: up to two among ten (love of food, prudence, melancholy...), in the options. Each has its own words and gestures, and
+  tints the journal. What you have bought in the legacy trees suggests some.
+- **Nineteen new facts in the legend**: the summit of each craft, the heroes of the Darkspear Islands, the high ranks of war.
 
 ### Known limits
 
-- Nothing of this has been seen in game yet: neither the long stories, nor the way read from the talents.
+- Nothing of this has been seen in game yet: neither the long stories, nor the way read from the talents, nor what the legacy suggests, nor the ranks of war.
 - Written by AI agents and read again by others; no native speaker has read the texts of the nine languages.
 
 ## 0.5.2 - 2026-12-24

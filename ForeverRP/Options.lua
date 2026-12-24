@@ -115,6 +115,20 @@ local function general()
                 FRP.scheduleRefresh()
             end))
     end
+    if FRP.TRAIT_TEXTS[FRP.lang] then
+        for i, name in ipairs({ L.OPT_TRAIT, L.OPT_TRAIT_2 }) do
+            local function traits()
+                local choices, suggested = { { "none", L.TRAIT_NONE } }, FRP.suggestedTraits()
+                for _, trait in ipairs(FRP.TRAITS) do
+                    local label = FRP.TRAIT_TEXTS[FRP.lang][trait].label
+                    choices[#choices + 1] = { trait, suggested[trait] and L.TRAIT_SUGGESTED:format(label) or label }
+                end
+                return choices
+            end
+            dropdown("trait" .. i, name, L.OPT_TRAIT_TIP, traits, "none", function() return FRP.charTable("traits")[i] or "none" end,
+                function(value) FRP.chooseTrait(i, value ~= "none" and value or nil) end)
+        end
+    end
     header(L.OPT_WINDOWS)
     opens(L.OPT_SHEET, "ForeverRPSheet", FRP.toggleSheet)
     opens(L.JOURNAL, "ForeverRPJournal", FRP.toggleJournal)

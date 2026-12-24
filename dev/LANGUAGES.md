@@ -8,7 +8,7 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 |---|---|
 | `Interface.lua` | `ui`, `tones`, `gestures`, `emotes`, `kinds`, `salutations`, `grammar`, `roles`, `moves`, `readMoves` |
 | `Legend.lua` | `catalog` (first edition), `character`, `characterFrame`, `enemy`, `unknownFace` |
-| `Deeds.lua` | `catalog`: the deeds of the second, third and fourth editions, each with its `matter`, the name the character gives it |
+| `Deeds.lua` | `catalog`: the deeds of the later editions, each with its `matter`, the name the character gives it |
 | `Pieces.lua` | `pieces`, `voices`, `accents` (French has its gestures and its voices in files apart) |
 | `PiecesSituation.lua` | pieces added to these for the weather, the gear worn, a fight just over, a return from the dead |
 | `Journal.lua` | `drafts`, by event and tone, and `allusions` |
@@ -21,6 +21,7 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `Chapters.lua` | `turns`: `chapter`, a look back in parts drawn apart (`opening lands deeds death deaths people closing`), and the wishes, `dream_see dream_learn` then `dream_land dream_craft` the day they come true |
 | `Threads.lua` | `turns`: `thread`, the long stories, by tone: `start` when one begins, `recall` on the page of its end (`today days long`: how long ago it began), `open` in a chapter for one left unfinished; `{start}` is "who, where", alone between two marks. `class`, by class and for every tone: a sentence that may follow `start`, without a mark |
 | `Ways.lua` | `ways`: the way one follows within one's class, by way (keys in `FRP.WAYS`, `Ways.lua`): `legend` (a witness), `note` (one's journal, any tone), `say` (`{ rough, polite }`, or the four tones), `alone` (acts, `think` and `tend`); and by tone `taken` and `changed`, the page of the day one takes a way or another |
+| `Traits.lua` | `traits`: the traits of character, by trait (`FRP.TRAITS`, `Traits.lua`): `label` for the options, `note`, `say` and `alone` (`think tend rest look`) as in `Ways.lua` |
 | `Books.lua` | `books`: a thought after reading, by object id: `name` as the client shows it, then `{ rough, noble, mysterious, jovial }` or `{ rough, polite }`; `{title}` |
 | `GearTexts.lua` | `gear` by item id and `fine` by type: `note` for the journal, `say` to who wears it; and the witness's sentence of each famous piece; `{item}` |
 | `Solo.lua` | `solo`: what one does with nobody there, by tone and gesture (`weather rest look tend think`): acts, manners and speech as in `Pieces.lua`, never `{target}`. `scenes`: small scenes (`halt hearthside drink parting`), by tone: three steps, each a list of whole lines `{ text, needs, no }`, quotation marks included. A language without them offers neither |

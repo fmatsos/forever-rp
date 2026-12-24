@@ -1,0 +1,248 @@
+local _, FRP = ...
+
+-- French: the traits of character (Traits.lua). Each trait has its label in the options, six notes for the journal, five things said
+-- aloud (rough, polite), and what one does alone. Written in French, not translated; the images of one trait are not those of another.
+-- Agreement with oneself is written with brackets: [m|f] is the character's, read as a woman as much as a man.
+
+FRP.addLanguage("fr", { traits = {
+    gourmand = {
+        label = "Goût de la table",
+        note = {
+            "Un bon pain et un fromage bien fait, et je ne demande rien d'autre.",
+            "C'est à table qu'un pays se livre. J'écoute ce que disent ses plats.",
+            "Les recettes qu'on m'a confiées, je les garde aussi précieusement que des lettres.",
+            "Certaines saveurs me rendent des visages que je croyais avoir perdus.",
+            "Quand rien ne va, je voudrais au moins quelque chose de chaud, et quelqu'un en face.",
+            "Partager son repas, c'est déjà veiller sur quelqu'un.",
+        },
+        say = {
+            { "Je goûte d'abord, je cause après.", "Permettez que je goûte avant de me prononcer." },
+            { "Un bon ragoût, et me voilà d'aplomb pour la semaine.", "Peu de choses me réconfortent autant qu'un plat longuement mijoté." },
+            { "Si ça manque de sel, je le dis. J'y peux rien.", "Je ne sais pas taire qu'un plat manque de sel. Pardonnez-le-moi." },
+            { "La bonne cuisine, je la flaire de loin. Jamais raté mon coup.", "J'ai le nez fin pour les bonnes marmites, et j'en suis assez [fier|fière]." },
+            { "Dis-moi ce qu'on mange chez toi, et je t'écoute jusqu'au soir.", "Parlez-moi des plats de votre pays, et vous aurez toute mon attention." },
+        },
+        alone = {
+            think = { { "se remémore en fermant à demi les yeux le goût d'un ragoût", nil, nil, "eyes" }, { "cherche l'épice qui manquait à une sauce d'autrefois", nil, nil, "head" } },
+            tend = { { "frotte sa cuiller sur sa manche jusqu'à la faire reluire", nil, nil, "hand" } },
+            rest = { { "se renverse un peu en arrière comme à la fin d'un festin", nil, "mounted", "body" } },
+            look = { { "hume l'air dans l'espoir d'un fumet de cuisine", nil, nil, "face" } },
+        },
+    },
+    diplomat = {
+        label = "Diplomatie",
+        note = {
+            "Un mot choisi à temps désarme mieux que la force.",
+            "Il faut laisser à chacun le moyen de reculer sans rougir.",
+            "Avoir raison m'importe moins que de pouvoir encore se parler demain.",
+            "La plupart des querelles naissent d'une phrase mal tournée.",
+            "J'écoute jusqu'au bout. Le vrai grief vient souvent en dernier.",
+            "Une humiliation publique ne s'oublie guère. Les reproches, je les fais à part.",
+        },
+        say = {
+            { "Avant que ça cogne, on peut toujours causer, non ?", "Avant d'en venir aux mains, il reste toujours à s'entendre." },
+            { "Avec moi, personne repart la queue entre les jambes.", "Je veille à ce que chacun reparte la tête haute." },
+            { "Les gens qui se crient dessus, ça me file mal au crâne.", "Les éclats de voix me sont pénibles, je l'avoue." },
+            { "Chacun lâche un bout, et tout le monde rentre chez soi.", "Un arrangement boiteux me plaît mieux qu'une belle rancune." },
+            { "Moi, je donne tort à personne avant d'avoir entendu les deux.", "Je ne tranche jamais avant d'avoir entendu chaque partie." },
+        },
+        alone = {
+            think = { { "tourne et retourne une phrase dans sa tête avant de la confier à quiconque", nil, nil, "head" }, { "rejoue à mi-voix une dispute en lui cherchant une meilleure fin", nil, nil, "voice head" } },
+            tend = { { "lisse son col et se compose un air affable", nil, nil, "hand face" } },
+            rest = { { "s'assoit les mains ouvertes sur les genoux et laisse retomber la tension", nil, "mounted", "hand body" } },
+            look = { { "guette alentour le moindre signe de brouille", nil, nil, "eyes" } },
+        },
+    },
+    traveller = {
+        label = "Goût des routes",
+        note = {
+            "Où que je dorme, je me demande ce qu'il y a une étape plus loin.",
+            "Une vieille carte pleine d'erreurs raconte encore le voyage de qui l'a tracée.",
+            "Rien ne me pèse comme de voir le même horizon trop longtemps.",
+            "Aucune route ne m'a tout donné à l'aller. Je la refais volontiers à l'envers.",
+            "Mon paquetage reste à moitié fait. On ne sait jamais quand l'envie viendra.",
+            "Il y a des lieux dont le nom seul suffit à me mettre en marche.",
+        },
+        say = {
+            { "Trois jours au même endroit, et j'ai des fourmis dans les jambes.", "Je ne sais guère tenir en place plus de quelques jours." },
+            { "Chez moi, c'est là où je pose mon sac.", "Je me sens chez moi partout où je pose mon bagage." },
+            { "Si tu connais un chemin que personne prend, je suis [preneur|preneuse].", "Si vous connaissez un sentier oublié, je serais ravi[|e] de l'apprendre." },
+            { "Un bout de carte, et je suis content[|e] pour la soirée.", "Une carte me tient compagnie mieux que bien des livres." },
+            { "Le retour ? J'y penserai quand j'aurai vu le bout.", "Je songe rarement au retour avant d'avoir vu le bout du chemin." },
+        },
+        alone = {
+            think = { { "compte sur ses doigts les contrées qu'[il|elle] aimerait revoir", nil, nil, "hand head" }, { "murmure des noms de lieux comme on égrène un refrain", nil, nil, "voice" } },
+            tend = { { "resangle son bagage comme pour partir sur l'heure", nil, nil, "hand" } },
+            rest = { { "allonge les jambes et masse ses mollets fatigués", nil, "mounted", "body hand" } },
+            look = { { "scrute le lointain la main en visière", "outdoors", nil, "eyes hand" } },
+        },
+    },
+    studious = {
+        label = "Goût de l'étude",
+        note = {
+            "Déchiffrer un mot après l'autre m'a appris la patience.",
+            "Je ne tiens pour sûr que ce que j'ai vérifié.",
+            "Une question sans réponse me suit partout, jusque dans mon sommeil.",
+            "Il faut noter les choses tant qu'elles sont fraîches. La mémoire arrange tout.",
+            "Plus j'apprends, plus le champ de ce que j'ignore s'étend. Tant mieux.",
+            "D'autres ont écrit pour des inconnus qu'ils ne verraient jamais. Je leur dois beaucoup.",
+        },
+        say = {
+            { "Moi, je veux piger comment ça marche avant d'y toucher.", "J'aime comprendre une chose avant d'y porter la main." },
+            { "Je retiens des tas de trucs qui servent à rien, et j'aime ça.", "Ma tête est pleine de savoirs inutiles, et je les chéris tous." },
+            { "Un mot que je connais pas, ça me gratte jusqu'au soir.", "Un mot inconnu me tourmente tant que je n'en sais pas le sens." },
+            { "Ce que t'as dans le crâne, aucun voleur te le fauchera.", "Nul voleur ne peut emporter ce que l'on a appris." },
+            { "Je me suis planté[|e] souvent. Chaque fois, j'ai appris un truc.", "Mes erreurs m'ont instruit[|e] bien davantage que mes succès." },
+        },
+        alone = {
+            think = { { "reprend mot à mot une phrase entendue pour en saisir le sens", nil, nil, "head" }, { "fronce les sourcils sur une énigme qui lui résiste", nil, nil, "face head" } },
+            tend = { { "trace du doigt un mot pour en retenir l'orthographe", nil, nil, "hand" } },
+            rest = { { "s'installe jambes croisées pour ruminer ce qu'[il|elle] vient de comprendre", nil, "mounted", "body head" } },
+            look = { { "observe les environs avec l'application d'un savant", nil, nil, "eyes" } },
+        },
+    },
+    cautious = {
+        label = "Prudence",
+        note = {
+            "Je vérifie tout deux fois avant de partir, et je ne m'en excuse pas.",
+            "Arriver tard vaut mieux que ne pas arriver.",
+            "Les chemins que je connais sont ceux où je risque d'oublier de regarder.",
+            "La hâte fait oublier l'essentiel, et on s'en aperçoit trop loin pour revenir.",
+            "Avant d'entrer quelque part, je sais déjà par où ressortir.",
+            "Qu'on me trouve [craintif|craintive] ne me dérange pas. La peur bien écoutée conseille juste.",
+        },
+        say = {
+            { "Moi, je regarde où ça mène avant d'y mettre un pied.", "J'aime mieux observer un instant avant de m'engager." },
+            { "Une corde de rab, ça pèse moins qu'un regret.", "J'emporte toujours un peu plus que le nécessaire." },
+            { "Je prévois le pire. Comme ça, je suis jamais déçu[|e].", "J'envisage toujours le pire, ce qui me réserve d'heureuses surprises." },
+            { "Quand c'est trop beau, je cherche le piège.", "Une offre trop belle éveille aussitôt ma méfiance." },
+            { "Courir sans savoir où, très peu pour moi.", "Je ne me presse jamais vers ce que je ne connais pas." },
+        },
+        alone = {
+            think = { { "prépare en pensée une retraite au cas où les choses tourneraient mal", nil, nil, "head" }, { "se demande à mi-voix ce qu'[il|elle] a bien pu oublier", nil, nil, "voice" } },
+            tend = { { "vérifie le moindre nœud puis le vérifie encore", nil, nil, "hand" } },
+            rest = { { "s'assoit de façon à voir venir et ne se repose que d'un œil", nil, "mounted", "body eyes" } },
+            look = { { "jette un regard par-dessus une épaule puis par-dessus l'autre", nil, nil, "head eyes" } },
+        },
+    },
+    hardworking = {
+        label = "Ardeur au travail",
+        note = {
+            "Tant qu'il reste à faire, je ne sais pas m'asseoir.",
+            "Un ouvrage bien fait me contente plus que bien des louanges.",
+            "Quand le cœur est lourd, je m'occupe les mains.",
+            "La fatigue passe. Le travail bâclé, lui, reste.",
+            "Chaque journée laisse quelque chose derrière elle, pourvu qu'on s'y mette.",
+            "Ce que j'ai commencé, je le finis, même quand plus personne ne l'attend.",
+        },
+        say = {
+            { "Les bras croisés ? Jamais su faire.", "Je n'ai jamais su demeurer les bras ballants." },
+            { "Donne-moi de l'ouvrage, et me voilà d'attaque.", "Confiez-moi une tâche, et me voilà de la meilleure humeur." },
+            { "Debout avant les autres, et sans qu'on me secoue.", "Je suis le plus souvent à l'ouvrage avant qu'on m'y appelle." },
+            { "Du boulot vite torché, c'est du boulot à refaire.", "Je préfère y passer le temps qu'il faut plutôt que de recommencer." },
+            { "Mes mains, faut que ça bosse, sinon je tourne en bourrique.", "L'oisiveté me lasse bien plus vite que la besogne." },
+        },
+        alone = {
+            think = { { "récite entre ses dents la liste de ce qui reste à faire", nil, nil, "voice" }, { "cherche une façon de s'épargner une corvée sans la bâcler", nil, nil, "head" } },
+            tend = { { "nettoie et remet en état ce qui lui sert à l'ouvrage", nil, nil, "hand craft" } },
+            rest = { { "s'assoit tout au bord comme pour se relever au premier appel", nil, "mounted", "body" } },
+            look = { { "cherche des yeux quelque chose à réparer", nil, nil, "eyes" } },
+        },
+    },
+    superstitious = {
+        label = "Superstition",
+        note = {
+            "Je sors par où je suis entré[|e]. Faire autrement, c'est tenter le sort.",
+            "Trois fois le même signe dans la journée, ce n'est plus un hasard.",
+            "Il est des noms qu'on ne redit pas, de crainte qu'ils ne répondent.",
+            "Les présages ne mentent pas. On les lit seulement de travers.",
+            "Mon porte-bonheur ne m'a peut-être jamais servi. Je ne vais pas le vérifier en le jetant.",
+            "Aux disparus, je laisse toujours une miette ou une goutte. Cela se doit.",
+        },
+        say = {
+            { "Quand tout va bien, je le dis pas. Ça porte la poisse.", "Je me garde de me féliciter trop tôt : cela porte malheur." },
+            { "Trois petits coups sur du bois, et je repars tranquille.", "Souffrez que je touche du bois ; on n'est jamais trop prudent." },
+            { "La nuit, je siffle jamais. On sait pas qui répondrait.", "Je me garde de siffler la nuit : qui sait ce qui répondrait ?" },
+            { "Quand mon oreille gauche tinte, je me tiens à carreau.", "Mon oreille gauche tinte, et cela ne me dit rien de bon." },
+            { "Ma grand-mère voyait tout dans ses rêves. Je rigole pas avec ça.", "Mon aïeule lisait l'avenir dans ses rêves, et je n'en ris pas." },
+        },
+        alone = {
+            think = { { "compte les présages de la journée et n'en aime pas le total", nil, nil, "head" }, { "marmonne trois fois la même formule contre le mauvais sort", nil, nil, "voice" } },
+            tend = { { "frotte du pouce un petit porte-bonheur avant de le remettre à l'abri", nil, nil, "hand" } },
+            rest = { { "s'assoit en prenant soin de ne pas croiser les jambes", nil, "mounted", "body" } },
+            look = { { "cherche dans le ciel un signe de ce qui l'attend", "outdoors", nil, "eyes head" } },
+        },
+    },
+    boastful = {
+        label = "Vantardise",
+        note = {
+            "Ce que je fais de bien, je le note. Personne ne le dirait aussi justement.",
+            "Même les jours sombres, je crois avoir tenu mon rang mieux que la plupart.",
+            "Un regard qui s'attarde sur moi, et je me redresse.",
+            "J'aimerais qu'on se souvienne de moi, et qu'on s'en souvienne en grand.",
+            "On dit que j'embellis. Je rends seulement aux faits leur juste éclat.",
+            "Il me semble que mon nom sonne mieux que beaucoup d'autres.",
+        },
+        say = {
+            { "T'as de la veine de tomber sur moi, tout le monde peut pas en dire autant.", "Vous avez là une rencontre dont vous pourrez vous vanter." },
+            { "Ce que je fais, personne le fait aussi bien. Je dis ça comme ça.", "Sans me flatter, peu de gens m'égalent. Aucun, à vrai dire." },
+            { "Mes histoires valent le détour, tu peux me croire.", "Mes récits sont prisés de tous, à commencer par moi." },
+            { "La modestie ? J'y suis [le meilleur|la meilleure] aussi.", "Ma modestie, je crois, est sans égale." },
+            { "Regarde bien ce profil. On devrait en faire une statue.", "Un sculpteur, dit-on, rêverait d'un tel profil. C'est moi qui le dis." },
+        },
+        alone = {
+            think = { { "répète le récit de ses exploits en y ajoutant un détail", nil, nil, "head" }, { "salue avec grâce une foule qui n'existe que dans sa tête", nil, nil, "hand body" } },
+            tend = { { "rajuste sa mise pour paraître à son avantage", nil, nil, "hand body" } },
+            rest = { { "prend la pose [assis|assise] comme pour un portraitiste", nil, "mounted", "body" } },
+            look = { { "cherche alentour un public digne de ce nom", nil, nil, "eyes head" } },
+        },
+    },
+    melancholy = {
+        label = "Mélancolie",
+        note = {
+            "Je pense à ceux qui ont foulé ces chemins avant moi et dont plus rien ne parle.",
+            "Ce qui s'en va a parfois une grâce que ce qui dure n'a pas.",
+            "Mes souvenirs sont comme des galets : à force de les tourner, ils s'adoucissent.",
+            "Un vieil air m'a suffi, parfois, pour revoir toute une époque.",
+            "Les heures heureuses, je ne les reconnais souvent qu'après leur départ.",
+            "Il y a des absents à qui je parle encore, tout bas.",
+        },
+        say = {
+            { "Y a des jours où un rien me ramène loin en arrière.", "Il est des jours où la moindre chose me rend à mes souvenirs." },
+            { "Le temps gris, moi, ça me va. Il me tient compagnie.", "J'ai de l'amitié pour les ciels gris." },
+            { "Les belles choses durent pas. Raison de plus pour les regarder.", "Les belles choses passent ; c'est pourquoi je m'y arrête." },
+            { "Je cause pas beaucoup, je repense. C'est pas grave.", "Pardonnez mes silences : je suis un peu au temps jadis." },
+            { "J'ai la gorge qui se serre pour pas grand-chose, des fois.", "Il m'arrive d'avoir la gorge serrée sans bien savoir pourquoi." },
+        },
+        alone = {
+            think = { { "soupire sur un souvenir qu'[il|elle] garde pour soi", nil, "selfundead", "voice head" }, { "laisse ses pensées aller vers ceux qui ne sont plus là", nil, nil, "head" } },
+            tend = { { "plie avec lenteur un bout d'étoffe fanée avant de le ranger", nil, nil, "hand" } },
+            rest = { { "reste [assis|assise] sans bouger avec un sourire un peu triste", nil, "mounted", "face body" } },
+            look = { { "contemple ce qui l'entoure comme pour ne pas l'oublier", nil, nil, "eyes" } },
+        },
+    },
+    miserly = {
+        label = "Parcimonie",
+        note = {
+            "Une pièce est vite partie et lente à revenir.",
+            "Ce qui peut encore servir ne se jette pas.",
+            "Faire et refaire mes comptes m'apaise, quand le reste m'échappe.",
+            "Une dépense inutile me tracasse plus longtemps qu'elle ne m'a fait plaisir.",
+            "Une reprise bien faite vaut un habit neuf.",
+            "Quand je prête, je note à qui. La mémoire des emprunteurs est si courte.",
+        },
+        say = {
+            { "Le premier prix, je le paie jamais. Question de principe.", "Le prix annoncé n'est, à mes yeux, qu'une première proposition." },
+            { "La tournée générale, c'est pas mon genre.", "Je laisse volontiers à d'autres l'honneur de régaler." },
+            { "Mon sac, je l'ai rapiécé trois fois. Et j'en suis [fier|fière].", "Je fais durer mes affaires, et j'en tire quelque fierté." },
+            { "Je jette rien. Même un clou tordu, ça se redresse.", "Je ne jette rien : tout finit par resservir un jour." },
+            { "Je prête pas sans savoir quand ça revient.", "Je prête volontiers, pourvu qu'on me fixe un jour pour le retour." },
+        },
+        alone = {
+            think = { { "refait de tête ses comptes et tique sur une différence", nil, nil, "head" }, { "regrette à mi-voix une pièce dépensée trop vite", nil, nil, "voice" } },
+            tend = { { "reprise un accroc plutôt que de songer à remplacer le vêtement", nil, nil, "hand" } },
+            rest = { { "s'assoit sans se détendre tout à fait les mains serrées sur les genoux", nil, "mounted", "body hand" } },
+            look = { { "estime d'un œil ce que valent les choses alentour", "city", nil, "eyes" } },
+        },
+    },
+} })

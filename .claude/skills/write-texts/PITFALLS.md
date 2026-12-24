@@ -9,6 +9,10 @@ For the writer, before handing in; for the proofreader, as the list to go throug
 - the hour, unless a flag says so: "tonight", "today" at night, stars by day;
 - the gender of another player: no pronoun and no agreement that shows it, in journal texts.
 
+- in an act made alone: no hearth, window, wall, stream, animal, season or weather, unless a flag says so; `weapon` is any weapon, a mace as well as a
+  bow: a blade needs `sword` or `dagger`. The flag `armored`, like the classes, tells of the person in front, never of oneself (`metal` does);
+- that the listener is hurt, afraid, a friend, or has asked something: what is said about oneself must stand without an answer.
+
 ## Marks take any value
 
 `{place}`, `{killer}`, `{item}`, `{title}` may have an article, be plural, stay in English: they stand alone between two marks. `{names}` is a first
@@ -29,6 +33,8 @@ stools; dwarves and gnomes do not reach a tall one's shoulder (`outofreach`). On
 ## The language
 
 - Calques, first of all: read aloud, as a native who has never seen the English.
+- One frame for a whole series ("They say {he|she}...", "I have learned that...", "Patience...") is one text; so is a polite version that only pads the rough one.
+- Agreement with oneself, `[m|f]`, forgotten in the first person: read each text as a woman.
 - The tone's own level of address, kept from one text to the next.
 - No game term (`grammar.forbidden`), no modern word, no proverb of our world, no god of one people in a text for all.
 - A joke that falls flat costs more than a plain sentence. In grave kinds even the jovial tone is grave.

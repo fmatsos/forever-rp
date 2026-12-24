@@ -1431,4 +1431,26 @@ deed("h98424", "En la Mina Ventura y Cía. arrambló con los papeles de Saltatue
 deed("h98830", "Entregó la guja rota de Tortheldrin al ancestro Shen'dralar de La Masacre. La hoja ha conocido días mejores.", "la guja rota de Tortheldrin")
 deed("h99153", "Bajo Sombravalle encontró, para Ephram Barbaro, un fragmento de cristal que parecía bien escondido.", "el fragmento de cristal oculto bajo Sombravalle")
 
+
+-- The summits of the crafts, the Darkspear Islands, the ranks of war
+deed("smith_3", "Con un martillo, dicen en las fraguas, nadie había llegado tan lejos como {él|ella}.")
+deed("mining_3", "Donde termina el saber de los mineros más curtidos, {él|ella} sigue arrancando mineral a la roca.")
+deed("herbs_3", "Cuando los herbolarios no se ponen de acuerdo sobre una hoja, la palabra de {él|ella} zanja la disputa.")
+deed("skinning_3", "Ningún desollador ha sacado pieles tan limpias: un curtidor juró que la bestia se había desnudado sola.")
+deed("alchemy_3", "Los alquimistas de las ciudades destilan y vuelven a destilar, y no logran copiar sus pócimas.")
+deed("enchanting_3", "Lo que sus manos encantan guarda un poder que ni los magos saben explicar.")
+deed("engineering_3", "Sus artefactos hacen cosas que los ingenieros más osados daban por imposibles.")
+deed("leather_3", "Quien se ha puesto un cuero trabajado por {él|ella} ya no quiere otro, porque sabe que no lo hay mejor.")
+deed("tailoring_3", "Las costureras vuelven del revés sus prendas buscando el secreto, y ni la puntada encuentran.")
+deed("cooking_3", "He visto a un posadero probar su guiso, quitarse el delantal y jurar que nadie cocinará jamás mejor.")
+deed("firstaid_3", "Cuando ya nadie sabe qué hacer por un herido, la gente pregunta por {él|ella}: no hay manos mejores.")
+deed("fishing_3", "Los pescadores más viejos recogen la caña cuando llega {él|ella}: nada tienen que enseñarle.")
+deed("theramore_exalted", "La Fuerza Expedicionaria de Theramore, curtida en las islas, {lo|la} nombra entre sus {héroes|heroínas} más grandes.")
+deed("raiders_exalted", "Cuando los Asaltantes Lanza Negra recuerdan sus gestas en las islas, las de {él|ella} van entre las primeras.")
+deed("rank_3", "Cuando {él|ella} daba una voz frente a {enemy}, los suyos obedecían: de su juicio se fiaban.")
+deed("rank_7", "Tuvo mando de oficial en la lucha contra {enemy}, y su parecer pesaba a la hora de decidir.")
+deed("rank_10", "Yo vi a la tropa avanzar contra {enemy} sin titubear, solo porque {él|ella} iba delante.")
+deed("rank_13", "Quien repase la guerra contra {enemy} hallará su nombre entre los de los pocos que la dirigían.")
+deed("rank_14", "Llegó a la cima del ejército en guerra con {enemy}: por encima ya no quedaba nadie a quien saludar.")
+
 FRP.addLanguage("es", { catalog = catalog })

@@ -135,7 +135,7 @@ and in English, depending on the tone, and never fewer than 280 in the other lan
 | You want | Where |
 |---|---|
 | Another tone, or the one that suits your character | Options > Forever RP |
-| Another way within your class | Options > Forever RP |
+| Another way within your class, up to two traits of character | Options > Forever RP |
 | To speak more, less, or never | Gestures |
 | More or fewer allusions to your legend | Gestures |
 | Your own lines: one of them is drawn each time, instead of the addon's | Lines |
@@ -248,7 +248,7 @@ Everything is set in *Options > AddOns > Forever RP*, never in the sheet or the 
 
 | Page | What it sets |
 |---|---|
-| Forever RP | Status, tone, your way, position of the journal |
+| Forever RP | Status, tone, your way, your traits of character, position of the journal |
 | Identity | Name, title, first sight |
 | Gestures | Where the gestures are shown and how they look, when (alone too), which ones, the scenes, how much you speak |
 | Lines | Your own lines and your own gestures |
@@ -268,6 +268,7 @@ Played by one person so far, in French.
 - [ ] Movements tried in game
 - [ ] Gestures alone, scenes, chapters, wishes, long stories, search in the journal
 - [ ] The way followed in one's class, read from the talents
+- [ ] Traits of character, and the ones the legacy suggests; ranks of war in the legend
 - [x] Full legend, allusions and journal drafts in every language
 - [x] Lines that suit the weather, the gear and the moment in every language
 - [x] The journal as an open book

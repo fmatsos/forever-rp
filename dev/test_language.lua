@@ -358,6 +358,33 @@ if FRP.WAY_TEXTS[LANG] or COMPLETE[LANG] then
         end
     end
 end
+-- The traits (Traits.lua), the same way: a language has the ten or none.
+if FRP.TRAIT_TEXTS[LANG] or COMPLETE[LANG] then
+    local texts, heard = FRP.TRAIT_TEXTS[LANG], {}
+    local function once(text) assert(not heard[text], "twice in the traits: " .. text) heard[text] = true end
+    for _, trait in ipairs(FRP.TRAITS) do
+        local own = assert(texts[trait], "no trait " .. trait)
+        assert(own.label and own.label ~= "" and #own.note >= 6 and #own.say >= 5, "too few for the trait " .. trait)
+        once(own.label)
+        for _, source in ipairs(own.note) do checkDraft(source, "trait " .. trait) end
+        for _, pair in ipairs(own.say) do
+            assert(#pair == 2 or #pair == 4, "trait " .. trait .. ": rough and polite, or the four tones")
+            once(pair[1])
+            local speech = {}
+            for i, text in ipairs(pair) do
+                assert(not text:find("{", 1, true) and #text <= 110, #text .. " bytes, trait " .. trait .. ": " .. text)
+                speech[i] = { text, needs = {}, no = {}, uses = {} }
+            end
+            sources["alone say " .. pair[1]] = { acts = {}, manners = {}, speech = speech }
+        end
+        for gesture, least in pairs({ think = 2, tend = 1, rest = 1, look = 1 }) do
+            local acts = own.alone[gesture] or {}
+            assert(#acts >= least, "too few acts, " .. gesture .. ", trait " .. trait)
+            for _, act in ipairs(acts) do once(act[1]) end
+            sources["alone " .. gesture .. " trait " .. trait] = { acts = acts, manners = {}, speech = {} }
+        end
+    end
+end
 for tone, source in pairs(FRP.PIECES[LANG]) do
     sources[tone] = source
     for gesture, own in pairs(source.gestures) do sources[tone .. " " .. gesture] = own end
@@ -424,7 +451,9 @@ end
 local ABOUT_ONE = {} -- the flags that tell of somebody else
 for flag in ([[npc stranger known companion guild younger seasoned liked man woman short tall samepeople dwarf gnome elf human orc troll tauren undead skyborne warrior
     paladin hunter rogue priest shaman mage warlock druid healer armored counter outofreach regular longgone]]):gmatch("%a+") do ABOUT_ONE[flag] = true end
-for key, way in pairs(FRP.WAY_TEXTS[LANG] or {}) do
+local owned = {}
+for _, packs in ipairs({ FRP.WAY_TEXTS[LANG] or {}, FRP.TRAIT_TEXTS[LANG] or {} }) do for key, own in pairs(packs) do owned[key] = own end end
+for key, way in pairs(owned) do
     for _, acts in pairs(way.alone or {}) do
         for _, act in ipairs(acts) do
             assert(not act[1]:find("{%a"), "to nobody: way " .. key .. ": " .. act[1])
@@ -557,6 +586,8 @@ for _ = 1, 4000 do
     local class = any({ "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" })
     local way = FRP.WAYS[class][math.random(3)][2]
     function FRP.way() return way end
+    local trait, other = any(FRP.TRAITS), any(FRP.TRAITS)
+    function FRP.traits() return FRP.TRAIT_TEXTS[LANG] and { trait, other } or {} end
     local line, pieces = FRP.chooseLine(gesture, target)
     FRP.markPieces(pieces)
     count = count + 1

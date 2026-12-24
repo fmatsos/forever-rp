@@ -1512,3 +1512,17 @@ deed("h98403", 98403, 1)
 deed("h98424", 98424, 1)
 deed("h98830", 98830, 3)
 deed("h99153", 99153, 2)
+
+-- like: the fact whose epithet it keeps, one is a master smith still.
+-- The challenges of the legacy that were not told yet, each proved by the character's own data: an achievement may be another's of the account.
+edition = 6
+FRP.CRAFT_SUMMIT = 300
+for _, craft in ipairs({ { 164, "smith" }, { 186, "mining" }, { 182, "herbs" }, { 393, "skinning" }, { 171, "alchemy" }, { 333, "enchanting" }, { 202, "engineering" },
+    { 165, "leather" }, { 197, "tailoring" }, { 185, "cooking" }, { 129, "firstaid", { good = 1 } }, { 356, "fishing" } }) do
+    add({ id = craft[2] .. "_3", like = craft[2] .. "_2", cond = { skill = craft[1], min = FRP.CRAFT_SUMMIT }, notoriety = 4, axes = craft[3] })
+end
+standing("theramore_exalted", 2799, 8, 3, { axes = { law = 1 } })
+standing("raiders_exalted", 2798, 8, 3, { axes = { law = 1 } })
+for _, rank in ipairs({ { 3, 1 }, { 7, 2 }, { 10, 3 }, { 13, 4 }, { 14, 4 } }) do -- the highest ever held
+    add({ id = "rank_" .. rank[1], subject = "rank", cond = { rank = rank[1] }, notoriety = rank[2], axes = { law = 1 } })
+end

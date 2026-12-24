@@ -48,14 +48,13 @@ local function withMoment(text, known)
         if flags[flag] and mentioned[flag] ~= today then
             local list = {}
             for _, sentence in ipairs(tones[FRP.tone()]) do if not FRP.echoes(text, sentence) then list[#list + 1] = sentence end end
-            for _ = 1, #list > 0 and (ORDINARY[flag] and 1 or 3) or 0 do subjects[#subjects + 1] = { flag = flag, list = list } end
+            for _ = 1, #list > 0 and (ORDINARY[flag] and 1 or 3) + (FRP.favours(flag) and 2 or 0) or 0 do subjects[#subjects + 1] = { flag = flag, list = list } end
         end
     end
-    local notes = not known and mentioned.way ~= today and FRP.wayTexts("note") -- one's way (Ways.lua), like the subjects above
-    if notes then
+    for _, own in ipairs(not known and FRP.ownTexts("note") or {}) do -- one's way and traits (Traits.lua), like the subjects above
         local list = {}
-        for _, note in ipairs(notes) do if not FRP.echoes(text, note) then list[#list + 1] = note end end
-        if #list > 0 then subjects[#subjects + 1] = { flag = "way", list = list } end
+        for _, note in ipairs(own[2]) do if not FRP.echoes(text, note) then list[#list + 1] = note end end
+        if #list > 0 and mentioned[own[1]] ~= today then subjects[#subjects + 1] = { flag = own[1], list = list } end
     end
     if #subjects == 0 then return text end
     local subject = subjects[math.random(#subjects)]

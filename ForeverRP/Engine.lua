@@ -44,8 +44,8 @@ end
 
 -- What a condition looks at: { faction = id, min, max }, { skill = id, min }, { quest = id }, { stat = id, min } (the
 -- game's own statistics), { map = id } (a zone walked through), { zones = n } (how many of them), { city = map id } (entered
--- since the addon), { worn = { item ids } } (one of them is worn), honorKills, dishonorable; or { any = { condition, ... } }: one deed that several things can prove.
-local SOURCES = { "faction", "skill", "quest", "stat", "map", "zones", "city", "worn", "honorKills", "dishonorable" }
+-- since the addon), { worn = { item ids } } (one of them is worn), honorKills, dishonorable, rank (of war, 1 to 14); or { any = { condition, ... } }: one deed that several things can prove.
+local SOURCES = { "faction", "skill", "quest", "stat", "map", "zones", "city", "worn", "honorKills", "dishonorable", "rank" }
 local function sourceOf(c)
     for _, source in ipairs(SOURCES) do if c[source] then return source end end
 end
@@ -66,11 +66,14 @@ local function group(fact)
     return fact.id
 end
 -- Kind of story, so that the three facts told are not all of a kind.
-local KINDS = { faction = "faction", skill = "craft", quest = "deed", stat = "deed", map = "travel", zones = "travel", city = "travel", worn = "gear", honorKills = "war", dishonorable = "war" }
+local KINDS = { faction = "faction", skill = "craft", quest = "deed", stat = "deed", map = "travel", zones = "travel", city = "travel", worn = "gear", honorKills = "war", dishonorable = "war", rank = "war" }
 
 local wanted = { faction = {}, skill = {}, stat = {}, map = {} } -- ids the catalogue asks about
 local EDITION = 1 -- the latest edition loaded: not every language has the same
+local byId = {}
+for _, fact in ipairs(FRP.CATALOG) do byId[fact.id] = fact end
 for index, fact in ipairs(FRP.CATALOG) do
+    if fact.like and byId[fact.like] then fact.epithet = fact.epithet or byId[fact.like].epithet end
     fact.index, fact.group = index, group(fact)
     EDITION = math.max(EDITION, fact.edition or 1)
     fact.kind = fact.kind or KINDS[sourceOf(first(fact.cond))]
@@ -147,13 +150,20 @@ local function statistic(id) -- "--" until it happens
 end
 local QUESTS_DONE = 98 -- the statistic that tells whether the statistics have arrived
 
+-- The highest rank of war ever held, 1 to 14; 0 for none. The client counts from an Enum with older ones below.
+local function warRank(top)
+    local lowest = Enum.PvPRanks and Enum.PvPRanks.Rank_1
+    return lowest and top and not FRP.isSecret(top) and math.max(0, top - lowest + 1) or 0
+end
+
 local missingLogged
 function FRP.snapshot()
+    local kills, top = GetPVPLifetimeStats()
     local s = {
         factions = {}, skills = {}, quests = {}, stats = {}, zones = FRP.walkedZones(), cities = FRP.charTable("cities"), worn = FRP.wornItems(), zoneCount = 0,
         level = UnitLevel("player"), sex = UnitSex("player"), race = select(2, UnitRace("player")),
         faction = UnitFactionGroup("player"), guid = UnitGUID("player"),
-        honorKills = GetPVPLifetimeStats() or 0, dishonorable = ForeverRPCharDB.dishonorable or 0,
+        honorKills = kills or 0, rank = warRank(top), dishonorable = ForeverRPCharDB.dishonorable or 0,
     }
     local missing = {}
     for id in pairs(wanted.faction) do
@@ -203,6 +213,7 @@ local function holds(c, s)
     end
     if c.honorKills then return s.honorKills >= c.honorKills end
     if c.dishonorable then return s.dishonorable >= c.dishonorable end
+    if c.rank then return s.rank >= c.rank end
     return false
 end
 
@@ -402,6 +413,8 @@ function FRP.source(fact, s)
         return L.SOURCE_HK:format(s.honorKills)
     elseif c.dishonorable then
         return L.SOURCE_DK:format(s.dishonorable)
+    elseif c.rank then -- the client's own title
+        return _G["PVP_RANK_" .. (Enum.PvPRanks.Rank_1 + s.rank - 1) .. (s.faction == "Alliance" and "_1" or "_0")] or tostring(s.rank)
     end
     return "?"
 end
