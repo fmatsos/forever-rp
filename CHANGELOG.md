@@ -2,7 +2,7 @@
 
 What changes for the player, version by version.
 
-## Unreleased
+## 0.5.2 - 2026-12-24
 
 ### Fixed
 
@@ -10,8 +10,7 @@ What changes for the player, version by version.
 
 ### Known limits
 
-- This correction has not been tried in game yet, nor the lines that go with the next key pressed. If the game refuses one, the *Say* button goes
-  on, one click a line.
+- The new book and the reading with /say have now been tried in game, in French. Reading to the group or the guild has not.
 
 ## 0.5.1 - 2026-12-24
 

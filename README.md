@@ -266,8 +266,9 @@ Played by one person so far, in French.
 - [ ] Gestures alone, scenes, chapters, wishes, search in the journal
 - [x] Full legend, allusions and journal drafts in every language
 - [x] Lines that suit the weather, the gear and the moment in every language
-- [ ] The journal as an open book
-- [ ] The journal read aloud by itself, with its gestures
+- [x] The journal as an open book
+- [x] The journal read aloud with /say, with its gestures
+- [ ] The journal read aloud to the group or the guild
 - [ ] Pages handed over between two players, letters
 - [ ] Speaking the tongue of one's people
 - [ ] Hardcore: prepared from the client's own code, before the ruleset opens
