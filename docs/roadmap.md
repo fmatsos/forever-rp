@@ -5,7 +5,7 @@ What comes next, and what is kept for later. Why the addon is made as it is: [de
 
 ## 0.5.0: playing alone
 
-Written on 2026-12-24. Nothing here is coded yet. Most players are alone in having the addon, and much of their time is spent with nobody in
+Written on 2026-12-24. Most players are alone in having the addon, and much of their time is spent with nobody in
 front of them: this version is for them. It starts once 0.4.0 has been tried in the game and released.
 
 ### 1. Gestures without a target
@@ -27,8 +27,9 @@ Today the bar offers nothing when nobody is targeted.
 
 The register of encounters only keeps players: the innkeeper seen twenty times is greeted like the first day.
 
-- **Count**: `ForeverRPCharDB.regulars[creature id] = { days, last }`, one visit a day at most, when one talks or trades with them
-  (`GOSSIP_SHOW`, `QUEST_DETAIL`, `MERCHANT_SHOW`) or makes them a gesture. By character, not by account.
+- **Count**: `ForeverRPCharDB.regulars[creature id] = { days, lastDay, last, away }` (`away`: the days gone by before
+  the latest visit, which counting it would hide), one visit a day at most, when one talks or trades with them
+  (`GOSSIP_SHOW`, the quest events, `MERCHANT_SHOW`, a griffon master, a trainer, the bank...) or makes them a gesture. By character, not by account.
 - **Two new flags**: `regular` (three different days) and `longgone` (a regular not seen for thirty days). Not `known` nor `companion`,
   whose pieces are written for players.
 - **Not the guards**: hundreds of them share one creature id, "you again" would be false.
@@ -91,7 +92,7 @@ Third use of the gestures ([design.md, 3.4](design.md)), never made. A sequence 
 
 ### Order
 
-1. **What must start counting early, and the probe**: `entry.about`, `regulars`; records in `Probe.lua` for standing still, the levels of the
+1. **What must start counting early, and the probe** (done, to be tried in the game): `entry.about`, `regulars`; records in `Probe.lua` for standing still, the levels of the
    regions, and the identity of merchants.
 2. **Contents and search**: no text to wait for.
 3. **Gestures without a target**, then **scenes**, which rest on them.

@@ -160,6 +160,8 @@ local function keep()
     local text, title = book.text:GetText(), book.title:GetText()
     if writing.entry then
         FRP.changeEntry(writing.entry, text)
+        -- The addon may have made another draft of it since: it is about what the box shows.
+        if writing.about and writing.entry.about then writing.entry.about = writing.about end
     else
         local day, entry = FRP.addEntry(text, writing.moment)
         if entry then writing.day, writing.entry, page = day, entry, #FRP.journal() end
@@ -189,6 +191,7 @@ local function showWriting()
     local entry = writing.entry
     if not entry then writing.day = FRP.todaysPage() end -- the new entry goes there
     book.when:SetText(FRP.sentence(FRP.momentName(entry or writing.moment)))
+    writing.about = entry and entry.draft
     writing.text, writing.title = entry and entry.text or "", writing.day and writing.day.title or ""
     book.title:SetText(writing.title)
     book.text:SetText(writing.text)

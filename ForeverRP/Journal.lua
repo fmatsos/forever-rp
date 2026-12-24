@@ -3,7 +3,8 @@ local L = FRP.L
 
 -- The character's journal (docs/design.md 14), without its window (JournalFrame.lua). One page per day played on
 -- which something was written, several entries on it:
--- ForeverRPCharDB.journal = { { date = "2026-12-23", title, entries = { { at, hour, place, text, draft }, ... } }, ... }
+-- ForeverRPCharDB.journal = { { date = "2026-12-23", title, entries = { { at, hour, place, text, draft, about }, ... } }, ... }
+-- draft: what a draft is about (Drafts.lua); it becomes about once the player has made the entry theirs.
 
 local TITLE_BYTES, TEXT_BYTES = 80, 4000
 local NEW_DAY = 5 * 3600 -- an evening that goes past midnight stays on its page
@@ -67,13 +68,14 @@ end
 
 -- A draft kept is an entry like the others.
 function FRP.keepDraft(entry)
-    if entry.draft then entry.draft, FRP.journalUnsaved = nil, true end
+    if entry.draft then entry.about, entry.draft, FRP.journalUnsaved = entry.draft, nil, true end
 end
 
 -- An emptied text leaves the entry as it was: deleting is asked for. A draft that is changed is kept.
 function FRP.changeEntry(entry, text)
     text = FRP.cleanText(text, TEXT_BYTES)
     if text == "" or text == entry.text then return end
+    entry.about = entry.draft or entry.about
     entry.text, entry.draft, FRP.journalUnsaved = text, nil, true
 end
 

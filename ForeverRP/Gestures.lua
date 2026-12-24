@@ -178,6 +178,7 @@ function FRP.sendGesture(target, prepared)
     end
     saidAt[target.name .. "\n" .. raw] = time()
     FRP.meet(target.guid, target.full)
+    FRP.visit(target.guid)
     FRP.greeted(target.guid)
     FRP.gestureGiven(target.guid, target.full, prepared.move)
 end
@@ -425,6 +426,26 @@ end
 function FRP.encounter(guid)
     if not guid or FRP.isSecret(guid) then return nil end
     return ForeverRPDB.encounters[guid]
+end
+
+-- The NPCs one goes back to: ForeverRPCharDB.regulars[creature id] = { days, lastDay, last, away = days gone by before the latest visit }.
+-- One visit a day; away says nothing of today until the visit is counted (lastDay). Guards are counted like the others, although hundreds of them share an id: it is for who reads this to leave them out.
+function FRP.visit(guid)
+    local id = not FRP.isSecret(guid) and FRP.creatureId(guid)
+    if not id then return end
+    local regulars, today, now = FRP.charTable("regulars"), date("%Y-%m-%d"), time()
+    local r = regulars[id] or { days = 0 }
+    if r.lastDay ~= today then
+        r.away = r.last and math.floor((now - r.last) / 86400) or 0
+        r.days, r.lastDay = r.days + 1, today
+    end
+    r.last = now
+    regulars[id] = r
+end
+-- Many open their goods, their quest or their map without a word first.
+for _, event in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "MERCHANT_SHOW", "TAXIMAP_OPENED",
+    "TRAINER_SHOW", "BANKFRAME_OPENED", "AUCTION_HOUSE_SHOW", "PET_STABLE_SHOW" }) do
+    FRP.on(event, function() FRP.visit(UnitGUID("npc")) end)
 end
 
 local function prune()

@@ -22,6 +22,46 @@ local w = ForeverRPDB.world
 assert(#w == 3 and w[1].data[1].type == 0 and w[2].data[2] == "Edwin VanCleef" and w[2].data[6] == "table" and w[3].data.secret == true)
 assert(table.concat(ForeverRPDB.log, " "):find("event unknown: BOSS_KILL", 1, true))
 
+-- How long one stands still, apart from the other records; a merchant once a session, and whether they spoke first.
+do
+    local world, now_ = #w, 50
+    local clock_, guid, waiting = GetTime, unitGUID, timers
+    function GetTime() return now_ end
+    timers = {}
+    fire("PLAYER_STARTED_MOVING")
+    fire("PLAYER_STOPPED_MOVING")
+    now_ = 50.5
+    fire("PLAYER_STARTED_MOVING") -- hardly a halt
+    fire("PLAYER_STOPPED_MOVING")
+    runTimers()
+    now_ = 62.5
+    fire("PLAYER_STARTED_MOVING")
+    local still = ForeverRPDB.stillness
+    assert(#still == 1 and still[1].lasted == 12 and still[1].movingLater[1] == false and #w == world)
+    unitGUID = "Creature-0-1-2-3-1247-00"
+    fire("GOSSIP_SHOW")
+    fire("GOSSIP_CLOSED")
+    fire("MERCHANT_SHOW")
+    fire("MERCHANT_SHOW")
+    assert(#w == world + 1 and w[#w].data.npc == 1247 and w[#w].data.spoke == true)
+    unitGUID = "Creature-0-1-2-3-1248-00"
+    fire("GOSSIP_SHOW") -- another one, before the first is forgotten
+    runTimers()
+    fire("MERCHANT_SHOW")
+    assert(w[#w].data.npc == 1248 and w[#w].data.spoke == true)
+    table.remove(w)
+    now_ = 70
+    fire("PLAYER_STOPPED_MOVING")
+    now_ = 80
+    fire("PLAYER_LOGOUT") -- a reload ends a halt
+    assert(#still == 2 and still[2].lasted == 10)
+    unitGUID = secretwrap("Creature-0-1-2-3-1247-00")
+    fire("MERCHANT_SHOW")
+    assert(w[#w].data.npc == "secret")
+    table.remove(w) table.remove(w)
+    GetTime, unitGUID, timers = clock_, guid, waiting
+end
+
 -- A book read, a weapon changed: what the client lets one know.
 fire("ITEM_TEXT_READY")
 fire("PLAYER_EQUIPMENT_CHANGED", 15)

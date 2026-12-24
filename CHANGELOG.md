@@ -2,6 +2,13 @@
 
 What changes for the player, version by version.
 
+## Unreleased
+
+### Known limits
+
+- The journal now remembers what each page it keeps is about, and the character the people of the world they go back to: nothing shows yet, but what
+  comes next will only know what happened from this version on.
+
 ## 0.4.0 - 2026-12-24
 
 ### New

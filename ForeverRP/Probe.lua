@@ -22,7 +22,7 @@ local APIS = {
     "C_MapExplorationInfo.GetExploredMapTextures", "C_Map.GetMapChildrenInfo", "GetStatisticsCategoryList", "GetStatistic",
     "GetSavedInstanceInfo", "GetSavedInstanceEncounterInfo", "UnitIsDeadOrGhost",
     "ItemTextGetItem", "ItemTextGetText", "ItemTextGetPage", "ItemTextHasNextPage", "ItemTextGetCreator", "C_TooltipInfo.GetWorldCursor",
-    "C_Item.GetItemInfo", "C_Item.GetItemCount", "CanInspect", "NotifyInspect", "C_DeathRecap.HasRecapEvents", "C_DeathRecap.GetRecapEvents",
+    "C_Map.GetMapLevels", "IsPlayerMoving", "C_Item.GetItemInfo", "C_Item.GetItemCount", "CanInspect", "NotifyInspect", "C_DeathRecap.HasRecapEvents", "C_DeathRecap.GetRecapEvents",
 }
 
 local SELF_WAIT = 10
@@ -77,12 +77,14 @@ local function listGear()
     return gear
 end
 
--- Zones of the world map, with the number of pieces of map uncovered: also those seen before the addon.
+-- Zones of the world map, with the number of pieces of map uncovered: also those seen before the addon. levels: of its creatures, if the
+-- client tells them.
 local function listMaps()
     local maps = {}
     for _, map in ipairs(C_Map.GetMapChildrenInfo(C_Map.GetFallbackWorldMapID(), nil, true) or {}) do
         local pieces = C_MapExplorationInfo.GetExploredMapTextures(map.mapID)
-        maps[#maps + 1] = { id = map.mapID, name = map.name, type = map.mapType, uncovered = pieces and #pieces or 0 }
+        maps[#maps + 1] = { id = map.mapID, name = map.name, type = map.mapType, uncovered = pieces and #pieces or 0,
+            levels = call(C_Map.GetMapLevels, map.mapID) }
     end
     return maps
 end
@@ -294,6 +296,41 @@ FRP.on("ADDON_LOADED", function(_, name)
     watch("ITEM_TEXT_READY", book)
     watch("PLAYER_EQUIPMENT_CHANGED", function(slot) return { slot = slot, item = FRP.plain((GetInventoryItemID("player", slot))) } end)
     for _, event in ipairs({ "PLAYER_DEAD", "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do watch(event, health) end
+end)
+
+-- Standing still, for the gestures one makes alone: how long each halt lasts, and whether the client agrees that one no longer moves
+-- (a jump or a turn may count as a move). The last halts, kept apart from the other records.
+local HALT = 5
+local halt
+FRP.on("PLAYER_STOPPED_MOVING", function()
+    local this = { at = FRP.now(), from = GetTime(), moving = call(IsPlayerMoving), mounted = IsMounted(), combat = InCombatLockdown() }
+    halt = this
+    C_Timer.After(HALT, function() if halt == this then this.movingLater = call(IsPlayerMoving) end end)
+end)
+local function moved()
+    if not halt then return end
+    halt.lasted, halt.from = GetTime() - halt.from, nil
+    if halt.lasted >= 1 then FRP.keep("stillness", halt, 30) end
+    halt = nil
+end
+FRP.on("PLAYER_STARTED_MOVING", moved)
+FRP.on("PLAYER_LOGOUT", moved)
+
+-- A merchant, once a session: who, and did they speak before showing their goods?
+local spoke, words, merchants = false, 0, {}
+FRP.on("GOSSIP_SHOW", function() spoke, words = true, words + 1 end)
+FRP.on("GOSSIP_CLOSED", function() -- the goods may come after
+    local these = words
+    C_Timer.After(1, function() if words == these then spoke = false end end)
+end)
+FRP.on("MERCHANT_SHOW", function()
+    local guid = UnitGUID("npc")
+    local id = FRP.isSecret(guid) and "secret" or guid and (FRP.creatureId(guid) or guid:match("^%a+")) or "none"
+    if merchants[id] then return end
+    merchants[id] = true
+    local record = place()
+    record.at, record.event, record.data = FRP.now(), "MERCHANT_SHOW", { npc = id, spoke = spoke }
+    FRP.keep("world", record, 100)
 end)
 
 -- Are other players' GUID, name and sex secret? Counted per context ("party", "none/combat"...).

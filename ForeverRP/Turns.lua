@@ -14,7 +14,7 @@ FRP.on("HEARTHSTONE_BOUND", function()
         local place, hearths = FRP.filled(FRP.placeName(FRP.plain(GetBindLocation()))), FRP.charTable("hearths")
         if not place or hearths[place] then return end
         hearths[place] = true
-        FRP.draft("hearth", { place = place })
+        FRP.draft("hearth", { place = place }, nil, { place = place })
     end)
 end)
 
@@ -101,7 +101,7 @@ FRP.on("CHAT_MSG_SYSTEM", function(_, text)
                 local toDeath = asked
                 if seen then toDeath = FRP.plain(UnitIsDeadOrGhost("target")) == true end
                 toDeath = toDeath and FRP.hardcore()
-                FRP.draftOnce(won and (toDeath and "duel_mortal" or "duel_won") or "duel_lost", { names = name })
+                FRP.draftOnce(won and (toDeath and "duel_mortal" or "duel_won") or "duel_lost", { names = name }, { names = { name } })
             end)
         end
     end
@@ -118,7 +118,7 @@ FRP.on("HARDCORE_DEATHS", function(_, text)
     for _, e in pairs(ForeverRPDB.encounters) do
         if e.name and not e.dead and (e.close or e.days >= 2) and plainly(e.name) == plainly(name) then
             e.dead = true
-            return FRP.draft("mourning", { names = first(e.name) })
+            return FRP.draft("mourning", { names = first(e.name) }, nil, { names = { first(e.name) } })
         end
     end
 end)

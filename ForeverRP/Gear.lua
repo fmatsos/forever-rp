@@ -121,7 +121,7 @@ local function look()
             if notoriety > renown and FRP.gearTexts(item, "note") then greatest, renown = item, notoriety end
         end
     end
-    if greatest and not FRP.onGear(FRP.gearTexts(greatest, "note"), greatest.name, renown) then return end
+    if greatest and not FRP.onGear(FRP.gearTexts(greatest, "note"), greatest, renown) then return end
     for _, id in ipairs(new) do known[id] = true end
 end
 local settling = false

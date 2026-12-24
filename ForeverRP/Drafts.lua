@@ -4,7 +4,8 @@ local _, FRP = ...
 -- (FRP.DRAFTS and FRP.PLACES, from the language packs), on today's page, in pale ink until the player keeps or discards it.
 -- None out of character. A draft one has not touched may still change during the day (one more death, one more name); once
 -- kept, changed or discarded, it is the player's.
--- entry.draft = { kind, names (of the people met), count (of the deaths), notoriety (of the deed) }
+-- entry.draft = { kind, and what it is about, by id: names (of people), count (of the deaths), map (region), spot, book, feast, place (of an
+-- inn), fact (of the legend), item, notoriety (of the deed) }. Those written up to 0.4.0 only have kind, names, count and notoriety.
 
 local function texts() return FRP.DRAFTS[FRP.lang] end
 -- One text of a list, not one already used this session as long as another is left.
@@ -100,7 +101,7 @@ end
 
 -- For the turns of a life (Turns.lua). draftOnce: once a day for each kind.
 FRP.draft = draft
-function FRP.draftOnce(kind, vars) if not todays(kind) then draft(kind, vars) end end
+function FRP.draftOnce(kind, vars, about) if not todays(kind) then draft(kind, vars, nil, about) end end
 
 ---------------------------------------------------------------- Deaths: one draft a day
 
@@ -204,7 +205,7 @@ FRP.on("ITEM_TEXT_READY", function()
     for _, day in pairs(read) do if day == today then n = n + 1 end end
     if n >= BOOKS_A_DAY then return end
     read[id] = today
-    FRP.addDraft(varied("book", write(text, { title = title })), FRP.journalMoment(), { kind = "book" })
+    FRP.addDraft(varied("book", write(text, { title = title })), FRP.journalMoment(), { kind = "book", book = id })
 end)
 
 ---------------------------------------------------------------- Regions
@@ -233,7 +234,7 @@ local function arrived()
     local places = FRP.PLACES[FRP.lang]
     places = places and side and places[kind] or places
     regionAt = time()
-    draft(kind, { place = info.name }, nil, nil, places and places[map])
+    draft(kind, { place = info.name }, nil, { map = map }, places and places[map])
 end
 FRP.on("PLAYER_ENTERING_WORLD", arrived)
 FRP.on("ZONE_CHANGED_NEW_AREA", arrived)
@@ -251,7 +252,7 @@ local function tellSpot()
     for _, day in pairs(told) do if day == today then n = n + 1 end end
     if told[id] or n >= SPOTS_A_DAY or IsInInstance() or UnitOnTaxi("player") or not wanted("Regions") then return end
     told[id] = today
-    FRP.addDraft(withMoment(write(FRP.spotText(spot, FRP.tone()), { place = FRP.plain(GetSubZoneText()) })), FRP.journalMoment(), { kind = "spot" })
+    FRP.addDraft(withMoment(write(FRP.spotText(spot, FRP.tone()), { place = FRP.plain(GetSubZoneText()) })), FRP.journalMoment(), { kind = "spot", spot = id })
 end
 FRP.on("PLAYER_REGEN_ENABLED", tellSpot)
 local function atSpot()
@@ -287,7 +288,7 @@ local function feast()
     for flag in pairs(FRP.feasts()) do
         if source[flag] and today - (told[flag] or 0) > SEASON then
             told[flag] = today
-            return FRP.addDraft(write(any(source[flag][FRP.tone()]), { place = FRP.placeName(FRP.plain(GetZoneText())) }), FRP.journalMoment(), { kind = "feast" })
+            return FRP.addDraft(write(any(source[flag][FRP.tone()]), { place = FRP.placeName(FRP.plain(GetZoneText())) }), FRP.journalMoment(), { kind = "feast", feast = flag })
         end
     end
 end
@@ -306,7 +307,7 @@ local function exchanged(guid, name)
     e.close = true
     name = name:match("^(%S+)") or name
     if e.days >= FRP.COMPANION_DAYS then
-        if not e.companion then draft("companion", { names = name }) end
+        if not e.companion then draft("companion", { names = name }, nil, { names = { name } }) end
         e.companion = true
         return
     end
@@ -342,9 +343,10 @@ local function leastDeed()
     end
     return least
 end
--- write_: the text, made only if it is told. Returns whether it was.
-local function tellDeed(notoriety, write_)
+-- about: { fact } or { item }. write_: the text, made only if it is told. Returns whether it was.
+local function tellDeed(notoriety, about, write_)
     if not wanted("Deeds") then return false end
+    about.kind, about.notoriety = "deed", notoriety
     if notoriety < GREAT then
         local count, today = FRP.charTable("smallDeeds"), FRP.today()
         if count.date ~= today then count.date, count.n = today, 0 end
@@ -352,13 +354,13 @@ local function tellDeed(notoriety, write_)
             local least, moment = leastDeed(), FRP.journalMoment()
             if not least or notoriety <= (least.draft.notoriety or 1) then return false end
             -- In place: the book may be open on it.
-            least.draft.notoriety, least.at, least.hour, least.place = notoriety, moment.at, moment.hour, moment.place
+            least.draft, least.at, least.hour, least.place = about, moment.at, moment.hour, moment.place
             FRP.rewriteDraft(least, write_())
             return true
         end
         count.n = count.n + 1
     end
-    FRP.addDraft(write_(), FRP.journalMoment(), { kind = "deed", notoriety = notoriety })
+    FRP.addDraft(write_(), FRP.journalMoment(), about)
     return true
 end
 function FRP.onDeed(fact)
@@ -366,14 +368,14 @@ function FRP.onDeed(fact)
     local kind = TEXTS[fact.kind]
     if not kind or kind == "deed" and not fact.matter then return end
     if kind ~= "deed" then
-        if not todays(kind) then draft(kind, { deed = fact.matter }) end -- once a day is enough
+        if not todays(kind) then draft(kind, { deed = fact.matter }, nil, { fact = fact.id }) end -- once a day is enough
         return
     end
-    tellDeed(fact.notoriety, function() return tell(kind, { deed = fact.matter }) end)
+    tellDeed(fact.notoriety, { fact = fact.id }, function() return tell(kind, { deed = fact.matter }) end)
 end
 -- A fine or a famous piece worn for the first time (Gear.lua).
-function FRP.onGear(texts, name, notoriety)
-    return tellDeed(notoriety, function() return varied("gear", write(any(texts), { item = name })) end)
+function FRP.onGear(texts, item, notoriety)
+    return tellDeed(notoriety, { item = item.id }, function() return varied("gear", write(any(texts), { item = item.name })) end)
 end
 
 ---------------------------------------------------------------- The first page

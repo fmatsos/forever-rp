@@ -418,4 +418,33 @@ FRP.meet("Player-1-0060", "Orik")
 ForeverRPDB.encounters["Player-1-0060"].first = time() - 7200
 local flags = FRP.situation("present", { name = "Orik", sex = 2, guid = "Player-1-0060" })
 assert(flags.stranger and not flags.known)
+-- The NPCs one goes back to: a visit a day, and how long one had been away.
+do
+    local at, day, guid, date_, time_ = 1797850000, "2026-12-21", unitGUID, date, time
+    function time() return at end
+    function date(format) return format == "%Y-%m-%d" and day or "2026-12-21 12:00:00" end
+    local function known() return ForeverRPCharDB.regulars and ForeverRPCharDB.regulars[1247] end
+    ForeverRPCharDB.regulars = nil
+    for _, other in ipairs({ "Player-1-0002", "GameObject-0-1-2-3-1247-00", "Item-1-0-400", secretwrap("Creature-0-1-2-3-1247-00") }) do
+        unitGUID = other
+        fire("QUEST_DETAIL")
+    end
+    unitGUID = nil
+    fire("QUEST_DETAIL")
+    assert(next(ForeverRPCharDB.regulars or {}) == nil, "a player, an object, an item, a secret, nobody")
+    unitGUID = "Creature-0-1-2-3-1247-00"
+    fire("GOSSIP_SHOW")
+    unitGUID = "Creature-0-1-2-3-1247-01" -- the same one, come back to the world
+    fire("MERCHANT_SHOW")
+    assert(known().days == 1 and known().away == 0 and known().lastDay == day)
+    at, day = at + 40 * 86400, "2027-01-30"
+    fire("GOSSIP_SHOW")
+    fire("QUEST_GREETING")
+    assert(known().days == 2 and known().away == 40, "still told after the visit itself is written down")
+    at, day = at + 86400, "2027-01-31"
+    FRP.sendGesture({ name = "Innkeeper", full = "Innkeeper", npc = true, guid = unitGUID }, { line = "salue.", raw = "salue.", text = "salue.", channel = "EMOTE" })
+    assert(known().days == 3 and known().away == 1)
+    unitGUID, date, time = guid, date_, time_
+    fire("GOSSIP_CLOSED")
+end
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
