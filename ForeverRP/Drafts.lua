@@ -6,7 +6,8 @@ local _, FRP = ...
 -- kept, changed or discarded, it is the player's.
 -- entry.draft = { kind, and what it is about, by id: names (of people), count (of the deaths), map (region), spot, book, feast, place (of
 -- an inn), fact (of the legend), item, notoriety (of the deed), n (of the chapter), skill (of a craft wished for), done (a wish that is
--- over), step, start and named (of a long story, Threads.lua) }. Those written up to 0.3.0 only have kind, names, count and notoriety.
+-- over), step, start and named (of a long story, Threads.lua),
+-- way (Ways.lua) }. Those written up to 0.3.0 only have kind, names, count and notoriety.
 
 local function texts() return FRP.DRAFTS[FRP.lang] end
 -- One text of a list, not one already used this session as long as another is left.
@@ -49,6 +50,12 @@ local function withMoment(text, known)
             for _, sentence in ipairs(tones[FRP.tone()]) do if not FRP.echoes(text, sentence) then list[#list + 1] = sentence end end
             for _ = 1, #list > 0 and (ORDINARY[flag] and 1 or 3) or 0 do subjects[#subjects + 1] = { flag = flag, list = list } end
         end
+    end
+    local notes = not known and mentioned.way ~= today and FRP.wayTexts("note") -- one's way (Ways.lua), like the subjects above
+    if notes then
+        local list = {}
+        for _, note in ipairs(notes) do if not FRP.echoes(text, note) then list[#list + 1] = note end end
+        if #list > 0 then subjects[#subjects + 1] = { flag = "way", list = list } end
     end
     if #subjects == 0 then return text end
     local subject = subjects[math.random(#subjects)]

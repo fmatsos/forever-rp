@@ -362,6 +362,8 @@ local function compose(s)
     legend.told = choose(legend.tellable)
     for i, entry in ipairs(legend.told) do legend.shown[i] = entry.text end
 
+    legend.way = FRP.wayEntry(s, hidden.way == true)
+
     kindness = math.min(kindness, KINDNESS_MAX)
     good, legend.confidence = good + kindness, legend.confidence + kindness
     -- Character: hidden facts still count, the player chooses what is told, not what was done.

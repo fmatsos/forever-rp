@@ -50,8 +50,11 @@ for token, label in pairs(FRP.EMOTE_LABELS) do assert(label.fr and label.en, tok
 assert(#FRP.EMOTE_AT_ME > 200, "French emote texts loaded")
 
 -- French elisions in both genders: the legend does not go through the gestures' finishing touch.
-for _, fact in ipairs(FRP.CATALOG) do
-    for _, source in ipairs(type(fact.fr) == "table" and fact.fr or { fact.fr }) do
+local told = {}
+for _, fact in ipairs(FRP.CATALOG) do told[#told + 1] = fact.fr end
+for _, way in pairs(FRP.WAY_TEXTS.fr) do told[#told + 1] = way.legend end
+for _, texts in ipairs(told) do
+    for _, source in ipairs(type(texts) == "table" and texts or { texts }) do
         for sex = 2, 3 do
             local out = " " .. FRP.render(source, sex, "Alliance"):lower()
             for _, bad in ipairs({ " que il", " que elle", " de elle", " de d'", " que qu'", " la a ", " le a ", " si il", " la est ", " le est " }) do assert(not out:find(bad, 1, true), out) end

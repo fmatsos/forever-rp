@@ -12,7 +12,10 @@ local function quoted(look)
     return FRP.filled(look) and grammar.open:gsub("^[ :%.]+", ""):gsub("^：", "") .. look .. grammar.close
 end
 
--- Lines for the tooltip: title, epithet, first sight, the best facts, character.
+-- What is said of the way one follows (Ways.lua), unless hidden; nothing of somebody unknown.
+function FRP.toldWay(legend) return legend.way and not legend.way.hidden and not legend.unknown and legend.way.text or nil end
+
+-- Lines for the tooltip: title, epithet, first sight, the best facts, the way, character.
 function FRP.tooltipLines()
     local legend, identity, lines = FRP.legend, FRP.identity(), {}
     if not legend then return lines end
@@ -21,6 +24,7 @@ function FRP.tooltipLines()
     add(legend.epithet, GOLD)
     add(quoted(identity.look), GREY)
     for i = 1, FRP.setting("tooltipFacts") do add(legend.shown[i], TEXT) end
+    add(FRP.toldWay(legend), TEXT)
     add(legend.character, GREY)
     add(legend.unknown, GREY)
     return lines
@@ -97,18 +101,21 @@ function FRP.factList(parent, width, choosing)
         local legend = FRP.legend
         if not legend then return end
         scroll.header:SetText(choosing and L.WHY_HINT or L.WHY_AXES:format(legend.good, legend.law, legend.confidence))
-        for i, entry in ipairs(legend.all) do
+        local entries = { unpack(legend.all) }
+        entries[#entries + 1] = legend.way
+        for i, entry in ipairs(entries) do
             local r = scroll.rows[i] or row(i)
             r.id = entry.fact.group
             if choosing then r.check:SetChecked(not entry.hidden) end
             r.phrase:SetText(entry.text)
-            local details = { FRP.source(entry.fact, FRP.lastSnapshot), dateText(entry.since), statusText(entry) }
+            local details = entry.way and { FRP.waySource(), entry.hidden and L.HIDDEN_FACT or nil }
+                or { FRP.source(entry.fact, FRP.lastSnapshot), dateText(entry.since), statusText(entry) }
             details[#details + 1] = axesText(entry.fact)
             r.source:SetText(table.concat(details, " · "))
             r:Show()
         end
-        for i = #legend.all + 1, #scroll.rows do scroll.rows[i]:Hide() end
-        child:SetHeight(40 + #legend.all * ROW_HEIGHT)
+        for i = #entries + 1, #scroll.rows do scroll.rows[i]:Hide() end
+        child:SetHeight(40 + #entries * ROW_HEIGHT)
     end
     return scroll
 end
@@ -126,7 +133,9 @@ local function update()
     sheet.epithet:SetText(legend.epithet or "")
     sheet.look:SetText(quoted(identity.look) or "")
     sheet.status:SetText(FRP.statusLabel(identity.status))
-    sheet.body:SetText(legend.unknown or table.concat(legend.shown, "\n"))
+    local told = { unpack(legend.shown) }
+    told[#told + 1] = FRP.toldWay(legend)
+    sheet.body:SetText(legend.unknown or table.concat(told, "\n"))
     sheet.character:SetText(legend.character or "")
     if sheet.why:IsShown() then sheet.why.fill() end
 end

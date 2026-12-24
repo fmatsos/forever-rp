@@ -59,12 +59,12 @@ local function checkbox(key, name, tooltip)
     return Settings.CreateCheckbox(category, shared(key, name), tooltip)
 end
 
--- choices: { { value, label, what it does }, ... }. get, set: for a setting of the character.
+-- choices: { { value, label, what it does }, ... }, or what gives them. get, set: for a setting of the character.
 local function dropdown(key, name, tooltip, choices, default, get, set)
     local setting = get and register(key, name, default, get, set) or shared(key, name)
     return Settings.CreateDropdown(category, setting, function()
         local container = Settings.CreateControlTextContainer()
-        for _, choice in ipairs(choices) do container:Add(choice[1], choice[2], choice[3]) end
+        for _, choice in ipairs(type(choices) == "function" and choices() or choices) do container:Add(choice[1], choice[2], choice[3]) end
         return container:GetData()
     end, tooltip)
 end
@@ -103,6 +103,18 @@ local function general()
     for _, tone in ipairs(FRP.TONES) do tones[#tones + 1] = { tone, FRP.tr(FRP.TONE_LABELS[tone]) } end
     dropdown("tone", L.OPT_TONE, L.OPT_TONE_TIP, tones, "auto",
         function() return FRP.identity().tone or "auto" end, function(value) FRP.identity().tone = value ~= "auto" and value or nil end)
+    local function ways()
+        local choices = { { "auto", L.WAY_AUTO }, unpack(FRP.wayNames()) }
+        choices[#choices + 1] = { "none", L.WAY_NONE }
+        return choices
+    end
+    if FRP.WAY_TEXTS[FRP.lang] then
+        only(function() return #FRP.wayNames() > 0 end, dropdown("way", L.OPT_WAY, L.OPT_WAY_TIP, ways, "auto",
+            function() return FRP.charTable("way").chosen or "auto" end, function(value)
+                FRP.charTable("way").chosen = value ~= "auto" and value or nil
+                FRP.scheduleRefresh()
+            end))
+    end
     header(L.OPT_WINDOWS)
     opens(L.OPT_SHEET, "ForeverRPSheet", FRP.toggleSheet)
     opens(L.JOURNAL, "ForeverRPJournal", FRP.toggleJournal)

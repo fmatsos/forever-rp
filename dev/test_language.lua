@@ -321,6 +321,43 @@ do
     for _, flag in ipairs({ "cloak", "helmet", "sword", "axe", "mace", "dagger", "staff", "shield" }) do assert((count[flag] or 0) >= 2, flag .. ": " .. (count[flag] or 0)) end
 end
 local sources = {}
+-- The ways of a class (Ways.lua): a language has the 27 or none. Their acts and speeches follow the rules of the others.
+if FRP.WAY_TEXTS[LANG] or COMPLETE[LANG] then
+    local texts = FRP.WAY_TEXTS[LANG]
+    for _, kind in ipairs({ "taken", "changed" }) do
+        for _, tone in ipairs(FRP.TONES) do
+            assert(#texts[kind][tone] >= 4, "way " .. kind .. " " .. tone)
+            for _, source in ipairs(texts[kind][tone]) do checkDraft(source, "way " .. kind .. " " .. tone) end
+        end
+    end
+    local heard = {} -- no way speaks, acts or is told like another
+    local function once(text, key)
+        assert(not heard[text], "twice, ways " .. key .. " and " .. tostring(heard[text]) .. ": " .. text)
+        heard[text] = key
+    end
+    for _, ways in pairs(FRP.WAYS) do
+        for _, way in ipairs(ways) do
+            local key = way[2]
+            local own = assert(texts[key], "no way " .. key)
+            assert(#own.legend >= 2 and #own.note >= 4 and #own.say >= 3 and #own.alone.think >= 2 and #own.alone.tend >= 1, "too few for the way " .. key)
+            check({ [LANG] = own.legend }, "way " .. key)
+            for _, source in ipairs(own.note) do checkDraft(source, "way " .. key) end
+            for _, text in ipairs(own.legend) do once(text, key) end
+            for _, acts in pairs(own.alone) do for _, act in ipairs(acts) do once(act[1], key) end end
+            local speech = {}
+            for _, pair in ipairs(own.say) do
+                once(pair[1], key)
+                assert(#pair == 2 or #pair == 4, "way " .. key .. ": rough and polite, or the four tones")
+                for _, text in ipairs(pair) do
+                    assert(not text:find("{", 1, true) and #text <= 110, #text .. " bytes, way " .. key .. ": " .. text)
+                    speech[#speech + 1] = { text, needs = {}, no = {}, uses = {} }
+                end
+            end
+            sources["alone way " .. key] = { acts = own.alone.think, manners = {}, speech = speech }
+            sources["alone tend way " .. key] = { acts = own.alone.tend, manners = {}, speech = {} }
+        end
+    end
+end
 for tone, source in pairs(FRP.PIECES[LANG]) do
     sources[tone] = source
     for gesture, own in pairs(source.gestures) do sources[tone .. " " .. gesture] = own end
@@ -387,6 +424,14 @@ end
 local ABOUT_ONE = {} -- the flags that tell of somebody else
 for flag in ([[npc stranger known companion guild younger seasoned liked man woman short tall samepeople dwarf gnome elf human orc troll tauren undead skyborne warrior
     paladin hunter rogue priest shaman mage warlock druid healer armored counter outofreach regular longgone]]):gmatch("%a+") do ABOUT_ONE[flag] = true end
+for key, way in pairs(FRP.WAY_TEXTS[LANG] or {}) do
+    for _, acts in pairs(way.alone or {}) do
+        for _, act in ipairs(acts) do
+            assert(not act[1]:find("{%a"), "to nobody: way " .. key .. ": " .. act[1])
+            for _, flag in ipairs(act.needs) do assert(not ABOUT_ONE[flag], flag .. " tells of somebody else, way " .. key .. ": " .. act[1]) end
+        end
+    end
+end
 if FRP.SOLO[LANG] then
     for _, tone in ipairs(FRP.TONES) do
         for _, gesture in ipairs(FRP.ALONE_ORDER) do
@@ -509,6 +554,9 @@ for _ = 1, 4000 do
         target, npc = FRP.NOBODY, false
     end
     local gesture = target.alone and any({ "rest", "look", "tend", "think" }) or npc and any({ "npc", "thanks", "farewell" }) or any({ "greet", "present", "friend", "toast", "battle", "victory", "thanks", "farewell" })
+    local class = any({ "WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID" })
+    local way = FRP.WAYS[class][math.random(3)][2]
+    function FRP.way() return way end
     local line, pieces = FRP.chooseLine(gesture, target)
     FRP.markPieces(pieces)
     count = count + 1
