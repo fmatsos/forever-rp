@@ -392,6 +392,8 @@ Also seen: the GUID of a player met bears another realm number than the characte
 5. **Testimonies**: offers after an encounter, `T`, Wilson threshold, consent.
 6. **Later**: replication in a guild, bonds of "travelling companion", MSP bridge.
 
+What comes next, version by version: [roadmap.md](roadmap.md).
+
 ## 13. Richer legend and situated gestures
 
 Decided on 2026-12-22. The addon speaks to strangers and must interest a player who is alone in having it; the exchange and the testimonies wait.
