@@ -163,7 +163,7 @@ function FRP.snapshot()
         factions = {}, skills = {}, quests = {}, stats = {}, zones = FRP.walkedZones(), cities = FRP.charTable("cities"), worn = FRP.wornItems(), zoneCount = 0,
         level = UnitLevel("player"), sex = UnitSex("player"), race = select(2, UnitRace("player")),
         faction = UnitFactionGroup("player"), guid = UnitGUID("player"),
-        honorKills = kills or 0, rank = warRank(top), dishonorable = ForeverRPCharDB.dishonorable or 0,
+        honorKills = not FRP.isSecret(kills) and kills or 0, rank = warRank(top), dishonorable = ForeverRPCharDB.dishonorable or 0,
     }
     local missing = {}
     for id in pairs(wanted.faction) do
@@ -183,8 +183,9 @@ function FRP.snapshot()
     -- The statistics and the maps come on their own: what they prove waits for them.
     local beginner = (s.level or 1) <= 5
     local maps = beginner or s.zoneCount > 0
-    local war = beginner or s.honorKills > 0 or s.rank > 0 -- told together; two zeros may be "not told yet"
-    s.answered = { stat = beginner or statistic(QUESTS_DONE) > 0, map = maps, zones = maps, rank = war, honorKills = war }
+    -- War: two zeros may be "not told yet". Kills prove that a rank of zero was told with them, never the other way round.
+    local ranked = beginner or top ~= nil and not FRP.isSecret(top) and (s.rank > 0 or s.honorKills > 0)
+    s.answered = { stat = beginner or statistic(QUESTS_DONE) > 0, map = maps, zones = maps, rank = ranked, honorKills = beginner or s.honorKills > 0 }
     if not missingLogged then -- factions never met, or unknown to this client: told once, to check the ids
         missingLogged = true
         table.sort(missing)

@@ -16,7 +16,7 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `PiecesFeasts.lua`, `Feasts.lua` | pieces and drafts for the feasts of the calendar (World.lua) |
 | `Moments.lua` | `moments`: the sentence of the moment added to a draft, by subject and tone: short, alone, true whenever the subject is (rain, inn, a feast...) |
 | `Deaths.lua` | `deaths`: how one died, by cause, by kind of creature and by tone; `{killer}` is the killer's name |
-| `Turns.lua` | `turns`: the turns of a life, by tone: a hearth, a first ride, duels, someone's death; and `last`, the last page in Hardcore, written by another hand: an opening, how the owner died, a closing |
+| `Turns.lua` | `turns`: the turns of a life, by tone: a hearth, a first ride, duels, someone's death, the `summit` of a craft (300, `{craft}` alone between two marks), a high rank of war (`command`); and `last`, the last page in Hardcore, written by another hand: an opening, how the owner died, a closing |
 | `Regulars.lua` | pieces added to the greetings of NPCs, for those one goes back to: `npc regular` (three different days), `npc longgone` (away for a month) |
 | `Chapters.lua` | `turns`: `chapter`, a look back in parts drawn apart (`opening lands deeds death deaths people closing`), and the wishes, `dream_see dream_learn` then `dream_land dream_craft` the day they come true |
 | `Threads.lua` | `turns`: `thread`, the long stories, by tone: `start` when one begins, `recall` on the page of its end (`today yesterday days long`: how long ago it began), `open` in a chapter for one left unfinished; `{start}` is "who, where", alone between two marks. `class`, by class and for every tone: a sentence that may follow `start`, without a mark |

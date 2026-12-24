@@ -183,6 +183,14 @@ FRP.onDeed({ id = "smith_1", kind = "craft", notoriety = 1, matter = "la forge",
 assert(not dream.about.done)
 FRP.onDeed({ id = "smith_2", kind = "craft", notoriety = 3, matter = "la forge", cond = { skill = 164, min = 225 } })
 assert(dream.about.done and last().draft.kind == "dream_craft" and last().text:find("Forge. Enfin.", 1, true), last().text)
+-- Straight to the summit: the wish has the page, not the summit; the next time, the summit.
+local summit = { id = "smith_3", like = "smith_2", kind = "craft", notoriety = 4, cond = { skill = 164, min = 300 } }
+FRP.keepDraft(wish({ kind = "dream_learn", skill = 164 }))
+before = count()
+FRP.onDeed(summit)
+assert(count() == before + 1 and last().draft.kind == "dream_craft")
+FRP.onDeed(summit)
+assert(last().draft.kind == "summit" and last().draft.fact == "smith_3")
 
 -- The NPCs one goes back to.
 do

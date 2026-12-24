@@ -103,7 +103,7 @@ local function recalled(text, fact)
 end
 
 local function draft(kind, vars, moment, about, place)
-    if not wanted(TOPICS[kind] or "Deeds") then return end
+    if not wanted(TOPICS[kind] or "Deeds") or not texts()[kind] then return end
     about = about or {}
     about.kind = kind
     FRP.addDraft(recalled(tell(kind, vars, place), about.fact), moment or FRP.journalMoment(), about)
@@ -387,7 +387,12 @@ function FRP.onDeed(fact)
     local kind = TEXTS[fact.kind]
     if not kind or kind == "deed" and not fact.matter then return end
     if kind == "craft" and FRP.dreamOfCraft(fact) then return end
-    if fact.like or fact.cond.rank and fact.notoriety >= GREAT then return end -- a summit: these texts are those of one who learns
+    -- The summit of a craft, a high rank of war: the texts above are those of one who learns.
+    if fact.like then
+        local craft = C_SkillInfo.GetSkillLineInfoByID(fact.cond.skill)
+        return craft and FRP.filled(craft.name) and draft("summit", { craft = craft.name }, nil, { fact = fact.id }) -- each: it comes but once
+    end
+    if fact.cond.rank and fact.notoriety >= GREAT then return FRP.draftOnce("command", {}, { fact = fact.id }) end
     if kind ~= "deed" then
         if not todays(kind) then draft(kind, { deed = fact.matter }, nil, { fact = fact.id }) end -- once a day is enough
         return

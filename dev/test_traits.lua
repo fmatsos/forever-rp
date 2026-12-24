@@ -103,14 +103,29 @@ assert(look(13, 5000).rank_13.since)
 ForeverRPCharDB.facts, ForeverRPCharDB.lookedFor, ForeverRPCharDB.legendSince = nil, nil, nil
 look(0, 30)
 assert(look(3, 30).rank_3.since)
--- A summit has no page: the texts of the journal are those of one who learns. Nor does it make one less kind.
+-- The kills late after the rank, the rank late after the kills: neither is news.
+ForeverRPCharDB.facts, ForeverRPCharDB.lookedFor, ForeverRPCharDB.legendSince = nil, nil, nil
+look(10, 0)
+for id, known in pairs(look(10, 5000)) do if facts[id] and facts[id].cond.honorKills then assert(known.since == false, id) end end
+for _, missing in ipairs({ "nil", "secret" }) do
+    ForeverRPCharDB.facts, ForeverRPCharDB.lookedFor, ForeverRPCharDB.legendSince = nil, nil, nil
+    function GetPVPLifetimeStats() if missing == "secret" then return secretwrap(5000), secretwrap(14) end return 5000, nil end
+    FRP.refresh()
+    assert(look(10, 5000).rank_10.since == false, missing)
+end
+-- A summit and a high rank have pages of their own: the others are those of one who learns. Each summit, one rank a day. Nor does a summit make one less kind.
 local function pages() local n = 0 for _, day in ipairs(FRP.journal()) do n = n + #day.entries end return n end
 ForeverRPCharDB.journal = {}
-local before = pages()
-for _, id in ipairs({ "smith_3", "rank_10", "rank_14" }) do FRP.onDeed(facts[id]) end
-assert(pages() == before)
-FRP.onDeed(facts.rank_3)
-assert(pages() == before + 1)
+for kind, text in pairs({ summit = "Au sommet : {craft}.", command = "On me suit.", war = "Contre eux." }) do
+    FRP.DRAFTS.fr[kind] = {}
+    for _, tone in ipairs(FRP.TONES) do FRP.DRAFTS.fr[kind][tone] = { text } end
+end
+skillsByID[356], skillsByID[185] = { name = "Pêche", rank = 300 }, { name = "", rank = 300 }
+for _, id in ipairs({ "fishing_3", "smith_3", "cooking_3", "rank_10", "rank_14", "rank_3" }) do FRP.onDeed(facts[id]) end
+local kinds, told_ = {}, {}
+for _, day in ipairs(FRP.journal()) do for _, entry in ipairs(day.entries) do kinds[entry.draft.kind], told_[#told_ + 1] = entry.text, entry.draft.fact end end
+assert(table.concat(told_, " ") == "fishing_3 smith_3 rank_10 rank_3", table.concat(told_, " ") .. ": a craft without a name has no page")
+assert( kinds.summit:find("Au sommet : Forge.", 1, true) and kinds.command:find("On me suit.", 1, true) and kinds.war:find("Contre eux.", 1, true), kinds.summit)
 skillsByID[129] = { name = "Secourisme", rank = 299 }
 FRP.refresh()
 local good = FRP.legend.good

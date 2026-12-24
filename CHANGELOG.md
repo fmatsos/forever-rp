@@ -14,7 +14,8 @@ What changes for the player, version by version.
   tints the journal. What you have bought in the legacy trees suggests some.
 - **Write your own scenes**: in the options, page Lines, tick a box and the lines of your own gesture are played in order, one click each. Without
   {target} in them, they are offered when you stand alone; with your target too, if you wish.
-- **Nineteen new facts in the legend**: the summit of each craft, the heroes of the Darkspear Islands, the high ranks of war.
+- **Nineteen new facts in the legend**: the summit of each craft, the heroes of the Darkspear Islands, the high ranks of war. The day one reaches the
+  summit of a craft or a high rank, the journal has a page for it.
 
 ### Known limits
 

@@ -121,7 +121,8 @@ do
         end
     end
     -- The turns of a life, and the last page, which another hand writes.
-    for kind, need in pairs({ hearth = { 5, "place" }, mount = { 5 }, duel_won = { 5, "names" }, duel_lost = { 5, "names" }, duel_mortal = { 4, "names" }, mourning = { 5, "names" } }) do
+    for kind, need in pairs({ hearth = { 5, "place" }, mount = { 5 }, duel_won = { 5, "names" }, duel_lost = { 5, "names" }, duel_mortal = { 4, "names" }, mourning = { 5, "names" },
+        summit = { 6, "craft" }, command = { 5 } }) do
         for _, tone in ipairs(FRP.TONES) do
             assert(#drafts[kind][tone] >= need[1], kind .. " " .. tone)
             for _, source in ipairs(drafts[kind][tone]) do checkDraft(source, kind .. " " .. tone, need[2]) end

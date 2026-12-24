@@ -143,6 +143,7 @@ Decided on 2026-12-24. One version, three subjects, and the scenes written by th
 
 - **Challenges**: ranks of war, Darkspear Islands, a craft at 300: nineteen facts (`edition = 6`). Each is proved by the character's own data, the rank by
   `GetPVPLifetimeStats` (the highest ever held): no achievement is asked for, since another character of the account may have earned it.
+  A craft at 300 and the ranks 10, 13 and 14 have pages of their own in the journal (`summit`, `command`: 44 texts in each language).
 - **Traits** (`Traits.lua`): ten, two at most, chosen in the options: gourmand, diplomat, traveller, studious, cautious, hardworking, superstitious, boastful,
   melancholy, miserly. Each adds its own pieces and notes, and doubles the weight of the pieces and moments that suit it.
 - **The legacy trees only suggest**: the options mark the two traits that the ranks bought speak for. Nothing is chosen for the player, since the
