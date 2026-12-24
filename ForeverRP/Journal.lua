@@ -16,7 +16,7 @@ FRP.journalUnsaved = false
 
 function FRP.journal() return FRP.charTable("journal") end
 
-function FRP.today() return date("%Y-%m-%d", time() - NEW_DAY) end
+function FRP.today(ago) return date("%Y-%m-%d", time() - NEW_DAY - (ago or 0) * 86400) end -- ago: so many days before
 -- Today's page, once something is written on it.
 function FRP.todaysPage()
     local journal = FRP.journal()

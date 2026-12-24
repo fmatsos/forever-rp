@@ -155,7 +155,7 @@ do
         for _, tone in ipairs(FRP.TONES) do
             all(drafts.thread.start[tone], 8, "thread start " .. tone, "start")
             all(drafts.thread.open[tone], 5, "thread open " .. tone, "start")
-            for age, least in pairs({ today = 4, days = 6, long = 6 }) do all(drafts.thread.recall[age][tone], least, "thread " .. age .. " " .. tone, "start") end
+            for age, least in pairs({ today = 4, yesterday = 2, days = 6, long = 6 }) do all(drafts.thread.recall[age][tone], least, "thread " .. age .. " " .. tone, "start") end
         end
         for class in ("WARRIOR PALADIN HUNTER ROGUE PRIEST SHAMAN MAGE WARLOCK DRUID"):gmatch("%a+") do all(drafts.thread.class[class], 4, "thread " .. class) end
     end

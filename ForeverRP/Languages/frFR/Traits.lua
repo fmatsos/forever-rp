@@ -16,7 +16,7 @@ FRP.addLanguage("fr", { traits = {
             "Partager son repas, c'est déjà veiller sur quelqu'un.",
         },
         say = {
-            { "Je goûte d'abord, je cause après.", "Permettez que je goûte avant de me prononcer." },
+            { "Moi, je goûte toujours avant de causer.", "J'ai pour règle de goûter avant de me prononcer." },
             { "Un bon ragoût, et me voilà d'aplomb pour la semaine.", "Peu de choses me réconfortent autant qu'un plat longuement mijoté." },
             { "Si ça manque de sel, je le dis. J'y peux rien.", "Je ne sais pas taire qu'un plat manque de sel. Pardonnez-le-moi." },
             { "La bonne cuisine, je la flaire de loin. Jamais raté mon coup.", "J'ai le nez fin pour les bonnes marmites, et j'en suis assez [fier|fière]." },

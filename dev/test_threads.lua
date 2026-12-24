@@ -3,13 +3,14 @@ local FRP = FRP_NS
 local day_, now = "2026-11-21", 1797850000
 local realTime = time
 function time(at) return at and realTime(at) or now end
-function date(format, at) return format == "%Y-%m-%d" and day_ or "2026-12-21 12:00:00" end
+local eve -- the day before
+function date(format, at) return format == "%Y-%m-%d" and (at and at < now - 86400 and eve or day_) or "2026-12-21 12:00:00" end
 math.random = function(a, b) return b and a or a or 0.9 end -- the last of a list; neither a frame nor a sentence of the moment
 local function tones(text) local t = {} for _, tone in ipairs(FRP.TONES) do t[tone] = { text } end return t end
 local D = FRP.DRAFTS.fr
 D.deed = tones("Fait : {deed}.")
 D.thread = { start = tones("Début : {start}."), class = {}, open = tones("En suspens : {start}."),
-    recall = { today = tones("Ce matin : {start}."), days = tones("Naguère : {start}."), long = tones("Jadis : {start}.") } }
+    recall = { today = tones("Ce matin : {start}."), yesterday = tones("Hier : {start}."), days = tones("Naguère : {start}."), long = tones("Jadis : {start}.") } }
 D.chapter = {}
 for _, part in ipairs({ "opening", "lands", "deeds", "death", "deaths", "people", "closing" }) do D.chapter[part] = tones(part .. ".") end
 
@@ -55,7 +56,9 @@ assert(#entries() == 1 and thread(VANCLEEF).step == FIRST)
 -- Its end recalls it, by its age; a deed without a thread recalls nothing.
 local function ending() FRP.onDeed({ id = VANCLEEF, kind = "deed", notoriety = 3, matter = "la fin de VanCleef", cond = { quest = 166 } }) return last().text end
 assert(ending():find("Ce matin : Brenna, Le Puits de la forge.", 1, true), last().text)
-day_, now = "2026-11-23", now + 2 * 86400
+eve, day_, now = day_, "2026-11-22", now + 86400
+assert(ending():find("Hier : Brenna, Le Puits de la forge.", 1, true), last().text)
+eve, day_, now = day_, "2026-11-23", now + 86400
 assert(ending():find("Naguère : Brenna", 1, true), last().text)
 now = now + 30 * 86400
 assert(ending():find("Jadis : Brenna", 1, true), last().text)

@@ -108,8 +108,8 @@ FRP.addLanguage("fr", { ways = {
     },
     marksman = {
         legend = { "{Il|Elle} peut attendre fort longtemps le bon instant, sans un tremblement.", "On raconte que rien de ce qui bouge au loin n'échappe à son œil." },
-        note = { "Il me faut un seul trait, mais le bon. Le reste n'est que bruit.", "Quand je vise, le monde se réduit à un point, et mes soucis restent dehors.", "Un trait lâché trop tôt ne revient pas. Une parole non plus.", "Même sans rien à viser, je me surprends à juger les distances." },
-        say = { { "J'ai l'œil. Ce qui bouge là-bas, je le vois avant les autres.", "J'ai bon œil : ce qui bouge au loin, je le vois avant les autres." }, { "Attendre, moi, ça me gêne pas. C'est rater qui me gêne.", "Attendre ne me gêne pas. C'est manquer mon but qui me gêne." }, { "Mieux vaut un seul tir juste que tout un carquois gâché.", "Mieux vaut un tir juste que tout un carquois gâché." } },
+        note = { "Il me faut un seul coup, mais le bon. Le reste n'est que bruit.", "Quand je vise, le monde se réduit à un point, et mes soucis restent dehors.", "Un coup parti trop tôt ne revient pas. Une parole non plus.", "Même sans rien à viser, je me surprends à juger les distances." },
+        say = { { "J'ai l'œil. Ce qui bouge là-bas, je le vois avant les autres.", "J'ai bon œil : ce qui bouge au loin, je le vois avant les autres." }, { "Attendre, moi, ça me gêne pas. C'est rater qui me gêne.", "Attendre ne me gêne pas. C'est manquer mon but qui me gêne." }, { "Mieux vaut un seul tir juste que dix tirs gâchés.", "Mieux vaut un tir juste que dix tirs gâchés." } },
         alone = {
             think = { { "plisse les yeux pour jauger un point au loin", nil, nil, "eyes" }, { "mesure en pensée la distance et la force du vent", "outdoors", nil, "head" } },
             tend = { { "se repose les yeux sous la paume avec grand soin", nil, nil, "hand eyes" } },
@@ -271,7 +271,7 @@ FRP.addLanguage("fr", { ways = {
             tend = { { "secoue des traces de roussi sur sa manche", nil, nil, "hand" } },
         },
         toward = {
-            greet = { { "lance à {target} un bonjour vif et pressé", nil, nil, "voice" }, { "agite une main impatiente et joyeuse pour saluer {target}", nil, nil, "hand" } },
+            greet = { { "lance à {target} un salut vif et pressé", nil, nil, "voice" }, { "agite une main impatiente et joyeuse pour saluer {target}", nil, nil, "hand" } },
             battle = { { "trépigne d'impatience et encourage {target} du regard", nil, "mounted selftauren selfundead", "body eyes" } },
         },
     },
@@ -319,11 +319,11 @@ FRP.addLanguage("fr", { ways = {
         note = { "Ce qui est trop fragile pour tenir doit tomber. Je n'y vois aucune cruauté.", "La puissance me démange. La retenir me demande plus d'effort que la lâcher.", "Devant un beau mur, je cherche malgré moi par où il céderait.", "La ruine va vite, bâtir est long. Je sais de quel côté je suis." },
         say = { { "Ce qui me gêne, je le réduis en cendres. Simple.", "Ce qui me gêne finit en cendres. C'est fort simple." }, { "Rien tient pour toujours, pas même les murailles.", "Rien ne tient éternellement, pas même les murailles." }, { "Ombre et feu, ça fait pas dans la dentelle.", "L'ombre et le feu ne font guère dans la délicatesse." } },
         alone = {
-            think = { { "jauge du regard un mur comme pour en trouver la faille", nil, nil, "eyes" }, { "fait craquer ses doigts avec un air sombre", nil, nil, "hand" } },
+            think = { { "jauge du regard les alentours comme pour y trouver une faille", nil, nil, "eyes" }, { "fait craquer ses doigts avec un air sombre", nil, nil, "hand" } },
             tend = { { "essuie la suie au bout de ses doigts", nil, nil, "hand" } },
         },
         toward = {
-            greet = { { "salue {target} d'un signe de tête franc et un peu brusque", nil, nil, "head" }, { "lève brusquement la main vers {target} en guise de bonjour", nil, nil, "hand" } },
+            greet = { { "salue {target} d'un signe de tête franc et un peu brusque", nil, nil, "head" }, { "lève brusquement la main vers {target} pour {le|la} saluer", nil, nil, "hand" } },
             battle = { { "bombe le torse et lance à {target} un rire d'encouragement", nil, "selftauren selfundead", "body voice" } },
         },
     },

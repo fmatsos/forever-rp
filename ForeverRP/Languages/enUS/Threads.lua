@@ -56,6 +56,12 @@ FRP.addLanguage("en", { turns = { thread = {
                 "All in one day, the cheek of it: {start}.", "{start}. Until today I had never heard of any of it.",
                 "Fresh from today's batch of beginnings: {start}.", "Began today, and I had no notion what I was in for: {start}." },
         },
+        yesterday = {
+            noble = { "It was only yesterday that this began: {start}.", "{start}. Yesterday I took it for a modest errand." },
+            rough = { "Only got into this yesterday: {start}.", "{start}. Hadn't even heard of it the day before yesterday." },
+            mysterious = { "Yesterday, a first thread: {start}. Already I hold its end.", "{start}. A single night lies between that beginning and this." },
+            jovial = { "And yesterday I thought it was a small favour: {start}!", "{start}. That was yesterday, and it already feels like ten pages." },
+        },
         days = {
             noble = {
                 "It was not today that this began: {start}.", "{start}. There it started, and I have carried it with me since.",

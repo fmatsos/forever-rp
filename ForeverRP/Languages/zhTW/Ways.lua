@@ -169,7 +169,7 @@ FRP.addLanguage("tw", { ways = {
             tend = { { "踮起腳試了試步子有沒有聲響", nil, "selftauren mounted", "body" } },
         },
         toward = {
-            greet = { { "從{target}身旁靜靜走過只在擦身時微微點頭", nil, "mounted", "head body" }, { "半轉過身朝{target}無聲地抬了抬兩指", nil, nil, "hand" } },
+            greet = { { "與{target}擦身時只微微點了點頭", nil, "mounted", "head body" }, { "半轉過身朝{target}無聲地抬了抬兩指", nil, nil, "hand" } },
             battle = { { "與{target}無聲地交換了一個眼神", nil, nil, "eyes" } },
         },
     },

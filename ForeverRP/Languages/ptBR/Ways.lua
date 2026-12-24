@@ -108,7 +108,7 @@ FRP.addLanguage("pt", { ways = {
     },
     marksman = {
         legend = { "{Ele|Ela} enxerga o que os outros só percebem quando já está em cima.", "A calma no olhar {dele|dela} faz pensar que a distância não existe." },
-        note = { "Gosto do silêncio antes do tiro, porque nele tudo fica claro.", "Antes de soltar a corda, aquieto tudo por dentro. O tiro começa aí.", "Reparo em coisas miúdas ao longe e tropeço nas que estão perto.", "Quando erro, não culpo o vento. Volto ao ponto onde a mão tremeu." },
+        note = { "Gosto do silêncio antes do tiro, porque nele tudo fica claro.", "Antes de disparar, aquieto tudo por dentro. O tiro começa aí.", "Reparo em coisas miúdas ao longe e tropeço nas que estão perto.", "Quando erro, não culpo o vento. Volto ao ponto onde a mão tremeu." },
         say = { { "Um tiro só, e bem dado.", "Um só disparo certeiro basta, quase sempre." }, { "De longe eu vejo melhor que de perto.", "Meus olhos se sentem mais à vontade nas grandes distâncias." }, { "Mão quieta, olho aberto. É o segredo.", "Mão firme e olhar atento: não há outro segredo." } },
         alone = {
             think = { { "fecha um olho e mede um ponto distante com o polegar", nil, nil, "hand eyes" }, { "fixa o horizonte sem piscar", nil, nil, "eyes" } },
@@ -215,7 +215,7 @@ FRP.addLanguage("pt", { ways = {
         note = { "O raio não se manda. Pede-se, e ele vem se quiser.", "Debaixo dos pés há algo antigo que não dorme. Gosto de saber que escuta.", "Chamar o fogo é a parte fácil. Difícil é despedi-lo com educação.", "O ar fica com gosto de metal antes da trovoada. Essa hora é minha." },
         say = { { "Trovão pra mim é conversa boa.", "Para mim, o trovão é uma voz antiga e familiar." }, { "Peço licença até pra pedra.", "Tenho o costume de pedir licença aos elementos." }, { "Fogo tem gênio; eu respeito.", "Trato o fogo com o respeito que ele exige." } },
         alone = {
-            think = { { "ergue o rosto como quem cheira uma tempestade", nil, nil, "head face" }, { "bate o pé no chão e espera a resposta da terra", nil, "mounted", "body" } },
+            think = { { "ergue o rosto como quem cheira uma tempestade", "outdoors", nil, "head face" }, { "bate o pé no chão e espera a resposta da terra", nil, "mounted", "body" } },
             tend = { { "esfarela um torrão entre os dedos e o devolve ao chão", "outdoors", "mounted", "hand" } },
         },
         toward = {

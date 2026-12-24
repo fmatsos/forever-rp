@@ -73,6 +73,12 @@ FRP.addLanguage("pt", { turns = { thread = {
                 "Para constar, a ideia de começar isso é fresquinha, de hoje: {start}.",
             },
         },
+        yesterday = {
+            noble = { "Foi ontem mesmo que isto começou: {start}.", "{start}. Ontem, tomei isto por um modesto serviço." },
+            rough = { "Entrei nessa ontem: {start}.", "{start}. Começou ontem e hoje já tá feito." },
+            mysterious = { "Ontem, um primeiro fio: {start}. Já tenho na mão a outra ponta.", "{start}. Uma só noite separa aquele começo de hoje." },
+            jovial = { "E ontem eu achava que era só um favorzinho: {start}!", "{start}. Foi ontem, e já parece assunto para dez páginas." },
+        },
         days = {
             noble = {
                 "Teve início dias atrás, com um primeiro serviço: {start}.",

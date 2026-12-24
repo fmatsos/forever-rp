@@ -71,7 +71,7 @@ end)
 function FRP.recallThread(id)
     local thread, source = begun()[id], texts()
     if not thread or not thread.start or not source then return nil end
-    local age = thread.day == FRP.today() and "today" or time() - thread.at < LONG and "days" or "long"
+    local age = thread.day == FRP.today() and "today" or thread.day == FRP.today(1) and "yesterday" or time() - thread.at < LONG and "days" or "long"
     return D.write(D.any(source.recall[age][FRP.tone()]), { start = thread.start })
 end
 

@@ -338,7 +338,7 @@ FRP.addLanguage("de", { ways = {
         },
     },
     combat = {
-        legend = { "Wird es irgendwo handgreiflich, ist {er|sie} mittendrin und grinst noch dabei.", "{Er|Sie} hat flinke Klingen, flinke Füße und ein Mundwerk, das beiden in nichts nachsteht." },
+        legend = { "Wird es irgendwo handgreiflich, ist {er|sie} mittendrin und grinst noch dabei.", "{Er|Sie} hat flinke Hände, flinke Füße und ein Mundwerk, das beiden in nichts nachsteht." },
         note = {
             "Am wohlsten ist mir, wenn alles schnell gehen muss. Dann grüble ich nicht.",
             "Frechheit hat mich schon weiter gebracht als jede Vorsicht.",

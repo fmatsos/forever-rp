@@ -142,7 +142,7 @@ FRP.addLanguage("de", { traits = {
     hardworking = {
         label = "Fleiß",
         note = {
-            "Ohne etwas zu tun werde ich unruhig. Meine Hände wollen Arbeit.",
+            "Ohne etwas zu tun, werde ich unruhig. Meine Hände wollen Arbeit.",
             "Gute Arbeit braucht kein Lob. Dass sie hält, genügt mir.",
             "Eins nach dem anderen. So wird auch der größte Haufen klein.",
             "Halbfertiges verfolgt mich bis in den Schlaf.",

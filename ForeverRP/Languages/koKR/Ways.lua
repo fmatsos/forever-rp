@@ -156,7 +156,7 @@ FRP.addLanguage("ko", { ways = {
                 { "{target}에게 빈 손바닥을 듬직하게 펴 보인다", nil, nil, "hand" },
             },
             battle = {
-                { "{target} 앞쪽으로 자리를 옮겨 넓은 등으로 앞을 가려 준다", nil, "mounted", "body" },
+                { "{target} 앞쪽으로 자리를 옮겨 제 등으로 앞을 가려 준다", nil, "mounted", "body" },
             },
         },
     },
@@ -284,7 +284,7 @@ FRP.addLanguage("ko", { ways = {
         alone = {
             think = {
                 { "귀를 기울여 멀리서 오는 기척을 가린다", nil, nil, "head" },
-                { "눈을 가늘게 뜨고 먼 풀숲의 움직임을 좇는다", nil, nil, "head eyes" }
+                { "눈을 가늘게 뜨고 먼 풀숲의 움직임을 좇는다", "outdoors", nil, "head eyes" }
             },
             tend = {
                 { "장갑에 붙은 짐승 털을 하나씩 떼어 낸다", "gloves", nil, "hand" }
@@ -353,7 +353,7 @@ FRP.addLanguage("ko", { ways = {
         },
         alone = {
             think = {
-                { "흙 한 줌을 흘려 보며 바람의 방향을 가늠한다", nil, nil, "hand" },
+                { "흙 한 줌을 흘려 보며 바람의 방향을 가늠한다", "outdoors", nil, "hand" },
                 { "덫줄을 단단히 묶고 당겨 본다", nil, nil, "hand" }
             },
             tend = {
@@ -599,7 +599,7 @@ FRP.addLanguage("ko", { ways = {
         alone = {
             think = {
                 { "두 발을 벌려 땅을 단단히 디디고 무게를 아래로 싣는다", nil, "mounted", "body" },
-                { "손바닥을 펴 바람의 무게를 가늠한다", nil, nil, "hand" }
+                { "손바닥을 펴 바람의 무게를 가늠한다", "outdoors", nil, "hand" }
             },
             tend = {
                 { "손에 묻은 흙먼지를 탁탁 털어 낸다", nil, nil, "hand" }
@@ -633,7 +633,7 @@ FRP.addLanguage("ko", { ways = {
         },
         alone = {
             think = {
-                { "손목을 돌리며 손끝에 감기는 바람을 느낀다", nil, nil, "hand body" },
+                { "손목을 돌리며 손끝에 감기는 바람을 느낀다", "outdoors", nil, "hand body" },
                 { "발뒤꿈치를 들고 제자리에서 가볍게 몸을 튕긴다", nil, "mounted selftauren", "body" }
             },
             tend = {
@@ -913,7 +913,7 @@ FRP.addLanguage("ko", { ways = {
         },
         alone = {
             think = {
-                { "고개를 젖혀 하늘을 오래 올려다본다", nil, nil, "head eyes" },
+                { "고개를 젖혀 하늘을 오래 올려다본다", "outdoors", nil, "head eyes" },
                 { "두 손바닥을 나란히 펴 양쪽의 무게를 견주어 본다", nil, nil, "hand" }
             },
             tend = {

@@ -17,7 +17,7 @@ FRP.addLanguage("es", { traits = {
             { "De una olla al fuego no me aparta ni un ogro.", "El aroma de un buen guiso es capaz de torcer mis planes." },
             { "Antes de morder, yo huelo. Manías que tiene [uno|una].", "Procuro catar despacio, para distinguir cada especia." },
             { "Con el queso no respondo de mí.", "Confieso que un buen queso vence toda mi templanza." },
-            { "Guiso regular, pero me como hasta el mío.", "Cocinar para otros me alegra tanto como sentarme a comer." },
+            { "Me como cualquier cosa, hasta lo que guiso yo.", "Cocinar para otros me alegra tanto como sentarme a comer." },
         },
         alone = {
             think = { { "se relame pensando en algún plato", nil, nil, "face" }, { "repite en voz baja los ingredientes de una receta para no olvidarlos", nil, nil, "voice" } },
@@ -69,7 +69,7 @@ FRP.addLanguage("es", { traits = {
         },
         alone = {
             think = { { "dibuja en el aire las curvas de una ruta imaginaria", nil, nil, "hand" }, { "calcula a media voz las jornadas que harían falta para llegar muy lejos", nil, nil, "voice" } },
-            tend = { { "comprueba que las suelas aguanten otra caminata", nil, nil, "eyes body" } },
+            tend = { { "comprueba que las suelas aguanten otra caminata", nil, "selftauren", "eyes body" } },
             rest = { { "se sienta y estira las piernas sin dejar de mover los pies", nil, "mounted", "body" } },
             look = { { "otea el horizonte como si ya estuviera eligiendo rumbo", "outdoors", nil, "eyes" } },
         },
@@ -205,7 +205,7 @@ FRP.addLanguage("es", { traits = {
             "Escribo para que algo de estos días se quede cuando hayan pasado.",
         },
         say = {
-            { "Tengo el ánimo como un día de llovizna, ya se me pasará.", "A veces se me va el santo al cielo: los recuerdos llegan sin avisar." },
+            { "Tengo el ánimo como un día de llovizna, ya se me pasará.", "A veces me quedo en las nubes: los recuerdos llegan sin avisar." },
             { "Lo que más me gusta es lo que ya no está, mira qué gracia.", "Guardo especial cariño a cuanto el tiempo se ha llevado." },
             { "Me sé canciones tristes para aburrir a un regimiento.", "Las melodías antiguas me conmueven más de lo que sabría explicar." },
             { "Las cosas bonitas me dejan [blando|blanda].", "La belleza, cuando es breve, me deja sin palabras." },
@@ -229,7 +229,7 @@ FRP.addLanguage("es", { traits = {
             "Llevo las cuentas al día. Los números, al menos, no engañan.",
         },
         say = {
-            { "¿Gratis? Entonces sí.", "Rara vez rechazo aquello que no me cuesta nada." },
+            { "Lo que es gratis siempre me viene bien.", "Rara vez rechazo aquello que no me cuesta nada." },
             { "Yo invito otro día. Otro, muy lejano.", "En cuestión de convites, me temo que soy de natural reservado." },
             { "Con un remiendo más, cualquier trapo queda como nuevo.", "No veo razón para reemplazar lo que aún presta servicio." },
             { "A mí el primer precio me da la risa.", "Acostumbro a regatear; lo considero una muestra de sensatez." },

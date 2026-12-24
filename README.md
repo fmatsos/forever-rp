@@ -18,10 +18,10 @@ from the game itself: its quests, its people, its places, its feasts.
 
 | | |
 |---|---|
-| **Legend** | Your reputations, crafts, deeds and honour, told the way people of the world would: "He is often heard at the anvil", never "Blacksmithing 60". Nearly 1,500 facts, from every land and both sides, the stories of Forever included. A newcomer has a modest legend; an epithet and a character come with time. *Why?* shows where each line comes from. |
+| **Legend** | Your reputations, crafts, deeds and honour, told the way people of the world would: "He is often heard at the anvil", never "Blacksmithing 60". Some 1,500 facts, from every land and both sides, the stories of Forever included. A newcomer has a modest legend; an epithet and a character come with time. *Why?* shows where each line comes from. |
 | **Gestures** | Target a friendly player or NPC: a small bar offers what suits the moment, such as introducing yourself, greeting, raising a glass or taking leave. Hover to read the line, click to play it. |
 | **Alone** | Stand still for a moment with nobody targeted: rest, look around, tend your gear, bear the rain. The bar goes away as soon as you walk. |
-| **Scenes** | Three steps, one click each: a halt on the road, an evening at the inn, a drink shared, a parting. Or write your own, alone or with someone, with as many steps as you like. |
+| **Scenes** | Three steps, one click each: a halt on the road, an evening at the inn, a drink shared, a parting. Or write your own, alone or with someone, with two steps or more. |
 | **Movements** | Each gesture comes with a game emote that moves your character: a nod, a bow, a wave, a raised glass. |
 | **Replies** | When someone aims an emote at you, the same bar offers fitting answers, one click each. |
 | **Journal** | A book with a page for each day you play, one click away on the minimap: write in it, read it aloud, hand its pages to another player or send them by letter. The addon drafts what happens to you, for you to keep, change or discard. [More](#the-journal). |
@@ -41,7 +41,7 @@ What the addon says is generated from the data extracted from the game, so that 
 
 | From the game | In the addon |
 |---|---|
-| Quests: the 5,636 whose text or objective can be read, sorted one by one, those of Forever included | Nearly 1,500 facts of the legend, proven by quests, reputations, crafts and statistics |
+| Quests: the 5,636 whose text or objective can be read, sorted one by one, those of Forever included | Some 1,500 facts of the legend, proven by quests, reputations, crafts and statistics |
 | People: 924 looked at, those with a role or something to say | Words written for 717 of them |
 | Named places: 920 looked at | A draft of the journal for about 600 of them, 44 regions and six capitals |
 | Calendar | Gestures, words and a page of the journal for the feasts |

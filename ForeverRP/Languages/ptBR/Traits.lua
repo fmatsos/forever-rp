@@ -161,7 +161,7 @@ FRP.addLanguage("pt", { traits = {
             { "Número, sonho, coceira na mão: tudo quer dizer algo.", "Creio que nada acontece sem antes dar algum sinal." },
             { "Pássaro cantando na hora errada me deixa com o pé atrás.", "Um pássaro que canta fora de hora me inquieta." },
             { "Se a orelha esquenta, alguém tá falando de mim.", "Quando me arde a orelha, sei que alguém fala de mim." },
-            { "Quando a sorte tá boa, eu fico bem quieto.", "Quando a fortuna me sorri, evito comentar, para que não se vá." },
+            { "Quando a sorte tá boa, eu fico bem [quieto|quieta].", "Quando a fortuna me sorri, evito comentar, para que não se vá." },
             { "Tenho umas manias pra espantar azar, eu sei.", "Guardo certos ritos contra o infortúnio que talvez pareçam estranhos." },
         },
         alone = {

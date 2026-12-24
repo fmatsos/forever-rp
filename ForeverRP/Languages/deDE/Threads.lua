@@ -74,6 +74,12 @@ FRP.addLanguage("de", { turns = { thread = {
                 "Wer hätte gedacht, dass ein einziger Tag dafür reicht: {start}.",
             },
         },
+        yesterday = {
+            noble = { "Erst gestern nahm dies seinen Anfang: {start}.", "{start}. Gestern hielt ich es noch für einen bescheidenen Dienst." },
+            rough = { "Gestern erst reingeraten: {start}.", "{start}. Gestern ging's los, heute ist's erledigt." },
+            mysterious = { "Gestern ein erster Faden: {start}. Schon halte ich sein Ende.", "{start}. Nur eine Nacht liegt zwischen jenem Anfang und heute." },
+            jovial = { "Und gestern dachte ich noch, es wäre ein kleiner Gefallen: {start}!", "{start}. Das war gestern, und es fühlt sich an wie zehn Seiten." },
+        },
         days = {
             rough = {
                 "Vor ein paar Tagen ging's los: {start}.",

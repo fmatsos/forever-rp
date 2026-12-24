@@ -69,8 +69,8 @@ FRP.addLanguage("en", { traits = {
         },
         alone = {
             think = { { "traces the bends of a remembered coast with one finger", nil, nil, "hand" }, { "murmurs the names of far places one after another", nil, nil, "voice" } },
-            tend = { { "kneads the calves that have carried so far", nil, "mounted", "hand body" } },
-            rest = { { "stretches out the legs but keeps glancing at the horizon", nil, "mounted", "body eyes" } },
+            tend = { { "kneads the calves that have carried [him|her] so far", nil, "mounted", "hand body" } },
+            rest = { { "stretches out the legs but keeps glancing at the horizon", "outdoors", "mounted", "body eyes" } },
             look = { { "shades the eyes and studies what lies farthest off", nil, nil, "eyes hand" } },
         },
     },
