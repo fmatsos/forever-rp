@@ -179,7 +179,7 @@ do
     end
     for _, kind in ipairs({ "sword", "axe", "mace", "dagger", "staff", "polearm", "bow", "gun", "crossbow", "wand", "fist", "shield", "head", "shoulders", "chest", "cloak" }) do
         local fine = FRP.FINE[LANG][kind]
-        assert(#fine.note == 4 and #fine.say == 2, kind)
+        assert(#fine.note == 4 and (#fine.say == 2 or #fine.say == 4), kind)
         for _, what in ipairs({ "note", "say" }) do for _, list in ipairs(fine[what]) do
             assert(#list >= 2, kind .. " " .. what)
             for _, source in ipairs(list) do name(source, "item", what .. " " .. kind) end
@@ -264,6 +264,17 @@ do
         look(spot, "spot " .. id, true)
     end
     assert(n > 580, n .. " spots")
+end
+
+-- The mysterious and the jovial address people their own way, also in what is written once for the polite tones.
+for _, pair in ipairs(FRP.GRAMMAR[LANG].familiar or {}) do
+    for _, tone in ipairs({ "mysterious", "jovial" }) do
+        FRP.identity().tone = tone
+        for id in pairs(FRP.PEOPLE[LANG]) do assert(not FRP.wordsFor(id, tone)[1][1]:find(pair[1], 1, true), tone .. " " .. id) end
+    end
+    FRP.identity().tone = "noble"
+    assert(FRP.addressed(pair[1]) == pair[1])
+    FRP.identity().tone = nil
 end
 
 -- Something for every moment and every piece of gear, in each tone for the weather, the fight and the return.

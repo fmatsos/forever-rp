@@ -17,6 +17,13 @@ function FRP.tr(texts) return texts[FRP.lang] or texts.en end
 function FRP.grammar() return FRP.GRAMMAR[FRP.lang] or FRP.GRAMMAR.en end
 -- Between two sentences: nothing in the languages without spaces.
 function FRP.space() return FRP.grammar().pairs and "" or " " end
+-- A text written for the three polite tones, as one's own tone addresses people (grammar.familiar).
+function FRP.addressed(text)
+    local tone = FRP.tone()
+    if tone ~= "mysterious" and tone ~= "jovial" then return text end
+    for _, pair in ipairs(FRP.grammar().familiar or {}) do text = text:gsub(pair[1], pair[2]) end
+    return text
+end
 -- Texts given in the order { rough, noble, mysterious, jovial }, or { rough, polite }: the one of a tone.
 local ORDER = { rough = 1, noble = 2, mysterious = 3, jovial = 4 }
 function FRP.byTone(texts, tone) return texts[ORDER[tone]] or texts[2] end
@@ -141,6 +148,8 @@ end
 --   forbidden           game terms a character never says, lower case (tests)
 --   date                day, month and year as the language writes them, "%d/%m/%Y" when absent
 --   list                between the items of a list, ", " when absent
+--   familiar            { { "polite pronoun", "familiar one" }, ... }: what the mysterious and the jovial say, in a text written once for the
+--                       three polite tones; absent: the same words for the three
 --   label               "faction: standing", "%s: %s" when absent
 --   declines            names are declined: the client's DeclineName is asked for
 --   inn                 words that name an inn in a place's name, lower case

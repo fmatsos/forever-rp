@@ -50,6 +50,7 @@ end
 function FRP.creatureId(guid) return guid and tonumber(guid:match("^Creature%-%d+%-%d+%-%d+%-%d+%-(%d+)%-")) end
 local spoken = {} -- text -> piece, the same table each time (Generator.lua leaves out those already said)
 function FRP.spokenPiece(text)
+    text = FRP.addressed(text)
     spoken[text] = spoken[text] or { text, needs = {}, no = {}, uses = {} }
     return spoken[text]
 end

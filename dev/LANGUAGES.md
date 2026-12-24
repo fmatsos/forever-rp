@@ -96,6 +96,8 @@ A line is an **act**, sometimes a **manner**, sometimes a **speech**: `{ text, n
 - **Speech** is what is between the quotes: one to three short sentences ending with a mark. In introductions
   (`needs = "present"`) and only there, it has `{me}`, one's name. `{salutation}` is good morning or good evening. Mark with `npc` what is said to an
   NPC, and exclude `npc` where it would be odd. It must suit nearly any situation its flags allow.
+- `{ rough, polite }` serves three tones with one text. Where these do not address people alike, either `grammar.familiar` changes the pronoun
+  for the mysterious and the jovial (Chinese), or the four texts are written (Korean, whose verbs carry it).
 - Agreement: `{m|f}` with the target, `[m|f]` with oneself. The rough tone is familiar, the others polite, in whatever way
   the language does it; keep the same address within a tone.
 - Tones: noble (courteous, grave), rough (warm under it), mysterious (hints, secrets, dry), jovial (cheerful, self-mocking).
