@@ -50,13 +50,73 @@ end
 function FRP.creatureId(guid) return guid and tonumber(guid:match("^Creature%-%d+%-%d+%-%d+%-%d+%-(%d+)%-")) end
 local ORDER = { rustre = 1, noble = 2, mysterious = 3, jovial = 4 }
 local spoken = {} -- text -> piece, the same table each time (Generator.lua leaves out those already said)
+function FRP.spokenPiece(text)
+    spoken[text] = spoken[text] or { text, needs = {}, no = {}, uses = {} }
+    return spoken[text]
+end
 function FRP.wordsFor(id, tone)
     local people = FRP.PEOPLE[FRP.lang]
     local texts = id and people and people[id]
     if not texts then return nil end
-    local text = texts[ORDER[tone]] or texts[2]
-    spoken[text] = spoken[text] or { text, needs = {}, no = {}, uses = {} }
-    return { spoken[text] }
+    return { FRP.spokenPiece(texts[ORDER[tone]] or texts[2]) }
+end
+
+---------------------------------------------------------------- The same thing, never said twice alike
+
+-- FRP.FRAMES[lang][kind] = { open, close }, lists by tone: short sentences that go before or after any text of that kind ("say" to
+-- someone who wears a fine piece, "gear", "book", "death" in the journal). One of them most of the time, both now and then, none that
+-- repeats a word, nor one heard lately.
+local ALONE, BOTH, ROOM = 0.15, 0.2, 200 -- shares of the draws; bytes the chat keeps for what is said, with its frame
+local heard, turn = {}, 0
+local function frame(list, text, kind)
+    local best, oldest = {}, nil
+    for _, sentence in ipairs(list) do
+        if (kind ~= "say" or #text + #sentence < ROOM) and not FRP.echoes(text, sentence) then
+            local last = heard[sentence] or 0
+            if not oldest or last < oldest then best, oldest = {}, last end
+            if last == oldest then best[#best + 1] = sentence end
+        end
+    end
+    local drawn = #best > 0 and best[math.random(#best)] or nil
+    if not drawn then return nil end
+    turn = turn + 1
+    heard[drawn] = turn
+    return kind == "say" and drawn or FRP.renderGesture(drawn, 2, {}) -- what is said is rendered with its line
+end
+function FRP.framed(kind, text)
+    local frames, roll = FRP.FRAMES[FRP.lang] and FRP.FRAMES[FRP.lang][kind], math.random()
+    if not frames or roll < ALONE then return text end
+    local tone, space, side = FRP.tone(), FRP.grammar().pairs and "" or " ", math.random(2)
+    local asks = kind == "say" and (text:find("%?$") or text:find("？", -3, true)) -- a question waits for its answer
+    if asks then side = 1 end
+    if roll > 1 - BOTH or side == 1 then
+        local before = frame(frames.open[tone], text, kind)
+        text = before and before .. space .. text or text
+    end
+    if not asks and (roll > 1 - BOTH or side == 2) then
+        local after = frame(frames.close[tone], text, kind)
+        text = after and text .. space .. after or text
+    end
+    return text
+end
+
+---------------------------------------------------------------- Books, plaques, tombs
+
+-- FRP.BOOKS[lang][object id] = { name = its title, rough, noble, mysterious, jovial } or { ..., rough, polite }. Forever has given new
+-- objects to some old plaques; else the title tells.
+local SAME = { [696295] = 25329, [696296] = 25330, [696297] = 25331, [696298] = 25332, [696299] = 25333 } -- the statues of Stormwind
+local byTitle
+function FRP.bookFor(guid, title, tone)
+    local books = FRP.BOOKS[FRP.lang]
+    if not books then return nil end
+    if not byTitle then
+        byTitle = {}
+        for id, book in pairs(books) do byTitle[book.name] = id end
+    end
+    local id = guid and tonumber(guid:match("^GameObject%-%d+%-%d+%-%d+%-%d+%-(%d+)%-"))
+    id = id and (SAME[id] or id)
+    if not books[id or 0] then id = title and byTitle[title] end
+    if id then return id, books[id][ORDER[tone]] or books[id][2] end
 end
 
 ---------------------------------------------------------------- Places that have a name

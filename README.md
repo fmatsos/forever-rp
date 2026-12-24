@@ -42,6 +42,8 @@ What the addon says is generated from the data extracted from the game, so that 
 | People: 924 looked at, those with a role or something to say | Words written for 717 of them |
 | Named places: 920 looked at | A draft of the journal for about 600 of them, 44 regions and six capitals |
 | Calendar | Gestures, words and a page of the journal for the feasts |
+| Books, plaques, tombs: 89 | What your character thinks of them, in the journal |
+| Gear: every rare and epic piece | 285 famous ones have their own words, the others those of their type |
 | Names in each language | The client's own, for places, peoples, factions and characters, even those it leaves in English |
 
 1. **Extract.** The tables of the client, and public databases for the texts of quests and people, give the facts: who, where, what.
@@ -51,8 +53,8 @@ What the addon says is generated from the data extracted from the game, so that 
    game term, leftover markup or a line too long for the chat.
 
 Nothing is generated while you play: the texts come with the addon, which only draws and assembles them. The texts of the quests
-themselves are not in this repository. Not everything in the game is used: books and famous items, for instance, are not yet, and
-some quests of Forever are only known by their title and objective.
+themselves are not in this repository. Not everything in the game is used, and some quests of Forever are only known by their title and
+objective. Scripts tell what each update of the game changes: see [dev/UPDATING.md](dev/UPDATING.md).
 
 ## How the lines are made
 
@@ -106,6 +108,7 @@ flowchart LR
 - **The movement** follows the words: a nod if the line speaks of the head, a bow if it bows, a raised glass for a toast.
 - **The person.** Some 700 people of the world have words written for them: one does not talk to a king as one does to the
   brewer of Kharanos.
+- **What they wear.** Greeting a player near you, your character may remark on a famous or an epic piece of theirs.
 - **The feasts.** Winter Veil, Hallow's End or the Midsummer Fire Festival bring their own acts and words while they last.
 
 ### Few repeats
@@ -154,21 +157,22 @@ The addon writes what it saw happen, in the first person and in your character's
 | Draft | When |
 |---|---|
 | Prologue | Once, on a blank journal: who you are, your craft, what you have already done |
-| Deaths | One per day, completed if you die again |
+| Deaths | One per day, completed if you die again: a fall, drowning, fire, or the creature that did it, by its name |
 | Regions and cities | The first time you set foot in a region you had not explored, or in a capital with the addon; never from the back of a griffon |
 | Named places | When you linger somewhere that has a story: about 600 villages, ruins, mines and camps; two a day at most |
 | Feasts | Once per feast, when you rest |
+| Books, plaques, tombs | The first time you read one of 89 of them; three a day at most |
 | People met | When gestures went both ways with another player; one per day, with every name |
-| Deeds, crafts and factions | When a new fact enters your legend; three small deeds a day at most, the great ones always |
+| Deeds, crafts, factions, gear | When a new fact enters your legend, or the first time you wear a remarkable piece; three small ones a day at most, the great ones always |
 
-Each language has about 3,000 texts for them, spread over the four tones. Two times in three, the text for a region or a
+Each language has more than 5,000 texts for them, spread over the four tones. Two times in three, the text for a region or a
 capital is one written for that very place: 44 regions and six capitals, seen by a visitor, by an enemy or by one of their own.
 
 Most drafts also get a sentence of the moment, before or after: the rain, the hour, the inn, the company, a feast. The same event
 is therefore rarely told twice the same way.
 
 Each one waits for you: **keep** it, **change** it or **discard** it. Once you have, the addon does not touch it again. A draft
-only states what the addon knows: never how you died, nor what others said or did. Nothing is noted out of character, and each kind
+only states what the addon knows, never what others said or did, and never the name of a player who killed you. Nothing is noted out of character, and each kind
 can be turned off.
 
 ### Sharing it
@@ -264,6 +268,8 @@ npm test                                # every language
 node run.mjs frFR                       # one language
 node run.mjs frFR test_gestures.lua     # one test
 ```
+
+`dev/update/` follows the updates of the game: what is new, gone or renamed, and how to add texts ([guide](dev/UPDATING.md)).
 
 The design, the rules the texts follow and what was measured on the Forever client are in
 [docs/conception.md](docs/conception.md) (in French).

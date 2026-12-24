@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Writes widget_methods.lua: every widget method of the Forever client, for the strict test stub.
 
-    curl -sLo /tmp/ketho/WidgetAPI.lua https://raw.githubusercontent.com/Ketho/BlizzardInterfaceResources/forever/Resources/WidgetAPI.lua
-    python3 -I gen_widget_methods.py /tmp/ketho/WidgetAPI.lua
+    curl -sLo ketho/WidgetAPI.lua https://raw.githubusercontent.com/Ketho/BlizzardInterfaceResources/forever/Resources/WidgetAPI.lua
+    python3 -I gen_widget_methods.py ketho/WidgetAPI.lua
 """
 import re
 import sys

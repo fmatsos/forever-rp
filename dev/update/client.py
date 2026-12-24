@@ -1,13 +1,15 @@
-"""What the update scripts share: the tables of the client and the tooltips of its things, kept in dev/update/cache/ (never
+"""What the update scripts share (Python 3.10 or later): the tables of the client and the tooltips of its things, kept in dev/update/cache/ (never
 committed: these are the game's own texts). Only ids are sent out. Standard library only."""
 import csv
 import json
+import sys
 import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8")  # names in every script, wherever the output goes
 HERE = Path(__file__).resolve().parent
 ADDON = HERE.parent.parent / "ForeverRP"
 CACHE = HERE / "cache"
@@ -73,3 +75,7 @@ def known():
 def lua(text):
     """The inside of a Lua string."""
     return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
+def write(path, text):
+    path.write_text(text, encoding="utf-8", newline="\n")

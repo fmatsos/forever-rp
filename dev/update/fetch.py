@@ -25,7 +25,9 @@ def main():
         data = client.get(f"https://wago.tools/db2/{name}/csv?product={client.PRODUCT}&locale={locale}&build={build}")
         if not data.startswith(b"ID") and b"ID" not in data[:400]:
             sys.exit(f"{name} {locale}: not a table")
-        path.write_bytes(data)
+        part = path.with_suffix(".part")
+        part.write_bytes(data)
+        part.replace(path)  # never half a table
         print(path.name)
         time.sleep(1)
     print(f"now: python3 dev/update/report.py {build}")

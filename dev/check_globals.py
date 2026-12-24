@@ -7,9 +7,9 @@ Blizzard table listed below, nor defined by the addon, is reported. ALL_CAPS nam
 are not checked.
 
     for f in GlobalAPI FrameXML Frames; do
-      curl -sLo /tmp/ketho/$f.lua https://raw.githubusercontent.com/Ketho/BlizzardInterfaceResources/forever/Resources/$f.lua
+      curl -sLo ketho/$f.lua https://raw.githubusercontent.com/Ketho/BlizzardInterfaceResources/forever/Resources/$f.lua
     done
-    python3 -I check_globals.py /tmp/ketho
+    python3 -I check_globals.py ketho
 """
 import re
 import sys

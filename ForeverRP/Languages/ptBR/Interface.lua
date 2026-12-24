@@ -6,7 +6,7 @@ local _, FRP = ...
 
 local ui = {
     HELP = "/frp: ficha do personagem | /frp journal: seu diário | /frp options: opções | /frp help: esta ajuda | probe: sondar este cliente | rate: teste de taxa de mensagens de addon (30 mensagens para si mesmo) | ping [whisper <nome>|yell|party|guild]: pedir resposta a outros clientes Forever RP | click: janela de teste do chat (envia um emote visível) | simulate: restrições de masmorras e chefes, simuladas | log: últimas linhas do registro",
-    PROBE_DONE = "sondagem salva (%d/%d APIs). Recarregue ou saia do jogo e leia no servidor.",
+    PROBE_DONE = "sondagem salva (%d/%d APIs). Recarregue ou saia do jogo: o resultado estará em SavedVariables/ForeverRP.lua.",
     PROBE_WAIT = "mensagens enviadas a si mesmo, as respostas são registradas por %d segundos.",
     RATE_DONE = "teste de taxa: %d enviadas, %d aceitas, %d recebidas, primeira recusa: %s.",
     PING_SENT = "ping %s enviado em %s (resultado %s).",
@@ -187,7 +187,8 @@ local ui = {
     OPT_DEATHS = "Suas mortes",
     OPT_REGIONS = "Regiões e cidades descobertas",
     OPT_PEOPLE = "Pessoas encontradas",
-    OPT_DEEDS = "Feitos, ofícios e facções",
+    OPT_DEEDS = "Feitos, ofícios, facções e equipamento",
+    OPT_BOOKS = "Livros e placas lidos",
     OPT_READ = "Canal da leitura em voz alta",
     OPT_MINIMAP = "Botão do diário no minimapa", MINIMAP_HINT = "Clique para abrir ou fechar o diário. Arraste para mover o botão em volta do minimapa.",
     JOURNAL_SHARE = "Enviar",

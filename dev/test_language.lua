@@ -23,7 +23,7 @@ local function check(texts, where)
     end
 end
 for _, fact in ipairs(FRP.CATALOG) do
-    check(fact, fact.id)
+    if fact.cond.worn then check({ [LANG] = fact[LANG]:gsub("{objet}", "Sulfuras") }, fact.id) else check(fact, fact.id) end
     if fact.epithet then check(fact.epithet, fact.id .. " epithet") end
     if fact.past then check(fact.past, fact.id .. " past") end
 end
@@ -57,7 +57,7 @@ local NEEDED = { travel = "lieu", capital = "lieu", home = "lieu", enemy = "lieu
     companion = "noms", deed = "affaire", opening = "moi", done = "affaires" }
 local MARKS = { ".", "!", "?", "…", "。", "！", "？" }
 local function ends(text, marks) for _, mark in ipairs(marks) do if text:sub(-#mark) == mark then return true end end end
-local told, journalVars = {}, { lieu = "Tanaris", moi = "Borin", noms = "Aldric, Brenna", affaire = "le croc", Affaire = "Le croc", affaires = "le croc" }
+local told, journalVars = {}, { lieu = "Tanaris", moi = "Borin", noms = "Aldric, Brenna", affaire = "le croc", Affaire = "Le croc", affaires = "le croc", tueur = "Vagash", titre = "Le dernier Gardien", objet = "Sulfuras" }
 local function checkDraft(source, where, key, free)
     where = where .. ": " .. source
     assert(not told[source], "twice, " .. where)
@@ -67,13 +67,13 @@ local function checkDraft(source, where, key, free)
         found, before, after = found:sub(2, -2), source:sub(1, before - 1):gsub("%s+$", ""), source:sub(after):gsub("^%s+", "")
         assert(found:lower() == key, "{" .. found .. "}, " .. where)
         keys = keys + 1
-        if not free and (key == "lieu" or key == "affaire") then
+        if not free and (key == "lieu" or key == "affaire" or key == "tueur" or key == "titre" or key == "objet") then
             local colon = ends(before, { ":", "：" })
             assert(before == "" or colon or ends(before, MARKS), "before {" .. found .. "}, " .. where)
             local stop
             for _, mark in ipairs(MARKS) do stop = stop or after:sub(1, #mark) == mark end
             assert(stop, "after {" .. found .. "}, " .. where)
-            assert(key == "lieu" or (found == "affaire") == (colon or false), "capital, " .. where)
+            assert(key ~= "affaire" or (found == "affaire") == (colon or false), "capital, " .. where)
         end
     end
     assert((keys > 0) == (key ~= nil), "{" .. tostring(key) .. "}, " .. where)
@@ -119,6 +119,50 @@ do
             assert(#list >= least, "moment " .. flag .. " " .. tone .. ": " .. #list .. " sentences, " .. least .. " wanted")
         end
     end
+    -- How one died, what one read, what is worn, and the frames around them.
+    local function name(source, key, where) -- {key} at most, alone between two marks: any name, with or without an article
+        assert(not source:gsub("{" .. key .. "}", ""):find("{%a+}"), where .. ": " .. source)
+        checkDraft(source, where, source:find("{" .. key .. "}", 1, true) and key or nil)
+    end
+    local NAMELESS = { chute = true, noyade = true, feu = true, vase = true, fatigue = true, joueur = true }
+    for cause, least in pairs({ chute = 12, noyade = 10, feu = 10, vase = 8, fatigue = 8, creature = 16, meute = 12, joueur = 10,
+        bete = 5, dragon = 5, demon = 5, elementaire = 5, geant = 5, mortvivant = 5, humanoide = 5, machine = 5 }) do
+        for _, tone in ipairs(FRP.TONES) do
+            local list = FRP.DEATHS[LANG][cause][tone]
+            assert(#list >= least, cause .. " " .. tone .. ": " .. #list)
+            for _, source in ipairs(list) do
+                assert((not NAMELESS[cause]) == (source:find("{tueur}", 1, true) ~= nil), source)
+                name(source, "tueur", "death " .. cause)
+            end
+        end
+    end
+    local books = 0
+    for id, book in pairs(FRP.BOOKS[LANG]) do
+        books = books + 1
+        assert(book.name ~= "" and (#book == 2 or #book == 4), "book " .. id)
+        for _, source in ipairs(book) do name(source, "titre", "book " .. id) end
+    end
+    assert(books >= 89, books .. " books")
+    local pieces = {}
+    for _, known in pairs(FRP.FAMOUS) do pieces[known.id] = true end
+    for id in pairs(pieces) do
+        local own = FRP.GEAR[LANG][id]
+        assert(own and #own.note >= 1 and #own.say >= 1, "gear " .. id)
+        for _, what in ipairs({ "note", "say" }) do for _, source in ipairs(own[what]) do name(source, "objet", what .. " " .. id) end end
+    end
+    for _, kind in ipairs({ "sword", "axe", "mace", "dagger", "staff", "polearm", "bow", "gun", "crossbow", "wand", "fist", "shield", "head", "shoulders", "chest", "cloak" }) do
+        local fine = FRP.FINE[LANG][kind]
+        assert(#fine.note == 4 and #fine.say == 2, kind)
+        for _, what in ipairs({ "note", "say" }) do for _, list in ipairs(fine[what]) do
+            assert(#list >= 2, kind .. " " .. what)
+            for _, source in ipairs(list) do name(source, "objet", what .. " " .. kind) end
+        end end
+    end
+    for _, kind in ipairs({ "say", "gear", "book", "death" }) do for _, side in ipairs({ "open", "close" }) do for _, tone in ipairs(FRP.TONES) do
+        local list = FRP.FRAMES[LANG][kind][side][tone]
+        assert(#list >= 12, kind .. " " .. side .. " " .. tone .. ": " .. #list)
+        for _, source in ipairs(list) do checkDraft(source, "frame " .. kind) end
+    end end end
     -- Those of a place: two a tone for a region, one for a capital, {lieu} or not.
     local places = FRP.PLACES[LANG]
     local function checkPlace(texts, least, where)

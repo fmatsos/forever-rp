@@ -4,7 +4,7 @@ local _, FRP = ...
 
 local ui = {
     HELP = "/frp : fiche du personnage | /frp journal : votre journal | /frp options : réglages | /frp help : cette aide | probe : sonder ce client | rate : test de débit des messages addon (30 messages à soi-même) | ping [whisper <nom>|yell|party|guild] : demander aux autres clients Forever RP de répondre | click : fenêtre de test du chat (envoie une emote visible) | simulate : restrictions de donjon et de boss, simulées | log : dernières lignes du registre technique",
-    PROBE_DONE = "sonde enregistrée (%d/%d API). Faites /reload ou déconnectez-vous, puis lisez-la sur le serveur.",
+    PROBE_DONE = "sonde enregistrée (%d/%d API). Faites /reload ou déconnectez-vous : le résultat sera dans SavedVariables/ForeverRP.lua.",
     PROBE_WAIT = "messages à soi-même envoyés, les réponses sont notées pendant %d secondes.",
     RATE_DONE = "test de débit : %d envoyés, %d acceptés, %d reçus, premier refus : %s.",
     PING_SENT = "ping %s envoyé sur %s (résultat %s).",
@@ -171,7 +171,8 @@ local ui = {
     OPT_DEATHS = "Vos morts",
     OPT_REGIONS = "Régions et villes découvertes",
     OPT_PEOPLE = "Personnes rencontrées",
-    OPT_DEEDS = "Exploits, métiers et factions",
+    OPT_DEEDS = "Exploits, métiers, factions, équipement",
+    OPT_BOOKS = "Livres et plaques lus",
     OPT_READ = "Canal de lecture à voix haute",
     OPT_MINIMAP = "Bouton du journal sur la minicarte", MINIMAP_HINT = "Cliquez pour ouvrir ou fermer le journal. Faites glisser pour déplacer le bouton autour de la minicarte.",
     JOURNAL_SHARE = "Partager",

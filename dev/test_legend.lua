@@ -26,7 +26,7 @@ fire("ADDON_LOADED", "ForeverRP")
 -- Just after login the client has not sent the quests yet: shown, but nothing written in the history.
 completedQuests = {}
 fire("PLAYER_ENTERING_WORLD")
-timers[1]()
+for i = 1, #timers do timers[i]() end
 timers = {}
 assert(FRP.lastSnapshot.complete == false and ForeverRPCharDB.legendSince == nil and ForeverRPCharDB.facts.smith_1 == nil)
 -- Quests there, but the reputations still on their way: read again a little later, without any message.

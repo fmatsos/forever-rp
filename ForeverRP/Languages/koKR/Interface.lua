@@ -59,7 +59,7 @@ local roles = {
 
 local ui = {
     HELP = "/frp: 캐릭터 정보창 | /frp journal: 일지 | /frp options: 설정 | /frp help: 도움말 | probe: 클라이언트 점검 | rate: 애드온 메시지 속도 시험 (자신에게 30개) | ping [whisper <이름>|yell|party|guild]: 다른 Forever RP 사용자에게 응답 요청 | click: 대화창 시험 (보이는 감정 표현을 보냄) | simulate: 던전·우두머리 제한 모의 시험 | log: 마지막 기록",
-    PROBE_DONE = "점검 결과를 저장했습니다 (API %d/%d). UI를 다시 불러오거나(/reload) 접속을 종료한 뒤 서버에서 읽으십시오.",
+    PROBE_DONE = "점검 결과를 저장했습니다 (API %d/%d). UI를 다시 불러오거나(/reload) 접속을 종료하면 SavedVariables/ForeverRP.lua에 기록됩니다.",
     PROBE_WAIT = "자신에게 메시지를 보냈습니다. %d초 동안 응답을 기록합니다.",
     RATE_DONE = "속도 시험: %d개 보냄, %d개 수락, %d개 받음, 첫 거부: %s.",
     PING_SENT = "ping %s 전송, 경로 %s (결과 %s).",
@@ -240,7 +240,8 @@ local ui = {
     OPT_DEATHS = "나의 죽음",
     OPT_REGIONS = "발견한 지역과 도시",
     OPT_PEOPLE = "만난 사람들",
-    OPT_DEEDS = "업적, 기술, 진영",
+    OPT_DEEDS = "업적, 기술, 진영, 장비",
+    OPT_BOOKS = "읽은 책과 비문",
     OPT_READ = "낭독 채널",
     OPT_MINIMAP = "미니맵에 일지 버튼 표시", MINIMAP_HINT = "클릭하면 일지를 열거나 닫습니다. 끌면 버튼을 미니맵 둘레로 옮깁니다.",
     JOURNAL_SHARE = "공유",

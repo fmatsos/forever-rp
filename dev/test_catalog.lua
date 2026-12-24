@@ -7,7 +7,7 @@ local function check(text, where)
     for _, source in ipairs(variants) do
         assert(source ~= "", where .. " has no text")
         for sex = 2, 3 do
-            local out = FRP.render(source, sex, "Alliance")
+            local out = FRP.render(source:gsub("{objet}", "Sulfuras"), sex, "Alliance")
             assert(not out:find("[{}|]"), where .. ": " .. out)
             local lower = out:lower()
             assert(not lower:find("%f[%a]xp%f[%A]"), where .. ": xp")

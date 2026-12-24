@@ -4,7 +4,7 @@ local _, FRP = ...
 
 local ui = {
     HELP = "/frp: character sheet | /frp journal: your journal | /frp options: settings | /frp help: this help | probe: probe this client | rate: addon message rate test (30 messages to yourself) | ping [whisper <name>|yell|party|guild]: ask other Forever RP clients to answer | click: chat test window (sends a visible emote) | simulate: dungeon and boss restrictions, simulated | log: last log lines",
-    PROBE_DONE = "probe saved (%d/%d APIs). Reload or log out, then read it on the server.",
+    PROBE_DONE = "probe saved (%d/%d APIs). Reload or log out: the result is then in SavedVariables/ForeverRP.lua.",
     PROBE_WAIT = "self messages sent, answers are recorded for %d seconds.",
     RATE_DONE = "rate test: %d sent, %d accepted, %d received, first refusal: %s.",
     PING_SENT = "ping %s sent on %s (result %s).",
@@ -172,7 +172,8 @@ local ui = {
     OPT_DEATHS = "Your deaths",
     OPT_REGIONS = "Regions and cities discovered",
     OPT_PEOPLE = "People met",
-    OPT_DEEDS = "Deeds, crafts and factions",
+    OPT_DEEDS = "Deeds, crafts, factions, gear",
+    OPT_BOOKS = "Books and plaques read",
     OPT_READ = "Channel for reading aloud",
     OPT_MINIMAP = "Journal button on the minimap", MINIMAP_HINT = "Click to open or close the journal. Drag to move the button around the minimap.",
     JOURNAL_SHARE = "Share",

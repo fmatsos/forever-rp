@@ -15,6 +15,10 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `Places.lua` | `places`: drafts that belong to a region or a capital, by map id |
 | `PiecesFeasts.lua`, `Feasts.lua` | pieces and drafts for the feasts of the calendar (World.lua) |
 | `Moments.lua` | `moments`: the sentence of the moment added to a draft, by subject and tone: short, alone, true whenever the subject is (rain, inn, a feast...) |
+| `Deaths.lua` | `deaths`: how one died, by cause, by kind of creature and by tone; `{tueur}` is the killer's name |
+| `Books.lua` | `books`: a thought after reading, by object id: `name` as the client shows it, then `{ rough, noble, mysterious, jovial }` or `{ rough, polite }`; `{titre}` |
+| `GearTexts.lua` | `gear` by item id and `fine` by type: `note` for the journal, `say` to who wears it; and the witness's sentence of each famous piece; `{objet}` |
+| `Frames.lua` | `frames`: short sentences that go before (`open`) or after (`close`) the texts of these three files |
 | `People.lua` | `people`: what one says to the people everyone knows, by creature id: `{ rough, noble, mysterious, jovial }` or `{ rough, polite }` |
 | `Spots.lua` | `spots`: drafts for the places that have a name, by area id; `name` (and `region`) as the client shows them. `esMX/SpotNames.lua` gives the names that differ from `esES` |
 | `EmoteTexts.lua` | the client's own emote texts, written by `gen_emote_texts.py`; never by hand |

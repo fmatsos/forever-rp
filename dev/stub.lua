@@ -368,3 +368,11 @@ function C_ChatInfo.SendAddonMessageLogged(...)
     return result
 end
 C_FriendList = { IsIgnored = function(name) return name == "Zed Lefourbe" end }
+function CanInspect() return false end
+function UnitTokenFromGUID() return nil end
+function hooksecurefunc(name, fn) local real = _G[name] _G[name] = function(...) local result = real(...) fn(...) return result end end
+inspections = 0
+function NotifyInspect() inspections = inspections + 1 end
+bags = {}
+C_Container = { GetContainerNumSlots = function(bag) return bag == 0 and #bags or 0 end, GetContainerItemID = function(_, slot) return bags[slot] end }
+C_Item.GetItemCount = function() return 0 end

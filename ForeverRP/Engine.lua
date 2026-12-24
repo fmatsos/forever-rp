@@ -44,8 +44,8 @@ end
 
 -- What a condition looks at: { faction = id, min, max }, { skill = id, min }, { quest = id }, { stat = id, min } (the
 -- game's own statistics), { map = id } (a zone walked through), { zones = n } (how many of them), { city = map id } (entered
--- since the addon), honorKills, dishonorable; or { any = { condition, ... } }: one deed that several things can prove.
-local SOURCES = { "faction", "skill", "quest", "stat", "map", "zones", "city", "honorKills", "dishonorable" }
+-- since the addon), { worn = { item ids } } (one of them is worn), honorKills, dishonorable; or { any = { condition, ... } }: one deed that several things can prove.
+local SOURCES = { "faction", "skill", "quest", "stat", "map", "zones", "city", "worn", "honorKills", "dishonorable" }
 local function sourceOf(c)
     for _, source in ipairs(SOURCES) do if c[source] then return source end end
 end
@@ -66,7 +66,7 @@ local function group(fact)
     return fact.id
 end
 -- Kind of story, so that the three facts told are not all of a kind.
-local KINDS = { faction = "faction", skill = "craft", quest = "deed", stat = "deed", map = "travel", zones = "travel", city = "travel", honorKills = "war", dishonorable = "war" }
+local KINDS = { faction = "faction", skill = "craft", quest = "deed", stat = "deed", map = "travel", zones = "travel", city = "travel", worn = "gear", honorKills = "war", dishonorable = "war" }
 
 local wanted = { faction = {}, skill = {}, stat = {}, map = {} } -- ids the catalogue asks about
 local EDITION = 1 -- the latest edition loaded: not every language has the same
@@ -150,7 +150,7 @@ local QUESTS_DONE = 98 -- the statistic that tells whether the statistics have a
 local missingLogged
 function FRP.snapshot()
     local s = {
-        factions = {}, skills = {}, quests = {}, stats = {}, zones = FRP.walkedZones(), cities = FRP.charTable("cities"), zoneCount = 0,
+        factions = {}, skills = {}, quests = {}, stats = {}, zones = FRP.walkedZones(), cities = FRP.charTable("cities"), worn = FRP.wornItems(), zoneCount = 0,
         level = UnitLevel("player"), sex = UnitSex("player"), race = select(2, UnitRace("player")),
         faction = UnitFactionGroup("player"), guid = UnitGUID("player"),
         honorKills = GetPVPLifetimeStats() or 0, dishonorable = ForeverRPCharDB.dishonorable or 0,
@@ -197,6 +197,10 @@ local function holds(c, s)
     if c.map then return s.zones[c.map] == true end
     if c.zones then return s.zoneCount >= c.zones end
     if c.city then return s.cities[c.city] ~= nil and FRP.CAPITALS[c.city] ~= s.faction end -- the enemy's
+    if c.worn then
+        for _, id in ipairs(c.worn) do if s.worn[id] then return true end end
+        return false
+    end
     if c.honorKills then return s.honorKills >= c.honorKills end
     if c.dishonorable then return s.dishonorable >= c.dishonorable end
     return false
@@ -244,7 +248,8 @@ local function recordHistory(history, active, s)
     end
     for id, fact in pairs(active) do
         local before, ready = lookedFor(fact, seen, s)
-        if history[id] then
+        if fact.cond.worn then -- as long as it is worn: neither date nor history, the journal has its own page (Gear.lua)
+        elseif history[id] then
             history[id].active = true
         elseif ready then
             history[id] = { since = before and time() or false, active = true }
@@ -301,6 +306,12 @@ local function character(legend, s)
     return FRP.render(frame:format(FRP.tr(adjective)), s.sex, s.faction)
 end
 
+-- The name of the piece worn that proves a fact, as the client gives it.
+local function pieceName(c, s)
+    for _, id in ipairs(c.worn) do if s.worn[id] then return C_Item.GetItemInfo(id) or "?" end end
+    return "?"
+end
+
 -- The words for a fact: always the same for this character, those of an old story after a while.
 local function wording(fact, since, s)
     local text = FRP.pick(FRP.tr(fact), (s.guid or "") .. fact.id)
@@ -308,6 +319,7 @@ local function wording(fact, since, s)
         if fact.past then text = FRP.tr(fact.past)
         elseif fact.kind == "deed" and FRP.grammar().longAgo then text = FRP.grammar().longAgo(text) end
     end
+    if fact.cond.worn then text = text:gsub("{objet}", function() return pieceName(fact.cond, s) end) end
     return FRP.render(text, s.sex, s.faction)
 end
 
@@ -380,6 +392,8 @@ function FRP.source(fact, s)
     elseif c.map or c.city then
         local map = C_Map.GetMapInfo(c.map or c.city)
         return map and map.name or "?"
+    elseif c.worn then
+        return pieceName(c, s)
     elseif c.zones then
         return L.SOURCE_ZONES:format(s.zoneCount)
     elseif c.honorKills then

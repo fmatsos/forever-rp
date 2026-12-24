@@ -505,7 +505,7 @@ Un brouillon gardé, changé ou jeté appartient au joueur : l'addon n'y revient
 - **par lettre** : à la boîte aux lettres, l'addon remplit le courrier du jeu (480 signes par lettre, 500 au plus dans le client) ; le joueur choisit le destinataire et envoie. La « Lettre simple » que le destinataire peut garder est liée : elle ne se transmet pas.
 - **À essayer** : aucun message d'addon n'a encore été échangé entre deux joueurs, et le débit réel du canal journalisé n'est pas connu.
 
-**Cause de la mort** : le client a un récapitulatif (`C_DeathRecap`) ; la sonde dira s'il est lisible. D'ici là, les brouillons n'en disent rien.
+**Cause de la mort** : lue dans le récapitulatif du client (`C_DeathRecap`), voir plus bas.
 
 ### Sonde du 23 au 24/12/2026 (23 h 13 à 0 h 40)
 
@@ -516,4 +516,14 @@ Un brouillon gardé, changé ou jeté appartient au joueur : l'addon n'y revient
 | Changement d'équipement | `PLAYER_EQUIPMENT_CHANGED` donne la pièce. |
 | Vol de griffon | Les zones changent en vol ; à l'atterrissage aucune zone ne change : l'addon regarde à nouveau sur `PLAYER_CONTROL_GAINED`. |
 | Noms de lieux | Le client français écrit « Marche de l'Ouest (Westfall) » pour sept régions. |
-| Livres, équipement d'un autre joueur, cause de la mort | Aucun relevé : pas encore essayés. |
+| Équipement d'un autre joueur | Lisible trois secondes après `NotifyInspect` : identifiants toujours, noms parfois plus tard. |
+| Cause de la mort | Lisible une seconde après : accident (`environmentalType`), ou nom et GUID de la créature ; le coup fatal est le premier. |
+| Livres et plaques | Lisibles : titre, texte, page, et l'objet (`UnitGUID("npc")`). |
+
+### Morts, livres, objets (24/12/2026)
+
+- **Morts** (`Drafts.lua`, `Deaths.lua`) : huit causes, et huit genres de créatures tant que le client voit encore le tueur. Un récapitulatif déjà raconté n'est pas repris. Joueur, familier ou totem de joueur : jamais nommé. Si rien n'est lisible, les textes généraux. La phrase du moment est celle de l'instant de la mort, sans le combat.
+- **Livres** (`FRP.bookFor`, `Books.lua`) : 89 ouvrages, reconnus par l'objet, sinon par le titre ; une fois chacun, trois par jour.
+- **Équipement** (`Gear.lua`, `GearTexts.lua`) : 285 pièces célèbres, et toute pièce rare ou épique selon son type. Au journal, une page à la première fois, pour la plus remarquable ; ni ce qu'on portait en se connectant, ni ce qui dormait dans les sacs. À la légende, tant qu'elle est portée, sans date. Sur un autre joueur : inspection de la cible, proche, hors combat, une fois par personne, jamais quand le joueur inspecte ; seules les pièces célèbres ou épiques sont remarquées.
+- **Variété** (`FRP.framed`, `Frames.lua`) : douze entrées et douze chutes par ton et par sujet, tirées au sort autour du texte.
+- **Suivi du jeu** : `dev/update/`, guide dans `dev/UPDATING.md`.

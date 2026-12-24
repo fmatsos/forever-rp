@@ -85,7 +85,7 @@ def renamed(build, fix):
 
         new = (RENAMED if mexican else SPOT).sub(check, text)
         if fix and new != text:
-            path.write_text(new, encoding="utf-8")
+            client.write(path, new)
     return changes
 
 
@@ -115,13 +115,13 @@ def main():
         # A quest that became a fact is told; the others new ones were read, and left.
         told = quests_told()
         for quest in now["quests"]:
-            known["quests"].setdefault(str(quest), "STORY" if quest in told else "NO")
+            known["quests"].setdefault(str(quest), "STORY" if quest in told else "NO" if asked(quest) else "BLANK")
         blank = [quest for quest, verdict in known["quests"].items() if verdict == "BLANK"]
         for quest in blank:
             if asked(quest):  # --blank found a text: read since
                 known["quests"][quest] = "STORY" if int(quest) in told else "NO"
         known["build"], known["feasts"] = build, feasts
-        client.KNOWN.write_text(json.dumps(known, sort_keys=True, separators=(",", ":")).replace("},", "},\n").replace("],", "],\n") + "\n", encoding="utf-8")
+        client.write(client.KNOWN, json.dumps(known, sort_keys=True, separators=(",", ":")).replace("},", "},\n").replace("],", "],\n") + "\n")
         return print("known.json: up to", build)
 
     print(f"# Forever {build}, against {known['build']}")

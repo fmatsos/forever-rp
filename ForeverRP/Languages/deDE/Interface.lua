@@ -29,7 +29,7 @@ local roles = {
 
 local ui = {
     HELP = "/frp: Charakterbogen | /frp journal: Euer Tagebuch | /frp options: Optionen | /frp help: diese Hilfe | probe: diesen Client prüfen | rate: Ratentest für Addon-Nachrichten (30 Nachrichten an sich selbst) | ping [whisper <Name>|yell|party|guild]: andere Forever-RP-Clients um Antwort bitten | click: Testfenster für den Chat (sendet ein sichtbares Emote) | simulate: Beschränkungen in Instanzen und bei Bossen, simuliert | log: letzte Protokollzeilen",
-    PROBE_DONE = "Prüfung gespeichert (%d/%d APIs). Ladet die Oberfläche neu (/reload) oder meldet Euch ab und lest sie dann auf dem Server.",
+    PROBE_DONE = "Prüfung gespeichert (%d/%d APIs). Ladet die Oberfläche neu (/reload) oder meldet Euch ab: Das Ergebnis steht dann in SavedVariables/ForeverRP.lua.",
     PROBE_WAIT = "Nachrichten an Euch selbst gesendet, Antworten werden %d Sekunden lang aufgezeichnet.",
     RATE_DONE = "Ratentest: %d gesendet, %d angenommen, %d empfangen, erste Ablehnung: %s.",
     PING_SENT = "Ping %s gesendet über %s (Ergebnis %s).",
@@ -210,7 +210,8 @@ local ui = {
     OPT_DEATHS = "Eure Tode",
     OPT_REGIONS = "Entdeckte Gebiete und Städte",
     OPT_PEOPLE = "Begegnungen",
-    OPT_DEEDS = "Taten, Berufe und Fraktionen",
+    OPT_DEEDS = "Taten, Berufe, Fraktionen, Ausrüstung",
+    OPT_BOOKS = "Gelesene Bücher und Tafeln",
     OPT_READ = "Kanal zum Vorlesen",
     OPT_MINIMAP = "Tagebuch-Schaltfläche an der Minikarte", MINIMAP_HINT = "Klicken, um das Tagebuch zu öffnen oder zu schließen. Ziehen, um die Schaltfläche am Rand der Minikarte zu verschieben.",
     JOURNAL_SHARE = "Teilen",

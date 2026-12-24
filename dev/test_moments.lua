@@ -28,7 +28,7 @@ for i = 1, days do
     if both:find("pluvieux") then rainy = rainy + 1 end
 end
 assert(rainy > days * 0.75 and before > days * 0.1 and before < days * 0.4, rainy .. " " .. before)
--- Nothing but the draft when nothing is to be said; what killed one is not told.
+-- Nothing but the draft when nothing is to be said; nothing about the fight when one has died.
 weather = { type = 1, intensity = 0 }
 day_ = "2031-06-01"
 for _ = 1, 20 do assert(not deed():find("Zorglub")) end

@@ -27,7 +27,7 @@ local roles = {
 
 local ui = {
     HELP = "/frp：角色資料 | /frp journal：日誌 | /frp options：設定 | /frp help：說明 | probe：偵測用戶端 | rate：插件訊息速率測試（傳30則給自己） | ping [whisper <名字>|yell|party|guild]：請其他 Forever RP 使用者回應 | click：聊天測試視窗（會送出看得到的表情動作） | simulate：模擬地城與首領戰限制 | log：最近的紀錄",
-    PROBE_DONE = "偵測結果已儲存（API %d/%d）。請重新載入介面或登出，再到伺服器上讀取。",
+    PROBE_DONE = "偵測結果已儲存（API %d/%d）。重新載入介面或登出後，結果會寫入 SavedVariables/ForeverRP.lua。",
     PROBE_WAIT = "已傳訊息給自己，接下來 %d 秒內記錄回應。",
     RATE_DONE = "速率測試：送出 %d 則，接受 %d 則，收到 %d 則，首次遭拒：%s。",
     PING_SENT = "已送出 ping %s，頻道 %s（結果 %s）。",
@@ -208,7 +208,8 @@ local ui = {
     OPT_DEATHS = "你的死亡",
     OPT_REGIONS = "發現的地區與城市",
     OPT_PEOPLE = "遇見的人",
-    OPT_DEEDS = "事蹟、專業與陣營",
+    OPT_DEEDS = "事蹟、專業、陣營與裝備",
+    OPT_BOOKS = "讀過的書籍與碑文",
     OPT_READ = "朗讀頻道",
     OPT_MINIMAP = "在小地圖旁顯示日誌按鈕", MINIMAP_HINT = "點擊可開啟或關閉日誌。拖曳可沿小地圖邊緣移動按鈕。",
     JOURNAL_SHARE = "分享",

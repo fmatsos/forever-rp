@@ -94,6 +94,7 @@ local function variables(target)
     local guard = target.guard and FRP.grammar().guard
     return { cible = guard and guard[target.sex == 3 and 2 or 1] or target.name,
         moi = FRP.filled(FRP.identity().name) or UnitName("player"),
+        objet = target.gear and target.gear.name,
         lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or FRP.placeName(FRP.plain(GetZoneText())),
         salutation = salutation(GetGameTime()) }
 end
@@ -421,7 +422,7 @@ function FRP.unitTarget(unit)
     if C_Secrets and C_Secrets.ShouldUnitIdentityBeSecret and C_Secrets.ShouldUnitIdentityBeSecret(unit) then return nil end
     local name, guid = UnitName(unit), UnitGUID(unit)
     if not name or FRP.isSecret(name) or FRP.isSecret(guid) then return nil end
-    return FRP.describeTarget(unit, { name = name, full = FRP.fullName(unit) or name, sex = UnitSex(unit), guid = guid })
+    return FRP.describeTarget(unit, { name = name, full = FRP.fullName(unit) or name, sex = UnitSex(unit), guid = guid, gear = FRP.gearOf(guid) })
 end
 
 function FRP.meetUnit(unit)

@@ -1,7 +1,7 @@
 # Following the updates of the game
 
 The texts of the addon rest on the data of the Forever client. When a new build comes out, these scripts tell what it changes. They
-need Python 3 and nothing else.
+need Python 3.10 or later and nothing else, on any system.
 
 ```sh
 python3 dev/update/fetch.py --check          # is there a newer build than the one the addon knows?
@@ -40,7 +40,7 @@ The texts of the emotes are the client's: `python3 -I dev/gen_emote_texts.py dev
    The script gives the format of the files. New deeds form a new *edition*: a character who did them long ago gets neither a date
    nor a page in the journal for them.
 5. **Test**: `cd dev && npm test`, then play.
-6. **Close**: `report.py <build> --accept` notes in `dev/update/known.json` that everything up to this build was looked at. Commit it with the
+6. **Close**: run `report.py <build> --titles` at least once, then `report.py <build> --accept`, which notes in `dev/update/known.json` that everything up to this build was looked at. Commit it with the
    texts, and say in [CHANGELOG.md](../CHANGELOG.md) what the player gains.
 
 `known.json` holds ids only: the build, the places, factions, statistics and maps already seen, and what became of each quest (told, step of a

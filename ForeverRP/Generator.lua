@@ -195,6 +195,7 @@ function FRP.situation(gesture, target)
         f.ami = e ~= nil and e.days >= FRP.COMPANION_DAYS
     end
     FRP.moment(f)
+    f.gear = target.gear -- something worth a word, that they wear (Gear.lua)
     f.creature = target.npc and FRP.creatureId(target.guid) or nil -- who it is, for FRP.wordsFor
     return f
 end
@@ -240,6 +241,7 @@ local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 local ALLUSION_SHARE = { none = 0, few = 0.1, many = 0.3 } -- setting "allusions"
 local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toast" } -- gesture -> list of FRP.ALLUSIONS
 local PERSONAL_SHARE = 0.6 -- of the speeches to someone everyone knows are for them alone
+local NOTICED_SHARE = 0.35 -- of those to someone who wears a famous or an epic piece speak of it
 local allusions = {} -- text -> piece: the same table each time, so that draw() leaves out those already said
 local function recall(gesture, tone) -- the turns of phrase for one deed
     local source = FRP.ALLUSIONS[FRP.lang]
@@ -394,6 +396,8 @@ function FRP.generate(gesture, flags, aloud)
     if talk == "few" then silent = 0.85 elseif talk == "many" then quiet, silent = 0.1, 0.2 elseif talk == "none" then silent = 1 end
     aloud = aloud and talk ~= "none"
     local personal = gesture == "npc" and FRP.wordsFor(flags.creature, FRP.tone()) -- someone everyone knows: one talks more
+    local noticed = (gesture == "greet" or gesture == "friend") and flags.gear and FRP.gearTexts(flags.gear, "say")
+    for i, text in ipairs(noticed or {}) do noticed[i] = FRP.spokenPiece(text) end
     if personal and talk ~= "none" then quiet, silent = quiet / 2, silent / 2 end
     local wantsSpeech = introducing or aloud or roll > silent
     local wantsManner = introducing and roll > 0.7 or not introducing and (roll > quiet and roll <= silent or roll > 0.93)
@@ -412,9 +416,10 @@ function FRP.generate(gesture, flags, aloud)
     local own = voice.speech[gesture == "npc" and "greet" or gesture]
     local recalled = wantsSpeech and not introducing and math.random() < ALLUSION_SHARE[FRP.setting("allusions")] and draw(recall(gesture, FRP.tone()), flags, used, answers)
     local named = wantsSpeech and personal and math.random() < PERSONAL_SHARE and draw(personal, flags, used, answers)
-    local speech = wantsSpeech and (named or recalled or own and math.random() < VOICE_SHARE and draw(own, flags, used, answers)
+    local remark = wantsSpeech and not introducing and noticed and math.random() < NOTICED_SHARE and draw(noticed, flags, used, answers)
+    local speech = wantsSpeech and (named or remark or recalled or own and math.random() < VOICE_SHARE and draw(own, flags, used, answers)
         or draw(source.speech, flags, used, answers)) or nil
-    local spoken = speech and FRP.accent(race, FRP.tone(), speech[1])
+    local spoken = speech and FRP.accent(race, FRP.tone(), speech == remark and FRP.framed("say", speech[1]) or speech[1])
 
     local function follows(piece) -- a manner that suits the act and the speech
         if stutters(act[1], piece[1]) or FRP.echoes(act[1], piece[1]) or piece.after and not takes(act, piece.after) then return false end

@@ -4,6 +4,19 @@ What changes for the player, version by version.
 
 ## Unreleased
 
+### New
+
+- **Deaths told by their cause**: a fall, drowning, fire, slime, the open sea, a creature by its name and its kind, several at once, or
+  someone of the other side, who is never named.
+- **Books, plaques and tombs**: reading one of 89 of them for the first time brings a thought of your character into the journal.
+- **Remarkable gear**: 285 famous pieces have words of their own, and any other rare or epic one is spoken of by its type. Yours enters
+  the journal the first time you wear it, and the legend as long as you do; someone else's may be remarked upon when you greet them.
+
+### Changed
+
+- Deaths, books and gear are never told twice the same way: a text is drawn, then what comes before and after it.
+- New setting: *Books and plaques read*, with the drafts of the journal.
+
 ### Fixed
 
 - Reaching a city or a new region by griffon left no page in the journal, even after landing.
