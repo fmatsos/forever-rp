@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- The journal's window: a book like the game's own, with six faces: the page of a day, an entry being written, an
+-- The journal's window: a book like the game's own, with seven faces: the page of a day, the contents, an entry being written, an
 -- entry read to the players around (one click per line, as the game requires), the whole text to copy, pages to hand over,
 -- pages others have handed (Share.lua).
 
@@ -59,15 +59,19 @@ end
 
 ---------------------------------------------------------------- The page of a day
 
+local function glow(row)
+    local texture = row:CreateTexture(nil, "HIGHLIGHT")
+    texture:SetAllPoints()
+    texture:SetColorTexture(0.4, 0.25, 0.1, 0.12)
+end
+
 local function entryRow(i)
     local row = CreateFrame("Button", nil, book.list)
     row:SetWidth(TEXT_WIDTH)
     row.moment, row.text = ink(row, PALE, TEXT_WIDTH), ink(row, INK, TEXT_WIDTH)
     row.moment:SetPoint("TOPLEFT")
     row.text:SetPoint("TOPLEFT", row.moment, "BOTTOMLEFT", 0, -3)
-    local glow = row:CreateTexture(nil, "HIGHLIGHT")
-    glow:SetAllPoints()
-    glow:SetColorTexture(0.4, 0.25, 0.1, 0.12)
+    glow(row)
     row:SetScript("OnClick", function(self)
         writing = { day = self.day, entry = self.entry }
         show("write")
@@ -128,9 +132,27 @@ local function pageButton(parent, side, x, by, onClick)
     return b
 end
 
+-- The contents, and the search.
+local function indexButton(f)
+    local b = CreateFrame("Button", nil, f)
+    b:SetSize(18, 18)
+    b:SetPoint("TOPLEFT", 40, -13)
+    b:SetNormalAtlas("common-search-magnifyingglass") -- that of the game's own search boxes
+    b:SetHighlightAtlas("common-search-magnifyingglass", "ADD")
+    b:SetScript("OnClick", function() show("index") end)
+    b:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:AddLine(L.JOURNAL_INDEX, 1, 1, 1)
+        GameTooltip:Show()
+    end)
+    b:SetScript("OnLeave", function() GameTooltip:Hide() end)
+    return b
+end
+
 local function buildPage()
     local f = face("page")
     book.previous, book.next = pageButton(f, "TOPLEFT", 8, -1), pageButton(f, "TOPRIGHT", -8, 1)
+    book.index = indexButton(f)
     book.dayName, book.dayTitle = ink(f, INK), ink(f, PALE)
     book.dayName:SetPoint("TOP", 0, -14)
     book.dayTitle:SetPoint("TOP", 0, -32)
@@ -150,6 +172,81 @@ local function buildPage()
     book.share:SetPoint("LEFT", book.copy, "RIGHT", 4, 0)
     book.others = button(f, 84, L.JOURNAL_OTHERS, function() show("others") end)
     book.others:SetPoint("LEFT", book.share, "RIGHT", 4, 0)
+end
+
+---------------------------------------------------------------- The contents
+
+local SCREEN = 50 -- pages listed at once
+local listed = 1 -- first one of those
+
+local function indexRow(i)
+    local row = CreateFrame("Button", nil, book.pages)
+    row:SetWidth(TEXT_WIDTH)
+    row.name, row.line = ink(row, INK, TEXT_WIDTH), ink(row, PALE, TEXT_WIDTH)
+    row.name:SetPoint("TOPLEFT")
+    row.line:SetPoint("TOPLEFT", row.name, "BOTTOMLEFT", 0, -2)
+    glow(row)
+    row:SetScript("OnClick", function(self)
+        page = self.n
+        show("page")
+    end)
+    book.indexRows[i] = row
+    return row
+end
+
+local function showIndex()
+    local found, top = FRP.findPages(book.search:GetText()), 0
+    if listed > #found then listed = 1 end
+    for i = 1, math.max(SCREEN, #book.indexRows) do
+        local one = i <= SCREEN and found[listed + i - 1]
+        local row = one and (book.indexRows[i] or indexRow(i)) or book.indexRows[i]
+        if row then row:SetShown(one ~= nil and one ~= false) end
+        if one then
+            row.n = one.n
+            row.name:SetText(FRP.dayName(one.n) .. (one.day.title and " - " .. one.day.title or ""))
+            local line, draft = FRP.foundLine(one)
+            row.line:SetText(line or one.place or "")
+            local colour = draft and PALE or INK
+            row.name:SetTextColor(colour[1], colour[2], colour[3])
+            local height = row.name:GetStringHeight() + 2 + row.line:GetStringHeight()
+            row:SetHeight(height)
+            row:ClearAllPoints()
+            row:SetPoint("TOPLEFT", 0, -top)
+            top = top + height + 10
+        end
+    end
+    book.pages:SetHeight(math.max(top, 1))
+    book.none:SetText(#FRP.journal() == 0 and L.JOURNAL_BLANK or L.JOURNAL_NOT_FOUND)
+    book.none:SetShown(#found == 0)
+    book.newer:SetEnabled(listed > 1)
+    book.older:SetEnabled(listed + SCREEN <= #found)
+end
+
+local function buildIndex()
+    local f, scroll = face("index"), nil
+    local function turn(by)
+        return function()
+            listed = math.max(listed + by * SCREEN, 1)
+            showIndex()
+            scroll:SetVerticalScroll(0)
+        end
+    end
+    book.newer, book.older = pageButton(f, "TOPLEFT", 8, -1, turn(-1)), pageButton(f, "TOPRIGHT", -8, 1, turn(1))
+    book.search = CreateFrame("EditBox", nil, f, "SearchBoxTemplate")
+    book.search:SetSize(WIDTH - 130, 20)
+    book.search:SetPoint("TOP", 0, -12)
+    book.search:SetAutoFocus(false)
+    book.search:HookScript("OnTextChanged", function()
+        listed = 1
+        if not f:IsShown() then return end
+        showIndex()
+        scroll:SetVerticalScroll(0)
+    end)
+    book.pages, book.indexRows = CreateFrame("Frame"), {}
+    scroll = scrolled(f, -44, 40, book.pages)
+    book.none = ink(f, PALE, TEXT_WIDTH)
+    book.none:SetPoint("TOP", 0, -90)
+    button(f, 110, L.BACK, function() show("page") end):SetPoint("BOTTOMLEFT", MARGIN - 8, 10)
 end
 
 ---------------------------------------------------------------- An entry being written
@@ -412,7 +509,7 @@ end
 
 ---------------------------------------------------------------- The book
 
-local SHOW = { page = showPage, write = showWriting, read = showReading, copy = showCopy, share = showSharing, others = showOthers }
+local SHOW = { page = showPage, index = showIndex, write = showWriting, read = showReading, copy = showCopy, share = showSharing, others = showOthers }
 function show(name)
     if name == "page" then writing, reading = nil, nil end
     for face_, f in pairs(book.faces) do f:SetShown(face_ == name) end
@@ -447,6 +544,7 @@ local function build()
     paper:SetPoint("BOTTOMRIGHT", -8, 34)
     paper:SetAtlas("QuestBG-Parchment")
     buildPage()
+    buildIndex()
     buildWriting()
     buildReading()
     buildCopy()
@@ -469,9 +567,10 @@ function FRP.resetJournalPlace()
     book:SetPoint("CENTER")
 end
 
--- A draft written while the page is open shows at once.
+-- A draft written while the page or the contents are open shows at once.
 function FRP.onJournal()
-    if book and book:IsShown() and book.faces.page:IsShown() then showPage() end
+    if not (book and book:IsShown()) then return end
+    if book.faces.page:IsShown() then showPage() elseif book.faces.index:IsShown() then showIndex() end
 end
 
 function FRP.toggleJournal()

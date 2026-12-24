@@ -4,6 +4,11 @@ What changes for the player, version by version.
 
 ## Unreleased
 
+### New
+
+- **Contents and search in the journal**: the magnifying glass at the top of the book lists every page. Type a word to find it in the titles, the
+  texts and the places, whatever its capitals and accents; a click opens the page.
+
 ### Known limits
 
 - The journal now remembers what each page it keeps is about, and the character the people of the world they go back to: nothing shows yet, but what

@@ -149,6 +149,7 @@ write in it, and the addon also notes what happens to you.
   day ends at 5 in the morning, so that an evening stays on its page. The real date is in the tooltip.
 - **Several entries per page**, each with its moment and its place ("in the evening, Thelsamar"), and an optional title for the
   day.
+- **Easy to find again.** The magnifying glass lists every page, and searches titles, texts and places.
 - **Yours to change.** Click an entry to rewrite or delete it. Deleting an entry, or leaving a text you have changed without
   saving it, asks for a second click.
 

@@ -127,6 +127,61 @@ function FRP.journalText()
     return table.concat(out, "\n\n")
 end
 
+-- As one looks for it: without capitals, accents, joined letters nor curly apostrophes. Kept for each entry: a search reads the whole
+-- book at each letter typed.
+local SAME = { ["\226\128\153"] = "'", ["\227\128\128"] = " ", ["\197\147"] = "oe", ["\197\146"] = "oe", ["\209\145"] = "\208\181" } -- ’, wide space, œ, Œ, ё
+local function simple(text)
+    return (FRP.fold(FRP.lower(text)):gsub("[\197\209\226\227][\128-\191][\128-\191]?", function(sign)
+        return SAME[sign] or SAME[sign:sub(1, 2)] and SAME[sign:sub(1, 2)] .. sign:sub(3)
+    end))
+end
+local kept = setmetatable({}, { __mode = "k" }) -- entry -> { text, simple }
+local function simpleEntry(entry)
+    local known = kept[entry]
+    if not known or known.text ~= entry.text then
+        known = { text = entry.text, simple = simple((FRP.placeName(entry.place) or "") .. "\n" .. entry.text) }
+        kept[entry] = known
+    end
+    return known.simple
+end
+local function holds(text, words)
+    for _, word in ipairs(words) do if not text:find(word, 1, true) then return false end end
+    return true
+end
+-- The pages, the latest first: { n, day, place (of its first entry), words }. With a query, only those whose title, texts and places hold
+-- all its words.
+function FRP.findPages(query)
+    local words, out, journal = {}, {}, FRP.journal()
+    for word in simple(FRP.cleanText(query or "", TITLE_BYTES)):gmatch("%S+") do words[#words + 1] = word end
+    for n = #journal, 1, -1 do
+        local day = journal[n]
+        local parts = {}
+        if #words > 0 then
+            parts[1] = simple(day.title or "")
+            for i, entry in ipairs(day.entries) do parts[i + 1] = simpleEntry(entry) end
+        end
+        if holds(table.concat(parts, "\n"), words) then
+            local first = day.entries[1]
+            out[#out + 1] = { n = n, day = day, place = first and FRP.filled(first.place) and FRP.placeName(first.place), words = words }
+        end
+    end
+    return out
+end
+-- What was found on such a page: the line to show, and whether it is still a draft; nothing without a query, or when the title alone holds
+-- it. The entry that has all the words, then its line that has them all, else the first word. Asked for the pages in sight only.
+function FRP.foundLine(one)
+    if #one.words == 0 then return nil end
+    local firstWord = { one.words[1] }
+    local function best(list, read)
+        for _, words in ipairs({ one.words, firstWord }) do
+            for _, item in ipairs(list) do if holds(read(item), words) then return item end end
+        end
+    end
+    local entry = best(one.day.entries, simpleEntry)
+    if not entry then return nil end
+    return best(FRP.spokenLines(entry.text), simple) or FRP.sentence(FRP.momentName(entry)), entry.draft ~= nil
+end
+
 -- The first line of a text that holds in so many bytes (those of the chat), and the rest: cut after a sentence, else between two words, else
 -- between two letters.
 local ENDS = { "[%.!%?]+()%s", "\226\128\166()%s", "\227\128\130()", "\239\188\129()", "\239\188\159()" } -- … 。 ！ ？
