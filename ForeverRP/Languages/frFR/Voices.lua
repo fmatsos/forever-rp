@@ -1,6 +1,6 @@
 local _, FRP = ...
 
--- How each people speaks (docs/conception.md 3.6), French only. The voice is that of the player's own character: it
+-- How each people speaks (docs/design.md 3.6), French only. The voice is that of the player's own character: it
 -- changes what the generator puts between quotes, never the act, the names or the player's own lines.
 --   speech   whole speeches of that people, by gesture (same format as Pieces.lua); an NPC gets the "greet" ones.
 --            All tones share them: "vous" is kept from the rough tone and "tu" for it, with the tones as flags.

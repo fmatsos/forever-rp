@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- Gestures (docs/conception.md 3.4), without their buttons (GestureFrames.lua): identity and tone, the lines, the
+-- Gestures (docs/design.md 3.4), without their buttons (GestureFrames.lua): identity and tone, the lines, the
 -- player's own gestures and replies, and the register of encounters.
 
 local NO_REPEAT = 30 * 60            -- the same line is not offered again to the same person within 30 minutes
@@ -20,7 +20,7 @@ function FRP.identity()
     return char.identity
 end
 
--- Out of character: no gesture and no reply is offered (docs/conception.md 9).
+-- Out of character: no gesture and no reply is offered (docs/design.md 9).
 function FRP.inCharacter() return FRP.identity().status ~= "hrp" end
 
 -- The tone chosen by the player, or the one that suits the character (rendering rule 9).
@@ -430,7 +430,7 @@ function FRP.meetUnit(unit)
     if target then FRP.meet(target.guid, target.full) end
 end
 
--- One line for another player's tooltip: when and where you last met (docs/conception.md 8).
+-- One line for another player's tooltip: when and where you last met (docs/design.md 8).
 function FRP.encounterLine(guid, sex)
     local e = FRP.encounter(guid)
     if not e then return nil end

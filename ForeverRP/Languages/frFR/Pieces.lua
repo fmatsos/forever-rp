@@ -1,6 +1,6 @@
 local _, FRP = ...
 
--- Pieces of the generated lines (Generator.lua, docs/conception.md 3.5): French, the model for the format.
+-- Pieces of the generated lines (Generator.lua, docs/design.md 3.5): French, the model for the format.
 -- A line is an act, sometimes a manner, sometimes a speech.
 -- A piece: { text, needs, no, uses, w = weight, weak = true, mute = true }
 --   needs / no   flags of the situation that must all / must not be there (list in Generator.lua)

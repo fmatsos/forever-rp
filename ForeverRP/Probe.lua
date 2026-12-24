@@ -1,7 +1,7 @@
 local addonName, FRP = ...
 local L = FRP.L
 
--- Probe of the hypotheses in docs/conception.md section 11, in three parts:
+-- Probe of the hypotheses in docs/design.md section 11, in three parts:
 -- /frp probe (snapshot + whispers to oneself), passive recorders (always on), /frp click (chat test),
 -- /frp simulate (the client's forced-restriction settings stand in for a dungeon or a boss fight).
 
@@ -63,7 +63,7 @@ local function restrictions()
     return states
 end
 
--- What gestures and legend also draw on, or could (docs/conception.md 13): gear worn, weather, health, maps uncovered,
+-- What gestures and legend also draw on, or could (docs/design.md 13): gear worn, weather, health, maps uncovered,
 -- the game's statistics, instances.
 local SLOTS = { head = 1, shoulder = 3, chest = 5, hands = 10, back = 15, mainHand = 16, offHand = 17, ranged = 18 }
 local MAX_STATISTICS = 1500

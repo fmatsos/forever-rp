@@ -272,7 +272,7 @@ node run.mjs frFR test_gestures.lua     # one test
 `dev/update/` follows the updates of the game: what is new, gone or renamed, and how to add texts ([guide](dev/UPDATING.md)).
 
 The design, the rules the texts follow and what was measured on the Forever client are in
-[docs/conception.md](docs/conception.md) (in French).
+[docs/design.md](docs/design.md).
 
 ## Licence
 

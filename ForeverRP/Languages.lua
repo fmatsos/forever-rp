@@ -1,6 +1,6 @@
 local _, FRP = ...
 
--- What changes with the language (docs/conception.md 3.7). No text is written in the code: everything a player reads is in
+-- What changes with the language (docs/design.md 3.7). No text is written in the code: everything a player reads is in
 -- the packs, Languages/<locale>/, which FRP.addLanguage takes in. English is the reference, always loaded: what a language
 -- lacks is shown in English. dev/LANGUAGES.md tells how to write one.
 

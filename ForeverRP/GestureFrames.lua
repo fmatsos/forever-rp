@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- What can be done right now (docs/conception.md 3.4, 8): reply to an emote aimed at you, a gesture for the NPC who talks,
+-- What can be done right now (docs/design.md 3.4, 8): reply to an emote aimed at you, a gesture for the NPC who talks,
 -- for the target. GestureViews.lua shows it, where the player wants it. Plain buttons only: the probe showed that one click
 -- sends an emote or an /e line without a secure button (out of combat, out of instances).
 
@@ -28,7 +28,7 @@ local function gestureEntry(gesture, target)
     return entry
 end
 
--- Gestures that suit the moment: how well you know the target, the inn, the group (docs/conception.md 3.4); then the
+-- Gestures that suit the moment: how well you know the target, the inn, the group (docs/design.md 3.4); then the
 -- player's own, if they asked for it.
 local function suited(unit, target)
     local list = {}

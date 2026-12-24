@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- Character sheet (/frp) and the lines added to one's own tooltip (docs/conception.md 8). The legend is computed by
+-- Character sheet (/frp) and the lines added to one's own tooltip (docs/design.md 8). The legend is computed by
 -- Engine.lua; this file only shows it. The "Why?" view is out of character: sources, dates and numbers.
 
 local GOLD, TEXT, GREY = { 1, 0.82, 0 }, { 0.9, 0.9, 0.9 }, { 0.7, 0.7, 0.7 }

@@ -1,6 +1,6 @@
 local _, FRP = ...
 
--- Line generator (docs/conception.md 3.5): puts the pieces of the language packs (pieces, voices) together
+-- Line generator (docs/design.md 3.5): puts the pieces of the language packs (pieces, voices) together
 -- for one situation, which is a set of flags: what one knows of oneself, of the target, of the place and of the hour.
 -- The player's own gestures keep their own lines.
 

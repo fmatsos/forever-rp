@@ -1,6 +1,6 @@
 local _, FRP = ...
 
--- Second, third and fourth editions of the catalogue of facts (docs/conception.md 13): deeds, dungeons, classes, crafts, factions, travels,
+-- Second, third and fourth editions of the catalogue of facts (docs/design.md 13): deeds, dungeons, classes, crafts, factions, travels,
 -- habits. Every id was checked in the tables of the Forever client: quests in QuestV2, statistics and zones as the probe read
 -- them. The texts are in the language packs; a language that has none for a fact does not know it (FRP.dropUntold).
 

@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- Pages of the journal handed to another player who has the addon (docs/conception.md 14), without the window (JournalFrame.lua).
+-- Pages of the journal handed to another player who has the addon (docs/design.md 14), without the window (JournalFrame.lua).
 -- One offers, the other accepts, the pages go in plain text by the logged channel the client has for what players write, and the
 -- reader keeps a copy apart from their own journal: ForeverRPCharDB.shelf = { { from, at, days = { { n, title, entries } } }, ... }
 -- Messages (Comm.lua), all whispered: SHARE id parts | YES id | NO id | PAGE id i text | DONE id

@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- Legend engine (docs/conception.md 3.2, 5): snapshot of what the game shows, facts that hold, dated history, and the
+-- Legend engine (docs/design.md 3.2, 5): snapshot of what the game shows, facts that hold, dated history, and the
 -- legend as others would read it. Nothing is stored but the history and the player's choices: it is recomputed.
 
 FRP.dropUntold() -- the packs are loaded

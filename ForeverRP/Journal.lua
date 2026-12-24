@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- The character's journal (docs/conception.md 14), without its window (JournalFrame.lua). One page per day played on
+-- The character's journal (docs/design.md 14), without its window (JournalFrame.lua). One page per day played on
 -- which something was written, several entries on it:
 -- ForeverRPCharDB.journal = { { date = "2026-12-23", title, entries = { { at, hour, place, text, draft }, ... } }, ... }
 

@@ -1,6 +1,6 @@
 local _, FRP = ...
 
--- Gesture library (docs/conception.md 3.4): the gestures, the tones, and what is offered in reply to a received emote.
+-- Gesture library (docs/design.md 3.4): the gestures, the tones, and what is offered in reply to a received emote.
 -- The lines are put together by Generator.lua and said with /e: the game puts the character's name first, so a line
 -- starts with a verb, in the present, third person (rendering rule 8). It never repeats an emote's own text.
 -- Their labels are in the language packs. icon: the emote token whose icon (EmoteIcons.lua) shows the gesture.

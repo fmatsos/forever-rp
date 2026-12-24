@@ -1,6 +1,6 @@
 local _, FRP = ...
 
--- Catalogue of facts (docs/conception.md 3.2, 5.2): what makes each one true and what it is worth. Its texts are in the
+-- Catalogue of facts (docs/design.md 3.2, 5.2): what makes each one true and what it is worth. Its texts are in the
 -- language packs (Languages/*/Legend.lua), by id.
 -- A fact: id, cond (what the snapshot must show), notoriety (0 = too common to tell), axes (good, law). From the packs: a text
 -- by language (a string, or a list of variants: the one told stays the same for a given character), optional epithet, optional

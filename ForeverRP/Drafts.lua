@@ -1,6 +1,6 @@
 local _, FRP = ...
 
--- Drafts of the journal (docs/conception.md 14): what the addon saw happen, told by the character in their own tone
+-- Drafts of the journal (docs/design.md 14): what the addon saw happen, told by the character in their own tone
 -- (FRP.DRAFTS and FRP.PLACES, from the language packs), on today's page, in pale ink until the player keeps or discards it.
 -- None out of character. A draft one has not touched may still change during the day (one more death, one more name); once
 -- kept, changed or discarded, it is the player's.
