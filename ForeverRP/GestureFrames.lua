@@ -178,6 +178,7 @@ for _, event in ipairs({ "GOSSIP_SHOW", "QUEST_DETAIL", "QUEST_GREETING" }) do
         FRP.updateGestures()
     end)
 end
+FRP.on("MERCHANT_SHOW", function() FRP.updateGestures() end) -- the visit has just been counted
 for _, event in ipairs({ "GOSSIP_CLOSED", "QUEST_FINISHED" }) do
     FRP.on(event, function()
         talking, sources.npc = false, nil

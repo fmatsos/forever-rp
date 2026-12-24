@@ -16,7 +16,7 @@ inn city outdoors cold hot grim woods morning day evening night rain snow sand
 afterfight returned
 cloak hood helmet headgear gloves belt boots metal weapon sword axe mace dagger staff shield
 winterveil midsummer hallowsend love children fireworks noblegarden lunar harvest darkmoon
-alone]]
+alone regular longgone]]
 
 ---------------------------------------------------------------- What can be read
 
@@ -197,6 +197,10 @@ function FRP.situation(gesture, target)
     if target.npc then
         if target.role then f[target.role] = true end
         f.counter, f.liked = COUNTER[target.role], target.welcome
+        -- Somebody in particular: hundreds of guards, bruisers or workers are one creature, which often has no trade one can read.
+        if target.role and target.role ~= "guard" or FRP.wordsFor(FRP.creatureId(target.guid), FRP.tone()) then
+            f.regular, f.longgone = FRP.regular(target.guid)
+        end
     else
         -- Someone spoken to a moment ago is neither a stranger nor an old acquaintance.
         local e = FRP.encounter(target.guid)

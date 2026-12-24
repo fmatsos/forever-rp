@@ -79,17 +79,17 @@ end
 
 -- topic: the setting of what it tells (Options > Journal).
 local TOPICS = { death = "Deaths", travel = "Regions", capital = "Regions", home = "Regions", enemy = "Regions", met = "People", companion = "People",
-    hearth = "Regions", duel_won = "People", duel_lost = "People", duel_mortal = "People", mourning = "People" }
+    chapter = "Chapters", dream_see = "Dreams", dream_learn = "Dreams", dream_land = "Dreams", dream_craft = "Dreams", hearth = "Regions", duel_won = "People", duel_lost = "People", duel_mortal = "People", mourning = "People" }
 -- last: the last page of all; after it, in Hardcore, a ghost writes nothing more.
 local function wanted(topic, last)
     if not last and UnitIsDeadOrGhost("player") and FRP.hardcore() then return false end
     return texts() and FRP.inCharacter() and FRP.setting("drafts") and FRP.setting("drafts" .. topic)
 end
 
--- Today's draft of a kind that the player has not touched.
+-- Today's draft of a kind that the player has not touched, nor a chapter counted (Chapters.lua).
 local function todays(kind)
-    local day = FRP.todaysPage()
-    for _, entry in ipairs(day and day.entries or {}) do if entry.draft and entry.draft.kind == kind then return entry end end
+    local day, told = FRP.todaysPage(), FRP.charTable("chapters").at or 0
+    for _, entry in ipairs(day and day.entries or {}) do if entry.draft and entry.draft.kind == kind and entry.at > told then return entry end end
 end
 
 local function draft(kind, vars, moment, about, place)
@@ -101,6 +101,7 @@ end
 
 -- For the turns of a life (Turns.lua). draftOnce: once a day for each kind.
 FRP.draft = draft
+FRP.drafting = { write = write, any = any, listed = listed, wanted = wanted, texts = texts } -- for Chapters.lua
 function FRP.draftOnce(kind, vars, about) if not todays(kind) then draft(kind, vars, nil, about) end end
 
 ---------------------------------------------------------------- Deaths: one draft a day
@@ -222,11 +223,19 @@ local function arrived()
     if not map or IsInInstance() then return end
     if not placed then
         placed = true
-        if not UnitOnTaxi("player") then regions[map] = true end -- in flight, one is not there yet
+        if not UnitOnTaxi("player") then -- in flight, one is not there yet
+            local info = not regions[map] and C_Map.GetMapInfo(map)
+            if info then FRP.dreamOfLand(map, info.name) end -- a wish comes true, even so
+            regions[map] = true
+        end
     end
     local info = C_Map.GetMapInfo(map)
     if not info or info.mapType ~= Enum.UIMapType.Zone or UnitOnTaxi("player") or regions[map] then return end
     regions[map] = true
+    if FRP.dreamOfLand(map, info.name) then
+        regionAt = time()
+        return
+    end
     if FRP.walkedZones()[map] then return end
     local side, mine = FRP.CAPITALS[map], UnitFactionGroup("player")
     local _, race = UnitRace("player")
@@ -367,6 +376,7 @@ function FRP.onDeed(fact)
     if fact.cond.max or fact.cond.dishonorable then return end -- hatred earned, innocents killed: not what these texts tell
     local kind = TEXTS[fact.kind]
     if not kind or kind == "deed" and not fact.matter then return end
+    if kind == "craft" and FRP.dreamOfCraft(fact) then return end
     if kind ~= "deed" then
         if not todays(kind) then draft(kind, { deed = fact.matter }, nil, { fact = fact.id }) end -- once a day is enough
         return

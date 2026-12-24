@@ -206,6 +206,7 @@ GestureViews.lua
 Journal.lua
 Drafts.lua
 Turns.lua
+Chapters.lua
 Share.lua
 JournalFrame.lua
 Sheet.lua

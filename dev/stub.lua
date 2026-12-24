@@ -135,6 +135,7 @@ function UnitReaction() return targetReaction end
 function UnitIsInMyGuild() return false end
 mounted, indoors = false, false
 moving, swimming = false, false
+function GetMaxPlayerLevel() return 60 end
 function IsSwimming() return swimming end
 function IsPlayerMoving() return moving end
 function IsMounted() return mounted end

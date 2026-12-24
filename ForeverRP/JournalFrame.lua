@@ -203,7 +203,8 @@ local function showIndex()
         if row then row:SetShown(one ~= nil and one ~= false) end
         if one then
             row.n = one.n
-            row.name:SetText(FRP.dayName(one.n) .. (one.day.title and " - " .. one.day.title or ""))
+            row.name:SetText(FRP.dayName(one.n) .. (one.day.title and " - " .. one.day.title or "")
+                .. (one.chapter and " - " .. L.JOURNAL_CHAPTER:format(one.chapter) or ""))
             local line, draft = FRP.foundLine(one)
             row.line:SetText(line or one.place or "")
             local colour = draft and PALE or INK

@@ -9,6 +9,9 @@ What changes for the player, version by version.
 - **Moments alone** (texts to come): stand still for five seconds with nobody targeted, and the bar offers gestures for yourself. It goes away as
   soon as you walk. Off in one click: *Gestures*.
 - **Small scenes** (texts to come): three steps, one click each, alone or with someone.
+- **People one goes back to** (texts to come): an innkeeper or a smith seen on three different days is greeted as someone one knows.
+- **Chapters** (texts to come): every ten levels, at the next rest, your character looks back on the pages written since.
+- **Wishes** (texts to come): a land to see, a craft to master. Keep the draft, and the day it comes true is told.
 - **Contents and search in the journal**: the magnifying glass at the top of the book lists every page. Type a word to find it in the titles, the
   texts and the places, whatever its capitals and accents; a click opens the page.
 

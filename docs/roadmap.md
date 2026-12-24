@@ -32,7 +32,8 @@ The register of encounters only keeps players: the innkeeper seen twenty times i
   (`GOSSIP_SHOW`, the quest events, `MERCHANT_SHOW`, a griffon master, a trainer, the bank...) or makes them a gesture. By character, not by account.
 - **Two new flags**: `regular` (three different days) and `longgone` (a regular not seen for thirty days). Not `known` nor `companion`,
   whose pieces are written for players.
-- **Not the guards**: hundreds of them share one creature id, "you again" would be false.
+- **Only somebody in particular**: one of the known people, or an NPC whose trade can be read. Hundreds of guards or bruisers share one
+  creature id, "you again" would be false.
 - **Trap**: the count starts with this version. No line says that it is the first time, and only one's own side is told ("here I am again"),
   never what the NPC remembers.
 - The words written for the 717 known people keep their share.
@@ -63,10 +64,11 @@ The character wishes for something; the journal tells the day it comes true.
 
 - **No new window**: the wish is a draft ("One day I will see {place}"). Keeping it adopts it, discarding it refuses it, deleting the entry
   gives it up. One at a time, one offered a week at most, while resting, after five pages.
-- **Which ones**: a region never walked through and within reach, a capital of one's side never entered, the mastery of a craft already
-  begun. No quest: it may be out of reach for this character, and would spoil the story. No dungeon in this version: some players never go.
+- **Which ones**: a region never walked through and within reach, the mastery of a craft already begun. No capital: the client does not
+  tell whether one had been there before the addon. No quest: it may be out of reach for this character, and would spoil the story. No dungeon in this version: some players never go.
 - **Come true**: the page of arrival, or of the craft, is then the one that recalls the wish: one draft, not two.
-- **To be probed**: what `C_Map.GetMapLevels` answers for the regions of Forever. Without it, a small table by hand.
+- **Levels of the regions**: a table by hand, those of the old world (`Chapters.lua`). The regions Forever has added wait for the probe, which
+  reads `C_Map.GetMapLevels`.
 
 ### 6. Small scenes
 
@@ -96,7 +98,7 @@ Third use of the gestures ([design.md, 3.4](design.md)), never made. A sequence 
    regions, and the identity of merchants.
 2. **Contents and search** (done, to be tried in the game): no text to wait for.
 3. **Gestures without a target**, then **scenes**, which rest on them (done but for the texts, to be tried in the game).
-4. **NPCs one knows**, **chapters**, **aspirations**.
+4. **NPCs one knows**, **chapters**, **aspirations** (done but for the texts, to be tried in the game).
 5. The French texts, proofread, then tried in the game.
 6. The eight other languages, reviews, changelog, release.
 

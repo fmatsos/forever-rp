@@ -102,11 +102,19 @@ function FRP.dayName(n)
     return name and name(n) or L.JOURNAL_DAY:format(n)
 end
 
+-- The number of the chapter an entry closes (Chapters.lua), a draft or not; nil for the others.
+function FRP.chapterOf(entry)
+    local about = entry.draft or entry.about
+    return about and about.kind == "chapter" and about.n or nil
+end
+
 -- "In the evening, Thelsamar".
 local MOMENTS = { morning = L.JOURNAL_MORNING, day = L.JOURNAL_DAYTIME, evening = L.JOURNAL_EVENING, night = L.JOURNAL_NIGHT }
 function FRP.momentName(entry)
     local moment = MOMENTS[FRP.partOfDay(entry.hour)]
-    return FRP.filled(entry.place) and moment .. (FRP.grammar().list or ", ") .. FRP.placeName(entry.place) or moment
+    if FRP.filled(entry.place) then moment = moment .. (FRP.grammar().list or ", ") .. FRP.placeName(entry.place) end
+    local chapter = FRP.chapterOf(entry)
+    return chapter and L.JOURNAL_CHAPTER:format(chapter) .. " - " .. moment or moment
 end
 
 -- A page as plain text, without the drafts; nil when nothing else is on it.
@@ -148,21 +156,22 @@ local function holds(text, words)
     for _, word in ipairs(words) do if not text:find(word, 1, true) then return false end end
     return true
 end
--- The pages, the latest first: { n, day, place (of its first entry), words }. With a query, only those whose title, texts and places hold
+-- The pages, the latest first: { n, day, place (of its first entry), words, chapter (the one closed that day) }. With a query, only those whose title, texts and places hold
 -- all its words.
 function FRP.findPages(query)
     local words, out, journal = {}, {}, FRP.journal()
     for word in simple(FRP.cleanText(query or "", TITLE_BYTES)):gmatch("%S+") do words[#words + 1] = word end
     for n = #journal, 1, -1 do
         local day = journal[n]
-        local parts = {}
+        local parts, chapter = {}, nil
+        for _, entry in ipairs(day.entries) do chapter = chapter or FRP.chapterOf(entry) end
         if #words > 0 then
-            parts[1] = simple(day.title or "")
+            parts[1] = simple((day.title or "") .. (chapter and "\n" .. L.JOURNAL_CHAPTER:format(chapter) or ""))
             for i, entry in ipairs(day.entries) do parts[i + 1] = simpleEntry(entry) end
         end
         if holds(table.concat(parts, "\n"), words) then
             local first = day.entries[1]
-            out[#out + 1] = { n = n, day = day, place = first and FRP.filled(first.place) and FRP.placeName(first.place), words = words }
+            out[#out + 1] = { n = n, day = day, place = first and FRP.filled(first.place) and FRP.placeName(first.place), words = words, chapter = chapter }
         end
     end
     return out

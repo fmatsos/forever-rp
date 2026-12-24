@@ -448,6 +448,16 @@ function FRP.visit(guid)
     regulars[id] = r
 end
 -- Many open their goods, their quest or their map without a word first.
+-- What that makes of them: someone one goes back to (three different days), and whether one had been away for long.
+local LONG_AWAY = 30
+function FRP.regular(guid)
+    local id = not FRP.isSecret(guid) and FRP.creatureId(guid)
+    local r = id and ForeverRPCharDB.regulars and ForeverRPCharDB.regulars[id]
+    if not r then return false, false end
+    local today = r.lastDay == date("%Y-%m-%d")
+    local away = today and r.away or math.floor((time() - r.last) / 86400)
+    return r.days >= FRP.COMPANION_DAYS, r.days - (today and 1 or 0) >= FRP.COMPANION_DAYS and away >= LONG_AWAY
+end
 for _, event in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST_PROGRESS", "QUEST_COMPLETE", "MERCHANT_SHOW", "TAXIMAP_OPENED",
     "TRAINER_SHOW", "BANKFRAME_OPENED", "AUCTION_HOUSE_SHOW", "PET_STABLE_SHOW" }) do
     FRP.on(event, function() FRP.visit(UnitGUID("npc")) end)

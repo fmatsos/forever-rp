@@ -18,6 +18,7 @@ local DEFAULTS = {
     -- Tooltips, journal
     legendTooltip = true, tooltipFacts = 2, metTooltip = true,
     drafts = true, draftsPrologue = true, draftsDeaths = true, draftsRegions = true, draftsPeople = true, draftsDeeds = true, draftsBooks = true,
+    draftsChapters = true, draftsDreams = true,
     journalAsk = true, readChannel = "SAY", receivePages = true, minimap = true, minimapAngle = 200,
 }
 for _, gesture in ipairs(FRP.GESTURE_ORDER) do DEFAULTS["gesture_" .. gesture] = true end
@@ -179,6 +180,9 @@ local function journal()
         checkbox("drafts", L.OPT_DRAFTS_ON, L.OPT_DRAFTS_TIP)
         only(function() return FRP.setting("drafts") end, checkbox("draftsPrologue", L.OPT_PROLOGUE), checkbox("draftsDeaths", L.OPT_DEATHS),
             checkbox("draftsRegions", L.OPT_REGIONS), checkbox("draftsPeople", L.OPT_PEOPLE), checkbox("draftsDeeds", L.OPT_DEEDS), checkbox("draftsBooks", L.OPT_BOOKS))
+        if FRP.DRAFTS[FRP.lang].chapter then
+            only(function() return FRP.setting("drafts") end, checkbox("draftsChapters", L.OPT_CHAPTERS, L.OPT_CHAPTERS_TIP), checkbox("draftsDreams", L.OPT_DREAMS, L.OPT_DREAMS_TIP))
+        end
     end
     header(L.JOURNAL)
     checkbox("receivePages", L.OPT_RECEIVE, L.OPT_RECEIVE_TIP)
