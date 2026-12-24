@@ -62,6 +62,16 @@ assert(ending():find("Jadis : Brenna", 1, true), last().text)
 FRP.onDeed({ id = "vagash", kind = "deed", notoriety = 3, matter = "le croc", cond = { quest = 314 } })
 assert(last().text == "Fait : le croc.", last().text)
 
+-- A craft learnt at the end of a story recalls it too.
+do
+    fresh()
+    D.craft = tones("Un métier.")
+    local id = "goblin_engineer"
+    turnIn(tonumber(FRP.THREADS[id]:match("%d+")))
+    FRP.onDeed(facts[id])
+    assert(last().draft.kind == "craft" and last().text:find("^Un métier%. ?Ce matin : Brenna"), last().text)
+end
+
 -- A chapter names it while it has no end, once, and not when its page was deleted.
 fresh()
 turnIn(FIRST)

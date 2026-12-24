@@ -99,11 +99,17 @@ local function todays(kind)
     for _, entry in ipairs(day and day.entries or {}) do if entry.draft and entry.draft.kind == kind and entry.at > told then return entry end end
 end
 
+-- The page of a deed that ends a long story recalls how it began (Threads.lua).
+local function recalled(text, fact)
+    local recall = fact and FRP.recallThread(fact)
+    return recall and text .. FRP.space() .. recall or text
+end
+
 local function draft(kind, vars, moment, about, place)
     if not wanted(TOPICS[kind] or "Deeds") then return end
     about = about or {}
     about.kind = kind
-    FRP.addDraft(tell(kind, vars, place), moment or FRP.journalMoment(), about)
+    FRP.addDraft(recalled(tell(kind, vars, place), about.fact), moment or FRP.journalMoment(), about)
 end
 
 -- For the turns of a life (Turns.lua). draftOnce: once a day for each kind.
@@ -388,10 +394,7 @@ function FRP.onDeed(fact)
         if not todays(kind) then draft(kind, { deed = fact.matter }, nil, { fact = fact.id }) end -- once a day is enough
         return
     end
-    tellDeed(fact.notoriety, { fact = fact.id }, function()
-        local text, recall = tell(kind, { deed = fact.matter }), FRP.recallThread(fact.id)
-        return recall and text .. FRP.space() .. recall or text
-    end)
+    tellDeed(fact.notoriety, { fact = fact.id }, function() return recalled(tell(kind, { deed = fact.matter }), fact.id) end)
 end
 -- A fine or a famous piece worn for the first time (Gear.lua).
 function FRP.onGear(texts, item, notoriety)
