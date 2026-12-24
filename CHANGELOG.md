@@ -2,7 +2,7 @@
 
 What changes for the player, version by version.
 
-## Unreleased
+## 0.3.0 - 2026-12-24
 
 ### New
 
@@ -14,7 +14,7 @@ What changes for the player, version by version.
 
 ### Changed
 
-- Deaths, books and gear are never told twice the same way: a text is drawn, then what comes before and after it.
+- Deaths, books and gear are seldom told twice the same way: a text is drawn, then what comes before and after it.
 - New setting: *Books and plaques read*, with the drafts of the journal.
 
 ### Fixed
@@ -22,6 +22,13 @@ What changes for the player, version by version.
 - Reaching a city or a new region by griffon left no page in the journal, even after landing.
 - In French, some regions were written with their English name in brackets.
 - In French, bakers and a few other shopkeepers were not greeted as such.
+- The message of `/frp probe` now tells where its result is saved.
+
+### Known limits
+
+- Deaths, books and gear have been tested outside the game only, though what the game lets the addon know was checked in play.
+- Handing pages of the journal over has still not been tried between two real players.
+- The languages other than French have not been proofread by native speakers.
 
 ## 0.2.0 - 2026-12-23
 
