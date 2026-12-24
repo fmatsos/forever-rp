@@ -137,10 +137,6 @@ its name, its kind and its death, as the client lets an addon read them, and whe
 ### Also
 
 - Proofreading by native speakers of the languages other than French.
-- **What the review of 2026-12-24 has not read**: `People`, `Spots` and `GearTexts` in Russian; `Spots`, `GearTexts` and the end of `People` in
-  German; `Spots` in Korean and most of them in Portuguese; most of `GearTexts` in Spanish and Korean; the end of `Deeds` in Portuguese.
-- **A third text for the two-text entries** of `People` and `GearTexts` (`{ rough, polite }`): in Korean and Chinese, jovial and mysterious
-  characters speak there with the politeness of the noble one, unlike everywhere else.
 - Small scenes written by the player.
 
 ## Left aside

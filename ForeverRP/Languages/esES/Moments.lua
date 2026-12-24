@@ -312,7 +312,7 @@ FRP.addLanguage("es", { moments = {
         rough = {
             "Tierra lúgubre. No aparto la mano del arma.",
             "Aquí hasta los árboles tienen mala cara.",
-            "Da grima este paraje, para qué negarlo.",
+            "Da escalofríos este paraje, para qué negarlo.",
             "Huele a moho y a cosas viejas. Qué alegría.",
         },
         noble = {

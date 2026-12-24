@@ -21,6 +21,8 @@ What changes for the player, version by version.
 
 ### Fixed
 
+- In Korean and Chinese, mysterious characters, noble ones in Korean and jovial ones in Chinese no longer change their way of addressing people when
+  they speak to somebody well known or remark on a piece of gear.
 - Texts of every language, after a reading of the whole: deaths told as if they had been chosen, wrong agreements, names written in two ways, an
   hour or a fine weather claimed when nothing says so.
 
