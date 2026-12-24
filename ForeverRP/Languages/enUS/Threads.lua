@@ -59,7 +59,7 @@ FRP.addLanguage("en", { turns = { thread = {
         yesterday = {
             noble = { "It was only yesterday that this began: {start}.", "{start}. Yesterday I took it for a modest errand." },
             rough = { "Only got into this yesterday: {start}.", "{start}. Hadn't even heard of it the day before yesterday." },
-            mysterious = { "Yesterday, a first thread: {start}. Already I hold its end.", "{start}. A single night lies between that beginning and this." },
+            mysterious = { "Yesterday, a first thread: {start}. Already I hold its end.", "{start}. A single night lies between that beginning and today." },
             jovial = { "And yesterday I thought it was a small favour: {start}!", "{start}. That was yesterday, and it already feels like ten pages." },
         },
         days = {

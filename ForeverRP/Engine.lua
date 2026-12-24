@@ -183,8 +183,8 @@ function FRP.snapshot()
     -- The statistics and the maps come on their own: what they prove waits for them.
     local beginner = (s.level or 1) <= 5
     local maps = beginner or s.zoneCount > 0
-    s.answered = { stat = beginner or statistic(QUESTS_DONE) > 0, map = maps, zones = maps,
-        rank = beginner or s.rank > 0, honorKills = beginner or s.honorKills > 0 } -- a zero may be "not told yet"
+    local war = beginner or s.honorKills > 0 or s.rank > 0 -- told together; two zeros may be "not told yet"
+    s.answered = { stat = beginner or statistic(QUESTS_DONE) > 0, map = maps, zones = maps, rank = war, honorKills = war }
     if not missingLogged then -- factions never met, or unknown to this client: told once, to check the ids
         missingLogged = true
         table.sort(missing)

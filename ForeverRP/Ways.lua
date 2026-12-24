@@ -135,13 +135,10 @@ local function look()
         FRP.log("talents not read: %s", tostring(found))
     end
     if not ok or not found then return end
-    trees = found
-    local spent = 0
+    local before, spent = leading, 0
+    trees, leading = found, first(found)
     for _, tree in pairs(found) do spent = spent + tree.spent end
-    if spent == 0 then return end -- none, or not told yet: no news either way
-    local before = leading
-    leading = first(found)
-    follow()
+    if spent > 0 or UnitLevel("player") < 10 then follow() end -- from the first point on, none may be "not told yet": no news either way
     if leading ~= before then FRP.scheduleRefresh() end
 end
 local ask = FRP.gathered(3, look) -- the client answers late after a login, and tells each point apart

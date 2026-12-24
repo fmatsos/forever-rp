@@ -89,6 +89,17 @@ day_ = "2026-11-25"
 talents(0, 0, 0)
 talents(0, 31)
 assert(#pages() == 1 and pages()[1]:find("^Une autre voie"), pages()[1])
+-- All points taken back: no way until they are spent again.
+assert(talents(0, 0, 0) == nil)
+-- Known before the first talent, ten points spent at once: that one is news.
+local level = playerLevel
+playerLevel = 8
+fresh()
+talents(0, 0, 0)
+playerLevel = 20
+talents(11)
+assert(#pages() == 1 and pages()[1]:find("^Une voie"), pages()[1])
+playerLevel = level
 fresh()
 talents(10)
 

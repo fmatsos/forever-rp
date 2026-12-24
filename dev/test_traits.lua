@@ -99,6 +99,10 @@ local killed = 0
 for id, known in pairs(seen) do if facts[id] and facts[id].cond.honorKills then killed = killed + 1 assert(known.since == false, id) end end
 assert(killed > 0)
 assert(look(13, 5000).rank_13.since)
+-- Kills were told, no rank yet: the first one, even several at once, is news.
+ForeverRPCharDB.facts, ForeverRPCharDB.lookedFor, ForeverRPCharDB.legendSince = nil, nil, nil
+look(0, 30)
+assert(look(3, 30).rank_3.since)
 -- A summit has no page: the texts of the journal are those of one who learns. Nor does it make one less kind.
 local function pages() local n = 0 for _, day in ipairs(FRP.journal()) do n = n + #day.entries end return n end
 ForeverRPCharDB.journal = {}

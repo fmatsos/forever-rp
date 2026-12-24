@@ -74,8 +74,8 @@ FRP.addLanguage("fr", { turns = { thread = {
         },
         yesterday = {
             noble = { "C'est hier que tout avait commencé : {start}.", "{start}. Je n'y voyais hier qu'un modeste service." },
-            rough = { "Ça a démarré hier : {start}. Vite plié, pour une fois.", "{start}. Hier encore, j'en avais jamais entendu parler." },
-            mysterious = { "Hier, un premier fil : {start}. Le voici déjà au bout.", "{start}. Une seule nuit entre ce début et sa fin." },
+            rough = { "Ça a démarré hier : {start}. Vite plié, pour une fois.", "{start}. Avant-hier, j'en avais jamais entendu parler." },
+            mysterious = { "Hier, un premier fil : {start}. J'en tiens déjà l'autre bout.", "{start}. Une seule nuit entre ce début et sa fin." },
             jovial = { "Dire qu'hier, je croyais rendre un petit service : {start} !", "{start}. C'était hier, et j'ai l'impression d'en avoir pour dix pages." },
         },
         days = {

@@ -75,7 +75,7 @@ FRP.addLanguage("ko", { turns = { thread = {
             noble = { "바로 어제 시작된 일이었다: {start}.", "{start}. 어제는 그저 소박한 부탁인 줄 알았다." },
             rough = { "어제 막 발을 들인 일이야: {start}.", "{start}. 어제 시작해서 오늘 끝냈네." },
             mysterious = { "어제 첫 실마리를 잡았다: {start}. 벌써 그 끝이 손안에 있다.", "{start}. 그 시작과 오늘 사이에는 하룻밤뿐이다." },
-            jovial = { "어제만 해도 작은 부탁인 줄 알았는데: {start}!", "{start}. 어제 일인데 벌써 열 쪽은 쓸 수 있겠다." },
+            jovial = { "어제만 해도 작은 부탁인 줄 알았는데 말이에요: {start}!", "{start}. 어제 일인데 벌써 열 쪽은 쓰겠어요." },
         },
         days = {
             noble = {
