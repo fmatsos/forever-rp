@@ -15,6 +15,11 @@ for name in ([[PIECES VOICES ACCENTS ROLES GRAMMAR SALUTATIONS CHARACTER CHARACT
 -- The text of the player's language in { fr = ..., en = ... }.
 function FRP.tr(texts) return texts[FRP.lang] or texts.en end
 function FRP.grammar() return FRP.GRAMMAR[FRP.lang] or FRP.GRAMMAR.en end
+-- Between two sentences: nothing in the languages without spaces.
+function FRP.space() return FRP.grammar().pairs and "" or " " end
+-- Texts given in the order { rough, noble, mysterious, jovial }, or { rough, polite }: the one of a tone.
+local ORDER = { rough = 1, noble = 2, mysterious = 3, jovial = 4 }
+function FRP.byTone(texts, tone) return texts[ORDER[tone]] or texts[2] end
 
 -- For the files that add to Pieces.lua: add(tone, "greet friend", "acts", pieces).
 function FRP.addPieces(lang)

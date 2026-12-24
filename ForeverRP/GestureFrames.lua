@@ -2,11 +2,12 @@ local _, FRP = ...
 local L = FRP.L
 
 -- What can be done right now (docs/design.md 3.4, 8): reply to an emote aimed at you, a gesture for the NPC who talks,
--- for the target, for oneself when nobody is there (Alone.lua). GestureViews.lua shows it, where the player wants it. Plain buttons only: the probe showed that one click
--- sends an emote or an /e line without a secure button (out of combat, out of instances).
+-- for the target, for oneself when nobody is there (Alone.lua), the next step of a scene (Scenes.lua). GestureViews.lua shows it, where the
+-- player wants it. Plain buttons only: the probe showed that one click sends an emote or an /e line without a secure button (out of combat,
+-- out of instances).
 
--- A source: { title, entries, atTarget = it is about the target, reply = true }. An entry: { label, icon, preview = what it will
--- write, move = the game emote that goes with it, click }.
+-- A source: { title, entries, atTarget = it is about the target, reply = true, alone = with nobody, guid = with whom (a scene) }.
+-- An entry: { label, icon, preview = what it will write, move = the game emote that goes with it, click }.
 local sources = {} -- reply, scene, npc, target, alone: the first one there wins
 FRP.gestureSources = sources
 
@@ -98,7 +99,7 @@ end
 function FRP.pauseGestures(source)
     answered = source
     FRP.showGestures()
-    C_Timer.After(1, function()
+    FRP.after(1, function()
         if answered ~= source then return end -- another one since: its own second runs
         answered = nil
         FRP.updateGestures() -- one may have stood still, or alone, since
@@ -123,7 +124,7 @@ local function offerReply(target, text, kind, token)
     local reply = { title = text, entries = entries, reply = true }
     sources.reply = reply
     FRP.showGestures()
-    C_Timer.After(FRP.setting("bubbleTime"), function()
+    FRP.after(FRP.setting("bubbleTime"), function()
         if sources.reply ~= reply then return end
         sources.reply = nil
         FRP.updateGestures()

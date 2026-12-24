@@ -172,7 +172,7 @@ FRP.commands.probe = function()
         p.other = other
         if other.canInspect[1] == true and not InCombatLockdown() then
             other.asked = call(NotifyInspect, "target")
-            C_Timer.After(INSPECT_WAIT, function()
+            FRP.after(INSPECT_WAIT, function()
                 other.after = UnitExists("target") and listOr(function() return listWorn("target") end) or false
             end)
         end
@@ -202,7 +202,7 @@ FRP.commands.probe = function()
         p.pings[id] = { channel = t[1], target = t[2], result = result }
     end
     ForeverRPDB.probe = p
-    C_Timer.After(SELF_WAIT, function()
+    FRP.after(SELF_WAIT, function()
         for id, ping in pairs(p.pings) do ping.answers = FRP.pending[id] and FRP.pending[id].answers or false end
         FRP.log("probe pings collected")
     end)
@@ -226,7 +226,7 @@ FRP.on("ADDON_RESTRICTION_STATE_CHANGED", function(_, kind, state)
 end)
 for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED_NEW_AREA" }) do
     FRP.on(event, function()
-        C_Timer.After(3, function() -- the lockdown state settles after the loading screen
+        FRP.after(3, function() -- the lockdown state settles after the loading screen
             local record = place()
             record.at, record.event = FRP.now(), event
             FRP.keep("restrictions", record, 50)
@@ -261,7 +261,7 @@ local RECAP_WAIT, BLOWS = 1, 5
 local function recap()
     local record = place()
     record.at, record.event = FRP.now(), "recap"
-    C_Timer.After(RECAP_WAIT, function() -- the client gathers it after the death
+    FRP.after(RECAP_WAIT, function() -- the client gathers it after the death
         record.data = listOr(function()
             local blows = {}
             for i, blow in ipairs(C_DeathRecap.GetRecapEvents()) do
@@ -305,7 +305,7 @@ local halt
 FRP.on("PLAYER_STOPPED_MOVING", function()
     local this = { at = FRP.now(), from = GetTime(), moving = call(IsPlayerMoving), mounted = IsMounted(), combat = InCombatLockdown() }
     halt = this
-    C_Timer.After(HALT, function() if halt == this then this.movingLater = call(IsPlayerMoving) end end)
+    FRP.after(HALT, function() if halt == this then this.movingLater = call(IsPlayerMoving) end end)
 end)
 local function moved()
     if not halt then return end
@@ -321,7 +321,7 @@ local spoke, words, merchants = false, 0, {}
 FRP.on("GOSSIP_SHOW", function() spoke, words = true, words + 1 end)
 FRP.on("GOSSIP_CLOSED", function() -- the goods may come after
     local these = words
-    C_Timer.After(1, function() if words == these then spoke = false end end)
+    FRP.after(1, function() if words == these then spoke = false end end)
 end)
 FRP.on("MERCHANT_SHOW", function()
     local guid = UnitGUID("npc")
@@ -392,7 +392,7 @@ local CLICK_WAIT = 4
 local function startClickTest(kind)
     local test = { kind = kind, at = FRP.now(), echoes = 0, blocked = 0, place = place() }
     clickTest = test
-    C_Timer.After(CLICK_WAIT, function()
+    FRP.after(CLICK_WAIT, function()
         clickTest = nil
         ForeverRPDB.clicks = ForeverRPDB.clicks or {}
         ForeverRPDB.clicks[kind] = test
@@ -494,11 +494,11 @@ FRP.commands.simulate = function()
             return step()
         end
         FRP.simulating = kind
-        C_Timer.After(SIMULATE_SETTLE, function()
+        FRP.after(SIMULATE_SETTLE, function()
             run.phases[kind] = simulationSample(kind)
             pcall(C_CVar.SetCVar, cvar, before)
             FRP.simulating = "none"
-            C_Timer.After(SIMULATE_GAP, step) -- room for the message to come back before the next setting
+            FRP.after(SIMULATE_GAP, step) -- room for the message to come back before the next setting
         end)
     end
     step()

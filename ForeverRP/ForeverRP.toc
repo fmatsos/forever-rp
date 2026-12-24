@@ -229,6 +229,7 @@ Moves.lua
 Widgets.lua
 GestureFrames.lua
 Alone.lua
+Scenes.lua
 GestureViews.lua
 Journal.lua
 Drafts.lua

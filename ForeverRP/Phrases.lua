@@ -23,7 +23,7 @@ FRP.GESTURES = {
     look = { icon = "GAZE" },
     tend = { icon = "WORK" },
     think = { icon = "PONDER" },
-    -- Small scenes, played step by step (Alone.lua). alone: with nobody; moves: the usual emote of each step
+    -- Small scenes, played step by step (Scenes.lua). alone: with nobody; moves: the usual emote of each step
     halt = { icon = "SIT", scene = { alone = true, moves = { "SIT" } } },
     hearthside = { icon = "SIT", scene = { alone = true, moves = { "SIT" } } },
     drink = { icon = "DRINK", scene = { moves = { "HAIL", "DRINK" } } },

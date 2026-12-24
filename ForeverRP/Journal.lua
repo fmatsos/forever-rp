@@ -137,18 +137,17 @@ end
 
 -- As one looks for it: without capitals, accents, joined letters nor curly apostrophes. Kept for each entry: a search reads the whole
 -- book at each letter typed.
-local SAME = { ["\226\128\153"] = "'", ["\227\128\128"] = " ", ["\197\147"] = "oe", ["\197\146"] = "oe", ["\209\145"] = "\208\181", ["\195\159"] = "ss" } -- ’, wide space, œ, Œ, ё, ß
+local SAME = { ["\226\128\153"] = "'", ["\227\128\128"] = " ", ["\197\147"] = "oe", ["\197\146"] = "oe", ["\209\145"] = "\208\181", ["\195\159"] = "ss" }
+-- ’, wide space, œ, Œ, ё, ß; the other signs stay as they are
 local function simple(text)
-    return (FRP.fold(FRP.lower(text)):gsub("[\195\197\209\226\227][\128-\191][\128-\191]?", function(sign)
-        return SAME[sign] or SAME[sign:sub(1, 2)] and SAME[sign:sub(1, 2)] .. sign:sub(3)
-    end))
+    return (FRP.fold(FRP.lower(text)):gsub("[\195\197\209\226\227][\128-\191][\128-\191]?", SAME))
 end
-local kept = setmetatable({}, { __mode = "k" }) -- entry -> { text, simple }
+local simpler = setmetatable({}, { __mode = "k" }) -- entry -> { text, simple }
 local function simpleEntry(entry)
-    local known = kept[entry]
+    local known = simpler[entry]
     if not known or known.text ~= entry.text then
         known = { text = entry.text, simple = simple((FRP.placeName(entry.place) or "") .. "\n" .. entry.text) }
-        kept[entry] = known
+        simpler[entry] = known
     end
     return known.simple
 end
@@ -156,8 +155,8 @@ local function holds(text, words)
     for _, word in ipairs(words) do if not text:find(word, 1, true) then return false end end
     return true
 end
--- The pages, the latest first: { n, day, place (of its first entry), words, chapter (the one closed that day) }. With a query, only those whose title, texts and places hold
--- all its words.
+-- The pages, the latest first: { n, day, place (of its first entry), words, chapter (the one closed that day) }. With a query, only those
+-- whose title, texts and places hold all its words.
 function FRP.findPages(query)
     local words, out, journal = {}, {}, FRP.journal()
     for word in simple(FRP.cleanText(query or "", TITLE_BYTES)):gmatch("%S+") do words[#words + 1] = word end

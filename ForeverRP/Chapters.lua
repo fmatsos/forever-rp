@@ -75,16 +75,16 @@ local function chapter()
     if deaths > 0 then tell(deaths == 1 and "death" or "deaths") end
     if #people > 0 then tell("people", { names = first(people, NAMES) }) end
     tell("closing")
-    FRP.addDraft(table.concat(parts, FRP.grammar().pairs and "" or " "), FRP.journalMoment(), { kind = "chapter", n = n })
+    FRP.addDraft(table.concat(parts, FRP.space()), FRP.journalMoment(), { kind = "chapter", n = n })
     return true
 end
 
 ---------------------------------------------------------------- Wishes
 
 -- "One day I will see...": a draft. Kept, it is the character's wish, and the day it comes true is told; discarded or deleted, it is given
--- up. One that is kept holds the next ones back; one left in pale ink does not. One offered a week at most, and never the same again. ForeverRPCharDB.dreamtAt: when the last one was offered;
--- ForeverRPCharDB.wished[map id, or "skill" .. id] = true: those offered. about.done: come true, reached before one had kept it, or
--- out of reach.
+-- up. One that is kept holds the next ones back; one left in pale ink does not. One offered a week at most, and never the same again. A
+-- "dream" in the code, the saved data and the packs. ForeverRPCharDB.dreams = { at = when the last one was offered, offered = { [map id, or
+-- "skill" .. id] = true } }. about.done: come true, reached before one had kept it, or out of reach.
 local WEEK, ENOUGH = 7 * 86400, 5
 -- Lands one may wish to see: the lowest and the highest level of their creatures, as in the old world, and the only side that goes there
 -- young. Neither the first lands, nor those that Forever has added: their levels are not known.
@@ -98,8 +98,8 @@ local REACH = {
 }
 local AHEAD, BEHIND = 3, 10 -- levels one may lack, or have too many
 
--- fn(entry, about) for the wishes that have not come true.
-local function eachWish(fn)
+-- fn(entry, about) for those that have not come true.
+local function eachDream(fn)
     each(function(entry, about)
         if (about.kind == "dream_see" or about.kind == "dream_learn") and not about.done then fn(entry, about) end
     end)
@@ -110,41 +110,46 @@ local function glimpsed(map)
     return pieces ~= nil and #pieces > 0
 end
 
-local function wish()
+local function dream()
     local source = D.texts() and D.texts().dream_see
-    if not source or not D.wanted("Dreams") or #FRP.journal() < ENOUGH or time() - (ForeverRPCharDB.dreamtAt or 0) < WEEK then return end
+    local dreams = FRP.charTable("dreams")
+    if not source or not D.wanted("Dreams") or #FRP.journal() < ENOUGH or time() - (dreams.at or 0) < WEEK then return end
     local walked, snapshot = FRP.walkedZones(), FRP.lastSnapshot
     if not snapshot or not snapshot.complete or not next(walked) then return end -- the client has not told yet what one has seen
     local kept = false
-    eachWish(function(entry, about)
+    eachDream(function(entry, about)
         if about.skill and (snapshot.skills[about.skill] or 0) == 0 then about.done = true -- the craft was given up
         elseif not entry.draft then kept = true end
     end)
     if kept then return end
     local level, side, regions, choices = UnitLevel("player"), UnitFactionGroup("player"), FRP.charTable("regions"), {}
-    local wished = FRP.charTable("wished")
+    dreams.offered = dreams.offered or {}
+    local offered = dreams.offered
     for map, reach in pairs(REACH) do
+        local low, high, only = unpack(reach)
+        local mine, within = not only or only == side, level >= low - AHEAD and level <= high + BEHIND
+        local unseen = not walked[map] and not regions[map] and not glimpsed(map)
         local info = C_Map.GetMapInfo(map)
-        if info and not wished[map] and not walked[map] and not regions[map] and not glimpsed(map) and (not reach[3] or reach[3] == side) and level >= reach[1] - AHEAD and level <= reach[2] + BEHIND then
+        if info and mine and within and unseen and not offered[map] then
             choices[#choices + 1] = { "dream_see", { place = FRP.placeName(info.name) }, { map = map } }
         end
     end
     for skill in pairs(D.texts().trade) do
         local rank = snapshot.skills[skill] or 0
-        local info = not wished["skill" .. skill] and rank >= FRP.CRAFT_FIRST and rank < FRP.CRAFT_MASTER and C_SkillInfo.GetSkillLineInfoByID(skill)
+        local info = not offered["skill" .. skill] and rank >= FRP.CRAFT_FIRST and rank < FRP.CRAFT_MASTER and C_SkillInfo.GetSkillLineInfoByID(skill)
         if info and FRP.filled(info.name) then choices[#choices + 1] = { "dream_learn", { craft = info.name }, { skill = skill } } end
     end
     if #choices == 0 then return end
-    ForeverRPCharDB.dreamtAt = time()
+    dreams.at = time()
     local kind, vars, about = unpack(choices[math.random(#choices)])
-    wished[about.map or "skill" .. about.skill] = true
+    offered[about.map or "skill" .. about.skill] = true
     FRP.draft(kind, vars, nil, about)
 end
 
 -- Did it come true? The page that tells it takes the place of the ordinary one.
 local function comeTrue(key, value, kind, vars)
     local kept = false
-    eachWish(function(entry, about)
+    eachDream(function(entry, about)
         if about[key] == value then about.done, kept = true, kept or not entry.draft end
     end)
     if not kept or not D.wanted("Dreams") or not D.texts()[kind] then return false end -- never adopted, or no longer told
@@ -162,8 +167,8 @@ end
 ---------------------------------------------------------------- When: at rest, one thing at a time
 
 function FRP.lookBack()
-    if quiet() and not chapter() then wish() end
+    if quiet() and not chapter() then dream() end
 end
 FRP.on("PLAYER_UPDATE_RESTING", FRP.lookBack)
 local ARRIVED = 30 -- seconds after a login: the client has told what one knows, and the first page is written
-FRP.on("PLAYER_ENTERING_WORLD", function() C_Timer.After(ARRIVED, FRP.lookBack) end)
+FRP.on("PLAYER_ENTERING_WORLD", function() FRP.after(ARRIVED, FRP.lookBack) end)

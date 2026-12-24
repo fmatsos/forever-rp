@@ -58,3 +58,4 @@ for _, fact in ipairs(FRP.CATALOG) do
         end
     end
 end
+assert(#FRP_NS.errors == 0, table.concat(FRP_NS.errors, "\n"))

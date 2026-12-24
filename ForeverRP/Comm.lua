@@ -121,7 +121,7 @@ FRP.commands.rate = function()
         end
     end
     ForeverRPDB.rate = test
-    C_Timer.After(RATE_WAIT, function()
+    FRP.after(RATE_WAIT, function()
         test.received = rateReceived
         FRP.log("rate: %d sent, %d accepted, %d received, %s", #test.results, test.accepted, test.received, tostring(test.firstRefusal))
         FRP.print(L.RATE_DONE, #test.results, test.accepted, test.received, test.firstRefusal or "-")

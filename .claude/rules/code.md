@@ -19,7 +19,7 @@ paths:
 - A new file needs the whole game restarted, a changed one `/reload`. Saved data are only written on `/reload` or logout.
 
 **The addon**
-- Events through `FRP.on`: an error is logged (`FRP.logError`), never thrown at the player. Tests end by checking that `FRP.errors` is empty.
+- Events through `FRP.on`, timers through `FRP.after`: an error is logged (`FRP.logError`), never thrown at the player. Tests end by checking that `FRP.errors` is empty.
 - A string the player reads comes from a pack (`FRP.L`, `FRP.tr`), also a pattern that recognizes the client's own sentences.
 - Whatever tells an old deed as news is a bug: a new source of facts or drafts needs its *baseline* (what was already so when the addon first
   looked). New deeds take a new `edition`.

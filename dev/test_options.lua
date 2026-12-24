@@ -211,7 +211,8 @@ assert(bar:IsShown() and FRP.gestureSources.target)
 local isFriend = UnitIsFriend
 function UnitIsFriend() error("secret") end
 fire("PLAYER_TARGET_CHANGED")
-assert(FRP.gestureSources.target == nil and not bar:IsShown() and FRP.currentGestures() == nil and #FRP.errors == 1)
+assert(FRP.gestureSources.target == nil and not bar:IsShown() and FRP.currentGestures() == nil)
+assert(#FRP.errors == 1 and FRP.errors[1]:find("^gestures: .*secret"), table.concat(FRP.errors, "\n")) -- that one, and no other before it
 UnitIsFriend, FRP.errors = isFriend, {}
 fire("PLAYER_TARGET_CHANGED")
 

@@ -48,7 +48,6 @@ end
 
 -- FRP.PEOPLE[lang][creature id] = { rough, noble, mysterious, jovial } or { rough, polite }: what one says to that very person.
 function FRP.creatureId(guid) return guid and tonumber(guid:match("^Creature%-%d+%-%d+%-%d+%-%d+%-(%d+)%-")) end
-local ORDER = { rough = 1, noble = 2, mysterious = 3, jovial = 4 }
 local spoken = {} -- text -> piece, the same table each time (Generator.lua leaves out those already said)
 function FRP.spokenPiece(text)
     spoken[text] = spoken[text] or { text, needs = {}, no = {}, uses = {} }
@@ -58,7 +57,7 @@ function FRP.wordsFor(id, tone)
     local people = FRP.PEOPLE[FRP.lang]
     local texts = id and people and people[id]
     if not texts then return nil end
-    return { FRP.spokenPiece(texts[ORDER[tone]] or texts[2]) }
+    return { FRP.spokenPiece(FRP.byTone(texts, tone)) }
 end
 
 ---------------------------------------------------------------- The same thing, never said twice alike
@@ -86,7 +85,7 @@ end
 function FRP.framed(kind, text)
     local frames, roll = FRP.FRAMES[FRP.lang] and FRP.FRAMES[FRP.lang][kind], math.random()
     if not frames or roll < ALONE then return text end
-    local tone, space, side = FRP.tone(), FRP.grammar().pairs and "" or " ", math.random(2)
+    local tone, space, side = FRP.tone(), FRP.space(), math.random(2)
     local asks = kind == "say" and (text:find("%?$") or text:find("？", -3, true)) -- a question waits for its answer
     if asks then side = 1 end
     if roll > 1 - BOTH or side == 1 then
@@ -116,7 +115,7 @@ function FRP.bookFor(guid, title, tone)
     local id = guid and tonumber(guid:match("^GameObject%-%d+%-%d+%-%d+%-%d+%-(%d+)%-"))
     id = id and (SAME[id] or id)
     if not books[id or 0] then id = title and byTitle[title] end
-    if id then return id, books[id][ORDER[tone]] or books[id][2] end
+    if id then return id, FRP.byTone(books[id], tone) end
 end
 
 ---------------------------------------------------------------- Places that have a name
@@ -141,4 +140,4 @@ function FRP.spot()
     local id = byName[(FRP.plain(GetZoneText()) or "") .. "|" .. name] or byName[name]
     if id then return id, FRP.SPOTS[FRP.lang][id] end
 end
-function FRP.spotText(spot, tone) return spot[ORDER[tone]] or spot[2] end
+function FRP.spotText(spot, tone) return FRP.byTone(spot, tone) end

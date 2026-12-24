@@ -92,7 +92,7 @@ optionSettings.FOREVERRP_draftsDreams.set(true)
 FRP.refresh()
 local seen = {}
 for _ = 1, 200 do
-    ForeverRPCharDB.dreamtAt, ForeverRPCharDB.wished = nil, nil
+    ForeverRPCharDB.dreams = nil
     atRest()
     local entry = last()
     assert(entry.draft and (entry.draft.kind == "dream_see" or entry.draft.kind == "dream_learn"), entry.text)
@@ -107,9 +107,9 @@ assert(count() == before, "one a week at most")
 -- Never the same again, discarded or not; nor a land of which one has uncovered a piece.
 local offered = {}
 explored[1440] = { {} }
-ForeverRPCharDB.wished = nil
+ForeverRPCharDB.dreams = nil
 for _ = 1, 60 do
-    ForeverRPCharDB.dreamtAt = nil
+    FRP.charTable("dreams").at = nil
     local n = count()
     atRest()
     if count() > n then
@@ -121,7 +121,7 @@ for _ = 1, 60 do
     end
 end
 assert(offered.craft and offered[1436])
-explored[1440], ForeverRPCharDB.wished = nil, nil
+explored[1440], ForeverRPCharDB.dreams = nil, nil
 
 -- Kept, it is told the day it comes true, once, instead of the ordinary page.
 local function wish(about)
@@ -130,13 +130,13 @@ local function wish(about)
 end
 local function go(map) currentMap = map fire("ZONE_CHANGED_NEW_AREA") end
 local dream = wish({ kind = "dream_see", map = 1436 })
-now, ForeverRPCharDB.dreamtAt = now + 30 * 86400, nil
+now, ForeverRPCharDB.dreams = now + 30 * 86400, nil
 before = count()
 atRest()
 assert(count() == before + 1, "one never kept does not hold the others back")
 FRP.removeEntry(FRP.journal()[#FRP.journal()], last())
 FRP.keepDraft(dream)
-ForeverRPCharDB.dreamtAt = nil
+FRP.charTable("dreams").at = nil
 before = count()
 atRest()
 assert(count() == before, "one kept at a time")
@@ -160,7 +160,7 @@ assert(last().draft.kind == "travel")
 -- A craft given up is no wish any more.
 dream = wish({ kind = "dream_learn", skill = 356 })
 FRP.keepDraft(dream)
-ForeverRPCharDB.dreamtAt = nil
+FRP.charTable("dreams").at = nil
 atRest()
 assert(dream.about.done and last().draft)
 FRP.removeEntry(FRP.journal()[#FRP.journal()], last())
@@ -205,7 +205,7 @@ end
 
 -- A language without these texts writes nothing.
 D.chapter, D.dream_see = nil, nil
-ForeverRPCharDB.dreamtAt = nil
+FRP.charTable("dreams").at = nil
 fire("PLAYER_LEVEL_UP", 50)
 before = count()
 atRest()

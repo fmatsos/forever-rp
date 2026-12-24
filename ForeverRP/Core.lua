@@ -81,6 +81,14 @@ function FRP.on(event, fn)
     table.insert(handlers[event], fn)
 end
 
+-- fn() in so many seconds, in a protected call: an error in a bare C_Timer.After would never reach the log.
+function FRP.after(seconds, fn)
+    C_Timer.After(seconds, function()
+        local ok, err = pcall(fn)
+        if not ok then FRP.logError("timer", err) end
+    end)
+end
+
 -- fn() once the character lives again. PLAYER_ALIVE also comes when the spirit is released.
 function FRP.onReturn(fn)
     for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do

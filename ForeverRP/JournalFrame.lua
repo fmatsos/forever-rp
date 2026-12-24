@@ -11,7 +11,7 @@ local TEXT_WIDTH = WIDTH - 2 * MARGIN - 34
 
 local book
 local page      -- number of the day shown
-local writing   -- { day, entry } being changed, { moment } for a new one, nil when nothing is written; text, title: as they were opened
+local writing   -- { day, entry } being changed, { moment } for a new one, nil when nothing is written; text, title, about: as they were opened
 local reading   -- { lines, next, channel }
 local show
 
@@ -87,6 +87,16 @@ local function entryRow(i)
     return row
 end
 
+-- Puts a row of two texts, one above the other, under the last one; returns where it ends.
+local function lay(row, upper, lower, between, top)
+    local height = upper:GetStringHeight() + between + lower:GetStringHeight()
+    row:SetHeight(height)
+    row:ClearAllPoints()
+    row:SetPoint("TOPLEFT", 0, -top)
+    row:Show()
+    return top + height
+end
+
 local function showPage()
     local journal = FRP.journal()
     page = math.max(math.min(page or #journal, #journal), 1)
@@ -107,12 +117,7 @@ local function showPage()
         row.text:SetText(entry.text)
         local colour = entry.draft and PALE or INK
         row.text:SetTextColor(colour[1], colour[2], colour[3])
-        local height = row.moment:GetStringHeight() + 3 + row.text:GetStringHeight()
-        row:SetHeight(height)
-        row:ClearAllPoints()
-        row:SetPoint("TOPLEFT", 0, -top)
-        row:Show()
-        top = top + height + 14
+        top = lay(row, row.moment, row.text, 3, top) + 14
     end
     for i = #entries + 1, #book.rows do book.rows[i]:Hide() end
     book.list:SetHeight(math.max(top, 1))
@@ -197,10 +202,10 @@ end
 local function showIndex()
     local found, top = FRP.findPages(book.search:GetText()), 0
     if listed > #found then listed = 1 end
-    for i = 1, math.max(SCREEN, #book.indexRows) do
-        local one = i <= SCREEN and found[listed + i - 1]
-        local row = one and (book.indexRows[i] or indexRow(i)) or book.indexRows[i]
-        if row then row:SetShown(one ~= nil and one ~= false) end
+    for i = 1, SCREEN do
+        local one, row = found[listed + i - 1], book.indexRows[i]
+        row = row or one and indexRow(i)
+        if row then row:SetShown(one ~= nil) end
         if one then
             row.n = one.n
             row.name:SetText(FRP.dayName(one.n) .. (one.day.title and " - " .. one.day.title or "")
@@ -209,11 +214,7 @@ local function showIndex()
             row.line:SetText(line or one.place or "")
             local colour = draft and PALE or INK
             row.name:SetTextColor(colour[1], colour[2], colour[3])
-            local height = row.name:GetStringHeight() + 2 + row.line:GetStringHeight()
-            row:SetHeight(height)
-            row:ClearAllPoints()
-            row:SetPoint("TOPLEFT", 0, -top)
-            top = top + height + 10
+            top = lay(row, row.name, row.line, 2, top) + 10
         end
     end
     book.pages:SetHeight(math.max(top, 1))
@@ -464,7 +465,7 @@ function FRP.onShareStatus(text)
 end
 for _, event in ipairs({ "PLAYER_TARGET_CHANGED", "MAIL_SHOW", "MAIL_CLOSED" }) do
     FRP.on(event, function()
-        C_Timer.After(0, function() if book and book:IsShown() and book.faces.share:IsShown() then showSharing() end end) -- once the mailbox is open
+        FRP.after(0, function() if book and book:IsShown() and book.faces.share:IsShown() then showSharing() end end) -- once the mailbox is open
     end)
 end
 
