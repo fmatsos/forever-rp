@@ -2,6 +2,17 @@
 
 What changes for the player, version by version.
 
+## Unreleased
+
+### New
+
+- **Long stories in the journal**: some 350 of the game's stories, in several steps, now have a thread. A page says to whom and where one began;
+  the page of its end recalls it; a chapter may name one left unfinished. Written by tone, by class and by the moment, in the nine languages.
+### Known limits
+
+- Nothing of this has been seen in game yet: the long stories.
+- Written by AI agents and read again by others; no native speaker has read the texts of the nine languages.
+
 ## 0.5.2 - 2026-12-24
 
 ### Fixed

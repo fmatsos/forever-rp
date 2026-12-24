@@ -6,7 +6,7 @@ local _, FRP = ...
 -- kept, changed or discarded, it is the player's.
 -- entry.draft = { kind, and what it is about, by id: names (of people), count (of the deaths), map (region), spot, book, feast, place (of
 -- an inn), fact (of the legend), item, notoriety (of the deed), n (of the chapter), skill (of a craft wished for), done (a wish that is
--- over) }. Those written up to 0.3.0 only have kind, names, count and notoriety.
+-- over), step, start and named (of a long story, Threads.lua) }. Those written up to 0.3.0 only have kind, names, count and notoriety.
 
 local function texts() return FRP.DRAFTS[FRP.lang] end
 -- One text of a list, not one already used this session as long as another is left.
@@ -102,7 +102,7 @@ end
 
 -- For the turns of a life (Turns.lua). draftOnce: once a day for each kind.
 FRP.draft = draft
-FRP.drafting = { write = write, any = any, listed = listed, wanted = wanted, texts = texts } -- for Chapters.lua
+FRP.drafting = { write = write, any = any, listed = listed, wanted = wanted, texts = texts, withMoment = withMoment } -- for Chapters.lua, Threads.lua
 function FRP.draftOnce(kind, vars, about) if not todays(kind) then draft(kind, vars, nil, about) end end
 
 ---------------------------------------------------------------- Deaths: one draft a day
@@ -382,7 +382,10 @@ function FRP.onDeed(fact)
         if not todays(kind) then draft(kind, { deed = fact.matter }, nil, { fact = fact.id }) end -- once a day is enough
         return
     end
-    tellDeed(fact.notoriety, { fact = fact.id }, function() return tell(kind, { deed = fact.matter }) end)
+    tellDeed(fact.notoriety, { fact = fact.id }, function()
+        local text, recall = tell(kind, { deed = fact.matter }), FRP.recallThread(fact.id)
+        return recall and text .. FRP.space() .. recall or text
+    end)
 end
 -- A fine or a famous piece worn for the first time (Gear.lua).
 function FRP.onGear(texts, item, notoriety)

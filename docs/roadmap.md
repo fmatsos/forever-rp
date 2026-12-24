@@ -115,9 +115,62 @@ Each step has its tests outside the game: `test_gestures.lua`, `test_drafts.lua`
 - [ ] A wish kept is told when it comes true, once; a wish deleted is never spoken of again.
 - [ ] A scene interrupted at any step leaves nothing on the screen.
 
+## 0.6.0: long stories, the ways of a class, legacy
+
+Decided on 2026-12-24. One version, three subjects. The texts are written without waiting for the probe, an exception to the rule of
+`AGENTS.md`: the code stays silent when the client does not answer as its source says, and **the release waits for the trial in the game**.
+
+### 1. Long stories (done, to be tried in the game)
+
+- **Links**: the client has nearly none (`QuestLine`: 3 lines, 22 quests). They are in `ThreadLinks.lua`, as ids only: 353 threads of
+  at least three steps that end with a deed already told, 93 of them with quests of Forever.
+- **Beginning**: a page when the first step is handed in: to whom and where, never what is at stake. One a day at most, the others are
+  remembered in silence; none when that step is a deed with a page of its own.
+- **End**: the last deed of the thread recalls whom and where it began with, and roughly how long ago. The deeds on the way keep their ordinary page.
+- **Chapters**: one story left unfinished, the oldest whose page was not deleted, each named once.
+- **Variety**: by tone, by age, a sentence by class, or a sentence of the moment.
+- **Trap**: a story begun before the addon looked has neither beginning nor recall.
+
+### 2. The ways of a class (done, to be tried in the game)
+
+- **Source**: the points spent in each tree (`C_Traits.GetGroupCurrencyInfo`), by id, never by name. `GetSpecialization` knows one per class.
+- **Which way**: the tree with ten points and half of all those spent; else none, as with two equal trees. A setting imposes one of the three, or silence.
+- **Where**: speech and gestures, alone too; a page when a way is first taken and when another has lasted until the next day, once for each way; tinted sentences in the drafts; a witness's
+  sentence in the legend, beside the three facts, which can be hidden.
+- **Trap**: a way taken before this version is no news. No text names a talent nor counts points.
+
+### 3. Legacy and traits of character (done, to be tried in the game)
+
+- **Challenges**: ranks of war, Darkspear Islands, a craft at 300: nineteen facts (`edition = 6`). Each is proved by the character's own data, the rank by
+  `GetPVPLifetimeStats` (the highest ever held): no achievement is asked for, since another character of the account may have earned it.
+- **Traits** (`Traits.lua`): ten, two at most, chosen in the options: gourmand, diplomat, traveller, studious, cautious, hardworking, superstitious, boastful,
+  melancholy, miserly. Each adds its own pieces and notes, and doubles the weight of the pieces and moments that suit it.
+- **The legacy trees only suggest**: the options mark the two traits that the ranks bought speak for. Nothing is chosen for the player, since the
+  trees may be the whole account's (the probe will tell).
+
+### Texts to write
+
+By language, about: long stories 150, ways 400 (some 15 for each of 27 trees), traits 220, challenges 30. **800**, some 7,200 for the nine languages.
+
+### Order
+
+1. The probe (done, to be played on **two characters of one account**), the links and the mechanism of the long stories (done).
+2. Texts of the long stories (done: 152 in each language).
+3. Ways (done: some 440 texts in each language), then traits and challenges (done, some 240 texts in each language).
+4. The trial in the game, corrections, release.
+
+### Done when
+
+- [ ] A story begun with the addon is recalled at its end, with the right person and place.
+- [ ] A story begun before it never claims a beginning.
+- [ ] A new set of talents changes what is said, and a mixed one says nothing.
+- [ ] No deed of another character of the account is told.
+
 ## Later
 
-### A past and traits of character
+### A past
+
+The traits come with 0.6.0; what follows is what remains of the idea.
 
 Identity holds a name, a title and a first sight. A few choices (origin, belief, flaw, fear) would weigh in the draw of the lines, the prologue
 and the drafts: two dwarven paladins would no longer speak alike. It touches the generator and every kind of text, hence a version of its own.

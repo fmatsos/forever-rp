@@ -74,6 +74,7 @@ local function chapter()
     if #deeds > 0 then tell("deeds", { deeds = first(deeds, DEEDS) }) end
     if deaths > 0 then tell(deaths == 1 and "death" or "deaths") end
     if #people > 0 then tell("people", { names = first(people, NAMES) }) end
+    parts[#parts + 1] = FRP.unfinishedThread()
     tell("closing")
     FRP.addDraft(table.concat(parts, FRP.space()), FRP.journalMoment(), { kind = "chapter", n = n })
     return true

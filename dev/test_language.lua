@@ -58,7 +58,7 @@ local NEEDED = { travel = "place", capital = "place", home = "place", enemy = "p
     companion = "names", deed = "deed", opening = "me", done = "deeds" }
 local MARKS = { ".", "!", "?", "…", "。", "！", "？" }
 local function ends(text, marks) for _, mark in ipairs(marks) do if text:sub(-#mark) == mark then return true end end end
-local told, journalVars = {}, { place = "Tanaris", me = "Borin", names = "Aldric, Brenna", deed = "le croc", Deed = "Le croc", deeds = "le croc", killer = "Vagash", title = "Le dernier Gardien", item = "Sulfuras", places = "Tanaris, Durotar", craft = "Forge" }
+local told, journalVars = {}, { place = "Tanaris", me = "Borin", names = "Aldric, Brenna", deed = "le croc", Deed = "Le croc", deeds = "le croc", killer = "Vagash", title = "Le dernier Gardien", item = "Sulfuras", places = "Tanaris, Durotar", craft = "Forge", start = "Brenna, Tanaris" }
 local function checkDraft(source, where, key, free)
     where = where .. ": " .. source
     assert(not told[source], "twice, " .. where)
@@ -68,7 +68,7 @@ local function checkDraft(source, where, key, free)
         found, before, after = found:sub(2, -2), source:sub(1, before - 1):gsub("%s+$", ""), source:sub(after):gsub("^%s+", "")
         assert(found:lower() == key, "{" .. found .. "}, " .. where)
         keys = keys + 1
-        if not free and (key == "place" or key == "deed" or key == "killer" or key == "title" or key == "item" or key == "places" or key == "craft") then
+        if not free and (key == "place" or key == "deed" or key == "killer" or key == "title" or key == "item" or key == "places" or key == "craft" or key == "start") then
             local colon = ends(before, { ":", "：" })
             assert(before == "" or colon or ends(before, MARKS), "before {" .. found .. "}, " .. where)
             local stop
@@ -145,6 +145,19 @@ do
                 for _, source in ipairs(drafts[kind][tone]) do checkDraft(source, kind .. " " .. tone, need[2]) end
             end
         end
+    end
+    -- Long stories (Threads.lua): a language has all of it or none.
+    if drafts.thread or COMPLETE[LANG] then
+        local function all(list, least, where, key)
+            assert(#list >= least, where .. ": " .. #list .. " texts, " .. least .. " wanted")
+            for _, source in ipairs(list) do checkDraft(source, where, key) end
+        end
+        for _, tone in ipairs(FRP.TONES) do
+            all(drafts.thread.start[tone], 8, "thread start " .. tone, "start")
+            all(drafts.thread.open[tone], 5, "thread open " .. tone, "start")
+            for age, least in pairs({ today = 4, days = 6, long = 6 }) do all(drafts.thread.recall[age][tone], least, "thread " .. age .. " " .. tone, "start") end
+        end
+        for class in ("WARRIOR PALADIN HUNTER ROGUE PRIEST SHAMAN MAGE WARLOCK DRUID"):gmatch("%a+") do all(drafts.thread.class[class], 4, "thread " .. class) end
     end
     -- How one died, what one read, what is worn, and the frames around them.
     local function name(source, key, where) -- {key} at most, alone between two marks: any name, with or without an article

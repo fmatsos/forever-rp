@@ -23,6 +23,7 @@ Core.lua
 Comm.lua
 Catalog.lua
 Deeds.lua
+ThreadLinks.lua
 Gear.lua
 Phrases.lua
 
@@ -38,6 +39,7 @@ Languages\enUS\Feasts.lua
 Languages\enUS\Moments.lua
 Languages\enUS\Turns.lua
 Languages\enUS\Chapters.lua
+Languages\enUS\Threads.lua
 Languages\enUS\Solo.lua
 Languages\enUS\Regulars.lua
 Languages\enUS\Deaths.lua
@@ -61,6 +63,7 @@ Languages\frFR\Feasts.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Moments.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Turns.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Chapters.lua [AllowLoadTextLocale frFR]
+Languages\frFR\Threads.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Solo.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Regulars.lua [AllowLoadTextLocale frFR]
 Languages\frFR\Deaths.lua [AllowLoadTextLocale frFR]
@@ -82,6 +85,7 @@ Languages\deDE\Feasts.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Moments.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Turns.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Chapters.lua [AllowLoadTextLocale deDE]
+Languages\deDE\Threads.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Solo.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Regulars.lua [AllowLoadTextLocale deDE]
 Languages\deDE\Deaths.lua [AllowLoadTextLocale deDE]
@@ -103,6 +107,7 @@ Languages\esES\Feasts.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Moments.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Turns.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Chapters.lua [AllowLoadTextLocale esES, esMX]
+Languages\esES\Threads.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Solo.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Regulars.lua [AllowLoadTextLocale esES, esMX]
 Languages\esES\Deaths.lua [AllowLoadTextLocale esES, esMX]
@@ -126,6 +131,7 @@ Languages\ptBR\Feasts.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Moments.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Turns.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Chapters.lua [AllowLoadTextLocale ptBR]
+Languages\ptBR\Threads.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Solo.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Regulars.lua [AllowLoadTextLocale ptBR]
 Languages\ptBR\Deaths.lua [AllowLoadTextLocale ptBR]
@@ -147,6 +153,7 @@ Languages\ruRU\Feasts.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Moments.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Turns.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Chapters.lua [AllowLoadTextLocale ruRU]
+Languages\ruRU\Threads.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Solo.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Regulars.lua [AllowLoadTextLocale ruRU]
 Languages\ruRU\Deaths.lua [AllowLoadTextLocale ruRU]
@@ -168,6 +175,7 @@ Languages\koKR\Feasts.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Moments.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Turns.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Chapters.lua [AllowLoadTextLocale koKR]
+Languages\koKR\Threads.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Solo.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Regulars.lua [AllowLoadTextLocale koKR]
 Languages\koKR\Deaths.lua [AllowLoadTextLocale koKR]
@@ -189,6 +197,7 @@ Languages\zhCN\Feasts.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Moments.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Turns.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Chapters.lua [AllowLoadTextLocale zhCN]
+Languages\zhCN\Threads.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Solo.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Regulars.lua [AllowLoadTextLocale zhCN]
 Languages\zhCN\Deaths.lua [AllowLoadTextLocale zhCN]
@@ -210,6 +219,7 @@ Languages\zhTW\Feasts.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Moments.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Turns.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Chapters.lua [AllowLoadTextLocale zhTW]
+Languages\zhTW\Threads.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Solo.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Regulars.lua [AllowLoadTextLocale zhTW]
 Languages\zhTW\Deaths.lua [AllowLoadTextLocale zhTW]
@@ -235,6 +245,7 @@ Journal.lua
 Drafts.lua
 Turns.lua
 Chapters.lua
+Threads.lua
 Share.lua
 JournalFrame.lua
 Sheet.lua

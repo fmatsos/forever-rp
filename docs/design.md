@@ -243,7 +243,7 @@ A Lua data file, written by hand, versioned with the addon. For each fact:
   epithet = { m = "the Champion of the Dawn", f = "the Champion of the Dawn" } }
 ```
 
-Order of magnitude for the first version: 30 lines of factions, 30 to 50 striking quest chains, some ten facts of PvP, crafts and bosses. No data taken from Questie, which is under GPLv3. Faction and quest identifiers are to be checked on Forever.
+Order of magnitude for the first version: 30 lines of factions, 30 to 50 striking quest chains, some ten facts of PvP, crafts and bosses. Faction and quest identifiers are to be checked on Forever.
 
 ### 5.3 Character (two inner axes)
 

@@ -174,6 +174,7 @@ The addon writes what it saw happen, in the first person and in your character's
 | People met | When gestures went both ways with another player; one per day, with every name |
 | Turns of a life | An inn made your home, your first ride, a duel won or lost |
 | Chapters | Every ten levels, at the next rest, then every thirty pages at the highest level: a look back on the pages written since, without what you have discarded |
+| Long stories | When the first step of a story turns out to lead further: with whom and where. Its end recalls how it began; one beginning a day at most |
 | Wishes | One a week at most, a land to see or a craft to master. Keep it, and the day it comes true is told |
 | Hardcore | The last page, written by another hand when you die; the news that someone you had met is dead |
 | Deeds, crafts, factions, gear | When a new fact enters your legend, or the first time you wear a remarkable piece; three small ones a day at most, the great ones always |
@@ -263,7 +264,7 @@ Played by one person so far, in French.
 
 - [x] French read in game
 - [ ] Movements tried in game
-- [ ] Gestures alone, scenes, chapters, wishes, search in the journal
+- [ ] Gestures alone, scenes, chapters, wishes, long stories, search in the journal
 - [x] Full legend, allusions and journal drafts in every language
 - [x] Lines that suit the weather, the gear and the moment in every language
 - [x] The journal as an open book

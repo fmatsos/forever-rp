@@ -171,4 +171,31 @@ assert(#sent == 10, #sent)
 clock = clock + 60
 fire("CHAT_MSG_ADDON", "FOREVERRP1", "PING 201 x", "WHISPER", "Zed", "Borin")
 assert(#sent == 11)
+-- Talents, legacy, challenges: why they cannot be read on a client without them; else points by tree, ranks bought, who met what.
+assert(type(p.talents) == "string" and type(p.legacy) == "string", "told, not thrown")
+do
+    local category, info, list = GetCategoryNumAchievements, GetAchievementInfo, GetStatisticsCategoryList
+    C_SpecializationInfo = { GetActiveSpecGroup = function() return 1 end, GetCombatConfigIDForSpecGroup = function(set) return set == 1 and 7 or nil end }
+    C_Traits = {
+        GetConfigInfo = function() return { treeIDs = { 1082 } } end,
+        GetGroupDisplayInfoByTreeID = function() return { { groupID = 11, skillLineID = 594, orderIndex = 0, displayName = "Sacré" }, { groupID = 12, skillLineID = 267, orderIndex = 1, displayName = "Protection" } } end,
+        GetGroupCurrencyInfo = function(config, groups) assert(config == 7 and #groups == 2) return { { traitNodeGroupID = 12, currencyInfos = { { spent = 11 } } } } end,
+        GetConfigIDByTreeID = function(tree) return tree == 1188 and 9 or nil end,
+        GetTreeNodes = function() return { 110298, 110300 } end,
+        GetNodeInfo = function(_, node) return { activeRank = node == 110300 and 1 or 0 } end,
+    }
+    Constants = { LegacyConsts = { LEGACY_REWARD_TRACK_FACTION_ID = 2802, LEGACY_TREE_PROFESSIONS_ID = 1187, LEGACY_TREE_ADVENTURE_ID = 1188, LEGACY_TREE_PROGRESSION_ID = 1189 } }
+    C_MajorFactions = { GetCurrentRenownLevel = function() return 3 end }
+    function GetCategoryList() return { 15588 } end
+    function GetCategoryNumAchievements() return 2 end
+    function GetAchievementInfo(category_, i) return 62014 + i, "Forge", 1, i == 1, 1, 1, 26, "", 0, 0, "", false, false, "Aldric" end
+    function GetStatisticsCategoryList() return {} end
+    SlashCmdList.FOREVERRP("probe")
+    local q = ForeverRPDB.probe
+    assert(q.talents[1][2].spent == 11 and q.talents[1][1].spent == nil and q.talents[1][2].skill == 267 and #q.talents[2] == 0)
+    assert(q.legacy.renown[1] == 3 and q.legacy.nodes[110300] == 1 and q.legacy.nodes[110298] == nil)
+    assert(#q.challenges == 1 and q.challenges[1].id == 62015 and q.challenges[1].mine == false)
+    GetCategoryNumAchievements, GetAchievementInfo, GetStatisticsCategoryList = category, info, list
+    C_Traits, C_SpecializationInfo, C_MajorFactions, Constants, GetCategoryList = nil, nil, nil, nil, nil
+end
 assert(#FRP_NS.errors == 0, table.concat(FRP_NS.errors, "\n"))

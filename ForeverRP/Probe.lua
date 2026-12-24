@@ -23,6 +23,9 @@ local APIS = {
     "GetSavedInstanceInfo", "GetSavedInstanceEncounterInfo", "UnitIsDeadOrGhost",
     "ItemTextGetItem", "ItemTextGetText", "ItemTextGetPage", "ItemTextHasNextPage", "ItemTextGetCreator", "C_TooltipInfo.GetWorldCursor",
     "C_Map.GetMapLevels", "IsPlayerMoving", "C_Item.GetItemInfo", "C_Item.GetItemCount", "CanInspect", "NotifyInspect", "C_DeathRecap.HasRecapEvents", "C_DeathRecap.GetRecapEvents",
+    "C_SpecializationInfo.GetActiveSpecGroup", "C_SpecializationInfo.GetCombatConfigIDForSpecGroup", "C_Traits.GetConfigInfo",
+    "C_Traits.GetGroupDisplayInfoByTreeID", "C_Traits.GetGroupCurrencyInfo", "C_Traits.GetConfigIDByTreeID", "C_Traits.GetTreeNodes",
+    "C_Traits.GetNodeInfo", "C_MajorFactions.GetCurrentRenownLevel", "GetCategoryList",
 }
 
 local SELF_WAIT = 10
@@ -103,6 +106,53 @@ local function listStatistics()
     return list
 end
 
+-- Talents: the points in each of the three trees of the class, for each of the two sets. Legacy (Blizzard_LegacySystem): the ranks bought
+-- in its three trees, and the challenges met. To be played on two characters of one account: what is the character's, what is the account's?
+local function listTalents()
+    local sets = { active = call(C_SpecializationInfo.GetActiveSpecGroup) }
+    for set = 1, 2 do
+        local config = C_SpecializationInfo.GetCombatConfigIDForSpecGroup(set)
+        local info = config and C_Traits.GetConfigInfo(config)
+        local trees = {}
+        for _, tree in ipairs(info and info.treeIDs or {}) do
+            local groups, points = {}, {}
+            local shown = C_Traits.GetGroupDisplayInfoByTreeID(tree)
+            for i, group in ipairs(shown) do groups[i] = group.groupID end
+            for _, group in ipairs(C_Traits.GetGroupCurrencyInfo(config, groups)) do
+                points[group.traitNodeGroupID] = group.currencyInfos[1] and FRP.plain(group.currencyInfos[1].spent)
+            end
+            for _, group in ipairs(shown) do
+                trees[#trees + 1] = { tree = tree, group = group.groupID, skill = group.skillLineID, order = group.orderIndex, name = group.displayName,
+                    spent = points[group.groupID] }
+            end
+        end
+        sets[set] = trees
+    end
+    return sets
+end
+local function listLegacy()
+    local ids = Constants.LegacyConsts
+    local legacy = { renown = call(C_MajorFactions.GetCurrentRenownLevel, ids.LEGACY_REWARD_TRACK_FACTION_ID), nodes = {} }
+    for _, tree in ipairs({ ids.LEGACY_TREE_PROFESSIONS_ID, ids.LEGACY_TREE_ADVENTURE_ID, ids.LEGACY_TREE_PROGRESSION_ID }) do
+        local config = C_Traits.GetConfigIDByTreeID(tree)
+        for _, node in ipairs(config and C_Traits.GetTreeNodes(tree) or {}) do
+            local info = C_Traits.GetNodeInfo(config, node)
+            if info and (info.activeRank or 0) > 0 then legacy.nodes[node] = info.activeRank end
+        end
+    end
+    return legacy
+end
+local function listChallenges() -- those met: by this character (mine) or by another of the account, whose name is not kept
+    local met = {}
+    for _, category in ipairs(GetCategoryList()) do
+        for i = 1, GetCategoryNumAchievements(category) do
+            local id, name, _, completed, _, _, _, _, _, _, _, _, mine = GetAchievementInfo(category, i)
+            if id and completed then met[#met + 1] = { id = id, name = name, category = category, mine = mine } end
+        end
+    end
+    return met
+end
+
 local function listInstances()
     local list = {}
     for i = 1, GetNumSavedInstances() do list[i] = call(GetSavedInstanceInfo, i) end
@@ -165,6 +215,7 @@ FRP.commands.probe = function()
         apis = {},
         gear = listOr(listGear), weather = call(C_Weather and C_Weather.GetCurrentWeather), health = listOr(health),
         maps = listOr(listMaps), statistics = listOr(listStatistics), instances = listOr(listInstances),
+        talents = listOr(listTalents), legacy = listOr(listLegacy), challenges = listOr(listChallenges),
     }
     p.worn = listOr(function() return listWorn("player") end)
     if UnitExists("target") and FRP.plain(UnitIsPlayer("target")) == true then
@@ -332,6 +383,16 @@ FRP.on("MERCHANT_SHOW", function()
     record.at, record.event, record.data = FRP.now(), "MERCHANT_SHOW", { npc = id, spoke = spoke }
     FRP.keep("world", record, 100)
 end)
+
+-- A quest handed in (Threads.lua): is the one who takes it still there to be named, and is it already counted among those done?
+for _, event in ipairs({ "QUEST_COMPLETE", "QUEST_TURNED_IN" }) do
+    FRP.on(event, function(_, quest)
+        local guid, done = UnitGUID("npc"), false
+        for _, id in ipairs(C_QuestLog.GetAllCompletedQuestIDs() or {}) do done = done or id == quest end
+        FRP.keep("world", { at = FRP.now(), event = event, data = { quest = quest, done = done, named = FRP.filled(FRP.plain(UnitName("npc"))) ~= nil,
+            npc = FRP.isSecret(guid) and "secret" or guid and (FRP.creatureId(guid) or guid:match("^%a+")) or "none" } }, 100)
+    end)
+end
 
 -- Are other players' GUID, name and sex secret? Counted per context ("party", "none/combat"...).
 local function sampleUnit(unit)
