@@ -2,8 +2,8 @@ local _, FRP = ...
 
 -- French: the sentence of the moment, added to the drafts of the journal (Drafts.lua), by subject and tone.
 FRP.addLanguage("fr", { moments = {
-    pluie = {
-        rustre = { "Il flotte. Évidemment qu'il flotte.", "Je suis [trempé|trempée] jusqu'à la couenne.", "Saleté de pluie, elle trouve toujours le chemin du cou.",
+    rain = {
+        rough = { "Il flotte. Évidemment qu'il flotte.", "Je suis [trempé|trempée] jusqu'à la couenne.", "Saleté de pluie, elle trouve toujours le chemin du cou.",
             "L'encre bave, le papier gondole. Vivement un toit.", "Ça tombe dru. Au moins, ça décrasse." },
         noble = { "La pluie tombe, patiente, et je ne la presse point.", "J'abrite cette page de mon mieux contre l'averse.", "La pluie ruisselle sur mon front ; je la laisse faire.",
             "Puisse cette pluie faire quelque bien à la terre.", "Mes habits sont lourds d'eau ; j'en prends mon parti avec grâce." },
@@ -12,8 +12,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Encore un peu d'eau et je me déclare poisson.", "Belle averse ! Mon bain de l'année est réglé.", "J'ai voulu passer entre les gouttes. Échec complet.",
             "Mon carnet boit plus que moi, ce n'est pas peu dire.", "Flic, floc ! Voilà toute ma conversation du moment." },
     },
-    neige = {
-        rustre = { "Il neige. J'ai les doigts raides comme des piquets.", "De la neige jusque dans les oreilles. Charmant.", "Ça tombe en gros paquets, et moi je grogne.",
+    snow = {
+        rough = { "Il neige. J'ai les doigts raides comme des piquets.", "De la neige jusque dans les oreilles. Charmant.", "Ça tombe en gros paquets, et moi je grogne.",
             "C'est joli, tout ce blanc. Allez pas le répéter.", "Les flocons me visent les yeux. Ils le font exprès, ma parole." },
         noble = { "La neige tombe et impose à toute chose sa retenue.", "Un flocon s'est posé sur ma page, hôte bref et discret.", "Ce blanc qui descend invite au recueillement.",
             "Sous la neige, je tâche de garder la main ferme.", "Que ces flocons sont légers, et que mes pensées le sont peu." },
@@ -22,14 +22,14 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Neige ! J'ai tiré la langue, pour vérifier. C'est froid.", "Me voilà poudré[|e] comme un beignet.", "Des flocons partout ! Qui veut une bataille ?",
             "Je fais un bonhomme de neige très ressemblant, sans le vouloir.", "Ça tombe tout doux. Même mes râleries sont feutrées." },
     },
-    sable = {
-        rustre = { "Du sable dans les dents, dans les frusques, partout.", "Saleté de tempête, on voit pas à trois pas.", "Je crache du gravier. Vivement que ça se calme." },
+    sand = {
+        rough = { "Du sable dans les dents, dans les frusques, partout.", "Saleté de tempête, on voit pas à trois pas.", "Je crache du gravier. Vivement que ça se calme." },
         noble = { "Le sable cingle, et je protège mes yeux comme je puis.", "La tempête de sable rend humble le marcheur le plus fier.", "J'attends une accalmie pour relever la tête." },
         mysterious = { "Le sable avale l'horizon. Que cache-t-il d'autre ?", "Des grains entre les pages. Ils viennent de très loin.", "Dans ce tourbillon, une silhouette ne prouve rien." },
         jovial = { "J'ai mangé assez de sable pour bâtir un château.", "Tempête de sable : me voilà [pané|panée] comme une escalope.", "Où est ma main ? Ah, au bout du bras, sans doute." },
     },
-    matin = {
-        rustre = { "Trop tôt pour causer. J'écris, c'est déjà beau.", "Ma cervelle a pas fini de se dérouiller.", "Me causez pas avant que j'aie les yeux en face des trous.",
+    morning = {
+        rough = { "Trop tôt pour causer. J'écris, c'est déjà beau.", "Ma cervelle a pas fini de se dérouiller.", "Me causez pas avant que j'aie les yeux en face des trous.",
             "J'ai la voix qui racle, comme une vieille porte.", "Debout avant que ça s'agite. Ça me va." },
         noble = { "La journée commence à peine ; puissé-je en être digne.", "À cette heure neuve, les résolutions sont encore entières.", "J'aime ce calme qui précède les affaires du jour.",
             "De bon matin, la plume court avec moins d'hésitation.", "Tout reste à faire, et cette pensée me réconforte." },
@@ -38,8 +38,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Mes idées s'étirent encore, et ma plume avec.", "Bonjour, carnet ! Tu as meilleure mine que moi.", "Première victoire du matin : tenir la plume à l'endroit.",
             "Si je chante maintenant, on me jettera une botte.", "[Frais|Fraîche] comme un gardon ! Enfin, comme un vieux gardon." },
     },
-    jour = {
-        rustre = { "Pleine journée. Pas le moment de traîner.", "Le temps de tailler ma plume, et je file.", "Y a encore du pain sur la planche.", "J'écris vite, les jambes me démangent." },
+    day = {
+        rough = { "Pleine journée. Pas le moment de traîner.", "Le temps de tailler ma plume, et je file.", "Y a encore du pain sur la planche.", "J'écris vite, les jambes me démangent." },
         noble = { "Au plus fort du jour, je m'accorde ces quelques lignes.", "Le jour est haut ; l'oisiveté attendra.", "Il me reste assez de temps pour bien agir.",
             "Une courte halte, puis je retourne à mes devoirs." },
         mysterious = { "En plein jour aussi, bien des choses passent inaperçues.", "Les affaires se font au grand jour. Pas toutes.", "L'heure des affairés. Le bon moment pour observer.",
@@ -47,8 +47,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "La journée bat son plein, et moi la mesure.", "Pause ! Mes jambes l'ont votée à l'unanimité.", "Quelle activité ! Je m'essouffle rien qu'à me relire.",
             "Vite, une ligne, avant que le courage ne reparte." },
     },
-    soir = {
-        rustre = { "Le soir, les guibolles réclament leur dû.", "La journée tire à sa fin. Pas fâché[|e].", "Sur le tard, un coin pour s'asseoir vaut de l'or.",
+    evening = {
+        rough = { "Le soir, les guibolles réclament leur dû.", "La journée tire à sa fin. Pas fâché[|e].", "Sur le tard, un coin pour s'asseoir vaut de l'or.",
             "Les râleurs du soir sont les pires. J'en suis.", "Une soupe chaude, et je dis plus de mal de personne." },
         noble = { "Le soir venu, je fais le compte de mes actes.", "Voici l'heure où l'on songe aux absents.", "La soirée m'offre un répit que j'accueille volontiers.",
             "Je referme les soucis avec le jour, autant que faire se peut.", "Que ceux qui me sont chers passent une douce veillée." },
@@ -57,8 +57,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Soirée ! Mes soucis sont priés de repasser demain.", "L'heure où mes exploits grandissent à vue d'œil.", "Ce soir, je ne refuse ni ragoût ni compliment.",
             "Je me sens d'humeur à raconter n'importe quoi.", "Un refrain me trotte en tête depuis tantôt." },
     },
-    nuit = {
-        rustre = { "Il est tard, et je griffonne comme un cochon.", "Les craquements font les malins, à cette heure-ci.", "Les gens sensés ronflent. Pas moi.",
+    night = {
+        rough = { "Il est tard, et je griffonne comme un cochon.", "Les craquements font les malins, à cette heure-ci.", "Les gens sensés ronflent. Pas moi.",
             "On n'y voit rien, j'écris au jugé. Tant pis.", "À c't'heure, on cause tout bas ou on se tait." },
         noble = { "La nuit est avancée, et ma pensée veille encore.", "Le silence des heures tardives dispose à la franchise.", "Puisse la nuit être clémente à qui chemine.",
             "Je tourne les pages sans bruit, par égard pour ceux qui reposent.", "Ces heures sont graves ; les mots y pèsent davantage." },
@@ -67,8 +67,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Encore debout ! Les chouettes n'ont qu'à bien se tenir.", "J'ai salué une ombre. C'était la mienne.", "Chut ! Mon carnet et moi complotons.",
             "Si mes lignes penchent, accusez l'heure tardive.", "La nuit porte conseil, paraît-il. J'écoute, rien ne vient." },
     },
-    auberge = {
-        rustre = { "Une auberge, un banc : je bouge plus.", "Ça sent le graillon ici. J'adore.", "Au chaud dans l'auberge, je râle moins.",
+    inn = {
+        rough = { "Une auberge, un banc : je bouge plus.", "Ça sent le graillon ici. J'adore.", "Au chaud dans l'auberge, je râle moins.",
             "Mon paquetage par terre, mon dos me remercie.", "Un coin au sec, un siège : ça suffit à mon bonheur." },
         noble = { "Cette auberge m'offre un abri dont je sais le prix.", "Près de l'âtre, l'esprit retrouve son assiette.", "L'hospitalité d'une auberge est un bienfait simple.",
             "À cette table, je mets de l'ordre dans mes pensées.", "Un toit sur la tête, et la plume redevient docile." },
@@ -77,8 +77,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Vive l'auberge, où même ma chaise me fait bon accueil !", "Je me repose avec un talent remarquable.", "Mes ennuis sont restés à la porte. Qu'ils s'enrhument !",
             "Table bancale, moral droit : tout va bien.", "Si l'on me cherche, je suis [devenu|devenue] un meuble de l'auberge." },
     },
-    ville = {
-        rustre = { "La grande ville, ça vous casse les pattes.", "En ville, tout coûte le double, même le pain.", "Grande ville, grands filous. Je marche l'œil ouvert.", "Des recoins qui se ressemblent tous. Manquait plus que ça." },
+    city = {
+        rough = { "La grande ville, ça vous casse les pattes.", "En ville, tout coûte le double, même le pain.", "Grande ville, grands filous. Je marche l'œil ouvert.", "Des recoins qui se ressemblent tous. Manquait plus que ça." },
         noble = { "Cette grande cité porte la marque d'innombrables labeurs.", "Au sein d'une telle cité, je me sens bien peu de chose.", "Je songe à ceux qui, les premiers, fondèrent cette capitale.",
             "Une capitale mérite qu'on y marche avec égards." },
         mysterious = { "Une cité a toujours une porte qu'on n'ouvre pas.", "En ville, je retiens les issues avant les enseignes.", "Les grandes villes sont commodes pour disparaître.",
@@ -86,8 +86,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Me voilà en ville, l'air très [dégourdi|dégourdie].", "Je me suis perdu[|e] avec beaucoup d'assurance.", "Tant d'échoppes, et si peu de sous !",
             "La ville et moi, nous ne sommes jamais d'accord sur le sens des rues." },
     },
-    froid = {
-        rustre = { "Ça pèle. J'écris avec les doigts gourds.", "La neige crisse à chaque pas, et ça m'agace.", "Pays de glaçons. Même mon encre fait la tête.",
+    cold = {
+        rough = { "Ça pèle. J'écris avec les doigts gourds.", "La neige crisse à chaque pas, et ça m'agace.", "Pays de glaçons. Même mon encre fait la tête.",
             "De la blancheur à perte de vue, et rien à brûler." },
         noble = { "Cette terre gelée ne pardonne guère l'imprudence.", "La blancheur du pays commande le silence.", "Il faut un cœur ferme pour vivre en ces contrées de givre.",
             "Le froid mord, mais je n'entends pas plier." },
@@ -96,8 +96,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Il fait un froid à geler les bonnes intentions.", "Mes dents jouent des castagnettes toutes seules.", "Je marche comme un canard pour ne pas glisser.",
             "Un pays entier de sorbet, et pas une cuillère !" },
     },
-    chaud = {
-        rustre = { "Ça cogne. Je cuis dans mon jus.", "La terre est sèche, mon gosier pire.", "Pas un brin d'ombre qui vaille. Quelle fournaise.", "La poussière se colle partout. Un régal." },
+    hot = {
+        rough = { "Ça cogne. Je cuis dans mon jus.", "La terre est sèche, mon gosier pire.", "Pas un brin d'ombre qui vaille. Quelle fournaise.", "La poussière se colle partout. Un régal." },
         noble = { "La chaleur est rude ; je ménage mes forces.", "Sur cette terre aride, l'eau est un trésor.", "L'ardeur du jour éprouve la constance du voyageur.",
             "Ce sol brûlant n'accorde rien sans peine." },
         mysterious = { "Dans l'air qui tremble, tout n'est pas là où on le voit.", "La terre craquelée dessine une carte. De quoi ?", "Rien ne remue par une chaleur pareille, sauf ce qui a faim.",
@@ -105,8 +105,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Je fonds. Ramassez-moi à la petite cuillère.", "Un œuf cuirait sur mon crâne, avis aux amateurs.", "Mon royaume pour une flaque !",
             "Rôtir à point : voilà un talent que je ne me connaissais pas !" },
     },
-    sombre = {
-        rustre = { "Coin lugubre. Je regarde par-dessus mon épaule.", "Tout est gris, tout sent le moisi.", "Même les arbres tirent la tronche.", "Faut avoir le cœur accroché dans des parages pareils." },
+    grim = {
+        rough = { "Coin lugubre. Je regarde par-dessus mon épaule.", "Tout est gris, tout sent le moisi.", "Même les arbres tirent la tronche.", "Faut avoir le cœur accroché dans des parages pareils." },
         noble = { "Cette contrée porte un deuil qui ne s'achève pas.", "La désolation de ces terres serre le cœur.", "Je foule avec respect un pays si éprouvé.",
             "Ici, la tristesse elle-même a de la dignité." },
         mysterious = { "Cette terre se souvient, et ne pardonne pas vite.", "L'ombre, ici, a des intentions.", "On se sent observé, sans pouvoir dire d'où.",
@@ -114,8 +114,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Charmant paysage ! Il ne manque que le soleil et la gaieté.", "Je sifflote pour faire [le|la] brave. Ça sonne faux.", "L'endroit manque de fleurs, et de rires, et de tout.",
             "Qu'une branche craque, et je fais un bond mémorable." },
     },
-    foret = {
-        rustre = { "Des arbres gros comme des tours. Ça vous rabat le caquet.", "Par ici, on casse pas une branche sans s'excuser, je parie.", "Ça sent la mousse. Pas désagréable, tiens.",
+    woods = {
+        rough = { "Des arbres gros comme des tours. Ça vous rabat le caquet.", "Par ici, on casse pas une branche sans s'excuser, je parie.", "Ça sent la mousse. Pas désagréable, tiens.",
             "Dans ces parages, les racines ont juré ma chute." },
         noble = { "Auprès de ces arbres antiques, je me sens de passage.", "La majesté de ces vieux bois impose la révérence.", "Ces troncs vénérables ont vu passer les âges.",
             "Une paix très ancienne habite ces sous-bois." },
@@ -124,8 +124,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Un arbre a eu droit à mon bonjour, par prudence. Il a l'âge.", "Tant de verdure ! Même mon humeur bourgeonne.", "Dans ces bois, les fougères font la loi, et nul ne proteste.",
             "À côté de ces géants feuillus, j'ai l'air d'une noisette." },
     },
-    aprescombat = {
-        rustre = { "J'ai encore les pognes qui tremblent de la bagarre.", "Deux minutes pour me remettre, bon sang.", "Ça cognait fort il y a un instant.",
+    afterfight = {
+        rough = { "J'ai encore les pognes qui tremblent de la bagarre.", "Deux minutes pour me remettre, bon sang.", "Ça cognait fort il y a un instant.",
             "J'ai les nerfs encore en pelote.", "Je souffle un bon coup, le reste attendra." },
         noble = { "Le tumulte des armes vient à peine de s'éteindre.", "J'écris d'une main encore raidie par le combat.", "Que le calme me revienne, et la mesure avec lui.",
             "Je rajuste ma mise, que la mêlée a fort dérangée.", "Il me faut un instant avant de redevenir courtois[|e]." },
@@ -134,8 +134,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Ouf ! Une mêlée réveille mieux qu'un seau d'eau.", "La bagarre est finie, mes genoux l'ignorent encore.", "Je compte mes doigts après la mêlée : réflexe.",
             "J'ai poussé des cris très guerriers. Enfin, des cris.", "Vite écrit, pendant que plus rien ne me tape dessus !" },
     },
-    revenant = {
-        rustre = { "Je reviens de chez les morts, j'ai les guibolles en coton.", "Me revoilà dans ma carcasse. Elle grince.", "La camarde m'a recraché[|e] y a pas longtemps.",
+    returned = {
+        rough = { "Je reviens de chez les morts, j'ai les guibolles en coton.", "Me revoilà dans ma carcasse. Elle grince.", "La camarde m'a recraché[|e] y a pas longtemps.",
             "Ça fait drôle de tenir à nouveau une plume." },
         noble = { "Rendu[|e] depuis peu à ce monde, je le regarde autrement.", "J'ai quitté les morts voici un instant à peine.", "Chaque geste retrouvé m'est une grâce.",
             "Le seuil du trépas est encore tout proche derrière moi." },
@@ -144,8 +144,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Retour d'entre les morts : on n'y sert rien à manger.", "Coucou, les vivants ! Je vous ai manqué ?", "De retour chez les vivants : deux bras, deux jambes et toute ma mauvaise foi.",
             "Mort[|e] tantôt, pimpant[|e] à présent. Qui dit mieux ?" },
     },
-    monte = {
-        rustre = { "J'écris en selle, ça fait des pattes de mouche.", "Mon derrière et ma monture sont pas d'accord.", "Ça secoue là-dessus, bon sang.",
+    mounted = {
+        rough = { "J'écris en selle, ça fait des pattes de mouche.", "Mon derrière et ma monture sont pas d'accord.", "Ça secoue là-dessus, bon sang.",
             "Ma monture avance, et moi je me laisse porter." },
         noble = { "Du haut de ma monture, le chemin paraît moins long.", "Je rends grâce à ma monture, qui porte mes fardeaux.", "En selle, je m'efforce à quelque maintien.",
             "Ma monture va d'un pas sûr ; je m'y fie." },
@@ -155,19 +155,19 @@ FRP.addLanguage("fr", { moments = {
             "J'ai parlé à ma monture. Elle fait mine de rien." },
     },
     metal = {
-        rustre = { "Toute cette ferraille me scie les épaules.", "Ça grince aux jointures, faudra graisser.", "Sous le métal, ça gratte, et pas moyen d'y aller." },
+        rough = { "Toute cette ferraille me scie les épaules.", "Ça grince aux jointures, faudra graisser.", "Sous le métal, ça gratte, et pas moyen d'y aller." },
         noble = { "Le poids du métal me rappelle à mes devoirs.", "Sous l'armure, je m'applique à demeurer droit[|e].", "Mon harnois est lourd ; je le porte sans plainte." },
         mysterious = { "Sous tant de métal, qui saurait dire si je tremble ?", "Difficile d'être discret quand le fer bavarde.", "Une armure cache aussi les hésitations." },
         jovial = { "Je tinte comme un chariot de casseroles.", "Assis[|e], ça va. Me relever, c'est une autre affaire.", "Brillant[|e] comme un chaudron neuf, ou presque !" },
     },
-    cape = {
-        rustre = { "Ma cape traîne et ramasse toutes les saletés.", "Ma cape me sert de couverture, de torchon, de tout.", "Bonne vieille cape, elle en a bavé avec moi." },
+    cloak = {
+        rough = { "Ma cape traîne et ramasse toutes les saletés.", "Ma cape me sert de couverture, de torchon, de tout.", "Bonne vieille cape, elle en a bavé avec moi." },
         noble = { "Je resserre ma cape et reprends contenance.", "Ma cape a connu bien des lieues à mes côtés.", "Un pli de ma cape protège ces feuillets." },
         mysterious = { "Sous ma cape, il reste de la place pour un secret.", "La cape rabattue, on pose moins de questions.", "Le bord de ma cape a des taches dont je tairai l'histoire." },
         jovial = { "Admirez le tourbillon de cape ! Personne ? Tant pis.", "J'ai coincé ma cape en m'asseyant. Très digne.", "Avec cette cape, j'ai au moins l'allure d'un héros." },
     },
-    groupe = {
-        rustre = { "Me voilà [embarqué|embarquée] avec des compagnons.", "Des compagnons, ça veut dire des oreilles qui traînent.", "À plusieurs, on cause, et la route raccourcit.",
+    group = {
+        rough = { "Me voilà [embarqué|embarquée] avec des compagnons.", "Des compagnons, ça veut dire des oreilles qui traînent.", "À plusieurs, on cause, et la route raccourcit.",
             "Les autres sont pas loin. Enfin, j'espère.", "J'ai de la compagnie, et ça m'arrange." },
         noble = { "Je chemine en compagnie, et ma conduite engage la leur.", "D'autres comptent sur moi ; je ne l'oublie pas.", "Il m'est précieux de ne point aller seul[|e].",
             "Nos pas sont liés, fussent-ils pour l'heure éloignés.", "La compagnie oblige à plus de patience et de droiture." },
@@ -176,8 +176,8 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Qui tient le carnet, dans cette bande ? C'est bibi !", "Avec mes compagnons, on s'égare bien mieux qu'en solitaire.", "J'ai des camarades : mes blagues ont enfin un public.",
             "Qu'on m'appelle, et je ferai semblant d'avoir réfléchi.", "En bande ! Reste à choisir qui portera les paquets." },
     },
-    jourplein = {
-        rustre = { "Trois pages de plus et ma main tombe.", "Quelle journée chargée, je sais plus où donner de la tête.", "J'ai pas chômé, le carnet peut le dire.", "Ça s'entasse, les histoires, aujourd'hui." },
+    fullday = {
+        rough = { "Trois pages de plus et ma main tombe.", "Quelle journée chargée, je sais plus où donner de la tête.", "J'ai pas chômé, le carnet peut le dire.", "Ça s'entasse, les histoires, aujourd'hui." },
         noble = { "Voici une journée qui remplit bien des lignes.", "Les événements se pressent ; ma plume peine à les suivre.", "Rarement un seul jour m'aura tant donné à consigner.",
             "Cette page est déjà lourde, et je la relis avec soin." },
         mysterious = { "Tant de lignes en un jour. Elles se répondent peut-être.", "Aujourd'hui, les faits s'enchaînent trop bien.", "La page se noircit. Je saute pourtant certaines choses.",
@@ -185,62 +185,62 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "À ce rythme, il me faudra un second carnet !", "Mon encre demande grâce depuis un bon moment.", "Quelle journée ! J'en ferais bien deux avec.",
             "Encore une ligne, et je réclame des gages de scribe." },
     },
-    voiledhiver = {
-        rustre = { "Le Voile d'hiver, et j'ai rien emballé pour personne.", "Les fêtes d'hiver, je fais mine de pas aimer.", "J'ai un air de fête coincé dans le crâne, misère." },
+    winterveil = {
+        rough = { "Le Voile d'hiver, et j'ai rien emballé pour personne.", "Les fêtes d'hiver, je fais mine de pas aimer.", "J'ai un air de fête coincé dans le crâne, misère." },
         noble = { "En ce Voile d'hiver, ma pensée va vers les miens.", "Que la douceur du Voile d'hiver gagne les cœurs solitaires.", "La saison des présents invite à la générosité." },
         mysterious = { "Au Voile d'hiver, tous les cadeaux cachent quelque chose.", "Le Grand-père Hiver sait-il aussi ce que j'ai tu ?", "Un paquet sans nom, au Voile d'hiver, mérite deux fois plus d'attention." },
         jovial = { "Joyeux Voile d'hiver, carnet ! Pas de cadeau, désolé[|e].", "Voile d'hiver : j'ai été très sage, à deux ou trois détails près.", "Emballer un cadeau, moi ? Je finirais ficelé[|e] dedans." },
     },
-    solstice = {
-        rustre = { "Fête du Feu : gare aux poils qui roussissent.", "Ces jours-ci, on flambe du bois pour le plaisir." },
+    midsummer = {
+        rough = { "Fête du Feu : gare aux poils qui roussissent.", "Ces jours-ci, on flambe du bois pour le plaisir." },
         noble = { "Les feux du solstice réchauffent aussi le souvenir.", "Qu'en cette fête du Feu nulle flamme ne s'éteigne trop tôt." },
         mysterious = { "Au solstice, bien des choses finissent au feu, sans témoin.", "La fête du Feu éclaire fort. Les ombres s'en accommodent." },
         jovial = { "Mes sourcils sont en sursis, vive la fête du Feu !", "Qui saute par-dessus le brasier ? Pas moi [le premier|la première] !" },
     },
-    sanssaint = {
-        rustre = { "La Sanssaint : tant de citrouilles et pas une dans la soupe. Quelle pitié.", "Des bonbons ou des ennuis : je prends les bonbons." },
+    hallowsend = {
+        rough = { "La Sanssaint : tant de citrouilles et pas une dans la soupe. Quelle pitié.", "Des bonbons ou des ennuis : je prends les bonbons." },
         noble = { "La Sanssaint ravive la mémoire de ceux qui brisèrent leurs chaînes.", "Que la Sanssaint soit douce à ceux qui pleurent un disparu." },
         mysterious = { "À la Sanssaint, tous les masques ne sont pas en carton.", "Saison de citrouilles. Et si l'une d'elles nous guettait ?" },
         jovial = { "Si une citrouille me fait sursauter, c'est elle qui a commencé !", "Vive la Sanssaint, saison bénie des ventres à sucreries !" },
     },
-    amour = {
-        rustre = { "De l'amour dans l'air ? Ça sent surtout le parfum.", "Des mots doux à tous les vents. Pitié." },
+    love = {
+        rough = { "De l'amour dans l'air ? Ça sent surtout le parfum.", "Des mots doux à tous les vents. Pitié." },
         noble = { "En ces jours dédiés à l'amour, j'ai une pensée tendre.", "Puisse toute affection sincère trouver ses mots." },
         mysterious = { "Les billets doux disent rarement tout.", "L'amour est dans l'air. Tous les serments n'y survivront pas." },
         jovial = { "Personne ne m'a offert de chocolats. Je tiens le compte.", "L'amour est de saison : j'ai souri à mon reflet, il hésite encore." },
     },
-    enfants = {
-        rustre = { "Semaine des enfants : les mioches ont tous les droits.", "Un gosse et ses mille pourquoi, ça use vite." },
+    children = {
+        rough = { "Semaine des enfants : les mioches ont tous les droits.", "Un gosse et ses mille pourquoi, ça use vite." },
         noble = { "La Semaine des enfants rappelle ce que nous devons aux orphelins.", "Qu'aucun enfant ne soit oublié, voilà mon souhait." },
         mysterious = { "Les enfants remarquent ce que les grands taisent.", "Cette semaine, de petites oreilles sont partout à craindre." },
         jovial = { "Des bambins à l'honneur ! Enfin des gens aussi sérieux que moi.", "Si un bambin me défie aux billes, je perds avec panache." },
     },
-    artifices = {
-        rustre = { "Les fusées, ça fait du bruit pour pas grand-chose.", "Encore des artifices. Mes oreilles en ont leur claque." },
+    fireworks = {
+        rough = { "Les fusées, ça fait du bruit pour pas grand-chose.", "Encore des artifices. Mes oreilles en ont leur claque." },
         noble = { "La joie des artifices est brève ; raison de plus pour la goûter.", "Que ces fêtes aux mille fusées apportent l'espérance." },
         mysterious = { "Quand les fusées montent, qui songe à regarder en bas ?", "Le vacarme des artifices couvre bien des choses." },
         jovial = { "Avec les artifices, mes pâtés d'encre sont tout excusés.", "Vivent les artifices ! Je m'émerveille rien que d'y penser." },
     },
-    jardin = {
-        rustre = { "Jardin des nobles : chercher des œufs, à mon âge...", "Paraît qu'il y a des œufs planqués. J'ouvre l'œil." },
+    noblegarden = {
+        rough = { "Jardin des nobles : chercher des œufs, à mon âge...", "Paraît qu'il y a des œufs planqués. J'ouvre l'œil." },
         noble = { "Le Jardin des nobles offre d'innocents plaisirs, dont je souris.", "Chercher des œufs sied même aux plus dignes." },
         mysterious = { "Un œuf trop bien caché attend peut-être autre chose.", "Au Jardin des nobles, tout buisson devient suspect." },
         jovial = { "J'ai fouillé très noblement un buisson. Le Jardin des nobles est avare.", "Si je couve un œuf, est-ce que je deviens noble ?" },
     },
-    lunaire = {
-        rustre = { "Fête lunaire : les anciens méritent bien qu'on s'arrête.", "En ces fêtes, je repense aux vieux qui m'ont élevé[|e]." },
+    lunar = {
+        rough = { "Fête lunaire : les anciens méritent bien qu'on s'arrête.", "En ces fêtes, je repense aux vieux qui m'ont élevé[|e]." },
         noble = { "En cette Fête lunaire, je m'incline devant nos ancêtres.", "Puisse la sagesse des anciens éclairer mes pas." },
         mysterious = { "Pendant la Fête lunaire, les ancêtres prêtent l'oreille.", "Les anciens reviennent conseiller. Reste à les écouter." },
         jovial = { "Fête lunaire ! Grand-mère dirait que j'écris trop mal.", "Un festin pour les anciens : ils savaient vivre !" },
     },
-    moissons = {
-        rustre = { "Fête des moissons. Je pense aux copains qu'on a plus.", "Au temps des moissons, on mange et on se souvient." },
+    harvest = {
+        rough = { "Fête des moissons. Je pense aux copains qu'on a plus.", "Au temps des moissons, on mange et on se souvient." },
         noble = { "La Fête des moissons honore ceux qui tombèrent pour nous.", "À la table des moissons, une place demeure pour l'absent." },
         mysterious = { "Aux moissons, on compte les gerbes. Certains comptent autre chose.", "Au banquet des moissons, on dit tout bas des noms d'autrefois." },
         jovial = { "Vivent les moissons ! Ma ceinture demande un cran de plus.", "Je porte un toast aux héros, avec ce que j'ai : ma plume." },
     },
-    sombrelune = {
-        rustre = { "La foire de Sombrelune, piège à sous bien connu.", "Sombrelune est de retour. Cachez vos économies." },
+    darkmoon = {
+        rough = { "La foire de Sombrelune, piège à sous bien connu.", "Sombrelune est de retour. Cachez vos économies." },
         noble = { "Cette foire de Sombrelune apporte une gaieté bienvenue.", "Que les forains de Sombrelune égaient les esprits las." },
         mysterious = { "La voyante de Sombrelune en sait-elle plus qu'elle ne vend ?", "Les forains de Sombrelune repartent toujours avec des secrets." },
         jovial = { "Sombrelune ! Je me vois déjà avec trois gros lots.", "Sombrelune m'aura jusqu'au dernier sou, et avec le sourire." },

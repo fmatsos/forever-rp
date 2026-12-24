@@ -31,7 +31,7 @@ function FRP.tone()
     if legend and legend.confidence >= 3 then
         if legend.law >= 0.3 and legend.good >= 0 then return "noble" end
         if legend.good <= -0.3 then return "mysterious" end
-        if legend.law <= -0.3 then return "rustre" end
+        if legend.law <= -0.3 then return "rough" end
     end
     return "jovial"
 end
@@ -55,14 +55,14 @@ local function declined(name, sex)
     return forms
 end
 
--- {m|f} agrees with the target, [m|f] with one's own character; then {cible}, {moi}, {salutation}, {lieu}; {cible:2}
+-- {m|f} agrees with the target, [m|f] with one's own character; then {target}, {me}, {salutation}, {place}; {target:2}
 -- is the name in the second of the cases above.
 function FRP.renderGesture(line, targetSex, vars)
     local selfSex = UnitSex("player")
     line = FRP.agree(line, targetSex):gsub("%[([^%[%]|]*)|([^%[%]|]*)%]", selfSex == 3 and "%2" or "%1")
     line = line:gsub("{(%a+):?(%d?)}", function(key, case)
         if vars[key] == "{" .. key .. "}" then return nil end -- an example shown to the player keeps its markup
-        if case ~= "" and DeclineName then return declined(vars[key] or "", key == "cible" and targetSex or selfSex)[tonumber(case)] end
+        if case ~= "" and DeclineName then return declined(vars[key] or "", key == "target" and targetSex or selfSex)[tonumber(case)] end
         return vars[key] or ""
     end)
     local finish = FRP.grammar().finish
@@ -75,10 +75,10 @@ function FRP.ownLines(gesture)
     return own and #own > 0 and own or nil
 end
 
--- A few lines of a gesture of the library, to show what to write: the name stays {cible}.
+-- A few lines of a gesture of the library, to show what to write: the name stays {target}.
 function FRP.exampleLines(gesture, count)
     local flags, lines = FRP.situation(gesture, { name = "", sex = 2, npc = gesture == "npc" or nil }), {}
-    for i = 1, count do lines[i] = FRP.renderGesture(FRP.generate(gesture, flags), 2, { cible = "{cible}", moi = "{moi}", salutation = "{salutation}" }) end
+    for i = 1, count do lines[i] = FRP.renderGesture(FRP.generate(gesture, flags), 2, { target = "{target}", me = "{me}", salutation = "{salutation}" }) end
     return lines
 end
 
@@ -89,13 +89,13 @@ local function salutation(hour)
     return list[(hour >= 5 and hour < 18) and 1 or 2]
 end
 
--- What {cible}, {moi}... stand for in a line said to this target, here and now.
+-- What {target}, {me}... stand for in a line said to this target, here and now.
 local function variables(target)
     local guard = target.guard and FRP.grammar().guard
-    return { cible = guard and guard[target.sex == 3 and 2 or 1] or target.name,
-        moi = FRP.filled(FRP.identity().name) or UnitName("player"),
-        objet = target.gear and target.gear.name,
-        lieu = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or FRP.placeName(FRP.plain(GetZoneText())),
+    return { target = guard and guard[target.sex == 3 and 2 or 1] or target.name,
+        me = FRP.filled(FRP.identity().name) or UnitName("player"),
+        item = target.gear and target.gear.name,
+        place = FRP.plain(GetSubZoneText()) ~= "" and GetSubZoneText() or FRP.placeName(FRP.plain(GetZoneText())),
         salutation = salutation(GetGameTime()) }
 end
 

@@ -319,7 +319,7 @@ local function wording(fact, since, s)
         if fact.past then text = FRP.tr(fact.past)
         elseif fact.kind == "deed" and FRP.grammar().longAgo then text = FRP.grammar().longAgo(text) end
     end
-    if fact.cond.worn then text = text:gsub("{objet}", function() return pieceName(fact.cond, s) end) end
+    if fact.cond.worn then text = text:gsub("{item}", function() return pieceName(fact.cond, s) end) end
     return FRP.render(text, s.sex, s.faction)
 end
 

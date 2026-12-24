@@ -4,7 +4,7 @@ local _, FRP = ...
 -- What one wears oneself goes to the legend (as long as it is worn) and to the journal (the first time); what another player
 -- wears, to what one says to them. The texts are in the language packs (GearTexts.lua): FRP.GEAR[lang][item id] = { note =
 -- { rough, polite }, say = { rough, polite } } and FRP.FINE[lang][type] = the same, with lists. The witness's sentence is
--- the text of the fact "worn_<id>". The name of the piece is the client's: {objet}.
+-- the text of the fact "worn_<id>". The name of the piece is the client's: {item}.
 
 -- Item ids by renown; ids of a same piece are joined by "/". The first one names it.
 local FAMOUS = { [4] = [[
@@ -79,7 +79,7 @@ local function textsFor(item, what)
     if fine and (known or (item.quality or 0) >= (what == "say" and EPIC or RARE)) then return fine[what] end
 end
 -- The list of texts that suits the tone.
-local ORDER = { rustre = 1, noble = 2, mysterious = 3, jovial = 4 }
+local ORDER = { rough = 1, noble = 2, mysterious = 3, jovial = 4 }
 function FRP.gearTexts(item, what)
     local texts = textsFor(item, what)
     if not texts then return nil end

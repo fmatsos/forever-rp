@@ -3,8 +3,8 @@ local _, FRP = ...
 -- Traditional Chinese (zhTW): journal drafts written in a city or an inn during a feast.
 
 FRP.addLanguage("tw", { feasts = {
-    voiledhiver = {
-        rustre = {
+    winterveil = {
+        rough = {
             "冬幕節。松枝彩球掛了一堆，俗氣，我喜歡。",
             "到處都在搶著送東西，看得我手忙腳亂。",
             "鈴鐺叮叮噹噹響不停，聽久了居然順耳。",
@@ -25,8 +25,8 @@ FRP.addLanguage("tw", { feasts = {
             "好多大紅禮盒，我[這個貪心鬼|這個小饞鬼]眼睛發亮。",
         },
     },
-    solstice = {
-        rustre = {
+    midsummer = {
+        rough = {
             "火焰節。柴堆得比人高，這才像話。",
             "一堆人被煙燻得直流淚還不肯走，服了。",
             "鼓聲人聲攪成一鍋，吵得痛快。",
@@ -47,8 +47,8 @@ FRP.addLanguage("tw", { feasts = {
             "滿街熱鬧，我[這傢伙|這丫頭]坐不住了。",
         },
     },
-    sanssaint = {
-        rustre = {
+    hallowsend = {
+        rough = {
             "萬鬼節。南瓜一顆顆衝著人笑，欠揍。",
             "到處有人惡作劇，我把背貼著牆坐。",
             "糖果紙配上怪叫聲，這節鬧得夠瘋。",
@@ -69,8 +69,8 @@ FRP.addLanguage("tw", { feasts = {
             "每個轉角都像藏著鬼臉，我又怕又想看。",
         },
     },
-    amour = {
-        rustre = {
+    love = {
+        rough = {
             "愛就在身邊。滿屋子眉來眼去，嘖。",
             "花啊信啊滿天飛，這幾天沒一處清靜。",
             "看人家送來送去，我才沒有羨慕。大概。",
@@ -91,8 +91,8 @@ FRP.addLanguage("tw", { feasts = {
             "我[帥|美]成這樣，信物怎麼還在路上？",
         },
     },
-    enfants = {
-        rustre = {
+    children = {
+        rough = {
             "兒童週。小鬼的吵鬧聲，聽久了倒不煩。",
             "那些孤兒眼睛亮晶晶的，看得人心軟。",
             "滿耳童言童語，想板臉都難。",
@@ -113,8 +113,8 @@ FRP.addLanguage("tw", { feasts = {
             "看小鬼頭笑成那樣，我嘴角也管不住。",
         },
     },
-    artifices = {
-        rustre = {
+    fireworks = {
+        rough = {
             "煙火慶典。轟得地面都在震，痛快。",
             "火藥味夠衝，聽聲音就知道放得不手軟。",
             "吵成這副德性，想睡是別想了，我樂意。",
@@ -135,8 +135,8 @@ FRP.addLanguage("tw", { feasts = {
             "煙火聲一陣接一陣，[小爺|本小姐]怎麼聽都不膩。",
         },
     },
-    jardin = {
-        rustre = {
+    noblegarden = {
+        rough = {
             "貴族花園。人人眼睛黏在地上，好笑。",
             "花花綠綠的彩蛋，看著幼稚，不過不壞。",
             "滿耳都是撿到蛋的叫嚷，吵得熱鬧。",
@@ -157,8 +157,8 @@ FRP.addLanguage("tw", { feasts = {
             "一群人聊蛋聊得認真，我快笑出聲了。",
         },
     },
-    lunaire = {
-        rustre = {
+    lunar = {
+        rough = {
             "新年慶典。煙火酒席樣樣有，老傢伙有面子。",
             "長輩們被圍著敬酒，看著倒順眼。",
             "吵歸吵，這股敬老的勁頭不錯。",
@@ -179,8 +179,8 @@ FRP.addLanguage("tw", { feasts = {
             "煙火炸得熱鬧，我心裡跟著劈啪響。",
         },
     },
-    moissons = {
-        rustre = {
+    harvest = {
+        rough = {
             "收穫節。想起幾張臉，話就少了。",
             "收穫節那一桌是留給回不來的人的。看著難受。",
             "英雄的名字有人念，很好，別給忘了。",
@@ -201,8 +201,8 @@ FRP.addLanguage("tw", { feasts = {
             "這幾天笑得小聲些，他們應該不介意。",
         },
     },
-    sombrelune = {
-        rustre = {
+    darkmoon = {
+        rough = {
             "暗月馬戲團。一聽就知道要掏錢。",
             "滿街都在吹噓贏了什麼彩頭，聽得我手癢。",
             "占卜師那套我才不信。心裡倒有點毛。",

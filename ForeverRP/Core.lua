@@ -107,10 +107,27 @@ SlashCmdList.FOREVERRP = function(message)
     FRP.print("%s", L.HELP)
 end
 
+-- Up to 0.3.0 the tones, the feasts and the marks of the lines had French names: what the character has saved with them.
+local FEASTS = { voiledhiver = "winterveil", solstice = "midsummer", sanssaint = "hallowsend", amour = "love", enfants = "children",
+    artifices = "fireworks", jardin = "noblegarden", lunaire = "lunar", moissons = "harvest", sombrelune = "darkmoon" }
+local MARKS = { cible = "target", moi = "me", lieu = "place", objet = "item" }
+local function rename(db)
+    if db.identity and db.identity.tone == "rustre" then db.identity.tone = "rough" end
+    for old, new in pairs(FEASTS) do
+        if db.feasts and db.feasts[old] then db.feasts[new], db.feasts[old] = db.feasts[old], nil end
+    end
+    for _, lines in pairs(db.lines or {}) do
+        for i, line in ipairs(lines) do
+            lines[i] = line:gsub("{(%a+)(:?%d?)}", function(mark, case) return MARKS[mark] and "{" .. MARKS[mark] .. case .. "}" end)
+        end
+    end
+end
+
 FRP.on("ADDON_LOADED", function(_, name)
     if name ~= addonName then return end
     ForeverRPDB = ForeverRPDB or {}
     ForeverRPCharDB = ForeverRPCharDB or {}
+    rename(ForeverRPCharDB)
     for _, key in ipairs({ "log", "restrictions", "targets", "emotes", "received", "encounters", "positions", "world" }) do
         ForeverRPDB[key] = ForeverRPDB[key] or {}
     end

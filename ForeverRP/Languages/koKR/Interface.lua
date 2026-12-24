@@ -20,7 +20,7 @@ local function final(word)
 end
 
 -- "이름(을/를)": the first form after a final consonant, the second otherwise; 와/과 is written the other way round,
--- 으로 becomes 로 after ㄹ too, and (이) stands for 이 or nothing. A marker left after {cible} stays as it is.
+-- 으로 becomes 로 after ㄹ too, and (이) stands for 이 or nothing. A marker left after {target} stays as it is.
 local function particles(line)
     return (line:gsub("([^ %(%)]+)%(([\128-\255/]+)%)", function(word, key)
         if word:sub(-1) == "}" then return nil end
@@ -45,14 +45,14 @@ local grammar = {
 -- Client names of the trades, anywhere in the title; the first match wins.
 local roles = {
     anywhere = true,
-    { "aubergiste", "여관주인", "여관 주인", "바텐더", "종업원" },
-    { "banquier", "은행원" },
-    { "ecurie", "그리핀 조련사", "와이번 조련사", "히포그리프 조련사", "박쥐 조련사", "야수 관리인" },
-    { "pecheur", "낚시" },
-    { "forgeron", "대장장이", "제작자" },
-    { "marchand", "상인", "병참장교" },
-    { "maitre", "상급 ", "전문 ", "조련사", "요리사", "무기 전문가", "의 대가", "의 거장", "주문각인사" },
-    { "garde", "경비", "파수", "순찰", "보초", "호위", "수비", "그런트", "감시", "망꾼" },
+    { "innkeeper", "여관주인", "여관 주인", "바텐더", "종업원" },
+    { "banker", "은행원" },
+    { "stables", "그리핀 조련사", "와이번 조련사", "히포그리프 조련사", "박쥐 조련사", "야수 관리인" },
+    { "fisher", "낚시" },
+    { "smith", "대장장이", "제작자" },
+    { "merchant", "상인", "병참장교" },
+    { "trainer", "상급 ", "전문 ", "조련사", "요리사", "무기 전문가", "의 대가", "의 거장", "주문각인사" },
+    { "guard", "경비", "파수", "순찰", "보초", "호위", "수비", "그런트", "감시", "망꾼" },
 }
 
 ---------------------------------------------------------------- Interface
@@ -279,7 +279,7 @@ local ui = {
 
 FRP.addLanguage("ko", {
     ui = ui,
-    tones = { noble = "품위 있는", rustre = "거친", mysterious = "신비로운", jovial = "쾌활한" },
+    tones = { noble = "품위 있는", rough = "거친", mysterious = "신비로운", jovial = "쾌활한" },
     gestures = { present = "자기소개", greet = "인사", friend = "재회", toast = "건배", battle = "전투 전", victory = "전투 후",
         thanks = "감사", farewell = "작별", npc = "인사" },
     emotes = { WAVE = "손 흔들기", BOW = "절하기", SALUTE = "경례", SMILE = "미소", BLUSH = "얼굴 붉히기", LAUGH = "웃기",

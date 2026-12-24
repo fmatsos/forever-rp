@@ -2,8 +2,8 @@ local _, FRP = ...
 
 -- Brazilian Portuguese (ptBR): journal drafts written in a city or an inn while a feast is on.
 FRP.addLanguage("pt", { feasts = {
-    voiledhiver = {
-        rustre = {
+    winterveil = {
+        rough = {
             "Véu de Inverno. A cidade tá toda melosa. Até que não acho ruim, não espalha.",
             "Todo mundo falando de presente. Tô de olho em quem tá falando do meu.",
             "Papai Inverno pra cá, Papai Inverno pra lá. Esse velho tem fama, viu?",
@@ -24,8 +24,8 @@ FRP.addLanguage("pt", { feasts = {
             "Até os rabugentos cantarolam. Se isso pega, estou [perdido|perdida]!",
         },
     },
-    solstice = {
-        rustre = {
+    midsummer = {
+        rough = {
             "Festival do Fogo. O povo tá animado que só vendo. Festa boa é com chama.",
             "Solstício, né? Até o ar parece mais aceso. Gosto disso.",
             "Fogueira, lenha, faísca... Tô [doido|doida] pra ver onde isso vai dar.",
@@ -46,8 +46,8 @@ FRP.addLanguage("pt", { feasts = {
             "Solstício e gente animada. Difícil ficar de cara fechada, e olha que tento!",
         },
     },
-    sanssaint = {
-        rustre = {
+    hallowsend = {
+        rough = {
             "Noturnália. Abóbora pra todo lado que se olha. Esse pessoal leva a sério.",
             "Gostosura pra cá, travessura pra lá. Tô de olho em quem tá rindo demais.",
             "Tem a história do cavaleiro sem cabeça. Que ele procure a dele bem longe de mim.",
@@ -68,8 +68,8 @@ FRP.addLanguage("pt", { feasts = {
             "Gostosuras e travessuras no ar. Torço pela primeira e temo a segunda.",
         },
     },
-    amour = {
-        rustre = {
+    love = {
+        rough = {
             "O Amor Está No Ar, dizem. Pra mim é um cheiro enjoado que não vai embora.",
             "Guarda com presentinho na mão. Já vi que não se respeita mais nada.",
             "É cada suspiro nesta cidade que dá vontade de abrir as janelas.",
@@ -90,8 +90,8 @@ FRP.addLanguage("pt", { feasts = {
             "Se mais alguém suspirar perto de mim, suspiro junto, por educação.",
         },
     },
-    enfants = {
-        rustre = {
+    children = {
+        rough = {
             "Semana das Crianças. É guri correndo, guri perguntando, guri em todo canto.",
             "Essa molecada olha pra gente como se fosse herói. Tô sem saber o que fazer.",
             "Barulheira de criança na cidade. Ruim não é. Só não conta que eu disse.",
@@ -112,8 +112,8 @@ FRP.addLanguage("pt", { feasts = {
             "A cidade ri alto e fininho. Até eu ando fazendo careta sem perceber.",
         },
     },
-    artifices = {
-        rustre = {
+    fireworks = {
+        rough = {
             "Festa do foguetório. Todo mundo esperando foguete, e eu fingindo que nem ligo.",
             "Fogos em toda capital, dizem. Barulho bom, desse eu não reclamo.",
             "A cidade tá em festa e falando alto. Fazia falta um pouco de bagunça.",
@@ -134,8 +134,8 @@ FRP.addLanguage("pt", { feasts = {
             "Azeroth em festa! Faço cara de quem organizou tudo.",
         },
     },
-    jardin = {
-        rustre = {
+    noblegarden = {
+        rough = {
             "Jardinova. Gente feita revirando moita atrás de ovo. Vai entender.",
             "Ovo, ovo, ovo. Essa cidade endoidou, e quase me deu vontade.",
             "Cestinha pra lá, cestinha pra cá. Essa festa é mansa, mas é divertida.",
@@ -156,8 +156,8 @@ FRP.addLanguage("pt", { feasts = {
             "Todo mundo atrás de ovo. Eu, [muito sério|muito séria], fingindo que não.",
         },
     },
-    lunaire = {
-        rustre = {
+    lunar = {
+        rough = {
             "Festival da Lua. Os anciãos tão sendo paparicados. Merecem, vai.",
             "Foguete e banquete por causa da lua. Esses druidas não são bobos.",
             "A cidade anda falando dos antigos. Me deu uma saudade de ouvir bronca.",
@@ -178,8 +178,8 @@ FRP.addLanguage("pt", { feasts = {
             "A lua está famosa nestes dias. Sinto uma pontinha de inveja.",
         },
     },
-    moissons = {
-        rustre = {
+    harvest = {
+        rough = {
             "Colheita. Todo mundo falando dos que caíram. Engulo em seco e fico na minha.",
             "Festa dos heróis. Gosto de ouvir os nomes, mesmo que doa um pouco.",
             "Mesa posta pros caídos. Coisa bonita, sem frescura.",
@@ -200,8 +200,8 @@ FRP.addLanguage("pt", { feasts = {
             "Banquete em memória dos bravos. Eles iam querer risada, e eu obedeço.",
         },
     },
-    sombrelune = {
-        rustre = {
+    darkmoon = {
+        rough = {
             "Feira de Negraluna. Jogo, prêmio, aposta... Meu bolso que se cuide.",
             "Silas Negraluna armou a feira de novo. Esse aí sabe fazer barulho.",
             "Essa história de ler a sorte me deixa com a pulga atrás da orelha. Tô [curioso|curiosa], pronto.",

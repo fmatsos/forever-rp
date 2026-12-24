@@ -3,8 +3,8 @@ local _, FRP = ...
 -- German (deDE): journal drafts written in a city or an inn during a feast.
 
 FRP.addLanguage("de", { feasts = {
-voiledhiver = {
-    rustre = {
+winterveil = {
+    rough = {
         "Winterhauch. Überall Schneemänner und gute Laune. Ich tu, als ging mich das nichts an.",
         "Altvater Winter hat die Städte im Griff. Sogar die Griesgrame grinsen. Ich fast auch.",
         "Päckchen, Lichter, Gebimmel. Zu viel Getue, aber ich bin ganz froh, dass ich's sehen darf.",
@@ -25,8 +25,8 @@ voiledhiver = {
         "Ein Schneemann grinst mich an. Wir zwei verstehen uns, glaube ich.",
     },
 },
-solstice = {
-    rustre = {
+midsummer = {
+    rough = {
         "Sonnenwende. Überall Feuer und Leute, die zu nah dran stehen. Schön anzusehen ist es.",
         "Holzrauch in jeder Gasse. Ich sitz lieber etwas abseits und guck zu.",
         "Alle feiern die Flammen. Ich bin dabei, mehr oder weniger, und mecker nicht.",
@@ -47,8 +47,8 @@ solstice = {
         "Die einen tanzen, die anderen springen. Ich bin [der Fachmann|die Fachfrau] fürs Zuschauen.",
     },
 },
-sanssaint = {
-    rustre = {
+hallowsend = {
+    rough = {
         "Kürbisfratzen an jeder Ecke. Die glotzen. Und wie die glotzen.",
         "Schlotternächte. Süßes hier, Saures da. Ich bin auf alles gefasst.",
         "Überall Grusel und Geschrei. Wer da zusammenzuckt, ist selber schuld.",
@@ -69,8 +69,8 @@ sanssaint = {
         "Süßes oder Saures! Die Wirte haben alle Hände voll zu tun, und ich schaue vergnügt zu.",
     },
 },
-amour = {
-    rustre = {
+love = {
+    rough = {
         "Liebe in der Luft. Man kommt kaum durch vor lauter Geturtel.",
         "Sogar die Wachen verschenken Zeug. Ich bin [der Einzige|die Einzige] mit klarem Kopf.",
         "Rosa Kram, verschämte Blicke. Albern. Irgendwie auch nett, sag ich aber keinem.",
@@ -91,8 +91,8 @@ amour = {
         "Selbst die strengste Wache guckt verträumt. Das allein ist das Fest schon wert.",
     },
 },
-enfants = {
-    rustre = {
+children = {
+    rough = {
         "Kinderwoche. Überall kleines Volk mit großen Augen. Na gut, die sind schon in Ordnung.",
         "Die Waisen staunen über alles. Ich geb [den Ungerührten|die Ungerührte]. Klappt nur halb.",
         "Fragen, Gekicher, Gewusel. Laut ist es, aber den Kleinen gönn ich's.",
@@ -113,8 +113,8 @@ enfants = {
         "Die Kleinen halten jeden hier für berühmt. Mich auch, hoffe ich.",
     },
 },
-artifices = {
-    rustre = {
+fireworks = {
+    rough = {
         "Es kracht zu jeder Stunde. Ruhe gibt's nicht, dafür was zu gucken.",
         "Bunte Funken über den Dächern. Ganz hübsch. Mehr sag ich nicht.",
         "Das Geknalle geht durch Mark und Bein. Ich bin hellwach und halb begeistert.",
@@ -135,8 +135,8 @@ artifices = {
         "Jede Rakete schöner als die vorige. Bis die nächste kommt und alles widerlegt.",
     },
 },
-jardin = {
-    rustre = {
+noblegarden = {
+    rough = {
         "Nobelgartenfest. Gestandene Leute wühlen im Gras nach Eiern. Ich sag nichts.",
         "Überall Sucherei und lange Gesichter. Unterhaltsam ist das schon.",
         "Eier hinter jedem Strauch, heißt es. Bin gespannt, wer sich am dümmsten anstellt.",
@@ -157,8 +157,8 @@ jardin = {
         "Irgendwo jubelt wer über ein Ei. Ein Jubel, als wäre ein Drache besiegt.",
     },
 },
-lunaire = {
-    rustre = {
+lunar = {
+    rough = {
         "Mondfest. Raketen, Festmahl, ehrwürdige Alte. Da halt selbst ich mal den Mund.",
         "Alles redet von den Ahnen. Ich denk an meine und bin leiser als sonst.",
         "Laut ist es, voll ist es. Aber den Alten die Ehre, das passt mir.",
@@ -179,8 +179,8 @@ lunaire = {
         "Überall volle Tafeln und frohe Gesichter. Die Ahnen hätten ihren Spaß.",
     },
 },
-moissons = {
-    rustre = {
+harvest = {
+    rough = {
         "Erntedank. Es wird gegessen und erinnert. Mir gehen ein paar Namen durch den Kopf.",
         "Die Tafeln für die Gefallenen. Da bin ich stiller, und das ist auch gut so.",
         "Alle reden von denen, die fehlen. Ich nicht viel. Ich denk mir meins.",
@@ -201,8 +201,8 @@ moissons = {
         "Man lacht über die Streiche derer, die fehlen. So bleiben sie mit am Tisch.",
     },
 },
-sombrelune = {
-    rustre = {
+darkmoon = {
+    rough = {
         "Der Jahrmarkt ist da. Alle reden von Buden und Preisen. Geldfresserei.",
         "Silas Dunkelmond und seine Truppe. Seltsames Pack. Passt mir irgendwie.",
         "Jahrmarktsfieber in jeder Ecke. Bin misstrauisch, aber neugierig.",

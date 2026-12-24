@@ -5,14 +5,14 @@ function date(format) return format == "%Y-%m-%d" and day_ or "2026-11-21 12:00:
 local function tones(text) local list = {} for _, tone in ipairs(FRP.TONES) do list[tone] = { text } end return list end
 FRP.MOMENTS.fr, FRP.FRAMES.fr = nil, nil
 FRP.DEATHS.fr = {}
-for _, cause in ipairs({ "chute", "noyade", "feu", "vase", "fatigue", "joueur" }) do FRP.DEATHS.fr[cause] = tones("Cause " .. cause .. ".") end
-FRP.DEATHS.fr.creature, FRP.DEATHS.fr.meute = tones("{tueur}. Seul."), tones("{tueur}. En bande.")
-FRP.DEATHS.fr.bete = tones("{tueur}. Une bête.")
+for _, cause in ipairs({ "fall", "drowning", "fire", "slime", "fatigue", "player" }) do FRP.DEATHS.fr[cause] = tones("Cause " .. cause .. ".") end
+FRP.DEATHS.fr.creature, FRP.DEATHS.fr.pack = tones("{killer}. Seul."), tones("{killer}. En bande.")
+FRP.DEATHS.fr.beast = tones("{killer}. Une bête.")
 function UnitTokenFromGUID(guid) return guid == "Creature-0-1-2-3-1109-AA" and nearby and "nameplate1" or nil end
 function UnitCreatureType() return "Bête", 1 end
-FRP.BOOKS.fr = { [25329] = { name = "Kurdran Marteau-Hardi", "Rude.", "Lu : {titre}." }, [7] = { name = "Un livre", "r", "n", "m", "Jovial." }, [8] = { name = "B", "b", "b." }, [9] = { name = "C", "c", "c." } }
-FRP.GEAR.fr = { [7230] = { note = { "r", "{objet}. Enfin." }, say = { "r", "Le marteau de Smite ?" } } }
-FRP.FINE.fr = { sword = { note = { { "r" }, { "n" }, { "m" }, { "{objet}. Une lame." } }, say = { { "r" }, { "{objet}. Belle épée." } } } }
+FRP.BOOKS.fr = { [25329] = { name = "Kurdran Marteau-Hardi", "Rude.", "Lu : {title}." }, [7] = { name = "Un livre", "r", "n", "m", "Jovial." }, [8] = { name = "B", "b", "b." }, [9] = { name = "C", "c", "c." } }
+FRP.GEAR.fr = { [7230] = { note = { "r", "{item}. Enfin." }, say = { "r", "Le marteau de Smite ?" } } }
+FRP.FINE.fr = { sword = { note = { { "r" }, { "n" }, { "m" }, { "{item}. Une lame." } }, say = { { "r" }, { "{item}. Belle épée." } } } }
 gear = { [16] = 100 }
 bags = { 500 }
 C_Item.GetItemCount = function(id) return id == 19019 and 1 or 0 end -- at the bank
@@ -45,10 +45,10 @@ local wolf, boar
 local function tomorrow() wolf.timestamp = wolf.timestamp + 100 boar.timestamp = wolf.timestamp - 2 days = days + 1 day_ = ("%d-%02d-%02d"):format(2027 + math.floor(days / 336), math.floor(days / 28) % 12 + 1, days % 28 + 1) end
 wolf = { sourceGUID = "Creature-0-1-2-3-1109-AA", sourceName = "Déchireur", timestamp = 100, sourceFlags = 2632 }
 boar = { sourceGUID = "Creature-0-1-2-3-157-BB", sourceName = "Broche-tripes", timestamp = 98 }
-assert(die({ environmentalType = "Falling" }) == "Cause chute.", last().text)
+assert(die({ environmentalType = "Falling" }) == "Cause fall.", last().text)
 wolf.timestamp = 101
 assert(die(wolf, wolf):find("Déchireur. Seul.", 1, true) and last().draft.count == 2 and #last().text > 20, "again, and how: " .. last().text)
-for environment, cause in pairs({ Lava = "feu", Fire = "feu", Drowning = "noyade", Slime = "vase", Fatigue = "fatigue" }) do
+for environment, cause in pairs({ Lava = "fire", Fire = "fire", Drowning = "drowning", Slime = "slime", Fatigue = "fatigue" }) do
     tomorrow()
     assert(die({ environmentalType = environment }) == "Cause " .. cause .. ".", last().text)
 end
@@ -62,14 +62,14 @@ tomorrow()
 wolf.timestamp = wolf.timestamp - 100
 assert(not die(wolf):find("Déchireur"))
 tomorrow()
-assert(die({ sourceGUID = "Creature-0-1-2-3-9-AA", sourceName = "Totem", sourceFlags = 4352 }) == "Cause joueur.", last().text)
+assert(die({ sourceGUID = "Creature-0-1-2-3-9-AA", sourceName = "Totem", sourceFlags = 4352 }) == "Cause player.", last().text)
 nearby = true
 local byKind = 0
 for _ = 1, 15 do tomorrow() local text = die(wolf) assert(text == "Déchireur. Seul." or text == "Déchireur. Une bête.", text) if text:find("bête") then byKind = byKind + 1 end end
 assert(byKind > 1 and byKind < 14, byKind)
 nearby = false
 -- The rain of that moment, not of the return; never the fight.
-FRP.MOMENTS.fr = { pluie = tones("Zorglub pluvieux."), aprescombat = tones("Zorglub guerrier."), revenant = tones("Zorglub revenu.") }
+FRP.MOMENTS.fr = { rain = tones("Zorglub pluvieux."), afterfight = tones("Zorglub guerrier."), returned = tones("Zorglub revenu.") }
 function IsIndoors() return false end
 function IsResting() return false end
 local weather, wet = { type = 1, intensity = 1 }, 0
@@ -90,7 +90,7 @@ end
 assert(wet > 8, wet)
 FRP.MOMENTS.fr, weather.intensity = nil, 0
 tomorrow()
-assert(die({ sourceGUID = "Player-1-0002", sourceName = "Aldric" }) == "Cause joueur." and not last().text:find("Aldric"))
+assert(die({ sourceGUID = "Player-1-0002", sourceName = "Aldric" }) == "Cause player." and not last().text:find("Aldric"))
 -- What cannot be read is not told: the usual texts.
 for _, blow in ipairs({ { sourceGUID = secretwrap("x"), sourceName = secretwrap("Zed") }, { environmentalType = "Boredom" }, { sourceGUID = "Creature-0-1-2-3-4-AA" }, false }) do
     tomorrow()
@@ -221,7 +221,7 @@ fire("PLAYER_TARGET_CHANGED")
 assert(inspections == 3)
 -- The frames: before, after, both or none, in the tone; nothing that repeats a word, the least heard first.
 do
-    local function list(...) return { rustre = { "Rustre." }, mysterious = { "Autre." }, jovial = { "Autre." }, noble = { ... } } end
+    local function list(...) return { rough = { "Rustre." }, mysterious = { "Autre." }, jovial = { "Autre." }, noble = { ... } } end
     FRP.FRAMES.fr = { book = { open = list("Me voilà lié[|e]."), close = list("Bien lu[|e].") }, say = { open = list("Avant.", "Devant.", "Quelle merveille !"), close = list("Ensuite.", "Finalement.", "Des merveilles.") } }
     local seen, n = {}, 0
     for _ = 1, 400 do

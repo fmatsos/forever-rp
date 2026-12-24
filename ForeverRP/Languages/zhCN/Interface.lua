@@ -14,14 +14,14 @@ local grammar = {
 -- Client titles, anywhere in them; the first match wins: a fishing or smithing trainer counts for the craft.
 local roles = {
     anywhere = true,
-    { "aubergiste", "旅店老板", "调酒师", "酒吧招待", "女招待", "招待员", "服务生" },
-    { "banquier", "银行" },
-    { "ecurie", "兽栏", "狮鹫管理员", "双足飞龙管理员", "角鹰兽管理员", "蝙蝠管理员" },
-    { "pecheur", "钓鱼", "渔具" },
-    { "forgeron", "铁匠", "锻造", "铸甲" },
-    { "maitre", "训练师", "武器大师" },
-    { "marchand", "商", "军需官" },
-    { "garde", "卫兵", "守卫", "卫士", "哨兵", "巡山人", "步兵", "蛮兵", "看守", "守夜人", "巡逻", "斥候" },
+    { "innkeeper", "旅店老板", "调酒师", "酒吧招待", "女招待", "招待员", "服务生" },
+    { "banker", "银行" },
+    { "stables", "兽栏", "狮鹫管理员", "双足飞龙管理员", "角鹰兽管理员", "蝙蝠管理员" },
+    { "fisher", "钓鱼", "渔具" },
+    { "smith", "铁匠", "锻造", "铸甲" },
+    { "trainer", "训练师", "武器大师" },
+    { "merchant", "商", "军需官" },
+    { "guard", "卫兵", "守卫", "卫士", "哨兵", "巡山人", "步兵", "蛮兵", "看守", "守夜人", "巡逻", "斥候" },
 }
 
 ---------------------------------------------------------------- Interface
@@ -248,7 +248,7 @@ local ui = {
 
 FRP.addLanguage("zh", {
     ui = ui,
-    tones = { noble = "高雅", rustre = "粗犷", mysterious = "神秘", jovial = "开朗" },
+    tones = { noble = "高雅", rough = "粗犷", mysterious = "神秘", jovial = "开朗" },
     gestures = { present = "自我介绍", greet = "问好", friend = "重逢", toast = "敬酒", battle = "战前", victory = "战后",
         thanks = "道谢", farewell = "告别", npc = "问好" },
     emotes = { WAVE = "挥手", BOW = "鞠躬", SALUTE = "敬礼", SMILE = "微笑", BLUSH = "脸红", LAUGH = "大笑",

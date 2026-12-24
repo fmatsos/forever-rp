@@ -23,7 +23,7 @@ local function check(texts, where)
     end
 end
 for _, fact in ipairs(FRP.CATALOG) do
-    if fact.cond.worn then check({ [LANG] = fact[LANG]:gsub("{objet}", "Sulfuras") }, fact.id) else check(fact, fact.id) end
+    if fact.cond.worn then check({ [LANG] = fact[LANG]:gsub("{item}", "Sulfuras") }, fact.id) else check(fact, fact.id) end
     if fact.epithet then check(fact.epithet, fact.id .. " epithet") end
     if fact.past then check(fact.past, fact.id .. " past") end
 end
@@ -53,11 +53,11 @@ end
 -- or a deed stands alone between two marks: the client gives any article, gender or number, and nothing can agree with it.
 local DRAFTS = { travel = 16, deed = 16, death = 12, met = 10, deaths = 8, capital = 8, home = 6, enemy = 6, met_many = 6, companion = 6, craft = 6,
     faction = 6, war = 6, opening = 5, closing = 5, done = 4 }
-local NEEDED = { travel = "lieu", capital = "lieu", home = "lieu", enemy = "lieu", death = "lieu", deaths = "lieu", met = "noms", met_many = "noms",
-    companion = "noms", deed = "affaire", opening = "moi", done = "affaires" }
+local NEEDED = { travel = "place", capital = "place", home = "place", enemy = "place", death = "place", deaths = "place", met = "names", met_many = "names",
+    companion = "names", deed = "deed", opening = "me", done = "deeds" }
 local MARKS = { ".", "!", "?", "…", "。", "！", "？" }
 local function ends(text, marks) for _, mark in ipairs(marks) do if text:sub(-#mark) == mark then return true end end end
-local told, journalVars = {}, { lieu = "Tanaris", moi = "Borin", noms = "Aldric, Brenna", affaire = "le croc", Affaire = "Le croc", affaires = "le croc", tueur = "Vagash", titre = "Le dernier Gardien", objet = "Sulfuras" }
+local told, journalVars = {}, { place = "Tanaris", me = "Borin", names = "Aldric, Brenna", deed = "le croc", Deed = "Le croc", deeds = "le croc", killer = "Vagash", title = "Le dernier Gardien", item = "Sulfuras" }
 local function checkDraft(source, where, key, free)
     where = where .. ": " .. source
     assert(not told[source], "twice, " .. where)
@@ -67,13 +67,13 @@ local function checkDraft(source, where, key, free)
         found, before, after = found:sub(2, -2), source:sub(1, before - 1):gsub("%s+$", ""), source:sub(after):gsub("^%s+", "")
         assert(found:lower() == key, "{" .. found .. "}, " .. where)
         keys = keys + 1
-        if not free and (key == "lieu" or key == "affaire" or key == "tueur" or key == "titre" or key == "objet") then
+        if not free and (key == "place" or key == "deed" or key == "killer" or key == "title" or key == "item") then
             local colon = ends(before, { ":", "：" })
             assert(before == "" or colon or ends(before, MARKS), "before {" .. found .. "}, " .. where)
             local stop
             for _, mark in ipairs(MARKS) do stop = stop or after:sub(1, #mark) == mark end
             assert(stop, "after {" .. found .. "}, " .. where)
-            assert(key ~= "affaire" or (found == "affaire") == (colon or false), "capital, " .. where)
+            assert(key ~= "deed" or (found == "deed") == (colon or false), "capital, " .. where)
         end
     end
     assert((keys > 0) == (key ~= nil), "{" .. tostring(key) .. "}, " .. where)
@@ -103,9 +103,9 @@ do
         for _, source in ipairs(drafts.trade[skill]) do checkDraft(source, "trade " .. skill) end
     end
     -- The sentences of the moment: every subject, in every tone, short, no name nor place in them.
-    local MOMENTS = { pluie = 5, neige = 5, sable = 3, matin = 5, jour = 4, soir = 5, nuit = 5, auberge = 5, ville = 4, froid = 4, chaud = 4, sombre = 4,
-        foret = 4, aprescombat = 5, revenant = 4, monte = 4, metal = 3, cape = 3, groupe = 5, jourplein = 4, voiledhiver = 3, solstice = 2, sanssaint = 2,
-        amour = 2, enfants = 2, artifices = 2, jardin = 2, lunaire = 2, moissons = 2, sombrelune = 2 }
+    local MOMENTS = { rain = 5, snow = 5, sand = 3, morning = 5, day = 4, evening = 5, night = 5, inn = 5, city = 4, cold = 4, hot = 4, grim = 4,
+        woods = 4, afterfight = 5, returned = 4, mounted = 4, metal = 3, cloak = 3, group = 5, fullday = 4, winterveil = 3, midsummer = 2, hallowsend = 2,
+        love = 2, children = 2, fireworks = 2, noblegarden = 2, lunar = 2, harvest = 2, darkmoon = 2 }
     for flag, tones in pairs(FRP.MOMENTS[LANG]) do
         assert(MOMENTS[flag], "moment " .. flag)
         for _, source in ipairs(FRP.TONES) do for _, text in ipairs(tones[source]) do
@@ -124,15 +124,15 @@ do
         assert(not source:gsub("{" .. key .. "}", ""):find("{%a+}"), where .. ": " .. source)
         checkDraft(source, where, source:find("{" .. key .. "}", 1, true) and key or nil)
     end
-    local NAMELESS = { chute = true, noyade = true, feu = true, vase = true, fatigue = true, joueur = true }
-    for cause, least in pairs({ chute = 12, noyade = 10, feu = 10, vase = 8, fatigue = 8, creature = 16, meute = 12, joueur = 10,
-        bete = 5, dragon = 5, demon = 5, elementaire = 5, geant = 5, mortvivant = 5, humanoide = 5, machine = 5 }) do
+    local NAMELESS = { fall = true, drowning = true, fire = true, slime = true, fatigue = true, player = true }
+    for cause, least in pairs({ fall = 12, drowning = 10, fire = 10, slime = 8, fatigue = 8, creature = 16, pack = 12, player = 10,
+        beast = 5, dragon = 5, demon = 5, elemental = 5, giant = 5, undead = 5, humanoid = 5, machine = 5 }) do
         for _, tone in ipairs(FRP.TONES) do
             local list = FRP.DEATHS[LANG][cause][tone]
             assert(#list >= least, cause .. " " .. tone .. ": " .. #list)
             for _, source in ipairs(list) do
-                assert((not NAMELESS[cause]) == (source:find("{tueur}", 1, true) ~= nil), source)
-                name(source, "tueur", "death " .. cause)
+                assert((not NAMELESS[cause]) == (source:find("{killer}", 1, true) ~= nil), source)
+                name(source, "killer", "death " .. cause)
             end
         end
     end
@@ -140,7 +140,7 @@ do
     for id, book in pairs(FRP.BOOKS[LANG]) do
         books = books + 1
         assert(book.name ~= "" and (#book == 2 or #book == 4), "book " .. id)
-        for _, source in ipairs(book) do name(source, "titre", "book " .. id) end
+        for _, source in ipairs(book) do name(source, "title", "book " .. id) end
     end
     assert(books >= 89, books .. " books")
     local pieces = {}
@@ -148,14 +148,14 @@ do
     for id in pairs(pieces) do
         local own = FRP.GEAR[LANG][id]
         assert(own and #own.note >= 1 and #own.say >= 1, "gear " .. id)
-        for _, what in ipairs({ "note", "say" }) do for _, source in ipairs(own[what]) do name(source, "objet", what .. " " .. id) end end
+        for _, what in ipairs({ "note", "say" }) do for _, source in ipairs(own[what]) do name(source, "item", what .. " " .. id) end end
     end
     for _, kind in ipairs({ "sword", "axe", "mace", "dagger", "staff", "polearm", "bow", "gun", "crossbow", "wand", "fist", "shield", "head", "shoulders", "chest", "cloak" }) do
         local fine = FRP.FINE[LANG][kind]
         assert(#fine.note == 4 and #fine.say == 2, kind)
         for _, what in ipairs({ "note", "say" }) do for _, list in ipairs(fine[what]) do
             assert(#list >= 2, kind .. " " .. what)
-            for _, source in ipairs(list) do name(source, "objet", what .. " " .. kind) end
+            for _, source in ipairs(list) do name(source, "item", what .. " " .. kind) end
         end end
     end
     for _, kind in ipairs({ "say", "gear", "book", "death" }) do for _, side in ipairs({ "open", "close" }) do for _, tone in ipairs(FRP.TONES) do
@@ -163,12 +163,12 @@ do
         assert(#list >= 12, kind .. " " .. side .. " " .. tone .. ": " .. #list)
         for _, source in ipairs(list) do checkDraft(source, "frame " .. kind) end
     end end end
-    -- Those of a place: two a tone for a region, one for a capital, {lieu} or not.
+    -- Those of a place: two a tone for a region, one for a capital, {place} or not.
     local places = FRP.PLACES[LANG]
     local function checkPlace(texts, least, where)
         for _, tone in ipairs(FRP.TONES) do
             assert(texts and texts[tone] and #texts[tone] >= least, "place " .. where .. " " .. tone)
-            for _, source in ipairs(texts[tone]) do checkDraft(source, "place " .. where, source:find("{", 1, true) and "lieu" or nil) end
+            for _, source in ipairs(texts[tone]) do checkDraft(source, "place " .. where, source:find("{", 1, true) and "place" or nil) end
         end
     end
     local regions = 0
@@ -184,7 +184,7 @@ do
     for kind, lists in pairs(FRP.ALLUSIONS[LANG] or {}) do
         for tone, list in pairs(lists) do
             assert(#list > 0, kind .. " " .. tone)
-            for _, source in ipairs(list) do checkDraft(source, "allusion " .. kind .. " " .. tone, "affaire", true) end
+            for _, source in ipairs(list) do checkDraft(source, "allusion " .. kind .. " " .. tone, "deed", true) end
         end
     end
     -- A deed that can be told has a name in the journal: a noun phrase, whatever the language.
@@ -203,10 +203,10 @@ end
 -- Every piece: known flags, a manner that belongs to the character, no markup left in the four gender pairs.
 local flags = {}
 for flag in FRP.SITUATION_FLAGS:gmatch("%S+") do flags[flag] = true end
-local vars = { cible = "Aldric", salutation = "Bonsoir", moi = "Borin" }
+local vars = { target = "Aldric", salutation = "Bonsoir", me = "Borin" }
 local french = LANG == "fr"
-local NEVER_TOGETHER = { { "nuit", "soir" }, { "nuit", "jour" }, { "nuit", "matin" }, { "soir", "jour" }, { "soir", "matin" }, { "jour", "matin" },
-    { "chaud", "froid" }, { "chaud", "nuit" }, { "chaud", "auberge" }, { "froid", "auberge" }, { "dehors", "auberge" }, { "ville", "auberge" }, { "petit", "grand" }, { "homme", "femme" }, { "capuche", "casque" }, { "epee", "masse" }, { "pluie", "neige" }, { "pluie", "auberge" }, { "neige", "auberge" }, { "neige", "chaud" } }
+local NEVER_TOGETHER = { { "night", "evening" }, { "night", "day" }, { "night", "morning" }, { "evening", "day" }, { "evening", "morning" }, { "day", "morning" },
+    { "hot", "cold" }, { "hot", "night" }, { "hot", "inn" }, { "cold", "inn" }, { "outdoors", "inn" }, { "city", "inn" }, { "short", "tall" }, { "man", "woman" }, { "hood", "helmet" }, { "sword", "mace" }, { "rain", "snow" }, { "rain", "inn" }, { "snow", "inn" }, { "snow", "hot" } }
 -- The people everyone knows and the places that have a name: no markup left, no game term, the same ones in every language.
 do
     local n = 0
@@ -215,7 +215,7 @@ do
         for _, text in ipairs(texts) do
             for sex = 2, 3 do
                 playerSex = sex
-                local out = FRP.renderGesture(text, 2, { lieu = "Thelsamar" })
+                local out = FRP.renderGesture(text, 2, { place = "Thelsamar" })
                 assert(not out:find("[{}%[%]|]") and (place or not text:find("{", 1, true)), where .. ": " .. text)
                 assert(not out:find(FRP.GRAMMAR[LANG].close, 1, true) or place, where .. ": " .. text)
                 for _, word in ipairs(FORBIDDEN) do assert(not FRP.lower(out):find(word, 1, true), where .. ": " .. word .. ": " .. text) end
@@ -261,10 +261,10 @@ do
         look(source)
         for _, lists in pairs(source.gestures) do look(lists) end
     end
-    for _, flag in ipairs({ "pluie", "neige", "sable", "aprescombat", "revenant" }) do
+    for _, flag in ipairs({ "rain", "snow", "sand", "afterfight", "returned" }) do
         for _, tone in ipairs(FRP.TONES) do assert((count[tone .. flag] or 0) >= 4, tone .. " " .. flag .. ": " .. (count[tone .. flag] or 0)) end
     end
-    for _, flag in ipairs({ "cape", "casque", "epee", "hache", "masse", "dague", "baton", "bouclier" }) do assert((count[flag] or 0) >= 2, flag .. ": " .. (count[flag] or 0)) end
+    for _, flag in ipairs({ "cloak", "helmet", "sword", "axe", "mace", "dagger", "staff", "shield" }) do assert((count[flag] or 0) >= 2, flag .. ": " .. (count[flag] or 0)) end
 end
 local sources = {}
 for tone, source in pairs(FRP.PIECES[LANG]) do
@@ -290,15 +290,15 @@ for cell, source in pairs(sources) do
             for _, pair in ipairs(NEVER_TOGETHER) do
                 assert(not (has(piece.needs, pair[1]) and has(piece.needs, pair[2])), "never fits: " .. where)
             end
-            assert(not (has(piece.no, "petit") and has(piece.no, "grand")) or has(piece.needs, "pnj"), "never fits a player: " .. where)
+            assert(not (has(piece.no, "short") and has(piece.no, "tall")) or has(piece.needs, "npc"), "never fits a player: " .. where)
             -- No comma in an act: "..., half serious" and "et lâche : ..." would read as one description.
             if kind == "acts" then
-                assert(not text:find(",") and (text:find("{cible", 1, true) or LANG == "ru") and not text:find("^%u"), where)
+                assert(not text:find(",") and (text:find("{target", 1, true) or LANG == "ru") and not text:find("^%u"), where)
                 for _, thing in ipairs(piece.uses) do assert(thing ~= "depart" or piece.mute, "speaks once gone: " .. where) end
             end
             if kind ~= "speech" and french then -- gear is only named when it is worn
-                for word, flag in pairs({ [" cape"] = "cape", capuche = "capuche", casque = "casque", ["couvre%-chef"] = "coiffe", ["%f[%a]gants?%f[%A]"] = "gants", ["ses bottes"] = "bottes", ceinture = "ceinture",
-                    [" son arme"] = "arme", bouclier = "bouclier", [" sa hache"] = "hache", [" sa masse"] = "masse", [" sa lame"] = "epee", [" sa dague"] = "dague", [" son bâton"] = "baton" }) do
+                for word, flag in pairs({ [" cape"] = "cloak", capuche = "hood", casque = "helmet", ["couvre%-chef"] = "headgear", ["%f[%a]gants?%f[%A]"] = "gloves", ["ses bottes"] = "boots", ceinture = "belt",
+                    [" son arme"] = "weapon", bouclier = "shield", [" sa hache"] = "axe", [" sa masse"] = "mace", [" sa lame"] = "sword", [" sa dague"] = "dagger", [" son bâton"] = "staff" }) do
                     assert(not text:find(word) or has(piece.needs, flag), "worn? " .. where)
                 end
             end
@@ -330,7 +330,7 @@ for race, voice in pairs(FRP.VOICES[LANG]) do
                 assert(#said > 3 and not said:find("^%s") and not said:find("  ") and (not french or not said:find("[%.!%?] %l")), where)
                 if voice.accent == "calm" then assert(not said:find("!") and not said:find("！") and not said:find("¡"), where) end
                 assert(not french or not said:find("ne n'") and not said:find(" ne ne ") and not said:find("[Ii]l ne il") and not said:find("[Jj]e tu ") and not said:find(" ne tu "), where)
-                if french and voice.accent == "unworn" and tone == "rustre" then
+                if french and voice.accent == "unworn" and tone == "rough" then
                     for sentence in said:gsub("[nmtls]os? pas%f[%A]", ""):gsub("[tmsl]es pas%f[%A]", ""):gmatch("[^%.!%?]+") do
                         local denies = sentence:find("[%l'] pas%f[%A]") or sentence:find("[%l'] rien%f[%A]")
                         assert(not denies or sentence:find("[Nn]e ") or sentence:find("[Nn]'"), where)
@@ -358,7 +358,7 @@ for _, tone in ipairs(FRP.TONES) do
     for gesture in ("friend toast battle victory thanks farewell"):gmatch("%a+") do
         for n = 0, 31 do
             local function bit(i) return math.floor(n / 2 ^ i) % 2 == 1 end
-            local target = { name = "Pim", npc = bit(0) or nil, role = bit(0) and "marchand" or nil }
+            local target = { name = "Pim", npc = bit(0) or nil, role = bit(0) and "merchant" or nil }
             if bit(1) and not bit(0) then target.race, target.class, target.level = "Human", "WARRIOR", 60 end
             mounted, resting, gameHour = bit(2), bit(3), bit(4) and 23 or 7
             if not (target.npc and (gesture == "friend" or gesture == "toast" or gesture == "battle" or gesture == "victory")) then
@@ -391,7 +391,7 @@ for _ = 1, 4000 do
     if math.random() < 0.3 then fire("PLAYER_REGEN_ENABLED") end
     local npc = math.random() < 0.4
     local target = { name = any({ "Aldric", "Brenna", "Élise" }), sex = any({ 2, 3 }), guid = "x" .. math.random(3), npc = npc }
-    if npc then target.role, target.welcome = any({ "aubergiste", "garde", "forgeron", "marchand", "maitre", "none" }), math.random() < 0.5
+    if npc then target.role, target.welcome = any({ "innkeeper", "guard", "smith", "merchant", "trainer", "none" }), math.random() < 0.5
     else
         target.race, target.class, target.level = any({ "Dwarf", "Gnome", "Human", "NightElf", "Orc", "Troll", "Tauren", "Scourge", "Skyborne" }), any({ "ROGUE", "MAGE", "PALADIN", "DRUID" }), math.random(1, 60)
     end
@@ -420,15 +420,15 @@ end
 
 for _ = 1, 30 do -- the examples keep the markup, cases included
     local example = FRP.exampleLines("greet", 1)[1]
-    for _, ending in ipairs({ "а", "у", "е", "ом" }) do assert(not example:find("{cible}" .. ending, 1, true), example) end
+    for _, ending in ipairs({ "а", "у", "е", "ом" }) do assert(not example:find("{target}" .. ending, 1, true), example) end
 end
-assert(#FRP.exampleLines("greet", 3) == 3 and FRP.exampleLines("greet", 1)[1]:find("{cible", 1, true) or LANG == "ru")
+assert(#FRP.exampleLines("greet", 3) == 3 and FRP.exampleLines("greet", 1)[1]:find("{target", 1, true) or LANG == "ru")
 -- One's name in someone's /e line, whatever the signs around it.
 for _, text in ipairs({ "x Borin.", "Borin", "« Borin »", "«Borin»", "„Borin“", "“Borin”", "¡Borin!", "¿Borin?", "x Borin…", "l’ami—Borin" }) do assert(FRP.namesMe(text), text) end
 for _, text in ipairs({ "x", "Borinette", "«Borinette»", "éBorin", "Boring!" }) do assert(FRP.namesMe(text) == (FRP.grammar().glued == true and text:find("Borin", 1, true) ~= nil), text) end
 local decline = DeclineName
 function DeclineName() return "", "", "", "", "" end -- a client that declines nothing: no endless search, the name as it is
-assert(not FRP.namesMe("x") and FRP.renderGesture("{cible:4}", 2, { cible = "Aldric" }) == "Aldric")
+assert(not FRP.namesMe("x") and FRP.renderGesture("{target:4}", 2, { target = "Aldric" }) == "Aldric")
 DeclineName = decline
 
 -- The windows in this language: every emote text of the client offers replies, the target gets gestures, the pages hold.
@@ -467,16 +467,16 @@ end
 FRP.identity().tone = nil
 assert(called.NOD and called.BOW and moves > 25, moves .. " acts with a movement of their own")
 local EXPECTED = { -- act -> its movement
-    fr = { ["hoche la tête"] = "NOD", ["fait signe à {cible} de se taire"] = "NOD", ["s'incline devant {cible}"] = "BOW" },
-    en = { ["bows [his|her] head to {cible}"] = "NOD", ["shakes [his|her] head"] = "NO", ["bows to {cible}"] = "BOW", ["rises with [his|her] cup to salute {cible}"] = "DRINK",
-        ["offers a warm {salutation}"] = "HAIL", ["looks {cible} over from head to foot"] = "HAIL" },
-    de = { ["stößt mit der Faust gegen die von {cible}"] = "HAIL", ["schüttelt den Kopf"] = "NO", ["nickt {cible} zu"] = "NOD", ["macht einen Knicks"] = "BOW" },
-    es = { ["niega con la cabeza"] = "NO", ["inclina la cabeza ante {cible}"] = "NOD", ["se planta con los brazos en jarras"] = "HAIL" },
-    pt = { ["nega com a cabeça"] = "NO", ["acena com a cabeça para {cible}"] = "NOD", ["examina {cible} da cabeça aos pés"] = "HAIL", ["pousa a mão no coração"] = "HAIL" },
-    ru = { ["стискивает {cible:2} руку"] = "HAIL", ["кивает {cible:2}"] = "NOD", ["рассказывает о своем из клана"] = "HAIL", ["кланяется {cible:2}"] = "BOW" },
-    ko = { ["{cible}의 부탁을 거절한다"] = "HAIL", ["고개를 젓는다"] = "NO", ["{cible}에게 고개를 끄덕인다"] = "NOD", ["{cible}에게 넙죽 절한다"] = "BOW" },
-    zh = { ["朝{cible}摇了摇头"] = "NO", ["冲{cible}点点头"] = "NOD", ["向{cible}行礼"] = "BOW" },
-    tw = { ["朝{cible}搖頭"] = "NO", ["向{cible}點頭"] = "NOD", ["向{cible}行禮"] = "BOW" },
+    fr = { ["hoche la tête"] = "NOD", ["fait signe à {target} de se taire"] = "NOD", ["s'incline devant {target}"] = "BOW" },
+    en = { ["bows [his|her] head to {target}"] = "NOD", ["shakes [his|her] head"] = "NO", ["bows to {target}"] = "BOW", ["rises with [his|her] cup to salute {target}"] = "DRINK",
+        ["offers a warm {salutation}"] = "HAIL", ["looks {target} over from head to foot"] = "HAIL" },
+    de = { ["stößt mit der Faust gegen die von {target}"] = "HAIL", ["schüttelt den Kopf"] = "NO", ["nickt {target} zu"] = "NOD", ["macht einen Knicks"] = "BOW" },
+    es = { ["niega con la cabeza"] = "NO", ["inclina la cabeza ante {target}"] = "NOD", ["se planta con los brazos en jarras"] = "HAIL" },
+    pt = { ["nega com a cabeça"] = "NO", ["acena com a cabeça para {target}"] = "NOD", ["examina {target} da cabeça aos pés"] = "HAIL", ["pousa a mão no coração"] = "HAIL" },
+    ru = { ["стискивает {target:2} руку"] = "HAIL", ["кивает {target:2}"] = "NOD", ["рассказывает о своем из клана"] = "HAIL", ["кланяется {target:2}"] = "BOW" },
+    ko = { ["{target}의 부탁을 거절한다"] = "HAIL", ["고개를 젓는다"] = "NO", ["{target}에게 고개를 끄덕인다"] = "NOD", ["{target}에게 넙죽 절한다"] = "BOW" },
+    zh = { ["朝{target}摇了摇头"] = "NO", ["冲{target}点点头"] = "NOD", ["向{target}行礼"] = "BOW" },
+    tw = { ["朝{target}搖頭"] = "NO", ["向{target}點頭"] = "NOD", ["向{target}行禮"] = "BOW" },
 }
 for act, expected in pairs(EXPECTED[LANG]) do
     local got = FRP.moveFor("greet", { { act } })

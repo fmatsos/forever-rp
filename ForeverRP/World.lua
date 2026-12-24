@@ -8,22 +8,22 @@ local _, FRP = ...
 -- From the client's Holidays table: { flag, days, { month, day } every year } or { flag, days, "2027-02-02 ..." } for those that
 -- move. A last number: only on the realms of that region (1: America). Told by the date of the computer: the addon asks the calendar nothing.
 local FEASTS = {
-    { "voiledhiver", 18, { 12, 15 } },
-    { "solstice", 14, { 6, 21 } },
-    { "sanssaint", 15, { 10, 18 } },
-    { "amour", 5, { 2, 11 } },
-    { "enfants", 7, { 5, 1 } },
-    { "artifices", 1, { 7, 4 }, 1 },
-    { "artifices", 1, { 12, 31 } },
-    { "jardin", 1, "2026-04-06 2027-03-29 2028-04-17 2029-04-02 2030-04-22" },
-    { "lunaire", 14, "2026-02-16 2027-02-02" },
-    { "moissons", 7, "2026-09-21 2027-09-11" },
-    { "sombrelune", 7, [[2026-12-07 2027-01-04 2027-02-08 2027-03-08 2027-04-05 2027-05-03 2027-06-07 2027-07-05 2027-08-09 2027-09-06 2027-10-04
+    { "winterveil", 18, { 12, 15 } },
+    { "midsummer", 14, { 6, 21 } },
+    { "hallowsend", 15, { 10, 18 } },
+    { "love", 5, { 2, 11 } },
+    { "children", 7, { 5, 1 } },
+    { "fireworks", 1, { 7, 4 }, 1 },
+    { "fireworks", 1, { 12, 31 } },
+    { "noblegarden", 1, "2026-04-06 2027-03-29 2028-04-17 2029-04-02 2030-04-22" },
+    { "lunar", 14, "2026-02-16 2027-02-02" },
+    { "harvest", 7, "2026-09-21 2027-09-11" },
+    { "darkmoon", 7, [[2026-12-07 2027-01-04 2027-02-08 2027-03-08 2027-04-05 2027-05-03 2027-06-07 2027-07-05 2027-08-09 2027-09-06 2027-10-04
         2027-11-08 2027-12-06 2028-02-07]] },
 }
 local DAY = 86400
 local function noon(year, month, day) return time({ year = year, month = month, day = day, hour = 12 }) end
--- The flags of the feasts of today: { voiledhiver = true }.
+-- The flags of the feasts of today: { winterveil = true }.
 local known, flags
 function FRP.feasts()
     local today = date("%Y-%m-%d")
@@ -48,7 +48,7 @@ end
 
 -- FRP.PEOPLE[lang][creature id] = { rough, noble, mysterious, jovial } or { rough, polite }: what one says to that very person.
 function FRP.creatureId(guid) return guid and tonumber(guid:match("^Creature%-%d+%-%d+%-%d+%-%d+%-(%d+)%-")) end
-local ORDER = { rustre = 1, noble = 2, mysterious = 3, jovial = 4 }
+local ORDER = { rough = 1, noble = 2, mysterious = 3, jovial = 4 }
 local spoken = {} -- text -> piece, the same table each time (Generator.lua leaves out those already said)
 function FRP.spokenPiece(text)
     spoken[text] = spoken[text] or { text, needs = {}, no = {}, uses = {} }

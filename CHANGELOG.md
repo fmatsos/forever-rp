@@ -7,6 +7,7 @@ What changes for the player, version by version.
 ### Changed
 
 - Ready for the next version of the game (1.60.2): the addon will not be listed as out of date.
+- In your own lines, the marks are now in English: `{target}`, `{me}`, `{place}`. Lines already written are converted by themselves.
 
 ### Fixed
 

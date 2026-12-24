@@ -226,7 +226,7 @@ local ui = {
 
 FRP.addLanguage("pt", {
     ui = ui,
-    tones = { noble = "Nobre", rustre = "Rústico", mysterious = "Misterioso", jovial = "Jovial" },
+    tones = { noble = "Nobre", rough = "Rústico", mysterious = "Misterioso", jovial = "Jovial" },
     gestures = { present = "Apresentar-se", greet = "Cumprimentar", friend = "Reencontro", toast = "Brindar", battle = "Antes da luta",
         victory = "Depois da luta", thanks = "Agradecer", farewell = "Despedir-se", npc = "Cumprimentar" },
     emotes = { WAVE = "Acenar", BOW = "Fazer reverência", SALUTE = "Prestar continência", SMILE = "Sorrir", BLUSH = "Corar", LAUGH = "Rir",
@@ -251,19 +251,19 @@ FRP.addLanguage("pt", {
         end, inn = { "estalagem", "taverna", "taberna" },
         -- As compared: lower case, one final "s" gone, è é ê ë read as e.
         common = FRP.wordSet([[para como quem quando onde isso esse essa este esta está aqui ainda tudo todo toda nada muito minha
-            pelo pela dele dela sobre entre diante voce tambem alguem ninguem depoi ante sempre mesmo mai cible salutation]]),
+            pelo pela dele dela sobre entre diante voce tambem alguem ninguem depoi ante sempre mesmo mai target salutation]]),
         forbidden = { " nível", "exaltado", "reverenciado", " missão", " missões", "masmorra", "reputação:", "pontos de experiência",
             "pontos de honra", " npc", "jogador", "abate honroso", "abates honrosos", "abate desonroso", "abates desonrosos" },
     },
     -- The first match wins, at the start of a word: flight and stable masters before the trainers.
     roles = {
-        { "ecurie", "mestre de voo", "mestra de voo", "mestre de estábulo", "mestra de estábulo", "estábulo", "grifo", "hipogrifo", "mantícora", "morceg" },
-        { "aubergiste", "estalajadeir", "taverneir", "taberneir", "barman", "atendente do bar", "garçonete" },
-        { "banquier", "banqueir" }, { "pecheur", "pesca" },
-        { "forgeron", "ferreir", "armeir", "armoreir", "forjador" },
-        { "maitre", "instrutor", "treinador", "mestre de armas", "mestra de armas", "adestrador" },
-        { "marchand", "mercador", "comerciante", "vendedor", "fornecedor", "suprimentos", "intendente", "negociante", "mercadorias" },
-        { "garde", "guarda", "sentinela", "montanhês", "patrulh", "vigia", "brutamontes" },
+        { "stables", "mestre de voo", "mestra de voo", "mestre de estábulo", "mestra de estábulo", "estábulo", "grifo", "hipogrifo", "mantícora", "morceg" },
+        { "innkeeper", "estalajadeir", "taverneir", "taberneir", "barman", "atendente do bar", "garçonete" },
+        { "banker", "banqueir" }, { "fisher", "pesca" },
+        { "smith", "ferreir", "armeir", "armoreir", "forjador" },
+        { "trainer", "instrutor", "treinador", "mestre de armas", "mestra de armas", "adestrador" },
+        { "merchant", "mercador", "comerciante", "vendedor", "fornecedor", "suprimentos", "intendente", "negociante", "mercadorias" },
+        { "guard", "guarda", "sentinela", "montanhês", "patrulh", "vigia", "brutamontes" },
     },
     -- Words of a line that call for a movement (Moves.lua).
     moves = { { "NO", "nega com", "sacode a cabeça" },

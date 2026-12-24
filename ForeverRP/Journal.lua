@@ -101,7 +101,7 @@ function FRP.dayName(n)
 end
 
 -- "In the evening, Thelsamar".
-local MOMENTS = { matin = L.JOURNAL_MORNING, jour = L.JOURNAL_DAYTIME, soir = L.JOURNAL_EVENING, nuit = L.JOURNAL_NIGHT }
+local MOMENTS = { morning = L.JOURNAL_MORNING, day = L.JOURNAL_DAYTIME, evening = L.JOURNAL_EVENING, night = L.JOURNAL_NIGHT }
 function FRP.momentName(entry)
     local moment = MOMENTS[FRP.partOfDay(entry.hour)]
     return FRP.filled(entry.place) and moment .. (FRP.grammar().list or ", ") .. FRP.placeName(entry.place) or moment

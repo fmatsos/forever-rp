@@ -225,7 +225,7 @@ local VOWEL = { "[AEIOU]", "\195[\128-\150\153-\156]" }
 
 FRP.addLanguage("fr", {
     ui = ui,
-    tones = { noble = "Noble", rustre = "Rustre", mysterious = "Mystérieux", jovial = "Jovial" },
+    tones = { noble = "Noble", rough = "Rustre", mysterious = "Mystérieux", jovial = "Jovial" },
     gestures = { present = "Se présenter", greet = "Saluer", friend = "Retrouvailles", toast = "Lever son verre", battle = "Avant le combat",
         victory = "Après le combat", thanks = "Remercier", farewell = "Prendre congé", npc = "Saluer" },
     emotes = { WAVE = "Faire signe", BOW = "S'incliner", SALUTE = "Salut militaire", SMILE = "Sourire", BLUSH = "Rougir", LAUGH = "Rire",
@@ -240,7 +240,7 @@ FRP.addLanguage("fr", {
     salutations = { "Bonjour", "Bonsoir" },
     grammar = {
         open = " : « ", close = " »", stop = ".", comma = ", ", voiced = " ", echo = 4, inn = { "auberge", "taverne" },
-        common = FRP.wordSet("avec pour sans dans vous votre plus bien tout comme cible moi elle leur salutation"),
+        common = FRP.wordSet("avec pour sans dans vous votre plus bien tout comme moi elle leur target salutation"),
         forbidden = { "niveau", "exalté", "révéré", "quête", "donjon", "réputation :", "points", "pnj", "joueur", "victoire honorable" },
         guard = { "le garde", "la garde" }, label = "%s : %s", ["and"] = " et ",
         longAgo = function(text) return (text:gsub("^On raconte ", "On raconte encore "):gsub("^On dit ", "On dit encore "):gsub("^On murmure ", "On murmure encore ")) end,
@@ -258,9 +258,9 @@ FRP.addLanguage("fr", {
         end,
     },
     roles = {
-        { "aubergiste", "aubergiste", "tavernier", "barman", "serveuse", "serveur" }, { "banquier", "banqu" }, { "ecurie", "écurie", "étable", "griffon", "hippogriff", "chauve%-souris" },
-        { "pecheur", "pêche" }, { "forgeron", "forgeron", "forge%f[%A]", "armur" }, { "maitre", "maître", "maitre", "instruct", "entraîneur" },
-        { "marchand", "marchand", "vendeu", "fournitur", "négoc", "fabricant", "boulang", "bouch", "fromag", "fleurist" }, { "garde", "garde", "sentinelle", "montagnard", "patrouill" },
+        { "innkeeper", "aubergiste", "tavernier", "barman", "serveuse", "serveur" }, { "banker", "banqu" }, { "stables", "écurie", "étable", "griffon", "hippogriff", "chauve%-souris" },
+        { "fisher", "pêche" }, { "smith", "forgeron", "forge%f[%A]", "armur" }, { "trainer", "maître", "maitre", "instruct", "entraîneur" },
+        { "merchant", "marchand", "vendeu", "fournitur", "négoc", "fabricant", "boulang", "bouch", "fromag", "fleurist" }, { "guard", "garde", "sentinelle", "montagnard", "patrouill" },
     },
     -- Words of a line that call for a movement (Moves.lua).
     moves = { { "NO", "secoue.- tête", "non de la tête" },

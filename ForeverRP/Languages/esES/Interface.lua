@@ -226,7 +226,7 @@ local ui = {
 
 FRP.addLanguage("es", {
     ui = ui,
-    tones = { noble = "Noble", rustre = "Rudo", mysterious = "Misterioso", jovial = "Jovial" },
+    tones = { noble = "Noble", rough = "Rudo", mysterious = "Misterioso", jovial = "Jovial" },
     gestures = { present = "Presentarse", greet = "Saludar", friend = "Reencuentro", toast = "Brindar", battle = "Antes del combate",
         victory = "Tras el combate", thanks = "Dar las gracias", farewell = "Despedirse", npc = "Saludar" },
     emotes = { WAVE = "Saludar con la mano", BOW = "Hacer una reverencia", SALUTE = "Saludo militar", SMILE = "Sonreír", BLUSH = "Sonrojarse",
@@ -248,18 +248,18 @@ FRP.addLanguage("es", {
         common = FRP.wordSet([[como para pero porque cuando donde desde hasta entre sobre bajo ante tras este esta esto estos estas
             aquel aquello todo toda nada algo alguien nadie tambien solo mismo misma otro otra mucho poco vece ahora antes despue
             siempre nunca aqui ahí allí allá tiene tienen puede puedo quiere estoy estás está somo sido ella ellos nosotro contigo
-            conmigo mientra entonce cible salutation]]),
+            conmigo mientra entonce target salutation]]),
         forbidden = { " nivel", "exaltado", "reverenciado", "misión de", "mazmorra", "reputación:", "puntos de", " pnj", "jugador", "muertes con honor", "muertes sin honor" },
     },
     -- The first match wins, at the start of a word: flight and stable masters before the trainers.
     roles = {
-        { "ecurie", "establo", "grifo", "hipogrifo", "jinete", "murciélago" },
-        { "aubergiste", "tabernero", "tabernera", "posadero", "posadera", "camarero", "camarera", "cantinero", "cantinera" },
-        { "banquier", "banquero", "banquera" }, { "pecheur", "pesca" },
-        { "forgeron", "herrer", "forjador", "armero", "armera", "fabricante de armaduras" },
-        { "maitre", "instructor", "maestro", "maestra", "gran maestr", "entrenador" },
-        { "marchand", "mercader", "vendedor", "suministros", "pertrechos", "objetos comerciables", "comerciante", "intendente" },
-        { "garde", "guardia", "guardián", "guardiana", "centinela", "vigía", "montaraz", "bruto", "custodio", "velador" },
+        { "stables", "establo", "grifo", "hipogrifo", "jinete", "murciélago" },
+        { "innkeeper", "tabernero", "tabernera", "posadero", "posadera", "camarero", "camarera", "cantinero", "cantinera" },
+        { "banker", "banquero", "banquera" }, { "fisher", "pesca" },
+        { "smith", "herrer", "forjador", "armero", "armera", "fabricante de armaduras" },
+        { "trainer", "instructor", "maestro", "maestra", "gran maestr", "entrenador" },
+        { "merchant", "mercader", "vendedor", "suministros", "pertrechos", "objetos comerciables", "comerciante", "intendente" },
+        { "guard", "guardia", "guardián", "guardiana", "centinela", "vigía", "montaraz", "bruto", "custodio", "velador" },
     },
     -- Words of a line that call for a movement (Moves.lua).
     moves = { { "NO", "niega", "sacude la cabeza", "menea la cabeza" },

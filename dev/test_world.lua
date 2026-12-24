@@ -12,13 +12,13 @@ local function feasts(on)
     table.sort(list)
     return table.concat(list, " ")
 end
-assert(feasts("2026-12-14") == "" and feasts("2026-12-15") == "voiledhiver" and feasts("2027-01-01") == "voiledhiver" and feasts("2027-01-02") == "", feasts("2027-01-01"))
-assert(feasts("2026-12-31") == "artifices voiledhiver" and feasts("2027-02-11") == "amour lunaire sombrelune" and feasts("2027-06-20") == "" and feasts("2027-07-04") == "solstice")
+assert(feasts("2026-12-14") == "" and feasts("2026-12-15") == "winterveil" and feasts("2027-01-01") == "winterveil" and feasts("2027-01-02") == "", feasts("2027-01-01"))
+assert(feasts("2026-12-31") == "fireworks winterveil" and feasts("2027-02-11") == "darkmoon love lunar" and feasts("2027-06-20") == "" and feasts("2027-07-04") == "midsummer")
 function GetCurrentRegion() return 1 end
 feasts("2027-07-05")
-assert(feasts("2027-07-04") == "artifices solstice", "in America only")
+assert(feasts("2027-07-04") == "fireworks midsummer", "in America only")
 day = "2026-12-23"
-assert(FRP.situation("greet", { name = "x", sex = 2 }).voiledhiver)
+assert(FRP.situation("greet", { name = "x", sex = 2 }).winterveil)
 
 -- Someone everyone knows: words for them alone, in one's own tone, most of the time.
 FRP.PEOPLE.fr = { [2784] = { "Salut, Magni le rude.", "Majesté du test." } }
@@ -74,7 +74,7 @@ assert(drafts() == 0, "two a day, kept or not")
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
 
 -- A feast: once, in a city or at an inn.
-FRP.FEAST_DRAFTS.fr = { voiledhiver = { rustre = { "Fête." }, noble = { "Fête." }, mysterious = { "Fête." }, jovial = { "Fête." } } }
+FRP.FEAST_DRAFTS.fr = { winterveil = { rough = { "Fête." }, noble = { "Fête." }, mysterious = { "Fête." }, jovial = { "Fête." } } }
 local function feastDrafts() local n = 0 for _, d in ipairs(FRP.journal()) do for _, e in ipairs(d.entries) do if e.draft and e.draft.kind == "feast" then n = n + 1 end end end return n end
 local resting = IsResting
 function IsResting() return false end

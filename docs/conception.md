@@ -133,7 +133,7 @@ Un panneau qui propose des gestes adaptés au moment présent. Ce n'est pas une 
 **La bibliothèque de phrases :**
 - rangée par **situation** : rencontre, taverne, commerce, avant le combat, après le combat, adieu, remise de quête, PNJ ;
 - quatre **tons de départ** : noble, rustre, mystérieux, jovial. Le joueur choisit un ton, puis modifie ou ajoute ses phrases ;
-- des variables : `{cible}` (prénom de la cible), `{salutation}` (bonjour ou bonsoir selon l'heure du jeu), `{lieu}` ; les accords s'écrivent `{masculin|féminin}` pour la cible et `[masculin|féminin]` pour son propre personnage ;
+- des variables : `{target}` (prénom de la cible), `{salutation}` (bonjour ou bonsoir selon l'heure du jeu), `{place}` ; les accords s'écrivent `{masculin|féminin}` pour la cible et `[masculin|féminin]` pour son propre personnage ;
 - plusieurs phrases par situation, tirées sans répétition : la même phrase n'est pas reproposée à la même personne avant 30 minutes.
 
 **Lien avec les autres couches** : une interaction jouée dans les deux sens enregistre une rencontre, peut ouvrir un témoignage et, à la longue, le lien « compagnon de route ». Les gestes **ne modifient pas** le caractère : ils sont déclaratifs, donc pas une preuve.
@@ -417,9 +417,9 @@ Décidé le 22/12/2026. L'addon s'adresse à des inconnus et doit intéresser un
 ### Lot 1, gestes situés
 
 `Languages/frFR/PiecesSituation.lua` ajoute aux gestes des actes, des manières et des paroles liés au moment ; `Generator.lua` fournit les drapeaux :
-- **temps**, dehors seulement : `pluie`, `neige`, `sable` ;
-- **moment** : `aprescombat` (une minute), `revenant` (dix minutes après le retour à la vie) ;
-- **équipement porté** : `cape`, `capuche` (coiffe de tissu ou de cuir), `casque` (mailles ou plaques), `coiffe`, `gants`, `ceinture`, `bottes`, `metal` (torse), `arme`, `epee`, `hache`, `masse`, `dague`, `baton`, `bouclier`.
+- **temps**, dehors seulement : `rain`, `snow`, `sand` ;
+- **moment** : `afterfight` (une minute), `returned` (dix minutes après le retour à la vie) ;
+- **équipement porté** : `cloak`, `hood` (coiffe de tissu ou de cuir), `helmet` (mailles ou plaques), `headgear`, `gloves`, `belt`, `boots`, `metal` (torse), `weapon`, `sword`, `axe`, `mace`, `dagger`, `staff`, `shield`.
 
 Un acte ou une manière qui cite une pièce d'équipement exige son drapeau, et un test le vérifie en français. Depuis le 23/12/2026, les dix langues ont leurs morceaux situés, et un test exige que chaque moment et chaque équipement soit servi.
 

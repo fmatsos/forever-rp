@@ -4,8 +4,8 @@ local _, FRP = ...
 
 FRP.addLanguage("es", {
     feasts = {
-        voiledhiver = {
-            rustre = {
+        winterveil = {
+            rough = {
                 "Festival de Invierno. Todo son regalos y prisas. Miro el jaleo y, oye, no me molesta.",
                 "El Gran Padre Invierno anda de visita. Mucha barba, mucho saco y mucho misterio.",
                 "Muñecos de nieve, paquetes, canciones. Hasta los gruñones andan blandos.",
@@ -26,8 +26,8 @@ FRP.addLanguage("es", {
                 "Hay quien canta fatal y con entusiasmo. Me siento en mi ambiente.",
             },
         },
-        solstice = {
-            rustre = {
+        midsummer = {
+            rough = {
                 "Las hogueras del Solsticio arden y todo el mundo anda alborotado. No está mal.",
                 "Humo, chispas y gente dando voces. Así es el Festival de Fuego.",
                 "Miro las llamas y se me quitan las ganas de refunfuñar. Casi.",
@@ -48,8 +48,8 @@ FRP.addLanguage("es", {
                 "Hay quien salta las hogueras. Yo aplaudo, que también es un trabajo.",
             },
         },
-        sanssaint = {
-            rustre = {
+        hallowsend = {
+            rough = {
                 "Calabazas en cada rincón y taberneros con caramelos. Buena época para desconfiar.",
                 "El Hombre de Mimbre, los disfraces, el alboroto. Los Renegados saben de fiestas.",
                 "Se cuenta otra vez lo del Jinete decapitado. Yo me sujeto la cabeza, por si acaso.",
@@ -70,8 +70,8 @@ FRP.addLanguage("es", {
                 "Los disfraces son tan buenos que miro a los espantapájaros con mucho respeto.",
             },
         },
-        amour = {
-            rustre = {
+        love = {
+            rough = {
                 "Amor en el aire. Regalos por aquí, suspiros por allá. Qué cosa más pegajosa.",
                 "Hasta los guardias andan cambiando detalles. Lo veo y no lo creo.",
                 "No digo que me ablande tanta cursilería. Digo que la miro más de la cuenta.",
@@ -92,8 +92,8 @@ FRP.addLanguage("es", {
                 "Tanto perfume junto es demasiado. Me declaro [enamorado|enamorada] del primer rincón ventilado.",
             },
         },
-        enfants = {
-            rustre = {
+        children = {
+            rough = {
                 "Semana de los Niños. Hay críos por todas partes, y preguntan sin parar.",
                 "Veo a los huérfanos de paseo, con los ojos como platos. Bueno, se lo merecen.",
                 "Los mocosos arman jaleo. No pienso admitir que me hace gracia.",
@@ -114,8 +114,8 @@ FRP.addLanguage("es", {
                 "Veo niños felices y héroes agotados. Me quedo [sentado|sentada], por prudencia.",
             },
         },
-        artifices = {
-            rustre = {
+        fireworks = {
+            rough = {
                 "Cohetes cada hora. El que quiera dormir, que se busque otro mundo.",
                 "Azeroth de celebración. Mucho estruendo, mucha luz. Me vale.",
                 "Cada vez que revienta un petardo, alguien da un brinco. Me entretiene verlo.",
@@ -136,8 +136,8 @@ FRP.addLanguage("es", {
                 "Todo Azeroth de fiesta y yo con los oídos zumbando. Encantador.",
             },
         },
-        jardin = {
-            rustre = {
+        noblegarden = {
+            rough = {
                 "Jardín Noble. Gente hecha y derecha escarbando en la hierba por un huevo.",
                 "Se habla de huevos escondidos en todas partes. Yo miro de reojo cada mata.",
                 "La gente anda loca con la búsqueda. Bueno, algo de gracia tiene.",
@@ -158,8 +158,8 @@ FRP.addLanguage("es", {
                 "Veo tantas espaldas dobladas buscando huevos que me compadezco solo de mirar.",
             },
         },
-        lunaire = {
-            rustre = {
+        lunar = {
+            rough = {
                 "Festival Lunar. Cohetes, comilonas y ancianos. No suena mal para recordar.",
                 "Todos hablan de sus abuelos. A mí me vienen los míos a la cabeza.",
                 "Las monedas de antepasado están en boca de todos. Se honra a los viejos con estruendo.",
@@ -180,8 +180,8 @@ FRP.addLanguage("es", {
                 "Hay cohetes por los mayores. A los míos les habría molestado el ruido.",
             },
         },
-        moissons = {
-            rustre = {
+        harvest = {
+            rough = {
                 "Festival de la Cosecha. Hay mesa puesta por los que no volvieron.",
                 "Mucha comida y algún silencio. Así se recuerda a los compañeros.",
                 "No soy de ponerme [blando|blanda], pero ese banquete por los caídos me deja [callado|callada].",
@@ -202,8 +202,8 @@ FRP.addLanguage("es", {
                 "La fiesta está llena de brindis y yo, de buenas intenciones.",
             },
         },
-        sombrelune = {
-            rustre = {
+        darkmoon = {
+            rough = {
                 "La Feria de la Luna Negra anda instalada. Juegos, carpas y mil maneras de vaciar la bolsa.",
                 "Todo el mundo habla de la feria. Silas siempre sale ganando.",
                 "Dicen que Sayge acierta el porvenir. El mío ya lo sé: sin un cobre.",

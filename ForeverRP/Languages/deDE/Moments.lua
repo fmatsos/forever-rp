@@ -2,8 +2,8 @@ local _, FRP = ...
 
 -- German: the sentence of the moment, added to the drafts of the journal (Drafts.lua), by subject and tone.
 FRP.addLanguage("de", { moments = {
-pluie = {
-    rustre = {
+rain = {
+    rough = {
         "Regen, natürlich. Die Seite wellt sich schon.",
         "Es regnet, und ich steh mittendrin. Prima.",
         "Nass bis auf die Knochen. Die trocknen schon wieder.",
@@ -32,8 +32,8 @@ pluie = {
         "Ich tropfe mit Würde. Also, ich tropfe.",
     },
 },
-neige = {
-    rustre = {
+snow = {
+    rough = {
         "Schneit. Die Finger werden steif, die Schrift krumm.",
         "Weißes Zeug von oben. Hört auch wieder auf, irgendwann.",
         "Flocken im Kragen. Genau da wollte ich sie nicht.",
@@ -62,8 +62,8 @@ neige = {
         "Mein Tagebuch bekommt weiße Tupfen. Sehr schick, sehr feucht.",
     },
 },
-sable = {
-    rustre = {
+sand = {
+    rough = {
         "Sand überall. In den Augen, im Buch, zwischen den Zähnen.",
         "Sandsturm. Ich seh kaum die eigene Feder.",
         "Knirscht beim Kauen, knirscht beim Schreiben. Verfluchter Staub.",
@@ -84,8 +84,8 @@ sable = {
         "Wer hat so viel Staub aufgewirbelt? Ich war's diesmal nicht!",
     },
 },
-matin = {
-    rustre = {
+morning = {
+    rough = {
         "Früh auf. Freiwillig war das nicht.",
         "Morgens komm ich schwer in Gang. Die Feder auch.",
         "Noch keine neun. Redet später mit mir.",
@@ -114,8 +114,8 @@ matin = {
         "Ein Morgenlied gefällig? Ich singe auch ungefragt.",
     },
 },
-jour = {
-    rustre = {
+day = {
+    rough = {
         "Am Tag soll man schaffen. Ich hock über dem Geschreibsel.",
         "Mitten am Tag. Eigentlich gäb's Besseres zu tun.",
         "Kurz hingekritzelt, der Tag wartet nicht.",
@@ -140,8 +140,8 @@ jour = {
         "Ein Päuschen! Ich habe es mir selbst genehmigt, sehr großzügig.",
     },
 },
-soir = {
-    rustre = {
+evening = {
+    rough = {
         "Feierabend wär jetzt recht.",
         "Abends wird alles schwerer. Sogar die Feder.",
         "Der Tag ist fast rum. Ich auch.",
@@ -170,8 +170,8 @@ soir = {
         "Heute Abend nehme ich mir fest vor, nichts mehr anzustellen.",
     },
 },
-nuit = {
-    rustre = {
+night = {
+    rough = {
         "Nacht, und ich schreib Zeug auf. Bin ich eigentlich blöd?",
         "Nachts schreibt sich's krumm. Egal.",
         "Alles pennt, bloß ich kritzel.",
@@ -200,8 +200,8 @@ nuit = {
         "Kleckern, wischen, kleckern. Meine nächtliche Kunst.",
     },
 },
-auberge = {
-    rustre = {
+inn = {
+    rough = {
         "Endlich ein Dach und ein Schemel. Mehr will ich nicht.",
         "Gasthaus. Hier rühr ich mich so schnell nicht weg.",
         "Wirtshausluft und Sitzfleisch. So lässt sich's aushalten.",
@@ -230,8 +230,8 @@ auberge = {
         "Ich habe den besten Platz erwischt. Er wackelt nur ein bisschen.",
     },
 },
-ville = {
-    rustre = {
+city = {
+    rough = {
         "Stadtleben. Teuer, eng und dauernd Lärm im Ohr.",
         "Große Stadt, lange Wege. Da latscht man sich die Haxen ab.",
         "Nichts als Mauern ringsum. Mir fehlt das offene Land.",
@@ -256,8 +256,8 @@ ville = {
         "Ich staune Bauwerke an und stolpere dabei über die eigenen Beine.",
     },
 },
-froid = {
-    rustre = {
+cold = {
+    rough = {
         "Saukalt. Die Tinte wird zäh.",
         "Schnee, wohin man tritt. Reicht langsam.",
         "Bei der Kälte schreib ich kurz. Fertig.",
@@ -282,8 +282,8 @@ froid = {
         "Ich reibe mir die Finger und tue, als hülfe das.",
     },
 },
-chaud = {
-    rustre = {
+hot = {
+    rough = {
         "Brüllhitze. Die Tinte trocknet schon an der Feder.",
         "Trocken wie alter Zwieback, die ganze Gegend.",
         "Sonne aufm Schädel, Staub im Hals. Ganz toll.",
@@ -308,8 +308,8 @@ chaud = {
         "Für einen Eimer Wasser würde ich glatt ein Gedicht verfassen.",
     },
 },
-sombre = {
-    rustre = {
+grim = {
+    rough = {
         "Düstere Gegend. Gefällt mir, wenn ich nicht hinschau.",
         "Finstere Ecke. Die Hand bleibt nah an der Waffe.",
         "Alles grau und schief. Muss man mögen.",
@@ -334,8 +334,8 @@ sombre = {
         "Grusel gratis! Wo sonst bekommt man so etwas geschenkt?",
     },
 },
-foret = {
-    rustre = {
+woods = {
+    rough = {
         "Uralte Bäume. Da komm ich mir vor wie ein Käfer.",
         "Elfenwald. Ich tret lieber leise auf.",
         "Stämme dick wie Wachtürme. Da braucht man ewig drumrum.",
@@ -360,8 +360,8 @@ foret = {
         "Bei so alten Bäumen fühle ich mich herrlich jung.",
     },
 },
-aprescombat = {
-    rustre = {
+afterfight = {
+    rough = {
         "Mir brummt noch der Schädel vom Getöse. Gleich vorbei.",
         "Eben noch Gekloppe, jetzt Gekritzel.",
         "Immer mit der Ruhe, heißt es. Also Feder raus.",
@@ -390,8 +390,8 @@ aprescombat = {
         "Noch ganz außer mir, aber die Feder habe ich sofort gefunden!",
     },
 },
-revenant = {
-    rustre = {
+returned = {
+    rough = {
         "Frisch von den Toten zurück. Fühlt sich komisch an.",
         "Vorhin noch hinüber. Jetzt kann ich wieder meckern.",
         "Die Knochen sind noch beleidigt wegen dem Sterben.",
@@ -416,8 +416,8 @@ revenant = {
         "Auferstanden und bester Dinge. Der Tod nimmt es mir übel.",
     },
 },
-monte = {
-    rustre = {
+mounted = {
+    rough = {
         "Im Sattel gekritzelt. Lesen kann das keiner.",
         "Das Reittier ruckelt, die Zeile auch.",
         "Besser schlecht geritten als gut gelatscht.",
@@ -443,7 +443,7 @@ monte = {
     },
 },
 metal = {
-    rustre = {
+    rough = {
         "Die Rüstung drückt an der Schulter. Wie immer.",
         "In dem ganzen Eisen kratzt man sich nirgends.",
         "Rüstung klappert, Feder kratzt. Schönes Konzert.",
@@ -464,8 +464,8 @@ metal = {
         "Meine Rüstung quietscht. Sie will wohl auch etwas sagen.",
     },
 },
-cape = {
-    rustre = {
+cloak = {
+    rough = {
         "Der Umhang hängt mir wieder im Weg.",
         "Am Saum vom Umhang klebt der halbe Weg.",
         "Taugt als Decke, der Umhang. Und als Tintenlappen.",
@@ -486,8 +486,8 @@ cape = {
         "Mit Umhang sehe ich aus wie jemand mit einem Plan.",
     },
 },
-groupe = {
-    rustre = {
+group = {
+    rough = {
         "Nicht allein unterwegs. Mal sehen, wer trödelt.",
         "Gefährten hab ich grad. Allein wär's ruhiger.",
         "In der Truppe schreib ich heimlich. Geht keinen was an.",
@@ -516,8 +516,8 @@ groupe = {
         "Unsere Truppe hat große Pläne. Welche, erfahre ich sicher noch.",
     },
 },
-jourplein = {
-    rustre = {
+fullday = {
+    rough = {
         "Die Seite wird voll. Was für ein Gerenne.",
         "Schon wieder was zu schreiben. Meine Hand streikt gleich.",
         "Viel los. Zu viel für einen Tag.",
@@ -542,8 +542,8 @@ jourplein = {
         "Heute bin ich offenbar ungeheuer beschäftigt. Wer hätte das gedacht?",
     },
 },
-voiledhiver = {
-    rustre = {
+winterveil = {
+    rough = {
         "Winterhauch. Sogar ich werd weich.",
         "Geschenkezeit. Krieg ich auch eins?",
         "Zum Winterhauch wird nicht gemeckert. Kaum.",
@@ -564,8 +564,8 @@ voiledhiver = {
         "Ich summe Winterhauchlieder. Falsch, aber mit Inbrunst.",
     },
 },
-solstice = {
-    rustre = {
+midsummer = {
+    rough = {
         "Sonnenwendfest. Feuer gucken geht immer.",
         "Zur Sonnenwende darf gezündelt werden. Endlich mal.",
     },
@@ -582,8 +582,8 @@ solstice = {
         "Überall Sonnwendfeuer, und mir fehlen noch die Würstchen!",
     },
 },
-sanssaint = {
-    rustre = {
+hallowsend = {
+    rough = {
         "Schlotternächte. Kommt mir bloß nicht mit Buh.",
         "Überall Kürbisse, heißt es. Meinetwegen, solang keiner beißt.",
     },
@@ -600,8 +600,8 @@ sanssaint = {
         "Süßes her! Saures kann jemand anders haben.",
     },
 },
-amour = {
-    rustre = {
+love = {
+    rough = {
         "Überall Rosenkram. Ich halt mir die Nase zu.",
         "Liebe liegt in der Luft. Wetten, ich krieg wieder nichts?",
     },
@@ -618,8 +618,8 @@ amour = {
         "Rosenduft, wohin man auch schnuppert. Ha... hatschi!",
     },
 },
-enfants = {
-    rustre = {
+children = {
+    rough = {
         "Kinderwoche. Flucht mir heut keiner vor den Kleinen.",
         "Die Waisen haben ihre Woche. Verdient haben die's.",
     },
@@ -636,8 +636,8 @@ enfants = {
         "Zur Kinderwoche beherrsche ich drei Grimassen. Meisterlich!",
     },
 },
-artifices = {
-    rustre = {
+fireworks = {
+    rough = {
         "Raketenwetter. Gleich knallt's wieder.",
         "Feuerwerk, viel Krach für bunte Funken. Ich guck trotzdem.",
     },
@@ -654,8 +654,8 @@ artifices = {
         "Bumm! Da hüpft sogar mein Tintenfass vor Freude.",
     },
 },
-jardin = {
-    rustre = {
+noblegarden = {
+    rough = {
         "Nobelgartenfest. Ich such keine Eier, höchstens eins.",
         "Bunte Eier im Gestrüpp. Auf so was muss man erst mal kommen.",
     },
@@ -672,8 +672,8 @@ jardin = {
         "Eiersuche! Mein Spürsinn ist berühmt, zumindest bei mir.",
     },
 },
-lunaire = {
-    rustre = {
+lunar = {
+    rough = {
         "Mondfest. Den Alten nick ich zu, das gehört sich.",
         "Zum Mondfest ein Gruß an die, die vor uns waren.",
     },
@@ -690,8 +690,8 @@ lunaire = {
         "Festklöße und Raketen, so lobe ich mir die Ahnen!",
     },
 },
-moissons = {
-    rustre = {
+harvest = {
+    rough = {
         "Erntedankfest. Auf die, die nicht mehr mitessen.",
         "Zum Erntedank halt ich kurz die Klappe. Für die Gefallenen.",
     },
@@ -708,8 +708,8 @@ moissons = {
         "Zum Erntedank esse ich für die Helden mit. Pflichtbewusst!",
     },
 },
-sombrelune = {
-    rustre = {
+darkmoon = {
+    rough = {
         "Dunkelmond-Jahrmarkt. Haltet euer Kleingeld fest.",
         "Der Jahrmarkt läuft. Alles Nepp, und ich will hin.",
     },

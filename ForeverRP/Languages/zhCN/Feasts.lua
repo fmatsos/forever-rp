@@ -3,8 +3,8 @@ local _, FRP = ...
 -- Simplified Chinese (zhCN): journal drafts written in a city or an inn during a feast.
 
 FRP.addLanguage("zh", { feasts = {
-    voiledhiver = {
-        rustre = {
+    winterveil = {
+        rough = {
             "冬幕节到了。四下彩灯，看着不赖。",
             "到处是礼盒和雪人。我嘴上不说，心里受用。",
             "冬天爷爷那把胡子，隔老远都认得出来。",
@@ -25,8 +25,8 @@ FRP.addLanguage("zh", { feasts = {
             "处处喜气，连我这张脸都绷不住了。",
         },
     },
-    solstice = {
-        rustre = {
+    midsummer = {
+        rough = {
             "火焰节。篝火烧得噼啪响，够劲。",
             "外头一堆人围着火起哄，我听着也乐。",
             "火光晃得满墙都是影子。这节过得敞亮。",
@@ -47,8 +47,8 @@ FRP.addLanguage("zh", { feasts = {
             "火焰节的热闹劲儿，想装正经都装不住。",
         },
     },
-    sanssaint = {
-        rustre = {
+    hallowsend = {
+        rough = {
             "万圣节。南瓜灯咧着嘴瞅我，我也瞅它。",
             "旅店里糖果和鬼叫齐飞，吵得痛快。",
             "柳条人立在那儿等着挨烧，看着就带劲。",
@@ -69,8 +69,8 @@ FRP.addLanguage("zh", { feasts = {
             "我总觉得下一个敲门的是来捉弄我的。",
         },
     },
-    amour = {
-        rustre = {
+    love = {
+        rough = {
             "情人节。处处腻腻歪歪，我装没看见。",
             "连卫兵都抱着一堆信物，笑得跟傻子似的。",
             "旁人成双成对的，我瞅着倒也不烦。",
@@ -91,8 +91,8 @@ FRP.addLanguage("zh", { feasts = {
             "这阵仗晃得我晕乎乎的，看谁都像缘分。",
         },
     },
-    enfants = {
-        rustre = {
+    children = {
+        rough = {
             "儿童周。小鬼们四下跑，吵归吵，不讨厌。",
             "那些孤儿笑得那么欢，我看着心里踏实。",
             "大人被小鬼缠得团团转，我瞧着直乐。",
@@ -113,8 +113,8 @@ FRP.addLanguage("zh", { feasts = {
             "满耳朵都是孩子的嚷嚷，热闹得我想加入。",
         },
     },
-    artifices = {
-        rustre = {
+    fireworks = {
+        rough = {
             "外头烟花砰砰响，震得桌子直颤。",
             "烟花庆典。一个钟头一轮，够意思。",
             "炮仗味儿和叫好声混在一块儿，带劲。",
@@ -135,8 +135,8 @@ FRP.addLanguage("zh", { feasts = {
             "外头一叫好，我就忍不住跟着嚷两句。",
         },
     },
-    jardin = {
-        rustre = {
+    noblegarden = {
+        rough = {
             "复活节。听说草窝里到处是蛋，藏得真损。",
             "人人提着篮子东张西望，瞧着好笑。",
             "过节这股子热闹劲儿，我看着顺眼。",
@@ -157,8 +157,8 @@ FRP.addLanguage("zh", { feasts = {
             "哪儿都可能藏着个蛋，连帽子我都想翻翻。",
         },
     },
-    lunaire = {
-        rustre = {
+    lunar = {
+        rough = {
             "春节。炮仗响个不停，听着就有奔头。",
             "到处是红灯笼和吆喝声，够红火。",
             "长者们的事人人都在念叨，我竖着耳朵听。",
@@ -179,8 +179,8 @@ FRP.addLanguage("zh", { feasts = {
             "炮仗声里我扯着嗓子，自己都听不见自己。",
         },
     },
-    moissons = {
-        rustre = {
+    harvest = {
+        rough = {
             "收获节。长桌摆开了，我想起几个老伙计。",
             "席上闹哄哄的，也有人闷头不说话。我懂。",
             "敬英雄的席面，瞅着就想把腰杆挺直。",
@@ -201,8 +201,8 @@ FRP.addLanguage("zh", { feasts = {
             "杯盘叮当的，英雄们要在也得夸一声热闹。",
         },
     },
-    sombrelune = {
-        rustre = {
+    darkmoon = {
+        rough = {
             "暗月马戏团来了。吆喝声吵得我手痒。",
             "人人都在聊摊子上的玩意儿，听着带劲。",
             "算命的那套我不全信，心里倒老惦记。",

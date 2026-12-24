@@ -7,7 +7,7 @@ fire("PLAYER_LOGIN")
 fire("PLAYER_ENTERING_WORLD", true, false)
 runTimers()
 local function tones(text) local list = {} for _, tone in ipairs(FRP.TONES) do list[tone] = { text } end return list end
-FRP.MOMENTS.fr = { pluie = tones("Zorglub pluvieux."), groupe = tones("Zorglub accompagné."), revenant = tones("Zorglub revenu."), neige = tones("Zorglub neigeux.") }
+FRP.MOMENTS.fr = { rain = tones("Zorglub pluvieux."), group = tones("Zorglub accompagné."), returned = tones("Zorglub revenu."), snow = tones("Zorglub neigeux.") }
 local weather = { type = 1, intensity = 1 }
 C_Weather = { GetCurrentWeather = function() return weather end }
 function IsIndoors() return false end
@@ -38,8 +38,8 @@ for i = 1, 60 do
     assert(last().draft.kind == "death" and not last().text:find("Zorglub"), last().text)
 end
 -- Day and night are those of the sky, whatever the clock of the realm; the evening is either.
-for _, case in ipairs({ { 14, nil, "jour" }, { 14, true, "jour" }, { 14, false, "nuit" }, { 6, false, "nuit" }, { 23, true, "jour" }, { 23, false, "nuit" },
-    { 19, true, "soir" }, { 19, false, "soir" }, { 7, true, "matin" } }) do
+for _, case in ipairs({ { 14, nil, "day" }, { 14, true, "day" }, { 14, false, "night" }, { 6, false, "night" }, { 23, true, "day" }, { 23, false, "night" },
+    { 19, true, "evening" }, { 19, false, "evening" }, { 7, true, "morning" } }) do
     gameHour, C_DateAndTime = case[1], case[2] ~= nil and { IsDayTime = function() return case[2] end } or {}
     assert(FRP.moment({})[case[3]] and FRP.partOfDay(FRP.journalMoment().hour) == case[3], case[1] .. " " .. tostring(case[2]))
 end

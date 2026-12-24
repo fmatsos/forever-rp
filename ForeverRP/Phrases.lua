@@ -5,7 +5,7 @@ local _, FRP = ...
 -- starts with a verb, in the present, third person (rendering rule 8). It never repeats an emote's own text.
 -- Their labels are in the language packs. icon: the emote token whose icon (EmoteIcons.lua) shows the gesture.
 
-FRP.TONES = { "noble", "rustre", "mysterious", "jovial" }
+FRP.TONES = { "noble", "rough", "mysterious", "jovial" }
 
 FRP.GESTURES = {
     present = { icon = "INTRODUCE" },

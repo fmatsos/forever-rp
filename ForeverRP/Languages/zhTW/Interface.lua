@@ -13,14 +13,14 @@ local grammar = {
 -- Client titles, anywhere in the line under the name; the first match wins: a 供應商 or a 訓練師 of a trade is not a smith.
 local roles = {
     anywhere = true,
-    { "aubergiste", "旅店老闆", "旅館老闆", "酒保", "酒吧", "服務生" },
-    { "banquier", "銀行" },
-    { "ecurie", "管理員" },
-    { "garde", "守衛", "衛兵", "衛士", "哨兵", "巡山人", "蠻兵", "守夜人" },
-    { "marchand", "商", "軍需官" },
-    { "pecheur", "釣魚" },
-    { "maitre", "訓練師", "武器大師" },
-    { "forgeron", "鐵匠", "鍛造師", "鑄造師", "鑄甲師" },
+    { "innkeeper", "旅店老闆", "旅館老闆", "酒保", "酒吧", "服務生" },
+    { "banker", "銀行" },
+    { "stables", "管理員" },
+    { "guard", "守衛", "衛兵", "衛士", "哨兵", "巡山人", "蠻兵", "守夜人" },
+    { "merchant", "商", "軍需官" },
+    { "fisher", "釣魚" },
+    { "trainer", "訓練師", "武器大師" },
+    { "smith", "鐵匠", "鍛造師", "鑄造師", "鑄甲師" },
 }
 
 ---------------------------------------------------------------- Interface
@@ -247,7 +247,7 @@ local ui = {
 
 FRP.addLanguage("tw", {
     ui = ui,
-    tones = { noble = "高雅", rustre = "粗豪", mysterious = "神秘", jovial = "開朗" },
+    tones = { noble = "高雅", rough = "粗豪", mysterious = "神秘", jovial = "開朗" },
     gestures = { present = "自我介紹", greet = "問候", friend = "重逢", toast = "敬酒", battle = "戰前", victory = "戰後",
         thanks = "道謝", farewell = "道別", npc = "問候" },
     emotes = { WAVE = "揮手", BOW = "鞠躬", SALUTE = "敬禮", SMILE = "微笑", BLUSH = "臉紅", LAUGH = "大笑",

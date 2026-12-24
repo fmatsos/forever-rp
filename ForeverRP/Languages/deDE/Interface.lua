@@ -8,21 +8,21 @@ local grammar = {
     open = ": „", close = "“", date = "%d.%m.%Y", stop = ".", comma = ", ", voiced = " ", echo = 4, ["and"] = " und ",
     inn = { "gasthaus", "gasthof", "taverne", "schenke", "herberge", "wirtshaus" },
     forbidden = { "stufe ", "quest", "dungeon", "instanz", "schlachtzug", "erfahrungspunkt", "ehrfürchtig", "punkte", "spieler", " nsc", "ehrenhafte siege", "ehrenhafte tötung", "ansehen:" },
-    common = FRP.wordSet("eine einen einem einer eines ohne nicht noch auch euch eure eurem euren eurer deine deinen deinem deiner seine seinen seinem seiner ihre ihren ihrem ihrer dich mich sich sein habt habe seid sind wird dass denn doch dann aber etwa alle allem allen immer wenn weil heute hier dort mein meine meinen meiner unser unsere unseren unserer unter über nach beim kurz leicht cible salutation"),
+    common = FRP.wordSet("eine einen einem einer eines ohne nicht noch auch euch eure eurem euren eurer deine deinen deinem deiner seine seinen seinem seiner ihre ihren ihrem ihrer dich mich sich sein habt habe seid sind wird dass denn doch dann aber etwa alle allem allen immer wenn weil heute hier dort mein meine meinen meiner unser unsere unseren unserer unter über nach beim kurz leicht target salutation"),
 }
 
 -- Client titles of the trades: compounds, so anywhere in the word; the first match wins. Guards before smiths: a
 -- "Gebirgsjäger von Eisenschmiede" smiths nothing.
 local roles = {
     anywhere = true,
-    { "aubergiste", "gastwirt", "kellner", "barkeeper", "bardame", "schankmaid" },
-    { "banquier", "bankier" },
-    { "ecurie", "stallmeister", "greifenmeister", "windreitermeister", "hippogryphenmeister", "fledermausführer" },
-    { "pecheur", " angell", "angelbedarf", " angler" },
-    { "garde", "wache", "wachmann", "wachkommandant", "wachfrau", "wächter", " garde", "gardist", "gebirgsjäger", "grunzer", "späher", "behüter", "patrouill" },
-    { "forgeron", " schmied", "waffenschmied", "rüstungsschmied", "schmiedekunst", "büchsenmacher" },
-    { "marchand", "händler", "verkäufer", "bedarf", "waren", "rüstmeister", "handwerker", "reagenzien", " gifte" },
-    { "maitre", "lehrer", "großmeister", "waffenmeister", "ausbilder", "verzauberkunstmeister" },
+    { "innkeeper", "gastwirt", "kellner", "barkeeper", "bardame", "schankmaid" },
+    { "banker", "bankier" },
+    { "stables", "stallmeister", "greifenmeister", "windreitermeister", "hippogryphenmeister", "fledermausführer" },
+    { "fisher", " angell", "angelbedarf", " angler" },
+    { "guard", "wache", "wachmann", "wachkommandant", "wachfrau", "wächter", " garde", "gardist", "gebirgsjäger", "grunzer", "späher", "behüter", "patrouill" },
+    { "smith", " schmied", "waffenschmied", "rüstungsschmied", "schmiedekunst", "büchsenmacher" },
+    { "merchant", "händler", "verkäufer", "bedarf", "waren", "rüstmeister", "handwerker", "reagenzien", " gifte" },
+    { "trainer", "lehrer", "großmeister", "waffenmeister", "ausbilder", "verzauberkunstmeister" },
 }
 
 ---------------------------------------------------------------- Interface
@@ -249,7 +249,7 @@ local ui = {
 
 FRP.addLanguage("de", {
     ui = ui,
-    tones = { noble = "Edel", rustre = "Derb", mysterious = "Geheimnisvoll", jovial = "Heiter" },
+    tones = { noble = "Edel", rough = "Derb", mysterious = "Geheimnisvoll", jovial = "Heiter" },
     gestures = { present = "Sich vorstellen", greet = "Grüßen", friend = "Wiedersehen", toast = "Anstoßen", battle = "Vor dem Kampf",
         victory = "Nach dem Kampf", thanks = "Danken", farewell = "Abschied nehmen", npc = "Grüßen" },
     emotes = { WAVE = "Winken", BOW = "Verbeugen", SALUTE = "Salutieren", SMILE = "Lächeln", BLUSH = "Erröten", LAUGH = "Lachen",

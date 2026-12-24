@@ -17,50 +17,50 @@ FRP.VOICES.fr = V
 
 V.Dwarf = { accent = "worn",
 manners = {
-    { "et dit en roulant les r", nil, nil, "voix", voiced = true }, { "et lance d'une voix rocailleuse", nil, "mysterious", "voix", voiced = true }, { "et marmonne dans sa barbe", "barbe", "jovial", "voix", voiced = true },
-    { "et bougonne", nil, "jovial noble", "voix", voiced = true }, { "et dit avec l'accent de Forgefer", nil, "ville", "voix", voiced = true },
+    { "et dit en roulant les r", nil, nil, "voice", voiced = true }, { "et lance d'une voix rocailleuse", nil, "mysterious", "voice", voiced = true }, { "et marmonne dans sa barbe", "beard", "jovial", "voice", voiced = true },
+    { "et bougonne", nil, "jovial noble", "voice", voiced = true }, { "et dit avec l'accent de Forgefer", nil, "city", "voice", voiced = true },
 },
 speech = {
     greet = {
-        { "Par ma barbe, de la visite !", "barbe", "pnj mysterious" }, { "Un salut de la montagne." }, { "Que la pierre soit solide sous tes pas.", "rustre" }, { "Que la pierre soit solide sous vos pas.", nil, "rustre" },
-        { "Par la barbe de mon père, quelle journée !", "jour", "mysterious" }, { "Solide comme la pierre, à ce que je vois.", nil, "pnj" }, { "Il fait soif, par ici, non ?", nil, "noble" },
-        { "Voilà quelqu'un qui a les pieds sur terre.", nil, "pnj mysterious" }, { "Du roc, du feu et de la bonne compagnie, que demander de plus ?", nil, "mysterious" }, { "Les tunnels me manquent, pas les courants d'air.", "dehors" },
-        { "Ho ho, bien le bonjour !", "jour", "mysterious" }, { "Bah, encore des têtes connues !", "connu", "mysterious noble pnj" }, { "Par la barbe de Muradin, quelle rencontre !", nil, "mysterious pnj" },
-        { "Une bière naine, ou à défaut, une bière.", "aubergiste" }, { "Ce fer-là a été bien battu.", "forgeron" }, { "Par mes ancêtres, il fait bon poser son sac.", nil, "pluie neige sable monte" },
+        { "Par ma barbe, de la visite !", "beard", "npc mysterious" }, { "Un salut de la montagne." }, { "Que la pierre soit solide sous tes pas.", "rough" }, { "Que la pierre soit solide sous vos pas.", nil, "rough" },
+        { "Par la barbe de mon père, quelle journée !", "day", "mysterious" }, { "Solide comme la pierre, à ce que je vois.", nil, "npc" }, { "Il fait soif, par ici, non ?", nil, "noble" },
+        { "Voilà quelqu'un qui a les pieds sur terre.", nil, "npc mysterious" }, { "Du roc, du feu et de la bonne compagnie, que demander de plus ?", nil, "mysterious" }, { "Les tunnels me manquent, pas les courants d'air.", "outdoors" },
+        { "Ho ho, bien le bonjour !", "day", "mysterious" }, { "Bah, encore des têtes connues !", "known", "mysterious noble npc" }, { "Par la barbe de Muradin, quelle rencontre !", nil, "mysterious npc" },
+        { "Une bière naine, ou à défaut, une bière.", "innkeeper" }, { "Ce fer-là a été bien battu.", "smith" }, { "Par mes ancêtres, il fait bon poser son sac.", nil, "rain snow sand mounted" },
     },
     present = {
-        { "{moi}, de Khaz Modan. Et fier[|e] de l'être." }, { "{moi}, du peuple de la montagne." }, { "{moi}. Tête dure et parole solide." }, { "{moi}. Un nom taillé dans la roche." },
-        { "{moi}. Mes ancêtres ont creusé la moitié de Forgefer." }, { "{moi}. Chez nous, un nom, ça se porte comme une armure." }, { "{moi}. Si la montagne parlait, elle dirait du bien de moi.", nil, "noble mysterious" },
-        { "{moi}, de Forgefer. Le reste se raconte autour d'une chope.", nil, "mysterious" },
+        { "{me}, de Khaz Modan. Et fier[|e] de l'être." }, { "{me}, du peuple de la montagne." }, { "{me}. Tête dure et parole solide." }, { "{me}. Un nom taillé dans la roche." },
+        { "{me}. Mes ancêtres ont creusé la moitié de Forgefer." }, { "{me}. Chez nous, un nom, ça se porte comme une armure." }, { "{me}. Si la montagne parlait, elle dirait du bien de moi.", nil, "noble mysterious" },
+        { "{me}, de Forgefer. Le reste se raconte autour d'une chope.", nil, "mysterious" },
     },
     friend = {
-        { "Par ma barbe, enfin !", "barbe" }, { "La montagne était bien vide, ces temps-ci." }, { "J'ai gardé un tonneau rien que pour ce jour." }, { "Dans mes bras, et gare aux côtes !", nil, "noble mysterious monte" }, { "L'amitié, c'est comme le bon fer. Ça tient." },
+        { "Par ma barbe, enfin !", "beard" }, { "La montagne était bien vide, ces temps-ci." }, { "J'ai gardé un tonneau rien que pour ce jour." }, { "Dans mes bras, et gare aux côtes !", nil, "noble mysterious mounted" }, { "L'amitié, c'est comme le bon fer. Ça tient." },
         { "Par le marteau de mes pères, quelle joie !", nil, "mysterious" }, { "Le feu est encore chaud, et la place aussi." }, { "Ah, ça fait du bien, une bonne bouille !", nil, "noble mysterious" },
-        { "Bah ! J'étais même pas [inquiet|inquiète].", "rustre" }, { "Un vrai compagnon, c'est plus rare que le mithril." },
+        { "Bah ! J'étais même pas [inquiet|inquiète].", "rough" }, { "Un vrai compagnon, c'est plus rare que le mithril." },
     },
     toast = {
         { "À Khaz Modan !" }, { "À la barbe de nos pères !" }, { "Que le tonneau soit sans fond !" }, { "Une chope vide, c'est une injure aux ancêtres." }, { "Au feu, au fer et à la bière !" },
-        { "Que nos barbes trempent dans la mousse !", "barbe", "noble mysterious" }, { "À la pierre, qui nous a tout donné." }, { "Hic ! À quoi on trinque, déjà ?", "rustre" },
+        { "Que nos barbes trempent dans la mousse !", "beard", "noble mysterious" }, { "À la pierre, qui nous a tout donné." }, { "Hic ! À quoi on trinque, déjà ?", "rough" },
         { "Première gorgée pour la montagne, le reste pour nous." }, { "Un tonneau plein, un cœur content !", nil, "mysterious" }, { "Au marteau, à l'enclume, et à la soif !", nil, "mysterious" },
     },
     battle = {
-        { "Pour Khaz Modan !" }, { "La pierre ne recule pas. Moi non plus." }, { "Par le marteau de mes pères, en avant !" }, { "On va leur raboter le museau !", nil, "noble mysterious" }, { "Un nain ne plie pas, il frappe.", "moihomme" },
+        { "Pour Khaz Modan !" }, { "La pierre ne recule pas. Moi non plus." }, { "Par le marteau de mes pères, en avant !" }, { "On va leur raboter le museau !", nil, "noble mysterious" }, { "Un nain ne plie pas, il frappe.", "selfman" },
         { "Le premier coup de marteau est toujours le meilleur." }, { "Ils vont se casser les dents sur la roche." }, { "Serrons les rangs. La montagne ne s'écroule pas." },
         { "Forgefer, avec moi !", nil, "mysterious" }, { "Tant qu'il reste un nain debout, ça tient." },
     },
     victory = {
-        { "Khaz Modan tient toujours debout !" }, { "Du bon travail de [nain|naine]." }, { "Par ma barbe, ça secoue !", "barbe", "noble mysterious" }, { "Ça vaut bien un tonneau." }, { "J'ai la tête plus dure qu'eux." },
+        { "Khaz Modan tient toujours debout !" }, { "Du bon travail de [nain|naine]." }, { "Par ma barbe, ça secoue !", "beard", "noble mysterious" }, { "Ça vaut bien un tonneau." }, { "J'ai la tête plus dure qu'eux." },
         { "Forgefer peut être fière." }, { "Le roc est encore là. Eux, non." }, { "Ça mérite qu'on perce un fût !", nil, "noble mysterious" },
         { "Mes ancêtres ont dû entendre ça d'ici." }, { "Du solide, tout ça. Du solide." }, { "Bah ! Même pas mal.", nil, "noble mysterious" },
         { "Par la barbe de Magni, quelle mêlée !", nil, "mysterious" },
     },
     thanks = {
-        { "Parole de [nain|naine], ce sera rendu." }, { "Chez les nains, on n'oublie jamais une dette." }, { "Merci. C'est gravé dans la pierre." }, { "Par ma barbe, merci !", "barbe", "mysterious" }, { "Merci. Ça vaut bien une chope pleine.", nil, "aubergiste" },
+        { "Parole de [nain|naine], ce sera rendu." }, { "Chez les nains, on n'oublie jamais une dette." }, { "Merci. C'est gravé dans la pierre." }, { "Par ma barbe, merci !", "beard", "mysterious" }, { "Merci. Ça vaut bien une chope pleine.", nil, "innkeeper" },
         { "Merci. La montagne a bonne mémoire, et moi aussi." }, { "Merci. Ce geste vaut son pesant de mithril." }, { "Par mes ancêtres, merci." },
         { "Merci. Chez nous, ça s'appelle avoir bon cœur." },
     },
     farewell = {
-        { "Que la route soit solide comme la pierre.", nil, "pnj" }, { "Il y a toujours un feu et une chope, à Forgefer.", nil, "ville" }, { "Que le fer soit chaud et la bière fraîche !" }, { "La montagne m'appelle." }, { "Barbe au vent, et droit devant !", "barbe", "noble mysterious" },
+        { "Que la route soit solide comme la pierre.", nil, "npc" }, { "Il y a toujours un feu et une chope, à Forgefer.", nil, "city" }, { "Que le fer soit chaud et la bière fraîche !" }, { "La montagne m'appelle." }, { "Barbe au vent, et droit devant !", "beard", "noble mysterious" },
         { "Que les ancêtres gardent la route." }, { "Les tunnels sont longs, mais ils mènent tous à une taverne.", nil, "mysterious" }, { "Pierre qui tient bon ne craint pas la route." },
         { "Au prochain tonneau !", nil, "noble mysterious" }, { "Le devoir m'attend, et la soupe aussi.", nil, "mysterious" },
     },
@@ -68,20 +68,20 @@ speech = {
 
 V.Gnome = {
 manners = {
-    { "et débite à toute vitesse", nil, "noble mysterious", "voix", voiced = true }, { "et dit d'une petite voix claire", nil, nil, "voix", voiced = true }, { "et déclare d'un ton savant", nil, nil, "voix", voiced = true },
-    { "et explique d'un ton pressé", nil, "mysterious", "voix", voiced = true }, { "et dit en comptant sur ses doigts", nil, "noble mysterious", "voix main", voiced = true },
+    { "et débite à toute vitesse", nil, "noble mysterious", "voice", voiced = true }, { "et dit d'une petite voix claire", nil, nil, "voice", voiced = true }, { "et déclare d'un ton savant", nil, nil, "voice", voiced = true },
+    { "et explique d'un ton pressé", nil, "mysterious", "voice", voiced = true }, { "et dit en comptant sur ses doigts", nil, "noble mysterious", "voice hand", voiced = true },
 },
 speech = {
     greet = {
-        { "Par tous les boulons, quelle rencontre !", nil, "pnj mysterious" }, { "{salutation}, si mon horloge dit vrai." }, { "Rien n'a explosé, aujourd'hui. C'est suspect.", nil, "matin" }, { "Fascinant. Vraiment fascinant." }, { "Rencontre prévue, à une minute près.", nil, "pnj" },
-        { "Stupéfiant ! Vraiment stupéfiant !", nil, "mysterious noble rustre" }, { "Hé ! Oui, là, plus bas !", "grand", "noble mysterious" }, { "Euh… {salutation}. Voilà, c'est dit.", nil, "noble" },
-        { "Une chance sur douze de se croiser ici. Remarquable.", nil, "pnj" }, { "Ne pas toucher au bouton rouge. C'est une règle générale.", nil, "noble" }, { "Hauteur du plafond correcte. Bon début.", "auberge" },
-        { "Il me faudrait trois ressorts et une idée.", "marchand" }, { "Cette forge gagnerait à avoir un piston de plus.", "forgeron" }, { "Tiens, une variable que je n'avais pas prévue.", nil, "pnj" },
+        { "Par tous les boulons, quelle rencontre !", nil, "npc mysterious" }, { "{salutation}, si mon horloge dit vrai." }, { "Rien n'a explosé, aujourd'hui. C'est suspect.", nil, "morning" }, { "Fascinant. Vraiment fascinant." }, { "Rencontre prévue, à une minute près.", nil, "npc" },
+        { "Stupéfiant ! Vraiment stupéfiant !", nil, "mysterious noble rough" }, { "Hé ! Oui, là, plus bas !", "tall", "noble mysterious" }, { "Euh… {salutation}. Voilà, c'est dit.", nil, "noble" },
+        { "Une chance sur douze de se croiser ici. Remarquable.", nil, "npc" }, { "Ne pas toucher au bouton rouge. C'est une règle générale.", nil, "noble" }, { "Hauteur du plafond correcte. Bon début.", "inn" },
+        { "Il me faudrait trois ressorts et une idée.", "merchant" }, { "Cette forge gagnerait à avoir un piston de plus.", "smith" }, { "Tiens, une variable que je n'avais pas prévue.", nil, "npc" },
     },
     present = {
-        { "{moi}, de Gnomeregan. C'est une longue histoire." }, { "{moi}. Petite taille, grandes idées." }, { "{moi}. Mon nom complet prendrait trop de temps." }, { "{moi}. Et je n'ai encore rien fait exploser, aujourd'hui." },
-        { "{moi}. J'ai un plan, et un plan de secours." }, { "{moi}, de Gnomeregan. Provisoirement ailleurs." }, { "{moi}. La taille ne fait pas l'esprit, c'est mesuré." },
-        { "{moi}. Mes inventions marchent. Certaines courent." },
+        { "{me}, de Gnomeregan. C'est une longue histoire." }, { "{me}. Petite taille, grandes idées." }, { "{me}. Mon nom complet prendrait trop de temps." }, { "{me}. Et je n'ai encore rien fait exploser, aujourd'hui." },
+        { "{me}. J'ai un plan, et un plan de secours." }, { "{me}, de Gnomeregan. Provisoirement ailleurs." }, { "{me}. La taille ne fait pas l'esprit, c'est mesuré." },
+        { "{me}. Mes inventions marchent. Certaines courent." },
     },
     friend = {
         { "Mes calculs étaient justes !" }, { "J'ai amélioré trois choses depuis. Deux ont brûlé." }, { "Retrouvailles réussies du premier coup !" }, { "C'était noté dans mon carnet, à la page des bonnes nouvelles." },
@@ -109,7 +109,7 @@ speech = {
         { "Merci. C'est l'engrenage qui manquait à ma journée." },
     },
     farewell = {
-        { "Je file, j'ai laissé quelque chose sur le feu !" }, { "Mon horloge dit qu'il est l'heure." }, { "À la prochaine, sauf explosion." }, { "Il me reste trois inventions à finir avant ce soir.", "matin" },
+        { "Je file, j'ai laissé quelque chose sur le feu !" }, { "Mon horloge dit qu'il est l'heure." }, { "À la prochaine, sauf explosion." }, { "Il me reste trois inventions à finir avant ce soir.", "morning" },
         { "Euh… voilà. Au revoir, alors !", nil, "noble mysterious" }, { "Fin de l'échange. Très satisfaisant." }, { "Je pars à l'heure, avec trois secondes de retard." },
         { "Si quelque chose fait tic-tac, mieux vaut courir." }, { "Une idée m'attend, et les idées n'aiment pas attendre." },
     },
@@ -117,24 +117,24 @@ speech = {
 
 V.NightElf = { accent = "unworn",
 manners = {
-    { "et dit avec l'accent de Teldrassil", nil, nil, "voix", voiced = true }, { "et dit d'une voix mélodieuse", nil, "rustre", "voix", voiced = true },
-    { "et dit lentement, comme on récite un poème", nil, "rustre jovial", "voix", voiced = true }, { "et souffle un mot de darnassien, puis dit", nil, "rustre jovial", "voix", voiced = true },
+    { "et dit avec l'accent de Teldrassil", nil, nil, "voice", voiced = true }, { "et dit d'une voix mélodieuse", nil, "rough", "voice", voiced = true },
+    { "et dit lentement, comme on récite un poème", nil, "rough jovial", "voice", voiced = true }, { "et souffle un mot de darnassien, puis dit", nil, "rough jovial", "voice", voiced = true },
 },
 speech = {
     greet = {
-        { "Ishnu-alah." }, { "Elune-adore." }, { "Ishnu-dal-dieb." }, { "Elune-adore. Les étoiles sont claires.", "nuit dehors", "sombre pluie neige sable", nil, w = 2 }, { "La forêt salue ceux qui marchent sans bruit.", "foret" }, { "Ishnu-alah. Le siècle a été long." },
-        { "Qu'Elune soit avec vous.", nil, "rustre" }, { "Qu'Elune soit avec toi.", "rustre" }, { "Par les étoiles, une âme amie.", "connu" },
-        { "Que la paix règne ici." }, { "J'ai vu tomber des chênes plus jeunes que moi.", nil, "noble pnj" }, { "Ishnu-alah. Les feuilles parlent de vous.", nil, "rustre pnj" },
-        { "Ishnu-alah. Rien ne presse sous les arbres.", "foret" }, { "De l'eau de lune, si la maison en a.", "aubergiste" }, { "Elune-adore. Le vent vient de la forêt.", "foret dehors" },
+        { "Ishnu-alah." }, { "Elune-adore." }, { "Ishnu-dal-dieb." }, { "Elune-adore. Les étoiles sont claires.", "night outdoors", "grim rain snow sand", nil, w = 2 }, { "La forêt salue ceux qui marchent sans bruit.", "woods" }, { "Ishnu-alah. Le siècle a été long." },
+        { "Qu'Elune soit avec vous.", nil, "rough" }, { "Qu'Elune soit avec toi.", "rough" }, { "Par les étoiles, une âme amie.", "known" },
+        { "Que la paix règne ici." }, { "J'ai vu tomber des chênes plus jeunes que moi.", nil, "noble npc" }, { "Ishnu-alah. Les feuilles parlent de vous.", nil, "rough npc" },
+        { "Ishnu-alah. Rien ne presse sous les arbres.", "woods" }, { "De l'eau de lune, si la maison en a.", "innkeeper" }, { "Elune-adore. Le vent vient de la forêt.", "woods outdoors" },
     },
     present = {
-        { "Ishnu-alah. Je suis {moi}." }, { "{moi}, [fils|fille] des étoiles." }, { "{moi}. Ce nom est plus vieux que bien des royaumes." }, { "{moi}. Les miens marchent sous la lune." },
-        { "Elune-adore. On me nomme {moi}." }, { "{moi}. J'ai gardé des bois qui n'existent plus." }, { "{moi}. Dans ma langue, ce nom a trois sens.", nil, "rustre" },
-        { "{moi}, de Teldrassil." },
+        { "Ishnu-alah. Je suis {me}." }, { "{me}, [fils|fille] des étoiles." }, { "{me}. Ce nom est plus vieux que bien des royaumes." }, { "{me}. Les miens marchent sous la lune." },
+        { "Elune-adore. On me nomme {me}." }, { "{me}. J'ai gardé des bois qui n'existent plus." }, { "{me}. Dans ma langue, ce nom a trois sens.", nil, "rough" },
+        { "{me}, de Teldrassil." },
     },
     friend = {
-        { "Elune-adore, {cible}." }, { "Entre nous, les années ne comptent pas." }, { "La lune m'avait annoncé ce retour." }, { "Ishnu-alah. La forêt était bien silencieuse." },
-        { "Elune soit louée." }, { "Par les étoiles ! Quelle joie !", nil, "mysterious rustre" }, { "Une saison sans amis dure mille ans." },
+        { "Elune-adore, {target}." }, { "Entre nous, les années ne comptent pas." }, { "La lune m'avait annoncé ce retour." }, { "Ishnu-alah. La forêt était bien silencieuse." },
+        { "Elune soit louée." }, { "Par les étoiles ! Quelle joie !", nil, "mysterious rough" }, { "Une saison sans amis dure mille ans." },
         { "Les vieilles racines tiennent toujours." }, { "Ishnu-alah. Même les hiboux s'inquiétaient." },
     },
     toast = {
@@ -144,42 +144,42 @@ speech = {
     },
     battle = {
         { "Qu'Elune guide nos coups." }, { "Pour Elune !" }, { "Andu-falah-dor !" }, { "Même la forêt sait se défendre." },
-        { "La nuit combat avec les miens.", "nuit" }, { "Que nos pas soient silencieux, et nos coups sûrs." }, { "Elune, prête-nous ta lumière." },
-        { "J'ai livré des guerres plus longues que leurs vies." }, { "Ils ont réveillé la forêt. Tant pis pour eux.", "foret" },
+        { "La nuit combat avec les miens.", "night" }, { "Que nos pas soient silencieux, et nos coups sûrs." }, { "Elune, prête-nous ta lumière." },
+        { "J'ai livré des guerres plus longues que leurs vies." }, { "Ils ont réveillé la forêt. Tant pis pour eux.", "woods" },
     },
     victory = {
-        { "L'équilibre est rétabli." }, { "Qu'Elune leur accorde le repos." }, { "La lune a tout vu.", "nuit" }, { "J'ai connu des siècles plus calmes." },
-        { "Que la forêt recouvre leurs traces.", "foret" }, { "Elune a veillé sur nous." }, { "Dix mille ans, et je n'aime toujours pas cela." },
-        { "Le silence revient. La forêt l'attendait.", "foret" }, { "Une feuille de plus est tombée. L'arbre tient." },
+        { "L'équilibre est rétabli." }, { "Qu'Elune leur accorde le repos." }, { "La lune a tout vu.", "night" }, { "J'ai connu des siècles plus calmes." },
+        { "Que la forêt recouvre leurs traces.", "woods" }, { "Elune a veillé sur nous." }, { "Dix mille ans, et je n'aime toujours pas cela." },
+        { "Le silence revient. La forêt l'attendait.", "woods" }, { "Une feuille de plus est tombée. L'arbre tient." },
     },
     thanks = {
-        { "Qu'Elune vous le rende.", nil, "rustre" }, { "La lune se souviendra de ce geste. Merci." }, { "Elune sourit aux cœurs généreux. Merci." }, { "Merci. Un tel geste ne vieillit pas." },
-        { "Merci. Dans mille ans, je m'en souviendrai encore." }, { "Merci. Ce geste a la douceur d'un clair de lune.", nil, "rustre" }, { "Elune soit témoin de ma gratitude." },
+        { "Qu'Elune vous le rende.", nil, "rough" }, { "La lune se souviendra de ce geste. Merci." }, { "Elune sourit aux cœurs généreux. Merci." }, { "Merci. Un tel geste ne vieillit pas." },
+        { "Merci. Dans mille ans, je m'en souviendrai encore." }, { "Merci. Ce geste a la douceur d'un clair de lune.", nil, "rough" }, { "Elune soit témoin de ma gratitude." },
         { "Merci. Les anciens arbres l'ont entendu." },
     },
     farewell = {
-        { "Ande'thoras-ethil." }, { "Elune-adore." }, { "Que les étoiles éclairent la route.", nil, "pnj" }, { "Ande'thoras-ethil. La lune nous réunira." },
-        { "Adieu, et qu'Elune marche à vos côtés.", nil, "rustre" }, { "Ishnu-dal-dieb." }, { "La lune connaît le chemin." },
+        { "Ande'thoras-ethil." }, { "Elune-adore." }, { "Que les étoiles éclairent la route.", nil, "npc" }, { "Ande'thoras-ethil. La lune nous réunira." },
+        { "Adieu, et qu'Elune marche à vos côtés.", nil, "rough" }, { "Ishnu-dal-dieb." }, { "La lune connaît le chemin." },
         { "Un siècle ou deux, et nous en reparlerons." }, { "Elune-adore. Les bois m'attendent." }, { "Que l'ombre des arbres soit accueillante." },
     },
 } }
 
 V.Human = {
 manners = {
-    { "et dit avec l'accent de Hurlevent", nil, "ville", "voix", voiced = true },
-    { "et dit comme on parle à la ferme", "rustre", nil, "voix", voiced = true }, { "et dit avec l'accent d'Elwynn", nil, "noble", "voix", voiced = true },
+    { "et dit avec l'accent de Hurlevent", nil, "city", "voice", voiced = true },
+    { "et dit comme on parle à la ferme", "rough", nil, "voice", voiced = true }, { "et dit avec l'accent d'Elwynn", nil, "noble", "voice", voiced = true },
 },
 speech = {
     greet = {
-        { "Que la Lumière vous garde.", nil, "rustre" }, { "Par la Lumière, un visage aimable !", nil, "mysterious" }, { "Les temps sont durs, mais les gens restent bons.", nil, "mysterious" }, { "Encore une journée de gagnée.", "soir" }, { "Un salut de Hurlevent.", nil, "ville" },
-        { "Par la Lumière, il y a du monde sur les routes.", "dehors" }, { "Bon sang, quelle journée.", "soir", "noble mysterious" }, { "Oyez ! De la compagnie !", nil, "noble mysterious pnj" },
-        { "Mon grand-père disait qu'un bonjour ne coûte rien." }, { "Une soupe chaude, et le roi n'est pas mon cousin.", "aubergiste", "noble" }, { "La garde veille, le royaume dort bien.", "garde" },
-        { "Il fait meilleur ici que sur la route.", nil, "mysterious dehors" },
+        { "Que la Lumière vous garde.", nil, "rough" }, { "Par la Lumière, un visage aimable !", nil, "mysterious" }, { "Les temps sont durs, mais les gens restent bons.", nil, "mysterious" }, { "Encore une journée de gagnée.", "evening" }, { "Un salut de Hurlevent.", nil, "city" },
+        { "Par la Lumière, il y a du monde sur les routes.", "outdoors" }, { "Bon sang, quelle journée.", "evening", "noble mysterious" }, { "Oyez ! De la compagnie !", nil, "noble mysterious npc" },
+        { "Mon grand-père disait qu'un bonjour ne coûte rien." }, { "Une soupe chaude, et le roi n'est pas mon cousin.", "innkeeper", "noble" }, { "La garde veille, le royaume dort bien.", "guard" },
+        { "Il fait meilleur ici que sur la route.", nil, "mysterious outdoors" },
     },
     present = {
-        { "{moi}, de Hurlevent." }, { "{moi}. Un nom simple, pour une vie qui l'est moins." }, { "{moi}, au service de l'Alliance.", nil, "mysterious" },
-        { "{moi}, d'une famille de la forêt d'Elwynn." }, { "{moi}. Mon père portait déjà ce nom." }, { "{moi}. Ni seigneur ni héros, mais toujours debout." },
-        { "{moi}, de Hurlevent. J'ai vu ses murs rebâtis." },
+        { "{me}, de Hurlevent." }, { "{me}. Un nom simple, pour une vie qui l'est moins." }, { "{me}, au service de l'Alliance.", nil, "mysterious" },
+        { "{me}, d'une famille de la forêt d'Elwynn." }, { "{me}. Mon père portait déjà ce nom." }, { "{me}. Ni seigneur ni héros, mais toujours debout." },
+        { "{me}, de Hurlevent. J'ai vu ses murs rebâtis." },
     },
     friend = {
         { "Par la Lumière, quelle joie !", nil, "mysterious" }, { "On vieillit, mais on tient bon." }, { "La Lumière fait bien les choses." },
@@ -202,36 +202,36 @@ speech = {
         { "Bon sang, on a réussi !", nil, "noble mysterious" }, { "On se compte, et on rentre au chaud." }, { "Ma mère n'en saura rien, c'est mieux ainsi.", nil, "noble" },
     },
     thanks = {
-        { "Que la Lumière vous le rende.", nil, "rustre moipaladin" }, { "Merci. Ma mère disait qu'un bienfait n'est jamais perdu." }, { "Par la Lumière, merci !" },
+        { "Que la Lumière vous le rende.", nil, "rough selfpaladin" }, { "Merci. Ma mère disait qu'un bienfait n'est jamais perdu." }, { "Par la Lumière, merci !" },
         { "Merci. Une main tendue vaut dix épées." }, { "Merci. Il en faudrait plus, des gens comme ça." }, { "Merci. La Lumière voit ces choses-là." },
         { "Merci. Cela me rappelle les gens de chez moi." },
     },
     farewell = {
-        { "Que la Lumière éclaire la route.", nil, "pnj" }, { "Hurlevent n'est jamais bien loin.", nil, "ville" }, { "Prudence sur les chemins.", nil, "pnj" }, { "Que la Lumière veille sur nous tous." },
-        { "La route est longue, et la nuit tombe vite.", "soir" }, { "Que le blé soit haut et l'hiver court." }, { "Que la Lumière tienne la lanterne." },
-        { "Les miens m'attendent." }, { "Adieu, et que la Lumière veille." }, { "Bonne route, et gare aux brigands.", nil, "pnj mysterious" },
+        { "Que la Lumière éclaire la route.", nil, "npc" }, { "Hurlevent n'est jamais bien loin.", nil, "city" }, { "Prudence sur les chemins.", nil, "npc" }, { "Que la Lumière veille sur nous tous." },
+        { "La route est longue, et la nuit tombe vite.", "evening" }, { "Que le blé soit haut et l'hiver court." }, { "Que la Lumière tienne la lanterne." },
+        { "Les miens m'attendent." }, { "Adieu, et que la Lumière veille." }, { "Bonne route, et gare aux brigands.", nil, "npc mysterious" },
     },
 } }
 
 V.Orc = {
 manners = {
-    { "et gronde", nil, nil, "voix", voiced = true }, { "et lâche d'une voix rauque", nil, nil, "voix", voiced = true },
-    { "et dit en montrant les crocs", nil, "noble", "voix", voiced = true }, { "et tranche", nil, "greet pnj", "voix", voiced = true },
+    { "et gronde", nil, nil, "voice", voiced = true }, { "et lâche d'une voix rauque", nil, nil, "voice", voiced = true },
+    { "et dit en montrant les crocs", nil, "noble", "voice", voiced = true }, { "et tranche", nil, "greet npc", "voice", voiced = true },
 },
 speech = {
     greet = {
         { "Throm-Ka." }, { "Lok'tar." }, { "Throm-Ka. Parlons franc.", nil, "mysterious" }, { "La force d'abord. Les politesses ensuite.", nil, "noble" }, { "Throm-Ka. Les ancêtres nous regardent." },
-        { "Peu de mots, mais des vrais." }, { "Zog zog !", nil, "noble mysterious" }, { "Parle. Et vite.", "rustre", "connu" },
-        { "Que les esprits nous accompagnent." }, { "Une poignée de main solide vaut un discours.", nil, "mysterious" }, { "Throm-Ka. Le sang est fort, ici.", nil, "pnj" },
-        { "De la viande, et pas trop cuite.", "aubergiste", "noble" }, { "Une bonne lame n'a pas besoin de dorures.", "forgeron" }, { "La poussière de Durotar me colle encore aux bottes." },
+        { "Peu de mots, mais des vrais." }, { "Zog zog !", nil, "noble mysterious" }, { "Parle. Et vite.", "rough", "known" },
+        { "Que les esprits nous accompagnent." }, { "Une poignée de main solide vaut un discours.", nil, "mysterious" }, { "Throm-Ka. Le sang est fort, ici.", nil, "npc" },
+        { "De la viande, et pas trop cuite.", "innkeeper", "noble" }, { "Une bonne lame n'a pas besoin de dorures.", "smith" }, { "La poussière de Durotar me colle encore aux bottes." },
     },
     present = {
-        { "Throm-Ka. Je suis {moi}." }, { "{moi}. Mes actes parleront pour moi." }, { "{moi}. Mon clan, c'est la Horde." },
-        { "{moi}. Mes pères ont connu les chaînes. Pas moi." }, { "{moi}, de Durotar." }, { "Lok'tar. {moi}." },
-        { "{moi}. Je ne plie pas, je ne fuis pas." },
+        { "Throm-Ka. Je suis {me}." }, { "{me}. Mes actes parleront pour moi." }, { "{me}. Mon clan, c'est la Horde." },
+        { "{me}. Mes pères ont connu les chaînes. Pas moi." }, { "{me}, de Durotar." }, { "Lok'tar. {me}." },
+        { "{me}. Je ne plie pas, je ne fuis pas." },
     },
     friend = {
-        { "Throm-Ka, {cible} !" }, { "Le clan est plus fort, à présent." }, { "Frères d'armes un jour, frères d'armes toujours.", "homme moihomme" }, { "Les ancêtres ont veillé sur nos routes." },
+        { "Throm-Ka, {target} !" }, { "Le clan est plus fort, à présent." }, { "Frères d'armes un jour, frères d'armes toujours.", "man selfman" }, { "Les ancêtres ont veillé sur nos routes." },
         { "Lok'tar ! Le feu de camp nous attend." }, { "Un ami de guerre vaut dix cousins." }, { "Bien. Il me manquait un bras solide." },
         { "La Horde rassemble toujours les siens." },
     },
@@ -246,13 +246,13 @@ speech = {
         { "Les ancêtres veulent du spectacle." }, { "Pour Orgrimmar !" },
     },
     victory = {
-        { "Lok'tar !" }, { "L'honneur est sauf." }, { "Une belle bataille. Les ancêtres ont souri." }, { "La Horde est plus forte, ce soir.", "soir" }, { "Ils se sont bien battus. Nous, mieux." },
+        { "Lok'tar !" }, { "L'honneur est sauf." }, { "Une belle bataille. Les ancêtres ont souri." }, { "La Horde est plus forte, ce soir.", "evening" }, { "Ils se sont bien battus. Nous, mieux." },
         { "Force et honneur." }, { "La Horde l'emporte !", nil, "mysterious" }, { "Un ennemi de moins, une histoire de plus." },
         { "Bon travail." }, { "Que leur mort soit chantée. Ils l'ont méritée." }, { "Mes bras en redemandent." },
     },
     thanks = {
         { "Merci. Sur mon honneur, je m'en souviendrai." }, { "Le clan n'oublie pas. Merci." }, { "Merci. C'est une dette d'honneur." },
-        { "Merci. Un orc ne le dit pas deux fois." }, { "Merci. C'était un geste d'honneur." }, { "Merci. Au prochain combat, on sera deux.", nil, "pnj" },
+        { "Merci. Un orc ne le dit pas deux fois." }, { "Merci. C'était un geste d'honneur." }, { "Merci. Au prochain combat, on sera deux.", nil, "npc" },
         { "Merci. Les ancêtres ont vu." },
     },
     farewell = {
@@ -264,28 +264,28 @@ speech = {
 
 V.Troll = { accent = "isles",
 manners = {
-    { "et lance d'une voix traînante", nil, nil, "voix", voiced = true }, { "et dit avec l'accent des îles", nil, nil, "voix", voiced = true },
-    { "et ricane doucement avant de dire", nil, "noble", "voix", voiced = true }, { "et dit en traînant sur chaque mot", nil, nil, "voix", voiced = true },
+    { "et lance d'une voix traînante", nil, nil, "voice", voiced = true }, { "et dit avec l'accent des îles", nil, nil, "voice", voiced = true },
+    { "et ricane doucement avant de dire", nil, "noble", "voice", voiced = true }, { "et dit en traînant sur chaque mot", nil, nil, "voice", voiced = true },
 },
 speech = {
     greet = {
-        { "Ça va bien, mec ?", "homme", "noble pnj" }, { "Taz'dingo !", nil, "mysterious" }, { "Les loas ont l'œil sur nous." }, { "Les esprits sont de bonne humeur, aujourd'hui.", nil, "nuit" }, { "Tout doux. On a le temps.", nil, "noble" },
-        { "Le gris-gris a chauffé, ça veut dire bonne rencontre.", nil, "noble" }, { "Hé, salut, mec.", "homme", "noble" }, { "Hé, l'ami, ça roule ?", "homme", "noble pnj" },
-        { "Alors, quoi de neuf par ici ?" }, { "Il fait un temps à parler aux esprits." }, { "Rien ne presse, mec. Rien ne presse jamais.", "homme", "noble" },
-        { "Quelque chose qui pique, et beaucoup.", "aubergiste", "noble" }, { "Une belle tête à porter bonheur, ça.", nil, "noble pnj" }, { "Les tambours disent du bien de cet endroit.", nil, "sombre" },
+        { "Ça va bien, mec ?", "man", "noble npc" }, { "Taz'dingo !", nil, "mysterious" }, { "Les loas ont l'œil sur nous." }, { "Les esprits sont de bonne humeur, aujourd'hui.", nil, "night" }, { "Tout doux. On a le temps.", nil, "noble" },
+        { "Le gris-gris a chauffé, ça veut dire bonne rencontre.", nil, "noble" }, { "Hé, salut, mec.", "man", "noble" }, { "Hé, l'ami, ça roule ?", "man", "noble npc" },
+        { "Alors, quoi de neuf par ici ?" }, { "Il fait un temps à parler aux esprits." }, { "Rien ne presse, mec. Rien ne presse jamais.", "man", "noble" },
+        { "Quelque chose qui pique, et beaucoup.", "innkeeper", "noble" }, { "Une belle tête à porter bonheur, ça.", nil, "noble npc" }, { "Les tambours disent du bien de cet endroit.", nil, "grim" },
     },
     present = {
-        { "{moi}. Les Darkspear, c'est ma famille." }, { "Moi, c'est {moi}. Les loas me connaissent bien." }, { "Moi, c'est {moi}, mec.", "homme", "noble" },
-        { "{moi}, des Darkspear. Le vaudou, c'est de famille." }, { "{moi}. Ma grand-mère l'a lu dans les os." }, { "{moi}. Les esprits m'appellent autrement.", nil, "jovial" },
-        { "Taz'dingo ! C'est {moi} !", nil, "noble mysterious" },
+        { "{me}. Les Darkspear, c'est ma famille." }, { "Moi, c'est {me}. Les loas me connaissent bien." }, { "Moi, c'est {me}, mec.", "man", "noble" },
+        { "{me}, des Darkspear. Le vaudou, c'est de famille." }, { "{me}. Ma grand-mère l'a lu dans les os." }, { "{me}. Les esprits m'appellent autrement.", nil, "jovial" },
+        { "Taz'dingo ! C'est {me} !", nil, "noble mysterious" },
     },
     friend = {
-        { "Taz'dingo ! Quelle surprise !", nil, "mysterious" }, { "Les loas me l'avaient dit." }, { "Ça fait plaisir, mec !", "homme", "noble" }, { "Les esprits t'aiment bien, on dirait.", "rustre" }, { "Les esprits vous aiment bien, on dirait.", nil, "rustre" },
-        { "Les os l'avaient dit. Les os ont toujours raison." }, { "Les tambours vont jouer, ce soir.", "soir" }, { "Ah ouais ! Ça, c'est un bon présage.", nil, "noble mysterious" },
+        { "Taz'dingo ! Quelle surprise !", nil, "mysterious" }, { "Les loas me l'avaient dit." }, { "Ça fait plaisir, mec !", "man", "noble" }, { "Les esprits t'aiment bien, on dirait.", "rough" }, { "Les esprits vous aiment bien, on dirait.", nil, "rough" },
+        { "Les os l'avaient dit. Les os ont toujours raison." }, { "Les tambours vont jouer, ce soir.", "evening" }, { "Ah ouais ! Ça, c'est un bon présage.", nil, "noble mysterious" },
         { "Ça fait plaisir de voir un visage ami." }, { "On est de la même tribu, maintenant." },
     },
     toast = {
-        { "Aux loas !" }, { "Une goutte pour les esprits, le reste pour nous." }, { "Ça, c'est du bon vaudou." }, { "Bois un coup, mec !", "homme rustre" },
+        { "Aux loas !" }, { "Une goutte pour les esprits, le reste pour nous." }, { "Ça, c'est du bon vaudou." }, { "Bois un coup, mec !", "man rough" },
         { "Aux Darkspear !" }, { "Un peu de feu dans le gosier, ça chasse les mauvais esprits." }, { "Aux ancêtres, qui ont soif aussi." },
         { "Ça sent le bon mélange, ça." }, { "Celui-là, même un mort le finirait !", nil, "noble mysterious" },
     },
@@ -295,44 +295,44 @@ speech = {
         { "Le vaudou d'abord, les coups après." }, { "Le mauvais œil est sur eux." },
     },
     victory = {
-        { "Taz'dingo ! Bien combattu !", nil, "mysterious" }, { "Le vaudou est avec nous." }, { "Les loas sont contents." }, { "Bien combattu, mec.", "homme", "noble" },
-        { "Les esprits ont bien mangé." }, { "Joli travail, mec.", "homme", "noble" }, { "Le mauvais œil a fait son travail." },
+        { "Taz'dingo ! Bien combattu !", nil, "mysterious" }, { "Le vaudou est avec nous." }, { "Les loas sont contents." }, { "Bien combattu, mec.", "man", "noble" },
+        { "Les esprits ont bien mangé." }, { "Joli travail, mec.", "man", "noble" }, { "Le mauvais œil a fait son travail." },
         { "Les Darkspear savent encore se battre." }, { "C'était écrit dans les os." }, { "Tranquille. Tout ça, c'était tranquille.", nil, "noble" },
     },
     thanks = {
-        { "Merci, mec.", "homme", "noble" }, { "Que les loas rendent ça au centuple. Merci." }, { "Les esprits ont tout vu. Merci." }, { "Merci. Ça, c'est du bon vaudou." },
+        { "Merci, mec.", "man", "noble" }, { "Que les loas rendent ça au centuple. Merci." }, { "Les esprits ont tout vu. Merci." }, { "Merci. Ça, c'est du bon vaudou." },
         { "Merci. Les bons gestes font les bons esprits." }, { "Merci. Ma tribu saura." }, { "Merci. Ça mérite un bon gris-gris." },
         { "Taz'dingo ! Merci !", nil, "mysterious" },
     },
     farewell = {
-        { "Que les loas gardent l'œil ouvert." }, { "Les esprits veillent. Moi, je vais dormir.", "nuit" }, { "Méfiance avec le vaudou des autres." }, { "On se revoit, mec.", "homme", "noble" }, { "Tranquille, hein. Toujours tranquille." },
+        { "Que les loas gardent l'œil ouvert." }, { "Les esprits veillent. Moi, je vais dormir.", "night" }, { "Méfiance avec le vaudou des autres." }, { "On se revoit, mec.", "man", "noble" }, { "Tranquille, hein. Toujours tranquille." },
         { "Que le mauvais œil regarde ailleurs." }, { "Les tambours m'appellent." }, { "Les esprits connaissent le chemin." },
-        { "Doucement sur la route. Doucement.", nil, "pnj" }, { "Que les esprits protègent ceux qui marchent." }, { "Que les loas soient de bonne humeur." },
+        { "Doucement sur la route. Doucement.", nil, "npc" }, { "Que les esprits protègent ceux qui marchent." }, { "Que les loas soient de bonne humeur." },
     },
 } }
 
 V.Tauren = { accent = "calm",
 manners = {
-    { "et dit lentement", nil, nil, "voix", voiced = true }, { "et dit d'une voix profonde", nil, nil, "voix", voiced = true },
-    { "et marque un long silence avant de dire", nil, nil, "voix", voiced = true }, { "et dit d'une voix grave et douce", nil, nil, "voix", voiced = true },
+    { "et dit lentement", nil, nil, "voice", voiced = true }, { "et dit d'une voix profonde", nil, nil, "voice", voiced = true },
+    { "et marque un long silence avant de dire", nil, nil, "voice", voiced = true }, { "et dit d'une voix grave et douce", nil, nil, "voice", voiced = true },
 },
 speech = {
     greet = {
-        { "Que la Terre-mère vous garde.", nil, "rustre" }, { "Que la Terre-mère te garde.", "rustre" }, { "La Terre-mère sourit à cette rencontre." }, { "Le vent sent bon, aujourd'hui.", "dehors", "sombre nuit" }, { "Prenons le temps. L'herbe ne pousse pas plus vite." },
-        { "An'she brille pour tous.", "jour dehors" }, { "Mu'sha veille sur nous.", "nuit dehors" },
-        { "Marchons en paix." }, { "Que vos ancêtres vous gardent.", nil, "rustre" }, { "Que la paix et la patience soient avec nous." },
-        { "Par les grands totems. Quelle rencontre.", nil, "pnj" }, { "Les anciens disent qu'une rencontre est un cadeau." }, { "L'air est bon, et la terre est calme.", "dehors", "sombre" },
-        { "Une tisane, et un siège solide.", "aubergiste" }, { "Ces bêtes se sentent en confiance.", "ecurie" }, { "La Terre-mère nous a menés au même endroit." },
+        { "Que la Terre-mère vous garde.", nil, "rough" }, { "Que la Terre-mère te garde.", "rough" }, { "La Terre-mère sourit à cette rencontre." }, { "Le vent sent bon, aujourd'hui.", "outdoors", "grim night" }, { "Prenons le temps. L'herbe ne pousse pas plus vite." },
+        { "An'she brille pour tous.", "day outdoors" }, { "Mu'sha veille sur nous.", "night outdoors" },
+        { "Marchons en paix." }, { "Que vos ancêtres vous gardent.", nil, "rough" }, { "Que la paix et la patience soient avec nous." },
+        { "Par les grands totems. Quelle rencontre.", nil, "npc" }, { "Les anciens disent qu'une rencontre est un cadeau." }, { "L'air est bon, et la terre est calme.", "outdoors", "grim" },
+        { "Une tisane, et un siège solide.", "innkeeper" }, { "Ces bêtes se sentent en confiance.", "stables" }, { "La Terre-mère nous a menés au même endroit." },
     },
     present = {
-        { "{moi}. J'ai grandi sous le ciel de Mulgore." }, { "{moi}. Les anciens ont choisi ce nom." }, { "On m'a nommé[|e] {moi}, un jour de grand vent." },
-        { "{moi}, des plaines de Mulgore." }, { "Que la terre entende mon nom : {moi}." }, { "{moi}. Je parle peu, mais j'écoute." },
-        { "{moi}. Mon totem marche avec moi." },
+        { "{me}. J'ai grandi sous le ciel de Mulgore." }, { "{me}. Les anciens ont choisi ce nom." }, { "On m'a nommé[|e] {me}, un jour de grand vent." },
+        { "{me}, des plaines de Mulgore." }, { "Que la terre entende mon nom : {me}." }, { "{me}. Je parle peu, mais j'écoute." },
+        { "{me}. Mon totem marche avec moi." },
     },
     friend = {
         { "La Terre-mère fait bien les choses." }, { "Le cercle est de nouveau complet." }, { "Les anciens demandaient des nouvelles." }, { "Les sentiers se recroisent toujours." },
         { "Le feu est plus chaud à plusieurs." }, { "Que la Terre-mère soit louée." }, { "L'herbe a repoussé, depuis." },
-        { "La Terre-mère a entendu mes prières." }, { "Asseyons-nous, et laissons venir les mots.", nil, "monte" },
+        { "La Terre-mère a entendu mes prières." }, { "Asseyons-nous, et laissons venir les mots.", nil, "mounted" },
     },
     toast = {
         { "À la Terre-mère, qui nous nourrit." }, { "Aux plaines, et à ceux qui les parcourent." }, { "Buvons lentement. C'est meilleur." }, { "Aux ancêtres, et à leur patience." },
@@ -346,7 +346,7 @@ speech = {
     },
     victory = {
         { "Que la terre reprenne ce qui est à elle." }, { "Honorons ce combat, puis oublions-le." }, { "Le calme est revenu. Écoutons-le." }, { "La Terre-mère nous a gardés debout." },
-        { "Rendons grâce à la Terre-mère." }, { "Que leurs esprits trouvent la paix." }, { "Le vent emporte déjà la poussière.", "dehors", "pluie neige sable" },
+        { "Rendons grâce à la Terre-mère." }, { "Que leurs esprits trouvent la paix." }, { "Le vent emporte déjà la poussière.", "outdoors", "rain snow sand" },
         { "La force ne sert qu'à protéger." }, { "Respirons. C'est fini." },
     },
     thanks = {
@@ -355,28 +355,28 @@ speech = {
         { "Merci. Mon cœur est grand, il a de la place pour ce souvenir." },
     },
     farewell = {
-        { "Que la plaine soit douce sous nos sabots.", "tauren" }, { "Que la Terre-mère veille sur cette route.", nil, "pnj" }, { "Les sentiers se recroisent toujours." }, { "Que l'herbe soit douce sous nos pas." },
+        { "Que la plaine soit douce sous nos sabots.", "tauren" }, { "Que la Terre-mère veille sur cette route.", nil, "npc" }, { "Les sentiers se recroisent toujours." }, { "Que l'herbe soit douce sous nos pas." },
         { "Que les pas soient légers, et le cœur aussi." }, { "La plaine est grande, mais on s'y retrouve." }, { "Que la Terre-mère nous réunisse." },
-        { "Il est temps de reprendre le sentier." }, { "An'she montrera la route.", nil, "soir nuit" },
+        { "Il est temps de reprendre le sentier." }, { "An'she montrera la route.", nil, "evening night" },
     },
 } }
 
 V.Scourge = { accent = "calm",
 manners = {
-    { "et dit d'une voix caverneuse", nil, nil, "voix", voiced = true }, { "et articule dans un craquement de mâchoire", nil, "noble", "voix", voiced = true },
-    { "et dit sans remuer les lèvres", nil, "jovial", "voix", voiced = true }, { "et grince", nil, nil, "voix", voiced = true },
+    { "et dit d'une voix caverneuse", nil, nil, "voice", voiced = true }, { "et articule dans un craquement de mâchoire", nil, "noble", "voice", voiced = true },
+    { "et dit sans remuer les lèvres", nil, "jovial", "voice", voiced = true }, { "et grince", nil, nil, "voice", voiced = true },
 },
 speech = {
     greet = {
-        { "La Dame noire observe." }, { "J'ai connu des tombes plus animées.", nil, "noble comptoir" }, { "Ne faites pas attention à l'odeur.", nil, "rustre" }, { "Tiens, un vivant. Ça se fait rare.", "homme", "mort pnj connu" }, { "Belle journée pour ne pas être mort. Pour certains.", "jour", "noble pluie neige sable" },
-        { "Encore debout. Moi aussi, contre toute attente." }, { "Ah. Quelqu'un.", nil, "connu ami" }, { "Merveilleux. De la compagnie." },
-        { "Qu'est-ce que c'est, encore ?", "rustre", "connu ami" }, { "Il paraît que l'air est frais. Ou chaud. Je ne sais plus.", "dehors" }, { "J'ai mis ma plus belle mâchoire pour sortir.", nil, "noble" },
-        { "Une chambre sans soleil, et sans prêtre.", "aubergiste", "noble" }, { "On dort mieux à Fossoyeuse. Beaucoup mieux.", nil, "ville" }, { "Rien de tel qu'une promenade, quand on a encore ses jambes.", "dehors" },
+        { "La Dame noire observe." }, { "J'ai connu des tombes plus animées.", nil, "noble counter" }, { "Ne faites pas attention à l'odeur.", nil, "rough" }, { "Tiens, un vivant. Ça se fait rare.", "man", "undead npc known" }, { "Belle journée pour ne pas être mort. Pour certains.", "day", "noble rain snow sand" },
+        { "Encore debout. Moi aussi, contre toute attente." }, { "Ah. Quelqu'un.", nil, "known companion" }, { "Merveilleux. De la compagnie." },
+        { "Qu'est-ce que c'est, encore ?", "rough", "known companion" }, { "Il paraît que l'air est frais. Ou chaud. Je ne sais plus.", "outdoors" }, { "J'ai mis ma plus belle mâchoire pour sortir.", nil, "noble" },
+        { "Une chambre sans soleil, et sans prêtre.", "innkeeper", "noble" }, { "On dort mieux à Fossoyeuse. Beaucoup mieux.", nil, "city" }, { "Rien de tel qu'une promenade, quand on a encore ses jambes.", "outdoors" },
     },
     present = {
-        { "{moi}. C'est ce que disait la pierre tombale." }, { "{moi}, des Réprouvés." }, { "{moi}. [Mort|Morte], mais bien [élevé|élevée]." },
-        { "{moi}. De mon vivant, c'était déjà mon nom." }, { "{moi}. J'ai perdu beaucoup de choses, mais pas ce nom." }, { "{moi}, de Fossoyeuse. On y dort très longtemps." },
-        { "{moi}. Ne cherchez pas mon pouls.", nil, "rustre" },
+        { "{me}. C'est ce que disait la pierre tombale." }, { "{me}, des Réprouvés." }, { "{me}. [Mort|Morte], mais bien [élevé|élevée]." },
+        { "{me}. De mon vivant, c'était déjà mon nom." }, { "{me}. J'ai perdu beaucoup de choses, mais pas ce nom." }, { "{me}, de Fossoyeuse. On y dort très longtemps." },
+        { "{me}. Ne cherchez pas mon pouls.", nil, "rough" },
     },
     friend = {
         { "Mon cœur battrait plus vite, s'il battait." }, { "Cela me réchauffe les os." }, { "Les vivants partent. Les vrais amis reviennent." },
@@ -400,36 +400,36 @@ speech = {
     },
     thanks = {
         { "Merci. Je l'emporterai dans ma prochaine tombe." }, { "Merci. Du fond de ce qui me sert de cœur." }, { "Merci. Même les morts ont de la mémoire." },
-        { "Ah. Merci. C'est… inhabituel." }, { "Merci. Peu de vivants en feraient autant.", nil, "mort" }, { "Merci. J'en aurais la larme à l'œil, si j'en avais encore." },
+        { "Ah. Merci. C'est… inhabituel." }, { "Merci. Peu de vivants en feraient autant.", nil, "undead" }, { "Merci. J'en aurais la larme à l'œil, si j'en avais encore." },
         { "Merci. Ce sera gravé sur ma prochaine pierre." }, { "Merci. Il fait moins froid, tout à coup." },
     },
     farewell = {
-        { "À bientôt. D'un côté ou de l'autre." }, { "Que la Dame noire veille sur nous." }, { "La tombe attendra." }, { "Je retourne à l'ombre. Le soleil m'abîme le teint.", "jour dehors", "sombre pluie neige sable" },
+        { "À bientôt. D'un côté ou de l'autre." }, { "Que la Dame noire veille sur nous." }, { "La tombe attendra." }, { "Je retourne à l'ombre. Le soleil m'abîme le teint.", "day outdoors", "grim rain snow sand" },
         { "Je m'en vais. En un seul morceau, si possible." }, { "On finit toujours par se retrouver. Six pieds plus bas." }, { "Que les vers patientent.", nil, "noble" },
-        { "J'ai l'éternité devant moi, mais pas ce soir.", "soir" }, { "Fossoyeuse m'attend. Elle attend tout le monde." },
+        { "J'ai l'éternité devant moi, mais pas ce soir.", "evening" }, { "Fossoyeuse m'attend. Elle attend tout le monde." },
     },
 } }
 
 V.Skyborne = { accent = "unworn",
 manners = {
-    { "et dit d'une voix aérienne", nil, "rustre", "voix", voiced = true }, { "et dit avec l'accent des hauteurs", nil, nil, "voix", voiced = true },
-    { "et dit en cherchant un nuage du regard", nil, "mysterious pluie neige sable", "voix", voiced = true }, { "et dit comme on parle au vent", nil, "rustre", "voix", voiced = true },
+    { "et dit d'une voix aérienne", nil, "rough", "voice", voiced = true }, { "et dit avec l'accent des hauteurs", nil, nil, "voice", voiced = true },
+    { "et dit en cherchant un nuage du regard", nil, "mysterious rain snow sand", "voice", voiced = true }, { "et dit comme on parle au vent", nil, "rough", "voice", voiced = true },
 },
 speech = {
     greet = {
-        { "Bon vent et ciel clair.", nil, "pluie neige sable" }, { "L'air est bien lourd, ici-bas." }, { "Le vent m'avait parlé de cette rencontre.", "dehors", "pnj" }, { "Enfin quelqu'un qui garde les pieds sur terre.", nil, "mysterious" }, { "Je m'habitue doucement aux escaliers.", nil, "mysterious" }, { "On m'avait dit que les gens d'en bas étaient aimables.", nil, "mysterious" },
-        { "Le ciel est d'humeur changeante.", "dehors" }, { "La marche, quelle drôle d'invention.", nil, "mysterious monte" }, { "Les vents vous saluent.", nil, "rustre" },
-        { "Le sol est dur, mais les gens sont doux.", nil, "pnj mysterious" }, { "Une fenêtre ouverte, et tout ira bien.", "auberge" },
-        { "Un lit près des toits, s'il en reste.", "aubergiste" }, { "Les esprits du vent soufflent dans le bon sens." },
+        { "Bon vent et ciel clair.", nil, "rain snow sand" }, { "L'air est bien lourd, ici-bas." }, { "Le vent m'avait parlé de cette rencontre.", "outdoors", "npc" }, { "Enfin quelqu'un qui garde les pieds sur terre.", nil, "mysterious" }, { "Je m'habitue doucement aux escaliers.", nil, "mysterious" }, { "On m'avait dit que les gens d'en bas étaient aimables.", nil, "mysterious" },
+        { "Le ciel est d'humeur changeante.", "outdoors" }, { "La marche, quelle drôle d'invention.", nil, "mysterious mounted" }, { "Les vents vous saluent.", nil, "rough" },
+        { "Le sol est dur, mais les gens sont doux.", nil, "npc mysterious" }, { "Une fenêtre ouverte, et tout ira bien.", "inn" },
+        { "Un lit près des toits, s'il en reste.", "innkeeper" }, { "Les esprits du vent soufflent dans le bon sens." },
     },
     present = {
-        { "{moi}, de l'île de Zéphras." }, { "{moi}. Je viens de plus haut que les nuages." }, { "{moi}, du peuple du ciel." },
-        { "{moi}. Le vent a porté ce nom jusqu'ici." }, { "{moi}. J'apprends encore à marcher sur la terre ferme." }, { "{moi}, de Zéphras. Il faut lever la tête pour voir mon île." },
-        { "{moi}. Mes ancêtres ont signé un pacte avec le vent." },
+        { "{me}, de l'île de Zéphras." }, { "{me}. Je viens de plus haut que les nuages." }, { "{me}, du peuple du ciel." },
+        { "{me}. Le vent a porté ce nom jusqu'ici." }, { "{me}. J'apprends encore à marcher sur la terre ferme." }, { "{me}, de Zéphras. Il faut lever la tête pour voir mon île." },
+        { "{me}. Mes ancêtres ont signé un pacte avec le vent." },
     },
     friend = {
         { "Le vent a tourné du bon côté." }, { "Les vents ramènent toujours ceux qu'on attend." }, { "Même au-dessus des nuages, on parlait de ce retour." },
-        { "Le ciel s'est éclairci d'un coup.", nil, "pluie neige sable" }, { "J'ai demandé au vent des nouvelles. Il en a donné de bonnes." }, { "Une brise de chez moi ne ferait pas plus de bien." },
+        { "Le ciel s'est éclairci d'un coup.", nil, "rain snow sand" }, { "J'ai demandé au vent des nouvelles. Il en a donné de bonnes." }, { "Une brise de chez moi ne ferait pas plus de bien." },
         { "Même les nuages se séparent, puis se retrouvent." },
     },
     toast = {
@@ -449,12 +449,12 @@ speech = {
     },
     thanks = {
         { "Les vents porteront ce geste loin. Merci." }, { "Merci. Mon cœur est plus léger." }, { "Merci. Le ciel a de la mémoire." },
-        { "Merci. Voilà qui vaut un vent favorable." }, { "Merci. Que les esprits du vent s'en souviennent." }, { "Merci. Ce geste élève celui qui le fait.", nil, "rustre" },
+        { "Merci. Voilà qui vaut un vent favorable." }, { "Merci. Que les esprits du vent s'en souviennent." }, { "Merci. Ce geste élève celui qui le fait.", nil, "rough" },
         { "Merci. Un tel cœur mériterait des ailes." },
     },
     farewell = {
         { "Que les vents soient favorables." }, { "Le vent m'appelle ailleurs." }, { "Un souffle nous réunira." }, { "Je retourne là où l'air est plus léger." },
-        { "Que nul orage ne barre la route." }, { "Que les vents vous guident.", nil, "rustre" }, { "Que les vents te guident.", "rustre" }, { "Les vents de chez moi veillent sur les voyageurs." },
+        { "Que nul orage ne barre la route." }, { "Que les vents vous guident.", nil, "rough" }, { "Que les vents te guident.", "rough" }, { "Les vents de chez moi veillent sur les voyageurs." },
         { "Le vent tourne, et moi avec." }, { "Il suffit de lever les yeux pour penser à moi.", nil, "mysterious" }, { "Vent arrière, et nuages hauts." },
         { "Zéphras me manque. Je vais prendre un peu de hauteur." },
     },
@@ -490,6 +490,6 @@ local CALM = { { " !", "." } }
 -- An accent only bears on these tones: a noble dwarf minds their language, and only the rough tone has words to mend.
 FRP.ACCENTS.fr = {
     rules = { isles = ISLES, worn = WORN, light = LIGHT, unworn = UNWORN, calm = CALM },
-    tones = { isles = { rustre = true, jovial = true }, worn = { rustre = true, jovial = "light" }, unworn = { rustre = true },
-        calm = { noble = true, rustre = true, mysterious = true, jovial = true } },
+    tones = { isles = { rough = true, jovial = true }, worn = { rough = true, jovial = "light" }, unworn = { rough = true },
+        calm = { noble = true, rough = true, mysterious = true, jovial = true } },
 }

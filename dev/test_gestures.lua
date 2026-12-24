@@ -55,7 +55,7 @@ assert(labels() == "Remercier, S'incliner, Remercier …, Ignorer", labels())
 
 -- The player's own gesture, offered in reply to smiles; a library gesture added to jokes.
 local own = FRP.addCustomGesture("Clin d'œil")
-ForeverRPCharDB.lines = { [own] = { "cligne de l'œil vers {cible}." } }
+ForeverRPCharDB.lines = { [own] = { "cligne de l'œil vers {target}." } }
 FRP.setReply(own, "kindness", true)
 emote("Aldric Ventegris vous sourit.", "Aldric Ventegris", ALDRIC)
 assert(labels() == "Sourire, Rougir, Clin d'œil …, Ignorer", labels())
@@ -138,15 +138,15 @@ local isNoble = false
 for _, act in ipairs(FRP.PIECES.fr.noble.gestures.thanks.acts) do isNoble = isNoble or act == pieces[1] end
 assert(isNoble, noble)
 -- Elision before a vowel, accented or not; not before a consonant.
-local function say(line, name) return FRP.renderGesture(line, 2, { cible = name }) end
-assert(say("prend congé de {cible}.", "Aldric") == "prend congé d'Aldric.")
-assert(say("s'assure que {cible} va bien.", "Élise") == "s'assure qu'Élise va bien.")
-assert(say("prend congé de {cible}.", "Brenna") == "prend congé de Brenna.")
+local function say(line, name) return FRP.renderGesture(line, 2, { target = name }) end
+assert(say("prend congé de {target}.", "Aldric") == "prend congé d'Aldric.")
+assert(say("s'assure que {target} va bien.", "Élise") == "s'assure qu'Élise va bien.")
+assert(say("prend congé de {target}.", "Brenna") == "prend congé de Brenna.")
 playerSex = 3
-assert(FRP.renderGesture("s'avance, l'air [ravi|ravie], vers {cible}.", 2, { cible = "Brenna" }) == "s'avance, l'air ravie, vers Brenna.")
+assert(FRP.renderGesture("s'avance, l'air [ravi|ravie], vers {target}.", 2, { target = "Brenna" }) == "s'avance, l'air ravie, vers Brenna.")
 playerSex = 2
 -- The player's own lines replace the tone's.
-ForeverRPCharDB.lines = { thanks = { "remercie {cible} d'un clin d'œil." } }
+ForeverRPCharDB.lines = { thanks = { "remercie {target} d'un clin d'œil." } }
 assert(FRP.chooseLine("thanks", { name = "Brenna", sex = 3 }) == "remercie Brenna d'un clin d'œil.")
 
 -- Other players' tooltip: where and when you met them.
@@ -169,10 +169,10 @@ local c, linesPage = open("lines")
 c.add.scripts.OnClick()
 c.checks.greeting:SetChecked(true)
 c.checks.greeting.scripts.OnClick(c.checks.greeting)
-c.box:SetText("ôte son chapeau devant {cible}.\n\n")
+c.box:SetText("ôte son chapeau devant {target}.\n\n")
 c.box.scripts.OnEditFocusLost()
 local mine = FRP.customGestures()[1]
-assert(mine and ForeverRPCharDB.lines[mine.id][1] == "ôte son chapeau devant {cible}." and FRP.isReply(mine.id, "greeting"))
+assert(mine and ForeverRPCharDB.lines[mine.id][1] == "ôte son chapeau devant {target}." and FRP.isReply(mine.id, "greeting"))
 -- Offered for the target too, if one wants; going to another gesture saves what was typed.
 assert(not labels():find("Mon geste"))
 c.onBar:SetChecked(true)
@@ -244,7 +244,7 @@ assert(r.gestureChecks().thanks == boxes)
 -- does not inherit its replies.
 ForeverRPCharDB.lines = {}
 local gone = FRP.addCustomGesture("Clin d'œil")
-ForeverRPCharDB.lines[gone] = { "cligne de l'œil vers {cible}." }
+ForeverRPCharDB.lines[gone] = { "cligne de l'œil vers {target}." }
 FRP.setTokenGesture("WAVE", gone, true)
 wave()
 local winks
@@ -261,13 +261,13 @@ assert(FRP.addCustomGesture("Encore") ~= gone)
 while FRP.customGestures()[1] do FRP.removeCustomGesture(FRP.customGestures()[1].id) end
 
 -- One's own line, longer than the chat allows once the place is in.
-ForeverRPCharDB.lines = { thanks = { ("é"):rep(60) .. " {lieu} {lieu} {lieu} {lieu} {lieu} {lieu} {lieu}" } }
+ForeverRPCharDB.lines = { thanks = { ("é"):rep(60) .. " {place} {place} {place} {place} {place} {place} {place}" } }
 assert(#FRP.chooseLine("thanks", { name = "Brenna", sex = 3 }) <= 255)
 
 -- A new line saved in the page is on the bar at once.
 open("lines")
 while c.pick.text ~= FRP.gestureLabel("thanks") .. "  >" do c.pick.scripts.OnClick() end
-c.box:SetText("remercie {cible} tout bas.")
+c.box:SetText("remercie {target} tout bas.")
 linesPage.scripts.OnHide()
 local shown
 for _, b in ipairs(ForeverRPBar.buttons) do if b:IsShown() and b.entry.label == "Remercier" then shown = b.entry.preview end end
@@ -317,20 +317,20 @@ local function play(gesture, to)
     return emotesDone[1] and emotesDone[1].token, chatSent[1]
 end
 -- By default the movement, aimed at the person, then the whole line; the movement suits the words of the line, not what is said.
-own("greet", "lève la main vers {cible} : « Tête de bois ! »")
+own("greet", "lève la main vers {target} : « Tête de bois ! »")
 local move, said = play("greet")
 assert(move == "HAIL" and emotesDone[1].target == "Lena Clairval" and said.kind == "EMOTE" and said.text:find("^lève la main vers Lena"))
-for line, expected in pairs({ ["hoche la tête vers {cible}."] = "NOD", ["s'incline devant {cible}."] = "BOW", ["lève sa chope vers {cible}."] = "DRINK",
-    ["applaudit {cible}."] = "CLAP", ["exécute une révérence devant {cible}."] = "BOW" }) do
+for line, expected in pairs({ ["hoche la tête vers {target}."] = "NOD", ["s'incline devant {target}."] = "BOW", ["lève sa chope vers {target}."] = "DRINK",
+    ["applaudit {target}."] = "CLAP", ["exécute une révérence devant {target}."] = "BOW" }) do
     own("greet", line)
     assert(play("greet") == expected, line)
 end
 -- The spoken words alone, aloud; the movement alone when there is none; a gesture without movement nor words is told whole.
 ForeverRPDB.settings = { telling = "words" }
-own("greet", "lève la main vers {cible} : « Salut, {cible} ! »")
+own("greet", "lève la main vers {target} : « Salut, {target} ! »")
 move, said = play("greet")
 assert(move == "HAIL" and said.kind == "SAY" and said.text == "Salut, Lena !")
-own("greet", "lève la main vers {cible}.")
+own("greet", "lève la main vers {target}.")
 move, said = play("greet")
 assert(move == "HAIL" and said == nil)
 local mine_ = FRP.addCustomGesture("Songe")
@@ -395,9 +395,9 @@ asked = FRP.gestureSources.reply
 fire("CHAT_MSG_EMOTE", "serre la main de Borin.", "Aldric Ventegris", "", "", "", "", 0, 0, "", 0, 43, ALDRIC)
 assert(asked.title:find("Brenna") and FRP.gestureSources.reply == asked)
 -- The player's own words: any quotation marks, several speeches, refusals, names and markup that must not count.
-for line, expected in pairs({ ['lève la main vers {cible} : "Tête de bois !"'] = "HAIL", ["salue {cible} : “Hoche donc !”"] = "HAIL", ["secoue la tête."] = "NO",
-    ["fait non de la tête."] = "NO", ["accueille {cible} d'une robuste étreinte."] = "HAIL", ["coupe la parole à {cible}."] = "HAIL",
-    ["s’incline devant {cible}."] = "BOW", ["regarde {salutation}."] = "HAIL" }) do
+for line, expected in pairs({ ['lève la main vers {target} : "Tête de bois !"'] = "HAIL", ["salue {target} : “Hoche donc !”"] = "HAIL", ["secoue la tête."] = "NO",
+    ["fait non de la tête."] = "NO", ["accueille {target} d'une robuste étreinte."] = "HAIL", ["coupe la parole à {target}."] = "HAIL",
+    ["s’incline devant {target}."] = "BOW", ["regarde {salutation}."] = "HAIL" }) do
     own("greet", line)
     local got = play("greet")
     assert(got == expected, line .. " " .. tostring(got))
@@ -417,5 +417,5 @@ C_ChatInfo.InChatMessagingLockdown = locked
 FRP.meet("Player-1-0060", "Orik")
 ForeverRPDB.encounters["Player-1-0060"].first = time() - 7200
 local flags = FRP.situation("present", { name = "Orik", sex = 2, guid = "Player-1-0060" })
-assert(flags.inconnu and not flags.connu)
+assert(flags.stranger and not flags.known)
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

@@ -2,8 +2,8 @@ local _, FRP = ...
 
 -- Spanish (esES and esMX): the sentence of the moment, added to the drafts of the journal (Drafts.lua), by subject and tone.
 FRP.addLanguage("es", { moments = {
-    pluie = {
-        rustre = {
+    rain = {
+        rough = {
             "Llueve de lo lindo. Estoy [calado|calada] hasta los huesos.",
             "Menudo chaparrón. La tinta se me corre y yo maldigo.",
             "Agua por arriba, barro por abajo. Qué delicia.",
@@ -32,8 +32,8 @@ FRP.addLanguage("es", { moments = {
             "He intentado esquivar las gotas. Van ganando ellas.",
         },
     },
-    neige = {
-        rustre = {
+    snow = {
+        rough = {
             "Está nevando. Los copos se me cuelan por el cogote.",
             "Nieve y más nieve. Como si hiciera falta.",
             "Nieva con ganas. Escribo con los dedos tiesos.",
@@ -62,8 +62,8 @@ FRP.addLanguage("es", { moments = {
             "Cae nieve y se me ocurren guerras de bolas magníficas.",
         },
     },
-    sable = {
-        rustre = {
+    sand = {
+        rough = {
             "Arena en los ojos, en la boca y donde no digo.",
             "Vaya polvareda. No veo ni mis propias narices.",
             "Mastico arena a cada palabra. Asco de tormenta.",
@@ -84,8 +84,8 @@ FRP.addLanguage("es", { moments = {
             "Si alguien me busca, soy el montículo que tose.",
         },
     },
-    matin = {
-        rustre = {
+    morning = {
+        rough = {
             "Temprano es. Todavía tengo la cabeza espesa.",
             "Madrugar no es lo mío, pero aquí estoy.",
             "Tan de mañana, que no me hablen muy alto.",
@@ -114,8 +114,8 @@ FRP.addLanguage("es", { moments = {
             "Amanezco con energía. Se me pasará, tranquilidad.",
         },
     },
-    jour = {
-        rustre = {
+    day = {
+        rough = {
             "Pleno día. No hay excusa para hacer el vago.",
             "Queda jornada por delante. A moverse.",
             "Sol arriba o sol tapado, sigo en la brecha.",
@@ -140,8 +140,8 @@ FRP.addLanguage("es", { moments = {
             "Llevo un rato muy [aplicado|aplicada]. Que conste por escrito.",
         },
     },
-    soir = {
-        rustre = {
+    evening = {
+        rough = {
             "Ya va tocando aflojar el paso y sentarse.",
             "Cae la tarde. Un guiso caliente no estaría mal.",
             "A esta hora me pesa todo el día encima.",
@@ -170,8 +170,8 @@ FRP.addLanguage("es", { moments = {
             "Mis ganas de trabajar ya se han ido a cenar.",
         },
     },
-    nuit = {
-        rustre = {
+    night = {
+        rough = {
             "Es tardísimo. La gente sensata ya está recogida.",
             "Escribo medio a tientas. Menuda hora.",
             "De noche, ojo abierto y pocas tonterías.",
@@ -200,8 +200,8 @@ FRP.addLanguage("es", { moments = {
             "Tan tarde y yo tan [despierto|despierta]. Alguien me lo explique.",
         },
     },
-    auberge = {
-        rustre = {
+    inn = {
+        rough = {
             "Una posada, un banco y que no me muevan.",
             "Aquí al menos hay techo y huele a puchero.",
             "Por fin descanso las posaderas. Ya era hora.",
@@ -230,8 +230,8 @@ FRP.addLanguage("es", { moments = {
             "Prometo levantarme enseguida. Es decir, nunca.",
         },
     },
-    ville = {
-        rustre = {
+    city = {
+        rough = {
             "Tanto trasiego de ciudad me deja las patas molidas.",
             "En la gran ciudad hay que vigilar la bolsa.",
             "Calles y más calles. A mí que me den un camino de tierra.",
@@ -256,8 +256,8 @@ FRP.addLanguage("es", { moments = {
             "Aquí hay tiendas suficientes para arruinar a cualquiera.",
         },
     },
-    froid = {
-        rustre = {
+    cold = {
+        rough = {
             "Hace un frío que pela. Escribo a trompicones.",
             "La nieve del suelo cruje y la tinta se espesa.",
             "Tierra helada. Aquí quien se para, se queda tieso.",
@@ -282,8 +282,8 @@ FRP.addLanguage("es", { moments = {
             "Sueño con una sopa del tamaño de un barril.",
         },
     },
-    chaud = {
-        rustre = {
+    hot = {
+        rough = {
             "Un calor de mil demonios. Me estoy asando.",
             "Ni una sombra decente en este secarral.",
             "Tengo el gaznate como un estropajo viejo.",
@@ -308,8 +308,8 @@ FRP.addLanguage("es", { moments = {
             "Con este calor, hasta la tinta quiere darse un baño.",
         },
     },
-    sombre = {
-        rustre = {
+    grim = {
+        rough = {
             "Tierra lúgubre. No aparto la mano del arma.",
             "Aquí hasta los árboles tienen mala cara.",
             "Da grima este paraje, para qué negarlo.",
@@ -334,8 +334,8 @@ FRP.addLanguage("es", { moments = {
             "Con unas cortinas de colores, esta tierra ganaría muchísimo.",
         },
     },
-    foret = {
-        rustre = {
+    woods = {
+        rough = {
             "Árboles más viejos que mis abuelos. Impone, la verdad.",
             "Mucha raíz traicionera en este bosque. Ojo al andar.",
             "Qué frondoso está esto. Casi me ablando.",
@@ -360,8 +360,8 @@ FRP.addLanguage("es", { moments = {
             "He dicho una bobada en voz alta y ningún árbol protesta. Buen público.",
         },
     },
-    aprescombat = {
-        rustre = {
+    afterfight = {
+        rough = {
             "Todavía me tiemblan los brazos de la gresca.",
             "Vengo de andar a golpes. Dame un respiro.",
             "Menudo zafarrancho hace nada. Sigo en guardia.",
@@ -390,8 +390,8 @@ FRP.addLanguage("es", { moments = {
             "Ha habido jaleo hace un suspiro. Qué sofoco.",
         },
     },
-    revenant = {
-        rustre = {
+    returned = {
+        rough = {
             "Hace nada estaba en el otro barrio. Todavía me dura el susto.",
             "Recién [vuelto|vuelta] de entre los muertos, y sin ganas de charla.",
             "Me noto raro el pellejo desde que he vuelto.",
@@ -416,8 +416,8 @@ FRP.addLanguage("es", { moments = {
             "Me palpo por si me he dejado algo en el más allá.",
         },
     },
-    monte = {
-        rustre = {
+    mounted = {
+        rough = {
             "Desde la montura se ve todo y duele el trasero.",
             "Mi bicho trota y la pluma hace garabatos.",
             "A lomos voy, que para andar ya habrá tiempo.",
@@ -443,7 +443,7 @@ FRP.addLanguage("es", { moments = {
         },
     },
     metal = {
-        rustre = {
+        rough = {
             "Tanto hierro encima me tiene [molido|molida].",
             "La armadura roza justo donde más fastidia.",
             "Sueno como un carro de cacharros al moverme.",
@@ -464,8 +464,8 @@ FRP.addLanguage("es", { moments = {
             "Me sacudo como un perro y la armadura no se da por aludida.",
         },
     },
-    cape = {
-        rustre = {
+    cloak = {
+        rough = {
             "La capa se engancha en todo lo que pilla.",
             "Me arrebujo en la capa y a callar.",
             "Este trapo a la espalda ya es casi de la familia.",
@@ -486,8 +486,8 @@ FRP.addLanguage("es", { moments = {
             "¡Qué vuelo tiene esta capa! Giro dos veces por gusto.",
         },
     },
-    groupe = {
-        rustre = {
+    group = {
+        rough = {
             "Voy en cuadrilla. Espero que nadie se despiste.",
             "Ahora somos una tropa. A ver cuánto dura el orden.",
             "Ando en compañía, y habrá que aguantarse.",
@@ -516,8 +516,8 @@ FRP.addLanguage("es", { moments = {
             "Ir en pandilla mejora cualquier camino, incluso el equivocado.",
         },
     },
-    jourplein = {
-        rustre = {
+    fullday = {
+        rough = {
             "Vaya día llevo. No paran de pasar cosas.",
             "La hoja se me queda corta, y eso que abrevio.",
             "Con este trajín ya no me cabe nada en la mollera.",
@@ -542,8 +542,8 @@ FRP.addLanguage("es", { moments = {
             "Con tanto apunte, se me ha dormido hasta la mano.",
         },
     },
-    voiledhiver = {
-        rustre = {
+    winterveil = {
+        rough = {
             "El Festival de Invierno me está ablandando. Qué vergüenza.",
             "Con tanto villancico se me pega la tonadilla.",
             "Luces, lazos y dulces por el Festival de Invierno. Pasable.",
@@ -564,8 +564,8 @@ FRP.addLanguage("es", { moments = {
             "Entre dulces y lazos, hoy soy pura ternura.",
         },
     },
-    solstice = {
-        rustre = {
+    midsummer = {
+        rough = {
             "Con las hogueras del Solsticio, no hay quien pare quieto.",
             "Festival de Fuego. Que nadie me arrime una antorcha.",
         },
@@ -582,8 +582,8 @@ FRP.addLanguage("es", { moments = {
             "Mientras duren las hogueras, me declaro chispeante.",
         },
     },
-    sanssaint = {
-        rustre = {
+    hallowsend = {
+        rough = {
             "Halloween anda suelto. Al que me asuste, le atizo.",
             "Me he hinchado a caramelos. Cosas de estas fechas.",
         },
@@ -600,8 +600,8 @@ FRP.addLanguage("es", { moments = {
             "Por un puñado de dulces pongo voz de espectro.",
         },
     },
-    amour = {
-        rustre = {
+    love = {
+        rough = {
             "Dicen que hay Amor en el aire. A mí me hace estornudar.",
             "Tanto corazoncito colgado me empalaga.",
         },
@@ -618,8 +618,8 @@ FRP.addLanguage("es", { moments = {
             "Con Amor en el aire, hasta mi sombra me hace ojitos.",
         },
     },
-    enfants = {
-        rustre = {
+    children = {
+        rough = {
             "Semana de los Niños. No me cambio por quien los cuida.",
             "Estos días hay que mirar dónde se pisa, con tanto crío.",
         },
@@ -636,8 +636,8 @@ FRP.addLanguage("es", { moments = {
             "¡A jugar! La fiesta de los críos no admite caras largas.",
         },
     },
-    artifices = {
-        rustre = {
+    fireworks = {
+        rough = {
             "Con tanto cohete no me oigo ni refunfuñar.",
             "Pum, pam y olor a pólvora. Menuda juerga.",
         },
@@ -654,8 +654,8 @@ FRP.addLanguage("es", { moments = {
             "Un petardo me ha hecho saltar con gran elegancia.",
         },
     },
-    jardin = {
-        rustre = {
+    noblegarden = {
+        rough = {
             "Jardín Noble. Ya he mirado debajo de tres matas.",
             "Huevos escondidos por doquier. Como pise uno, gruño.",
         },
@@ -672,8 +672,8 @@ FRP.addLanguage("es", { moments = {
             "En pleno Jardín Noble, me he sentado sobre algo que crujía.",
         },
     },
-    lunaire = {
-        rustre = {
+    lunar = {
+        rough = {
             "Festival Lunar. Vaya un recuerdo para los abuelos.",
             "Los viejos tienen su fiesta. Bien ganada la tienen.",
         },
@@ -690,8 +690,8 @@ FRP.addLanguage("es", { moments = {
             "Los ancestros reparten sabiduría. A ver si me toca ración.",
         },
     },
-    moissons = {
-        rustre = {
+    harvest = {
+        rough = {
             "Festival de la Cosecha. Primero un bocado por los caídos.",
             "Buen pan el de la Cosecha. Se mastica pensando en los que faltan.",
         },
@@ -708,8 +708,8 @@ FRP.addLanguage("es", { moments = {
             "Mi panza celebra la Cosecha con todos los honores.",
         },
     },
-    sombrelune = {
-        rustre = {
+    darkmoon = {
+        rough = {
             "La Feria de la Luna Negra anda por ahí. Ojo con la bolsa.",
             "Con la Feria abierta, todo huele a fritanga y a engaño.",
         },

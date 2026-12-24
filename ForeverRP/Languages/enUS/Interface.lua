@@ -224,7 +224,7 @@ local ui = {
 
 FRP.addLanguage("en", {
     ui = ui,
-    tones = { noble = "Noble", rustre = "Rough", mysterious = "Mysterious", jovial = "Jovial" },
+    tones = { noble = "Noble", rough = "Rough", mysterious = "Mysterious", jovial = "Jovial" },
     gestures = { present = "Introduce", greet = "Greet", friend = "Welcome back", toast = "Raise a glass", battle = "Before the fight",
         victory = "After the fight", thanks = "Thank", farewell = "Take leave", npc = "Greet" },
     emotes = { WAVE = "Wave", BOW = "Bow", SALUTE = "Salute", SMILE = "Smile", BLUSH = "Blush", LAUGH = "Laugh", GRIN = "Grin",
@@ -240,18 +240,18 @@ FRP.addLanguage("en", {
         open = ": \"", close = "\"", date = "%m/%d/%Y", stop = ".", comma = ", ", voiced = " ", echo = 4, ["and"] = " and ", guard = { "the guard", "the guard" }, inn = { "%f[%a]inn%f[%A]", "tavern" },
         common = FRP.wordSet([[with without into onto from over under about toward after before again still just very much more than then
             here there this thi that what when where which while will would could should have been were your their them they
-            some other like well good only even also back down himself herself yourself cible salutation]]),
+            some other like well good only even also back down himself herself yourself target salutation]]),
         -- Matched anywhere in a line, hence the spaces and marks around "quest" (question, request).
         forbidden = { " level ", "exalted", "revered", " quest ", " quests", " quest.", " quest!", " quest?", "dungeon", "reputation:", "experience points", "honor points", " npc", " player", "honorable kill" },
     },
     -- The first match wins, at the start of a word: flight and stable masters before the trainers.
     roles = {
-        { "ecurie", "stable", "flight master", "gryphon", "hippogryph", "wind rider", "bat handler" },
-        { "aubergiste", "innkeeper", "bartender", "barkeep", "barmaid", "waitress", "waiter" }, { "banquier", "banker" }, { "pecheur", "fish" },
-        { "forgeron", "blacksmith", "weaponsmith", "armorsmith", "armorer", "forge%f[%A]" },
-        { "maitre", "trainer", "instructor", "weapon master" },
-        { "marchand", "merchant", "vendor", "supplies", "supplier", "goods", "trader" },
-        { "garde", "guard", "deathguard", "grunt", "sentinel", "mountaineer", "patrol", "bluffwatcher", "watchman" },
+        { "stables", "stable", "flight master", "gryphon", "hippogryph", "wind rider", "bat handler" },
+        { "innkeeper", "innkeeper", "bartender", "barkeep", "barmaid", "waitress", "waiter" }, { "banker", "banker" }, { "fisher", "fish" },
+        { "smith", "blacksmith", "weaponsmith", "armorsmith", "armorer", "forge%f[%A]" },
+        { "trainer", "trainer", "instructor", "weapon master" },
+        { "merchant", "merchant", "vendor", "supplies", "supplier", "goods", "trader" },
+        { "guard", "guard", "deathguard", "grunt", "sentinel", "mountaineer", "patrol", "bluffwatcher", "watchman" },
     },
     -- Words of a line that call for a movement (Moves.lua).
     moves = { { "WAVE", " waves?%f[%A]" }, { "NO", "shakes .-head" },

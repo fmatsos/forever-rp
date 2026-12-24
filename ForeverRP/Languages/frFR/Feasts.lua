@@ -4,8 +4,8 @@ local _, FRP = ...
 
 FRP.addLanguage("fr", {
     feasts = {
-        voiledhiver = {
-            rustre = {
+        winterveil = {
+            rough = {
                 "Voile d'hiver. Des guirlandes, des paquets, des gens qui sourient. Je tiens bon, mais c'est dur.",
                 "Le Grand-père Hiver a ses quartiers à Forgefer et à Orgrimmar. Voilà un vieux qui sait choisir ses comptoirs.",
                 "Ça chante de travers et ça déballe des paquets. Je suis mieux ici que je veux bien l'avouer.",
@@ -26,8 +26,8 @@ FRP.addLanguage("fr", {
                 "Je regarde les paquets des autres avec un détachement admirable. Presque crédible. Presque.",
             },
         },
-        solstice = {
-            rustre = {
+        midsummer = {
+            rough = {
                 "Fête du Feu. Les brasiers ronflent, ça sent le bois brûlé, et personne me demande rien. Parfait.",
                 "Ça rit fort autour des feux. J'ai connu des soirées plus mornes, et de loin.",
                 "Le solstice. Des flammes, des danseurs, et des sourcils qui vivent dangereusement.",
@@ -48,8 +48,8 @@ FRP.addLanguage("fr", {
                 "Le solstice me plaît : tout le monde y est décoiffé, je passe enfin inaperçu[|e].",
             },
         },
-        sanssaint = {
-            rustre = {
+        hallowsend = {
+            rough = {
                 "La Sanssaint. Des citrouilles qui ricanent et des gamins masqués. Ici, au moins, on s'ennuie pas.",
                 "Ça parle du Cavalier sans tête à toutes les tables. Moi, je garde la mienne bien en place.",
                 "L'Homme d'osier attend les flammes. Grand, moche et condamné : de quoi se réjouir.",
@@ -70,8 +70,8 @@ FRP.addLanguage("fr", {
                 "Entre les masques et les grimaces, je suis peut-être la personne la moins effrayante. Vexant.",
             },
         },
-        amour = {
-            rustre = {
+        love = {
+            rough = {
                 "De l'amour dans l'air, qu'ils disent. Des cœurs, des rubans, et des gardes qui rougissent. On aura tout vu.",
                 "Ça s'offre des cadeaux à tour de bras. Je fais [celui|celle] qui regarde ailleurs, et ça marche à moitié.",
                 "Trop de parfum, trop de soupirs. Mais les gens ont l'air content, alors je dis rien.",
@@ -92,8 +92,8 @@ FRP.addLanguage("fr", {
                 "De l'amour dans l'air : je me tiens sur mes gardes, on ne sait jamais, ça pourrait prendre.",
             },
         },
-        enfants = {
-            rustre = {
+        children = {
+            rough = {
                 "Semaine des enfants. Ça court entre les jambes et ça pose des questions. Je surveille mes poches.",
                 "Les orphelins sont de sortie, les yeux ronds devant tout. Ça remue un peu, je l'avoue pas.",
                 "Des mioches partout, et des grands qui font semblant de pas être épuisés. Du beau spectacle.",
@@ -114,8 +114,8 @@ FRP.addLanguage("fr", {
                 "Ça galope, ça chahute, ça réclame. Je me sens très adulte, et cela m'inquiète.",
             },
         },
-        artifices = {
-            rustre = {
+        fireworks = {
+            rough = {
                 "Fêtes des artifices. Ça tonne toutes les heures, et les vitres tremblent. Moi, j'aime ça.",
                 "Une fusée, un « oh », une autre fusée. Les gens sont simples, et moi avec.",
                 "Ça pétarade d'un bout à l'autre de la ville. Dormir, ce sera pour plus tard.",
@@ -136,8 +136,8 @@ FRP.addLanguage("fr", {
                 "Une salve par heure ! Enfin un horaire que je retiens.",
             },
         },
-        jardin = {
-            rustre = {
+        noblegarden = {
+            rough = {
                 "Jardin des nobles. De grands gaillards à genoux pour des œufs, paraît-il. Je ris, et ça me tente.",
                 "Ça cause cachettes et buissons à fouiller. Drôle de façon d'être noble.",
                 "Ça parle que d'œufs, ici. Qui en a, qui en a pas, qui s'est assis dessus.",
@@ -158,8 +158,8 @@ FRP.addLanguage("fr", {
                 "Je pense aux paniers des voisins avec un intérêt parfaitement désintéressé. Parfaitement.",
             },
         },
-        lunaire = {
-            rustre = {
+        lunar = {
+            rough = {
                 "Fête lunaire. Les anciens ont des choses à dire, et pour une fois j'ai envie d'écouter.",
                 "Festin, fusées, et des histoires de Reflet-de-Lune. Les vieux ont bien fait de gagner leur guerre.",
                 "Je pense à mes anciens. Ils m'engueuleraient, et ça me manque.",
@@ -180,8 +180,8 @@ FRP.addLanguage("fr", {
                 "Devant tant de barbes et de cheveux blancs, je me sens d'une fraîcheur insolente.",
             },
         },
-        moissons = {
-            rustre = {
+        harvest = {
+            rough = {
                 "Fête des moissons. Du pain, à boire, et des noms qu'on dit pas trop fort.",
                 "On dresse des tables pour les héros tombés. Ça coupe l'envie de brailler, pour une fois.",
                 "Je pense aux places vides des festins. Il y en a une ou deux où j'aimerais revoir quelqu'un.",
@@ -202,8 +202,8 @@ FRP.addLanguage("fr", {
                 "Du pain, des rires et des souvenirs : les héros avaient bon goût en matière d'hommage.",
             },
         },
-        sombrelune = {
-            rustre = {
+        darkmoon = {
+            rough = {
                 "La foire de Sombrelune bat son plein, à ce qu'on dit. Mes sous tremblent d'avance.",
                 "Tout le monde cause jeux, lots et diseur de bonne aventure. Ça me démange.",
                 "Silas Sombrelune et sa troupe sont de retour. De fameux filous, et je les aime bien.",

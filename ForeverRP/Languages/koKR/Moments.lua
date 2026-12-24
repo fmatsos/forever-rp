@@ -2,8 +2,8 @@ local _, FRP = ...
 
 -- Korean (koKR): the sentence of the moment, added to the drafts of the journal (Drafts.lua), by subject and tone.
 FRP.addLanguage("ko", { moments = {
-    pluie = {
-        rustre = {
+    rain = {
+        rough = {
             "비가 또 오네. 종이 젖기 전에 얼른 적어야지.",
             "빗물이 목덜미를 타고 줄줄 흘러드네.",
             "하늘에 구멍이라도 났나. 그칠 기미가 없어.",
@@ -32,8 +32,8 @@ FRP.addLanguage("ko", { moments = {
             "빗방울이 콧등에 톡! 하늘도 참견이 많으시네요.",
         },
     },
-    neige = {
-        rustre = {
+    snow = {
+        rough = {
             "눈이 펑펑 오는구먼. 손이 곱아 글씨가 엉망이야.",
             "종이에 눈이 내려앉네. 털어도 또 앉아.",
             "가만히 섰다간 그대로 눈사람 되겠어.",
@@ -62,8 +62,8 @@ FRP.addLanguage("ko", { moments = {
             "코끝에 눈이 앉았어요. 잠깐만 그대로 둘래요.",
         },
     },
-    sable = {
-        rustre = {
+    sand = {
+        rough = {
             "모래가 입안에서 서걱거려. 퉤.",
             "눈도 못 뜨겠네. 모래바람 한번 지독하다.",
             "짐이고 옷이고 온통 모래투성이야.",
@@ -84,8 +84,8 @@ FRP.addLanguage("ko", { moments = {
             "눈 감고 쓰는 중이에요! 글씨는 기대하지 마세요.",
         },
     },
-    matin = {
-        rustre = {
+    morning = {
+        rough = {
             "이른 아침이야. 뻣뻣한 몸부터 풀어야지.",
             "새벽 댓바람부터 펜을 잡다니, 나도 별일이야.",
             "아침엔 긴말 못 해. 짧게 끝내자.",
@@ -114,8 +114,8 @@ FRP.addLanguage("ko", { moments = {
             "오늘은 왠지 첫 단추를 잘 끼울 것 같아요.",
         },
     },
-    jour = {
-        rustre = {
+    day = {
+        rough = {
             "낮엔 꾸물댈 틈이 없어. 후딱 적고 가자.",
             "벌써 낮이네. 시간 참 잘도 간다.",
             "훤할 때 할 일은 해치워야지.",
@@ -140,8 +140,8 @@ FRP.addLanguage("ko", { moments = {
             "바쁜 낮에 일기라니, 꽤 여유 있어 보이죠?",
         },
     },
-    soir = {
-        rustre = {
+    evening = {
+        rough = {
             "저녁이군. 다리가 슬슬 못 가겠다고 버티네.",
             "하루치 먼지 털 시간이 됐어.",
             "저녁때라 그런가, 괜히 말수가 줄어.",
@@ -170,8 +170,8 @@ FRP.addLanguage("ko", { moments = {
             "저녁 냄새가 나는 것 같아요. 제 상상일까요?",
         },
     },
-    nuit = {
-        rustre = {
+    night = {
+        rough = {
             "밤이 깊었어. 눈 좀 비비고 쓴다.",
             "다들 잘 시간에 나만 뭐 하는 짓인지.",
             "야심한 시각이야. 큰 소리 내지 말자.",
@@ -200,8 +200,8 @@ FRP.addLanguage("ko", { moments = {
             "야식 생각을 물리치려고 일기를 쓰는 중이에요.",
         },
     },
-    auberge = {
-        rustre = {
+    inn = {
+        rough = {
             "여관에 엉덩이 붙였어. 이제 좀 살겠네.",
             "지붕 있는 데서 쓰니 글씨가 다 점잖아.",
             "삐걱대는 의자라도 맨바닥보단 낫지.",
@@ -230,8 +230,8 @@ FRP.addLanguage("ko", { moments = {
             "쉬는 건 자신 있어요. 제 숨은 특기거든요.",
         },
     },
-    ville = {
-        rustre = {
+    city = {
+        rough = {
             "큰 동네는 귀가 따가워. 조용할 틈이 없네.",
             "돌바닥을 쏘다녔더니 다리가 뻐근해.",
             "길바닥에 동전 떨어진 거 없나 괜히 살피게 되네.",
@@ -256,8 +256,8 @@ FRP.addLanguage("ko", { moments = {
             "간판 읽는 재미에 시간 가는 줄 모르겠어요.",
         },
     },
-    froid = {
-        rustre = {
+    cold = {
+        rough = {
             "온 땅이 꽁꽁 얼었어. 펜이 손에 쩍 들러붙겠네.",
             "눈밭뿐이야. 불 피울 마른 가지나 있으려나.",
             "발이 푹푹 빠져. 걷는 게 곱절로 일이야.",
@@ -282,8 +282,8 @@ FRP.addLanguage("ko", { moments = {
             "모닥불 하나만 있으면 여기도 살 만하겠어요.",
         },
     },
-    chaud = {
-        rustre = {
+    hot = {
+        rough = {
             "뙤약볕에 정수리가 익겠어.",
             "그늘 한 뼘이 금값인 동네야.",
             "땅이 쩍쩍 갈라졌네. 물은 아껴 마셔야지.",
@@ -308,8 +308,8 @@ FRP.addLanguage("ko", { moments = {
             "시원한 물웅덩이가 보이는데, 신기루겠죠?",
         },
     },
-    sombre = {
-        rustre = {
+    grim = {
+        rough = {
             "음침한 동네야. 등 뒤가 자꾸 서늘해.",
             "나무 꼴 좀 봐. 성한 놈이 하나도 없네.",
             "공기가 눅눅해. 종이에서 곰팡내 나겠어.",
@@ -334,8 +334,8 @@ FRP.addLanguage("ko", { moments = {
             "화사한 꽃 한 송이만 있어도 좋을 텐데요.",
         },
     },
-    foret = {
-        rustre = {
+    woods = {
+        rough = {
             "나무가 어마어마하게 크구먼. 목이 다 아파.",
             "오래된 숲이라 발소리도 조심하게 되네.",
             "이끼가 푹신해. 여기선 좀 앉았다 가도 되겠어.",
@@ -360,8 +360,8 @@ FRP.addLanguage("ko", { moments = {
             "아름드리나무를 안아 봤는데 팔이 턱없이 모자라요.",
         },
     },
-    aprescombat = {
-        rustre = {
+    afterfight = {
+        rough = {
             "방금 한판 붙었어. 아직도 씩씩거리는 중이야.",
             "숨 좀 돌리고. 싸움질 끝난 지 얼마 안 됐거든.",
             "싸우느라 잊었던 펜을 이제야 꺼냈어.",
@@ -390,8 +390,8 @@ FRP.addLanguage("ko", { moments = {
             "헐레벌떡 적어요. 아직 눈이 핑핑 돌거든요.",
         },
     },
-    revenant = {
-        rustre = {
+    returned = {
+        rough = {
             "저승 냄새가 아직 안 빠졌어.",
             "되살아난 지 얼마 안 돼서 몸이 남의 것 같아.",
             "삭신이 낯설어. 방금 돌아온 티가 나지.",
@@ -416,8 +416,8 @@ FRP.addLanguage("ko", { moments = {
             "돌아온 기념으로 괜히 크게 웃어 봤어요.",
         },
     },
-    monte = {
-        rustre = {
+    mounted = {
+        rough = {
             "안장에 앉아서 적느라 글씨가 널을 뛰어.",
             "타고 다니니 다리는 편한데 엉덩이가 죽겠어.",
             "고삐 한 손에 펜 한 손. 곡예가 따로 없군.",
@@ -443,7 +443,7 @@ FRP.addLanguage("ko", { moments = {
         },
     },
     metal = {
-        rustre = {
+        rough = {
             "쇠 갑옷이 어깨를 짓눌러. 이 짓도 팔자다.",
             "움직일 때마다 철그럭대니 숨기는 글렀어.",
             "갑옷 이음새가 자꾸 살을 집어.",
@@ -464,8 +464,8 @@ FRP.addLanguage("ko", { moments = {
             "녹슬지 말라고 갑옷한테 잔소리를 해 뒀어요.",
         },
     },
-    cape = {
-        rustre = {
+    cloak = {
+        rough = {
             "망토 자락에 흙이 한 바가지는 묻었어.",
             "펄럭대는 망토가 자꾸 종이를 쳐.",
             "망토 깔고 앉았더니 쓸 만한 자리가 됐네.",
@@ -486,8 +486,8 @@ FRP.addLanguage("ko", { moments = {
             "망토 자락을 밟고 휘청! 우아함은 다음 기회에.",
         },
     },
-    groupe = {
-        rustre = {
+    group = {
+        rough = {
             "일행이 생겼어. 혼잣말은 좀 줄여야겠군.",
             "같이 다니는 녀석들 몰래 끄적이는 중이야.",
             "패거리에 끼었으니 내 몫은 해야지.",
@@ -516,8 +516,8 @@ FRP.addLanguage("ko", { moments = {
             "혼자 떠들다가 들어 줄 사람이 생겨서 신나요.",
         },
     },
-    jourplein = {
-        rustre = {
+    fullday = {
+        rough = {
             "오늘 종이가 빽빽해. 손목이 다 뻐근하네.",
             "뭔 놈의 하루가 적을 게 이리 많아.",
             "한 장이 꽉 차 가. 글씨를 줄여야겠어.",
@@ -542,8 +542,8 @@ FRP.addLanguage("ko", { moments = {
             "손가락이 그만 좀 하래요. 조금만 더 달래 볼게요.",
         },
     },
-    voiledhiver = {
-        rustre = {
+    winterveil = {
+        rough = {
             "겨울맞이라고 온통 울긋불긋해. 눈 아프게.",
             "내 앞으로 온 선물은 없겠지. 뭐, 됐어.",
             "축제 종소리가 귀에 딱지 앉겠다.",
@@ -564,8 +564,8 @@ FRP.addLanguage("ko", { moments = {
             "선물 자루를 걸어 둘까 해요. 큼직한 걸로요.",
         },
     },
-    solstice = {
-        rustre = {
+    midsummer = {
+        rough = {
             "불꽃 지키는 철이래. 앞머리 그슬리겠어.",
             "모닥불 연기가 옷에 배서 훈제가 다 됐군.",
         },
@@ -582,8 +582,8 @@ FRP.addLanguage("ko", { moments = {
             "불꽃축제라 마음까지 지글지글 달아올라요.",
         },
     },
-    sanssaint = {
-        rustre = {
+    hallowsend = {
+        rough = {
             "호박등이 나를 째려보는 것 같아. 기분 탓이겠지.",
             "사탕이라도 한 줌 챙겨 둘까. 뜯길지 모르니.",
         },
@@ -600,8 +600,8 @@ FRP.addLanguage("ko", { moments = {
             "호박을 파다가 제 얼굴이랑 닮게 돼 버렸어요.",
         },
     },
-    amour = {
-        rustre = {
+    love = {
+        rough = {
             "분홍색만 봐도 속이 울렁거려.",
             "달콤한 말 한번 해 보려다 혀가 꼬였어.",
         },
@@ -618,8 +618,8 @@ FRP.addLanguage("ko", { moments = {
             "혹시 몰라서 머리를 한 번 더 매만졌어요.",
         },
     },
-    enfants = {
-        rustre = {
+    children = {
+        rough = {
             "꼬맹이들한테 잔돈 털리기 딱 좋은 주간이야.",
             "애들 주간이라니 욕도 삼켜야 하나. 거 참.",
         },
@@ -636,8 +636,8 @@ FRP.addLanguage("ko", { moments = {
             "어린이 주간엔 저도 끼워 주면 안 될까요?",
         },
     },
-    artifices = {
-        rustre = {
+    fireworks = {
+        rough = {
             "펑 소리에 글자가 튀었잖아.",
             "화약 냄새 한번 진하네. 코가 맵다.",
         },
@@ -654,8 +654,8 @@ FRP.addLanguage("ko", { moments = {
             "펑! 깜짝이야. 알고 들어도 매번 놀라요.",
         },
     },
-    jardin = {
-        rustre = {
+    noblegarden = {
+        rough = {
             "색칠한 알이 뭐라고 풀숲을 뒤지게 만드냐.",
             "바구니 들고 알 줍는 꼴, 아는 놈이 보면 안 되는데.",
         },
@@ -672,8 +672,8 @@ FRP.addLanguage("ko", { moments = {
             "토끼 귀가 저한테 어울릴지 고민 중이에요.",
         },
     },
-    lunaire = {
-        rustre = {
+    lunar = {
+        rough = {
             "달의 축제라고 폭죽 연기가 자욱해.",
             "어르신들한테 절 한번 하려니 허리가 뻣뻣하네.",
         },
@@ -690,8 +690,8 @@ FRP.addLanguage("ko", { moments = {
             "붉은 등이 대롱대롱, 제 마음도 덩달아 들떠요.",
         },
     },
-    moissons = {
-        rustre = {
+    harvest = {
+        rough = {
             "추수절엔 먼저 간 얼굴들 몫까지 씹어 삼켜야지.",
             "거둔 건 많은데 같이 먹을 녀석이 몇 빠졌네.",
         },
@@ -708,8 +708,8 @@ FRP.addLanguage("ko", { moments = {
             "추수절엔 허리띠를 넉넉히 푸는 게 예의래요.",
         },
     },
-    sombrelune = {
-        rustre = {
+    darkmoon = {
+        rough = {
             "점쟁이 말은 안 믿어. 솔깃하긴 했지만.",
             "다크문 뽑기에 또 털리면 내가 사람도 아니다.",
         },

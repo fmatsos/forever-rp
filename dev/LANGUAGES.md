@@ -15,9 +15,9 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `Places.lua` | `places`: drafts that belong to a region or a capital, by map id |
 | `PiecesFeasts.lua`, `Feasts.lua` | pieces and drafts for the feasts of the calendar (World.lua) |
 | `Moments.lua` | `moments`: the sentence of the moment added to a draft, by subject and tone: short, alone, true whenever the subject is (rain, inn, a feast...) |
-| `Deaths.lua` | `deaths`: how one died, by cause, by kind of creature and by tone; `{tueur}` is the killer's name |
-| `Books.lua` | `books`: a thought after reading, by object id: `name` as the client shows it, then `{ rough, noble, mysterious, jovial }` or `{ rough, polite }`; `{titre}` |
-| `GearTexts.lua` | `gear` by item id and `fine` by type: `note` for the journal, `say` to who wears it; and the witness's sentence of each famous piece; `{objet}` |
+| `Deaths.lua` | `deaths`: how one died, by cause, by kind of creature and by tone; `{killer}` is the killer's name |
+| `Books.lua` | `books`: a thought after reading, by object id: `name` as the client shows it, then `{ rough, noble, mysterious, jovial }` or `{ rough, polite }`; `{title}` |
+| `GearTexts.lua` | `gear` by item id and `fine` by type: `note` for the journal, `say` to who wears it; and the witness's sentence of each famous piece; `{item}` |
 | `Frames.lua` | `frames`: short sentences that go before (`open`) or after (`close`) the texts of these three files |
 | `People.lua` | `people`: what one says to the people everyone knows, by creature id: `{ rough, noble, mysterious, jovial }` or `{ rough, polite }` |
 | `Spots.lua` | `spots`: drafts for the places that have a name, by area id; `name` (and `region`) as the client shows them. `esMX/SpotNames.lua` gives the names that differ from `esES` |
@@ -30,7 +30,7 @@ Each file ends with `FRP.addLanguage("de", { ... })` and what it gives; add the 
 
     FRP.addLanguage("de", {
         ui = { HELP = "...", ... },                     -- every key of enUS/Interface.lua, same %s and %d in the same order
-        tones = { noble = , rustre = , mysterious = , jovial = },             -- labels; rustre = rough
+        tones = { noble = , rough = , mysterious = , jovial = },             -- labels
         gestures = { present = , greet = , friend = , toast = , battle = , victory = , thanks = , farewell = , npc = },
         emotes = { WAVE = , ... },                      -- every key of enUS/Interface.lua
         kinds = { greeting = , ... },                   -- every key of FRP.RESPONSE_KINDS (Phrases.lua)
@@ -42,9 +42,9 @@ Each file ends with `FRP.addLanguage("de", { ... })` and what it gives; add the 
         enemy = { Alliance = "the Horde", Horde = "the Alliance" }, unknownFace = "...",
         grammar = { ... },  roles = { ... },            -- see Languages.lua and frFR/Interface.lua
         moves = { { "NOD", "pattern", ... }, ... },     -- words of a line that call for a movement, first match wins: see Moves.lua
-        pieces = { noble = TONE, rustre = TONE, mysterious = TONE, jovial = TONE },
+        pieces = { noble = TONE, rough = TONE, mysterious = TONE, jovial = TONE },
         voices = { Dwarf = VOICE, Gnome = , NightElf = , Human = , Orc = , Troll = , Tauren = , Scourge = , Skyborne = },
-        accents = { rules = { worn = { { "pattern", "replacement", limit }, ... } }, tones = { worn = { rustre = true } } },
+        accents = { rules = { worn = { { "pattern", "replacement", limit }, ... } }, tones = { worn = { rough = true } } },
         drafts = { ... }, allusions = { ... }, places = { ... },    -- see enUS/Journal.lua and enUS/Places.lua
     })
 
@@ -69,32 +69,31 @@ A line is an **act**, sometimes a **manner**, sometimes a **speech**: `{ text, n
              gestures = { friend = { acts, manners, speech }, toast = , battle = , victory = , thanks = , farewell = } }
 
 - `needs`, `no`: flags, separated by spaces, that must all / must not be there. `FRP.SITUATION_FLAGS` in Generator.lua has
-  the list: gestures and tones; the target: `pnj` (an NPC), `inconnu` never met, `connu` met before, `ami` friend, `guilde`
-  same guild, `jeune` / `aguerri` much less / more seasoned than oneself, `homme` `femme`, races `nain gnome elfe humain orc troll tauren
-  mort eolide`, `petit` `grand`, `memepeuple` same race, classes `guerrier paladin chasseur voleur pretre chaman mage demoniste
-  druide`, `soigneur` healer, `maille` heavy armour; NPC: `bienvu` one is well liked there, `aubergiste` innkeeper, `forgeron`
-  smith, `marchand` merchant, `garde` guard, `ecurie` stables, `maitre` trainer, `pecheur` fisher, `banquier` banker, `comptoir` has a
-  counter; oneself: `moinain moignome moielfe moihumain moiorc moitroll moitauren moimort moieolide moipetit moipaladin
-  moihomme moifemme`, `barbe` has a beard, `forge mine peche herbes` knows smithing, mining, fishing, herbs, `monte` on
-  horseback, `trophaut` the target's shoulder is out of reach; place and hour: `auberge` inn, `ville` city, `dehors` outdoors,
-  `froid` `chaud` cold, hot, `sombre` grim land, `foret` elven woods, `matin jour soir nuit`.
-- `uses`: what a piece takes up; two pieces of a line never share one. `main` hand, `tete` head, `corps` body, `voix` voice, `mine`
-  face, `yeux` eyes, `contact` touches, `chope` drink, `froid`, `chaud`, `metier` craft, `depart` has left.
-- **Acts** name the target (`{cible}`), have no comma, and **make the gesture by themselves**; one that does not ("stops in
-  front of {cible}", a nod for a thanks) is `weak = true`: a speech always follows. `mute = true`: no speech can follow
-  (murmurs a greeting; whoever has left: `depart`). `no = "monte"` for what cannot be done on horseback, `no = "trophaut"` for
+  the list: gestures and tones; the target: `npc`, `stranger` never met, `known` met before, `companion` met on several days, `guild`
+  same guild, `younger` / `seasoned` much less / more seasoned than oneself, `man` `woman`, peoples `dwarf gnome elf human orc troll
+  tauren undead skyborne`, `short` `tall`, `samepeople` as oneself, classes `warrior paladin hunter rogue priest shaman mage warlock
+  druid`, `healer`, `armored` heavy armour; NPC: `liked` one is well liked there, `innkeeper smith merchant guard stables trainer
+  fisher banker`, `counter` stands behind one; oneself: `selfdwarf selfgnome selfelf selfhuman selforc selftroll selftauren selfundead
+  selfskyborne selfshort selfpaladin selfman selfwoman`, `beard`, `smithing mining fishing herbs` knows that craft, `mounted`,
+  `outofreach` the target's shoulder is too high; place and hour: `inn city outdoors cold hot`, `grim` land, `woods` of the elves,
+  `morning day evening night`.
+- `uses`: what a piece takes up; two pieces of a line never share one. `hand head body voice face eyes`, `contact` touches, `mug` drink,
+  `cold`, `hot`, `craft`, `gone` has left. A language may add its own, in English too, for what it must not say twice.
+- **Acts** name the target (`{target}`), have no comma, and **make the gesture by themselves**; one that does not ("stops in
+  front of {target}", a nod for a thanks) is `weak = true`: a speech always follows. `mute = true`: no speech can follow
+  (murmurs a greeting; whoever has left: `gone`). `no = "mounted"` for what cannot be done on horseback, `no = "outofreach"` for
   touching a shoulder or a back.
 - **Manners** follow the act and can only be about the character. `voiced = true`: a way of speaking, right before the speech ("and growls"),
   one or two per tone at least; `asks`: only before a question; `loud`: only before an exclamation; `quiet`: never before one ("and whispers"); `mute`; `after = "contact"`: only
   with an act that uses that. In `gestures`, the tone's voiced manners are added by the generator.
 - **Speech** is what is between the quotes: one to three short sentences ending with a mark. In introductions
-  (`needs = "present"`) and only there, it has `{moi}`, one's name. `{salutation}` is good morning or good evening. Mark with `pnj` what is said to an
-  NPC, and exclude `pnj` where it would be odd. It must suit nearly any situation its flags allow.
+  (`needs = "present"`) and only there, it has `{me}`, one's name. `{salutation}` is good morning or good evening. Mark with `npc` what is said to an
+  NPC, and exclude `npc` where it would be odd. It must suit nearly any situation its flags allow.
 - Agreement: `{m|f}` with the target, `[m|f]` with oneself. The rough tone is familiar, the others polite, in whatever way
   the language does it; keep the same address within a tone.
-- Tones: noble (courteous, grave), rustre (rough, warm under it), mysterious (hints, secrets, dry), jovial (cheerful, self-mocking).
+- Tones: noble (courteous, grave), rough (warm under it), mysterious (hints, secrets, dry), jovial (cheerful, self-mocking).
 
-**How much**: for each tone, at the top level 14 acts, 10 manners, 45 speeches (of which 5 introductions, 8 for `pnj`, one for most
+**How much**: for each tone, at the top level 14 acts, 10 manners, 45 speeches (of which 5 introductions, 8 for `npc`, one for most
 NPC roles, some for races and classes with `w = 2`); for each of the six gestures 6 acts, 4 manners, 14 speeches (8 or more with no
 condition). Tests want at least 3 acts and 5 speeches left in the barest situation.
 
@@ -103,10 +102,10 @@ condition). Tests want at least 3 acts and 5 speeches left in the barest situati
 `python3 -I dev/npc_voices.py <locale> <folder>` prints how the game's NPCs of each race speak in that language. Read it,
 get the feel, then write: do not copy sentences. Set phrases (Ishnu-alah, Lok'tar...) in the client's spelling.
 
-    VOICE = { accent = "worn", manners = { { "and rumbles", nil, nil, "voix", voiced = true }, ... },   -- 2 or 3
-              speech = { greet = { 5 }, present = { 4, with {moi} }, friend = { 4 }, toast = , battle = , victory = , thanks = , farewell = } }
+    VOICE = { accent = "worn", manners = { { "and rumbles", nil, nil, "voice", voiced = true }, ... },   -- 2 or 3
+              speech = { greet = { 5 }, present = { 4, with {me} }, friend = { 4 }, toast = , battle = , victory = , thanks = , farewell = } }
 
-Voices are shared by the four tones: avoid familiar or polite address, or use `rustre` in needs / no. `greet` is also used for NPCs.
+Voices are shared by the four tones: avoid familiar or polite address, or use `rough` in needs / no. `greet` is also used for NPCs.
 Half of the speeches come from there. `accent` (optional) names rules that wear down or straighten *any* speech of the
 language: only what the game's own texts do, light enough to read at once, and only in the tones it suits. They are Lua patterns run in order on
 the speech with a space put before it, markup still in place: check every speech they change.

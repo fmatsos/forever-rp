@@ -8,26 +8,26 @@ local GREETINGS = { greet = true, present = true, npc = true } -- the tone's own
 
 -- Every flag a piece may ask for (checked by the tests).
 FRP.SITUATION_FLAGS = [[
-greet present friend toast battle victory thanks farewell pnj inconnu connu ami guilde jeune aguerri bienvu homme femme
-noble rustre mysterious jovial nain gnome elfe humain orc troll tauren mort eolide petit grand memepeuple guerrier paladin chasseur voleur pretre chaman mage demoniste druide soigneur maille
-aubergiste forgeron marchand garde ecurie maitre pecheur banquier comptoir
-moinain moignome moielfe moihumain moiorc moitroll moitauren moimort moieolide moipetit trophaut moipaladin moihomme moifemme barbe forge mine peche herbes monte
-auberge ville dehors froid chaud sombre foret matin jour soir nuit pluie neige sable
-aprescombat revenant
-cape capuche casque coiffe gants ceinture bottes metal arme epee hache masse dague baton bouclier
-voiledhiver solstice sanssaint amour enfants artifices jardin lunaire moissons sombrelune]]
+greet present friend toast battle victory thanks farewell npc stranger known companion guild younger seasoned liked man woman
+noble rough mysterious jovial dwarf gnome elf human orc troll tauren undead skyborne short tall samepeople warrior paladin hunter rogue priest shaman mage warlock druid healer armored
+innkeeper smith merchant guard stables trainer fisher banker counter
+selfdwarf selfgnome selfelf selfhuman selforc selftroll selftauren selfundead selfskyborne selfshort outofreach selfpaladin selfman selfwoman beard smithing mining fishing herbs mounted
+inn city outdoors cold hot grim woods morning day evening night rain snow sand
+afterfight returned
+cloak hood helmet headgear gloves belt boots metal weapon sword axe mace dagger staff shield
+winterveil midsummer hallowsend love children fireworks noblegarden lunar harvest darkmoon]]
 
 ---------------------------------------------------------------- What can be read
 
-local RACES = { Dwarf = "nain", Gnome = "gnome", NightElf = "elfe", Human = "humain",
-    Orc = "orc", Troll = "troll", Tauren = "tauren", Scourge = "mort", Skyborne = "eolide" }
+local RACES = { Dwarf = "dwarf", Gnome = "gnome", NightElf = "elf", Human = "human",
+    Orc = "orc", Troll = "troll", Tauren = "tauren", Scourge = "undead", Skyborne = "skyborne" }
 local SMALL = { Dwarf = true, Gnome = true }
-local CLASSES = { WARRIOR = "guerrier", PALADIN = "paladin", HUNTER = "chasseur", ROGUE = "voleur", PRIEST = "pretre",
-    SHAMAN = "chaman", MAGE = "mage", WARLOCK = "demoniste", DRUID = "druide" }
+local CLASSES = { WARRIOR = "warrior", PALADIN = "paladin", HUNTER = "hunter", ROGUE = "rogue", PRIEST = "priest",
+    SHAMAN = "shaman", MAGE = "mage", WARLOCK = "warlock", DRUID = "druid" }
 local HEALERS = { PRIEST = true, PALADIN = true, DRUID = true, SHAMAN = true }
 local PLATED = { WARRIOR = true, PALADIN = true } -- heavy armour at any level
 
-local COUNTER = { aubergiste = true, banquier = true, marchand = true } -- who stands behind one
+local COUNTER = { innkeeper = true, banker = true, merchant = true } -- who stands behind one
 
 -- What an NPC does, from the line under its name in the tooltip ("Aubergiste") or its name ("Garde de Forgefer"): the
 -- language's list { role, pattern, ... }, lower case; the first match wins.
@@ -71,7 +71,7 @@ function FRP.describeTarget(unit, target)
         local lines = data and data.lines or {}
         local title = lines[2] and lines[2].leftText
         target.role = FRP.roleOf(title, target.full)
-        target.guard = target.role == "garde" and FRP.roleOf(title) == nil -- "Ironforge Guard" is no name: "salutes the guard"
+        target.guard = target.role == "guard" and FRP.roleOf(title) == nil -- "Ironforge Guard" is no name: "salutes the guard"
         if not target.role and type(title) == "string" and not FRP.isSecret(title) and not title:find("%d") and not unknownTitles[title] then
             unknownTitles[title] = true
             FRP.log("npc without a role: %s, %s", target.full, title) -- to complete ROLES
@@ -96,7 +96,7 @@ local function isInn(place)
 end
 
 -- Gear worn, by item class and subclass. What the client says of a hidden helm or cloak is wrong on Forever: not asked.
-local WEAPONS = { [0] = "hache", "hache", nil, nil, "masse", "masse", nil, "epee", "epee", nil, "baton", [15] = "dague" }
+local WEAPONS = { [0] = "axe", "axe", nil, nil, "mace", "mace", nil, "sword", "sword", nil, "staff", [15] = "dagger" }
 local ARMOR, WEAPON, SHIELD, FISHING_POLE = 4, 2, 6, 20
 local function worn(slot)
     local item = read(GetInventoryItemID, "player", slot)
@@ -105,20 +105,20 @@ local function worn(slot)
 end
 local function gearFlags(f)
     local headClass, head = worn(1)
-    f.coiffe = headClass ~= nil
-    f.capuche, f.casque = f.coiffe and (head == 1 or head == 2), f.coiffe and (head == 3 or head == 4)
-    f.cape, f.gants, f.ceinture, f.bottes = worn(15) ~= nil, worn(10) ~= nil, worn(6) ~= nil, worn(8) ~= nil
+    f.headgear = headClass ~= nil
+    f.hood, f.helmet = f.headgear and (head == 1 or head == 2), f.headgear and (head == 3 or head == 4)
+    f.cloak, f.gloves, f.belt, f.boots = worn(15) ~= nil, worn(10) ~= nil, worn(6) ~= nil, worn(8) ~= nil
     local chest = select(2, worn(5))
     f.metal = chest == 3 or chest == 4
     local class, weapon = worn(16)
-    f.arme = class == WEAPON and weapon ~= FISHING_POLE
-    if f.arme and WEAPONS[weapon] then f[WEAPONS[weapon]] = true end
+    f.weapon = class == WEAPON and weapon ~= FISHING_POLE
+    if f.weapon and WEAPONS[weapon] then f[WEAPONS[weapon]] = true end
     local offClass, off = worn(17)
-    f.bouclier = offClass == ARMOR and off == SHIELD
+    f.shield = offClass == ARMOR and off == SHIELD
 end
 
 -- Weather, out of doors.
-local WEATHER = { "pluie", "neige", "sable" } -- Enum.WeatherType: Rain, Snow, Sandstorm
+local WEATHER = { "rain", "snow", "sand" } -- Enum.WeatherType: Rain, Snow, Sandstorm
 local function weatherFlag()
     local weather = C_Weather and read(C_Weather.GetCurrentWeather)
     return weather and (weather.intensity or 0) > 0 and WEATHER[weather.type] or nil
@@ -134,14 +134,14 @@ local function since(moment, limit) return moment ~= nil and GetTime() - moment 
 
 -- Also what the journal says of the hour.
 function FRP.partOfDay(hour)
-    return (hour < 5 or hour >= 22) and "nuit" or hour < 9 and "matin" or hour < 18 and "jour" or "soir"
+    return (hour < 5 or hour >= 22) and "night" or hour < 9 and "morning" or hour < 18 and "day" or "evening"
 end
 -- The hour of the realm, unless the sky says otherwise (Forever tells day from night by itself): then midnight, or noon.
 function FRP.hourNow()
     local hour, daylight = GetGameTime(), C_DateAndTime and read(C_DateAndTime.IsDayTime)
     local part = FRP.partOfDay(hour)
-    if daylight == false and part ~= "nuit" and part ~= "soir" then return 0 end -- an evening may be light or dark
-    return daylight and part == "nuit" and 12 or hour
+    if daylight == false and part ~= "night" and part ~= "evening" then return 0 end -- an evening may be light or dark
+    return daylight and part == "night" and 12 or hour
 end
 
 -- The flags of the moment, whoever one is with: place, hour, weather, gear, feasts. Also what the journal draws on (Drafts.lua).
@@ -149,18 +149,18 @@ function FRP.moment(f)
     -- Place and hour
     local zone, place = read(GetZoneText) or "", FRP.lower(read(GetSubZoneText) or "")
     local resting = IsResting()
-    f.monte = IsMounted()
-    f.ville = isIn(CITIES, zone)
-    f.auberge = resting and (not f.ville or isInn(place))
-    if f.auberge then f.ville = false end
-    f.dehors = not resting and not IsIndoors()
+    f.mounted = IsMounted()
+    f.city = isIn(CITIES, zone)
+    f.inn = resting and (not f.city or isInn(place))
+    if f.inn then f.city = false end
+    f.outdoors = not resting and not IsIndoors()
     local part = FRP.partOfDay(FRP.hourNow())
     f[part] = true
-    f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and part ~= "nuit" and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
-    f.foret = isIn(ELVEN_WOODS, zone)
-    local weather = f.dehors and weatherFlag()
-    if weather then f[weather], f.chaud = true, f.chaud and weather == "sable" end
-    f.aprescombat, f.revenant = not InCombatLockdown() and since(foughtAt, AFTER_FIGHT), since(returnedAt, AFTER_DEATH)
+    f.cold, f.hot, f.grim = f.outdoors and isIn(COLD, zone), f.outdoors and part ~= "night" and isIn(HOT, zone), f.outdoors and isIn(GRIM, zone)
+    f.woods = isIn(ELVEN_WOODS, zone)
+    local weather = f.outdoors and weatherFlag()
+    if weather then f[weather], f.hot = true, f.hot and weather == "sand" end
+    f.afterfight, f.returned = not InCombatLockdown() and since(foughtAt, AFTER_FIGHT), since(returnedAt, AFTER_DEATH)
     gearFlags(f)
     for feast in pairs(FRP.feasts()) do f[feast] = true end
     return f
@@ -168,38 +168,38 @@ end
 
 -- The flags of a gesture toward a target, here and now.
 function FRP.situation(gesture, target)
-    local f = { [gesture == "npc" and "pnj" or gesture] = true }
-    if target.npc then f.pnj = true end
+    local f = { [gesture] = true }
+    if target.npc then f.npc = true end
     f[FRP.tone()] = true
     -- Oneself
     local skills = FRP.lastSnapshot and FRP.lastSnapshot.skills or {}
     local function knows(skill) return (skills[skill] or 0) >= FRP.CRAFT_FIRST end
-    f.forge, f.mine, f.herbes, f.peche = knows(164), knows(186), knows(182), knows(356)
+    f.smithing, f.mining, f.herbs, f.fishing = knows(164), knows(186), knows(182), knows(356)
     local _, myRace = UnitRace("player")
     local _, myClass = UnitClass("player")
     local woman = UnitSex("player") == 3
-    if RACES[myRace] then f["moi" .. RACES[myRace]] = true end
-    f.moipetit, f.moipaladin, f.moihomme, f.moifemme = SMALL[myRace], myClass == "PALADIN", not woman, woman
-    f.barbe = myRace == "Dwarf" and not woman
+    if RACES[myRace] then f["self" .. RACES[myRace]] = true end
+    f.selfshort, f.selfpaladin, f.selfman, f.selfwoman = SMALL[myRace], myClass == "PALADIN", not woman, woman
+    f.beard = myRace == "Dwarf" and not woman
     -- The target
-    f.homme, f.femme = target.sex == 2, target.sex == 3
+    f.man, f.woman = target.sex == 2, target.sex == 3
     if RACES[target.race] then f[RACES[target.race]] = true end
-    if target.race then f.petit, f.grand = SMALL[target.race], not SMALL[target.race] and not target.npc end
-    f.trophaut = f.moipetit and f.grand -- out of arm's reach
-    f.memepeuple = target.race ~= nil and target.race == myRace
+    if target.race then f.short, f.tall = SMALL[target.race], not SMALL[target.race] and not target.npc end
+    f.outofreach = f.selfshort and f.tall -- out of arm's reach
+    f.samepeople = target.race ~= nil and target.race == myRace
     if CLASSES[target.class] then f[CLASSES[target.class]] = true end
-    f.soigneur, f.maille, f.guilde = HEALERS[target.class], PLATED[target.class], target.guild
+    f.healer, f.armored, f.guild = HEALERS[target.class], PLATED[target.class], target.guild
     local gap = (target.level or 0) > 0 and target.level - UnitLevel("player") or 0
-    f.aguerri, f.jeune = gap >= 10, gap <= -10
+    f.seasoned, f.younger = gap >= 10, gap <= -10
     if target.npc then
         if target.role then f[target.role] = true end
-        f.comptoir, f.bienvu = COUNTER[target.role], target.welcome
+        f.counter, f.liked = COUNTER[target.role], target.welcome
     else
         -- Someone spoken to a moment ago is neither a stranger nor an old acquaintance.
         local e = FRP.encounter(target.guid)
-        f.inconnu = FRP.isStranger(target.guid)
-        f.connu = e ~= nil and not f.inconnu and (e.days >= 2 or time() - e.first > 3600)
-        f.ami = e ~= nil and e.days >= FRP.COMPANION_DAYS
+        f.stranger = FRP.isStranger(target.guid)
+        f.known = e ~= nil and not f.stranger and (e.days >= 2 or time() - e.first > 3600)
+        f.companion = e ~= nil and e.days >= FRP.COMPANION_DAYS
     end
     FRP.moment(f)
     f.gear = target.gear -- something worth a word, that they wear (Gear.lua)
@@ -229,7 +229,7 @@ for _, tones in pairs(FRP.PIECES) do
                 if manner.voiced then source.manners[#source.manners + 1] = manner end
             end
             if gesture == "friend" then -- so do the greetings kept for a friend
-                for _, piece in ipairs(tone.speech) do if piece.needs[1] == "ami" then source.speech[#source.speech + 1] = piece end end
+                for _, piece in ipairs(tone.speech) do if piece.needs[1] == "companion" then source.speech[#source.speech + 1] = piece end end
             end
         end
     end
@@ -266,7 +266,7 @@ local function recall(gesture, tone) -- the turns of phrase for one deed
         end
     end
     for i, frame in ipairs(frames[tone]) do
-        local text = frame:gsub("{affaire}", matter):gsub("{Affaire}", (FRP.sentence(matter)))
+        local text = frame:gsub("{deed}", matter):gsub("{Deed}", (FRP.sentence(matter)))
         allusions[text] = allusions[text] or { text, needs = {}, no = {}, uses = {} }
         pieces[i] = allusions[text]
     end
@@ -297,6 +297,10 @@ local function sounds(text, grammar)
         end
         return set
     end
+    for name in text:gmatch("{(%a+):?%d?}") do -- a name said twice is heard too, unless the language lets it be
+        if name ~= "me" and not grammar.common[name] then set["{" .. name:lower() .. "}"] = true end
+    end
+    text = text:gsub("{%a+:?%d?}", " ")
     text = FRP.fold(FRP.lower(text):gsub("\194[\128-\191]", " "):gsub("\226\128[\128-\191]", " ")) -- without signs
     for word in text:gmatch("[%a\128-\255]+") do
         word = word:gsub("s$", "")
@@ -398,7 +402,7 @@ function FRP.generate(gesture, flags, aloud)
     local roll = math.random()
     -- Restraint: act alone, act and manner, act and speech, seldom all three. An introduction gives a name.
     -- An NPC is mostly approached to talk.
-    local quiet, silent = flags.pnj and 0.2 or 0.3, flags.pnj and 0.4 or 0.58
+    local quiet, silent = flags.npc and 0.2 or 0.3, flags.npc and 0.4 or 0.58
     local talk = FRP.setting("speech") -- how much one talks, as the player chose
     if talk == "few" then silent = 0.85 elseif talk == "many" then quiet, silent = 0.1, 0.2 elseif talk == "none" then silent = 1 end
     aloud = aloud and talk ~= "none"
@@ -417,7 +421,7 @@ function FRP.generate(gesture, flags, aloud)
     if act.mute then wantsSpeech = false end
 
     local function answers(piece) -- a speech that suits the act
-        local introduction = piece[1]:find("{moi}", 1, true) ~= nil
+        local introduction = piece[1]:find("{me}", 1, true) ~= nil
         return introduction == introducing and not FRP.echoes(act[1], piece[1])
     end
     local own = voice.speech[gesture == "npc" and "greet" or gesture]
