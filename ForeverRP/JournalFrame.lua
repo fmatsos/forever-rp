@@ -588,7 +588,7 @@ end
 local sayNext
 local function listen()
     keys = keys or FRP.keyListener(function(key)
-        if reading and not MUTE[key] and not closes(key) and not hindered() then sayNext() end
+        if reading and not MUTE[key] and not closes(key) and not hindered() then sayNext("key") end
     end)
     keys:Show()
     showReading()
@@ -600,11 +600,11 @@ local function wait(seconds)
     FRP.after(seconds, function()
         if mine.turn ~= turn then return end -- stopped, or said by a click meanwhile
         if hindered() then return wait(RETRY) end
-        if needsKey(mine.steps[mine.next]) then listen() else sayNext() end
+        if needsKey(mine.steps[mine.next]) then listen() else sayNext("timer") end
     end)
 end
 
-function sayNext()
+function sayNext(by) -- by: what made it go, "click", "key" or "timer"
     local step = reading.steps[reading.next]
     if not step then return end
     if unheard(reading.channel) then
@@ -625,6 +625,7 @@ function sayNext()
     reading.sending = false
     if reading.refused then
         reading.byHand = true
+        FRP.log("reading: line %d of %d refused, by %s", reading.next, #reading.steps, by)
     else
         reading.next = reading.next + 1
         if not reading.steps[reading.next] then
@@ -655,8 +656,8 @@ function startReading(entries)
     reading = { entries = entries, steps = FRP.readingSteps(entries), next = 1, turn = 0, channel = FRP.setting("readChannel") }
     if reading.channel == "SAY" then table.insert(reading.steps, 1, { text = L.JOURNAL_OPENS, channel = "EMOTE" }) end
     writing = nil
+    sayNext("click") -- before the page goes: a click seems not to count any more once its button is hidden (docs/design.md 14)
     show("read")
-    sayNext()
 end
 
 local function buildReading()
@@ -667,7 +668,7 @@ local function buildReading()
     book.channel:SetPoint("TOPLEFT", heading(f, L.JOURNAL), "BOTTOMLEFT", 0, -24)
     book.keysHint:SetPoint("TOPLEFT", book.channel, "BOTTOMLEFT", 0, -10)
     book.keysHint:SetText(L.JOURNAL_KEYS)
-    book.say = button(f, 180, "", function() sayNext() end)
+    book.say = button(f, 180, "", function() sayNext("click") end)
     book.say:SetPoint("BOTTOMLEFT", RIGHT, FOOT)
     back(f)
 end

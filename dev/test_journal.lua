@@ -118,6 +118,15 @@ local function keys() for _, f in ipairs(made) do if f.scripts.OnKeyDown then re
 local function press(key) if keys():IsShown() then keys().scripts.OnKeyDown(keys(), key) end end
 local function fresh() chatSent, emotesDone, timers = {}, {}, {} end
 fresh()
+do -- the first line goes while the button clicked is still there: hidden, its click does not count
+    local send, there = C_ChatInfo.SendChatMessage, nil
+    C_ChatInfo.SendChatMessage = function(...) there = book.faces.page:IsShown() return send(...) end
+    click(book.readPage)
+    C_ChatInfo.SendChatMessage = send
+    assert(there and book.faces.read:IsShown())
+    click(button(FRP.L.BACK))
+end
+fresh()
 click(book.rows[1])
 click(book.read)
 assert(book.faces.read:IsShown() and book.channel.text == "Dire" and heard() == "EMOTE " .. FRP.L.JOURNAL_OPENS and not book.keysHint:IsShown() and lastDelay == 3)

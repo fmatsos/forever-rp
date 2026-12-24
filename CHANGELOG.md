@@ -2,6 +2,17 @@
 
 What changes for the player, version by version.
 
+## Unreleased
+
+### Fixed
+
+- Reading the journal aloud was refused by the game from its very first line.
+
+### Known limits
+
+- This correction has not been tried in game yet, nor the lines that go with the next key pressed. If the game refuses one, the *Say* button goes
+  on, one click a line.
+
 ## 0.5.1 - 2026-12-24
 
 ### Changed
