@@ -2,41 +2,21 @@
 
 What changes for the player, version by version.
 
-## Unreleased
+## 0.4.0 - 2026-12-24
 
 ### New
 
 - **Moments alone**: stand still for five seconds with nobody targeted, and the bar offers gestures for yourself: rest, look around, tend your
-  gear, bear the weather, get lost in thought. It goes away as soon as you walk. The wheel offers them
-  without the wait, on foot and out of combat.
+  gear, bear the weather, get lost in thought. It goes away as soon as you walk. The wheel offers them without the wait, on foot and out of combat.
 - **Small scenes**: three steps, one click each. Alone, a halt on the road or an evening at the inn; with someone, a drink or a parting.
 - **People one goes back to**: an innkeeper or a smith seen on three different days is greeted as someone you know, and otherwise after a month away.
-- **Chapters** in the journal: every ten levels, at the next rest, then every thirty pages at the highest level, your character looks back on the pages written since: lands, deeds, deaths,
-  people met. What you have discarded is left out.
+- **Chapters** in the journal: every ten levels, at the next rest, then every thirty pages at the highest level, your character looks
+  back on the pages written since: lands, deeds, deaths, people met. What you have discarded is left out.
 - **Wishes** in the journal: now and then, a land to see or a craft to master. Keep the draft and it becomes your character's wish: the day it
   comes true is told.
 - **Contents and search in the journal**: the magnifying glass at the top of the book lists every page. Type a word to find it in the titles, the
   texts and the places, whatever its capitals and accents; a click opens the page.
 - The moments alone, the scenes, the chapters and the wishes can each be turned off in the options.
-
-### Fixed
-
-- In Korean and Chinese, mysterious characters, noble ones in Korean and jovial ones in Chinese no longer change their way of addressing people when
-  they speak to somebody well known or remark on a piece of gear.
-- Texts of every language, after a reading of the whole: deaths told as if they had been chosen, wrong agreements, names written in two ways, an
-  hour or a fine weather claimed when nothing says so.
-
-### Known limits
-
-- None of this has been tried in game yet.
-- Chapters, wishes and people one knows only count what happens from this version on.
-- No wish speaks of the lands added by Forever: their levels are not known yet.
-- The languages other than French have not been proofread by native speakers.
-
-## 0.4.0 - 2026-12-24
-
-### New
-
 - **The tongue of your people**: with someone of your own people, your character may speak aloud in Dwarvish, Darnassian, Troll... The others
   hear it without understanding. Off at first: *Gestures > What you say*. Humans and orcs only have the common tongue of their side.
 - **New pages of the journal**: the inn you make your home, your first ride, a duel won or lost.
@@ -52,11 +32,18 @@ What changes for the player, version by version.
 ### Fixed
 
 - Morning, day and night, in what is said as in the journal, now follow the sky of the game even when it differs from the clock of the realm.
+- In Korean and Chinese, mysterious characters, noble ones in Korean and jovial ones in Chinese no longer change their way of addressing people when
+  they speak to somebody well known or remark on a piece of gear.
+- Texts of every language, after a reading of the whole: deaths told as if they had been chosen, wrong agreements, names written in two ways, an
+  hour or a fine weather claimed when nothing says so.
 
 ### Known limits
 
 - None of the new features has been tried in game yet. Hardcore was prepared from the client's own code, before the ruleset opens.
+- Chapters, wishes and people you know only count what happens from this version on.
+- No wish speaks of the lands added by Forever: their levels are not known yet.
 - Handing pages of the journal over has still not been tried between two real players.
+- The languages other than French have not been proofread by native speakers.
 
 ## 0.3.0 - 2026-12-24
 

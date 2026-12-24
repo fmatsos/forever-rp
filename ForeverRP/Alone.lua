@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- What one does with nobody in front of one (docs/roadmap.md, 0.5.0): offered once one has stood still for a moment. The texts are in the
+-- What one does with nobody in front of one (docs/roadmap.md, 0.4.0): offered once one has stood still for a moment. The texts are in the
 -- packs (Solo.lua); a language that has none offers nothing.
 
 local sources = FRP.gestureSources

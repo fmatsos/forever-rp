@@ -1,12 +1,12 @@
 local _, FRP = ...
 
--- Drafts of the journal that look back, or ahead (docs/roadmap.md, 0.5.0): the chapters, and what the character wishes for. They read the
+-- Drafts of the journal that look back, or ahead (docs/roadmap.md, 0.4.0): the chapters, and what the character wishes for. They read the
 -- journal itself, entry.draft or entry.about (Drafts.lua): what one has discarded is not there any more. The texts are in the packs
 -- (Chapters.lua); a language that has none writes nothing.
 
 local D = FRP.drafting
 local function aboutOf(entry) return entry.draft or entry.about end
--- fn(entry, about) for every entry that says what it is about: those written up to 0.4.0 do not.
+-- fn(entry, about) for every entry that says what it is about: those written up to 0.3.0 do not.
 local function each(fn)
     for _, day in ipairs(FRP.journal()) do
         for _, entry in ipairs(day.entries) do

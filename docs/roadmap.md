@@ -3,10 +3,10 @@
 What comes next, and what is kept for later. Why the addon is made as it is: [design.md](design.md). What each release brought:
 [CHANGELOG.md](../CHANGELOG.md).
 
-## 0.5.0: playing alone
+## 0.4.0: playing alone
 
-Written on 2026-12-24; coded and written in the nine languages the same day, nothing tried in the game yet. Most players are alone in having the addon, and much of their time is spent with nobody in
-front of them: this version is for them. It starts once 0.4.0 has been tried in the game and released.
+Written on 2026-12-24; coded and written in the nine languages the same day, nothing tried in the game yet. Most players are
+alone in having the addon, and much of their time is spent with nobody in front of them: this is for them. Released with what 0.4.0 already held.
 
 ### 1. Gestures without a target
 

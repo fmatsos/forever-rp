@@ -6,7 +6,7 @@ local _, FRP = ...
 -- kept, changed or discarded, it is the player's.
 -- entry.draft = { kind, and what it is about, by id: names (of people), count (of the deaths), map (region), spot, book, feast, place (of
 -- an inn), fact (of the legend), item, notoriety (of the deed), n (of the chapter), skill (of a craft wished for), done (a wish that is
--- over) }. Those written up to 0.4.0 only have kind, names, count and notoriety.
+-- over) }. Those written up to 0.3.0 only have kind, names, count and notoriety.
 
 local function texts() return FRP.DRAFTS[FRP.lang] end
 -- One text of a list, not one already used this session as long as another is left.

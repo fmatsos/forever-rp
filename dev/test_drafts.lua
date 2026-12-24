@@ -170,7 +170,7 @@ do
     while #page.entries > before do table.remove(page.entries) end
 end
 
--- A draft from before 0.5.0 says less of what it is about: kept or replaced all the same.
+-- A draft from before 0.4.0 says less of what it is about: kept or replaced all the same.
 do
     local old = { text = "Le croc.", at = 1, hour = 3, draft = { kind = "deed", notoriety = 1 } }
     table.insert(FRP.todaysPage().entries, old)

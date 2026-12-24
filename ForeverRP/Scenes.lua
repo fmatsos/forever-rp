@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- The small scenes, alone or with someone (docs/roadmap.md, 0.5.0). The texts are in the packs (Solo.lua, scenes); a language that has
+-- The small scenes, alone or with someone (docs/roadmap.md, 0.4.0). The texts are in the packs (Solo.lua, scenes); a language that has
 -- none offers nothing.
 
 local sources = FRP.gestureSources
