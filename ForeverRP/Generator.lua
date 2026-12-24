@@ -15,7 +15,8 @@ selfdwarf selfgnome selfelf selfhuman selforc selftroll selftauren selfundead se
 inn city outdoors cold hot grim woods morning day evening night rain snow sand
 afterfight returned
 cloak hood helmet headgear gloves belt boots metal weapon sword axe mace dagger staff shield
-winterveil midsummer hallowsend love children fireworks noblegarden lunar harvest darkmoon]]
+winterveil midsummer hallowsend love children fireworks noblegarden lunar harvest darkmoon
+alone]]
 
 ---------------------------------------------------------------- What can be read
 
@@ -166,7 +167,7 @@ function FRP.moment(f)
     return f
 end
 
--- The flags of a gesture toward a target, here and now.
+-- The flags of a gesture toward a target, here and now. target.alone: toward nobody, and no flag tells of anybody.
 function FRP.situation(gesture, target)
     local f = { [gesture] = true }
     if target.npc then f.npc = true end
@@ -181,6 +182,8 @@ function FRP.situation(gesture, target)
     if RACES[myRace] then f["self" .. RACES[myRace]] = true end
     f.selfshort, f.selfpaladin, f.selfman, f.selfwoman = SMALL[myRace], myClass == "PALADIN", not woman, woman
     f.beard = myRace == "Dwarf" and not woman
+    f.alone = target.alone
+    if target.alone then return FRP.moment(f) end
     -- The target
     f.man, f.woman = target.sex == 2, target.sex == 3
     if RACES[target.race] then f[RACES[target.race]] = true end
@@ -233,6 +236,17 @@ for _, tones in pairs(FRP.PIECES) do
             end
         end
     end
+end
+for lang, tones in pairs(FRP.SOLO) do
+    for tone, gestures in pairs(tones) do
+        for _, source in pairs(gestures) do
+            split(source.acts, source.manners, source.speech)
+            for _, manner in ipairs(FRP.PIECES[lang][tone].manners) do if manner.voiced then source.manners[#source.manners + 1] = manner end end
+        end
+    end
+end
+for _, scenes in pairs(FRP.SCENES) do
+    for _, tones in pairs(scenes) do for _, steps in pairs(tones) do split(unpack(steps)) end end
 end
 for _, voices in pairs(FRP.VOICES) do
     for _, voice in pairs(voices) do
@@ -360,8 +374,16 @@ end
 
 -- Pieces for a gesture of the library, in the character's tone and language.
 function FRP.generatorPieces(gesture)
+    local solo = FRP.SOLO[FRP.lang] and FRP.SOLO[FRP.lang][FRP.tone()][gesture]
+    if solo then return solo end
     local tone = FRP.tr(FRP.PIECES)[FRP.tone()]
     return GREETINGS[gesture] and tone or tone.gestures[gesture]
+end
+
+-- A step of a scene: one of its lines, whole, that is true here and now. The pieces it is made of: itself.
+function FRP.drawStep(scene, step, flags)
+    local piece = draw(FRP.SCENES[FRP.lang][scene][FRP.tone()][step], flags, {})
+    return piece and piece[1], { piece }
 end
 
 -- A speech that is one question and nothing else.
@@ -405,6 +427,7 @@ function FRP.generate(gesture, flags, aloud)
     local quiet, silent = flags.npc and 0.2 or 0.3, flags.npc and 0.4 or 0.58
     local talk = FRP.setting("speech") -- how much one talks, as the player chose
     if talk == "few" then silent = 0.85 elseif talk == "many" then quiet, silent = 0.1, 0.2 elseif talk == "none" then silent = 1 end
+    if flags.alone then quiet, silent = 0.45, math.max(silent, talk == "many" and 0.6 or 0.8) end -- one seldom talks to oneself
     aloud = aloud and talk ~= "none"
     local personal = gesture == "npc" and FRP.wordsFor(flags.creature, FRP.tone()) -- someone everyone knows: one talks more
     local noticed = (gesture == "greet" or gesture == "friend") and flags.gear and FRP.gearTexts(flags.gear, "say")
@@ -417,6 +440,7 @@ function FRP.generate(gesture, flags, aloud)
     -- Without words, an act that is no greeting by itself will not do, unless there is no other.
     local act = talk == "none" and not introducing and draw(source.acts, flags, used, function(piece) return not piece.weak end)
         or draw(source.acts, flags, used, opens)
+    if not act then return nil end -- a pack that has none for this moment
     if act.weak then wantsSpeech = true end
     if act.mute then wantsSpeech = false end
 

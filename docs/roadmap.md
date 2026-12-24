@@ -95,7 +95,7 @@ Third use of the gestures ([design.md, 3.4](design.md)), never made. A sequence 
 1. **What must start counting early, and the probe** (done, to be tried in the game): `entry.about`, `regulars`; records in `Probe.lua` for standing still, the levels of the
    regions, and the identity of merchants.
 2. **Contents and search** (done, to be tried in the game): no text to wait for.
-3. **Gestures without a target**, then **scenes**, which rest on them.
+3. **Gestures without a target**, then **scenes**, which rest on them (done but for the texts, to be tried in the game).
 4. **NPCs one knows**, **chapters**, **aspirations**.
 5. The French texts, proofread, then tried in the game.
 6. The eight other languages, reviews, changelog, release.

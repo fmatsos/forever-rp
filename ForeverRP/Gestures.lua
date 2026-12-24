@@ -100,6 +100,8 @@ local function variables(target)
         salutation = salutation(GetGameTime()) }
 end
 
+FRP.NOBODY = { alone = true, name = "" } -- the target of what one does alone
+
 local saidAt = {} -- "who\nline" -> time, in memory only
 local function justSaid(target, line)
     local last = saidAt[target.name .. "\n" .. line]
@@ -108,8 +110,8 @@ end
 
 -- A line for this gesture, and what it comes from: the player's own line, or the pieces the generator put together.
 -- Nothing for a gesture of the player's that lost its lines or was deleted while its button was shown.
--- aloud: something should be said in it.
-function FRP.chooseLine(gesture, target, aloud)
+-- aloud: something should be said in it. step: of a scene.
+function FRP.chooseLine(gesture, target, aloud, step)
     local vars, own = variables(target), FRP.ownLines(gesture)
     if own then
         local fresh = {}
@@ -121,7 +123,8 @@ function FRP.chooseLine(gesture, target, aloud)
     if not FRP.GESTURES[gesture] then return nil end
     local flags, line, pieces = FRP.situation(gesture, target), nil, nil
     for try = 1, 20 do -- a line already said to this person, or too long for the chat: another draw
-        line, pieces = FRP.generate(gesture, flags, aloud)
+        if step then line, pieces = FRP.drawStep(gesture, step, flags) else line, pieces = FRP.generate(gesture, flags, aloud) end
+        if not line then return nil end
         line = FRP.renderGesture(line, target.sex, vars)
         if #line <= FRP.CHAT_BYTES and (try > 10 or not justSaid(target, line)) then break end
     end
@@ -146,12 +149,12 @@ end
 -- What a click will do, chosen beforehand to be shown on hover: { line, raw, move = game emote, text = what is written, in
 -- channel, tongue = in which language }. Another tongue only goes with what is said (/say), never with a line told (/e).
 -- Nothing when the gesture has no line any more.
-function FRP.prepareGesture(gesture, target)
+function FRP.prepareGesture(gesture, target, step)
     local how = FRP.telling(gesture)
     local tongue = tongueFor(target)
-    local line, raw = FRP.chooseLine(gesture, target, how == "words" or tongue ~= nil)
+    local line, raw = FRP.chooseLine(gesture, target, (how == "words" or tongue ~= nil) and not target.alone, step)
     if not line then return nil end
-    local move, words = how ~= "text" and FRP.moveFor(gesture, raw) or nil, FRP.spokenPart(line)
+    local move, words = how ~= "text" and FRP.moveFor(gesture, raw, step and FRP.GESTURES[gesture].scene.moves[step]) or nil, FRP.spokenPart(line)
     if tongue and words then return { line = line, raw = raw, move = move, text = words, channel = "SAY", tongue = tongue } end
     if how == "words" and (move or words) then return { line = line, raw = raw, move = move, text = words, channel = "SAY" } end
     return { line = line, raw = raw, move = move, text = line, channel = "EMOTE" }
@@ -161,11 +164,12 @@ end
 -- when it is the one; else the emote is for nobody, since its name alone may not be enough and the present target would get it.
 local function perform(token, target)
     local name = target.full
+    if target.alone then name = "none" end
     if target.npc then name = not (UnitExists("target") and UnitGUID("target") == target.guid) and "none" or nil end
     C_ChatInfo.PerformEmote(token, name, true)
 end
 
--- target = { name = first name, sex, guid, full = "Name Surname" }; prepared: FRP.prepareGesture.
+-- target = { name = first name, sex, guid, full = "Name Surname" }, or FRP.NOBODY; prepared: FRP.prepareGesture. True once it is sent.
 function FRP.sendGesture(target, prepared)
     if InCombatLockdown() then return end
     if C_ChatInfo.InChatMessagingLockdown() then return FRP.print("%s", L.LOCKDOWN) end
@@ -181,6 +185,7 @@ function FRP.sendGesture(target, prepared)
     FRP.visit(target.guid)
     FRP.greeted(target.guid)
     FRP.gestureGiven(target.guid, target.full, prepared.move)
+    return true
 end
 
 -- Is your name in the text, as a whole word where words are apart, in any Russian case? Signs outside ASCII (« “ ¡ …) are

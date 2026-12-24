@@ -360,7 +360,7 @@ local function wheelButton(i)
 end
 
 local function openWheel()
-    local source = FRP.currentGestures()
+    local source = FRP.currentGestures() or not FRP.hasAnswered() and FRP.aloneGestures() or nil
     if not source then
         if not InCombatLockdown() and not FRP.hasAnswered() then FRP.print("%s", L.NO_GESTURE) end
         return
@@ -401,20 +401,21 @@ end
 -- The source the keys and the wheel act on: the one in sight.
 function FRP.currentGestures()
     if FRP.hasAnswered() or InCombatLockdown() then return nil end
-    return strip and strip:IsShown() and strip.source or sources.reply or sources.npc or sources.target
+    return strip and strip:IsShown() and strip.source or sources.reply or sources.scene or sources.npc or sources.target or sources.alone
 end
 
 -- chosen: the player has just taken another target, or a fight starts. A reply never comes under the mouse that way.
 function FRP.showGestures(chosen)
-    if wheel and (chosen or InCombatLockdown() or not (sources.reply or sources.npc or sources.target)) then wheel:Hide() end
+    local any = next(sources) ~= nil or wheel and wheel.source and wheel.source.alone -- opened with nobody there
+    if wheel and (chosen or InCombatLockdown() or not any) then wheel:Hide() end
     if FRP.hasAnswered() then
         showStrip(nil)
         return showTargetButton(nil)
     end
     local place = FRP.setting("place")
-    local others, onTarget = sources.npc or sources.target, nil
+    local others, onTarget = sources.npc or sources.target or sources.alone, nil
     if place == "wheel" and GetBindingKey("FOREVERRP_WHEEL") then
-        if others and others.atTarget then others = nil end -- else an NPC who talks without being the target
+        if others and (others.atTarget or others.alone) then others = nil end -- else an NPC who talks without being the target
     elseif place == "target" and targetNameBar() then
         if others and others.atTarget then
             others, onTarget = nil, others
@@ -422,6 +423,7 @@ function FRP.showGestures(chosen)
             onTarget = sources.target
         end
     end
+    others = sources.scene or others -- under way: in sight wherever the gestures are
     local source = sources.reply or others
     -- The new target is what the mouse is on: a reply that was waiting for it to leave still waits.
     if chosen and others and underMouse() and not strip.source.reply then source = others end

@@ -6,6 +6,9 @@ What changes for the player, version by version.
 
 ### New
 
+- **Moments alone** (texts to come): stand still for five seconds with nobody targeted, and the bar offers gestures for yourself. It goes away as
+  soon as you walk. Off in one click: *Gestures*.
+- **Small scenes** (texts to come): three steps, one click each, alone or with someone.
 - **Contents and search in the journal**: the magnifying glass at the top of the book lists every page. Type a word to find it in the titles, the
   texts and the places, whatever its capitals and accents; a click opens the page.
 

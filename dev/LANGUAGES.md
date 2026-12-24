@@ -19,6 +19,7 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `Turns.lua` | `turns`: the turns of a life, by tone: a hearth, a first ride, duels, someone's death; and `last`, the last page in Hardcore, written by another hand: an opening, how the owner died, a closing |
 | `Books.lua` | `books`: a thought after reading, by object id: `name` as the client shows it, then `{ rough, noble, mysterious, jovial }` or `{ rough, polite }`; `{title}` |
 | `GearTexts.lua` | `gear` by item id and `fine` by type: `note` for the journal, `say` to who wears it; and the witness's sentence of each famous piece; `{item}` |
+| `Solo.lua` | `solo`: what one does with nobody there, by tone and gesture (`weather rest look tend think`): acts, manners and speech as in `Pieces.lua`, never `{target}`. `scenes`: small scenes (`halt hearthside drink parting`), by tone: three steps, each a list of whole lines `{ text, needs, no }`, quotation marks included. A language without them offers neither |
 | `Frames.lua` | `frames`: short sentences that go before (`open`) or after (`close`) the texts of these three files |
 | `People.lua` | `people`: what one says to the people everyone knows, by creature id: `{ rough, noble, mysterious, jovial }` or `{ rough, polite }` |
 | `Spots.lua` | `spots`: drafts for the places that have a name, by area id; `name` (and `region`) as the client shows them. `esMX/SpotNames.lua` gives the names that differ from `esES` |

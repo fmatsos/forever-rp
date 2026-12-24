@@ -10,7 +10,7 @@ FRP.lang = LANGS[GetLocale()] or "en" -- English and Italian clients (the game h
 FRP.L = {} -- the interface, in the player's language: L.KEY
 -- By language: { fr = ..., en = ... }, or by key and then by language for the labels.
 for name in ([[PIECES VOICES ACCENTS ROLES GRAMMAR SALUTATIONS CHARACTER CHARACTER_FRAME ENEMY UNKNOWN_FACE TONE_LABELS EMOTE_LABELS
-    MOVE_WORDS DRAFTS PLACES ALLUSIONS PEOPLE SPOTS SPOT_NAMES FEAST_DRAFTS MOMENTS DEATHS BOOKS GEAR FINE FRAMES]]):gmatch("%S+") do FRP[name] = {} end
+    MOVE_WORDS DRAFTS PLACES ALLUSIONS PEOPLE SPOTS SPOT_NAMES FEAST_DRAFTS MOMENTS DEATHS BOOKS GEAR FINE FRAMES SOLO SCENES]]):gmatch("%S+") do FRP[name] = {} end
 
 -- The text of the player's language in { fr = ..., en = ... }.
 function FRP.tr(texts) return texts[FRP.lang] or texts.en end
@@ -83,6 +83,8 @@ function FRP.addLanguage(lang, T)
     whole(FRP.FINE, T.fine)
     whole(FRP.FRAMES, T.frames)
     whole(FRP.SPOT_NAMES, T.spotNames)
+    whole(FRP.SOLO, T.solo)
+    whole(FRP.SCENES, T.scenes)
 end
 
 -- The facts of a later edition that the player's language does not tell yet: out, until it does. The first edition is told in

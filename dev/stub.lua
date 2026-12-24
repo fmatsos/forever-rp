@@ -134,7 +134,8 @@ function UnitClass(unit) return "x", unit == "player" and playerClass or targetC
 function UnitReaction() return targetReaction end
 function UnitIsInMyGuild() return false end
 mounted, indoors = false, false
-moving = false
+moving, swimming = false, false
+function IsSwimming() return swimming end
 function IsPlayerMoving() return moving end
 function IsMounted() return mounted end
 function IsIndoors() return indoors end

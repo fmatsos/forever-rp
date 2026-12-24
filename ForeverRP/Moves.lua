@@ -12,7 +12,7 @@ local _, FRP = ...
 FRP.TELLINGS = { "full", "words", "text" }
 
 -- The emotes that move the character, from the client's tables Emotes and EmotesText (wago.tools, product wowf), without
--- the calls of a fight (HEALME, CHARGE...) and the two that say nothing (SIT, STAND).
+-- the calls of a fight (HEALME, CHARGE...) and the two that say nothing (SIT, STAND): the first goes with a rest, which writes no line of its own.
 FRP.MOVES = {}
 for token in ([[
 ANGRY APPLAUD BASHFUL BEG BLAME BLUSH BOGGLE BOOP BOW BYE CACKLE CHEER CHICKEN CHUCKLE CLAP COMMEND CONFUSED CONGRATULATE
@@ -23,7 +23,7 @@ WHOA YW]]):gmatch("%S+") do FRP.MOVES[#FRP.MOVES + 1] = token end
 
 -- The usual one of each gesture. Those of the player's have none, but the words of their lines may call for one.
 local USUAL = { present = "HAIL", greet = "HAIL", npc = "HAIL", friend = "HELLO", toast = "DRINK", battle = "CHEER", victory = "VICTORY",
-    thanks = "THANK", farewell = "BYE" }
+    thanks = "THANK", farewell = "BYE", rest = "SIT", think = "PONDER" }
 
 -- A line parted in what is told and what is said aloud. Any pair of quotation marks will do: the player's keyboard may not
 -- have those of the language.
@@ -76,10 +76,11 @@ end
 
 function FRP.telling(gesture) return ForeverRPCharDB.telling and ForeverRPCharDB.telling[gesture] or FRP.setting("telling") end
 
-function FRP.moveFor(gesture, raw)
+-- usual: that of the step, in a scene.
+function FRP.moveFor(gesture, raw, usual)
     local own = {}
     for _, token in ipairs(FRP.ownMoves(gesture) or {}) do if FRP.canEmote(token) then own[#own + 1] = token end end
-    local move = own[1] and own[math.random(#own)] or called(raw) or USUAL[gesture]
+    local move = own[1] and own[math.random(#own)] or called(raw) or usual or USUAL[gesture]
     return move and FRP.canEmote(move) and move or nil
 end
 

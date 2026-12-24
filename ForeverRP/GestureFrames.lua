@@ -2,32 +2,35 @@ local _, FRP = ...
 local L = FRP.L
 
 -- What can be done right now (docs/design.md 3.4, 8): reply to an emote aimed at you, a gesture for the NPC who talks,
--- for the target. GestureViews.lua shows it, where the player wants it. Plain buttons only: the probe showed that one click
+-- for the target, for oneself when nobody is there (Alone.lua). GestureViews.lua shows it, where the player wants it. Plain buttons only: the probe showed that one click
 -- sends an emote or an /e line without a secure button (out of combat, out of instances).
 
 -- A source: { title, entries, atTarget = it is about the target, reply = true }. An entry: { label, icon, preview = what it will
 -- write, move = the game emote that goes with it, click }.
-local sources = {} -- reply, npc, target: the first one there wins
+local sources = {} -- reply, scene, npc, target, alone: the first one there wins
 FRP.gestureSources = sources
 
 ---------------------------------------------------------------- Entries
 
-local function gestureEntry(gesture, target)
+-- step: of a scene; after: what follows the click, instead of another line.
+function FRP.gestureEntry(gesture, target, step, after)
     local entry, prepared = { label = FRP.gestureLabel(gesture), icon = FRP.gestureIcon(gesture) }, nil
     local function choose()
-        prepared = FRP.prepareGesture(gesture, target)
+        prepared = FRP.prepareGesture(gesture, target, step)
         entry.preview = prepared and prepared.text and FRP.sentence(prepared.text)
         if prepared and prepared.tongue then entry.preview = ("[%s] %s"):format(prepared.tongue[1], entry.preview) end -- as the chat shows it
         entry.move = prepared and prepared.move
     end
     entry.click = function()
         if not prepared then return end
-        FRP.sendGesture(target, prepared)
+        local sent = FRP.sendGesture(target, prepared)
+        if after then return sent and after() end
         choose() -- the button stays: another line for the next click
     end
     choose()
-    return entry
+    return entry, prepared ~= nil
 end
+local gestureEntry = FRP.gestureEntry
 
 -- Gestures that suit the moment: how well you know the target, the inn, the group (docs/design.md 3.4); then the
 -- player's own, if they asked for it.
@@ -60,6 +63,7 @@ local function gesturesFor(unit)
     if not FRP.setting(unit == "npc" and "npcPanel" or UnitIsPlayer(unit) and "players" or "npcs") then return nil end
     local entries = {}
     for _, gesture in ipairs(suited(unit, target)) do entries[#entries + 1] = gestureEntry(gesture, target) end
+    if target.guid and not target.npc then FRP.addScenes(entries, target) end
     return #entries > 0 and { title = target.name, entries = entries, atTarget = unit == "target" or UnitIsUnit(unit, "target") } or nil
 end
 
@@ -80,6 +84,7 @@ function FRP.updateGestures(chosen)
     if InCombatLockdown() then return end -- cleared when the fight starts; nothing touched during it
     sources.target, sources.npc = look("target"), talking and look("npc") or nil
     if not FRP.inCharacter() or not FRP.setting("bubble") then sources.reply = nil end
+    FRP.updateAlone()
     FRP.showGestures(chosen)
 end
 
@@ -87,6 +92,10 @@ function FRP.playGesture(source, entry)
     entry.click()
     if not source.reply then return end
     if source == sources.reply then sources.reply = nil end -- else it is over, or another came, while the mouse was on it
+    FRP.pauseGestures(source)
+end
+-- Nothing shown for a second after what one has just clicked.
+function FRP.pauseGestures(source)
     answered = source
     FRP.showGestures()
     C_Timer.After(1, function()
@@ -176,7 +185,7 @@ for _, event in ipairs({ "GOSSIP_CLOSED", "QUEST_FINISHED" }) do
     end)
 end
 FRP.on("PLAYER_REGEN_DISABLED", function()
-    sources.reply, sources.npc, sources.target = nil, nil, nil
+    for key in pairs(sources) do sources[key] = nil end
     FRP.showGestures(true)
 end)
 FRP.on("PLAYER_REGEN_ENABLED", function() FRP.updateGestures() end)

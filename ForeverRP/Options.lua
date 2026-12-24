@@ -13,7 +13,7 @@ local DEFAULTS = {
     targetSide = "right", targetSize = 26,
     wheelOpen = "hold", wheelAt = "mouse", wheelSize = 95,
     -- Gestures: when and which
-    players = true, npcs = true, npcPanel = true, gestureTitle = true, bubble = true, bubbleTime = 20,
+    players = true, npcs = true, npcPanel = true, gestureTitle = true, bubble = true, bubbleTime = 20, alone = true, scenes = true,
     telling = "full", speech = "some", allusions = "few", tongue = "none",
     -- Tooltips, journal
     legendTooltip = true, tooltipFacts = 2, metTooltip = true,
@@ -146,6 +146,9 @@ local function gestures()
     checkbox("npcPanel", L.OPT_PANEL)
     checkbox("bubble", L.OPT_BUBBLE)
     only(function() return FRP.setting("bubble") end, slider("bubbleTime", L.OPT_BUBBLE_TIME, 5, 60, 5))
+
+    if FRP.SOLO[FRP.lang] then checkbox("alone", L.OPT_ALONE, L.OPT_ALONE_TIP) end
+    if FRP.SCENES[FRP.lang] then checkbox("scenes", L.OPT_SCENES, L.OPT_SCENES_TIP) end
 
     header(L.OPT_WHICH, L.OPT_WHICH_TIP)
     for _, gesture in ipairs(FRP.GESTURE_ORDER) do

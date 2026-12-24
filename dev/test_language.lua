@@ -32,7 +32,7 @@ check(FRP.UNKNOWN_FACE, "unknown face")
 for i = 1, 2 do assert(FRP.CHARACTER_FRAME[LANG][i]:find("%%s") and FRP.SALUTATIONS[LANG][i], "frame, salutation " .. i) end
 assert(FRP.ENEMY[LANG].Alliance and FRP.ENEMY[LANG].Horde)
 for _, tone in ipairs(FRP.TONES) do check(FRP.TONE_LABELS[tone], tone) end
-for _, id in ipairs(FRP.GESTURE_ORDER) do check(FRP.GESTURES[id].label, id) end
+for id, gesture in pairs(FRP.GESTURES) do check(gesture.label, id) end
 for kind, response in pairs(FRP.RESPONSE_KINDS) do check(response.label, kind) end
 for token, label in pairs(FRP.EMOTE_LABELS) do check(label, token) end
 for key, text in pairs(FRP.L) do -- the same %d and %s in the same order as in English: string.format would fail
