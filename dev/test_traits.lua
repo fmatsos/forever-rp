@@ -82,4 +82,35 @@ skillsByID[164] = { name = "Forge", rank = 299 }
 assert(told("smith_2") and not told("smith_3"))
 skillsByID[164].rank = 300
 assert(told("smith_3") and not told("smith_2") and told("smith_3").epithet == FRP.render(FRP.tr(facts.smith_2.epithet), 2, "Alliance"))
+-- The rank and the kills told late, after a first look that found none: no news. A rank won since is one.
+local function look(rank, kills)
+    Enum.PvPRanks = { Rank_1 = 5 }
+    function GetPVPLifetimeStats() return kills, rank == 0 and 0 or rank + 4 end
+    FRP.refresh()
+    return ForeverRPCharDB.facts
+end
+factions[#factions + 1] = { factionID = 47, name = "Forgefer", reaction = 6, currentStanding = 10000 } -- the client has answered
+fire("CHAT_MSG_COMBAT_FACTION_CHANGE")
+ForeverRPCharDB.facts, ForeverRPCharDB.lookedFor, ForeverRPCharDB.legendSince = nil, nil, nil
+look(0, 0)
+local seen = look(10, 5000)
+assert(seen.rank_10 and seen.rank_10.since == false)
+local killed = 0
+for id, known in pairs(seen) do if facts[id] and facts[id].cond.honorKills then killed = killed + 1 assert(known.since == false, id) end end
+assert(killed > 0)
+assert(look(13, 5000).rank_13.since)
+-- A summit has no page: the texts of the journal are those of one who learns. Nor does it make one less kind.
+local function pages() local n = 0 for _, day in ipairs(FRP.journal()) do n = n + #day.entries end return n end
+ForeverRPCharDB.journal = {}
+local before = pages()
+for _, id in ipairs({ "smith_3", "rank_10", "rank_14" }) do FRP.onDeed(facts[id]) end
+assert(pages() == before)
+FRP.onDeed(facts.rank_3)
+assert(pages() == before + 1)
+skillsByID[129] = { name = "Secourisme", rank = 299 }
+FRP.refresh()
+local good = FRP.legend.good
+skillsByID[129].rank = 300
+FRP.refresh()
+assert(good > 0 and FRP.legend.good == good, FRP.legend.good .. " " .. good)
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

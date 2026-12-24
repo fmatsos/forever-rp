@@ -106,11 +106,16 @@ local function listStatistics()
     return list
 end
 
+local function listOr(fn) -- a list, or why there is none
+    local ok, result = pcall(fn)
+    return ok and result or ("error: " .. tostring(result))
+end
+
 -- Talents: the points in each of the three trees of the class, for each of the two sets. Legacy (Blizzard_LegacySystem): the ranks bought
 -- in its three trees, and the challenges met. To be played on two characters of one account: what is the character's, what is the account's?
 local function listTalents()
     local sets = { active = call(C_SpecializationInfo.GetActiveSpecGroup) }
-    for set = 1, 2 do
+    for set = 1, 2 do sets[set] = listOr(function()
         local config = C_SpecializationInfo.GetCombatConfigIDForSpecGroup(set)
         local info = config and C_Traits.GetConfigInfo(config)
         local trees = {}
@@ -126,8 +131,8 @@ local function listTalents()
                     spent = points[group.groupID] }
             end
         end
-        sets[set] = trees
-    end
+        return trees
+    end) end
     return sets
 end
 local function listLegacy()
@@ -178,11 +183,6 @@ local function listWorn(unit)
         end
     end
     return worn
-end
-
-local function listOr(fn) -- a list, or why there is none
-    local ok, result = pcall(fn)
-    return ok and result or ("error: " .. tostring(result))
 end
 
 FRP.commands.probe = function()
@@ -252,7 +252,7 @@ FRP.commands.probe = function()
         local id, result = FRP.ping(t[1], t[2])
         p.pings[id] = { channel = t[1], target = t[2], result = result }
     end
-    ForeverRPDB.probe = p
+    ForeverRPDB.probe, ForeverRPCharDB.probe = nil, p -- the character's: two of one account are compared
     FRP.after(SELF_WAIT, function()
         for id, ping in pairs(p.pings) do ping.answers = FRP.pending[id] and FRP.pending[id].answers or false end
         FRP.log("probe pings collected")
@@ -387,12 +387,23 @@ end)
 -- A quest handed in (Threads.lua): is the one who takes it still there to be named, and is it already counted among those done?
 for _, event in ipairs({ "QUEST_COMPLETE", "QUEST_TURNED_IN" }) do
     FRP.on(event, function(_, quest)
-        local guid, done = UnitGUID("npc"), false
+        local guid, name, done = UnitGUID("npc"), UnitName("npc"), false
+        quest = quest or GetQuestID() -- QUEST_COMPLETE does not say
         for _, id in ipairs(C_QuestLog.GetAllCompletedQuestIDs() or {}) do done = done or id == quest end
-        FRP.keep("world", { at = FRP.now(), event = event, data = { quest = quest, done = done, named = FRP.filled(FRP.plain(UnitName("npc"))) ~= nil,
-            npc = FRP.isSecret(guid) and "secret" or guid and (FRP.creatureId(guid) or guid:match("^%a+")) or "none" } }, 100)
+        FRP.keep("handed", { at = FRP.now(), event = event, quest = quest, done = done, named = not FRP.isSecret(name) and FRP.filled(name) ~= nil,
+            npc = FRP.isSecret(guid) and "secret" or guid and (FRP.creatureId(guid) or guid:match("^%a+")) or "none" }, 40)
     end)
 end
+
+-- After a login: how soon does the client tell the talents and the rank of war? Zeros told first would pass for an answer.
+FRP.on("PLAYER_ENTERING_WORLD", function(_, login, reload)
+    if not login and not reload then return end
+    for _, wait in ipairs({ 0, 3, 10 }) do
+        FRP.after(wait, function()
+            FRP.keep("arrivals", { at = FRP.now(), after = wait, login = login, level = UnitLevel("player"), talents = listOr(listTalents), pvp = call(GetPVPLifetimeStats) }, 12)
+        end)
+    end
+end)
 
 -- Are other players' GUID, name and sex secret? Counted per context ("party", "none/combat"...).
 local function sampleUnit(unit)

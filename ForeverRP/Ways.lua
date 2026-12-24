@@ -135,8 +135,12 @@ local function look()
         FRP.log("talents not read: %s", tostring(found))
     end
     if not ok or not found then return end
+    trees = found
+    local spent = 0
+    for _, tree in pairs(found) do spent = spent + tree.spent end
+    if spent == 0 then return end -- none, or not told yet: no news either way
     local before = leading
-    trees, leading = found, first(found)
+    leading = first(found)
     follow()
     if leading ~= before then FRP.scheduleRefresh() end
 end

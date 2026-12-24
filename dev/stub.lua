@@ -175,6 +175,7 @@ instanceType = "none"
 function IsInInstance() return instanceType ~= "none", instanceType end
 function GetInstanceInfo() return "Eastern Kingdoms", instanceType, 0, "", 5, 0, false, 0 end
 honorKills, sessionDK = 12, 0
+function GetQuestID() return questShown or 0 end -- the quest whose window is open
 function GetPVPLifetimeStats() return honorKills, 3 end
 function GetPVPSessionStats() return 1, sessionDK end
 function GetProfessions() return 1, 2 end

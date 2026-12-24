@@ -387,6 +387,7 @@ function FRP.onDeed(fact)
     local kind = TEXTS[fact.kind]
     if not kind or kind == "deed" and not fact.matter then return end
     if kind == "craft" and FRP.dreamOfCraft(fact) then return end
+    if fact.like or fact.cond.rank and fact.notoriety >= GREAT then return end -- a summit: these texts are those of one who learns
     if kind ~= "deed" then
         if not todays(kind) then draft(kind, { deed = fact.matter }, nil, { fact = fact.id }) end -- once a day is enough
         return

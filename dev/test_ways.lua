@@ -79,6 +79,19 @@ talents(3)
 talents(10)
 assert(#pages() == 1 and pages()[1]:find("^Une voie%. ?Note light%.$"), pages()[1])
 
+-- The client knows the trees before the points: zeros are no answer. One followed all along is no news, and a change waiting for its day stays so.
+fresh()
+talents(0, 0, 0)
+talents(31)
+assert(#pages() == 0, pages()[1])
+talents(0, 31)
+day_ = "2026-11-25"
+talents(0, 0, 0)
+talents(0, 31)
+assert(#pages() == 1 and pages()[1]:find("^Une autre voie"), pages()[1])
+fresh()
+talents(10)
+
 -- The legend: beside the facts, and hidden like them.
 FRP.refresh()
 local function inTooltip() for _, line in ipairs(FRP.tooltipLines()) do if line[1] == "Il suit light." then return true end end return false end

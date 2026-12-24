@@ -183,7 +183,8 @@ function FRP.snapshot()
     -- The statistics and the maps come on their own: what they prove waits for them.
     local beginner = (s.level or 1) <= 5
     local maps = beginner or s.zoneCount > 0
-    s.answered = { stat = beginner or statistic(QUESTS_DONE) > 0, map = maps, zones = maps }
+    s.answered = { stat = beginner or statistic(QUESTS_DONE) > 0, map = maps, zones = maps,
+        rank = beginner or s.rank > 0, honorKills = beginner or s.honorKills > 0 } -- a zero may be "not told yet"
     if not missingLogged then -- factions never met, or unknown to this client: told once, to check the ids
         missingLogged = true
         table.sort(missing)
@@ -348,7 +349,7 @@ local function compose(s)
         if done[id] and notoriety >= 1 then legend.done[#legend.done + 1] = fact end -- worth telling, for this character
         local axes = fact.axes or {}
         local toGood, toLaw = axes.good or 0, axes.law or 0
-        if (fact.edition or 1) >= ORDINARY and toGood > 0 then kindness, toGood = kindness + toGood * KINDNESS, 0 end
+        if (fact.edition or 1) >= ORDINARY and not fact.like and toGood > 0 then kindness, toGood = kindness + toGood * KINDNESS, 0 end
         good, law = good + toGood, law + toLaw
         legend.confidence = legend.confidence + math.abs(toGood) + math.abs(toLaw)
         local since = history[id] and history[id].since or false

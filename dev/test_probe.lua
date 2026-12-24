@@ -3,7 +3,7 @@ assert(ForeverRPDB and ForeverRPDB.log[1]:find("loaded"))
 
 -- Snapshot: rulesets, factions (collapsed header restored), quests, secrets never saved.
 SlashCmdList.FOREVERRP("probe")
-local p = ForeverRPDB.probe
+local p = ForeverRPCharDB.probe
 assert(p.rulesets.RPRuleset[1] == true and p.rulesets.PvPRuleset[1] == false)
 assert(#p.factions == 4 and p.factions[4].id == 21 and p.factions[4].atWar == true)
 assert(factions[3].isCollapsed == true, "the player's collapsed header must be collapsed again")
@@ -171,6 +171,19 @@ assert(#sent == 10, #sent)
 clock = clock + 60
 fire("CHAT_MSG_ADDON", "FOREVERRP1", "PING 201 x", "WHISPER", "Zed", "Borin")
 assert(#sent == 11)
+-- A quest handed in: apart from the other records; which one, by whom, and never a secret name taken for a name.
+do
+    local world, name, guid, quests = #ForeverRPDB.world, unitName, unitGUID, completedQuests
+    unitName, unitGUID, questShown, completedQuests = "Brenna", "Creature-0-1-2-3-234-00", 65, { 783 }
+    fire("QUEST_COMPLETE")
+    completedQuests, unitName = { 783, 65 }, secretwrap("Brenna")
+    fire("QUEST_TURNED_IN", 65)
+    local handed = ForeverRPDB.handed
+    assert(#handed == 2 and #ForeverRPDB.world == world)
+    assert(handed[1].quest == 65 and handed[1].done == false and handed[1].named == true and handed[1].npc == 234)
+    assert(handed[2].quest == 65 and handed[2].done == true and handed[2].named == false)
+    unitName, unitGUID, questShown, completedQuests = name, guid, nil, quests
+end
 -- Talents, legacy, challenges: why they cannot be read on a client without them; else points by tree, ranks bought, who met what.
 assert(type(p.talents) == "string" and type(p.legacy) == "string", "told, not thrown")
 do
@@ -191,10 +204,28 @@ do
     function GetAchievementInfo(category_, i) return 62014 + i, "Forge", 1, i == 1, 1, 1, 26, "", 0, 0, "", false, false, "Aldric" end
     function GetStatisticsCategoryList() return {} end
     SlashCmdList.FOREVERRP("probe")
-    local q = ForeverRPDB.probe
+    local q = ForeverRPCharDB.probe
     assert(q.talents[1][2].spent == 11 and q.talents[1][1].spent == nil and q.talents[1][2].skill == 267 and #q.talents[2] == 0)
     assert(q.legacy.renown[1] == 3 and q.legacy.nodes[110300] == 1 and q.legacy.nodes[110298] == nil)
     assert(#q.challenges == 1 and q.challenges[1].id == 62015 and q.challenges[1].mine == false)
+    -- A second character of the account does not take the place of the first; a set that cannot be read does not lose the other.
+    local first = ForeverRPCharDB
+    ForeverRPCharDB = {}
+    C_SpecializationInfo.GetCombatConfigIDForSpecGroup = function(set) return set == 1 and 7 or error("no set") end
+    SlashCmdList.FOREVERRP("probe")
+    assert(first.probe == q and ForeverRPCharDB.probe ~= q and ForeverRPDB.probe == nil)
+    local sets = ForeverRPCharDB.probe.talents
+    assert(sets[1][2].spent == 11 and type(sets[2]) == "string" and sets[2]:find("no set"))
+    ForeverRPCharDB = first
+    -- After a login, three times: how soon are they told? Not at each loading screen.
+    timers = {}
+    fire("PLAYER_ENTERING_WORLD", false, false)
+    runTimers()
+    assert(#ForeverRPDB.arrivals == 0)
+    fire("PLAYER_ENTERING_WORLD", true, false)
+    runTimers()
+    local arrivals = ForeverRPDB.arrivals
+    assert(#arrivals == 3 and arrivals[3].after == 10 and arrivals[3].talents[1][2].spent == 11 and arrivals[3].pvp[2] == 3)
     GetCategoryNumAchievements, GetAchievementInfo, GetStatisticsCategoryList = category, info, list
     C_Traits, C_SpecializationInfo, C_MajorFactions, Constants, GetCategoryList = nil, nil, nil, nil, nil
 end
