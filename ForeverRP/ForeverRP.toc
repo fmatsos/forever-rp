@@ -11,7 +11,7 @@
 ## Notes-zhCN: 你的角色的活传说：你说的话，你的事迹讲述的故事。/frp
 ## Notes-zhTW: 你的角色的活傳說：你說的話，你的事蹟講述的故事。/frp
 ## Author: fmatsos
-## Version: 0.3.0
+## Version: 0.4.0
 ## X-License: EUPL-1.2
 ## X-Website: https://github.com/fmatsos/forever-rp
 ## SavedVariables: ForeverRPDB

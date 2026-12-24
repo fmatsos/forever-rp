@@ -2,7 +2,7 @@
 
 What changes for the player, version by version.
 
-## Unreleased
+## 0.4.0 - 2026-12-24
 
 ### New
 
@@ -15,13 +15,17 @@ What changes for the player, version by version.
 ### Changed
 
 - The dead are no longer offered gestures.
-
 - Ready for the next version of the game (1.60.2): the addon will not be listed as out of date.
 - In your own lines, the marks are now in English: `{target}`, `{me}`, `{place}`. Lines already written are converted by themselves.
 
 ### Fixed
 
 - Morning, day and night, in what is said as in the journal, now follow the sky of the game even when it differs from the clock of the realm.
+
+### Known limits
+
+- None of the new features has been tried in game yet. Hardcore was prepared from the client's own code, before the ruleset opens.
+- Handing pages of the journal over has still not been tried between two real players.
 
 ## 0.3.0 - 2026-12-24
 
