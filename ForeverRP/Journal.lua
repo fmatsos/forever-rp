@@ -29,7 +29,7 @@ function FRP.placeName(name) return name and (name:gsub(" %(.*%)$", "")) end
 -- When and where an entry begins.
 function FRP.journalMoment()
     local place = FRP.filled(FRP.plain(GetSubZoneText())) or FRP.placeName(FRP.plain(GetZoneText()))
-    return { at = time(), hour = (GetGameTime()), place = place }
+    return { at = time(), hour = FRP.hourNow(), place = place }
 end
 
 local function add(text, moment, first)

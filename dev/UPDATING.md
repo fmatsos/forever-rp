@@ -21,6 +21,10 @@ python3 dev/update/report.py <build>         # what is new, gone, renamed or mov
 | **New factions, statistics** | See whether they deserve a fact in `Deeds.lua` |
 | **Feasts moved or new** | Set their dates in `FEASTS`, `World.lua` |
 
+The functions of the game change too. `dev/update/api.py` compares those the addon uses with the client's own documentation, and
+with that of the test realm before a new version comes out; its first lines say how. Once nothing is unknown there, add the new
+version to `## Interface` in `ForeverRP.toc`.
+
 The texts of the emotes are the client's: `python3 -I dev/gen_emote_texts.py dev/update/cache/<build>` writes them again.
 
 ## Writing what is new

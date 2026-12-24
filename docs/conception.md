@@ -118,7 +118,7 @@ Un panneau qui propose des gestes adaptés au moment présent. Ce n'est pas une 
 | Nom d'usage de la cible | Son identité, si elle a l'addon |
 | Genre de la cible, pour les accords | `UnitSex` |
 | Lieu : auberge, ville, nature | `IsResting()`, `GetSubZoneText()` |
-| Heure | `GetGameTime()` |
+| Heure | `GetGameTime()`, corrigée par `C_DateAndTime.IsDayTime()` : le ciel de Forever décide du jour et de la nuit, et son cycle peut changer |
 | En groupe ensemble | `UnitInParty`, `UnitInRaid` |
 | Faction, race | `UnitFactionGroup`, `UnitRace` |
 | Caractère de son propre personnage | Légende (section 3.2) |

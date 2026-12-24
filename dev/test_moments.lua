@@ -37,4 +37,10 @@ for i = 1, 60 do
     dead = true fire("PLAYER_DEAD") fire("PLAYER_ALIVE") dead = false fire("PLAYER_UNGHOST")
     assert(last().draft.kind == "death" and not last().text:find("Zorglub"), last().text)
 end
+-- Day and night are those of the sky, whatever the clock of the realm; the evening is either.
+for _, case in ipairs({ { 14, nil, "jour" }, { 14, true, "jour" }, { 14, false, "nuit" }, { 6, false, "nuit" }, { 23, true, "jour" }, { 23, false, "nuit" },
+    { 19, true, "soir" }, { 19, false, "soir" }, { 7, true, "matin" } }) do
+    gameHour, C_DateAndTime = case[1], case[2] ~= nil and { IsDayTime = function() return case[2] end } or {}
+    assert(FRP.moment({})[case[3]] and FRP.partOfDay(FRP.journalMoment().hour) == case[3], case[1] .. " " .. tostring(case[2]))
+end
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

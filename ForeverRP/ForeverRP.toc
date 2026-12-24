@@ -1,4 +1,4 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: Forever RP
 ## Notes: The living legend of your character: what you say and what your deeds tell. /frp
 ## Notes-frFR: La légende vivante de votre personnage : ce que vous dites et ce que vos actes racontent. /frp

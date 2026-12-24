@@ -2,6 +2,16 @@
 
 What changes for the player, version by version.
 
+## Unreleased
+
+### Changed
+
+- Ready for the next version of the game (1.60.2): the addon will not be listed as out of date.
+
+### Fixed
+
+- Morning, day and night, in what is said as in the journal, now follow the sky of the game even when it differs from the clock of the realm.
+
 ## 0.3.0 - 2026-12-24
 
 ### New

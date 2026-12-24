@@ -136,6 +136,13 @@ local function since(moment, limit) return moment ~= nil and GetTime() - moment 
 function FRP.partOfDay(hour)
     return (hour < 5 or hour >= 22) and "nuit" or hour < 9 and "matin" or hour < 18 and "jour" or "soir"
 end
+-- The hour of the realm, unless the sky says otherwise (Forever tells day from night by itself): then midnight, or noon.
+function FRP.hourNow()
+    local hour, daylight = GetGameTime(), C_DateAndTime and read(C_DateAndTime.IsDayTime)
+    local part = FRP.partOfDay(hour)
+    if daylight == false and part ~= "nuit" and part ~= "soir" then return 0 end -- an evening may be light or dark
+    return daylight and part == "nuit" and 12 or hour
+end
 
 -- The flags of the moment, whoever one is with: place, hour, weather, gear, feasts. Also what the journal draws on (Drafts.lua).
 function FRP.moment(f)
@@ -147,7 +154,7 @@ function FRP.moment(f)
     f.auberge = resting and (not f.ville or isInn(place))
     if f.auberge then f.ville = false end
     f.dehors = not resting and not IsIndoors()
-    local part = FRP.partOfDay((GetGameTime()))
+    local part = FRP.partOfDay(FRP.hourNow())
     f[part] = true
     f.froid, f.chaud, f.sombre = f.dehors and isIn(COLD, zone), f.dehors and part ~= "nuit" and isIn(HOT, zone), f.dehors and isIn(GRIM, zone)
     f.foret = isIn(ELVEN_WOODS, zone)
