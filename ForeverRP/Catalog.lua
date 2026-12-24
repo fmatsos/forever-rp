@@ -52,7 +52,7 @@ end
 ---------------------------------------------------------------- Crafts (skill line id, first and master rank)
 
 FRP.CRAFT_FIRST, FRP.CRAFT_MASTER = 50, 225
-local CRAFTS = {
+FRP.CRAFTS = { -- also for their summit (Deeds.lua)
     { 164, "smith" },
     { 186, "mining" },
     { 182, "herbs" },
@@ -66,7 +66,7 @@ local CRAFTS = {
     { 129, "firstaid", { good = 1 } },
     { 356, "fishing" },
 }
-for _, craft in ipairs(CRAFTS) do
+for _, craft in ipairs(FRP.CRAFTS) do
     local skill, key, masterAxes = unpack(craft)
     add({ id = key .. "_1", cond = { skill = skill, min = FRP.CRAFT_FIRST }, notoriety = 1 })
     add({ id = key .. "_2", cond = { skill = skill, min = FRP.CRAFT_MASTER }, notoriety = 3, axes = masterAxes })

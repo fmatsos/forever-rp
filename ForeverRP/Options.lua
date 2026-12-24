@@ -126,7 +126,7 @@ local function general()
                 return choices
             end
             dropdown("trait" .. i, name, L.OPT_TRAIT_TIP, traits, "none", function() return FRP.charTable("traits")[i] or "none" end,
-                function(value) FRP.chooseTrait(i, value ~= "none" and value or nil) end)
+                function(value) FRP.charTable("traits")[i] = value ~= "none" and value or nil end)
         end
     end
     header(L.OPT_WINDOWS)

@@ -32,7 +32,6 @@ function FRP.traits()
     end
     return mine
 end
-function FRP.chooseTrait(i, trait) FRP.charTable("traits")[i] = trait end
 
 -- trait -> true for the two that the legacy trees speak for the most; none when the client does not tell.
 function FRP.suggestedTraits()

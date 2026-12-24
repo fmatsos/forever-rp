@@ -451,15 +451,7 @@ function FRP.setHidden(subject, hidden)
     if FRP.lastSnapshot then recompose() end
 end
 
-local scheduled
-function FRP.scheduleRefresh()
-    if scheduled then return end
-    scheduled = true
-    FRP.after(2, function()
-        scheduled = false
-        FRP.refresh()
-    end)
-end
+FRP.scheduleRefresh = FRP.gathered(2, FRP.refresh)
 
 -- Dishonourable kills: the game only counts them per session, the addon adds up the session's increases.
 local sessionKills

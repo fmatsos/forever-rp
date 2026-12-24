@@ -140,13 +140,5 @@ local function look()
     follow()
     if leading ~= before then FRP.scheduleRefresh() end
 end
-local asked
-local function ask()
-    if asked then return end
-    asked = true
-    FRP.after(3, function() -- the client answers late after a login, and tells each point apart
-        asked = false
-        look()
-    end)
-end
+local ask = FRP.gathered(3, look) -- the client answers late after a login, and tells each point apart
 for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "TRAIT_CONFIG_UPDATED", "ACTIVE_TALENT_GROUP_CHANGED", "PLAYER_TALENT_UPDATE", "PLAYER_REGEN_ENABLED" }) do FRP.on(event, ask) end

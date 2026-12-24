@@ -44,18 +44,15 @@ local function withMoment(text, known)
     if not known then flags.group = IsInGroup() end
     flags.fullday = page and #page.entries >= FULL_DAY
     local subjects = {}
-    for flag, tones in pairs(source) do
-        if flags[flag] and mentioned[flag] ~= today then
-            local list = {}
-            for _, sentence in ipairs(tones[FRP.tone()]) do if not FRP.echoes(text, sentence) then list[#list + 1] = sentence end end
-            for _ = 1, #list > 0 and (ORDINARY[flag] and 1 or 3) + (FRP.favours(flag) and 2 or 0) or 0 do subjects[#subjects + 1] = { flag = flag, list = list } end
-        end
-    end
-    for _, own in ipairs(not known and FRP.ownTexts("note") or {}) do -- one's way and traits (Traits.lua), like the subjects above
+    local function add(flag, sentences, times)
         local list = {}
-        for _, note in ipairs(own[2]) do if not FRP.echoes(text, note) then list[#list + 1] = note end end
-        if #list > 0 and mentioned[own[1]] ~= today then subjects[#subjects + 1] = { flag = own[1], list = list } end
+        for _, sentence in ipairs(mentioned[flag] ~= today and sentences or {}) do if not FRP.echoes(text, sentence) then list[#list + 1] = sentence end end
+        for _ = 1, #list > 0 and times or 0 do subjects[#subjects + 1] = { flag = flag, list = list } end
     end
+    for flag, tones in pairs(source) do
+        if flags[flag] then add(flag, tones[FRP.tone()], (ORDINARY[flag] and 1 or 3) + (FRP.favours(flag) and 2 or 0)) end
+    end
+    for _, own in ipairs(not known and FRP.ownTexts("note") or {}) do add(own[1], own[2], 1) end -- one's way and traits (Traits.lua)
     if #subjects == 0 then return text end
     local subject = subjects[math.random(#subjects)]
     mentioned[subject.flag] = today
@@ -114,7 +111,7 @@ end
 
 -- For the turns of a life (Turns.lua). draftOnce: once a day for each kind.
 FRP.draft = draft
-FRP.drafting = { write = write, any = any, listed = listed, wanted = wanted, texts = texts, withMoment = withMoment } -- for Chapters.lua, Threads.lua
+FRP.drafting = { write = write, any = any, listed = listed, wanted = wanted, texts = texts, withMoment = withMoment } -- for Chapters.lua, Threads.lua, Ways.lua
 function FRP.draftOnce(kind, vars, about) if not todays(kind) then draft(kind, vars, nil, about) end end
 
 ---------------------------------------------------------------- Deaths: one draft a day

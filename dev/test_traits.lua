@@ -53,35 +53,33 @@ one.set("none")
 two.set("none")
 assert(#FRP.traits() == 0 and not heard("greet", someone):find("gourmand"))
 -- A trait saved that this version does not know, a language without these texts.
-FRP.chooseTrait(1, "no such")
+FRP.charTable("traits")[1] = "no such"
 assert(#FRP.traits() == 0)
-FRP.chooseTrait(1, "miserly")
+FRP.charTable("traits")[1] = "miserly"
 FRP.TRAIT_TEXTS.fr = nil
 assert(#FRP.traits() == 0 and #FRP.ownTexts("say") == 0)
 
 -- The challenges: ranks of war, as the client counts them, the summit of a craft, which keeps the title of its mastery.
 local facts = {}
 for _, fact in ipairs(FRP.CATALOG) do facts[fact.id] = fact end
-if facts.rank_3 then
-    playerLevel = 60
-    Enum.PvPRanks = { Rank_1 = 5 }
-    local function told(id) FRP.refresh() for _, entry in ipairs(FRP.legend.all) do if entry.fact.id == id then return entry end end end
-    local top = 0
-    function GetPVPLifetimeStats() return 0, top end
-    assert(not told("rank_3") and FRP.lastSnapshot.rank == 0)
-    top = 6
-    assert(not told("rank_3") and FRP.lastSnapshot.rank == 2)
-    top = 7
-    assert(told("rank_3"))
-    top = 18
-    assert(told("rank_14") and not told("rank_13") and not told("rank_3") and FRP.lastSnapshot.rank == 14)
-    _G["PVP_RANK_18_1"] = "Grand maréchal"
-    assert(FRP.source(facts.rank_14, FRP.lastSnapshot) == "Grand maréchal")
-    Enum.PvPRanks = nil
-    assert(not told("rank_14"), "a client that counts otherwise")
-    skillsByID[164] = { name = "Forge", rank = 299 }
-    assert(told("smith_2") and not told("smith_3"))
-    skillsByID[164].rank = 300
-    assert(told("smith_3") and not told("smith_2") and told("smith_3").epithet == FRP.render(FRP.tr(facts.smith_2.epithet), 2, "Alliance"))
-end
+playerLevel = 60
+Enum.PvPRanks = { Rank_1 = 5 }
+local function told(id) FRP.refresh() for _, entry in ipairs(FRP.legend.all) do if entry.fact.id == id then return entry end end end
+local top = 0
+function GetPVPLifetimeStats() return 0, top end
+assert(not told("rank_3") and FRP.lastSnapshot.rank == 0)
+top = 6
+assert(not told("rank_3") and FRP.lastSnapshot.rank == 2)
+top = 7
+assert(told("rank_3"))
+top = 18
+assert(told("rank_14") and not told("rank_13") and not told("rank_3") and FRP.lastSnapshot.rank == 14)
+_G["PVP_RANK_18_1"] = "Grand maréchal"
+assert(FRP.source(facts.rank_14, FRP.lastSnapshot) == "Grand maréchal")
+Enum.PvPRanks = nil
+assert(not told("rank_14"), "a client that counts otherwise")
+skillsByID[164] = { name = "Forge", rank = 299 }
+assert(told("smith_2") and not told("smith_3"))
+skillsByID[164].rank = 300
+assert(told("smith_3") and not told("smith_2") and told("smith_3").epithet == FRP.render(FRP.tr(facts.smith_2.epithet), 2, "Alliance"))
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

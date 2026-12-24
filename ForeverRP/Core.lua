@@ -89,6 +89,16 @@ function FRP.after(seconds, fn)
     end)
 end
 
+-- A function to call as often as one wants: fn() once, so many seconds after the first call.
+function FRP.gathered(seconds, fn)
+    local asked = false
+    return function()
+        if asked then return end
+        asked = true
+        FRP.after(seconds, function() asked = false fn() end)
+    end
+end
+
 -- fn() once the character lives again. PLAYER_ALIVE also comes when the spirit is released.
 function FRP.onReturn(fn)
     for _, event in ipairs({ "PLAYER_ALIVE", "PLAYER_UNGHOST" }) do

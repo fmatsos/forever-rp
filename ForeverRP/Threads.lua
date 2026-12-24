@@ -50,11 +50,11 @@ FRP.on("QUEST_TURNED_IN", function(_, step)
     local name = who
     who = nil
     if not leads[step] then return end
-    local done, any = {}, false
+    local done = {}
     for _, quest in ipairs(C_QuestLog.GetAllCompletedQuestIDs() or {}) do
-        if quest ~= step then done[quest], any = true, true end
+        if quest ~= step then done[quest] = true end
     end
-    if not any and UnitLevel("player") > 2 then return end -- the client has not told yet what was done before
+    if not next(done) and UnitLevel("player") > 2 then return end -- the client has not told yet what was done before
     local threads, moment, new = begun(), FRP.journalMoment(), false
     local start = name and FRP.filled(moment.place) and name .. (FRP.grammar().list or ", ") .. FRP.placeName(moment.place) or nil
     for _, id in ipairs(leads[step]) do

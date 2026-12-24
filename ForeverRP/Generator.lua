@@ -277,7 +277,7 @@ local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 -- A deed of one's own legend, slipped into a greeting, a reunion or a toast: one of those the legend may tell (neither
 -- hidden nor too great for the character), in a turn of phrase of the tone (FRP.ALLUSIONS).
 local ALLUSION_SHARE = { none = 0, few = 0.1, many = 0.3 } -- setting "allusions"
-local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toast" } -- gesture -> list of FRP.ALLUSIONS
+local ALLUDES = { greet = "greet", friend = "greet", npc = "greet", toast = "toast" } -- gesture -> list of FRP.ALLUSIONS, and of one's own acts and words
 local PERSONAL_SHARE = 0.6 -- of the speeches to someone everyone knows are for them alone
 local OWN_SHARE, OWN_LEAST = 0.08, 0.04 -- of those said in greeting speak of one's way or of a trait (Traits.lua): so much for each
 local NOTICED_SHARE = 0.35 -- of those to someone who wears a famous or an epic piece speak of it
@@ -438,7 +438,7 @@ local function assemble(act, manner, speech)
     return speech and line .. grammar.open .. speech .. grammar.close or line .. grammar.stop
 end
 
--- What one's way and one's traits make one say, or do alone.
+-- What one's way and one's traits make one say, or do, alone or toward somebody.
 local function ownSpeech(own)
     local list = {}
     for _, source in ipairs(own) do
@@ -449,9 +449,8 @@ end
 -- kind: alone, or toward: one greets a friend and an NPC as anybody.
 local function ownActs(kind, gesture)
     local list = {}
-    if kind == "toward" and (gesture == "friend" or gesture == "npc") then gesture = "greet" end
     for _, source in ipairs(FRP.ownTexts(kind)) do
-        for _, act in ipairs(source[2][gesture] or {}) do list[#list + 1] = act end
+        for _, act in ipairs(source[2][ALLUDES[gesture] or gesture] or {}) do list[#list + 1] = act end
     end
     return list
 end
@@ -495,7 +494,7 @@ function FRP.generate(gesture, flags, aloud)
     local recalled = wantsSpeech and not introducing and math.random() < ALLUSION_SHARE[FRP.setting("allusions")] and draw(recall(gesture, FRP.tone()), flags, used, answers)
     local named = wantsSpeech and personal and math.random() < PERSONAL_SHARE and draw(personal, flags, used, answers)
     local remark = wantsSpeech and not introducing and noticed and math.random() < NOTICED_SHARE and draw(noticed, flags, used, answers)
-    local mine = wantsSpeech and not introducing and (gesture == "greet" or gesture == "npc" or gesture == "friend") and FRP.ownTexts("say") or {}
+    local mine = wantsSpeech and not introducing and ALLUDES[gesture] == "greet" and FRP.ownTexts("say") or {}
     local calling = #mine > 0 and math.random() < OWN_LEAST + OWN_SHARE * #mine and draw(ownSpeech(mine), flags, used, answers)
     local speech = wantsSpeech and (named or remark or recalled or calling or own and math.random() < VOICE_SHARE and draw(own, flags, used, answers)
         or draw(source.speech, flags, used, answers)) or nil

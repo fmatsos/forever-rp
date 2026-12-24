@@ -1,6 +1,6 @@
 local _, FRP = ...
 
--- Second, third and fourth editions of the catalogue of facts (docs/design.md 13): deeds, dungeons, classes, crafts, factions, travels,
+-- Second, third, fourth and sixth editions of the catalogue of facts (docs/design.md 13): deeds, dungeons, classes, crafts, factions, travels,
 -- habits. Every id was checked in the tables of the Forever client: quests in QuestV2, statistics and zones as the probe read
 -- them. The texts are in the language packs; a language that has none for a fact does not know it (FRP.dropUntold).
 
@@ -1513,13 +1513,10 @@ deed("h98424", 98424, 1)
 deed("h98830", 98830, 3)
 deed("h99153", 99153, 2)
 
--- like: the fact whose epithet it keeps, one is a master smith still.
 -- The challenges of the legacy that were not told yet, each proved by the character's own data: an achievement may be another's of the account.
 edition = 6
-FRP.CRAFT_SUMMIT = 300
-for _, craft in ipairs({ { 164, "smith" }, { 186, "mining" }, { 182, "herbs" }, { 393, "skinning" }, { 171, "alchemy" }, { 333, "enchanting" }, { 202, "engineering" },
-    { 165, "leather" }, { 197, "tailoring" }, { 185, "cooking" }, { 129, "firstaid", { good = 1 } }, { 356, "fishing" } }) do
-    add({ id = craft[2] .. "_3", like = craft[2] .. "_2", cond = { skill = craft[1], min = FRP.CRAFT_SUMMIT }, notoriety = 4, axes = craft[3] })
+for _, craft in ipairs(FRP.CRAFTS) do -- like: the fact whose epithet it keeps, one is a master smith still
+    add({ id = craft[2] .. "_3", like = craft[2] .. "_2", cond = { skill = craft[1], min = 300 }, notoriety = 4, axes = craft[3] })
 end
 standing("theramore_exalted", 2799, 8, 3, { axes = { law = 1 } })
 standing("raiders_exalted", 2798, 8, 3, { axes = { law = 1 } })

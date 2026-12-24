@@ -170,10 +170,7 @@ local lines = page(L.OPT_LINES, function(p, f)
         local custom = FRP.customGesture(gesture) -- nil: the library's
         local scene = custom ~= nil and custom.scene == true
         pick:SetText(listed(gesture) .. "  >")
-        remove:SetShown(custom ~= nil)
-        label:SetShown(custom ~= nil)
-        onBar:SetShown(custom ~= nil)
-        inOrder:SetShown(custom ~= nil)
+        for _, control in ipairs({ remove, label, onBar, inOrder }) do control:SetShown(custom ~= nil) end
         inOrder:SetChecked(scene)
         label:SetText(custom and custom.label or "")
         if custom then
