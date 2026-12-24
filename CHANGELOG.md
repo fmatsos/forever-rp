@@ -2,7 +2,7 @@
 
 What changes for the player, version by version.
 
-## Unreleased
+## 0.5.0 - 2026-12-24
 
 ### New
 
