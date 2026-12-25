@@ -29,11 +29,12 @@ What changes for the player, version by version.
 - **Hardly ever the same text twice**: of a thousand gestures, scenes or pages in the same circumstances, at least 950 are unlike any other. The
   addon remembers what you have already said, from one session to the next, and once the usual lines are used up it combines them with new manners and
   sentences, in the nine languages.
+- **The addon has its own images**: an emblem, on the minimap and in the list of addons, and a flourish of ink under the titles of the journal.
 
 ### Known limits
 
 - Nothing of this has been seen in game yet: neither the long stories, nor the way read from the talents, nor what the legacy suggests, nor the ranks of war,
-  nor the scenes you write, nor the page of the players met, above all what it
+  nor the scenes you write, nor the new images, nor the page of the players met, above all what it
   says of dungeons, raids and battlegrounds.
 - Written by AI agents and read again by others; no native speaker has read the texts of the nine languages.
 

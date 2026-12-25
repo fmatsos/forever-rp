@@ -16,7 +16,7 @@
 ## X-Website: https://github.com/fmatsos/forever-rp
 ## SavedVariables: ForeverRPDB
 ## SavedVariablesPerCharacter: ForeverRPCharDB
-## IconTexture: Interface\Icons\INV_Misc_Book_09
+## IconTexture: Interface\AddOns\ForeverRP\Media\Emblem.blp
 
 Languages.lua
 Core.lua

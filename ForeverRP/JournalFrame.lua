@@ -51,15 +51,21 @@ local function band(...)
 end
 local function back(f) band(button(f, 112, L.BACK, function() show("page") end)) end
 
--- What a left side begins with, underlined.
+-- What a left side begins with, underlined: a flourish between two lines.
 local function heading(f, text)
-    local fs, line = ink(f, INK, TEXT_WIDTH, "Fancy22Font"), f:CreateTexture(nil, "ARTWORK")
+    local fs, flourish = ink(f, INK, TEXT_WIDTH, "Fancy22Font"), f:CreateTexture(nil, "ARTWORK")
     fs:SetJustifyH("CENTER")
     fs:SetPoint("TOPLEFT", LEFT, -TOP)
     fs:SetText(text or "")
-    line:SetColorTexture(INK[1], INK[2], INK[3], 0.4)
-    line:SetSize(TEXT_WIDTH - 60, 1)
-    line:SetPoint("TOP", fs, "BOTTOM", 0, -5)
+    flourish:SetTexture("Interface\\AddOns\\ForeverRP\\Media\\Flourish.blp")
+    flourish:SetSize(72, 18)
+    flourish:SetPoint("TOP", fs, "BOTTOM", 0, -1)
+    for from, to in pairs({ RIGHT = "LEFT", LEFT = "RIGHT" }) do
+        local line = f:CreateTexture(nil, "ARTWORK")
+        line:SetColorTexture(INK[1], INK[2], INK[3], 0.4)
+        line:SetSize(113, 1)
+        line:SetPoint(from, flourish, to, from == "RIGHT" and -6 or 6, 0)
+    end
     return fs
 end
 
@@ -333,7 +339,7 @@ local function buildPage()
     book.dayName, book.dayTitle = heading(f), ink(f, PALE, TEXT_WIDTH, "Fancy16Font")
     book.dayTitle:SetJustifyH("CENTER")
     book.dayTitle:SetWordWrap(false)
-    book.dayTitle:SetPoint("TOP", book.dayName, "BOTTOM", 0, -12)
+    book.dayTitle:SetPoint("TOP", book.dayName, "BOTTOM", 0, -20)
     book.blank = ink(f, PALE, TEXT_WIDTH)
     book.blank:SetPoint("TOPLEFT", LEFT, -TOP - 42)
     book.blank:SetText(L.JOURNAL_BLANK)
@@ -772,7 +778,7 @@ local function buildOthers()
     book.back, book.forth = pageButton(f, -1, turn(-1)), pageButton(f, 1, turn(1))
     book.from, book.theirDay = heading(f), ink(f, PALE, TEXT_WIDTH, "Fancy16Font")
     book.theirDay:SetJustifyH("CENTER")
-    book.theirDay:SetPoint("TOP", book.from, "BOTTOM", 0, -12)
+    book.theirDay:SetPoint("TOP", book.from, "BOTTOM", 0, -20)
     book.theirPage = CreateFrame("Frame")
     book.theirs = ink(book.theirPage, INK, TEXT_WIDTH)
     book.theirs:SetPoint("TOPLEFT")
@@ -903,7 +909,7 @@ local function create()
     b:SetFrameStrata("MEDIUM")
     b:SetFrameLevel(8)
     local icon = b:CreateTexture(nil, "ARTWORK")
-    icon:SetTexture("Interface\\Icons\\INV_Misc_Book_09")
+    icon:SetTexture("Interface\\AddOns\\ForeverRP\\Media\\Emblem.blp")
     icon:SetSize(18, 18)
     icon:SetPoint("CENTER")
     icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)

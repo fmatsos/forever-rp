@@ -1,5 +1,5 @@
 // No text in the code: what a player reads is in the language packs (ForeverRP/Languages/<locale>/). Fails on a string that
-// looks like one in any other file, and on a pack that misses a file or is not loaded. Run by run.mjs; alone: node check_texts.mjs
+// looks like one in any other file, on a pack that misses a file or is not loaded, and on an image named but not there. Run by run.mjs; alone: node check_texts.mjs
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { here } from "./addon.mjs";
 
@@ -30,6 +30,11 @@ export function checkTexts() {
     });
   }
   const toc = readFileSync(addon + "ForeverRP.toc", "utf8");
+  for (const file of readdirSync(addon).filter((f) => /\.(lua|toc)$/.test(f))) {
+    for (const [, image] of readFileSync(addon + file, "utf8").matchAll(/AddOns\\+ForeverRP\\+Media\\+([\w.]+)/g)) {
+      if (!existsSync(`${addon}Media/${image}`)) problems.push(`${file}: no image ${image}`);
+    }
+  }
   for (const locale of readdirSync(addon + "Languages")) {
     for (const file of SHARED[locale] || FILES) if (!existsSync(`${addon}Languages/${locale}/${file}`)) problems.push(`${locale}: no ${file}`);
     for (const file of readdirSync(addon + "Languages/" + locale)) if (!toc.includes(`Languages\\${locale}\\${file}`)) problems.push(`${locale}/${file} is not in the .toc`);

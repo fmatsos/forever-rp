@@ -331,3 +331,5 @@ change and share the addon; a changed version that you distribute stays under th
 
 The emote texts in `ForeverRP/Languages/*/EmoteTexts.lua` come from the game's data and belong to Blizzard Entertainment. This
 project is not affiliated with Blizzard Entertainment.
+
+The images in `ForeverRP/Media/` were made for the addon with an AI image generator; none is taken from the game.
