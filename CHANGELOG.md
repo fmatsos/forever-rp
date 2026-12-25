@@ -37,16 +37,8 @@ What changes for the player, version by version.
 
 ### Fixed
 
-- **Words that could insult people are gone, in the nine languages**: a slur for gay men in Brazil and another in Latin America, two sayings the Nazis used in German,
-  contempt for a people of the game, jokes on blindness, size, age, or women told to smile. Some 850 lines rewritten. The peoples keep their rivalries, their
-  beer and their teasing. A check now refuses such words, and the rules for writing say what never stands in a text.
-- **Every text read again, in the nine languages**, beside what the game itself says, and more than a thousand corrected: spelling and agreement, above all
-  when your character is a woman; an hour, a crowd or a wound that nothing told; words that did not suit the people who said them.
+- Everything corrected in 0.5.3 below, and the same for the new texts.
 - In the journal, no more double full stop after a Spanish place name that ends with one, nor a missing comma in the German and Russian lists of deeds.
-- What is said of famous gear names people as the game does. Several names came from another version of World of Warcraft.
-- Some jokes about one's own death could be read as a death one had sought. They now only laugh at the return.
-- False facts: the orphan one takes under one's wing is a sprite darter, not a hippogryph; Dalaran still stands by its lake; one of the two bridges of Thandol still
-  crosses.
 
 ### Known limits
 
@@ -54,6 +46,26 @@ What changes for the player, version by version.
   nor the scenes you write, nor the new images and the new font, nor the page of the players met, above all what it
   says of dungeons, raids and battlegrounds.
 - Written by AI agents and read again by others; no native speaker has read the texts of the nine languages.
+
+## 0.5.3 - 2026-12-25
+
+Texts only: the addon works as in 0.5.2.
+
+### Fixed
+
+- **Words that could insult people are gone, in the nine languages**: a slur for gay men in Brazil and another in Latin America, two sayings the Nazis used in German,
+  contempt for a people of the game, jokes on blindness, size, age, or women told to smile. They were in 0.5.2 and before. The peoples keep their
+  rivalries, their beer and their teasing.
+- **Every text read again, in the nine languages**, beside what the game itself says: spelling and agreement, above all when your character is a woman; an hour,
+  a crowd or a wound that nothing told; words that did not suit the people who said them.
+- What is said of famous gear names people as the game does. Several names came from another version of World of Warcraft.
+- Some jokes about one's own death could be read as a death one had sought. They now only laugh at the return.
+- False facts: Dalaran still stands by its lake; one of the two bridges of Thandol still crosses.
+
+### Known limits
+
+- The corrected texts have not been seen in game yet.
+- Written by AI agents and read again by others; no native speaker has read the texts of the nine languages. If a text offends or sounds wrong, please tell us.
 
 ## 0.5.2 - 2026-12-24
 
