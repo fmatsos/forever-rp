@@ -115,7 +115,7 @@ local function plainly(name) return (name:gsub("[%s%-]+", " ")) end
 FRP.on("HARDCORE_DEATHS", function(_, text)
     if FRP.isSecret(text) or type(text) ~= "string" then return end
     local name = text:match("|Hplayer:([^|:]+)") or text
-    for _, e in pairs(ForeverRPDB.encounters) do
+    for _, e in pairs(ForeverRPCharDB.encounters) do
         if e.name and not e.dead and (e.close or e.days >= 2) and plainly(e.name) == plainly(name) then
             e.dead = true
             return FRP.draft("mourning", { names = first(e.name) }, nil, { names = { first(e.name) } })

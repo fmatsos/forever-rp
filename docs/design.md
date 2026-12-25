@@ -303,7 +303,8 @@ This is a known and accepted limit: without a central authority, the system redu
 
 ## 7. Persistence
 
-- `ForeverRPDB` (account): register of encounters (GUID, dates, number of encounters, last place), settings, positions of the windows, technical log; later, the cache of the legends received (purged after 60 days without an encounter).
+- `ForeverRPCharDB` (character): register of encounters (GUID, dates, number of encounters, last place); up to 0.5.2 it was that of the account, dropped since nothing told who had met whom.
+- `ForeverRPDB` (account): settings, positions of the windows, technical log; later, the cache of the legends received (purged after 60 days without an encounter).
 - `ForeverRPDB.settings`: settings of the page Options > AddOns > Forever RP (`Options.lua`, the game's own controls), only those the player changed. Status and tone belong to the character.
 - `ForeverRPCharDB` (character): identity, the player's own sentences, hidden facts, dated history of the facts, journal; later, testimonies received and given.
 - Intended volumes: a few hundred characters in the cache, a hundred testimonies. Beyond that, the oldest go.

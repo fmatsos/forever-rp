@@ -20,7 +20,7 @@ function UnitExists(unit) return unit ~= "target" end -- nobody targeted for now
 -- An emote aimed at you: the reply bubble, the encounter recorded.
 emote("Aldric Ventegris vous fait signe.", "Aldric Ventegris", ALDRIC)
 assert(labels() == "Faire signe, S'incliner, Saluer …, Ignorer", labels())
-assert(ForeverRPDB.encounters[ALDRIC].name == "Aldric Ventegris" and ForeverRPDB.encounters[ALDRIC].days == 1)
+assert(ForeverRPCharDB.encounters[ALDRIC].name == "Aldric Ventegris" and ForeverRPCharDB.encounters[ALDRIC].days == 1)
 click(button(1))
 assert(emotesDone[1].token == "WAVE" and emotesDone[1].target == "Aldric Ventegris", "reply aimed at the sender by name")
 -- The gesture line, put together by the generator (test_generator.lua).
@@ -40,7 +40,7 @@ assert(again ~= line, "no repeat")
 emote("Aldric Ventegris fait signe à Bob.", "Aldric Ventegris", "Player-1-0003")
 emote("Vous faites signe à Aldric Ventegris.", "Borin Stonehand", "Player-1-0001")
 emote(secretwrap("Aldric Ventegris vous fait signe."), "Aldric Ventegris", ALDRIC)
-assert(labels() == "" and ForeverRPDB.encounters["Player-1-0003"] == nil)
+assert(labels() == "" and ForeverRPCharDB.encounters["Player-1-0003"] == nil)
 
 -- A threat gets a cold answer; an /e line naming you gets the default reply.
 emote("Aldric Ventegris vous menace d'un sort cruel.", "Aldric Ventegris", ALDRIC) -- the client's own text
@@ -100,11 +100,11 @@ for i = 1, 2 do
 end
 assert(announced[1] ~= announced[2], "the line changes after a click")
 assert(first.icon.texture and first.entry.preview:find("Brenna"), "icon and line in the tooltip")
-assert(ForeverRPDB.encounters["Player-1-0005"], "met once targeted")
+assert(ForeverRPCharDB.encounters["Player-1-0005"], "met once targeted")
 resting, inParty = false, false
 fire("PLAYER_TARGET_CHANGED")
 assert(labels() == "Saluer, Remercier, Prendre congé", labels())
-ForeverRPDB.encounters["Player-1-0005"].days = 3
+ForeverRPCharDB.encounters["Player-1-0005"].days = 3
 fire("PLAYER_TARGET_CHANGED")
 assert(labels():find("^Retrouvailles"), "a companion is welcomed back")
 -- An enemy: no gestures.
@@ -124,11 +124,11 @@ fire("GOSSIP_CLOSED")
 fire("PLAYER_TARGET_CHANGED")
 assert(labels() == "Saluer, Remercier, Prendre congé" and ForeverRPBar.source == FRP.gestureSources.target)
 UnitIsPlayer = function() return true end
-assert(ForeverRPDB.encounters[unitGUID] == nil)
+assert(ForeverRPCharDB.encounters[unitGUID] == nil)
 -- NPCs recorded by 0.4.0 are removed at login.
-ForeverRPDB.encounters["Creature-0-1-0-1-1187-0000000002"] = { name = "Daryl le Jeune", last = time(), days = 1 }
+ForeverRPCharDB.encounters["Creature-0-1-0-1-1187-0000000002"] = { name = "Daryl le Jeune", last = time(), days = 1 }
 fire("PLAYER_LOGIN")
-assert(ForeverRPDB.encounters["Creature-0-1-0-1-1187-0000000002"] == nil and ForeverRPDB.encounters[ALDRIC])
+assert(ForeverRPCharDB.encounters["Creature-0-1-0-1-1187-0000000002"] == nil and ForeverRPCharDB.encounters[ALDRIC])
 unitName, unitGUID = "Brenna", "Player-1-0005"
 
 -- Tone chosen by the player; agreement with one's own gender.
@@ -423,7 +423,7 @@ assert(#emotesDone == 0)
 C_ChatInfo.InChatMessagingLockdown = locked
 -- Someone one has not spoken to is a stranger for the lines too.
 FRP.meet("Player-1-0060", "Orik")
-ForeverRPDB.encounters["Player-1-0060"].first = time() - 7200
+ForeverRPCharDB.encounters["Player-1-0060"].first = time() - 7200
 local flags = FRP.situation("present", { name = "Orik", sex = 2, guid = "Player-1-0060" })
 assert(flags.stranger and not flags.known)
 -- The NPCs one goes back to: a visit a day, and how long one had been away.

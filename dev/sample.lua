@@ -31,8 +31,8 @@ if NAMES[LOCALE] then
     for _, list in ipairs({ PEOPLE.Alliance, PEOPLE.Horde, NPCS }) do for _, person in ipairs(list) do person[1] = next() end end
     FRP.identity().name = ({ ruRU = "Борин", koKR = "보린", zhCN = "博林", zhTW = "博林" })[LOCALE]
 end
-ForeverRPDB.encounters.known = { first = time() - 90000, last = time(), days = 2 }
-ForeverRPDB.encounters.companion = { first = time() - 900000, last = time(), days = 5 }
+ForeverRPCharDB.encounters.known = { first = time() - 90000, last = time(), days = 2 }
+ForeverRPCharDB.encounters.companion = { first = time() - 900000, last = time(), days = 5 }
 local FACTION = { Dwarf = "Alliance", Gnome = "Alliance", NightElf = "Alliance", Human = "Alliance", Orc = "Horde", Troll = "Horde", Tauren = "Horde", Scourge = "Horde" }
 local GESTURES = {}
 for gesture in ONLY:gmatch("%a+") do GESTURES[#GESTURES + 1] = gesture end

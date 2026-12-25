@@ -100,10 +100,10 @@ for i, name in ipairs({ "Brenna", "Orik" }) do
     wave(name, "Player-1-001" .. i)
 end
 assert(count() == 7 and last().text:find("Aldric, Brenna et Orik", 1, true), last().text)
-ForeverRPDB.encounters["Player-1-0020"] = { first = 1, last = 1, days = 5, lastDay = day_, name = "Pim" }
+ForeverRPCharDB.encounters["Player-1-0020"] = { first = 1, last = 1, days = 5, lastDay = day_, name = "Pim" }
 wave("Pim", "Player-1-0020")
 bow("Pim", "Player-1-0020")
-assert(count() == 8 and last().draft.kind == "companion" and ForeverRPDB.encounters["Player-1-0020"].companion)
+assert(count() == 8 and last().draft.kind == "companion" and ForeverRPCharDB.encounters["Player-1-0020"].companion)
 
 -- An insult makes no acquaintance: no draft, no name added to the day's.
 local rude = {}

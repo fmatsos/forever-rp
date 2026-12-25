@@ -368,4 +368,49 @@ local facts = page(L.LEGEND, function(p, f)
 end)
 FRP.showsLegend(function() if facts:IsShown() and facts.list then facts.list.fill() end end)
 
-FRP.optionPages = { identity = identity, lines = lines, moves = moves, replies = replies, legend = facts }
+-- The players met: looked for, or all forgotten, which takes a second click on the same button.
+local people = page(L.PEOPLE, function(p, f)
+    local SHOWN = 100 -- the search is for the others
+    local hint = text(p, "GameFontHighlightSmall", WIDTH - 20)
+    hint:SetPoint("TOPLEFT", 0, 0)
+    hint:SetText(L.PEOPLE_HINT)
+    local search = CreateFrame("EditBox", nil, p, "SearchBoxTemplate")
+    search:SetSize(300, 20)
+    search:SetPoint("TOPLEFT", 6, -48)
+    search:SetAutoFocus(false)
+    local forget = button(p, 200, WIDTH - 220, -47)
+    local count = text(p, "GameFontNormalSmall")
+    count:SetPoint("TOPLEFT", 0, -78)
+    local scroll = scrollFrame(p, -96, 340)
+    local child = CreateFrame("Frame", nil, scroll)
+    local list = text(child, "GameFontHighlightSmall", WIDTH - 50)
+    list:SetPoint("TOPLEFT", 0, 0)
+    list:SetSpacing(4)
+    scroll:SetScrollChild(child)
+    local asked = false
+
+    local function load()
+        local lines, all = FRP.findPeople(search:GetText())
+        local shown = math.min(#lines, SHOWN)
+        asked = false
+        forget:SetText(L.PEOPLE_FORGET)
+        forget:SetEnabled(all > 0)
+        count:SetText(L.PEOPLE_COUNT:format(shown, all))
+        list:SetText(shown > 0 and table.concat(lines, "\n", 1, shown) or all == 0 and L.PEOPLE_NONE or L.PEOPLE_NOT_FOUND)
+        child:SetSize(WIDTH - 40, list:GetStringHeight() + 8)
+        scroll:SetVerticalScroll(0)
+    end
+    search:HookScript("OnTextChanged", load)
+    forget:SetScript("OnClick", function()
+        if not asked then
+            asked = true
+            return forget:SetText(L.JOURNAL_SURE)
+        end
+        FRP.forgetPeople()
+        load()
+    end)
+    f.controls = { search = search, forget = forget, count = count, list = list }
+    return load
+end)
+
+FRP.optionPages = { people = people, identity = identity, lines = lines, moves = moves, replies = replies, legend = facts }

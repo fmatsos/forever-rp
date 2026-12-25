@@ -29,7 +29,7 @@ assert(facts("greet", { name = "Pim", sex = 2, guid = "Player-1-0009" }).strange
 FRP.greeted("Player-1-0009")
 f = facts("greet", { name = "Pim", sex = 2, guid = "Player-1-0009" })
 assert(not f.stranger and not f.known)
-ForeverRPDB.encounters["Player-1-0009"].first = time() - 7200
+ForeverRPCharDB.encounters["Player-1-0009"].first = time() - 7200
 assert(facts("greet", { name = "Pim", sex = 2, guid = "Player-1-0009" }).known)
 -- An inn outside the cities, or named so inside one.
 resting = true

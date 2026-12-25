@@ -454,7 +454,7 @@ function FRP.greeted(guid) if guid then strangers[guid] = nil end end
 function FRP.meet(guid, name)
     if not guid or not name or FRP.isSecret(guid) or FRP.isSecret(name) or guid == UnitGUID("player") then return end
     if not guid:find("^Player%-") then return end -- players only: NPCs greeted are not encounters
-    local db, today = ForeverRPDB.encounters, FRP.today()
+    local db, today = ForeverRPCharDB.encounters, FRP.today()
     if not db[guid] then strangers[guid] = true end
     local e = db[guid] or { first = time(), days = 0 }
     if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end
@@ -464,7 +464,7 @@ end
 
 function FRP.encounter(guid)
     if not guid or FRP.isSecret(guid) then return nil end
-    return ForeverRPDB.encounters[guid]
+    return ForeverRPCharDB.encounters[guid]
 end
 
 -- The NPCs one goes back to: ForeverRPCharDB.regulars[creature id] = { days, lastDay, last, away = days gone by before the latest visit }.
@@ -502,7 +502,7 @@ for _, event in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST
 end
 
 local function prune()
-    local db, list, limit = ForeverRPDB.encounters, {}, time() - KEEP_DAYS * 24 * 3600
+    local db, list, limit = ForeverRPCharDB.encounters, {}, time() - KEEP_DAYS * 24 * 3600
     for guid, e in pairs(db) do
         if e.last < limit or not guid:find("^Player%-") then db[guid] = nil else list[#list + 1] = guid end
     end
@@ -523,13 +523,33 @@ function FRP.meetUnit(unit)
     if target then FRP.meet(target.guid, target.full) end
 end
 
+local function lastMet(e)
+    local days = math.floor((time() - e.last) / 86400)
+    return days == 0 and L.TODAY or days == 1 and L.YESTERDAY or L.DAYS_AGO:format(days)
+end
+
+-- The players met, the latest first, whose name and place hold all the words of the query: a line for each. And how many there are in all.
+function FRP.findPeople(query)
+    local words, found, lines, all = FRP.searchWords(query), {}, {}, 0
+    for _, e in pairs(ForeverRPCharDB.encounters) do
+        all = all + 1
+        if FRP.hasWords((e.name or "?") .. " " .. (e.zone or ""), words) then found[#found + 1] = e end
+    end
+    table.sort(found, function(a, b) return a.last > b.last end)
+    for i, e in ipairs(found) do lines[i] = (e.name or "?") .. " - " .. (e.zone and e.zone .. (FRP.grammar().list or ", ") or "") .. lastMet(e) end
+    return lines, all
+end
+-- Everybody is a stranger again for this character. The journal keeps its pages.
+function FRP.forgetPeople()
+    ForeverRPCharDB.encounters = {}
+    FRP.updateGestures()
+end
+
 -- One line for another player's tooltip: when and where you last met (docs/design.md 8).
 function FRP.encounterLine(guid, sex)
     local e = FRP.encounter(guid)
     if not e then return nil end
-    local days = math.floor((time() - e.last) / 86400)
-    local when = days == 0 and L.TODAY or days == 1 and L.YESTERDAY or L.DAYS_AGO:format(days)
-    local line = (sex == 3 and L.MET_F or L.MET_M):format(e.zone or "?", when)
+    local line = (sex == 3 and L.MET_F or L.MET_M):format(e.zone or "?", lastMet(e))
     if e.days >= FRP.COMPANION_DAYS then line = (sex == 3 and L.COMPANION_F or L.COMPANION_M) .. " " .. line end
     return line
 end

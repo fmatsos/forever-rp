@@ -16,9 +16,12 @@ What changes for the player, version by version.
   {target} in them, they are offered when you stand alone; with your target too, if you wish.
 - **Nineteen new facts in the legend**: the summit of each craft, the heroes of the Darkspear Islands, the high ranks of war. The day one reaches the
   summit of a craft or a high rank, the journal has a page for it.
+- **The players you met, in the options**: search them by name or by place, or forget them all at once. Your journal keeps its pages.
 
 ### Changed
 
+- **Each character has met their own people**: the list was shared by the whole account. Nothing told who had met whom, so everyone starts
+  again from an empty one.
 - **Hardly ever the same text twice**: of a thousand gestures, scenes or pages in the same circumstances, at least 950 are unlike any other. The
   addon remembers what you have already said, from one session to the next, and once the usual lines are used up it combines them with new manners and
   sentences, in the nine languages.
@@ -26,7 +29,7 @@ What changes for the player, version by version.
 ### Known limits
 
 - Nothing of this has been seen in game yet: neither the long stories, nor the way read from the talents, nor what the legacy suggests, nor the ranks of war,
-  nor the scenes you write.
+  nor the scenes you write, nor the page of the players met.
 - Written by AI agents and read again by others; no native speaker has read the texts of the nine languages.
 
 ## 0.5.2 - 2026-12-24

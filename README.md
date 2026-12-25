@@ -25,7 +25,7 @@ from the game itself: its quests, its people, its places, its feasts.
 | **Movements** | Each gesture comes with a game emote that moves your character: a nod, a bow, a wave, a raised glass. |
 | **Replies** | When someone aims an emote at you, the same bar offers fitting answers, one click each. |
 | **Journal** | A book with a page for each day you play, one click away on the minimap: write in it, read it aloud, hand its pages to another player or send them by letter. The addon drafts what happens to you, for you to keep, change or discard. [More](#the-journal). |
-| **Encounters** | The tooltip of a player reminds you where and when you last met. |
+| **Encounters** | The tooltip of a player reminds you where and when you last met. The options list the players this character has met: search them, or forget them all. |
 | **Identity** | A name, a title and a "first sight" line, and an *out of character* status that turns the suggestions off. |
 
 The bar sits above your action bars. It can also stand against the chat, shrink to one button on the target's frame, or give
@@ -270,6 +270,7 @@ Everything is set in *Options > AddOns > Forever RP*, never in the sheet or the 
 | Movements | For each gesture, its game emotes and what is written in the chat |
 | Replies | The answers offered, for a whole kind of emote or for a single one |
 | Legend | The facts that may be told |
+| Players met | Search them by name or place, or forget them all |
 | Tooltips | Your legend, the players you met |
 | Journal | The drafts, the channel and the gestures for reading aloud, the button on the minimap, pages from other players |
 
@@ -287,6 +288,7 @@ Played by one person so far, in French.
 - [x] Full legend, allusions and journal drafts in every language
 - [x] Lines that suit the weather, the gear and the moment in every language
 - [ ] The memory of what was said, from one session to the next
+- [ ] The page of the players met, in the options
 - [x] The journal as an open book
 - [x] The journal read aloud with /say, with its gestures
 - [ ] The journal read aloud to the group or the guild

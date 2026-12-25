@@ -78,7 +78,7 @@ assert(said[1] == "SIT>none" and said[2]:find("^EMOTE rest numéro"), table.conc
 local flags = FRP.situation("rest", FRP.NOBODY)
 for _, flag in ipairs({ "stranger", "known", "companion", "man", "woman", "short", "tall", "npc", "samepeople" }) do assert(not flags[flag], flag) end
 assert(flags.alone and flags.selfdwarf)
-assert(next(ForeverRPDB.encounters) == nil and next(ForeverRPCharDB.regulars or {}) == nil)
+assert(next(ForeverRPCharDB.encounters) == nil and next(ForeverRPCharDB.regulars or {}) == nil)
 
 -- Not mounted, swimming, in a dungeon, out of character, when told not to, nor with anybody targeted.
 for _, case in ipairs({ { function(v) mounted = v end }, { function(v) swimming = v end }, { function(v) instanceType = v and "party" or "none" end },
@@ -120,7 +120,7 @@ fire("CHAT_MSG_TEXT_EMOTE", "Aldric Ventegris vous fait signe.", "Aldric Ventegr
 assert(sources.reply)
 runTimers()
 assert(not sources.reply and sources.alone and ForeverRPBar:IsShown())
-ForeverRPDB.encounters = {}
+ForeverRPCharDB.encounters = {}
 
 -- A scene: three steps, a click each, nothing by itself.
 local function scene() for _, entry in ipairs(sources.alone.entries) do if entry.label == "Une halte en chemin" then return entry end end end
@@ -252,7 +252,7 @@ assert(sources.scene)
 unitGUID, unitName = "Player-1-0009", "Brenna"
 fire("PLAYER_TARGET_CHANGED")
 assert(not sources.scene)
-ForeverRPDB.encounters["Player-1-0009"] = { first = 1, last = 1, days = 3, name = "Brenna" }
+ForeverRPCharDB.encounters["Player-1-0009"] = { first = 1, last = 1, days = 3, name = "Brenna" }
 FRP.updateGestures()
 assert(labels(sources.target):find("Se séparer"))
 optionSettings.FOREVERRP_scenes.set(false)

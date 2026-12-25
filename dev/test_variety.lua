@@ -26,7 +26,7 @@ local function click(gesture, target, step)
     return prepared.text or prepared.line -- what is written in the chat
 end
 
-ForeverRPDB.encounters.companion = { first = time() - 900000, last = time(), days = 5 }
+ForeverRPCharDB.encounters.companion = { first = time() - 900000, last = time(), days = 5 }
 local function person(gesture)
     local npc = gesture == "npc" or nil
     return { name = "Brenna", full = "Brenna Ventegris", sex = 3, race = not npc and "Human" or nil, class = not npc and "MAGE" or nil, level = 20, npc = npc,
@@ -39,7 +39,7 @@ for _, tone in ipairs(FRP.TONES) do
         ForeverRPDB.settings = { speech = moment:match("few") or moment:match("none"), telling = moment:match("words") }
         mounted = moment == "mounted"
         for _, gesture in ipairs(FRP.GESTURE_ORDER) do
-            ForeverRPDB.encounters.stranger = nil
+            ForeverRPCharDB.encounters.stranger = nil
             local target = person(gesture)
             local n = 0
             -- "words none" only tells an introduction from "none"; "some" is said to somebody else each time: the name left out, it is as new.

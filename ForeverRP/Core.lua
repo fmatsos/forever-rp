@@ -145,8 +145,10 @@ FRP.on("ADDON_LOADED", function(_, name)
     if name ~= addonName then return end
     ForeverRPDB = ForeverRPDB or {}
     ForeverRPCharDB = ForeverRPCharDB or {}
+    ForeverRPCharDB.encounters = ForeverRPCharDB.encounters or {}
+    ForeverRPDB.encounters = nil -- up to 0.5.2, those of the whole account: nothing told who had met whom
     rename(ForeverRPCharDB)
-    for _, key in ipairs({ "log", "restrictions", "targets", "emotes", "received", "encounters", "positions", "world", "stillness", "handed", "arrivals" }) do
+    for _, key in ipairs({ "log", "restrictions", "targets", "emotes", "received", "positions", "world", "stillness", "handed", "arrivals" }) do
         ForeverRPDB[key] = ForeverRPDB[key] or {}
     end
     FRP.log("loaded %s", FRP.version)

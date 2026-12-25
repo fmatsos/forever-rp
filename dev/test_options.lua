@@ -11,7 +11,7 @@ for i, page in ipairs(optionPages) do
     names[i] = page.name
     assert(page.parent == (i > 1 and optionPages[1] or nil))
 end
-assert(table.concat(names, ", ") == "Forever RP, Identité, Gestes, Phrases, Mouvements, Réponses, Légende, Infobulles, Journal", table.concat(names, ", "))
+assert(table.concat(names, ", ") == "Forever RP, Identité, Gestes, Phrases, Mouvements, Réponses, Légende, Joueurs rencontrés, Infobulles, Journal", table.concat(names, ", "))
 SlashCmdList.FOREVERRP("options")
 assert(openedCategory == 7)
 local function option(key) return assert(optionSettings["FOREVERRP_" .. key], key) end
@@ -387,12 +387,12 @@ option("gesture_greet").set(false)
 local entry = FRP.gestureSources.target.entries
 assert(#entry == 1 and entry[1].label == "Prendre congé")
 option("gesture_greet").set(true)
-ForeverRPDB.encounters["Player-1-0002"].days = 5
+ForeverRPCharDB.encounters["Player-1-0002"].days = 5
 option("gesture_friend").set(false)
 assert(FRP.gestureSources.target.entries[1].label == "Saluer", "no reunion wanted: greeted all the same")
 option("bubble").set(false)
 wave()
-assert(FRP.gestureSources.reply == nil and not shown("bubbleTime") and ForeverRPDB.encounters["Player-1-0002"], "still an encounter")
+assert(FRP.gestureSources.reply == nil and not shown("bubbleTime") and ForeverRPCharDB.encounters["Player-1-0002"], "still an encounter")
 option("bubble").set(true)
 option("bubbleTime").set(45)
 local delay
@@ -445,6 +445,32 @@ fire("PLAYER_ALIVE")
 assert(pages() == count + 1)
 option("drafts").set(false)
 assert(not shown("draftsDeaths"))
+-- The players met: looked for by name or place, accents or not, the latest first; all forgotten at the second click.
+do
+    local people = FRP.optionPages.people
+    ForeverRPCharDB.encounters = {
+        ["Player-1-0101"] = { first = 1, last = time() - 3 * 86400, days = 4, name = "Élise Ventegris", zone = "Loch Modan" },
+        ["Player-1-0102"] = { first = 1, last = time(), days = 1, name = "Brenna Clairval", zone = "Tanaris" },
+        ["Player-1-0103"] = { first = 1, last = time() - 86400, days = 1, name = "Aldric" }, -- no place known
+    }
+    people:Show()
+    people.scripts.OnShow()
+    local c = people.controls
+    local function look(query) c.search:SetText(query) c.search.hooks.OnTextChanged() return c.list.text end
+    assert(look("") == "Brenna Clairval - Tanaris, aujourd'hui\nAldric - hier\nÉlise Ventegris - Loch Modan, il y a 3 jours", c.list.text)
+    assert(c.count.text == "Affichés : 3 sur 3")
+    assert(look("elise"):find("^Élise") and c.count.text == "Affichés : 1 sur 3" and look("LOCH vent"):find("^Élise") and look("tanaris"):find("^Brenna"))
+    assert(look("Zanji") == FRP.L.PEOPLE_NOT_FOUND)
+    c.forget.scripts.OnClick()
+    assert(c.forget.text == FRP.L.JOURNAL_SURE and next(ForeverRPCharDB.encounters), "asked first")
+    look("")
+    c.forget.scripts.OnClick()
+    assert(next(ForeverRPCharDB.encounters), "something else done in between: asked again")
+    c.forget.scripts.OnClick()
+    assert(next(ForeverRPCharDB.encounters) == nil and c.list.text == FRP.L.PEOPLE_NONE and c.forget.enabled == false)
+    assert(FRP.isStranger("Player-1-0101") and FRP.encounterLine("Player-1-0101", 2) == nil)
+    people:Hide()
+end
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
 -- The page of the legend opens in combat too, with what is known.
 InCombatLockdown = function() return true end
