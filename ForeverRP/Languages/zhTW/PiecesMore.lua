@@ -28,7 +28,7 @@ add("noble", "toast", "speech", {
 
 add("rough", "toast", "acts", {
     { "灌了一口便把酒壺塞給{target}", nil, "mounted", "hand mug" },
-    { "拿袖子抹抹瓶口才遞給{target}", nil, nil, "hand mug" },
+    { "拿袖子抹抹瓶口才把酒遞給{target}", nil, nil, "hand mug" },
     { "用指節敲兩下酒杯朝{target}一抬", nil, nil, "hand mug" },
     { "把酒勻成兩份跟{target}一人一半", nil, "mounted", "hand mug" },
     { "脫了手套抓起酒杯敬{target}", "gloves", nil, "hand mug", w = 2 },
@@ -43,28 +43,28 @@ add("rough", "toast", "speech", {
     { "有酒不喝是傻子。" },
     { "這口算我請的。" },
     { "老闆的酒再爛，也得喝！", "inn", "innkeeper", "shout", w = 2 },
-    { "天才剛亮就開喝，你行不行？", "morning", w = 3 },
+    { "上午就喝這麼烈的，你行不行？", "morning", w = 3 },
     { "熱得冒煙，快灌一口降降火。", "hot", nil, "hot", w = 2 },
     { "躺過一回，酒更香啦！", "returned", "npc selfundead", "shout laugh", w = 2 },
 })
 
 add("mysterious", "toast", "acts", {
-    { "轉過杯柄朝向{target}後舉起", nil, nil, "hand mug" },
+    { "將杯柄轉向{target}再緩緩舉杯", nil, nil, "hand mug" },
     { "先抿一口再把同一個杯子遞給{target}", nil, nil, "hand mug" },
     { "用指甲輕彈杯緣讓清響傳向{target}", nil, nil, "hand mug" },
     { "背過身斟好兩杯才將一杯交給{target}", nil, "mounted", "hand mug body" },
     { "把兩只酒杯在桌面併攏後敬{target}", "inn", "mounted", "hand mug", w = 2 },
     { "掀起兜帽一角向{target}舉杯", "hood", nil, "hand mug head", w = 2 },
     { "以匕首尖挑開壺塞後敬{target}", "dagger", nil, "hand mug", w = 3 },
-    { "讓月色落進杯中才向{target}舉起", "night outdoors", "rain snow", "hand mug", w = 2 },
+    { "讓月色落進杯中才舉向{target}", "night outdoors", "rain snow", "hand mug", w = 2 },
 })
 
 add("mysterious", "toast", "speech", {
     { "這一杯，只有你我明白。" },
-    { "先別問，喝完再說。" },
+    { "杯子裡裝的，不只是酒。" },
     { "有些事，得喝了酒才聽得懂。" },
     { "祝你夢裡沒有訪客。" },
-    { "爐邊的話，出了門就不算數。", "inn", w = 2 },
+    { "老闆記性不好，這是好事。", "inn", "innkeeper", w = 2 },
     { "月亮作證，僅此一杯。", "night outdoors", "rain snow", w = 2 },
     { "初次照面，我先喝為敬。", "stranger", "npc", w = 3 },
     { "矮人的酒窖裡，藏得住話嗎？", "dwarf", "selfdwarf", w = 2 },
@@ -72,8 +72,8 @@ add("mysterious", "toast", "speech", {
 
 add("jovial", "toast", "acts", {
     { "假裝手滑又穩穩接住酒杯敬{target}", nil, nil, "hand mug mourning" },
-    { "清清嗓子擺出致詞架勢朝{target}舉杯", nil, nil, "hand mug voice mourning" },
-    { "聞了聞酒裝出行家模樣再敬{target}", nil, nil, "hand mug face mourning" },
+    { "一手叉腰擺出致詞架勢朝{target}舉杯", nil, nil, "hand mug voice mourning" },
+    { "像行家似地聞了聞酒再敬{target}", nil, nil, "hand mug face mourning" },
     { "把酒杯托在掌心轉了一圈敬{target}", nil, nil, "hand mug mourning" },
     { "捧來兩大杯啤酒硬要跟{target}乾一杯", "inn", "mounted", "hand mug body mourning", w = 3 },
     { "拿盾牌當托盤把酒端給{target}", "shield", "mounted", "hand mug mourning", w = 3 },
@@ -85,7 +85,7 @@ add("jovial", "toast", "speech", {
     { "來來來，杯子給我舉高！", nil, nil, "shout" },
     { "我宣布，現在是乾杯時間！", nil, nil, "shout" },
     { "誰先皺眉誰是小狗！", nil, nil, "shout" },
-    { "這杯敬你那張好看的臉！", nil, nil, "shout" },
+    { "這杯敬你那張好看的臉！", nil, "undead", "shout" },
     { "掌櫃的，酒壺別走遠啊！", "inn", "innkeeper", "shout", w = 2 },
     { "喝下去，肚子裡就生火爐啦！", "cold", "selfundead undead", "cold shout laugh", w = 2 },
     { "慶祝我們四肢健全！", "afterfight", nil, "shout", w = 3 },
@@ -94,18 +94,18 @@ add("jovial", "toast", "speech", {
 
 add("noble", "victory", "acts", {
     { "右拳抵住左肩向{target}行凱旋之禮", nil, nil, "hand mourning" },
-    { "向{target}高聲宣告此番勝利屬於彼此", nil, nil, "voice mourning" },
+    { "向{target}朗聲宣告此戰大獲全勝", nil, nil, "voice mourning" },
     { "向{target}欠身拱手讓出首功", nil, "mounted", "hand body laugh" },
     { "高舉右掌與{target}同慶凱旋", nil, nil, "hand mourning" },
-    { "摘下頭盔向{target}致敬", "helmet", nil, "hand head", w = 2 },
-    { "以盾緣叩地向{target}致意", "shield", "mounted", "hand", w = 3 },
-    { "將劍脊貼上額頭向{target}行禮", "sword", nil, "hand", w = 3 },
+    { "以指節輕叩盔沿向{target}賀捷", "helmet", nil, "hand head", w = 2 },
+    { "立盾於身側向{target}肅然道賀", "shield", "mounted", "hand", w = 3 },
+    { "將劍脊貼上額頭向{target}賀捷", "sword", nil, "hand", w = 3 },
     { "解下斗篷如旌旗般高舉向{target}慶功", "cloak", nil, "hand mourning", w = 2 },
 })
 
 add("noble", "victory", "speech", {
     { "此役得勝，您功不可沒。" },
-    { "能與您並肩，此生無憾。" },
+    { "能與您並肩，實乃快事。" },
     { "請容我向您道一聲賀。" },
     { "勝而不驕，方為正道。" },
     { "有您在旗下，是眾人之幸。", "guild", w = 2 },
@@ -121,7 +121,7 @@ add("rough", "victory", "acts", {
     { "朝{target}振臂大吼一聲", nil, nil, "hand voice mourning" },
     { "扯下手套朝{target}比出得勝的手勢", "gloves", nil, "hand mourning", w = 2 },
     { "把斧頭往肩上一扛朝{target}昂首大笑", "axe", nil, "hand face mourning", w = 3 },
-    { "彎下腰跟{target}對撞拳頭", "dwarf", "selfdwarf selfgnome mounted", "hand contact body mourning", w = 2 },
+    { "蹲低身子朝{target}肩頭搥一記慶功", "dwarf", "selfdwarf selfgnome mounted", "hand contact body mourning", w = 2 },
     { "跺掉靴上的泥朝{target}嘿嘿笑著慶功", "rain boots", "mounted selftauren selftroll", "face body weather mourning", w = 2 },
 })
 
@@ -164,20 +164,20 @@ add("jovial", "victory", "acts", {
     { "朝{target}吹了聲凱旋的口哨", nil, nil, "voice mourning" },
     { "扳著手指向{target}吹噓自己的戰功", nil, nil, "hand voice body mourning" },
     { "把盾牌敲得咚咚響向{target}慶功", "shield", nil, "hand mourning", w = 3 },
-    { "策著坐騎原地打轉向{target}炫耀", "mounted", nil, "body mourning", w = 2 },
+    { "策著坐騎原地打轉向{target}誇耀勝利", "mounted", nil, "body mourning", w = 2 },
     { "把頭盔拋高又接住朝{target}笑", "helmet", nil, "hand head face mourning", w = 2 },
     { "捧起雪朝{target}頭上一撒慶祝", "snow outdoors", "mounted outofreach npc", "hand weather mourning", w = 2 },
 })
 
 add("jovial", "victory", "speech", {
-    { "贏啦贏啦，快幫我記下來！", nil, nil, "shout laugh" },
+    { "快幫我記下來，本人打贏了！", nil, nil, "shout laugh" },
     { "剛剛我帥不帥？快說帥。" },
     { "打架結束，吹牛開始！", nil, nil, "shout" },
     { "幸好你在，不然我只能裝死。" },
     { "淋成落湯雞的英雄，也是英雄！", "rain", nil, "weather shout", w = 2 },
     { "公會傳說又多一章！", "guild", nil, "shout", w = 2 },
-    { "打到冒汗，這下不冷了！", "cold", "selfundead undead", "cold shout", w = 2 },
-    { "小朋友很會嘛，收徒弟嗎？", "younger", "npc", w = 2 },
+    { "贏是贏了，誰先去生個火啊？", "cold", "selfundead undead", "cold", w = 2 },
+    { "小朋友很會嘛，要不要收我為徒？", "younger", "npc", w = 2 },
 })
 
 add("noble", "thanks", "acts", {
@@ -195,7 +195,7 @@ add("noble", "thanks", "speech", {
     { "您費心了。" },
     { "此番情義，無以為報。" },
     { "請受我一拜。", nil, "mounted" },
-    { "來日若有差遣，在下必到。" },
+    { "能得您相助，是我的福分。" },
     { "勞您費心照料牲口，感激不盡。", "stables", w = 2 },
     { "承您分享垂釣的門道，多謝。", "fisher", w = 2 },
     { "託您保管，我很放心，多謝。", "banker", w = 2 },
@@ -206,10 +206,10 @@ add("rough", "thanks", "acts", {
     { "朝{target}粗聲道了句多謝", nil, nil, "voice" },
     { "搔著臉頰朝{target}嘿嘿道謝", nil, nil, "hand face voice mourning" },
     { "拿肩膀頂了{target}一下當作道謝", nil, "mounted outofreach npc", "body contact" },
-    { "指指{target}又拍拍自己胸口表示心領", nil, nil, "hand" },
+    { "指指{target}又拍拍自己胸口表示記在心裡", nil, nil, "hand" },
     { "把濕手在衣服上胡亂抹兩下才跟{target}緊緊一握", "rain", "mounted outofreach npc", "hand contact weather", w = 2 },
-    { "敲敲盾面向{target}道謝", "shield", nil, "hand", w = 3 },
-    { "拍拍腰間錢袋向{target}比畫著請客", "belt", "innkeeper", "hand", w = 2 },
+    { "扶著盾緣朝{target}咧嘴道謝", "shield", nil, "hand", w = 3 },
+    { "拍拍腰間錢袋向{target}道謝並許下一頓酒", "belt", "innkeeper", "hand", w = 2 },
     { "招呼人給{target}添酒當謝禮", "inn", "mounted innkeeper", "hand mug voice", w = 2 },
 })
 
@@ -232,14 +232,14 @@ add("mysterious", "thanks", "acts", {
     { "將一小束乾藥草塞進{target}手中致謝", "herbs", "mounted npc", "hand contact craft", w = 3 },
     { "以法杖輕點兩下向{target}致謝", "staff", nil, "hand", w = 3 },
     { "微掀兜帽露出雙眼向{target}道謝", "hood", nil, "hand eyes", w = 2 },
-    { "用指節敲出暗號向{target}致謝", "banker", "mounted", "hand", w = 2 },
+    { "在櫃面用指節敲出暗號向{target}致謝", "banker", "mounted", "hand", w = 2 },
 })
 
 add("mysterious", "thanks", "speech", {
-    { "這份人情，我記在頭一頁。" },
-    { "不必解釋，我懂這份好意。" },
-    { "這聲謝，只說一次。" },
-    { "這份好意，出乎我的卦象。" },
+    { "這份人情，我收在最深處。" },
+    { "不必解釋，好意我收到了。" },
+    { "影子欠你的，我替它謝了。" },
+    { "沒料到會是你。多謝。" },
     { "你的嘴想必跟金庫一樣緊。謝了。", "banker", w = 2 },
     { "熱天還肯出力，你藏著什麼秘方？謝了。", "hot", nil, "hot", w = 2 },
     { "初次相識就出手，有意思。多謝。", "stranger", "npc", w = 3 },
@@ -249,7 +249,7 @@ add("mysterious", "thanks", "speech", {
 add("jovial", "thanks", "acts", {
     { "雙手捧心向{target}道謝", nil, nil, "hand" },
     { "拉著{target}的袖子連聲道謝", nil, "mounted outofreach npc", "hand contact voice" },
-    { "朝{target}一口氣道了三聲謝", nil, nil, "voice" },
+    { "扯開嗓子用唱的向{target}道謝", nil, nil, "voice" },
     { "裝模作樣地抹著淚向{target}道謝", nil, "selfundead", "hand face voice eyes" },
     { "喀地併攏靴跟向{target}道謝", "boots", "mounted selftauren", "body", w = 2 },
     { "脫下頭盔扣在胸前向{target}道謝", "helmet", nil, "hand head", w = 2 },
@@ -260,7 +260,7 @@ add("jovial", "thanks", "acts", {
 add("jovial", "thanks", "speech", {
     { "哇，我該拿什麼報答你？" },
     { "你一出手，煩惱全跑光！", nil, nil, "shout" },
-    { "這恩情我要刻在餅乾上。" },
+    { "這恩情我要裱起來掛牆上。" },
     { "天下第一好人就是你！", nil, nil, "shout" },
     { "你把牲口養得比我還胖，感恩！", "stables", "selfundead", "shout", w = 2 },
     { "魚兒見了你都自己跳上岸吧？謝啦！", "fisher", nil, "shout laugh", w = 2 },
@@ -269,10 +269,10 @@ add("jovial", "thanks", "speech", {
 })
 
 add("noble", "farewell", "acts", {
-    { "挺身向{target}舉手為禮辭別", nil, nil, "hand body" },
+    { "肅立向{target}舉手為禮辭別", nil, "mounted", "hand body" },
     { "雙手交疊腹前向{target}欠身辭行", nil, nil, "hand body laugh" },
     { "後退三步向{target}行禮辭別", nil, "mounted", "body" },
-    { "道聲珍重並深深望了{target}一眼", nil, nil, "voice eyes laugh" },
+    { "向{target}道聲珍重才從容轉身", nil, "mounted", "voice body gone laugh", mute = true },
     { "扶正頭盔向{target}辭行", "helmet", nil, "hand head", w = 2 },
     { "按著劍柄向{target}告辭", "sword", nil, "hand", w = 3 },
     { "起身將座椅推回向{target}告辭", "inn", "mounted npc", "body hand", w = 2 },
@@ -281,7 +281,7 @@ add("noble", "farewell", "acts", {
 
 add("noble", "farewell", "speech", {
     { "後會有日，請善自珍攝。" },
-    { "能與您同行片刻，是我的榮幸。" },
+    { "能與您相聚片刻，是我的榮幸。" },
     { "此別之後，盼聞您安康。" },
     { "但願重逢之日不遠。" },
     { "寄存之物，有勞您費心。告辭。", "banker", w = 2 },
@@ -293,21 +293,21 @@ add("noble", "farewell", "speech", {
 add("rough", "farewell", "acts", {
     { "拿拇指朝身後一比跟{target}道別", nil, nil, "hand" },
     { "頭也不回地舉手向{target}晃了晃就走", nil, "mounted", "hand gone", mute = true },
-    { "拍拍衣服跟{target}說了聲走啦", nil, nil, "hand voice" },
-    { "走出兩步又朝{target}喊了聲下次見", nil, "mounted", "body voice" },
+    { "拍拍衣服跟{target}打聲招呼就動身", nil, nil, "hand voice" },
+    { "走出兩步又朝{target}喊了聲下次見", nil, "mounted", "body voice", mute = true },
     { "蹲下把靴帶勒緊就跟{target}道別", "boots", "mounted selftauren", "body hand", w = 2 },
-    { "朝{target}指指漸暗的天色示意該走了", "evening", nil, "hand eyes", w = 2 },
+    { "朝{target}指指漸暗的天色示意該走了", "evening", "inn", "hand eyes", w = 2 },
     { "把空杯倒扣在桌上跟{target}道別", "inn", "mounted npc", "hand mug", w = 3 },
     { "縮著脖子朝{target}擺手道別", "cold", "selfundead", "hand cold", w = 2 },
 })
 
 add("rough", "farewell", "speech", {
-    { "閃了啊。" },
+    { "先撤啦。" },
     { "有緣再碰頭。" },
     { "不囉嗦了，走。" },
     { "少惹麻煩啊。" },
     { "天都亮了，各忙各的吧。", "morning", w = 2 },
-    { "幫我餵飽牠們啊，走了。", "stables", w = 2 },
+    { "那些牲口記得餵飽啊，走了。", "stables", w = 2 },
     { "大魚留一條給我，走啦。", "fisher", nil, "laugh", w = 3 },
     { "再杵著就凍僵了，走啦。", "cold", "selfundead npc", "cold laugh", w = 2 },
 })
@@ -319,7 +319,7 @@ add("mysterious", "farewell", "acts", {
     { "將掌心覆上心口再翻向{target}作別", nil, nil, "hand" },
     { "拄著法杖朝{target}頷首辭行", "staff", "mounted", "hand head", w = 3 },
     { "拉起兜帽遮住面容向{target}道別", "hood", nil, "hand head", w = 2 },
-    { "拐進巷口前朝{target}豎起一指作別", "city", "mounted", "hand body gone", mute = true, w = 2 },
+    { "拐進巷口前朝{target}豎起一指作別", "city", "inn mounted", "hand body gone", mute = true, w = 2 },
     { "豎起衣領向{target}低聲道別", "rain outdoors", "inn", "hand voice weather shout laugh", w = 2 },
 })
 

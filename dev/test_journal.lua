@@ -52,9 +52,12 @@ do
         LOCALE = latin
         assert(font() == "ForeverRPBookTest", latin)
     end
-    NO_FONT = true
-    assert(font() == "QuestFont")
-    NO_FONT = nil
+    local saved = ForeverRPDB
+    for _, refusal in ipairs({ "error", "silent", "family" }) do
+        NO_FONT, ForeverRPBookTest, ForeverRPDB = refusal, nil, nil -- as when the file loads: no saved data yet
+        assert(font() == "QuestFont", refusal)
+    end
+    NO_FONT, ForeverRPDB = nil, saved
 end
 
 -- An empty book, then a first entry.

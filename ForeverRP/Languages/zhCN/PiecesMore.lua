@@ -33,7 +33,7 @@ add("noble", "victory", "acts", {
     { "向{target}展颜一笑同庆此胜", nil, nil, "face mourning", weak = true },
     { "倒转长剑以剑柄向{target}致礼", "sword", nil, "hand", w = 2 },
     { "以拳叩盾向{target}致意", "shield", nil, "hand", w = 2 },
-    { "在鞍上向{target}高举右臂同庆此胜", "mounted", nil, "hand body mourning", w = 2 },
+    { "勒住缰绳在鞍上向{target}振臂庆贺", "mounted", nil, "hand body mourning", w = 2 },
     { "替{target}扶正肩甲以贺得胜", "armored", "mounted outofreach npc", "hand contact", w = 2 },
 })
 add("noble", "victory", "speech", {
@@ -42,7 +42,7 @@ add("noble", "victory", "speech", {
     { "方才若有失礼之处，还望海涵。" },
     { "能与您同立于此，已是幸事。" },
     { "城里也不太平，幸好有您。", "city", nil, nil, w = 2 },
-    { "夜色中一战，幸有您在侧。", "night", nil, nil, w = 2 },
+    { "暗夜难辨敌我，您出手却分毫不差。", "night", nil, nil, w = 2 },
     { "林木为证，您当得起英勇二字。", "woods", nil, nil, w = 3 },
     { "酷暑鏖战而气度不减，佩服。", "hot", nil, nil, w = 2 },
 })
@@ -53,7 +53,7 @@ add("noble", "thanks", "acts", {
     { "向{target}一揖再揖郑重道谢", nil, "mounted", "hand body alone" },
     { "摘下头盔捧在臂弯向{target}道谢", "helmet", nil, "hand head", w = 2 },
     { "摘下手套以赤手紧握{target}的手道谢", "gloves", "mounted outofreach npc", "hand contact alone", w = 2 },
-    { "扶住剑柄向{target}低首称谢", "sword", nil, "hand head", w = 2 },
+    { "手按剑柄向{target}低首称谢", "sword", nil, "hand head", w = 2 },
     { "撩起斗篷向{target}屈身称谢", "cloak", "mounted", "hand body", w = 3 },
 })
 add("noble", "thanks", "speech", {
@@ -130,7 +130,7 @@ add("rough", "victory", "speech", {
     { "当街干了一架，够热闹的。", "city", nil, nil, w = 2 },
 })
 add("rough", "thanks", "acts", {
-    { "抱起胳膊冲{target}咧嘴认下这份情", nil, nil, "hand face alone" },
+    { "抱起胳膊冲{target}咧嘴一笑表示领情", nil, nil, "hand face alone" },
     { "一拍大腿冲{target}连声道谢", nil, nil, "hand voice alone", mute = true },
     { "扯着嗓门冲{target}嚷了声谢", nil, nil, "voice alone", mute = true },
     { "冲{target}使劲拍了几下巴掌道谢", nil, nil, "hand alone" },
@@ -146,7 +146,7 @@ add("rough", "thanks", "speech", {
     { "嘴上不说，心里记着呢。" },
     { "大清早的就麻烦你，对不住啊。", "morning", nil, nil, w = 2 },
     { "道行不深倒挺仗义，好样的。", "younger", "npc", nil, w = 2 },
-    { "冻成这样还搭把手，够爷们。", "cold man", "npc", nil, w = 2 },
+    { "天这么冷还肯搭把手，够爷们。", "cold man", "npc", nil, w = 2 },
     { "钱搁你这儿，我睡得着。", "banker", "selfundead", nil, w = 3 },
 })
 add("rough", "farewell", "acts", {
@@ -189,7 +189,7 @@ add("mysterious", "toast", "speech", {
     { "为将要发生的事，先饮一口。", nil, nil, "water flask" },
     { "灯影摇晃，正好藏话。", "inn night", nil, nil, w = 2 },
     { "这地方的亡魂，也该分一口。", "grim", nil, nil, w = 3 },
-    { "人类总爱问为什么。喝吧。", "human", "selfhuman", "water flask", w = 2 },
+    { "你们人类总爱问为什么。喝吧。", "human", "selfhuman", "water flask", w = 2 },
     { "初次对饮，名字可以先欠着。", "stranger", "npc", "water flask", w = 2 },
 })
 add("mysterious", "victory", "acts", {
@@ -198,8 +198,8 @@ add("mysterious", "victory", "acts", {
     { "掸去袖口的灰朝{target}淡淡一笑", nil, nil, "hand face mourning alone", weak = true },
     { "朝{target}低声笑了笑仿佛早知胜负", nil, nil, "face voice mourning alone", mute = true },
     { "掀开兜帽让{target}看清自己难得的笑意", "hood", nil, "hand face mourning alone", w = 2 },
-    { "以匕首尖轻点眉心向{target}致意", "dagger", nil, "hand head", w = 2 },
-    { "将法杖朝{target}高高一举以贺得胜", "staff", nil, "hand", w = 3 },
+    { "以匕首尖轻点自己眉心向{target}致意", "dagger", nil, "hand head", w = 2 },
+    { "将法杖首端朝{target}缓缓一倾以示敬意", "staff", nil, "hand", w = 3 },
     { "拾起一撮土任其从指缝漏下向{target}示意一切了结", "outdoors", "mounted", "hand hush alone", w = 2 },
 })
 add("mysterious", "victory", "speech", {
@@ -278,7 +278,7 @@ add("jovial", "toast", "speech", {
 add("jovial", "victory", "acts", {
     { "原地转了个圈冲{target}张开双臂欢呼", nil, "mounted", "body hand mourning alone" },
     { "两手拢成喇叭冲{target}大喊赢啦", nil, nil, "hand voice mourning alone", mute = true },
-    { "掰着手指头向{target}炫耀自己的战果", nil, nil, "hand mourning alone" },
+    { "掰着手指头向{target}细数自己有多英勇", nil, nil, "hand mourning alone" },
     { "弯起胳膊鼓足了劲冲{target}显摆", nil, nil, "hand body mourning alone" },
     { "把盾牌顶在脑袋上朝{target}得意地晃悠", "shield", nil, "hand head mourning alone", w = 2 },
     { "把头盔往天上一抛冲{target}欢呼", "helmet", nil, "hand head voice mourning alone", mute = true, w = 2 },
@@ -306,7 +306,7 @@ add("jovial", "thanks", "acts", {
     { "敲着桌子拖长调子向{target}高唱谢词", "inn", "mounted", "hand voice alone", mute = true, w = 3 },
 })
 add("jovial", "thanks", "speech", {
-    { "哎呀，这怎么好意思！再来点？" },
+    { "哎呀，这怎么好意思！下回还来啊？" },
     { "你帮我这一回，我夸你一整天。" },
     { "感动得我都不会贫嘴了。差一点。" },
     { "好人呐！快让我记住这张脸。" },

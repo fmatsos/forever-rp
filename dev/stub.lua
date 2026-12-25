@@ -362,10 +362,13 @@ end
 QuestFont, Fancy16Font = gameFont("Fonts\\FRIZQT__.TTF", 13), gameFont("Fonts\\MORPHEUS.TTF", 16)
 Fancy18Font, Fancy22Font = gameFont("Fonts\\MORPHEUS.TTF", 18), gameFont("Fonts\\MORPHEUS.TTF", 22)
 function CreateFont(name)
-    _G[name] = { SetFont = function(_, file) if NO_FONT then error("invalid font asset " .. file) end end }
+    local read -- NO_FONT: how the client refuses it, which is not known: "error", "silent" or "family"
+    _G[name] = { GetFont = function() return read, 12, "" end,
+        SetFont = function(_, file) if NO_FONT == "error" then error("invalid font asset " .. file) end read = NO_FONT ~= "silent" and file or nil end }
     return _G[name]
 end
 function CreateFontFamily(name, members)
+    if NO_FONT == "family" then error("no family") end
     for _, m in ipairs(members) do assert(m.alphabet and type(m.file) == "string" and m.height > 0 and type(m.flags) == "string") end
     _G[name] = { members = members }
     return _G[name]

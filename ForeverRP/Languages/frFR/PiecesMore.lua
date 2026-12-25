@@ -236,7 +236,7 @@ add("mysterious", "farewell", "acts", {
     { "dessine un adieu du bout du doigt à l'adresse de {target}", nil, nil, "hand" },
     { "ramène sa cape devant son visage après un adieu muet à {target}", "cloak", nil, "body face", mute = true, w = 2 },
     { "s'appuie sur son bâton et adresse à {target} un adieu à mi-voix", "staff", "mounted", "body voice", w = 2 },
-    { "se fond dans les arbres après un signe à {target}", "woods", "mounted", "body gone", mute = true, w = 3 },
+    { "se fond dans les arbres après un signe à {target}", "woods outdoors", "mounted", "body gone", mute = true, w = 3 },
     { "disparaît sous la pluie avec un dernier salut pour {target}", "rain", "mounted", "body gone", mute = true, w = 2 },
 })
 add("mysterious", "farewell", "speech", {

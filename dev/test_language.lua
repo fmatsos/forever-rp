@@ -442,7 +442,7 @@ for cell, source in pairs(sources) do
             -- No comma in an act: "..., half serious" and "et lâche : ..." would read as one description.
             if kind == "acts" then
                 assert(not text:find(",") and (solo or text:find("{target", 1, true) or LANG == "ru") and not text:find("^%u"), where)
-                for _, thing in ipairs(piece.uses) do assert(thing ~= "depart" or piece.mute, "speaks once gone: " .. where) end
+                for _, thing in ipairs(piece.uses) do assert(thing ~= "gone" or piece.mute, "speaks once gone: " .. where) end
             end
             if kind ~= "speech" and french then -- gear is only named when it is worn
                 for word, flag in pairs({ [" cape"] = "cloak", capuche = "hood", casque = "helmet", ["couvre%-chef"] = "headgear", ["%f[%a]gants?%f[%A]"] = "gloves", ["ses bottes"] = "boots", ceinture = "belt",

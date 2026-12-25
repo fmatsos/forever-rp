@@ -184,7 +184,11 @@ By language, about: long stories 150, ways 400 (some 15 for each of 27 trees), t
 
 Decided on 2026-12-25. One choice, the **origin**: two dwarven paladins no longer speak alike.
 
-- **Four for each of the nine peoples**, in a closed list in the options; none by default. Any class may have any of them. That of the undead is their life before death.
+- **Four for each of the nine peoples**, in a closed list in the options; none by default. That of the undead is their life before death.
+- **Only to whom it fits**: an origin may ask for a sex or some classes, and is not offered to the others. The Sisterhood of Elune: women only. The
+  Frostwolf valley: shamans and hunters only, never a warlock nor a mage. The internment camps: any orc, man or woman, but a Frostwolf, whose clan was never held there. In their place: Feathermoon Stronghold, in Feralas, for the
+  men of the night elves, without a word on when it was founded; the Warsong band for the orcs who are neither shamans nor hunters, but mages and warlocks, who keep three.
+- **The thirty-six** were chosen on 2026-12-25 from a report with its sources, kept in the workshop.
 - **Sources**: Forever first, then Classic, then Chronicle, then the novels. When they disagree or leave a doubt, nothing is written. The present is that of Classic.
 - **Where it is heard**: the prologue, where it takes the place of the sentence on one's people; memories in the journal; what one does alone; now and then an
   allusion toward others, as for the traits. Never in the legend, which only tells what was done in the game.

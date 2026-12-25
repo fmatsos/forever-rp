@@ -798,7 +798,7 @@ manners = {
 speech = {
     { "¡Hasta la vista!" }, { "¡No me eches mucho de menos!" }, { "¡Adiós, que me llama la cena!", "evening" }, { "¡Hasta pronto, y trae algo de picar!" },
     { "Me voy antes de que me pongan a trabajar." }, { "¡Cuídate, que me haces falta!" }, { "¡Buen viaje, y calcetines secos!", nil, "tauren troll npc" }, { "No llores, que volveré." },
-    { "¡Chao, criatura!", nil, "selforc selftauren" }, { "Si no vuelvo, quédate con mis canciones." }, { "¡A dormir, que mañana más!", "night", "selfundead" }, { "¡Abrígate, que no quiero verte {hecho|hecha} un carámbano!", "cold", nil, "cold", w = 2 },
+    { "¡Chao, criatura!", nil, "selforc selftauren" }, { "Cuídame las canciones hasta que vuelva." }, { "¡A dormir, que mañana más!", "night", "selfundead" }, { "¡Abrígate, que no quiero verte {hecho|hecha} un carámbano!", "cold", nil, "cold", w = 2 },
     { "Que no te coma nada de por aquí.", "grim", "npc", nil, w = 3 }, { "¡Ojo con las piedras sueltas!", "outdoors", "npc" },
     { "¡Guárdame la receta!", "innkeeper", nil, nil, w = 4 }, { "¡Dale fuerte al yunque!", "smith", nil, nil, w = 4 }, { "Volveré cuando mi bolsa se reponga.", "merchant", nil, nil, w = 4 },
     { "¡No te duermas!", "guard", nil, nil, w = 4 }, { "¡Hasta la próxima lección!", "trainer", nil, nil, w = 4 }, { "¡Besitos a las bestias!", "stables", "selforc selftauren", w = 3 },

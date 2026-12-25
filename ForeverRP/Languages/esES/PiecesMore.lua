@@ -7,7 +7,7 @@ local add = FRP.addPieces("es")
 ---------------------------------------------------------------- Noble: ceremony, the body held upright
 add("noble", "toast", "acts", {
     { "sostiene la copa con ambas manos y brinda por {target}", nil, nil, "hand mug" },
-    { "deposita su copa ante {target} y pronuncia unas palabras en su honor", nil, "mounted", "hand mug voice" },
+    { "pronuncia unas palabras en honor de {target} antes de llevarse la copa a los labios", nil, "mounted", "hand mug voice" },
     { "aguarda con la copa en alto a que {target} beba primero", nil, nil, "hand mug" },
     { "pasa su propia copa a {target} para compartirla en su honor", nil, "mounted", "hand mug" },
     { "se quita el yelmo y brinda por {target}", "helmet", nil, "hand head mug", w = 3 },
@@ -30,7 +30,7 @@ add("noble", "victory", "acts", {
     { "junta los talones y saluda marcialmente a {target}", nil, "mounted selftauren", "body hand" },
     { "tiende la mano abierta hacia {target} como si presentara a quien ha ganado la jornada", nil, nil, "hand" },
     { "posa la mano en el hombro de {target} en reconocimiento de su valor", nil, "mounted outofreach", "hand contact" },
-    { "alza la espada hacia el cielo y luego la inclina ante {target}", "sword", nil, "hand", w = 2 },
+    { "levanta la espada y luego la inclina ante {target}", "sword", nil, "hand", w = 2 },
     { "golpea tres veces su escudo en homenaje a {target}", "shield", nil, "hand", w = 2 },
     { "hinca una rodilla ante {target} para celebrar su victoria", "afterfight", "mounted", "body", w = 2 },
     { "echa su propia capa sobre los hombros de {target} como premio al valor", "cloak afterfight", "mounted outofreach npc", "hand contact", w = 2 },
@@ -43,7 +43,7 @@ add("noble", "victory", "speech", {
     { "Llueve a cántaros y no has cedido ni un paso.", "rain", nil, w = 2 },
     { "Ni el frío ha logrado doblegarnos.", "cold", nil, w = 2 },
     { "La noche nos ha visto vencer. Que nos vea también prudentes.", "night", nil, w = 2 },
-    { "Has dado honra a nuestro estandarte.", "guild", nil, w = 3 },
+    { "Has honrado nuestro estandarte.", "guild", nil, w = 3 },
 })
 add("noble", "thanks", "acts", {
     { "toma la mano de {target} y apoya en ella la frente en señal de gratitud", nil, "mounted outofreach", "hand head contact" },
@@ -53,14 +53,14 @@ add("noble", "thanks", "acts", {
     { "sostiene el yelmo bajo el brazo y da las gracias a {target} con gravedad", "helmet", nil, "hand head", w = 3 },
     { "se quita el guante antes de estrechar con gratitud la mano de {target}", "gloves", "mounted", "hand contact", w = 3 },
     { "permanece bajo la lluvia sin prisa alguna para agradecer a {target} como es debido", "rain outdoors", nil, "body", w = 2 },
-    { "apoya la punta de la espada en tierra y agradece a {target} su gesto", "sword", "mounted", "hand body", w = 2 },
+    { "apoya la punta de la espada en el suelo y agradece a {target} su gesto", "sword", "mounted", "hand body", w = 2 },
 })
 add("noble", "thanks", "speech", {
     { "Quede constancia de mi reconocimiento." },
     { "Me honras más de lo que merezco." },
     { "Sabré estar a la altura de tu generosidad." },
     { "No abundan las almas como la tuya." },
-    { "Ni el cansancio de la lucha me hará olvidar las gracias.", "afterfight", "selfundead", w = 3 },
+    { "Ni el cansancio del combate me impedirá darte las gracias.", "afterfight", "selfundead", w = 3 },
     { "Hasta el día más gris se aclara con un gesto así.", "rain", "night", w = 2 },
     { "Apenas empiezas y ya obras con nobleza. Te lo agradezco.", "younger", nil, w = 2 },
     { "Viniendo de alguien con tanta experiencia, este favor pesa doble.", "seasoned", nil, w = 2 },
@@ -69,7 +69,7 @@ add("noble", "farewell", "acts", {
     { "recita para {target} una antigua fórmula de despedida", nil, nil, "voice" },
     { "despide a {target} con gravedad y da media vuelta con paso solemne", nil, "mounted selftauren", "head body gone", mute = true },
     { "toma entre las suyas las manos de {target} antes de partir", nil, "mounted outofreach npc", "hand contact" },
-    { "ya a lo lejos alza la palma hacia {target} por última vez", nil, "inn", "hand gone", mute = true },
+    { "alza la palma desde lejos para decir adiós a {target}", nil, "inn", "hand gone", mute = true },
     { "se ciñe la capa para marchar y ofrece a {target} un último saludo", "cloak", nil, "hand body", w = 2 },
     { "se lleva al rostro la empuñadura de la espada para saludar a {target} en la partida", "sword", nil, "hand", w = 2 },
     { "inclina su bastón hacia {target} a modo de despedida", "staff", nil, "hand", w = 2 },
@@ -110,7 +110,7 @@ add("rough", "toast", "speech", {
 add("rough", "victory", "acts", {
     { "choca su antebrazo contra el de {target} con un rugido", nil, "mounted outofreach npc", "hand voice contact" },
     { "lanza un aullido de triunfo mirando a {target}", nil, nil, "voice eyes" },
-    { "suelta una carcajada de vencedor y señala con el dedo a {target}", nil, nil, "hand voice" },
+    { "suelta una carcajada de vencedor y se palmea los muslos mirando a {target}", nil, nil, "hand voice eyes" },
     { "escupe al suelo y dedica un guiño de triunfo a {target}", nil, "inn", "voice face" },
     { "planta el escudo en el suelo y brama de júbilo junto a {target}", "shield", "mounted", "hand voice", w = 2 },
     { "se apoya en el hacha y sonríe con aire triunfal a {target}", "axe", "mounted", "hand body face", w = 2 },
@@ -135,7 +135,7 @@ add("rough", "thanks", "acts", {
     { "da un toque con los nudillos en su propio casco y masculla las gracias a {target}", "helmet", nil, "hand head voice", w = 2 },
     { "sacude los guantes contra la pierna y da las gracias a {target}", "gloves", nil, "hand", w = 2 },
     { "se pasa la manga por la cara antes de dar las gracias a {target}", "afterfight", nil, "hand face", w = 3 },
-    { "agradece el favor a {target} a voces para hacerse oír por encima de la lluvia", "rain outdoors", nil, "voice", w = 2 },
+    { "agradece a voces el favor a {target} para hacerse oír por encima de la lluvia", "rain outdoors", nil, "voice", w = 2 },
 })
 add("rough", "thanks", "speech", {
     { "Vaya detalle. No me lo esperaba." },
@@ -148,10 +148,10 @@ add("rough", "thanks", "speech", {
     { "Con este frío, se agradece el doble.", "cold", "selfundead", w = 2 },
 })
 add("rough", "farewell", "acts", {
-    { "lanza a {target} un guiño de despedida", nil, nil, "face eyes" },
+    { "alza dos dedos hacia {target} a modo de adiós", nil, nil, "hand" },
     { "suelta un silbido de despedida a {target}", nil, nil, "voice" },
     { "se marcha agitando la mano sobre la cabeza sin volverse hacia {target}", nil, "inn", "hand gone", mute = true },
-    { "topa su frente con la de {target} en una ruda despedida", nil, "mounted outofreach short npc", "head contact" },
+    { "choca su frente contra la de {target} en una ruda despedida", nil, "mounted outofreach short npc", "head contact" },
     { "se ajusta el cinturón y lanza un hasta otra a {target}", "belt", nil, "hand voice", mute = true, w = 2 },
     { "se sube el cuello de la capa y dice adiós a {target} con la mano", "cloak cold", nil, "hand body", w = 3 },
     { "levanta apenas el hacha a modo de adiós hacia {target}", "axe", nil, "hand", w = 2 },
@@ -211,10 +211,10 @@ add("mysterious", "victory", "speech", {
 })
 add("mysterious", "thanks", "acts", {
     { "posa dos dedos sobre el corazón y mira [agradecido|agradecida] a {target}", nil, nil, "hand eyes" },
-    { "cierra los ojos un instante ante {target} en muda gratitud", nil, nil, "eyes" },
+    { "cierra los ojos un instante ante {target} con honda gratitud", nil, nil, "eyes" },
     { "junta las yemas de los dedos e inclina las manos hacia {target} como quien da las gracias", nil, nil, "hand" },
     { "traza con un dedo un signo en la palma de {target} y le cierra la mano para que guarde su gratitud", nil, "mounted outofreach npc", "hand contact" },
-    { "hunde la barbilla en la capucha como quien reconoce una deuda con {target}", "hood", nil, "head", w = 3 },
+    { "inclina el rostro bajo la capucha como quien reconoce una deuda con {target}", "hood", nil, "head", w = 3 },
     { "desliza una moneda por la mesa hacia {target} en señal de gratitud", "inn", "mounted", "hand", w = 2 },
     { "entreabre la capa y se inclina [agradecido|agradecida] ante {target}", "cloak", "mounted", "body", w = 2 },
     { "deja caer arena entre los dedos y se inclina en señal de gratitud ante {target}", "sand outdoors", "mounted", "hand body", w = 3 },
@@ -252,7 +252,7 @@ add("mysterious", "farewell", "speech", {
 
 ---------------------------------------------------------------- Jovial: theatre
 add("jovial", "toast", "acts", {
-    { "hace malabares con el vaso y brinda por {target} sin derramar ni gota", nil, "mounted", "hand mug" },
+    { "hace malabares con el vaso y brinda por {target}", nil, "mounted", "hand mug" },
     { "finge tropezar y salva la jarra justo a tiempo para brindar por {target}", nil, "mounted", "body mug" },
     { "se aclara la garganta con gran pompa y alza la jarra por {target}", nil, "selfundead", "voice mug" },
     { "bebe por {target} y acaba con un bigote de espuma", nil, nil, "face mug" },
@@ -262,13 +262,13 @@ add("jovial", "toast", "acts", {
     { "tirita con mucho teatro y levanta su jarra por {target}", "cold", "selfundead", "body mug", w = 3 },
 })
 add("jovial", "toast", "speech", {
-    { "¡Un brindis! El discurso me lo he dejado en otra jarra." },
-    { "¡A tu salud y a la de tus orejas!" },
+    { "¡Un brindis! El discurso se me quedó en la jarra anterior." },
+    { "¡A tu salud, y que te dure más que esta jarra!" },
     { "¡Choca fuerte, que la jarra no muerde!" },
     { "¡Brindo por lo primero que se te ocurra!" },
     { "¡Por ti, que aún no conoces mis chistes malos!", "stranger", nil, w = 3 },
     { "¡Esto sí que es empezar bien el día!", "morning", nil, w = 2 },
-    { "¡Bebe, criatura, que esto también se aprende!", "younger", "selforc selftauren", w = 2 },
+    { "¡Bebe, {novato|novata}, que esto también se aprende!", "younger", "selforc selftauren", w = 2 },
     { "¡Va por mi compadre de jarra favorito!", "companion man", nil, w = 3 },
 })
 add("jovial", "victory", "acts", {
@@ -278,7 +278,7 @@ add("jovial", "victory", "acts", {
     { "gira como un trompo y acaba señalando a {target} con gesto triunfal", nil, "mounted", "body hand" },
     { "ondea la capa como un estandarte para celebrar a {target}", "cloak", nil, "hand body", w = 2 },
     { "tamborilea en su casco una marcha triunfal para {target}", "helmet", nil, "hand head", w = 2 },
-    { "zapatea un baile de victoria delante de {target}", "boots", "mounted selftauren selftroll", "body", w = 2 },
+    { "desfila marcando el paso con las botas para celebrar a {target}", "boots", "mounted selftauren selftroll", "body", w = 2 },
     { "lanza un puñado de nieve al aire para festejar a {target}", "snow outdoors", nil, "hand", w = 3 },
 })
 add("jovial", "victory", "speech", {
@@ -302,7 +302,7 @@ add("jovial", "thanks", "acts", {
     { "traza un enorme GRACIAS en la nieve para {target}", "snow outdoors", "mounted", "hand", w = 3 },
 })
 add("jovial", "thanks", "speech", {
-    { "¡Acabas de entrar en mi lista de gente estupenda!" },
+    { "¡Desde hoy eres de mi familia! Avisa a la tuya.", nil, "undead selfundead" },
     { "¡Qué maravilla! Casi me quedo sin palabras. Casi." },
     { "¡Gracias! Prometo no acostumbrarme demasiado." },
     { "¡Si existiera un premio a la amabilidad, sería tuyo!" },
@@ -319,13 +319,13 @@ add("jovial", "farewell", "acts", {
     { "se enreda a propósito en la capa al decir adiós con la mano a {target}", "cloak", "mounted", "hand body", w = 2 },
     { "se baja el casco sobre los ojos y dice adiós a una pared como si fuera {target}", "helmet inn", "mounted", "head voice", w = 2 },
     { "chapotea en un charco mientras agita la mano para despedir a {target}", "rain outdoors", "mounted", "hand body", w = 3 },
-    { "hace desde la silla una reverencia de despedida tan exagerada a {target} que casi se cae", "mounted", "npc", "body", w = 2 },
+    { "hace a {target} desde la silla una reverencia de despedida tan exagerada que casi se cae", "mounted", "npc", "body", w = 2 },
 })
 add("jovial", "farewell", "speech", {
     { "¡Me marcho! Intenta sobrevivir al disgusto.", nil, nil },
     { "¡Pórtate mal con moderación!" },
     { "¡Adiós, y que no te pique nada!" },
-    { "¡Si me echas de menos, silba!", nil, "npc" },
+    { "¡Si me echas de menos, imagíname haciendo el ridículo!", nil, "npc" },
     { "¡[Encantado|Encantada] de conocerte! Bueno, [encantadísimo|encantadísima].", "stranger", nil, w = 3 },
     { "¡Que la lluvia te caiga justo al lado!", "rain", nil, w = 2 },
     { "¡Hasta otra, inseparable! Que ya me separo.", "companion", nil, w = 3 },

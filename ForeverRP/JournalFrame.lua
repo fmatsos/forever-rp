@@ -20,19 +20,25 @@ local reading   -- { entries, steps = { { text, move, channel }, ... }, next, ch
 local picked = {} -- [entry] = true: ticked to be read, on any page
 local show, startReading
 
--- The book's own font for the Latin alphabet, the game's font for the others: a name for CreateFontString. The game's for all if
--- the file cannot be read (SetFont raises an error then), and on the clients whose alphabet it does not have.
+-- The book's own font for the Latin alphabet, the game's font for the others: a name for CreateFontString. The game's for all on
+-- the clients whose alphabet it does not have, and if anything fails: how the client refuses a font is not known, and the book must open.
 function FRP.bookFont(name, game, file, height)
     if ("ruRU koKR zhCN zhTW"):find(GetLocale(), 1, true) then return game end
     file = "Interface\\AddOns\\ForeverRP\\Media\\Fonts\\" .. file
-    if not pcall(function() CreateFont(name .. "Try"):SetFont(file, height, "") end) then return game end
-    local members = { { alphabet = "roman", file = file, height = height, flags = "" } }
-    for _, alphabet in ipairs({ "korean", "simplifiedchinese", "traditionalchinese", "russian" }) do
-        local theirs, size, flags = _G[game]:GetFontObjectForAlphabet(alphabet):GetFont()
-        members[#members + 1] = { alphabet = alphabet, file = theirs, height = size, flags = flags or "" }
-    end
-    CreateFontFamily(name, members)
-    return name
+    local made, problem = pcall(function()
+        local try = CreateFont(name .. "Try")
+        try:SetFont(file, height, "")
+        assert((try:GetFont() or "") ~= "") -- refused in silence
+        local members = { { alphabet = "roman", file = file, height = height, flags = "" } }
+        for _, alphabet in ipairs({ "korean", "simplifiedchinese", "traditionalchinese", "russian" }) do
+            local theirs, size, flags = _G[game]:GetFontObjectForAlphabet(alphabet):GetFont()
+            members[#members + 1] = { alphabet = alphabet, file = theirs, height = size, flags = flags or "" }
+        end
+        CreateFontFamily(name, members)
+    end)
+    if made and _G[name] then return name end
+    FRP.on("PLAYER_LOGIN", function() FRP.log("font %s: %s", name, tostring(problem)) end) -- nothing can be logged before the saved data are there
+    return game
 end
 local TEXT = FRP.bookFont("ForeverRPBookText", "QuestFont", "texgyrepagella-regular.otf", 14)
 local MOMENT = FRP.bookFont("ForeverRPBookMoment", "Fancy16Font", "texgyrepagella-italic.otf", 16)

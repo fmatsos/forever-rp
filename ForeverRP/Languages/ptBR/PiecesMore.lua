@@ -103,12 +103,12 @@ add("rough", "toast", "speech", {
     { "Sem cerimônia. Encosta o copo aqui." },
     { "Que amanhã a ressaca poupe a gente.", nil, "selfundead" },
     { "À poeira que você ainda vai engolir.", "younger", nil, w = 2 },
-    { "Gente nova também bebe. Vem cá.", "stranger", nil, w = 2 },
+    { "Chega mais. Bebida não pergunta nome.", "stranger", nil, w = 2 },
     { "Às botas, que já pisaram em muita porcaria.", "boots outdoors", nil, w = 2 },
     { "Ao fole, à bigorna e a essa sede danada.", "smithing", nil, w = 2 },
 })
 add("rough", "victory", "acts", {
-    { "dá uma cotovelada de comemoração em {target}", nil, "mounted outofreach", "body contact" },
+    { "cutuca {target} com o cotovelo para comemorar", nil, "mounted outofreach", "body contact" },
     { "urra feito bicho e aponta para {target}", nil, nil, "voice hand" },
     { "sacode os dois punhos no alto e arreganha os dentes para {target}", nil, nil, "hand face" },
     { "estala a língua e faz para {target} um sinal de serviço bem feito", nil, nil, "face hand" },
@@ -123,23 +123,23 @@ add("rough", "victory", "speech", {
     { "Ganhamos. O resto é conversa." },
     { "Deixa eu respirar antes da próxima.", nil, "undead selfundead" },
     { "Com esse couro grosso, você aguenta qualquer tranco.", "tauren", nil, w = 2 },
-    { "Baixinho e brabo. Do jeito que presta.", "gnome man", "selfgnome", w = 2 },
+    { "Baixinho e brabo. Do jeito que tem que ser.", "gnome man", "selfgnome", w = 2 },
     { "Essa ferragem toda aguentou bem, hein.", "armored", nil, w = 2 },
     { "Lugar desgraçado, mas hoje quem riu foi a gente.", "grim", nil, w = 2 },
 })
 add("rough", "thanks", "acts", {
     { "bate duas vezes no peito em agradecimento e aponta para {target}", nil, nil, "hand" },
-    { "vira a cara para disfarçar a emoção e agradece a {target}", nil, nil, "head face" },
+    { "vira a cara para disfarçar a emoção e agradece a {target}", nil, nil, "head face eyes" },
     { "engole o orgulho para agradecer a {target}", nil, nil, "face voice" },
     { "ergue a mão como quem jura não esquecer o que deve a {target}", nil, nil, "hand" },
     { "tira a luva e a sacode no ar em agradecimento a {target}", "gloves", nil, "hand", w = 2 },
     { "empurra o elmo para trás só para agradecer a {target}", "helmet", nil, "head voice", w = 2 },
     { "puxa {target} num abraço de urso para agradecer", "companion", "mounted outofreach npc", "body contact", w = 3 },
-    { "levanta a caneca para {target} em sinal de gratidão", "inn", nil, "mug", w = 2 },
+    { "puxa um banco para {target} em sinal de gratidão", "inn", "mounted npc", "hand", w = 2 },
 })
 add("rough", "thanks", "speech", {
-    { "Você me tirou de um aperto e tanto." },
-    { "Sem essa mãozinha, a coisa tinha azedado." },
+    { "Que mão na roda, hein. Valeu." },
+    { "Isso veio bem a calhar. Valeu." },
     { "Quando a coisa apertar pro seu lado, me chama.", nil, "npc" },
     { "Olha, essa foi grande. [Obrigado|Obrigada]." },
     { "Mal saiu dos cueiros e já ajuda. Valeu.", "younger", nil, w = 2 },
@@ -151,17 +151,17 @@ add("rough", "farewell", "acts", {
     { "dá um assobio comprido de despedida para {target}", nil, "selfundead", "voice face" },
     { "berra um adeus para {target} por cima do ombro e dá o fora", nil, "mounted", "voice body gone", mute = true },
     { "bate a poeira da própria roupa e avisa {target} de que já vai", nil, nil, "hand voice" },
-    { "sacode o braço no alto para dizer tchau a {target}", nil, nil, "hand voice" },
+    { "bate uma palma na outra e se despede de {target}", nil, nil, "hand voice" },
     { "enterra o elmo na cabeça e faz um aceno seco para {target}", "helmet", nil, "head hand", w = 2 },
     { "joga a capa por cima do ombro e vai embora com um aceno a {target}", "cloak", "mounted", "body gone", mute = true, w = 2 },
-    { "aperta o cinto e se despede de {target} sem enrolar", "belt", nil, "hand", w = 2 },
+    { "ajusta o cinto e se despede de {target} sem enrolar", "belt", nil, "hand", w = 2 },
     { "olha o caminho por um instante e dá um até logo a {target}", "outdoors", "mounted npc", "eyes voice", w = 2 },
 })
 add("rough", "farewell", "speech", {
     { "Chega de prosa. Já falei mais que a conta." },
     { "Juízo, se sobrou algum." },
-    { "Melhor eu ir antes que pegue afeição." },
-    { "Aparece, hein. Não some.", nil, "npc" },
+    { "Melhor eu ir antes que eu me apegue." },
+    { "Aparece de vez em quando, hein.", nil, "npc" },
     { "Vai pela sombra, que o sol tá de rachar.", "hot day", "npc inn", w = 2 },
     { "Cuidado com os mãos-leves da cidade.", "city", "npc", w = 2 },
     { "Não baixa a guarda, guri{|a}.", "younger", "npc", w = 2 },
@@ -191,9 +191,9 @@ add("mysterious", "toast", "speech", {
 })
 add("mysterious", "victory", "acts", {
     { "leva um dedo aos lábios e faz a {target} um aceno de triunfo", nil, nil, "hand head" },
-    { "traça no ar um sinal de vitória voltado para {target}", nil, nil, "hand" },
-    { "sussurra ao ouvido de {target} que acabou e que venceram", nil, "mounted outofreach npc", "voice contact", mute = true },
-    { "abre um raro sorriso vitorioso para {target}", nil, nil, "face" },
+    { "descreve com a mão um arco triunfal diante de {target}", nil, nil, "hand" },
+    { "sussurra ao ouvido de {target} que a vitória é dos dois", nil, "mounted outofreach npc", "voice contact", mute = true },
+    { "cruza os braços e saboreia a vitória ao lado de {target}", nil, nil, "body" },
     { "puxa o capuz para trás e encara {target} com ar de triunfo", "hood", nil, "head eyes", w = 2 },
     { "faz o cajado tocar o chão uma única vez em honra de {target}", "staff", "mounted", "hand", w = 3 },
     { "gira a adaga entre os dedos e saúda {target} com ela", "dagger", nil, "hand", w = 3 },
@@ -214,10 +214,10 @@ add("mysterious", "thanks", "acts", {
     { "fecha os olhos um instante em gratidão a {target}", nil, nil, "eyes face" },
     { "fecha o punho junto ao peito como quem guarda o favor de {target}", nil, nil, "hand" },
     { "mostra a {target} as palmas abertas num gesto antigo de gratidão", nil, nil, "hand" },
-    { "afasta a aba da capa e se inclina quase nada em gratidão a {target}", "cloak", "mounted", "body", w = 2 },
+    { "afasta a aba da capa e se inclina muito de leve em gratidão a {target}", "cloak", "mounted", "body", w = 2 },
     { "descobre o rosto por um momento para agradecer a {target}", "hood", nil, "face head", w = 3 },
     { "toca o punho da adaga e promete a {target} retribuir o favor", "dagger", nil, "hand voice", w = 2 },
-    { "deixa que só os olhos agradeçam a {target} na penumbra", "evening", nil, "eyes", w = 2 },
+    { "deixa que só os olhos agradeçam a {target} na penumbra", "evening", nil, "eyes", mute = true, w = 2 },
 })
 add("mysterious", "thanks", "speech", {
     { "Há favores que mudam o rumo das coisas. [Obrigado|Obrigada]." },
@@ -225,7 +225,7 @@ add("mysterious", "thanks", "speech", {
     { "Minha memória é longa. A gratidão também." },
     { "O acaso não explica isso. [Obrigado|Obrigada]." },
     { "Entre desconhecidos, isso é quase um enigma. [Obrigado|Obrigada].", "stranger", nil, w = 2 },
-    { "Poucos veem tanto com tão pouca estrada. [Obrigado|Obrigada].", "younger", nil, w = 2 },
+    { "Tão pouca estrada, e já enxerga tão longe. [Obrigado|Obrigada].", "younger", nil, w = 2 },
     { "Há luz até em terras como esta. [Obrigado|Obrigada].", "grim", nil, w = 2 },
     { "Os peixes guardam silêncio, e eu também. [Obrigado|Obrigada].", "fisher", nil, w = 3 },
 })
@@ -236,7 +236,7 @@ add("mysterious", "farewell", "acts", {
     { "diz a {target} um adeus que soa como promessa", nil, nil, "voice" },
     { "se funde à noite depois de um breve aceno a {target}", "night", "mounted inn", "body gone", mute = true, w = 3 },
     { "se cobre com a capa até os olhos e se despede de {target}", "cloak", nil, "body face", w = 2 },
-    { "some entre as árvores com um último sinal a {target}", "woods", "mounted", "body gone", mute = true, w = 2 },
+    { "some entre as árvores com um último sinal a {target}", "woods outdoors", "mounted", "body gone", mute = true, w = 2 },
     { "se embrenha nas vielas após um olhar de adeus a {target}", "city", "mounted inn", "eyes gone", mute = true, w = 2 },
 })
 add("mysterious", "farewell", "speech", {
@@ -245,7 +245,7 @@ add("mysterious", "farewell", "speech", {
     { "Que ninguém siga os seus passos.", nil, "npc" },
     { "Há coisas que me esperam. Adeus." },
     { "Já clareou. É a minha deixa.", "morning", nil, w = 2 },
-    { "Nosso encontro mal começou. Fica para depois.", "stranger", nil, w = 2 },
+    { "Mal nos conhecemos. Haverá tempo.", "stranger", nil, w = 2 },
     { "Que os loas só lhe sussurrem boas coisas.", "troll", nil, w = 2 },
     { "Que os bichos daqui não contem que me viram. Adeus.", "stables", nil, w = 3 },
 })
@@ -287,9 +287,9 @@ add("jovial", "victory", "speech", {
     { "Vencemos! Agora pode me elogiar!", nil, "mysterious" },
     { "Se perguntarem, eram o dobro!", nil, "mysterious" },
     { "Somos o orgulho dos nossos! Alguém avise!", "guild", "mysterious", w = 2 },
-    { "De novo você! Já posso chamar de meu talismã?", "companion", "mysterious", w = 2 },
+    { "De novo você! Virou o meu talismã?", "companion", "mysterious", w = 2 },
     { "Ganhamos, e de quebra esquentei os ossos!", "cold", "selfundead mysterious", w = 2 },
-    { "Ai, minhas botas novas em folha! Eram.", "boots afterfight", "mysterious", w = 2 },
+    { "Minhas botas exigem descanso depois dessa!", "boots afterfight", "mysterious", w = 2 },
 })
 add("jovial", "thanks", "acts", {
     { "finge desmaiar de gratidão nos braços de {target}", nil, "mounted outofreach npc stranger", "body contact" },
@@ -297,7 +297,7 @@ add("jovial", "thanks", "acts", {
     { "agradece a {target} cantarolando", nil, nil, "voice" },
     { "abre bem os braços para mostrar a {target} o tamanho da gratidão", nil, nil, "hand body" },
     { "faz o elmo repicar feito sino em agradecimento a {target}", "helmet", nil, "head hand", w = 2 },
-    { "estende a capa no chão para {target} passar em agradecimento", "cloak", "mounted npc", "body hand", w = 2 },
+    { "estende a capa no chão em agradecimento para {target} passar", "cloak", "mounted npc", "body hand", w = 2 },
     { "ergue a caneca e declara {target} a melhor alma da estalagem", "inn", nil, "mug voice", w = 3 },
     { "grita um agradecimento a {target} para a cidade inteira ouvir", "city", nil, "voice", w = 2 },
 })
