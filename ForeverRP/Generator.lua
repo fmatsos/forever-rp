@@ -205,7 +205,7 @@ function FRP.situation(gesture, target)
         -- Someone spoken to a moment ago is neither a stranger nor an old acquaintance.
         local e = FRP.encounter(target.guid)
         f.stranger = FRP.isStranger(target.guid)
-        f.known = e ~= nil and not f.stranger and (e.days >= 2 or time() - e.first > 3600)
+        f.known = e ~= nil and not f.stranger and (e.days >= 2 or time() - (e.met or e.first) > 3600)
         f.companion = e ~= nil and e.days >= FRP.COMPANION_DAYS
     end
     FRP.moment(f)

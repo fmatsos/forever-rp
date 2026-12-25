@@ -3,14 +3,18 @@ local L = FRP.L
 
 -- The players met, and what is kept of them: when and where, the groups, the dungeons and the raids gone through together, the
 -- battlegrounds where one has crossed them; and their list, for the options.
--- ForeverRPCharDB.encounters[guid] = { name, class, first, firstZone, last, zone, days (0: only crossed in a battleground), lastDay,
+-- ForeverRPCharDB.encounters[guid] = { name, class, first, firstZone, last, zone, days (0: only crossed in a battleground), met = when it
+-- was no longer so, lastDay,
 -- close, companion, dead (Drafts.lua, Turns.lua), group, dungeon, raid, battleground = { at, place }: the latest of each,
 -- rating (0.5 to 5), note: what the player thinks of them, never sent to anybody }
 
 local function here() return FRP.placeName(FRP.plain(GetZoneText())) end
+local searched = setmetatable({}, { __mode = "k" }) -- encounter -> { note, text }: what a search reads, made once (FRP.findPeople)
 local function mark(guid, kind, place)
     local e = FRP.encounter(guid)
-    if e then e[kind] = { at = time(), place = place } end
+    if not e then return end
+    e[kind] = { at = time(), place = place }
+    searched[e] = nil
 end
 
 ---------------------------------------------------------------- Who one has met
@@ -29,14 +33,21 @@ function FRP.meet(guid, name, class, passing)
     if not guid:find("^Player%-") then return end -- players only: NPCs greeted are not encounters
     local db, today = ForeverRPCharDB.encounters, FRP.today()
     local zone = here()
-    local e = db[guid] or { first = time(), firstZone = zone, days = 0 }
+    local e = db[guid]
+    if name == UNKNOWNOBJECT then -- the client does not know it yet
+        if not e then return end
+        name = e.name
+    end
+    local crossed = e ~= nil and e.days == 0
+    e = e or { first = time(), firstZone = zone, days = 0 }
     if not passing then
         if e.days == 0 then strangers[guid] = true end
+        if crossed then e.met = time() end -- first is when they were crossed
         if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end
     end
-    e.last, e.name, e.zone = time(), name, zone
+    e.last, e.name, e.zone = time(), passing and e.name or name, zone
     e.class = class or e.class or FRP.plain((select(2, GetPlayerInfoByGUID(guid))))
-    db[guid] = e
+    db[guid], searched[e] = e, nil
 end
 
 function FRP.encounter(guid)
@@ -62,49 +73,72 @@ end
 
 ---------------------------------------------------------------- Groups, dungeons, raids
 
--- In a dungeon or a raid the client may keep secret who the others are: those of the group are known from before the door, and read again
--- on the way out, for whoever has joined inside.
+-- In a dungeon or a raid the client may keep secret who the others are. Those of the group are known from before the door, by their place in
+-- it ("party1"...), for as long as it does not change; and read again on the way out. A dungeon is only shared with those who were seen
+-- inside, as it begins or in a fight: better nothing than somebody who had stayed in town.
 local KINDS = { party = "dungeon", raid = "raid" }
-local mates, inside = {}, nil -- guid -> true; { kind, place } of the dungeon one is in, or is just out of
-local function readGroup()
-    local _, instance = IsInInstance()
-    if instance == "pvp" or instance == "arena" then return end -- put together by the game: see below
-    local raid, count, seen, hidden = IsInRaid(), GetNumGroupMembers(), {}, false
-    for i = 1, raid and count or count - 1 do
-        local unit = (raid and "raid" or "party") .. i
-        local target = FRP.unitTarget(unit)
-        if target then
-            FRP.meet(target.guid, target.full, target.class)
-            local e = FRP.encounter(target.guid)
-            if e then
-                e.close, seen[target.guid] = true, true
-                mark(target.guid, "group", here())
-                if inside then mark(target.guid, inside.kind, inside.place) end
-            end
-        else
-            hidden = true
-        end
-    end
-    if hidden then for guid in pairs(mates) do seen[guid] = true end end
-    mates = seen
-    return hidden
+local mates, shape = {}, nil -- unit -> guid; "party5", what the group was when they were read
+local inside -- { kind, place, there = { [unit] = true } } of the dungeon one is in
+local nameless = false -- somebody's name is not known yet
+local function eachMate(fn)
+    local raid, count = IsInRaid(), GetNumGroupMembers()
+    for i = 1, raid and count or count - 1 do fn((raid and "raid" or "party") .. i) end
 end
-FRP.on("GROUP_ROSTER_UPDATE", readGroup)
+local function instanceName() return FRP.placeName(FRP.plain((GetInstanceInfo()))) end
+local function lookAround()
+    if not inside or inside.place ~= instanceName() then return end -- a loading screen ago, one was there
+    eachMate(function(unit)
+        if FRP.plain(UnitIsVisible(unit)) ~= true then return end
+        inside.there[unit] = true
+        local e = FRP.encounter(mates[unit])
+        if not e then return end
+        e.last, e.zone = time(), inside.place
+        mark(mates[unit], inside.kind, inside.place)
+    end)
+end
+-- leaving: on the way out of the dungeon. Returns how many could be read, and how many could not.
+local function readGroup(leaving)
+    local _, instance = IsInInstance()
+    if instance == "pvp" or instance == "arena" then return 0, 0 end
+    -- Put together by the game, for a battleground one is about to enter or has just left: not one's own.
+    if IsInGroup(LE_PARTY_CATEGORY_INSTANCE) and not KINDS[instance] and not (leaving and inside) then return 0, 0 end
+    local now, read, hidden = (IsInRaid() and "raid" or "party") .. GetNumGroupMembers(), 0, 0
+    if now ~= shape then
+        mates, shape = {}, now
+        if inside then inside.there = {} end
+    end
+    nameless = false
+    eachMate(function(unit)
+        local target = FRP.unitTarget(unit)
+        if not target then
+            hidden = hidden + 1
+            return
+        end
+        read = read + 1
+        nameless = nameless or target.name == UNKNOWNOBJECT
+        FRP.meet(target.guid, target.full, target.class)
+        local e = FRP.encounter(target.guid)
+        if not e then return end
+        e.close, mates[unit] = true, target.guid
+        mark(target.guid, "group", here())
+        if inside and inside.there[unit] then mark(target.guid, inside.kind, inside.place) end
+    end)
+    if not leaving then lookAround() end
+    return read, hidden
+end
+FRP.on("GROUP_ROSTER_UPDATE", function() readGroup() end)
+local readNames = FRP.gathered(1, function() if nameless then readGroup() end end)
+FRP.on("UNIT_NAME_UPDATE", function() if nameless then readNames() end end)
+for _, event in ipairs({ "PLAYER_REGEN_DISABLED", "PLAYER_REGEN_ENABLED" }) do FRP.on(event, lookAround) end
 
 FRP.on("PLAYER_ENTERING_WORLD", function()
     FRP.after(3, function() -- the client settles after the loading screen
         local _, instance = IsInInstance()
-        local kind = KINDS[instance]
-        if kind then
-            inside = { kind = kind, place = FRP.plain(GetInstanceInfo()) }
-            for guid in pairs(mates) do
-                local e = FRP.encounter(guid)
-                if e then e.last, e.zone = time(), inside.place end
-                mark(guid, kind, inside.place)
-            end
-        end
-        if kind or inside then FRP.log("group %s %s: %s", kind and "in" or "out of", inside.kind, readGroup() and "some hidden" or "all read") end
+        local kind, left = KINDS[instance], inside
+        if kind then inside = { kind = kind, place = instanceName(), there = {} } end
+        local read, hidden = readGroup(not kind)
         if not kind then inside = nil end
+        if kind or left then FRP.log("group %s %s: %d read, %d hidden", kind and "in" or "out of", kind or left.kind, read, hidden) end
     end)
 end)
 
@@ -119,7 +153,7 @@ local function readScores()
     for i = 1, count do
         local score = C_PvP.GetScoreInfo(i)
         if score and not FRP.isSecret(score.guid) and score.guid then
-            FRP.meet(score.guid, score.name, nil, true)
+            FRP.meet(score.guid, score.name, score.classToken, true)
             mark(score.guid, "battleground", here())
             read = read + 1
         end
@@ -130,6 +164,12 @@ end
 local gathered = FRP.gathered(2, readScores)
 for _, event in ipairs({ "PVP_MATCH_COMPLETE", "UPDATE_BATTLEFIELD_SCORE" }) do
     if C_EventUtils.IsEventValid(event) then FRP.on(event, gathered) else FRP.log("event unknown: %s", event) end
+end
+if C_EventUtils.IsEventValid("PVP_MATCH_COMPLETE") then
+    FRP.on("PVP_MATCH_COMPLETE", function() -- at once too: one may leave without waiting
+        RequestBattlefieldScoreData()
+        readScores()
+    end)
 end
 
 ---------------------------------------------------------------- How long they are kept
@@ -180,28 +220,35 @@ function FRP.opinionLine(e)
     return (e.rating and STAR .. FRP.ratingText(e.rating) or "") .. (e.rating and e.note and " - " or "") .. (e.note or "")
 end
 
--- The players met, the latest first, whose name, class, places, dates and note hold all the words of the query: { guid, e, text = what is known of
--- each, on several lines, known = the same without the rating nor the note }. And how many there are in all.
+-- What is known of somebody, on several lines; and the same with the rating and the note.
+function FRP.aboutPerson(e)
+    local known, opinion = described(e), FRP.opinionLine(e)
+    return known, opinion and known .. "\n    " .. opinion or known
+end
+
+-- The players met, the latest first, whose name, class, places, dates and note hold all the words of the query: { guid, e }. And how many
+-- there are in all.
 function FRP.findPeople(query)
     local words, found, all = FRP.searchWords(query), {}, 0
     for guid, e in pairs(ForeverRPCharDB.encounters) do
         all = all + 1
-        local text = described(e)
-        if FRP.hasWords(text .. "\n" .. (e.note or ""), words) then
-            local opinion = FRP.opinionLine(e)
-            found[#found + 1] = { guid = guid, e = e, known = text, text = opinion and text .. "\n    " .. opinion or text }
+        local known = searched[e]
+        if #words > 0 and (not known or known.note ~= e.note) then
+            known = { note = e.note, text = FRP.searchable(described(e) .. "\n" .. (e.note or "")) }
+            searched[e] = known
         end
+        if #words == 0 or FRP.hasWords(known.text, words) then found[#found + 1] = { guid = guid, e = e } end
     end
     table.sort(found, function(a, b) return a.e.last > b.e.last end)
     return found, all
 end
 -- A stranger again for this character, rated or not. The journal keeps its pages.
 function FRP.forgetPerson(guid)
-    ForeverRPCharDB.encounters[guid], mates[guid] = nil, nil
+    ForeverRPCharDB.encounters[guid] = nil
     FRP.updateGestures()
 end
 -- Everybody.
 function FRP.forgetPeople()
-    ForeverRPCharDB.encounters, mates = {}, {}
+    ForeverRPCharDB.encounters = {}
     FRP.updateGestures()
 end

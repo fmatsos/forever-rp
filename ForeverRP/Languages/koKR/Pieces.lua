@@ -287,7 +287,7 @@ acts = {
     { "{target}에게 잔을 높이 들어 보인다", nil, nil, "hand mug gesture while" }, { "{target}(와/과) 가볍게 잔을 맞댄다", nil, "mounted", "hand mug" },
     { "자리에서 일어나 {target}(을/를) 위해 잔을 든다", "inn", "mounted", "body hand mug while", w = 2 }, { "{target}(을/를) 향해 잔을 기울인다", nil, nil, "hand mug while" },
     { "{target}의 빈 잔을 손수 채워 준다", nil, "mounted", "hand mug" }, { "{target}의 안녕을 빌고 잔을 비운다", nil, nil, "hand mug voice while", mute = true },
-    { "{target}에게 말없이 잔을 건넨다", nil, nil, "hand mug hush while", mute = true }, { "가슴에 손을 얹고 {target}(을/를) 향해 잔을 든다", nil, nil, "hand mug body while" },
+    { "{target}에게 말없이 잔을 건넨다", nil, nil, "hand mug hush voice while", mute = true }, { "가슴에 손을 얹고 {target}(을/를) 향해 잔을 든다", nil, nil, "hand mug body while" },
 },
 manners = {
     { "차분하게", nil, nil, "while" },

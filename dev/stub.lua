@@ -164,7 +164,12 @@ function GetNormalizedRealmName() return "Stonehand" end
 function RegionalUniqueNamesEnabled() return true end
 function IsTrialAccount() return false end
 function IsInGuild() return false end
-function IsInGroup() return false end
+LE_PARTY_CATEGORY_INSTANCE, UNKNOWNOBJECT = 2, "Inconnu"
+instanceGroup = false -- a group the game has put together
+function IsInGroup(category) return category == LE_PARTY_CATEGORY_INSTANCE and instanceGroup end
+absent = {} -- units out of sight
+function UnitIsVisible(unit) return not absent[unit] end
+function RequestBattlefieldScoreData() end
 function InCombatLockdown() return false end
 zoneName = "Dun Morogh"
 function GetZoneText() return zoneName end
@@ -245,7 +250,7 @@ LOCALIZED_CLASS_NAMES_MALE = { WARRIOR = "Guerrier", PALADIN = "Paladin", MAGE =
 matchState, scores = 0, {}
 Enum.PvPMatchState = { Inactive = 0, Waiting = 1, StartUp = 2, Engaged = 3, PostRound = 4, Complete = 5 }
 C_PvP = { GetActiveMatchState = function() return matchState end,
-    GetScoreInfo = function(i) local s = scores[i] return s and { name = s.name, guid = matchState == 5 and s.guid or secretwrap(s.guid) } end }
+    GetScoreInfo = function(i) local s = scores[i] return s and { name = s.name, classToken = s.class or "WARRIOR", guid = matchState == 5 and s.guid or secretwrap(s.guid) } end }
 function GetNumBattlefieldScores() return #scores end
 ChatFontNormal = {}
 -- No TOAST: missing on Forever, as the 0.4.0 log showed.

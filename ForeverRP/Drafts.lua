@@ -323,6 +323,16 @@ for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED", "ZONE_CHANGED_
 ---------------------------------------------------------------- People: when gestures went both ways
 
 local gave, got, told = {}, {}, {} -- guid -> true, this session
+-- Is there a page already of the day they became a companion? One may have forgotten them since (Encounters.lua): no news a second time.
+local function toldCompanion(name)
+    for _, day in ipairs(FRP.journal()) do
+        for _, entry in ipairs(day.entries) do
+            local about = entry.draft or entry.about
+            if about and about.kind == "companion" and about.names and about.names[1] == name then return true end
+        end
+    end
+    return false
+end
 local function exchanged(guid, name)
     if not (gave[guid] and got[guid]) or told[guid] then return end
     told[guid] = true
@@ -331,7 +341,7 @@ local function exchanged(guid, name)
     e.close = true
     name = name:match("^(%S+)") or name
     if e.days >= FRP.COMPANION_DAYS then
-        if not e.companion then draft("companion", { names = name }, nil, { names = { name } }) end
+        if not e.companion and not toldCompanion(name) then draft("companion", { names = name }, nil, { names = { name } }) end
         e.companion = true
         return
     end

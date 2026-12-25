@@ -78,7 +78,7 @@ FRP.addLanguage("de", { turns = {
             "Ich habe {names} überwunden und dabei Achtung gewonnen, die mehr wiegt als der Sieg.",
         },
         mysterious = {
-            "{names} und ich haben uns gemessen. Mein Maß war das längere.",
+            "{names} und ich haben uns gemessen. Mein Schatten war der längere.",
             "Ein Sieg über {names}. Er verrät weniger, als man meint.",
             "Heute kannte ich die Schritte von {names}, ehe sie getan waren.",
             "Der Kreis im Staub gehörte am Ende mir. {names} weiß, warum. Vielleicht.",

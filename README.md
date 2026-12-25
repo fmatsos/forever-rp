@@ -120,10 +120,10 @@ flowchart LR
 ### Few repeats
 
 - Pieces already used stay out of the draw until half of those that fit have been heard.
-- The last thousand texts of each kind are remembered, from one session to the next, even without the name of whom they were for: one
-  found there is drawn again.
-- Once the plain lines have been told, more pieces are put together: up to three manners, a sentence before or after a page of the
-  journal.
+- The last thousand texts of each kind are remembered, from one session to the next, whoever they were for: a text found there
+  is set aside and another is drawn.
+- Once the plain lines have been told, more pieces are put together: up to three manners, sentences before or after a page of
+  the journal or what you say.
 - After each click, another line is ready.
 
 **Out of 1,000 texts drawn in a row in the very same circumstances, at least 950 are unlike any other.** Measured outside the game in 3,321

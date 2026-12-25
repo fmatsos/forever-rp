@@ -383,7 +383,7 @@ Also seen: the GUID of a player met bears another realm number than the characte
 3. **Emotes of other players**: checked on 2026-12-23. "Name Surname thanks you.", recognized by the client's text; the reply bubble opened and `PerformEmote` aimed at the right player.
 4. What `AreOutgoingAddonChatMessagesRestricted()` really blocks, since it is true without preventing the `/e` on a click.
 5. Real behaviour in a dungeon, should the occasion arise: the simulation forces the restrictions one by one, whereas a dungeon combines them.
-6. Who one was with (`Encounters.lua`). **Read** in the client's source (1.60.1): `C_PvP.GetScoreInfo` gives GUIDs that are secret while a match is active (`SecretInActivePvPMatch`), so battlegrounds are read once over. **Assumed**: that they can be read at `PVP_MATCH_COMPLETE`, and the members of a group three seconds after the way out of a dungeon. `/frp log` says how many were read.
+6. Who one was with (`Encounters.lua`). **Read** in the client's source (1.60.1): `C_PvP.GetScoreInfo` gives GUIDs that are secret while a match is active (`SecretInActivePvPMatch`), so battlegrounds are read once over. `UnitIsVisible` has no restriction there: a dungeon is only shared with those of the group seen inside, as it begins or in a fight. **Assumed**: that the scores can be read at `PVP_MATCH_COMPLETE`, the members of a group three seconds after the way out of a dungeon, and that `UnitIsVisible` tells inside who is there. `/frp log` says how many were read.
 
 ## 12. Steps
 

@@ -426,6 +426,8 @@ assert(ForeverRPSheet:IsShown() and not SettingsPanel:IsShown() and openedCatego
 local function tooltip(unit) GameTooltip.lines, GameTooltip.unit = {}, unit tooltipHooks[2](GameTooltip) return #GameTooltip.lines end
 local full = tooltip("player")
 assert(full > 0 and tooltip("target") == 1)
+ForeverRPCharDB.encounters[UnitGUID("target")].note = "Chante faux."
+assert(tooltip("target") == 2 and GameTooltip.lines[2] == "Chante faux.", "what one thinks of them")
 option("tooltipFacts").set(0)
 assert(tooltip("player") < full)
 option("legendTooltip").set(false)
@@ -471,7 +473,7 @@ do
     look("")
     c.rows[3].scripts.OnClick(c.rows[3])
     local elise = ForeverRPCharDB.encounters["Player-1-0101"]
-    assert(c.card:IsShown() and c.about.text:find("^Élise") and c.rated.text == "aucune évaluation" and c.note.text == "")
+    assert(c.card:IsShown() and not c.forget:IsShown() and c.about.text:find("^Élise") and c.rated.text == "aucune évaluation" and c.note.text == "")
     c.rating.halves[7].scripts.OnClick()
     assert(elise.rating == 3.5 and c.rated.text == "3.5/5" and c.rating.full[4]:IsShown() and c.rating.full[4].width == 13 and not c.rating.full[5]:IsShown())
     c.rating.halves[10].scripts.OnClick()
@@ -481,7 +483,7 @@ do
     c.rating.halves[1].scripts.OnClick()
     c.note:SetText("  Soigneuse |patiente.\nÀ revoir. ")
     c.back.scripts.OnClick()
-    assert(elise.rating == 0.5 and elise.note == "Soigneuse patiente.\nÀ revoir." and not c.card:IsShown())
+    assert(elise.rating == 0.5 and elise.note == "Soigneuse patiente.\nÀ revoir." and not c.card:IsShown() and c.forget:IsShown())
     assert(look("patiente"):find("0.5/5 - Soigneuse", 1, true) and FRP.opinionLine(elise):find("0.5/5 - Soigneuse", 1, true))
     c.rows[1].scripts.OnClick(c.rows[1])
     c.note:SetText("")
@@ -489,6 +491,13 @@ do
     assert(elise.note == nil and elise.rating == 0.5)
     people.scripts.OnShow()
     look("")
+    -- No more than thirty at a time, all counted.
+    for i = 1, 40 do ForeverRPCharDB.encounters["Player-4-" .. i] = { first = 1, last = 1, days = 1, name = "Foule" } end
+    look("")
+    assert(c.count.text:find("^Affichés : 30 sur 43") and c.rows[30]:IsShown() and #c.rows == 30)
+    for i = 1, 40 do ForeverRPCharDB.encounters["Player-4-" .. i] = nil end
+    look("")
+    assert(not c.rows[4]:IsShown())
     -- One forgotten alone, rated or not, at the second click; asked again on the next card.
     c.rows[3].scripts.OnClick(c.rows[3])
     c.forgetOne.scripts.OnClick()

@@ -20,7 +20,7 @@ FRP.addLanguage("tw", {
         },
         noble = {
             { "神色端肅", nil, nil, "face" }, { "神情寬和", nil, nil, "face" }, { "面容持重", nil, nil, "face" },
-            { "面上帶著一分敬重", nil, nil, "face" }, { "神情不卑不亢", nil, nil, "face" },
+            { "面上帶著幾分莊重", nil, nil, "face" }, { "神情不卑不亢", nil, nil, "face" },
             { "雙手自然垂落", nil, nil, "hand" }, { "右手輕按胸前", nil, nil, "hand" }, { "一手背在身後", nil, nil, "hand" },
             { "手指併攏微微一抬", nil, nil, "hand" }, { "掌心向上輕輕一攤", nil, nil, "hand" },
             { "目光專注", nil, nil, "eyes" }, { "眼神清澈坦然", nil, nil, "eyes" }, { "雙眸微微一斂", nil, nil, "eyes" },

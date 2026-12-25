@@ -104,6 +104,11 @@ ForeverRPCharDB.encounters["Player-1-0020"] = { first = 1, last = 1, days = 5, l
 wave("Pim", "Player-1-0020")
 bow("Pim", "Player-1-0020")
 assert(count() == 8 and last().draft.kind == "companion" and ForeverRPCharDB.encounters["Player-1-0020"].companion)
+-- Forgotten since, and a companion again: their page is written already (under another id here: a session tells of somebody once).
+ForeverRPCharDB.encounters["Player-1-0021"] = { first = 1, last = 1, days = 5, lastDay = day_, name = "Pim" }
+wave("Pim", "Player-1-0021")
+bow("Pim", "Player-1-0021")
+assert(count() == 8 and ForeverRPCharDB.encounters["Player-1-0021"].companion)
 
 -- An insult makes no acquaintance: no draft, no name added to the day's.
 local rude = {}

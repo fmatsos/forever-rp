@@ -451,6 +451,8 @@ local people = page(L.PEOPLE, function(p, f)
     note:SetWidth(WIDTH - 40)
     note:SetMaxBytes(NOTE_BYTES + 1)
     note:SetScript("OnEscapePressed", note.ClearFocus)
+    note:SetScript("OnCursorChanged", ScrollingEdit_OnCursorChanged) -- the line being typed stays in sight
+    note:SetScript("OnUpdate", function(self, elapsed) ScrollingEdit_OnUpdate(self, elapsed, noteScroll) end)
     noteScroll:SetScrollChild(note)
     noteScroll:EnableMouse(true) -- the box is only as high as its text
     noteScroll:SetScript("OnMouseDown", function() note:SetFocus() end)
@@ -473,11 +475,13 @@ local people = page(L.PEOPLE, function(p, f)
     local function open(one)
         person, guid, sure = one.e, one.guid, false
         forgetOne:SetText(L.PEOPLE_FORGET_ONE)
-        about:SetText(one.known)
+        about:SetText((FRP.aboutPerson(person)))
         note:SetText(person.note or "")
+        noteScroll:SetVerticalScroll(0)
         showRating()
         scroll:Hide()
         count:Hide()
+        forget:Hide() -- everybody: not next to the one of this card
         card:Show()
     end
 
@@ -521,6 +525,7 @@ local people = page(L.PEOPLE, function(p, f)
         card:Hide()
         scroll:Show()
         count:Show()
+        forget:Show()
         for _, b in pairs(keep) do b.show() end
         local found, all = FRP.findPeople(search:GetText())
         local shown, top = math.min(#found, SHOWN), 0
@@ -535,7 +540,7 @@ local people = page(L.PEOPLE, function(p, f)
             b:SetShown(one ~= nil)
             if one then
                 b.one = one
-                b.label:SetText(one.text)
+                b.label:SetText((select(2, FRP.aboutPerson(one.e))))
                 b:SetHeight(b.label:GetStringHeight() + 6)
                 b:SetPoint("TOPLEFT", 0, -top)
                 top = top + b.label:GetStringHeight() + 14

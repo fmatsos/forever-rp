@@ -168,13 +168,13 @@ local function holds(text, words)
     for _, word in ipairs(words) do if not text:find(word, 1, true) then return false end end
     return true
 end
--- What is looked for, word by word, and whether a text has them all.
+-- What is looked for, word by word; and whether a text has them all, once made searchable.
 function FRP.searchWords(query)
     local words = {}
     for word in simple(FRP.cleanText(query or "", TITLE_BYTES)):gmatch("%S+") do words[#words + 1] = word end
     return words
 end
-function FRP.hasWords(text, words) return holds(simple(text), words) end
+FRP.searchable, FRP.hasWords = simple, holds -- hasWords(searchable(text), words)
 -- The pages, the latest first: { n, day, place (of its first entry), words, chapter (the one closed that day) }. With a query, only those
 -- whose title, texts and places hold all its words.
 function FRP.findPages(query)

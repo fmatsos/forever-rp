@@ -18,7 +18,7 @@ What changes for the player, version by version.
   summit of a craft or a high rank, the journal has a page for it.
 - **The players you met, in the options**: with their class, when and where you first and last met, and
   the last group, dungeon, raid or battleground in common. Search them by name, class, place or date, or forget one of them, or all at once. Your journal keeps its
-  pages. You choose how long they are kept, longer for those you have been in a group with.
+  pages. You choose how long they are kept, apart for those you have been in a group with.
 - **Rate the players you met, and write a note about them**: click one in that list. From half a star to five, for your eyes only; you find both again
   in their tooltip. Whoever you have rated or written about is never taken off the list by itself.
 
