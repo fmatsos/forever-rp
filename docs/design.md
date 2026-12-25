@@ -303,7 +303,7 @@ This is a known and accepted limit: without a central authority, the system redu
 
 ## 7. Persistence
 
-- `ForeverRPCharDB` (character): register of encounters (GUID, dates, number of encounters, last place); up to 0.5.2 it was that of the account, dropped since nothing told who had met whom.
+- `ForeverRPCharDB` (character): register of encounters (`Encounters.lua`: GUID, class, first and latest time and place, days met, latest group, dungeon, raid and battleground in common, the player's own rating, 0.5 to 5, and note, never sent, which keep one in the list for good), 500 at most, kept after the latest time as long as the player chose (`keepMet`, 60 days at first; `keepGrouped`, a year, once in a group together); those only crossed in a battleground are no acquaintances and go first, those of a group last; up to 0.5.2 it was that of the account, dropped since nothing told who had met whom.
 - `ForeverRPDB` (account): settings, positions of the windows, technical log; later, the cache of the legends received (purged after 60 days without an encounter).
 - `ForeverRPDB.settings`: settings of the page Options > AddOns > Forever RP (`Options.lua`, the game's own controls), only those the player changed. Status and tone belong to the character.
 - `ForeverRPCharDB` (character): identity, the player's own sentences, hidden facts, dated history of the facts, journal; later, testimonies received and given.
@@ -383,6 +383,7 @@ Also seen: the GUID of a player met bears another realm number than the characte
 3. **Emotes of other players**: checked on 2026-12-23. "Name Surname thanks you.", recognized by the client's text; the reply bubble opened and `PerformEmote` aimed at the right player.
 4. What `AreOutgoingAddonChatMessagesRestricted()` really blocks, since it is true without preventing the `/e` on a click.
 5. Real behaviour in a dungeon, should the occasion arise: the simulation forces the restrictions one by one, whereas a dungeon combines them.
+6. Who one was with (`Encounters.lua`). **Read** in the client's source (1.60.1): `C_PvP.GetScoreInfo` gives GUIDs that are secret while a match is active (`SecretInActivePvPMatch`), so battlegrounds are read once over. **Assumed**: that they can be read at `PVP_MATCH_COMPLETE`, and the members of a group three seconds after the way out of a dungeon. `/frp log` says how many were read.
 
 ## 12. Steps
 

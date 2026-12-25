@@ -5,7 +5,6 @@ local L = FRP.L
 -- player's own gestures and replies, and the register of encounters.
 
 local NO_REPEAT = 30 * 60            -- the player's own line is not offered again to the same person within 30 minutes
-local KEEP_DAYS, MAX_ENCOUNTERS = 60, 500
 FRP.COMPANION_DAYS = 3
 FRP.CHAT_BYTES = 255 -- of a line said: a letter takes two in Russian, three in Korean and Chinese
 
@@ -448,17 +447,25 @@ end
 
 -- Seen for the first time in this session, and nothing said to them yet: one may still introduce oneself.
 local strangers = {}
-function FRP.isStranger(guid) return strangers[guid] or not FRP.encounter(guid) end
+function FRP.isStranger(guid)
+    local e = FRP.encounter(guid)
+    return strangers[guid] or not e or e.days == 0
+end
 function FRP.greeted(guid) if guid then strangers[guid] = nil end end
 
-function FRP.meet(guid, name)
+-- What is kept: Encounters.lua. passing: only crossed, which makes nobody an acquaintance.
+function FRP.meet(guid, name, class, passing)
     if not guid or not name or FRP.isSecret(guid) or FRP.isSecret(name) or guid == UnitGUID("player") then return end
     if not guid:find("^Player%-") then return end -- players only: NPCs greeted are not encounters
     local db, today = ForeverRPCharDB.encounters, FRP.today()
-    if not db[guid] then strangers[guid] = true end
-    local e = db[guid] or { first = time(), days = 0 }
-    if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end
-    e.last, e.name, e.zone = time(), name, FRP.placeName(FRP.plain(GetZoneText()))
+    local zone = FRP.placeName(FRP.plain(GetZoneText()))
+    local e = db[guid] or { first = time(), firstZone = zone, days = 0 }
+    if not passing then
+        if e.days == 0 then strangers[guid] = true end
+        if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end
+    end
+    e.last, e.name, e.zone = time(), name, zone
+    e.class = class or e.class or FRP.plain((select(2, GetPlayerInfoByGUID(guid))))
     db[guid] = e
 end
 
@@ -501,15 +508,6 @@ for _, event in ipairs({ "GOSSIP_SHOW", "QUEST_GREETING", "QUEST_DETAIL", "QUEST
     FRP.on(event, function() FRP.visit(UnitGUID("npc")) end)
 end
 
-local function prune()
-    local db, list, limit = ForeverRPCharDB.encounters, {}, time() - KEEP_DAYS * 24 * 3600
-    for guid, e in pairs(db) do
-        if e.last < limit or not guid:find("^Player%-") then db[guid] = nil else list[#list + 1] = guid end
-    end
-    table.sort(list, function(a, b) return db[a].last > db[b].last end)
-    for i = MAX_ENCOUNTERS + 1, #list do db[list[i]] = nil end
-end
-
 -- { name, full, sex, guid } of a unit whose identity can be read, else nil.
 function FRP.unitTarget(unit)
     if C_Secrets and C_Secrets.ShouldUnitIdentityBeSecret and C_Secrets.ShouldUnitIdentityBeSecret(unit) then return nil end
@@ -520,51 +518,20 @@ end
 
 function FRP.meetUnit(unit)
     local target = FRP.unitTarget(unit)
-    if target then FRP.meet(target.guid, target.full) end
-end
-
-local function lastMet(e)
-    local days = math.floor((time() - e.last) / 86400)
-    return days == 0 and L.TODAY or days == 1 and L.YESTERDAY or L.DAYS_AGO:format(days)
-end
-
--- The players met, the latest first, whose name and place hold all the words of the query: a line for each. And how many there are in all.
-function FRP.findPeople(query)
-    local words, found, lines, all = FRP.searchWords(query), {}, {}, 0
-    for _, e in pairs(ForeverRPCharDB.encounters) do
-        all = all + 1
-        if FRP.hasWords((e.name or "?") .. " " .. (e.zone or ""), words) then found[#found + 1] = e end
-    end
-    table.sort(found, function(a, b) return a.last > b.last end)
-    for i, e in ipairs(found) do lines[i] = (e.name or "?") .. " - " .. (e.zone and e.zone .. (FRP.grammar().list or ", ") or "") .. lastMet(e) end
-    return lines, all
-end
--- Everybody is a stranger again for this character. The journal keeps its pages.
-function FRP.forgetPeople()
-    ForeverRPCharDB.encounters = {}
-    FRP.updateGestures()
+    if target then FRP.meet(target.guid, target.full, target.class) end
 end
 
 -- One line for another player's tooltip: when and where you last met (docs/design.md 8).
 function FRP.encounterLine(guid, sex)
     local e = FRP.encounter(guid)
     if not e then return nil end
-    local line = (sex == 3 and L.MET_F or L.MET_M):format(e.zone or "?", lastMet(e))
+    local days = math.floor((time() - e.last) / 86400)
+    local when = days == 0 and L.TODAY or days == 1 and L.YESTERDAY or L.DAYS_AGO:format(days)
+    local line = (sex == 3 and L.MET_F or L.MET_M):format(e.zone or "?", when)
     if e.days >= FRP.COMPANION_DAYS then line = (sex == 3 and L.COMPANION_F or L.COMPANION_M) .. " " .. line end
     return line
 end
 
--- Group members met: recorded when their identity can be read (in town, before the dungeon).
-FRP.on("GROUP_ROSTER_UPDATE", function()
-    local prefix, count = IsInRaid() and "raid" or "party", IsInRaid() and GetNumGroupMembers() or GetNumGroupMembers() - 1
-    for i = 1, count do
-        FRP.meetUnit(prefix .. i)
-        local e = FRP.encounter(UnitGUID(prefix .. i))
-        if e then e.close = true end
-    end
-end)
-
 FRP.on("PLAYER_LOGIN", function()
-    prune()
     checkTokens()
 end)

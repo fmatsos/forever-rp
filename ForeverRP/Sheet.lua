@@ -39,7 +39,11 @@ if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum.Too
         if FRP.isSecret(guid) then return end
         if guid ~= FRP.legend.guid then
             local line = FRP.setting("metTooltip") and UnitIsPlayer(unit) and FRP.encounterLine(guid, UnitSex(unit))
-            if line then tooltip:AddLine(line, GREY[1], GREY[2], GREY[3], true) end
+            if line then
+                tooltip:AddLine(line, GREY[1], GREY[2], GREY[3], true)
+                local opinion = FRP.opinionLine(FRP.encounter(guid))
+                if opinion then tooltip:AddLine(opinion, 1, 1, 1, true) end
+            end
             return
         end
         if not FRP.setting("legendTooltip") then return end

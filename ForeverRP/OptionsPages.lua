@@ -368,9 +368,44 @@ local facts = page(L.LEGEND, function(p, f)
 end)
 FRP.showsLegend(function() if facts:IsShown() and facts.list then facts.list.fill() end end)
 
--- The players met: looked for, or all forgotten, which takes a second click on the same button.
+-- Five stars, each of two halves to click: onPick(0.5 to 5). set(value) fills them, nil for none.
+local function stars(parent, y, onPick)
+    local SIZE, STAR = 26, "Interface\\TargetingFrame\\UI-RaidTargetingIcon_1"
+    local row = { halves = {}, full = {} }
+    for n = 1, 5 do
+        local empty = parent:CreateTexture(nil, "BACKGROUND")
+        empty:SetSize(SIZE, SIZE)
+        empty:SetPoint("TOPLEFT", (n - 1) * (SIZE + 4), y)
+        empty:SetTexture(STAR)
+        empty:SetDesaturated(true)
+        empty:SetAlpha(0.35)
+        local full = parent:CreateTexture(nil, "ARTWORK")
+        full:SetPoint("TOPLEFT", empty, "TOPLEFT")
+        full:SetTexture(STAR)
+        row.full[n] = full
+        for half = 1, 2 do
+            local b = CreateFrame("Button", nil, parent)
+            b:SetSize(SIZE / 2, SIZE)
+            b:SetPoint("TOPLEFT", empty, "TOPLEFT", (half - 1) * SIZE / 2, 0)
+            b:SetScript("OnClick", function() onPick(n - 1 + half / 2) end)
+            row.halves[(n - 1) * 2 + half] = b
+        end
+    end
+    function row.set(value)
+        for n, full in ipairs(row.full) do
+            local part = math.min(math.max((value or 0) - n + 1, 0), 1)
+            full:SetShown(part > 0)
+            full:SetSize(math.max(part, 0.5) * SIZE, SIZE)
+            full:SetTexCoord(0, math.max(part, 0.5), 0, 1)
+        end
+    end
+    return row
+end
+
+-- The players met: looked for, or all forgotten, which takes a second click on the same button. A click on one opens their card, to rate
+-- them, to write about them, or to forget them alone.
 local people = page(L.PEOPLE, function(p, f)
-    local SHOWN = 100 -- the search is for the others
+    local SHOWN = 30 -- the search is for the others
     local hint = text(p, "GameFontHighlightSmall", WIDTH - 20)
     hint:SetPoint("TOPLEFT", 0, 0)
     hint:SetText(L.PEOPLE_HINT)
@@ -380,24 +415,133 @@ local people = page(L.PEOPLE, function(p, f)
     search:SetAutoFocus(false)
     local forget = button(p, 200, WIDTH - 220, -47)
     local count = text(p, "GameFontNormalSmall")
-    count:SetPoint("TOPLEFT", 0, -78)
-    local scroll = scrollFrame(p, -96, 340)
+    count:SetPoint("TOPLEFT", 0, -108)
+    local scroll = scrollFrame(p, -126, 310)
     local child = CreateFrame("Frame", nil, scroll)
-    local list = text(child, "GameFontHighlightSmall", WIDTH - 50)
-    list:SetPoint("TOPLEFT", 0, 0)
-    list:SetSpacing(4)
+    local none = text(child, "GameFontHighlightSmall", WIDTH - 50)
+    none:SetPoint("TOPLEFT", 0, 0)
     scroll:SetScrollChild(child)
-    local asked = false
 
-    local function load()
-        local lines, all = FRP.findPeople(search:GetText())
-        local shown = math.min(#lines, SHOWN)
+    local NOTE_BYTES = 500
+    local load, person, guid -- whose card is open
+    local card = CreateFrame("Frame", nil, p)
+    card:SetPoint("TOPLEFT", 0, -108)
+    card:SetSize(WIDTH, 330)
+    local back = button(card, 90, 0, 0, L.BACK)
+    local forgetOne, sure = button(card, 200, WIDTH - 220, 0), false
+    local about = text(card, "GameFontHighlightSmall", WIDTH - 20)
+    about:SetPoint("TOPLEFT", 0, -30)
+    local rated = text(card, "GameFontNormalSmall")
+    rated:SetPoint("TOPLEFT", 160, -146)
+    local rating
+    local function showRating()
+        rating.set(person.rating)
+        rated:SetText(person.rating and FRP.ratingText(person.rating) or L.PEOPLE_UNRATED)
+    end
+    rating = stars(card, -138, function(value) -- the same again: no rating any more
+        person.rating = value ~= person.rating and value or nil
+        showRating()
+    end)
+    caption(card, -174, L.PEOPLE_NOTE)
+    local noteScroll = scrollFrame(card, -190, 80)
+    local note = CreateFrame("EditBox", nil, noteScroll)
+    note:SetMultiLine(true)
+    note:SetAutoFocus(false)
+    note:SetFontObject(ChatFontNormal or GameFontHighlight)
+    note:SetWidth(WIDTH - 40)
+    note:SetMaxBytes(NOTE_BYTES + 1)
+    note:SetScript("OnEscapePressed", note.ClearFocus)
+    noteScroll:SetScrollChild(note)
+    noteScroll:EnableMouse(true) -- the box is only as high as its text
+    noteScroll:SetScript("OnMouseDown", function() note:SetFocus() end)
+    local kept = text(card, "GameFontDisableSmall", WIDTH - 20)
+    kept:SetPoint("TOPLEFT", 0, -282)
+    kept:SetText(L.PEOPLE_NOTE_KEPT)
+    local function save()
+        if person then person.note = FRP.filled(FRP.cleanText(note:GetText(), NOTE_BYTES)) end
+    end
+    note:SetScript("OnEditFocusLost", save)
+    back:SetScript("OnClick", function() load() end)
+    forgetOne:SetScript("OnClick", function()
+        if not sure then
+            sure = true
+            return forgetOne:SetText(L.JOURNAL_SURE)
+        end
+        FRP.forgetPerson(guid)
+        load()
+    end)
+    local function open(one)
+        person, guid, sure = one.e, one.guid, false
+        forgetOne:SetText(L.PEOPLE_FORGET_ONE)
+        about:SetText(one.known)
+        note:SetText(person.note or "")
+        showRating()
+        scroll:Hide()
+        count:Hide()
+        card:Show()
+    end
+
+    local rows = {}
+    local function row(i)
+        local b = CreateFrame("Button", nil, child)
+        b:SetWidth(WIDTH - 50)
+        b.label = text(b, "GameFontHighlightSmall", WIDTH - 54)
+        b.label:SetPoint("TOPLEFT", 2, -3)
+        b.label:SetSpacing(4)
+        local light = b:CreateTexture(nil, "HIGHLIGHT")
+        light:SetAllPoints()
+        light:SetColorTexture(1, 1, 1, 0.08)
+        b:SetScript("OnClick", function(self) open(self.one) end)
+        rows[i] = b
+        return b
+    end
+    local asked = false
+    local keep = {}
+    for i, one in ipairs({ { "keepMet", L.PEOPLE_KEEP_MET }, { "keepGrouped", L.PEOPLE_KEEP_GROUPED } }) do
+        local key, label = one[1], one[2]
+        local b = picker(p, 270, 0)
+        b:ClearAllPoints()
+        b:SetPoint("TOPLEFT", (i - 1) * 276, -76)
+        function b.show()
+            local days = FRP.setting(key)
+            b:SetText(label:format(days > 0 and L.KEEP_DAYS:format(days) or L.KEEP_ALWAYS) .. "  >")
+        end
+        b:SetScript("OnClick", function()
+            ForeverRPDB.settings = ForeverRPDB.settings or {}
+            ForeverRPDB.settings[key] = nextIn(FRP.KEEP_CHOICES, FRP.setting(key))
+            b.show()
+        end)
+        keep[key] = b
+    end
+
+    function load()
+        note:ClearFocus()
+        save()
+        person = nil
+        card:Hide()
+        scroll:Show()
+        count:Show()
+        for _, b in pairs(keep) do b.show() end
+        local found, all = FRP.findPeople(search:GetText())
+        local shown, top = math.min(#found, SHOWN), 0
         asked = false
         forget:SetText(L.PEOPLE_FORGET)
         forget:SetEnabled(all > 0)
-        count:SetText(L.PEOPLE_COUNT:format(shown, all))
-        list:SetText(shown > 0 and table.concat(lines, "\n", 1, shown) or all == 0 and L.PEOPLE_NONE or L.PEOPLE_NOT_FOUND)
-        child:SetSize(WIDTH - 40, list:GetStringHeight() + 8)
+        count:SetText(L.PEOPLE_COUNT:format(shown, all) .. (shown > 0 and " - " .. L.PEOPLE_CLICK or ""))
+        none:SetText(all == 0 and L.PEOPLE_NONE or L.PEOPLE_NOT_FOUND)
+        none:SetShown(shown == 0)
+        for i = 1, math.max(shown, #rows) do
+            local b, one = rows[i] or row(i), i <= shown and found[i] or nil
+            b:SetShown(one ~= nil)
+            if one then
+                b.one = one
+                b.label:SetText(one.text)
+                b:SetHeight(b.label:GetStringHeight() + 6)
+                b:SetPoint("TOPLEFT", 0, -top)
+                top = top + b.label:GetStringHeight() + 14
+            end
+        end
+        child:SetSize(WIDTH - 40, math.max(top, 20))
         scroll:SetVerticalScroll(0)
     end
     search:HookScript("OnTextChanged", load)
@@ -409,8 +553,8 @@ local people = page(L.PEOPLE, function(p, f)
         FRP.forgetPeople()
         load()
     end)
-    f.controls = { search = search, forget = forget, count = count, list = list }
-    return load
+    f.controls = { search = search, forget = forget, count = count, none = none, rows = rows, keep = keep, card = card, back = back, forgetOne = forgetOne, about = about, rating = rating, rated = rated, note = note }
+    return load, save
 end)
 
 FRP.optionPages = { people = people, identity = identity, lines = lines, moves = moves, replies = replies, legend = facts }

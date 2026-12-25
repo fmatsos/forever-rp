@@ -15,6 +15,8 @@ local DEFAULTS = {
     -- Gestures: when and which
     players = true, npcs = true, npcPanel = true, gestureTitle = true, bubble = true, bubbleTime = 20, alone = true, scenes = true,
     telling = "full", speech = "some", allusions = "few", tongue = "none",
+    -- Players met: days they are kept after the latest time, 0 for always (Encounters.lua)
+    keepMet = 60, keepGrouped = 365,
     -- Tooltips, journal
     legendTooltip = true, tooltipFacts = 2, metTooltip = true,
     drafts = true, draftsPrologue = true, draftsDeaths = true, draftsRegions = true, draftsPeople = true, draftsDeeds = true, draftsBooks = true,

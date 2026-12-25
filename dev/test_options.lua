@@ -449,25 +449,72 @@ assert(not shown("draftsDeaths"))
 do
     local people = FRP.optionPages.people
     ForeverRPCharDB.encounters = {
-        ["Player-1-0101"] = { first = 1, last = time() - 3 * 86400, days = 4, name = "Élise Ventegris", zone = "Loch Modan" },
+        ["Player-1-0101"] = { first = 1, last = time() - 3 * 86400, days = 4, name = "Élise Ventegris", zone = "Loch Modan", firstZone = "Durotar", class = "MAGE", dungeon = { at = 5, place = "Les Mortemines" } },
         ["Player-1-0102"] = { first = 1, last = time(), days = 1, name = "Brenna Clairval", zone = "Tanaris" },
         ["Player-1-0103"] = { first = 1, last = time() - 86400, days = 1, name = "Aldric" }, -- no place known
     }
     people:Show()
     people.scripts.OnShow()
     local c = people.controls
-    local function look(query) c.search:SetText(query) c.search.hooks.OnTextChanged() return c.list.text end
-    assert(look("") == "Brenna Clairval - Tanaris, aujourd'hui\nAldric - hier\nÉlise Ventegris - Loch Modan, il y a 3 jours", c.list.text)
-    assert(c.count.text == "Affichés : 3 sur 3")
-    assert(look("elise"):find("^Élise") and c.count.text == "Affichés : 1 sur 3" and look("LOCH vent"):find("^Élise") and look("tanaris"):find("^Brenna"))
+    local function look(query) c.search:SetText(query) c.search.hooks.OnTextChanged()
+        local out = {}
+        for _, b in ipairs(c.rows) do if b:IsShown() then out[#out + 1] = b.label.text end end
+        return #out > 0 and table.concat(out, "\n") or c.none.text
+    end
+    local all = look("")
+    assert(all:find("^Brenna Clairval\n") and all:find("Aldric", 1, true) < all:find("Élise Ventegris - Mage", 1, true), all)
+    assert(c.count.text:find("^Affichés : 3 sur 3 %- cliquez"))
+    assert(look("elise"):find("^Élise") and c.count.text:find("^Affichés : 1 sur 3") and look("LOCH vent"):find("^Élise") and look("tanaris"):find("^Brenna"))
+    for _, query in ipairs({ "mage", "durotar", "mortemines", "donjon" }) do assert(look(query):find("^Élise") and c.count.text:find("^Affichés : 1 sur 3"), query) end
     assert(look("Zanji") == FRP.L.PEOPLE_NOT_FOUND)
+    -- A card: rated by halves of a star, written about; kept, looked for and shown in the tooltip.
+    look("")
+    c.rows[3].scripts.OnClick(c.rows[3])
+    local elise = ForeverRPCharDB.encounters["Player-1-0101"]
+    assert(c.card:IsShown() and c.about.text:find("^Élise") and c.rated.text == "aucune évaluation" and c.note.text == "")
+    c.rating.halves[7].scripts.OnClick()
+    assert(elise.rating == 3.5 and c.rated.text == "3.5/5" and c.rating.full[4]:IsShown() and c.rating.full[4].width == 13 and not c.rating.full[5]:IsShown())
+    c.rating.halves[10].scripts.OnClick()
+    assert(elise.rating == 5)
+    c.rating.halves[10].scripts.OnClick()
+    assert(elise.rating == nil and c.rated.text == "aucune évaluation", "the same again")
+    c.rating.halves[1].scripts.OnClick()
+    c.note:SetText("  Soigneuse |patiente.\nÀ revoir. ")
+    c.back.scripts.OnClick()
+    assert(elise.rating == 0.5 and elise.note == "Soigneuse patiente.\nÀ revoir." and not c.card:IsShown())
+    assert(look("patiente"):find("0.5/5 - Soigneuse", 1, true) and FRP.opinionLine(elise):find("0.5/5 - Soigneuse", 1, true))
+    c.rows[1].scripts.OnClick(c.rows[1])
+    c.note:SetText("")
+    people.scripts.OnHide() -- the options closed on the card
+    assert(elise.note == nil and elise.rating == 0.5)
+    people.scripts.OnShow()
+    look("")
+    -- One forgotten alone, rated or not, at the second click; asked again on the next card.
+    c.rows[3].scripts.OnClick(c.rows[3])
+    c.forgetOne.scripts.OnClick()
+    c.back.scripts.OnClick()
+    c.rows[3].scripts.OnClick(c.rows[3])
+    assert(c.forgetOne.text == "Oublier ce joueur" and elise.rating)
+    c.note:SetText("Encore là ?")
+    c.forgetOne.scripts.OnClick()
+    assert(c.forgetOne.text == FRP.L.JOURNAL_SURE and ForeverRPCharDB.encounters["Player-1-0101"] == elise)
+    c.forgetOne.scripts.OnClick()
+    assert(ForeverRPCharDB.encounters["Player-1-0101"] == nil and not c.card:IsShown() and c.count.text:find("^Affichés : 2 sur 2") and not look(""):find("Élise"))
+    ForeverRPCharDB.encounters["Player-1-0101"] = elise
+    look("")
+    -- How long they are kept: from one choice to the next, nobody lost on the way.
+    assert(c.keep.keepMet.text == "Garder les rencontres : 60 jours  >" and c.keep.keepGrouped.text == "Garder les coéquipiers : 365 jours  >")
+    c.keep.keepGrouped.scripts.OnClick()
+    assert(FRP.setting("keepGrouped") == 0 and c.keep.keepGrouped.text == "Garder les coéquipiers : toujours  >" and FRP.setting("keepMet") == 60)
+    c.keep.keepGrouped.scripts.OnClick()
+    assert(FRP.setting("keepGrouped") == 30 and c.count.text:find("sur 3"))
     c.forget.scripts.OnClick()
     assert(c.forget.text == FRP.L.JOURNAL_SURE and next(ForeverRPCharDB.encounters), "asked first")
     look("")
     c.forget.scripts.OnClick()
     assert(next(ForeverRPCharDB.encounters), "something else done in between: asked again")
     c.forget.scripts.OnClick()
-    assert(next(ForeverRPCharDB.encounters) == nil and c.list.text == FRP.L.PEOPLE_NONE and c.forget.enabled == false)
+    assert(next(ForeverRPCharDB.encounters) == nil and c.none.text == FRP.L.PEOPLE_NONE and c.none:IsShown() and not c.rows[1]:IsShown() and c.forget.enabled == false)
     assert(FRP.isStranger("Player-1-0101") and FRP.encounterLine("Player-1-0101", 2) == nil)
     people:Hide()
 end

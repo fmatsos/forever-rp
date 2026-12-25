@@ -240,6 +240,13 @@ function UnitInRaid() return nil end
 function IsInRaid() return false end
 function GetNumGroupMembers() return inParty and 2 or 0 end
 function GetPlayerInfoByGUID() return "Paladin", "PALADIN", "Humain", "Human", 3, "Aldric" end
+LOCALIZED_CLASS_NAMES_MALE = { WARRIOR = "Guerrier", PALADIN = "Paladin", MAGE = "Mage" }
+-- The table of scores of a battleground: who is on it stays secret until the match is over.
+matchState, scores = 0, {}
+Enum.PvPMatchState = { Inactive = 0, Waiting = 1, StartUp = 2, Engaged = 3, PostRound = 4, Complete = 5 }
+C_PvP = { GetActiveMatchState = function() return matchState end,
+    GetScoreInfo = function(i) local s = scores[i] return s and { name = s.name, guid = matchState == 5 and s.guid or secretwrap(s.guid) } end }
+function GetNumBattlefieldScores() return #scores end
 ChatFontNormal = {}
 -- No TOAST: missing on Forever, as the 0.4.0 log showed.
 local TOKENS = { "WAVE", "BOW", "SALUTE", "SMILE", "BLUSH", "LAUGH", "GRIN", "ROLLEYES", "SHRUG", "THANK", "YW",

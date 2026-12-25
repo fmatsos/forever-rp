@@ -262,6 +262,7 @@ World.lua
 Generator.lua
 EmoteIcons.lua
 Gestures.lua
+Encounters.lua
 Moves.lua
 Widgets.lua
 GestureFrames.lua

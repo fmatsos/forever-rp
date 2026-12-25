@@ -16,7 +16,11 @@ What changes for the player, version by version.
   {target} in them, they are offered when you stand alone; with your target too, if you wish.
 - **Nineteen new facts in the legend**: the summit of each craft, the heroes of the Darkspear Islands, the high ranks of war. The day one reaches the
   summit of a craft or a high rank, the journal has a page for it.
-- **The players you met, in the options**: search them by name or by place, or forget them all at once. Your journal keeps its pages.
+- **The players you met, in the options**: with their class, when and where you first and last met, and
+  the last group, dungeon, raid or battleground in common. Search them by name, class, place or date, or forget one of them, or all at once. Your journal keeps its
+  pages. You choose how long they are kept, longer for those you have been in a group with.
+- **Rate the players you met, and write a note about them**: click one in that list. From half a star to five, for your eyes only; you find both again
+  in their tooltip. Whoever you have rated or written about is never taken off the list by itself.
 
 ### Changed
 
@@ -29,7 +33,8 @@ What changes for the player, version by version.
 ### Known limits
 
 - Nothing of this has been seen in game yet: neither the long stories, nor the way read from the talents, nor what the legacy suggests, nor the ranks of war,
-  nor the scenes you write, nor the page of the players met.
+  nor the scenes you write, nor the page of the players met, above all what it
+  says of dungeons, raids and battlegrounds.
 - Written by AI agents and read again by others; no native speaker has read the texts of the nine languages.
 
 ## 0.5.2 - 2026-12-24
