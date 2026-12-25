@@ -20,7 +20,27 @@ local reading   -- { entries, steps = { { text, move, channel }, ... }, next, ch
 local picked = {} -- [entry] = true: ticked to be read, on any page
 local show, startReading
 
-local function ink(parent, colour, width, font) return FRP.text(parent, font or "QuestFont", width, colour) end
+-- The book's own hand for the Latin alphabet, the game's font for the others: a name for CreateFontString. The game's for all if
+-- the file cannot be read (SetFont raises an error then), and on the clients whose alphabet it does not have.
+local function hand(name, game, file, height)
+    if ("ruRU koKR zhCN zhTW"):find(GetLocale(), 1, true) then return game end
+    file = "Interface\\AddOns\\ForeverRP\\Media\\Fonts\\" .. file
+    if not pcall(function() CreateFont(name .. "Try"):SetFont(file, height, "") end) then return game end
+    local members = { { alphabet = "roman", file = file, height = height, flags = "" } }
+    for _, alphabet in ipairs({ "korean", "simplifiedchinese", "traditionalchinese", "russian" }) do
+        local theirs, size, flags = _G[game]:GetFontObjectForAlphabet(alphabet):GetFont()
+        members[#members + 1] = { alphabet = alphabet, file = theirs, height = size, flags = flags or "" }
+    end
+    CreateFontFamily(name, members)
+    return name
+end
+local TEXT = hand("ForeverRPBookText", "QuestFont", "texgyrepagella-regular.otf", 14)
+local MOMENT = hand("ForeverRPBookMoment", "Fancy16Font", "texgyrepagella-italic.otf", 16)
+local SUBTITLE = hand("ForeverRPBookSubtitle", "Fancy16Font", "texgyrepagella-regular.otf", 16)
+local LINE = hand("ForeverRPBookLine", "Fancy18Font", "texgyrepagella-regular.otf", 18) -- the one being read aloud
+local TITLE = hand("ForeverRPBookTitle", "Fancy22Font", "texgyrepagella-regular.otf", 22)
+
+local function ink(parent, colour, width, font) return FRP.text(parent, font or TEXT, width, colour) end
 
 -- A button in the colours of the binding, bronze on dark: the game's own.
 local function button(parent, width, label, onClick)
@@ -53,7 +73,7 @@ local function back(f) band(button(f, 112, L.BACK, function() show("page") end))
 
 -- What a left side begins with, underlined: a flourish between two lines.
 local function heading(f, text)
-    local fs, flourish = ink(f, INK, TEXT_WIDTH, "Fancy22Font"), f:CreateTexture(nil, "ARTWORK")
+    local fs, flourish = ink(f, INK, TEXT_WIDTH, TITLE), f:CreateTexture(nil, "ARTWORK")
     fs:SetJustifyH("CENTER")
     fs:SetPoint("TOPLEFT", LEFT, -TOP)
     fs:SetText(text or "")
@@ -92,7 +112,7 @@ local function textBox(maxBytes)
     local box = CreateFrame("EditBox")
     box:SetMultiLine(true)
     box:SetAutoFocus(false)
-    box:SetFontObject(QuestFont)
+    box:SetFontObject(_G[TEXT])
     box:SetTextColor(INK[1], INK[2], INK[3])
     if maxBytes then box:SetMaxBytes(maxBytes + 1) end
     box:SetScript("OnEscapePressed", box.ClearFocus)
@@ -164,7 +184,7 @@ local function entryRow(i)
     function row.showTick() row.pick:SetAlpha((picked[row.entry] or row:IsMouseOver()) and 1 or 0) end
     row.pick:HookScript("OnEnter", row.showTick)
     row.pick:HookScript("OnLeave", row.showTick)
-    row.moment, row.text = ink(row, PALE, TEXT_WIDTH - PICK, "Fancy16Font"), ink(row, INK, TEXT_WIDTH)
+    row.moment, row.text = ink(row, PALE, TEXT_WIDTH - PICK, MOMENT), ink(row, INK, TEXT_WIDTH)
     row.moment:SetPoint("TOPLEFT")
     glow(row)
     row:SetScript("OnClick", function(self)
@@ -227,7 +247,7 @@ local function flow(day)
     for _, entry in ipairs(day and day.entries or {}) do
         local text, moment = entry.text, FRP.sentence(FRP.momentName(entry))
         while text do
-            local top = side % 2 == 0 and TOP or day.title and TOP + 64 or TOP + 42 -- under the name and the title of the day
+            local top = side % 2 == 0 and TOP or day.title and TOP + 72 or TOP + 42 -- under the name and the title of the day
             local above = moment and tall(book.measureMoment, moment) + 3 or 0
             local here, rest = cut(text, HEIGHT - BOTTOM - top - y - above)
             if not here and y == 0 then here = text end -- never: a side holds more than a line
@@ -336,7 +356,7 @@ local function buildPage()
     f:EnableMouseWheel(true)
     f:SetScript("OnMouseWheel", function(_, delta) turnPage(-delta) end)
     book.index = indexButton(f)
-    book.dayName, book.dayTitle = heading(f), ink(f, PALE, TEXT_WIDTH, "Fancy16Font")
+    book.dayName, book.dayTitle = heading(f), ink(f, PALE, TEXT_WIDTH, SUBTITLE)
     book.dayTitle:SetJustifyH("CENTER")
     book.dayTitle:SetWordWrap(false)
     book.dayTitle:SetPoint("TOP", book.dayName, "BOTTOM", 0, -20)
@@ -345,7 +365,7 @@ local function buildPage()
     book.blank:SetText(L.JOURNAL_BLANK)
     book.rows = {}
     -- Never seen, nor hidden: the client may not measure what is hidden.
-    book.measure, book.measureMoment = ink(f, INK, TEXT_WIDTH), ink(f, INK, TEXT_WIDTH - PICK, "Fancy16Font")
+    book.measure, book.measureMoment = ink(f, INK, TEXT_WIDTH), ink(f, INK, TEXT_WIDTH - PICK, MOMENT)
     for _, measure in ipairs({ book.measure, book.measureMoment }) do
         measure:SetPoint("TOPLEFT")
         measure:SetAlpha(0)
@@ -507,7 +527,7 @@ local function buildWriting()
     book.title = CreateFrame("EditBox", nil, f)
     book.title:SetSize(TEXT_WIDTH, 24)
     book.title:SetPoint("TOPLEFT", label, "BOTTOMLEFT", 0, -4)
-    book.title:SetFontObject(Fancy16Font)
+    book.title:SetFontObject(_G[SUBTITLE])
     book.title:SetTextColor(INK[1], INK[2], INK[3])
     local line = book.title:CreateTexture(nil, "ARTWORK") -- to write on
     line:SetColorTexture(INK[1], INK[2], INK[3], 0.6)
@@ -668,7 +688,7 @@ end
 
 local function buildReading()
     local f = face("read")
-    book.line = ink(f, INK, TEXT_WIDTH, "Fancy18Font")
+    book.line = ink(f, INK, TEXT_WIDTH, LINE)
     book.line:SetPoint("TOPLEFT", RIGHT, -TOP)
     book.channel, book.keysHint = ink(f, PALE, TEXT_WIDTH), ink(f, PALE, TEXT_WIDTH)
     book.channel:SetPoint("TOPLEFT", heading(f, L.JOURNAL), "BOTTOMLEFT", 0, -24)
@@ -776,7 +796,7 @@ local function buildOthers()
     local f = face("others")
     local function turn(by) return function() turned = turned + by showOthers() end end
     book.back, book.forth = pageButton(f, -1, turn(-1)), pageButton(f, 1, turn(1))
-    book.from, book.theirDay = heading(f), ink(f, PALE, TEXT_WIDTH, "Fancy16Font")
+    book.from, book.theirDay = heading(f), ink(f, PALE, TEXT_WIDTH, SUBTITLE)
     book.theirDay:SetJustifyH("CENTER")
     book.theirDay:SetPoint("TOP", book.from, "BOTTOM", 0, -20)
     book.theirPage = CreateFrame("Frame")

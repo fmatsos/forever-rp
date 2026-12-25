@@ -356,7 +356,20 @@ function SettingsPanel:GetLayout() return { AddInitializer = function(_, row) op
 function HideUIPanel(f) f:Hide() end
 
 -- Journal: the book's font, the reload it asks for.
-QuestFont, Fancy16Font = {}, {}
+local function gameFont(file, height)
+    return { GetFontObjectForAlphabet = function(self) return self end, GetFont = function() return file, height, "" end }
+end
+QuestFont, Fancy16Font = gameFont("Fonts\\FRIZQT__.TTF", 13), gameFont("Fonts\\MORPHEUS.TTF", 16)
+Fancy18Font, Fancy22Font = gameFont("Fonts\\MORPHEUS.TTF", 18), gameFont("Fonts\\MORPHEUS.TTF", 22)
+function CreateFont(name)
+    _G[name] = { SetFont = function(_, file) if NO_FONT then error("invalid font asset " .. file) end end }
+    return _G[name]
+end
+function CreateFontFamily(name, members)
+    for _, m in ipairs(members) do assert(m.alphabet and type(m.file) == "string" and m.height > 0 and type(m.flags) == "string") end
+    _G[name] = { members = members }
+    return _G[name]
+end
 C_Texture = { GetAtlasInfo = function() return { width = 810, height = 682 } end }
 function ScrollingEdit_OnCursorChanged() end
 function ScrollingEdit_OnUpdate() end

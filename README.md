@@ -333,3 +333,6 @@ The emote texts in `ForeverRP/Languages/*/EmoteTexts.lua` come from the game's d
 project is not affiliated with Blizzard Entertainment.
 
 The images in `ForeverRP/Media/` were made for the addon with an AI image generator; none is taken from the game.
+
+The journal is set in TeX Gyre Pagella, by B. Jackowski and J. M. Nowacki, under the
+[GUST Font License](ForeverRP/Media/Fonts/LICENSE.txt).

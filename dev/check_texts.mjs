@@ -1,5 +1,5 @@
 // No text in the code: what a player reads is in the language packs (ForeverRP/Languages/<locale>/). Fails on a string that
-// looks like one in any other file, on a pack that misses a file or is not loaded, and on an image named but not there. Run by run.mjs; alone: node check_texts.mjs
+// looks like one in any other file, on a pack that misses a file or is not loaded, and on an image or a font named but not there. Run by run.mjs; alone: node check_texts.mjs
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { here } from "./addon.mjs";
 
@@ -33,6 +33,9 @@ export function checkTexts() {
   for (const file of readdirSync(addon).filter((f) => /\.(lua|toc)$/.test(f))) {
     for (const [, image] of readFileSync(addon + file, "utf8").matchAll(/AddOns\\+ForeverRP\\+Media\\+([\w.]+)/g)) {
       if (!existsSync(`${addon}Media/${image}`)) problems.push(`${file}: no image ${image}`);
+    }
+    for (const [, font] of readFileSync(addon + file, "utf8").matchAll(/"([\w-]+\.otf)"/g)) {
+      if (!existsSync(`${addon}Media/Fonts/${font}`)) problems.push(`${file}: no font ${font}`);
     }
   }
   for (const locale of readdirSync(addon + "Languages")) {

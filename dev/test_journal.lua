@@ -36,6 +36,14 @@ local function button(label) -- the last one made with this text
 end
 local function click(b) b.scripts.OnClick(b) end
 
+-- The book's own hand for the Latin alphabet only.
+do
+    local files = {}
+    for _, member in ipairs(ForeverRPBookText.members) do files[member.alphabet] = member.file end
+    assert(files.roman:find("Media\\Fonts\\texgyrepagella-regular.otf", 1, true))
+    for _, alphabet in ipairs({ "korean", "simplifiedchinese", "traditionalchinese", "russian" }) do assert(files[alphabet] == "Fonts\\FRIZQT__.TTF") end
+end
+
 -- An empty book, then a first entry.
 SlashCmdList.FOREVERRP("journal")
 local book = ForeverRPJournal
