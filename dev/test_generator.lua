@@ -106,7 +106,7 @@ do
         FRP.sendGesture(target, prepared)
         if FRP.spokenPart(prepared.line) then said = said + 1 end
     end
-    assert(said < all * 0.3, said .. " with words")
+    assert(said < all * 0.35, said .. " with words") -- some 27 % here, 39 to 53 when each new draw decides again
     ForeverRPDB.settings = nil
 end
 
