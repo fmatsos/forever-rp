@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="{{lang}}" data-motion="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>[[Forever RP: a roleplay addon for World of Warcraft: Forever||Forever RP : l'addon roleplay de World of Warcraft: Forever]]</title>
+<meta name="description" content="[[A living legend, gestures and a journal for your character, in nine languages. Hardly ever the same line twice.||Une légende vivante, des gestes et un journal pour votre personnage, en neuf langues. Presque jamais deux fois la même phrase.]]">
+<link rel="canonical" href="{{url}}">
+<link rel="alternate" hreflang="en" href="{{site}}">
+<link rel="alternate" hreflang="fr" href="{{site}}fr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Forever RP">
+<meta property="og:description" content="[[Your character has a story. Now it gets told.||Votre personnage a une histoire. Elle se raconte enfin.]]">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{site}}assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15100b">
+<link rel="icon" href="{{root}}assets/favicon.png" type="image/png">
+<link rel="preload" as="font" type="font/woff2" href="{{root}}fonts/Marcellus-Regular.woff2" crossorigin>
+<style>
+{{css}}
+</style>
+<script>
+try { var m = localStorage.getItem("site-motion"); } catch (e) {}
+document.documentElement.dataset.motion = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
+</script>
+</head>
+<body data-root="{{root}}">
+<a class="skip red" href="#main">[[Skip to content||Aller au contenu]]</a>
+
+<div class="lands" aria-hidden="true">
+<picture class="land on" data-land="road">
+<source type="image/avif" media="(max-width: 700px)" srcset="{{root}}assets/road-960.avif">
+<source type="image/avif" srcset="{{root}}assets/road-1920.avif">
+<img src="{{root}}assets/road-1920.webp" alt="" width="1920" height="738" fetchpriority="high">
+</picture>
+{{lands}}
+</div>
+
+<p class="credit">[[Images of the game||Images du jeu]] © Blizzard Entertainment, Inc.</p>
+
+<header class="hud">
+<a class="unit" href="#top"><img src="{{root}}assets/own-emblem.webp" alt="" width="192" height="192"><b>Forever RP</b><span class="bar health">[[Roleplay||Roleplay]]</span><span class="bar mana">[[9 languages||9 langues]]</span></a>
+<div class="mini">
+<p class="zone" aria-hidden="true" data-zone>Forever RP</p>
+<div class="map" aria-hidden="true"><div data-map></div></div>
+<button type="button" class="sun" data-motion-toggle aria-pressed="true" hidden><span class="sr-only">Animations</span></button>
+<a class="tongue" href="[[fr/||../]]" lang="[[fr||en]]" hreflang="[[fr||en]]">[[Français||English]]</a>
+</div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="top" data-part="road" data-name="Forever RP" class="hero">
+<h1>Forever RP</h1>
+<p class="pitch">[[Your character has a story.<br>Now it gets told.||Votre personnage a une histoire.<br>Elle se raconte enfin.]]</p>
+<p class="lead">[[A roleplay addon for World of Warcraft: Forever. It draws a legend from what you really did in game, and helps you act out your encounters without typing.||Un addon roleplay pour World of Warcraft: Forever. Il tire une légende de ce que vous avez vraiment fait en jeu, et vous aide à jouer vos rencontres sans rien taper.]]</p>
+<p class="actions"><a class="red" href="https://github.com/fmatsos/forever-rp/releases/latest">[[Download||Télécharger]]</a> <a class="red" href="#gestures">[[Hear it speak||L'entendre parler]]</a></p>
+<div class="chat" role="group" aria-label="[[Lines of the addon, in its nine languages||Des répliques de l'addon, dans ses neuf langues]]"><ul data-hero-chat>
+{{chat}}
+</ul></div>
+</section>
+
+<section id="gestures" data-part="hall" data-name="[[Gestures||Gestes]]">
+<div class="window enter">
+<h2>[[One click, one line of your own||Un clic, une réplique bien à vous]]</h2>
+<p>[[Target someone: a small bar offers what suits the moment. Hover to read the line, click to play it, together with an emote that moves your character. Nothing is ever said before you ask for it.||Ciblez quelqu'un : une petite barre propose ce qui convient au moment. Survolez pour lire la réplique, cliquez pour la jouer, avec une emote qui anime votre personnage. Rien n'est jamais dit sans votre demande.]]</p>
+<div class="play" data-play>
+<div class="controls">
+<div class="tones" role="group" aria-label="[[Tone of the character||Ton du personnage]]">{{tones}}</div>
+<label>[[Language||Langue]] <select data-locale>{{locales}}</select></label>
+</div>
+<div class="scene">
+<div class="tip" data-tip><b data-tip-name>[[Pick a gesture||Choisissez un geste]]</b><span data-tip-line>[[Its line shows here, then goes to the chat when you click.||Sa réplique s'affiche ici, puis part dans la discussion au clic.]]</span></div>
+<ul class="gestures">{{gestures}}</ul>
+</div>
+<div class="chat"><div role="log" aria-live="polite" aria-label="[[Chat||Discussion]]" data-log tabindex="0"><p class="sys">[[Borin, a dwarf, meets Brenna at Loch Modan, one clear afternoon.||Borin, un nain, croise Brenna au Loch Modan, par un après-midi clair.]]</p></div></div>
+</div>
+<noscript><p>[[This demonstration needs JavaScript.||Cette démonstration a besoin de JavaScript.]]</p></noscript>
+<p class="note">[[Real lines, drawn beforehand by the addon itself and replayed here. In game, they also follow the hour, the weather, your gear, your class and the person you face.||De vraies répliques, tirées d'avance par l'addon lui-même et rejouées ici. En jeu, elles suivent aussi l'heure, le temps qu'il fait, votre équipement, votre classe et la personne en face.]]</p>
+</div>
+
+<div class="window enter">
+<h2>[[Three pieces, put together by chance||Trois morceaux, assemblés au hasard]]</h2>
+<p>[[There is no list of ready-made sentences. Each line is built on the spot.||Il n'y a pas de liste de phrases toutes faites. Chaque réplique se construit sur le moment.]]</p>
+<ol class="pieces">
+<li><b>[[Act||Acte]]</b><q>[[stops in front of Aldric||s'arrête devant Aldric]]</q><span>[[Always there||Toujours là]]</span></li>
+<li><b>[[Manner||Manière]]</b><q>[[and says with a rolling burr||et dit en roulant les r]]</q><span>[[How they do it||Comment il le fait]]</span></li>
+<li><b>[[Speech||Parole]]</b><q>[["Ye ain't from around here."||« T'es pas du coin, toi. »]]</q><span>[[What they say||Ce qu'il dit]]</span></li>
+</ol>
+<h3>[[Restraint is part of the draw||La retenue fait partie du tirage]]</h3>
+<dl class="reps">
+<div><dt>[[Act and speech||Acte et parole]]</dt><dd style="--v:35">35 %</dd></div>
+<div><dt>[[Act alone||Acte seul]]</dt><dd style="--v:30">30 %</dd></div>
+<div><dt>[[Act and manner||Acte et manière]]</dt><dd style="--v:28">28 %</dd></div>
+<div><dt>[[All three||Les trois]]</dt><dd style="--v:7">7 %</dd></div>
+</dl>
+<p class="note">[[Approximate shares toward another player, with the default settings.||Parts approximatives envers un autre joueur, avec les réglages de départ.]]</p>
+</div>
+</section>
+
+<section id="variety" data-part="world" data-name="[[Variety||Variété]]">
+<div class="window wide enter">
+<h2>[[A thousand greetings, not one twice||Mille salutations, pas une en double]]</h2>
+<p>[[Same dwarf, same Brenna, same place, same hour. We asked the addon to greet her 1,000 times in a row. Each square is one of these lines, lit when it is unlike all those before it.||Le même nain, la même Brenna, le même lieu, la même heure. Nous avons demandé à l'addon de la saluer 1 000 fois d'affilée. Chaque case est une de ces répliques, allumée quand elle ne ressemble à aucune des précédentes.]]</p>
+<div class="rolls">
+<figure>
+<figcaption><b><span data-count>[[1,000||1 000]]</span> / [[1,000||1 000]]</b> [[different lines with Forever RP||répliques différentes avec Forever RP]]</figcaption>
+<div class="grid" data-grid><canvas role="img" aria-label="[[1,000 squares, all lit: 1,000 different lines||1 000 cases, toutes allumées : 1 000 répliques différentes]]"></canvas><div class="tip" data-grid-tip hidden></div></div>
+</figure>
+<figure>
+<figcaption><b>30 / [[1,000||1 000]]</b> [[at best, with a list of 30 ready-made lines||au mieux, avec une liste de 30 phrases toutes faites]]</figcaption>
+<div class="grid" data-grid-list><canvas role="img" aria-label="[[1,000 squares, 30 lit||1 000 cases, dont 30 allumées]]"></canvas></div>
+</figure>
+</div>
+<p class="actions"><button type="button" class="red" data-reroll hidden>[[Read one at random||En lire une au hasard]]</button></p>
+<p class="one" role="status" data-one></p>
+<p class="note">[[Measured outside the game in {{situations}} situations (nine languages, four tones): {{full}} of them gave 1,000 different texts out of 1,000, and the worst gave {{worst}}. This is the development version: version 0.5.2 does not remember yet what was already said.||Mesuré hors du jeu dans {{situations}} situations (neuf langues, quatre tons) : {{full}} d'entre elles ont donné 1 000 textes différents sur 1 000, et la pire {{worst}}. Il s'agit de la version en développement : la 0.5.2 ne retient pas encore ce qui a déjà été dit.]]</p>
+</div>
+
+<div class="window wide enter">
+<h2>[[How far chance can go||Jusqu'où va le hasard]]</h2>
+<p>[[Different texts the rules allow, for one character, in one tone, at one place and one hour.||Textes différents que les règles permettent, pour un personnage, dans un ton, en un lieu et à une heure.]]</p>
+<div class="ranges" role="table" aria-label="[[Different texts by kind||Textes différents par genre]]">
+<div role="row"><span role="rowheader">[[A gesture toward someone||Un geste envers quelqu'un]]</span><span role="cell" class="track" style="--a:58;--b:78;--p:19"><i></i><u></u></span><span role="cell">[[58,000 to 78,000||58 000 à 78 000]]<small>[[poorest case: 19,000||cas le plus pauvre : 19 000]]</small></span></div>
+<div role="row"><span role="rowheader">[[A gesture alone||Un geste sans personne]]</span><span role="cell" class="track" style="--a:27;--b:127;--p:2"><i></i><u></u></span><span role="cell">[[27,000 to 127,000||27 000 à 127 000]]<small>[[poorest case: 2,000, in a sandstorm||cas le plus pauvre : 2 000, sous une tempête de sable]]</small></span></div>
+<div role="row"><span role="rowheader">[[A page of the journal||Une page du journal]]</span><span role="cell" class="track" style="--a:100;--b:190;--p:30"><i></i><u></u></span><span role="cell">[[100,000 to 190,000||100 000 à 190 000]]<small>[[poorest case: 30,000||cas le plus pauvre : 30 000]]</small></span></div>
+</div>
+<p class="scale" aria-hidden="true"><span>0</span><span>[[100,000||100 000]]</span><span>[[200,000||200 000]]</span></p>
+<p class="key" aria-hidden="true"><i></i> [[usual range||cas habituels]] <u></u> [[poorest case||cas le plus pauvre]]</p>
+<ul class="deeds">
+<li><img src="{{root}}assets/own-emblem.webp" alt="" width="192" height="192" loading="lazy"><b>[[6 to 9 million||6 à 9 millions]]</b><span>[[possible texts in each language||de textes possibles par langue]]</span></li>
+<li><img src="{{root}}assets/own-writing.webp" alt="" width="192" height="192" loading="lazy"><b>[[3,000+||Plus de 3 000]]</b><span>[[pieces to draw from in each language||morceaux à tirer par langue]]</span></li>
+<li><img src="{{root}}assets/own-legend.webp" alt="" width="192" height="192" loading="lazy"><b>[[Some 1,500||Environ 1 500]]</b><span>[[facts for your legend||faits pour votre légende]]</span></li>
+<li><img src="{{root}}assets/own-encounters.webp" alt="" width="192" height="192" loading="lazy"><b>717</b><span>[[people of the world with words of their own||habitants du monde à qui l'on parle autrement]]</span></li>
+<li><img src="{{root}}assets/own-places.webp" alt="" width="192" height="192" loading="lazy"><b>[[About 600||Environ 600]]</b><span>[[named places the journal can tell||lieux-dits que le journal sait raconter]]</span></li>
+<li><img src="{{root}}assets/own-identity.webp" alt="" width="192" height="192" loading="lazy"><b>285</b><span>[[famous pieces of gear remarked upon||pièces d'équipement célèbres, remarquées]]</span></li>
+</ul>
+<p class="note">[[Two texts count as different as soon as one word or the order of two pieces changes: most of these are variations, kept for when the plain lines have been used. Combinations counted before the latest texts were added; figures of the development version.||Deux textes comptent comme différents dès qu'un mot ou l'ordre de deux morceaux change : la plupart sont des variations, gardées pour quand les répliques simples ont servi. Combinaisons comptées avant les derniers ajouts de textes ; chiffres de la version en développement.]]</p>
+</div>
+</section>
+
+<section id="journal" data-part="barrow" data-name="[[Journal||Journal]]">
+<div class="book enter">
+<div class="page left">
+<h2>[[A journal that writes itself, then waits for you||Un journal qui s'écrit seul, puis vous attend]]</h2>
+<p>[[A page for each day you play. The addon notes what it saw happen, in the first person and in your character's tone: a new land, a death, a feast, someone met on the road.||Une page par jour de jeu. L'addon note ce qu'il a vu arriver, à la première personne et dans le ton de votre personnage : une contrée nouvelle, une mort, une fête, une rencontre en chemin.]]</p>
+<ul>
+<li>[[<b>Keep</b> it, <b>change</b> it or <b>discard</b> it: nothing is shared before that.||<b>Gardez</b>, <b>changez</b> ou <b>jetez</b> : rien n'est partagé avant cela.]]</li>
+<li>[[<b>Read it aloud</b>, with the gestures that suit.||<b>Lisez-le à voix haute</b>, avec les gestes qui conviennent.]]</li>
+<li>[[<b>Hand pages over</b> to another player, or send them by letter.||<b>Confiez des pages</b> à un autre joueur, ou envoyez-les par lettre.]]</li>
+<li>[[<b>Next version:</b> some 350 long stories get a thread, from their first step to their last.||<b>Prochaine version :</b> quelque 350 longues histoires ont leur fil, du premier pas au dernier.]]</li>
+</ul>
+</div>
+<div class="page right">
+<h3>[[Day 12||Douzième jour]]</h3>
+<div class="tones ink" role="group" aria-label="[[Tone of the journal||Ton du journal]]" data-page-tones>{{tones}}</div>
+<div class="draft" data-pages aria-live="polite">{{pages}}</div>
+<button type="button" class="turn" data-turn hidden>[[Another page||Une autre page]]</button>
+</div>
+</div>
+</section>
+
+<section id="legend" data-part="isle" data-name="[[Legend||Légende]]">
+<div class="window enter">
+<h2>[[Your deeds, as the world tells them||Vos hauts faits, tels que le monde les raconte]]</h2>
+<p>[[Never "Blacksmithing 285". What you did becomes what people say of you, and <i>Why?</i> shows where each line comes from.||Jamais « Forge 285 ». Ce que vous avez fait devient ce que l'on dit de vous, et <i>Pourquoi ?</i> montre d'où vient chaque ligne.]]</p>
+<table class="says">
+<thead><tr><th scope="col">[[What the game knows||Ce que le jeu sait]]</th><th scope="col">[[What people say||Ce que l'on raconte]]</th></tr></thead>
+<tbody>
+<tr><th scope="row">[[Blacksmithing 285||Forge 285]]</th><td>[[His blades are known at a glance.||Ses lames se reconnaissent au premier coup d'œil.]]</td></tr>
+<tr><th scope="row">[[Fishing 225||Pêche 225]]</th><td>[[Taverns tell tales of his catches.||On raconte ses prises dans les tavernes.]]</td></tr>
+<tr><th scope="row">[[Exalted, Ironforge||Exalté, Forgefer]]</th><td>[[The dwarves of Ironforge count him as one of their own.||Les nains de Forgefer le comptent parmi les leurs.]]</td></tr>
+<tr><th scope="row">[[The Stockade, cleared||La Prison, nettoyée]]</th><td>[[Somebody restored order in the Stockade of Stormwind, and it was him.||On dit qu'il a remis de l'ordre dans la Prison de Hurlevent.]]</td></tr>
+<tr><th scope="row">[[A quest in Dun Morogh||Une quête de Dun Morogh]]</th><td>[[Vagash's fang left the mountain in his pack, and the herds of Dun Morogh have slept easier since.||Il a rapporté le croc de Vagash, et les troupeaux de Dun Morogh dorment mieux.]]</td></tr>
+</tbody>
+</table>
+<p class="tooltip"><b>Borin</b> <em>[[Master Smith||le Maître forgeron]]</em><br>[[No one doubts that he is upright and loyal.||Nul ne doute qu'il soit droit et loyal.]]</p>
+<p class="note">[[Lines given by the addon for an invented dwarf of level 48. Your legend stays on your side for now: other players do not see it yet.||Lignes données par l'addon pour un nain inventé, de niveau 48. Votre légende reste chez vous pour l'instant : les autres joueurs ne la voient pas encore.]]</p>
+</div>
+</section>
+
+<section id="more" data-part="jungle" data-name="[[On the road||En chemin]]">
+<div class="window wide enter">
+<h2>[[Even when nobody else has it||Même quand personne d'autre ne l'a]]</h2>
+<ul class="spells">
+<li><img src="{{root}}assets/own-alone.webp" alt="" width="192" height="192" loading="lazy"><h3>[[Alone||Sans personne]]</h3><p>[[Stand still: rest, look around, tend your gear, bear the rain.||Arrêtez-vous : se reposer, regarder autour de soi, soigner son équipement, subir la pluie.]]</p></li>
+<li><img src="{{root}}assets/own-scenes.webp" alt="" width="192" height="192" loading="lazy"><h3>[[Scenes||Petites scènes]]</h3><p>[[Three steps, one click each: a halt, an evening at the inn, a shared drink, a parting.||Trois temps, un clic chacun : une halte, une soirée à l'auberge, un verre partagé, un départ.]]</p></li>
+<li><img src="{{root}}assets/own-gestures.webp" alt="" width="192" height="192" loading="lazy"><h3>[[Replies||Réponses]]</h3><p>[[Someone aims an emote at you: the bar offers fitting answers.||Quelqu'un vous adresse une emote : la barre propose de quoi répondre.]]</p></li>
+<li><img src="{{root}}assets/own-inn.webp" alt="" width="192" height="192" loading="lazy"><h3>[[Familiar faces||Visages familiers]]</h3><p>[[An innkeeper seen on three different days is no longer greeted like a stranger.||Un aubergiste vu trois jours différents n'est plus salué comme un inconnu.]]</p></li>
+<li><img src="{{root}}assets/own-notes.webp" alt="" width="192" height="192" loading="lazy"><h3>[[Encounters||Rencontres]]</h3><p>[[A tooltip reminds you where and when you last met. <span class="soon">Next version</span> Rate the players you met and write a note.||L'infobulle rappelle où et quand vous vous êtes vus. <span class="soon">Prochaine version</span> Notez les joueurs croisés, écrivez un mot sur eux.]]</p></li>
+<li><img src="{{root}}assets/own-identity.webp" alt="" width="192" height="192" loading="lazy"><h3>[[Identity||Identité]]</h3><p>[[A name, a title, a first sight. <span class="soon">Next version</span> The way of your class and two traits of character tint every line.||Un nom, un titre, une première impression. <span class="soon">Prochaine version</span> La voie de votre classe et deux traits de caractère teintent chaque réplique.]]</p></li>
+</ul>
+</div>
+</section>
+
+<section id="sources" data-part="dalaran" data-name="[[Sources||Sources]]">
+<div class="window enter">
+<h2>[[Written from the world itself||Écrit à partir du monde lui-même]]</h2>
+<ol class="steps">
+<li><b>[[Extract||Extraire]]</b> [[The game's tables and public databases say who, where and what: 5,636 quests sorted one by one, 924 people, 920 places, 89 books and plaques.||Les tables du jeu et des bases publiques disent qui, où et quoi : 5 636 quêtes triées une à une, 924 personnes, 920 lieux, 89 livres et plaques.]]</li>
+<li><b>[[Write||Écrire]]</b> [[AI models write each text directly in each language, in the voice of the world. It is not translated from English.||Des modèles d'IA écrivent chaque texte directement dans chaque langue, avec la voix du monde. Rien n'est traduit de l'anglais.]]</li>
+<li><b>[[Check||Vérifier]]</b> [[Another model reads each text against the data. Tests refuse a missing text, a game term or a line too long for the chat.||Un autre modèle relit chaque texte face aux données. Des tests refusent un texte manquant, un terme de jeu ou une ligne trop longue pour la discussion.]]</li>
+</ol>
+<p>[[Nothing is generated while you play: the addon only draws and assembles.||Rien n'est généré pendant que vous jouez : l'addon ne fait que tirer et assembler.]]</p>
+</div>
+</section>
+
+<section id="install" data-part="coast" data-name="[[Install||Installer]]">
+<div class="quest enter">
+<h2>[[A Story of Your Own||Une histoire à soi]]</h2>
+<p>[[You there! You have walked half the world, and who knows of it? Take this journal. The pages are blank, but not for long.||Vous, là ! Vous avez parcouru la moitié du monde, et qui le sait ? Prenez ce journal. Ses pages sont blanches, mais pas pour longtemps.]]</p>
+<h3>[[Objectives||Objectifs]]</h3>
+<ol>
+<li>[[Download the latest release.||Téléchargez la dernière version.]]</li>
+<li>[[Extract it into||Extrayez-la dans]] <code>World of Warcraft/<wbr>_forever_/<wbr>Interface/<wbr>AddOns/</code></li>
+<li>[[Restart the game, then type||Relancez le jeu, puis tapez]] <code>/frp</code></li>
+</ol>
+<h3>[[Rewards||Récompenses]]</h3>
+<p>[[A legend, a journal, and always something to say. Free, under the EUPL 1.2 licence.||Une légende, un journal, et toujours quelque chose à dire. Gratuit, sous licence EUPL 1.2.]]</p>
+<p class="actions"><a class="red" href="https://github.com/fmatsos/forever-rp/releases/latest">[[Accept||Accepter]]</a> <a class="red" href="https://github.com/fmatsos/forever-rp">[[Source code||Code source]]</a></p>
+<p class="small">[[The current release is 0.5.2. The lines and figures of this page come from the next version, still in development.||La version publiée est la 0.5.2. Les répliques et les chiffres de cette page viennent de la prochaine, encore en développement.]]</p>
+</div>
+<div class="window enter">
+<h2>[[Where it stands||Où il en est]]</h2>
+<ul class="tracker">
+<li class="done">[[Played in game by one person so far, in French||Essayé en jeu par une seule personne, en français]]</li>
+<li class="done">[[The journal as an open book, read aloud with its gestures||Le journal en livre ouvert, lu à voix haute avec ses gestes]]</li>
+<li>[[Movements, gestures alone and scenes: tested outside the game, to be tried in game||Mouvements, gestes sans personne et petites scènes : testés hors du jeu, à essayer en jeu]]</li>
+<li>[[Pages handed over between two players, letters: to be tried in game||Pages confiées entre joueurs, lettres : à essayer en jeu]]</li>
+<li>[[Texts of the other languages: no native speaker has proofread them yet||Textes des autres langues : aucun locuteur natif ne les a encore relus]]</li>
+</ul>
+<p>[[Corrections are welcome, in any language.||Les corrections sont les bienvenues, dans toutes les langues.]] <a href="https://github.com/fmatsos/forever-rp/issues">[[Write to us on GitHub||Écrivez-nous sur GitHub]]</a>.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>[[World of Warcraft, its images, icons, interface textures and names: © Blizzard Entertainment, Inc. All rights reserved. They are shown here to present a free addon made by a player. This site and Forever RP are not affiliated with Blizzard Entertainment, nor endorsed by it.||World of Warcraft, ses images, ses icônes, ses textures d'interface et ses noms : © Blizzard Entertainment, Inc. Tous droits réservés. Ils servent ici à présenter un addon gratuit fait par un joueur. Ce site et Forever RP ne sont ni affiliés à Blizzard Entertainment, ni approuvés par Blizzard Entertainment.]]</p>
+<p>[[Icons of the features: made for the addon with an AI image generator. Fonts: Marcellus and Almendra (SIL OFL), TeX Gyre Pagella (GUST).||Icônes des fonctions : faites pour l'addon avec un générateur d'images. Polices : Marcellus et Almendra (SIL OFL), TeX Gyre Pagella (GUST).]] <a href="https://github.com/fmatsos/forever-rp">GitHub</a> · <a href="https://github.com/fmatsos/forever-rp/blob/main/CHANGELOG.md">[[Changelog||Nouveautés (en anglais)]]</a></p>
+</footer>
+
+<nav class="actionbar" aria-label="[[Sections||Rubriques]]">
+<div class="xp" aria-hidden="true"><i data-xp></i></div>
+<ul>
+<li><a class="slot" href="#gestures"><img src="{{root}}assets/own-gestures.webp" alt="" width="192" height="192"><span>[[Gestures||Gestes]]</span></a></li>
+<li><a class="slot" href="#variety"><img src="{{root}}assets/own-writing.webp" alt="" width="192" height="192"><span>[[Variety||Variété]]</span></a></li>
+<li><a class="slot" href="#journal"><img src="{{root}}assets/own-emblem.webp" alt="" width="192" height="192"><span>Journal</span></a></li>
+<li><a class="slot" href="#legend"><img src="{{root}}assets/own-legend.webp" alt="" width="192" height="192"><span>[[Legend||Légende]]</span></a></li>
+<li><a class="slot" href="#more"><img src="{{root}}assets/own-inn.webp" alt="" width="192" height="192"><span>[[On the road||En chemin]]</span></a></li>
+<li><a class="slot" href="#sources"><img src="{{root}}assets/own-places.webp" alt="" width="192" height="192"><span>Sources</span></a></li>
+<li><a class="slot" href="#install"><img src="{{root}}assets/own-letter.webp" alt="" width="192" height="192"><span>[[Install||Installer]]</span></a></li>
+</ul>
+</nav>
+<script>
+{{js}}
+</script>
+</body>
+</html>

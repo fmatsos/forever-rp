@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en" data-motion="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forever RP: a roleplay addon for World of Warcraft: Forever</title>
+<meta name="description" content="A living legend, gestures and a journal for your character, in nine languages. Hardly ever the same line twice.">
+<link rel="canonical" href="https://fmatsos.github.io/forever-rp/">
+<link rel="alternate" hreflang="en" href="https://fmatsos.github.io/forever-rp/">
+<link rel="alternate" hreflang="fr" href="https://fmatsos.github.io/forever-rp/fr/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Forever RP">
+<meta property="og:description" content="Your character has a story. Now it gets told.">
+<meta property="og:url" content="https://fmatsos.github.io/forever-rp/">
+<meta property="og:image" content="https://fmatsos.github.io/forever-rp/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15100b">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/Marcellus-Regular.woff2" crossorigin>
+<style>
+@font-face { font-family: Marcellus; src: url(fonts/Marcellus-Regular.woff2) format("woff2"); font-display: optional; }
+@font-face { font-family: Almendra; src: url(fonts/Almendra-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Pagella; src: url(fonts/pagella-regular.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Pagella; src: url(fonts/pagella-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
+:root { --gold: #ffd100; --text: #f3e8d2; --dim: #cbb994; --emote: #ff9a5c; --ink: #2a1809; --dark: #15100b; --bar: 92px; color-scheme: dark; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--dark); scroll-behavior: smooth; scroll-padding: 90px 0 var(--bar); scrollbar-width: thin; scrollbar-color: #9a7440 transparent; }
+html[data-motion="off"] { scroll-behavior: auto; }
+body { margin: 0; color: var(--text); font: 1.0625rem/1.55 Marcellus, "Palatino Linotype", Georgia, serif; overflow-x: hidden; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+a { color: var(--gold); }
+button, select { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip.red { position: fixed; left: 16px; top: -100px; z-index: 50; }
+.skip.red:focus { top: 12px; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #000; }
+main:focus { outline: none; box-shadow: none; }
+
+/* the land behind everything, one a section */
+.lands, .land { position: fixed; inset: 0; }
+.lands { z-index: -1; overflow: hidden; background: #2a1a10; }
+.lands::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(8, 5, 3, .7)), linear-gradient(transparent 70%, rgba(8, 5, 3, .75)); }
+.land { opacity: 0; transition: opacity 1s; background-position: center; background-size: cover; }
+.land.on { opacity: 1; }
+.land img { width: 100%; height: 100%; object-fit: cover; }
+[data-motion="on"] .land { scale: 1.08; translate: 0 calc(var(--drift, 0) * -3%); }
+[data-motion="off"] .land { transition: none; }
+
+.land[data-land="road"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 9, 3, .82), rgba(20, 9, 3, .62) 45%, transparent 75%); }
+
+/* the player's and the minimap's frames */
+.hud { position: fixed; inset: 0 0 auto; z-index: 20; height: 0; }
+.unit { position: absolute; left: 14px; top: 12px; width: 238px; height: 85px; background: url(assets/unit.webp) 0 0 / 100% 100%; text-decoration: none; color: var(--gold); font-size: .875rem; line-height: 1; text-shadow: 1px 1px 1px #000; }
+.unit > * { position: absolute; left: 88px; width: 145px; text-align: center; font-weight: 400; }
+.unit img { left: 8px; top: 7px; width: 66px; height: 66px; border-radius: 50%; z-index: -1; }
+.unit b { top: 16px; }
+.unit .bar { color: #fff; font-size: .75rem; background-size: 100% 100%; }
+.unit .health { top: 36px; height: 18px; padding-top: 3px; background-image: url(assets/health.webp); }
+.unit .mana { top: 57px; height: 12px; background-image: url(assets/mana.webp); }
+.mini { position: absolute; right: 16px; top: 12px; width: 176px; }
+.zone { height: 27px; line-height: 27px; text-align: center; font-size: .875rem; color: var(--gold); background: url(assets/zonebar.webp) 0 0 / 100% 100%; }
+.map { position: relative; width: 168px; height: 168px; margin: 2px auto 0; }
+.map::after { content: ""; position: absolute; inset: 0; background: url(assets/minimap.webp) 0 0 / 100% 100%; }
+.map div { position: absolute; inset: 14px 10px 6px; border-radius: 50%; background: #2a1a10 center / cover; transition: background-image .8s; }
+.sun, .tongue { position: absolute; }
+.sun { left: -4px; top: 136px; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: url(assets/cycle.webp) 0 0 / 100% 100%, url(assets/moon.webp) center / 33px no-repeat; }
+.sun[aria-pressed="true"] { background-image: url(assets/cycle.webp), url(assets/sun.webp); }
+.tongue { right: 0; top: 178px; left: 0; margin: 6px auto 0; width: max-content; padding: 3px 14px; background: rgba(14, 10, 7, .85); border: 1px solid #7a5a30; border-radius: 4px; font-size: .9375rem; }
+
+/* red buttons */
+.red { display: inline-block; min-width: 150px; height: 46px; line-height: 44px; padding: 0 26px; border: 0 solid transparent; background: none; color: var(--gold); text-align: center; text-decoration: none; white-space: nowrap; text-shadow: 1px 1px 2px #000;
+  border-image: url(assets/button.webp) 0 292 0 114 fill / 0 104px 0 41px stretch; }
+.red:hover { color: #fff; filter: brightness(1.25); }
+.red:active { border-image-source: url(assets/button-pressed.webp); }
+.actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* sections */
+section { min-height: 100vh; min-height: 100svh; padding: 110px 20px calc(var(--bar) + 60px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 60px; }
+.hero { align-items: flex-start; justify-content: center; gap: 0; max-width: 1120px; margin: auto; text-shadow: 0 0 14px #000, 0 1px 3px #000; }
+h1 { font: 400 clamp(3.4rem, 9vw, 7rem)/1 Marcellus, "Palatino Linotype", serif; color: var(--gold); text-shadow: 0 0 3px #000, 0 3px 0 #5b2d00, 0 5px 14px #000; }
+.pitch { font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.25; margin: 14px 0; color: #fff; }
+.lead { max-width: 34em; font-size: 1.125rem; }
+.chat { background: rgba(8, 6, 4, .66); border-radius: 4px; padding: 10px 14px; text-shadow: 1px 1px 1px #000; }
+.chat li, .chat p { color: var(--emote); line-height: 1.45; }
+.window .chat p { margin: 0; }
+.chat .sys { color: #ffff66; }
+.hero .chat { margin-top: 36px; width: min(100%, 640px); height: 178px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-size: 1rem; mask-image: linear-gradient(transparent, #000 34px); }
+
+.window { position: relative; width: min(100%, 820px); padding: 58px 30px 30px; }
+.window.wide { width: min(100%, 980px); }
+.window::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(12, 8, 5, .8), rgba(12, 8, 5, .86)), url(assets/rock.webp); opacity: .93; border-radius: 6px; }
+.window::after { content: ""; position: absolute; inset: -13px -2px -7px -13px; pointer-events: none; border: solid transparent; border-width: 95px; border-image: url(assets/window.webp) 190 190 200 190 stretch; }
+.window h2 { position: absolute; z-index: 1; left: 24px; right: 24px; top: 3px; height: 23px; font-size: 1.0625rem; line-height: 23px; font-weight: 400; text-align: center; color: var(--gold); text-shadow: 1px 1px 1px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.window > * + p, .window p + *, .window ul, .window ol { margin-top: 16px; }
+h3 { color: var(--gold); font-weight: 400; font-size: 1.1875rem; }
+.window h3 { margin-top: 26px; }
+.note { font-size: .9375rem; color: var(--dim); }
+.window .note { margin-top: 18px; }
+
+.controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
+.tones { display: flex; flex-wrap: wrap; gap: 6px; }
+.tones button, select { min-height: 34px; padding: 2px 14px; background: #1d140d; border: 1px solid #6d4f2a; border-radius: 4px; color: var(--dim); }
+.tones button[aria-pressed="true"] { background: linear-gradient(#7c0f08, #4a0502); border-color: #d9a441; color: var(--gold); }
+.scene { margin-top: 18px; }
+.tip { min-height: 92px; padding: 10px 14px; background: rgba(9, 10, 22, .94); border: 1px solid #a98a55; border-radius: 6px; box-shadow: 0 0 0 1px #000; }
+.tip b { display: block; font-weight: 400; color: #fff; font-size: 1.125rem; }
+.tip span { color: var(--emote); }
+.gestures { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.window .gestures { margin-top: 12px; }
+.slot { position: relative; display: block; width: 52px; height: 52px; padding: 4px; border: 0; background: #0b0806; border-radius: 7px; }
+.slot::after { content: ""; position: absolute; inset: 0; background: url(assets/slot.webp) 0 0 / 100% 100%; }
+.slot img { width: 100%; height: 100%; border-radius: 5px; }
+.slot:hover img, .slot:focus-visible img, .slot[aria-current] img { filter: brightness(1.35); }
+.slot:hover::after, .slot[aria-current]::after { filter: sepia(1) saturate(5) brightness(1.3); }
+.play .chat { margin-top: 14px; }
+[data-log] { height: 150px; overflow-y: auto; margin: 0 !important; scrollbar-width: thin; scrollbar-color: #9a7440 transparent; }
+
+.pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.pieces li { padding: 14px; background: url(assets/parchment.webp) center / cover; color: var(--ink); border: 2px solid #4b2f14; border-radius: 4px; font: 1.0625rem/1.4 Pagella, Georgia, serif; }
+.pieces b { display: block; font: 700 1.375rem/1.2 Almendra, serif; }
+.pieces q { quotes: none; display: block; min-height: 3em; margin: 4px 0 6px; font-style: italic; }
+.reps { margin-top: 12px; display: grid; gap: 8px; }
+.reps div { display: grid; grid-template-columns: 11em 1fr; align-items: center; gap: 12px; }
+.reps dt { text-align: right; }
+.reps dd { position: relative; height: 24px; line-height: 23px; padding-left: 10px; background: #0a0705; border: 1px solid #6d4f2a; border-radius: 3px; color: #fff; text-shadow: 1px 1px 2px #000, 0 0 2px #000; isolation: isolate; }
+.reps dd::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: calc(var(--v) * 1%); border-radius: 2px; background: url(assets/health.webp) 0 0 / 100% 100%; transform-origin: left; }
+
+.rolls { display: grid; gap: 22px; }
+.rolls figcaption { margin-bottom: 6px; }
+.rolls b { font-weight: 400; font-size: 1.75rem; color: var(--gold); }
+.rolls figure + figure b { color: #cfc6b6; }
+.grid { position: relative; }
+.grid canvas { display: block; width: 100%; aspect-ratio: 100 / 10; background: #0a0705; border: 1px solid #6d4f2a; }
+.grid .tip { position: absolute; z-index: 3; width: min(360px, 90%); min-height: 0; pointer-events: none; }
+.one { min-height: 1.6em; color: var(--emote); }
+.ranges { display: grid; gap: 14px; }
+.ranges [role="row"] { display: grid; grid-template-columns: 13em 1fr 14em; align-items: center; gap: 16px; }
+.ranges small { display: block; color: var(--dim); font-size: .875rem; }
+.track { position: relative; height: 22px; background: #0a0705 repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #3a2a18 calc(25% - 1px) 25%); border: 1px solid #6d4f2a; border-radius: 3px; }
+.track i, .key i { background: linear-gradient(#d08cf5, #8f35c4); border-radius: 3px; }
+.track i { position: absolute; top: 2px; bottom: 2px; left: calc(var(--a) / 2 * 1%); width: calc((var(--b) - var(--a)) / 2 * 1%); }
+.track u { position: absolute; top: -4px; bottom: -4px; width: 3px; background: #fff; left: calc(var(--p) / 2 * 1%); }
+.scale { display: flex; justify-content: space-between; margin: 0 calc(14em + 16px) 0 calc(13em + 16px); font-size: .875rem; color: var(--dim); }
+.window .ranges + .scale { margin-top: 4px; }
+.key { font-size: .9375rem; color: var(--dim); }
+.key i, .key u { display: inline-block; vertical-align: middle; width: 26px; height: 12px; }
+.key u { width: 3px; height: 18px; background: #fff; margin-left: 14px; }
+.deeds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.deeds li { display: grid; grid-template-columns: 58px 1fr; column-gap: 12px; align-items: center; padding: 10px; background: rgba(0, 0, 0, .45); border: 1px solid #6d4f2a; border-radius: 6px; line-height: 1.3; }
+.deeds img { grid-row: 1 / 3; border-radius: 6px; border: 2px solid #a98a55; }
+.deeds b { font-weight: 400; font-size: 1.3125rem; color: var(--gold); align-self: end; }
+.deeds span { font-size: .9375rem; align-self: start; }
+
+.book { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 1000px); filter: drop-shadow(0 18px 30px #000); color: var(--ink); font: 1.125rem/1.5 Pagella, Georgia, serif; }
+.page { min-height: 540px; padding: 52px 44px 52px 58px; background: url(assets/page-left.webp) 0 0 / 100% 100%; }
+.page.right { padding: 52px 58px 52px 44px; background-image: url(assets/page-right.webp); }
+.page h2, .page h3, .quest h2, .quest h3 { font: 700 1.75rem/1.15 Almendra, "Palatino Linotype", serif; color: #3b1505; margin-bottom: 14px; }
+.page li { margin-top: 10px; padding-left: 20px; position: relative; }
+.page li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; rotate: 45deg; background: #6e2413; }
+.page.left ul { margin-top: 14px; }
+.ink button { min-height: 28px; padding: 0 9px; background: none; border-color: #6e4a22; color: var(--ink); font-size: 1rem; }
+.ink button[aria-pressed="true"] { background: #5a1a0c; color: #ffe9b8; border-color: #5a1a0c; }
+.draft { margin-top: 16px; min-height: 230px; color: #3a2410; font-style: italic; }
+.draft p + p { margin-top: 14px; }
+.turn { border: 0; background: none; color: #5a1a0c; text-decoration: underline; min-height: 32px; padding: 0; }
+
+.says { width: 100%; border-collapse: collapse; }
+.says th, .says td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #4b371e; font-weight: 400; vertical-align: top; }
+.says thead th { color: var(--gold); }
+.says tbody th { color: #b9b2a6; width: 34%; }
+.says td { color: #fff; }
+.tooltip { width: max-content; max-width: 100%; padding: 10px 16px; background: rgba(9, 10, 22, .94); border: 1px solid #a98a55; border-radius: 6px; }
+.tooltip b { color: #7fb8ff; font-weight: 400; } .tooltip em { color: var(--gold); font-style: normal; }
+
+.spells { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
+.spells li { display: grid; grid-template-columns: 76px 1fr; column-gap: 16px; }
+.spells img { grid-row: 1 / 3; border-radius: 8px; border: 3px solid #a06a3e; box-shadow: 0 0 0 1px #000, 0 3px 8px #000; }
+.window .spells h3, .window .spells p { margin: 0; }
+.soon { color: #1eff00; }
+.steps { display: grid; gap: 14px; }
+.steps b, .tracker .done { color: var(--gold); font-weight: 400; }
+.steps b { display: block; font-size: 1.25rem; }
+
+.quest { width: min(100%, 560px); padding: 56px 56px 50px 44px; background: url(assets/quest.webp) 0 0 / 100% 100%; color: var(--ink); font: 1.125rem/1.5 Pagella, Georgia, serif; filter: drop-shadow(0 14px 24px #000); }
+.quest h3 { font-size: 1.375rem; margin: 20px 0 6px; }
+.quest ol { list-style: decimal; padding-left: 1.3em; }
+.quest code { font: 1rem/1.4 Consolas, monospace; color: #4a1206; }
+.quest .actions { font-family: Marcellus, serif; }
+.tracker li { padding: 3px 0 3px 30px; background: url(assets/nub.webp) 4px 9px / 16px no-repeat; }
+.tracker .done { background-image: url(assets/check.webp); }
+
+footer { padding: 30px 20px calc(var(--bar) + 40px); background: rgba(8, 5, 3, .9); font-size: .9375rem; color: var(--dim); }
+footer p { max-width: 860px; margin: 0 auto 10px; }
+
+/* the action bar: where to go, and the experience gained on the way */
+.actionbar { position: fixed; z-index: 20; left: 50%; bottom: 0; translate: -50% 0; padding: 0 0 8px; }
+.actionbar ul { position: relative; display: flex; gap: 5px; padding: 7px 10px; background: rgba(12, 8, 5, .9); border: 2px solid #7a5a30; border-radius: 6px; box-shadow: 0 0 0 1px #000, 0 2px 14px #000; }
+.actionbar ul::before, .actionbar ul::after { content: ""; position: absolute; bottom: -10px; width: 156px; height: 91px; background: url(assets/gryphon.webp) 0 0 / 100% 100%; pointer-events: none; }
+.actionbar ul::before { right: calc(100% - 14px); }
+.actionbar ul::after { left: calc(100% - 14px); scale: -1 1; }
+.actionbar .slot span { position: absolute; z-index: 2; bottom: calc(100% + 24px); left: 50%; translate: -50% 0; padding: 4px 12px; white-space: nowrap; color: #fff; font-size: .9375rem; background: rgba(9, 10, 22, .96); border: 1px solid #a98a55; border-radius: 5px; opacity: 0; pointer-events: none; }
+.actionbar .slot:hover span, .actionbar .slot:focus-visible span { opacity: 1; }
+.xp { height: 11px; margin-bottom: 3px; background: #0a0705; border: 1px solid #7a5a30; border-radius: 3px; overflow: hidden; }
+.xp i { display: block; height: 100%; background: url(assets/xp-experience.webp) 0 0 / auto 100%, #7a1fa2; transform: scaleX(var(--xp, 0)); transform-origin: left; }
+
+.credit { position: fixed; z-index: 19; right: 12px; bottom: 8px; padding: 2px 8px; font-size: .8125rem; color: #e8dcc4; background: rgba(8, 5, 3, .72); border-radius: 3px; }
+.small { margin-top: 16px; font-size: 1rem; }
+
+/* motion */
+[data-motion="on"].ready .enter { transition: opacity .7s, translate .8s cubic-bezier(.2, .9, .3, 1.1); }
+[data-motion="on"].ready .enter:not(.seen) { opacity: 0; translate: 0 50px; }
+[data-motion="on"].ready .reps dd::before { transition: transform 1.2s .4s; }
+[data-motion="on"].ready .enter:not(.seen) .reps dd::before { transform: scaleX(0); }
+[data-motion="on"] .chat .new { animation: said .35s; }
+@keyframes said { from { opacity: 0; translate: -14px 0; } }
+
+@media (max-width: 1380px) { .hud { height: 100px; background: linear-gradient(rgba(8, 5, 3, .97) 80%, transparent); } .map, .zone { display: none; } .mini { width: auto; display: flex; align-items: center; gap: 10px; } .sun, .tongue { position: static; margin: 0; } }
+@media (max-width: 1200px) { .credit { left: 260px; right: 160px; bottom: auto; top: 8px; text-align: center; background: none; z-index: 21; pointer-events: none; } }
+@media (max-width: 760px) {
+  .land[data-land="road"]::after { background: rgba(20, 9, 3, .66); }
+  :root { --bar: 78px; }
+  .hud { height: 82px; background: rgba(12, 8, 5, .97); }
+  .credit { right: 0; left: 0; bottom: auto; top: 62px; text-align: center; font-size: .75rem; padding: 0; }
+  .unit { width: 168px; height: 60px; left: 6px; top: 1px; font-size: .75rem; }
+  .unit > * { left: 62px; width: 102px; } .unit img { left: 5px; top: 5px; width: 47px; height: 47px; } .unit b { top: 11px; }
+  .unit .bar { font-size: 0; } .unit .health { top: 26px; height: 12px; } .unit .mana { top: 40px; height: 8px; }
+  .mini { top: 10px; right: 10px; }
+  section { padding: 96px 14px calc(var(--bar) + 40px); }
+  .window { padding: 74px 16px 22px; }
+  .window h2 { white-space: normal; height: auto; top: 30px; left: 14px; right: 14px; line-height: 1.25; font-size: 1.1875rem; }
+  .pieces, .deeds, .spells, .book { grid-template-columns: 1fr; }
+  .reps div { grid-template-columns: 1fr; gap: 2px; } .reps dt { text-align: left; }
+  .ranges [role="row"] { grid-template-columns: 1fr; gap: 6px; }
+  .window .scale { margin-left: 0; margin-right: 0; }
+  .grid canvas { aspect-ratio: 40 / 25; }
+  .page { min-height: 0; padding: 40px 34px; } .quest { padding: 46px 34px 40px 28px; }
+  .says tbody th { width: 38%; } .says th, .says td { padding: 8px 5px; }
+  .actionbar ul { gap: 2px; padding: 4px 5px; } .actionbar ul::before, .actionbar ul::after { display: none; }
+  .actionbar .slot { width: clamp(38px, 12.4vw, 46px); height: clamp(38px, 12.4vw, 46px); }
+}
+@media (min-width: 761px) and (max-width: 900px) { .actionbar ul::before, .actionbar ul::after { width: 100px; height: 58px; } }
+
+</style>
+<script>
+try { var m = localStorage.getItem("site-motion"); } catch (e) {}
+document.documentElement.dataset.motion = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
+</script>
+</head>
+<body data-root="">
+<a class="skip red" href="#main">Skip to content</a>
+
+<div class="lands" aria-hidden="true">
+<picture class="land on" data-land="road">
+<source type="image/avif" media="(max-width: 700px)" srcset="assets/road-960.avif">
+<source type="image/avif" srcset="assets/road-1920.avif">
+<img src="assets/road-1920.webp" alt="" width="1920" height="738" fetchpriority="high">
+</picture>
+<div class="land" data-land="hall"></div><div class="land" data-land="world"></div><div class="land" data-land="barrow"></div><div class="land" data-land="isle"></div><div class="land" data-land="jungle"></div><div class="land" data-land="dalaran"></div><div class="land" data-land="coast"></div>
+</div>
+
+<p class="credit">Images of the game © Blizzard Entertainment, Inc.</p>
+
+<header class="hud">
+<a class="unit" href="#top"><img src="assets/own-emblem.webp" alt="" width="192" height="192"><b>Forever RP</b><span class="bar health">Roleplay</span><span class="bar mana">9 languages</span></a>
+<div class="mini">
+<p class="zone" aria-hidden="true" data-zone>Forever RP</p>
+<div class="map" aria-hidden="true"><div data-map></div></div>
+<button type="button" class="sun" data-motion-toggle aria-pressed="true" hidden><span class="sr-only">Animations</span></button>
+<a class="tongue" href="fr/" lang="fr" hreflang="fr">Français</a>
+</div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section id="top" data-part="road" data-name="Forever RP" class="hero">
+<h1>Forever RP</h1>
+<p class="pitch">Your character has a story.<br>Now it gets told.</p>
+<p class="lead">A roleplay addon for World of Warcraft: Forever. It draws a legend from what you really did in game, and helps you act out your encounters without typing.</p>
+<p class="actions"><a class="red" href="https://github.com/fmatsos/forever-rp/releases/latest">Download</a> <a class="red" href="#gestures">Hear it speak</a></p>
+<div class="chat" role="group" aria-label="Lines of the addon, in its nine languages"><ul data-hero-chat>
+<li lang="fr">Borin applaudit Brenna à tout rompre : « Vite, un barde, avant que j'oublie les détails ! »</li>
+<li lang="de">Borin hebt Brenna wortlos das Trinkhorn entgegen, mit schiefem Grinsen.</li>
+<li lang="es">Borin dibuja un círculo en el aire como despedida para Brenna.</li>
+<li lang="pt-BR">Borin faz uma dancinha ao ver Brenna.</li>
+<li lang="ru">Борин склоняет голову в знак приветствия и басит: «Борин, из Каз Модана. И тем горжусь».</li>
+<li lang="ko">보린 브렌나에게 손을 번쩍 들어 보인다. 그러고는 스스럼없이 말한다. “뭐 필요한 거 있으면 말해.”</li>
+<li lang="zh-Hans">博林以指尖蘸酒朝布伦娜虚画了一个记号。</li>
+<li lang="zh-Hant">博林裝模作樣地抹著淚向布倫娜道謝：「太夠意思啦，下一輪我的！」</li>
+<li lang="en">Borin steps forward to meet Brenna: "Ho there, and a good day to you!"</li>
+</ul></div>
+</section>
+
+<section id="gestures" data-part="hall" data-name="Gestures">
+<div class="window enter">
+<h2>One click, one line of your own</h2>
+<p>Target someone: a small bar offers what suits the moment. Hover to read the line, click to play it, together with an emote that moves your character. Nothing is ever said before you ask for it.</p>
+<div class="play" data-play>
+<div class="controls">
+<div class="tones" role="group" aria-label="Tone of the character"><button type="button" data-tone="noble" aria-pressed="true">Noble</button><button type="button" data-tone="rough" aria-pressed="false">Rough</button><button type="button" data-tone="mysterious" aria-pressed="false">Mysterious</button><button type="button" data-tone="jovial" aria-pressed="false">Jovial</button></div>
+<label>Language <select data-locale><option value="enUS" lang="en" selected>English</option><option value="frFR" lang="fr">Français</option><option value="deDE" lang="de">Deutsch</option><option value="esES" lang="es">Español</option><option value="ptBR" lang="pt-BR">Português</option><option value="ruRU" lang="ru">Русский</option><option value="koKR" lang="ko">한국어</option><option value="zhCN" lang="zh-Hans">简体中文</option><option value="zhTW" lang="zh-Hant">繁體中文</option></select></label>
+</div>
+<div class="scene">
+<div class="tip" data-tip><b data-tip-name>Pick a gesture</b><span data-tip-line>Its line shows here, then goes to the chat when you click.</span></div>
+<ul class="gestures"><li><button type="button" class="slot" data-gesture="present"><img src="assets/icon-present.webp" alt="" width="64" height="64"><span class="sr-only">Introduce</span></button></li><li><button type="button" class="slot" data-gesture="greet"><img src="assets/icon-greet.webp" alt="" width="64" height="64"><span class="sr-only">Greet</span></button></li><li><button type="button" class="slot" data-gesture="friend"><img src="assets/icon-friend.webp" alt="" width="64" height="64"><span class="sr-only">Welcome back</span></button></li><li><button type="button" class="slot" data-gesture="toast"><img src="assets/icon-toast.webp" alt="" width="64" height="64"><span class="sr-only">Raise a glass</span></button></li><li><button type="button" class="slot" data-gesture="battle"><img src="assets/icon-battle.webp" alt="" width="64" height="64"><span class="sr-only">Before the fight</span></button></li><li><button type="button" class="slot" data-gesture="victory"><img src="assets/icon-victory.webp" alt="" width="64" height="64"><span class="sr-only">After the fight</span></button></li><li><button type="button" class="slot" data-gesture="thanks"><img src="assets/icon-thanks.webp" alt="" width="64" height="64"><span class="sr-only">Thank</span></button></li><li><button type="button" class="slot" data-gesture="farewell"><img src="assets/icon-farewell.webp" alt="" width="64" height="64"><span class="sr-only">Take leave</span></button></li><li><button type="button" class="slot" data-gesture="npc"><img src="assets/icon-npc.webp" alt="" width="64" height="64"><span class="sr-only">Greet</span></button></li><li><button type="button" class="slot" data-gesture="rest"><img src="assets/icon-rest.webp" alt="" width="64" height="64"><span class="sr-only">Rest</span></button></li><li><button type="button" class="slot" data-gesture="look"><img src="assets/icon-look.webp" alt="" width="64" height="64"><span class="sr-only">Look around</span></button></li><li><button type="button" class="slot" data-gesture="tend"><img src="assets/icon-tend.webp" alt="" width="64" height="64"><span class="sr-only">Tend your gear</span></button></li><li><button type="button" class="slot" data-gesture="think"><img src="assets/icon-think.webp" alt="" width="64" height="64"><span class="sr-only">Lost in thought</span></button></li></ul>
+</div>
+<div class="chat"><div role="log" aria-live="polite" aria-label="Chat" data-log tabindex="0"><p class="sys">Borin, a dwarf, meets Brenna at Loch Modan, one clear afternoon.</p></div></div>
+</div>
+<noscript><p>This demonstration needs JavaScript.</p></noscript>
+<p class="note">Real lines, drawn beforehand by the addon itself and replayed here. In game, they also follow the hour, the weather, your gear, your class and the person you face.</p>
+</div>
+
+<div class="window enter">
+<h2>Three pieces, put together by chance</h2>
+<p>There is no list of ready-made sentences. Each line is built on the spot.</p>
+<ol class="pieces">
+<li><b>Act</b><q>stops in front of Aldric</q><span>Always there</span></li>
+<li><b>Manner</b><q>and says with a rolling burr</q><span>How they do it</span></li>
+<li><b>Speech</b><q>"Ye ain't from around here."</q><span>What they say</span></li>
+</ol>
+<h3>Restraint is part of the draw</h3>
+<dl class="reps">
+<div><dt>Act and speech</dt><dd style="--v:35">35 %</dd></div>
+<div><dt>Act alone</dt><dd style="--v:30">30 %</dd></div>
+<div><dt>Act and manner</dt><dd style="--v:28">28 %</dd></div>
+<div><dt>All three</dt><dd style="--v:7">7 %</dd></div>
+</dl>
+<p class="note">Approximate shares toward another player, with the default settings.</p>
+</div>
+</section>
+
+<section id="variety" data-part="world" data-name="Variety">
+<div class="window wide enter">
+<h2>A thousand greetings, not one twice</h2>
+<p>Same dwarf, same Brenna, same place, same hour. We asked the addon to greet her 1,000 times in a row. Each square is one of these lines, lit when it is unlike all those before it.</p>
+<div class="rolls">
+<figure>
+<figcaption><b><span data-count>1,000</span> / 1,000</b> different lines with Forever RP</figcaption>
+<div class="grid" data-grid><canvas role="img" aria-label="1,000 squares, all lit: 1,000 different lines"></canvas><div class="tip" data-grid-tip hidden></div></div>
+</figure>
+<figure>
+<figcaption><b>30 / 1,000</b> at best, with a list of 30 ready-made lines</figcaption>
+<div class="grid" data-grid-list><canvas role="img" aria-label="1,000 squares, 30 lit"></canvas></div>
+</figure>
+</div>
+<p class="actions"><button type="button" class="red" data-reroll hidden>Read one at random</button></p>
+<p class="one" role="status" data-one></p>
+<p class="note">Measured outside the game in 3,321 situations (nine languages, four tones): 3,314 of them gave 1,000 different texts out of 1,000, and the worst gave 963. This is the development version: version 0.5.2 does not remember yet what was already said.</p>
+</div>
+
+<div class="window wide enter">
+<h2>How far chance can go</h2>
+<p>Different texts the rules allow, for one character, in one tone, at one place and one hour.</p>
+<div class="ranges" role="table" aria-label="Different texts by kind">
+<div role="row"><span role="rowheader">A gesture toward someone</span><span role="cell" class="track" style="--a:58;--b:78;--p:19"><i></i><u></u></span><span role="cell">58,000 to 78,000<small>poorest case: 19,000</small></span></div>
+<div role="row"><span role="rowheader">A gesture alone</span><span role="cell" class="track" style="--a:27;--b:127;--p:2"><i></i><u></u></span><span role="cell">27,000 to 127,000<small>poorest case: 2,000, in a sandstorm</small></span></div>
+<div role="row"><span role="rowheader">A page of the journal</span><span role="cell" class="track" style="--a:100;--b:190;--p:30"><i></i><u></u></span><span role="cell">100,000 to 190,000<small>poorest case: 30,000</small></span></div>
+</div>
+<p class="scale" aria-hidden="true"><span>0</span><span>100,000</span><span>200,000</span></p>
+<p class="key" aria-hidden="true"><i></i> usual range <u></u> poorest case</p>
+<ul class="deeds">
+<li><img src="assets/own-emblem.webp" alt="" width="192" height="192" loading="lazy"><b>6 to 9 million</b><span>possible texts in each language</span></li>
+<li><img src="assets/own-writing.webp" alt="" width="192" height="192" loading="lazy"><b>3,000+</b><span>pieces to draw from in each language</span></li>
+<li><img src="assets/own-legend.webp" alt="" width="192" height="192" loading="lazy"><b>Some 1,500</b><span>facts for your legend</span></li>
+<li><img src="assets/own-encounters.webp" alt="" width="192" height="192" loading="lazy"><b>717</b><span>people of the world with words of their own</span></li>
+<li><img src="assets/own-places.webp" alt="" width="192" height="192" loading="lazy"><b>About 600</b><span>named places the journal can tell</span></li>
+<li><img src="assets/own-identity.webp" alt="" width="192" height="192" loading="lazy"><b>285</b><span>famous pieces of gear remarked upon</span></li>
+</ul>
+<p class="note">Two texts count as different as soon as one word or the order of two pieces changes: most of these are variations, kept for when the plain lines have been used. Combinations counted before the latest texts were added; figures of the development version.</p>
+</div>
+</section>
+
+<section id="journal" data-part="barrow" data-name="Journal">
+<div class="book enter">
+<div class="page left">
+<h2>A journal that writes itself, then waits for you</h2>
+<p>A page for each day you play. The addon notes what it saw happen, in the first person and in your character's tone: a new land, a death, a feast, someone met on the road.</p>
+<ul>
+<li><b>Keep</b> it, <b>change</b> it or <b>discard</b> it: nothing is shared before that.</li>
+<li><b>Read it aloud</b>, with the gestures that suit.</li>
+<li><b>Hand pages over</b> to another player, or send them by letter.</li>
+<li><b>Next version:</b> some 350 long stories get a thread, from their first step to their last.</li>
+</ul>
+</div>
+<div class="page right">
+<h3>Day 12</h3>
+<div class="tones ink" role="group" aria-label="Tone of the journal" data-page-tones><button type="button" data-tone="noble" aria-pressed="true">Noble</button><button type="button" data-tone="rough" aria-pressed="false">Rough</button><button type="button" data-tone="mysterious" aria-pressed="false">Mysterious</button><button type="button" data-tone="jovial" aria-pressed="false">Jovial</button></div>
+<div class="draft" data-pages aria-live="polite"><p>Loch Modan. I am a guest here, though no one has invited me. I shall conduct myself accordingly.</p><p>Civility cost neither of us anything today. I speak of Brenna.</p><p>Loch Modan. My account was closed, then reopened. I did nothing to merit the correction.</p></div>
+<button type="button" class="turn" data-turn hidden>Another page</button>
+</div>
+</div>
+</section>
+
+<section id="legend" data-part="isle" data-name="Legend">
+<div class="window enter">
+<h2>Your deeds, as the world tells them</h2>
+<p>Never "Blacksmithing 285". What you did becomes what people say of you, and <i>Why?</i> shows where each line comes from.</p>
+<table class="says">
+<thead><tr><th scope="col">What the game knows</th><th scope="col">What people say</th></tr></thead>
+<tbody>
+<tr><th scope="row">Blacksmithing 285</th><td>His blades are known at a glance.</td></tr>
+<tr><th scope="row">Fishing 225</th><td>Taverns tell tales of his catches.</td></tr>
+<tr><th scope="row">Exalted, Ironforge</th><td>The dwarves of Ironforge count him as one of their own.</td></tr>
+<tr><th scope="row">The Stockade, cleared</th><td>Somebody restored order in the Stockade of Stormwind, and it was him.</td></tr>
+<tr><th scope="row">A quest in Dun Morogh</th><td>Vagash's fang left the mountain in his pack, and the herds of Dun Morogh have slept easier since.</td></tr>
+</tbody>
+</table>
+<p class="tooltip"><b>Borin</b> <em>Master Smith</em><br>No one doubts that he is upright and loyal.</p>
+<p class="note">Lines given by the addon for an invented dwarf of level 48. Your legend stays on your side for now: other players do not see it yet.</p>
+</div>
+</section>
+
+<section id="more" data-part="jungle" data-name="On the road">
+<div class="window wide enter">
+<h2>Even when nobody else has it</h2>
+<ul class="spells">
+<li><img src="assets/own-alone.webp" alt="" width="192" height="192" loading="lazy"><h3>Alone</h3><p>Stand still: rest, look around, tend your gear, bear the rain.</p></li>
+<li><img src="assets/own-scenes.webp" alt="" width="192" height="192" loading="lazy"><h3>Scenes</h3><p>Three steps, one click each: a halt, an evening at the inn, a shared drink, a parting.</p></li>
+<li><img src="assets/own-gestures.webp" alt="" width="192" height="192" loading="lazy"><h3>Replies</h3><p>Someone aims an emote at you: the bar offers fitting answers.</p></li>
+<li><img src="assets/own-inn.webp" alt="" width="192" height="192" loading="lazy"><h3>Familiar faces</h3><p>An innkeeper seen on three different days is no longer greeted like a stranger.</p></li>
+<li><img src="assets/own-notes.webp" alt="" width="192" height="192" loading="lazy"><h3>Encounters</h3><p>A tooltip reminds you where and when you last met. <span class="soon">Next version</span> Rate the players you met and write a note.</p></li>
+<li><img src="assets/own-identity.webp" alt="" width="192" height="192" loading="lazy"><h3>Identity</h3><p>A name, a title, a first sight. <span class="soon">Next version</span> The way of your class and two traits of character tint every line.</p></li>
+</ul>
+</div>
+</section>
+
+<section id="sources" data-part="dalaran" data-name="Sources">
+<div class="window enter">
+<h2>Written from the world itself</h2>
+<ol class="steps">
+<li><b>Extract</b> The game's tables and public databases say who, where and what: 5,636 quests sorted one by one, 924 people, 920 places, 89 books and plaques.</li>
+<li><b>Write</b> AI models write each text directly in each language, in the voice of the world. It is not translated from English.</li>
+<li><b>Check</b> Another model reads each text against the data. Tests refuse a missing text, a game term or a line too long for the chat.</li>
+</ol>
+<p>Nothing is generated while you play: the addon only draws and assembles.</p>
+</div>
+</section>
+
+<section id="install" data-part="coast" data-name="Install">
+<div class="quest enter">
+<h2>A Story of Your Own</h2>
+<p>You there! You have walked half the world, and who knows of it? Take this journal. The pages are blank, but not for long.</p>
+<h3>Objectives</h3>
+<ol>
+<li>Download the latest release.</li>
+<li>Extract it into <code>World of Warcraft/<wbr>_forever_/<wbr>Interface/<wbr>AddOns/</code></li>
+<li>Restart the game, then type <code>/frp</code></li>
+</ol>
+<h3>Rewards</h3>
+<p>A legend, a journal, and always something to say. Free, under the EUPL 1.2 licence.</p>
+<p class="actions"><a class="red" href="https://github.com/fmatsos/forever-rp/releases/latest">Accept</a> <a class="red" href="https://github.com/fmatsos/forever-rp">Source code</a></p>
+<p class="small">The current release is 0.5.2. The lines and figures of this page come from the next version, still in development.</p>
+</div>
+<div class="window enter">
+<h2>Where it stands</h2>
+<ul class="tracker">
+<li class="done">Played in game by one person so far, in French</li>
+<li class="done">The journal as an open book, read aloud with its gestures</li>
+<li>Movements, gestures alone and scenes: tested outside the game, to be tried in game</li>
+<li>Pages handed over between two players, letters: to be tried in game</li>
+<li>Texts of the other languages: no native speaker has proofread them yet</li>
+</ul>
+<p>Corrections are welcome, in any language. <a href="https://github.com/fmatsos/forever-rp/issues">Write to us on GitHub</a>.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>World of Warcraft, its images, icons, interface textures and names: © Blizzard Entertainment, Inc. All rights reserved. They are shown here to present a free addon made by a player. This site and Forever RP are not affiliated with Blizzard Entertainment, nor endorsed by it.</p>
+<p>Icons of the features: made for the addon with an AI image generator. Fonts: Marcellus and Almendra (SIL OFL), TeX Gyre Pagella (GUST). <a href="https://github.com/fmatsos/forever-rp">GitHub</a> · <a href="https://github.com/fmatsos/forever-rp/blob/main/CHANGELOG.md">Changelog</a></p>
+</footer>
+
+<nav class="actionbar" aria-label="Sections">
+<div class="xp" aria-hidden="true"><i data-xp></i></div>
+<ul>
+<li><a class="slot" href="#gestures"><img src="assets/own-gestures.webp" alt="" width="192" height="192"><span>Gestures</span></a></li>
+<li><a class="slot" href="#variety"><img src="assets/own-writing.webp" alt="" width="192" height="192"><span>Variety</span></a></li>
+<li><a class="slot" href="#journal"><img src="assets/own-emblem.webp" alt="" width="192" height="192"><span>Journal</span></a></li>
+<li><a class="slot" href="#legend"><img src="assets/own-legend.webp" alt="" width="192" height="192"><span>Legend</span></a></li>
+<li><a class="slot" href="#more"><img src="assets/own-inn.webp" alt="" width="192" height="192"><span>On the road</span></a></li>
+<li><a class="slot" href="#sources"><img src="assets/own-places.webp" alt="" width="192" height="192"><span>Sources</span></a></li>
+<li><a class="slot" href="#install"><img src="assets/own-letter.webp" alt="" width="192" height="192"><span>Install</span></a></li>
+</ul>
+</nav>
+<script>
+(() => {
+  const html = document.documentElement, root = document.body.dataset.root, fr = html.lang === "fr";
+  const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const moving = () => html.dataset.motion === "on";
+  const TAG = { enUS: "en", frFR: "fr", deDE: "de", esES: "es", ptBR: "pt-BR", ruRU: "ru", koKR: "ko", zhCN: "zh-Hans", zhTW: "zh-Hant" };
+  const mine = fr ? "frFR" : "enUS", loaded = {};
+  const get = name => loaded[name] ||= fetch(`${root}samples/${name}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { delete loaded[name]; throw e; });
+  const said = (data, line) => data.me + (/[\u4e00-\u9fff]/.test(data.me) ? "" : " ") + line;
+  const press = (buttons, on) => buttons.forEach(b => b.setAttribute("aria-pressed", String(b === on)));
+
+  // every animation can be stopped, and the choice sticks
+  const sun = $("[data-motion-toggle]");
+  sun.hidden = false;
+  sun.setAttribute("aria-pressed", String(moving()));
+  sun.addEventListener("click", () => {
+    html.dataset.motion = moving() ? "off" : "on";
+    sun.setAttribute("aria-pressed", String(moving()));
+    try { localStorage.setItem("site-motion", html.dataset.motion); } catch (e) { /* private browsing */ }
+  });
+
+  // the land, the minimap, the action bar and the experience follow the scroll
+  const parts = $$("[data-part]"), lands = $$("[data-land]"), size = matchMedia("(max-width: 700px)").matches ? 960 : 1920;
+  const picture = name => `url(${root}assets/${name}-${size}.avif)`;
+  const paint = name => { const l = lands.find(x => x.dataset.land === name); if (l && l.localName === "div" && !l.style.backgroundImage) l.style.backgroundImage = picture(name); };
+  let now;
+  const follow = () => {
+    const middle = innerHeight / 2, end = html.scrollHeight - innerHeight;
+    html.style.setProperty("--xp", end > 0 ? scrollY / end : 0);
+    const part = parts.findLast(p => p.getBoundingClientRect().top <= middle) || parts[0], box = part.getBoundingClientRect();
+    html.style.setProperty("--drift", Math.max(-1, Math.min(1, (middle - box.top) / box.height * 2 - 1)));
+    if (part === now) return;
+    now = part;
+    const land = part.dataset.part;
+    paint(land);
+    paint(parts[parts.indexOf(part) + 1]?.dataset.part);
+    lands.forEach(l => l.classList.toggle("on", l.dataset.land === land));
+    $("[data-zone]").textContent = part.dataset.name;
+    $("[data-map]").style.backgroundImage = `url(${root}assets/${land}-960.avif)`;
+    $$(".actionbar a").forEach(a => a.hash === "#" + part.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  };
+  let asked = false;
+  const ask = () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; follow(); }); } };
+  addEventListener("scroll", ask, { passive: true });
+  addEventListener("resize", ask);
+  follow();
+  const seen = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+  $$(".enter").forEach(e => seen.observe(e));
+
+  // the chat of the first screen goes on by itself
+  const hero = $("[data-hero-chat]");
+  setInterval(() => {
+    if (!moving() || document.hidden || now !== parts[0]) return;
+    const li = hero.firstElementChild;
+    hero.append(li);
+    li.classList.remove("new"); void li.offsetWidth; li.classList.add("new");
+  }, 3200);
+
+  // the gesture bar: what is read on hover is what the click says
+  const play = $("[data-play]"), tones = $$("[data-tone]", play), select = $("[data-locale]"), log = $("[data-log]"), next = {};
+  let tone = "noble", shown;
+  const failed = () => { $("[data-tip-line]").textContent = fr ? "Les répliques n'ont pas pu être chargées." : "The lines could not be loaded."; };
+  const line = (data, gesture) => {
+    const key = [select.value, tone, gesture].join(), list = data.lines[tone][gesture];
+    return [list[(next[key] || 0) % list.length], () => { next[key] = (next[key] || 0) + 1; }];
+  };
+  const show = async gesture => {
+    shown = gesture;
+    const data = await get(select.value);
+    if (shown !== gesture) return;
+    $("[data-tip]").lang = TAG[select.value];
+    $("[data-tip-name]").textContent = data.gestures[gesture];
+    $("[data-tip-line]").textContent = said(data, line(data, gesture)[0]);
+  };
+  $$("[data-gesture]").forEach(b => {
+    const gesture = b.dataset.gesture, preview = () => show(gesture).catch(failed);
+    b.addEventListener("pointerenter", preview);
+    b.addEventListener("focus", preview);
+    b.addEventListener("click", async () => {
+      try {
+        const data = await get(select.value), [text, used] = line(data, gesture), p = document.createElement("p");
+        p.textContent = said(data, text); p.lang = TAG[select.value]; p.className = "new";
+        log.append(p); used();
+        while (log.children.length > 60) log.firstElementChild.remove();
+        log.scrollTop = log.scrollHeight;
+        await show(gesture);
+      } catch (e) { failed(); }
+    });
+  });
+  tones.forEach(b => b.addEventListener("click", () => { tone = b.dataset.tone; press(tones, b); if (shown) show(shown).catch(failed); }));
+  select.addEventListener("change", async () => {
+    try {
+      const data = await get(select.value);
+      $$("[data-gesture]").forEach(b => { const s = $(".sr-only", b); s.textContent = data.gestures[b.dataset.gesture]; s.lang = TAG[select.value]; });
+      tones.forEach(b => { b.textContent = data.tones[b.dataset.tone]; b.lang = TAG[select.value]; });
+      if (shown) await show(shown);
+    } catch (e) { failed(); }
+  });
+
+  // the pages of the journal
+  const pages = $("[data-pages]"), inks = $$("[data-page-tones] button"), turn = $("[data-turn]");
+  let ink = "noble", leaf = 0;
+  const write = async () => {
+    const all = (await get(mine)).pages[ink];
+    pages.replaceChildren(...["travel", "met", "death"].map(kind => { const p = document.createElement("p"); p.textContent = all[kind][leaf % all[kind].length]; return p; }));
+  };
+  turn.hidden = false;
+  turn.addEventListener("click", () => { leaf++; write().catch(() => {}); });
+  inks.forEach(b => b.addEventListener("click", () => { ink = b.dataset.tone; press(inks, b); write().catch(() => {}); }));
+
+  // a thousand squares, a line each
+  const grid = $("[data-grid]"), list = $("[data-grid-list]"), tip = $("[data-grid-tip]"), count = $("[data-count]"), roll = $("[data-reroll]");
+  const columns = () => innerWidth <= 760 ? 40 : 100;
+  let rolls = [], fresh = [];
+  const draw = (box, lit, upTo = 1000, hot = -1) => {
+    const canvas = $("canvas", box), c = canvas.getContext("2d"), n = columns(), rows = 1000 / n, k = Math.min(2, devicePixelRatio || 1);
+    const w = canvas.width = canvas.clientWidth * k, h = canvas.height = canvas.clientHeight * k, a = w / n, b = h / rows;
+    for (let i = 0; i < upTo; i++) {
+      c.fillStyle = i === hot ? "#fff" : lit(i) ? "#e2ab2e" : "#3b342c";
+      c.fillRect((i % n) * a + k / 2, Math.floor(i / n) * b + k / 2, a - k, b - k);
+    }
+  };
+  const unlike = i => fresh.length ? fresh[i] : true;
+  const number = n => n.toLocaleString(html.lang);
+  const both = () => { draw(grid, unlike); draw(list, i => i < 30); };
+  const start = async () => {
+    try {
+      rolls = await get(`roll-${mine}`);
+      const before = new Set();
+      fresh = rolls.map(t => !before.has(t) && !!before.add(t));
+      roll.hidden = false;
+    } catch (e) { both(); return; }
+    if (!moving()) { both(); return; }
+    draw(list, i => i < 30);
+    const from = performance.now();
+    const step = t => {
+      const n = Math.max(0, Math.min(1000, Math.round((t - from) / 2.2)));
+      draw(grid, unlike, n);
+      count.textContent = number(fresh.slice(0, n).filter(Boolean).length);
+      if (n < 1000) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  new IntersectionObserver((all, me) => { if (all.some(e => e.isIntersecting)) { me.disconnect(); start(); } }, { rootMargin: "0px 0px -20% 0px" }).observe(grid);
+  addEventListener("resize", () => { if (rolls.length) both(); });
+  grid.addEventListener("pointermove", e => {
+    if (!rolls.length) return;
+    const r = $("canvas", grid).getBoundingClientRect(), n = columns(), x = e.clientX - r.left, y = e.clientY - r.top;
+    const i = Math.floor(y / r.height * 1000 / n) * n + Math.floor(x / r.width * n);
+    if (!rolls[i]) return;
+    draw(grid, unlike, 1000, i);
+    tip.hidden = false;
+    tip.innerHTML = "<b></b><span></span>";
+    tip.firstChild.textContent = `${number(i + 1)} / ${number(1000)}`;
+    tip.lastChild.textContent = "Borin " + rolls[i];
+    tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, x - tip.offsetWidth / 2)) + "px";
+    tip.style.top = y + 18 + "px";
+  });
+  grid.addEventListener("pointerleave", () => { tip.hidden = true; if (rolls.length) draw(grid, unlike); });
+  roll.addEventListener("click", () => { const i = Math.floor(Math.random() * rolls.length); $("[data-one]").textContent = `${number(i + 1)} : Borin ${rolls[i]}`; draw(grid, unlike, 1000, i); });
+
+  html.classList.add("ready");
+})();
+
+</script>
+</body>
+</html>
