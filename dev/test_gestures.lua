@@ -125,10 +125,6 @@ fire("PLAYER_TARGET_CHANGED")
 assert(labels() == "Saluer, Remercier, Prendre congé" and ForeverRPBar.source == FRP.gestureSources.target)
 UnitIsPlayer = function() return true end
 assert(ForeverRPCharDB.encounters[unitGUID] == nil)
--- NPCs recorded by 0.4.0 are removed at login.
-ForeverRPCharDB.encounters["Creature-0-1-0-1-1187-0000000002"] = { name = "Daryl le Jeune", last = time(), days = 1 }
-fire("PLAYER_LOGIN")
-assert(ForeverRPCharDB.encounters["Creature-0-1-0-1-1187-0000000002"] == nil and ForeverRPCharDB.encounters[ALDRIC])
 unitName, unitGUID = "Brenna", "Player-1-0005"
 
 -- Tone chosen by the player; agreement with one's own gender.

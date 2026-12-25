@@ -1,7 +1,8 @@
 local _, FRP = ...
 
--- What the world offers besides the player's own story: the feasts of the calendar, the people everyone knows, the places
--- that have a name. The texts are in the language packs (PiecesFeasts.lua, People.lua, Spots.lua).
+-- What the world offers besides the player's own story: the feasts of the calendar, the people everyone knows, the books, the places
+-- that have a name. The texts are in the language packs (PiecesFeasts.lua, People.lua, Books.lua, Spots.lua). And what keeps any text from
+-- being told twice alike: the memory of those already told (FRP.unsaid), the sentences around them (FRP.framed: Frames.lua, Shared.lua).
 
 ---------------------------------------------------------------- Feasts
 

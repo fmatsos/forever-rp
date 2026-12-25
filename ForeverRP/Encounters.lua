@@ -1,7 +1,7 @@
 local _, FRP = ...
 local L = FRP.L
 
--- What is kept of the players met, besides FRP.meet (Gestures.lua): the groups, the dungeons and the raids gone through together, the
+-- The players met, and what is kept of them: when and where, the groups, the dungeons and the raids gone through together, the
 -- battlegrounds where one has crossed them; and their list, for the options.
 -- ForeverRPCharDB.encounters[guid] = { name, class, first, firstZone, last, zone, days (0: only crossed in a battleground), lastDay,
 -- close, companion, dead (Drafts.lua, Turns.lua), group, dungeon, raid, battleground = { at, place }: the latest of each,
@@ -11,6 +11,53 @@ local function here() return FRP.placeName(FRP.plain(GetZoneText())) end
 local function mark(guid, kind, place)
     local e = FRP.encounter(guid)
     if e then e[kind] = { at = time(), place = place } end
+end
+
+---------------------------------------------------------------- Who one has met
+
+-- Seen for the first time in this session, and nothing said to them yet: one may still introduce oneself.
+local strangers = {}
+function FRP.isStranger(guid)
+    local e = FRP.encounter(guid)
+    return strangers[guid] or not e or e.days == 0
+end
+function FRP.greeted(guid) if guid then strangers[guid] = nil end end
+
+-- passing: only crossed, which makes nobody an acquaintance.
+function FRP.meet(guid, name, class, passing)
+    if not guid or not name or FRP.isSecret(guid) or FRP.isSecret(name) or guid == UnitGUID("player") then return end
+    if not guid:find("^Player%-") then return end -- players only: NPCs greeted are not encounters
+    local db, today = ForeverRPCharDB.encounters, FRP.today()
+    local zone = here()
+    local e = db[guid] or { first = time(), firstZone = zone, days = 0 }
+    if not passing then
+        if e.days == 0 then strangers[guid] = true end
+        if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end
+    end
+    e.last, e.name, e.zone = time(), name, zone
+    e.class = class or e.class or FRP.plain((select(2, GetPlayerInfoByGUID(guid))))
+    db[guid] = e
+end
+
+function FRP.encounter(guid)
+    if not guid or FRP.isSecret(guid) then return nil end
+    return ForeverRPCharDB.encounters[guid]
+end
+
+function FRP.meetUnit(unit)
+    local target = FRP.unitTarget(unit)
+    if target then FRP.meet(target.guid, target.full, target.class) end
+end
+
+-- One line for another player's tooltip: when and where you last met (docs/design.md 8).
+function FRP.encounterLine(guid, sex)
+    local e = FRP.encounter(guid)
+    if not e then return nil end
+    local days = math.floor((time() - e.last) / 86400)
+    local when = days == 0 and L.TODAY or days == 1 and L.YESTERDAY or L.DAYS_AGO:format(days)
+    local line = (sex == 3 and L.MET_F or L.MET_M):format(e.zone or "?", when)
+    if e.days >= FRP.COMPANION_DAYS then line = (sex == 3 and L.COMPANION_F or L.COMPANION_M) .. " " .. line end
+    return line
 end
 
 ---------------------------------------------------------------- Groups, dungeons, raids
@@ -98,7 +145,7 @@ FRP.on("PLAYER_LOGIN", function()
     local db, list = ForeverRPCharDB.encounters, {}
     for guid, e in pairs(db) do
         local days = FRP.setting(e.group and "keepGrouped" or "keepMet")
-        if rank(e) < OWN and days > 0 and e.last < time() - days * 86400 or not guid:find("^Player%-") then db[guid] = nil else list[#list + 1] = guid end
+        if rank(e) < OWN and days > 0 and e.last < time() - days * 86400 then db[guid] = nil else list[#list + 1] = guid end
     end
     table.sort(list, function(a, b)
         local one, other = rank(db[a]), rank(db[b])

@@ -134,7 +134,7 @@ A panel that offers gestures suited to the present moment. It is not a fixed pal
 - sorted by **situation**: meeting, tavern, trade, before the fight, after the fight, farewell, handing in a quest, NPC;
 - four **starting tones**: noble, rough, mysterious, jovial. The player chooses a tone, then changes or adds sentences;
 - variables: `{target}` (the target's first name), `{salutation}` (good morning or good evening, by the hour of the game), `{place}`; agreement is written `{masculine|feminine}` for the target and `[masculine|feminine]` for one's own character;
-- several sentences per situation, drawn without repetition: the same sentence is not offered again to the same person within 30 minutes.
+- several sentences per situation, drawn without repetition: a sentence of the player's own is not offered again to the same person within 30 minutes, as long as another is left; those of the addon: section 14, "Never twice alike".
 
 **Link with the other layers**: an interaction played both ways records an encounter, may open a testimony and, in time, the bond of "travelling companion". Gestures **do not change** the character: they are declared, hence no proof.
 
@@ -151,7 +151,7 @@ Gestures no longer draw on whole sentences but put them together (`Generator.lua
 - A line = **an act**, sometimes **a manner**, sometimes **a speech**, seldom all three.
 - Every piece tells which situation it suits, which it does not, and what it takes up (hand, voice, look...): two pieces of a line never take up the same thing nor repeat a similar word.
 - A manner always has the character as its subject ("yawning", "without letting go of [his|her] pick"), never an ambiguous noun phrase.
-- A piece already said gives way to the others; a same line does not come back to the same person within 30 minutes.
+- A piece already said gives way to the others; a same line does not come back among the last thousand as long as another is found, whoever it was for (section 14, "Never twice alike").
 - An act that does not say everything by itself ("stops in front of..." for a greeting, "bows [his|her] head" for a thanks) is always followed by a speech; an act of leaving ("turns on [his|her] heel") never is.
 - Nothing states what the addon cannot know: no loot, no wound, no reason for the thanks.
 
@@ -340,7 +340,7 @@ In `dev/`: fengari under Node, a strict fake client, `check_globals.py`, `update
 - **Catalogue**: every fact has a masculine and a feminine version. No game term (list: level, exalted, revered, quest, dungeon, reputation, XP, points, "honorable kill"...; the word "honourable" alone remains allowed, it is a trait of section 3.3). Faction and quest identifiers exist in the Forever dumps.
 - **Engine**: snapshot of reputations, then expected list of facts and character. Stable wordings by GUID.
 - **Protocol**: every encoded message fits the planned budget. Encoding there and back. Refusal of a `T` whose author is not the sender.
-- **Gestures**: variables replaced and agreement. No repetition within the 30 minutes.
+- **Gestures**: variables replaced and agreement. No repetition: 950 lines out of 1000 at least unlike any other (`test_variety.lua`); the player's own not within the 30 minutes, as long as another is left.
 
 ## 11. Assumptions probed in the game
 

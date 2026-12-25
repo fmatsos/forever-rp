@@ -22,7 +22,7 @@ assert(known[ORIK].class == "PALADIN", "asked to the client")
 
 -- A group: "party1", "party2"... are these; in a dungeon nobody can be read.
 local party, hidden = { BRENNA }, false
-local guidOf, nameOf, groupOf = UnitGUID, UnitName, GetNumGroupMembers
+local guidOf, nameOf = UnitGUID, UnitName
 local function at(unit) return party[tonumber(tostring(unit):match("^party(%d+)$") or tostring(unit):match("^raid(%d+)$") or 0)] end
 function UnitGUID(unit) return at(unit) or guidOf(unit) end
 function UnitName(unit) if at(unit) then return known[at(unit)] and known[at(unit)].name:match("^%S+") or "Pim" end return nameOf(unit) end
@@ -108,5 +108,4 @@ crowd["Player-1-0304"] = { first = 1, last = 1, days = 1, name = "Pim", rating =
 fire("PLAYER_LOGIN")
 assert(crowd["Player-1-0303"] and crowd["Player-1-0304"], "what the player has written never goes by itself")
 assert(crowd["Player-1-0302"], "one of the group stays when there are too many")
-UnitGUID, UnitName, GetNumGroupMembers = guidOf, nameOf, groupOf
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

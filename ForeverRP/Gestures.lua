@@ -2,7 +2,7 @@ local _, FRP = ...
 local L = FRP.L
 
 -- Gestures (docs/design.md 3.4), without their buttons (GestureFrames.lua): identity and tone, the lines, the
--- player's own gestures and replies, and the register of encounters.
+-- player's own gestures and replies, and the NPCs one goes back to. The players met: Encounters.lua.
 
 local NO_REPEAT = 30 * 60            -- the player's own line is not offered again to the same person within 30 minutes
 FRP.COMPANION_DAYS = 3
@@ -183,7 +183,7 @@ function FRP.prepareGesture(gesture, target, step)
     if how == "words" and (words or move and not target.alone and not step) then
         if not (target.alone or step) or type(raw) ~= "table" then return prepared end
         prepared.said = words -- words told already: the line around them is new, it is told whole
-        if not words or not FRP.wasTold("words", words) then return prepared end
+        if not FRP.wasTold("words", words) then return prepared end
     end
     prepared.text, prepared.channel = line, "EMOTE"
     return prepared
@@ -202,7 +202,7 @@ end
 function FRP.sendGesture(target, prepared)
     if InCombatLockdown() then return end
     if C_ChatInfo.InChatMessagingLockdown() then return FRP.print("%s", L.LOCKDOWN) end
-    local line, raw = prepared.line, prepared.raw
+    local raw = prepared.raw
     if prepared.move then perform(prepared.move, target) end
     if prepared.text then C_ChatInfo.SendChatMessage(prepared.text, prepared.channel, prepared.tongue and prepared.tongue[2]) end
     if type(raw) == "table" then -- generated: the pieces it is made of
@@ -443,36 +443,7 @@ function FRP.replyGestures(kind, token)
     return list
 end
 
----------------------------------------------------------------- Encounters
-
--- Seen for the first time in this session, and nothing said to them yet: one may still introduce oneself.
-local strangers = {}
-function FRP.isStranger(guid)
-    local e = FRP.encounter(guid)
-    return strangers[guid] or not e or e.days == 0
-end
-function FRP.greeted(guid) if guid then strangers[guid] = nil end end
-
--- What is kept: Encounters.lua. passing: only crossed, which makes nobody an acquaintance.
-function FRP.meet(guid, name, class, passing)
-    if not guid or not name or FRP.isSecret(guid) or FRP.isSecret(name) or guid == UnitGUID("player") then return end
-    if not guid:find("^Player%-") then return end -- players only: NPCs greeted are not encounters
-    local db, today = ForeverRPCharDB.encounters, FRP.today()
-    local zone = FRP.placeName(FRP.plain(GetZoneText()))
-    local e = db[guid] or { first = time(), firstZone = zone, days = 0 }
-    if not passing then
-        if e.days == 0 then strangers[guid] = true end
-        if e.lastDay ~= today then e.days, e.lastDay = e.days + 1, today end
-    end
-    e.last, e.name, e.zone = time(), name, zone
-    e.class = class or e.class or FRP.plain((select(2, GetPlayerInfoByGUID(guid))))
-    db[guid] = e
-end
-
-function FRP.encounter(guid)
-    if not guid or FRP.isSecret(guid) then return nil end
-    return ForeverRPCharDB.encounters[guid]
-end
+---------------------------------------------------------------- Who one goes back to
 
 -- The NPCs one goes back to: ForeverRPCharDB.regulars[creature id] = { days, lastDay, last, away = days gone by before the latest visit }.
 -- One visit a day; away says nothing of today until the visit is counted (lastDay). Guards are counted like the others, although hundreds
@@ -516,22 +487,4 @@ function FRP.unitTarget(unit)
     return FRP.describeTarget(unit, { name = name, full = FRP.fullName(unit) or name, sex = UnitSex(unit), guid = guid, gear = FRP.gearOf(guid) })
 end
 
-function FRP.meetUnit(unit)
-    local target = FRP.unitTarget(unit)
-    if target then FRP.meet(target.guid, target.full, target.class) end
-end
-
--- One line for another player's tooltip: when and where you last met (docs/design.md 8).
-function FRP.encounterLine(guid, sex)
-    local e = FRP.encounter(guid)
-    if not e then return nil end
-    local days = math.floor((time() - e.last) / 86400)
-    local when = days == 0 and L.TODAY or days == 1 and L.YESTERDAY or L.DAYS_AGO:format(days)
-    local line = (sex == 3 and L.MET_F or L.MET_M):format(e.zone or "?", when)
-    if e.days >= FRP.COMPANION_DAYS then line = (sex == 3 and L.COMPANION_F or L.COMPANION_M) .. " " .. line end
-    return line
-end
-
-FRP.on("PLAYER_LOGIN", function()
-    checkTokens()
-end)
+FRP.on("PLAYER_LOGIN", checkTokens)

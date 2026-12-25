@@ -126,8 +126,8 @@ flowchart LR
   journal.
 - After each click, another line is ready.
 
-**Out of 1,000 texts drawn in a row in the very same circumstances, at least 950 are unlike any other.** Measured outside the game in 2,205
-situations (nine languages, four tones), the worst gave 969, and nearly all gave 1,000. The tests check it.
+**Out of 1,000 texts drawn in a row in the very same circumstances, at least 950 are unlike any other.** Measured outside the game in 3,321
+situations (nine languages, four tones), the worst gave 977, and nearly all gave 1,000. The tests check it.
 
 The library holds 3,000 to 3,600 pieces depending on the language, besides the words for well-known people. For one character, in one
 place and at one hour, the rules let them make:

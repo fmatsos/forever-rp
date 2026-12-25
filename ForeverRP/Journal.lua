@@ -53,7 +53,6 @@ function FRP.addEntry(text, moment)
     return add(text, moment)
 end
 
--- A draft of the addon's (Drafts.lua): it does not make the journal ask to be saved. first: at the head of the first page.
 -- Told already, word for word: with a sentence before or after it, or more (the last page is of another hand: Drafts.lua draws it again).
 local GRAVE = { mourning = true, duel_mortal = true } -- nobody jokes around them
 local function unlike(text, kind)
@@ -67,6 +66,7 @@ local function unlike(text, kind)
     FRP.remember(kind, text)
     return text
 end
+-- A draft of the addon's (Drafts.lua): it does not make the journal ask to be saved. first: at the head of the first page.
 function FRP.addDraft(text, moment, about, first)
     moment.draft = about
     add(unlike(text, about.kind), moment, first)
