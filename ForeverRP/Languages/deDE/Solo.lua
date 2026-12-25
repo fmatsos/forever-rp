@@ -8,6 +8,11 @@ FRP.addLanguage("de", {
         noble = {
             weather = {
                 acts = {
+                    { "wartet das Ende des Sandsturms ab", "sand" },
+                    { "wendet dem Sandsturm den Rücken zu", "sand", nil, "body" },
+                    { "steht aufrecht im wehenden Sand", "sand", nil, "body" },
+                    { "erträgt die Hitze mit Geduld", "hot" },
+                    { "hält in der Hitze einen Augenblick inne", "hot", nil, "body" },
                     { "zieht den Kragen gegen den Regen hoch", "rain", nil, "body" },
                     { "wischt sich die Tropfen mit ruhiger Hand von der Stirn", "rain", nil, "hand face" },
                     { "wartet den Regen unbeirrt ab", "rain", nil, "body" },
@@ -134,6 +139,8 @@ FRP.addLanguage("de", {
         rough = {
             weather = {
                 acts = {
+                    { "stemmt sich gegen den Sandsturm", "sand", nil, "body" },
+                    { "klopft sich den Sand aus den Sachen", "sand", nil, "hand" },
                     { "zieht den Kopf ein und flucht leise", "rain", nil, "head voice" },
                     { "wischt sich das Wasser aus dem Gesicht und brummt", "rain", nil, "hand face" },
                     { "schüttelt sich wie ein nasser Hund", "rain", nil, "body" },

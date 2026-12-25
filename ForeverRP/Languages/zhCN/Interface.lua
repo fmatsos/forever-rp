@@ -5,7 +5,7 @@ local _, FRP = ...
 ---------------------------------------------------------------- Grammar
 
 local grammar = {
-    open = "：“", close = "”", date = "%Y/%m/%d", stop = "。", comma = "", voiced = "，", mannerFirst = true, glued = true, familiar = { { "您", "你" }, { "阁下", "你" } }, list = "、",
+    open = "：“", close = "”", date = "%Y/%m/%d", stop = "。", comma = "", voiced = "，", mannerFirst = true, last = function(manner) return not manner:find("，$") end, glued = true, familiar = { { "您", "你" }, { "阁下", "你" } }, list = "、",
     pairs = true, common = FRP.wordSet("一个 自己 一声 一下 起来 我们 没有 什么 这个 今天 咱们 这么 那么 你的 我的 他们"),
     inn = { "旅店", "旅馆", "酒馆" },
     forbidden = { "等级", "任务", "副本", "地下城", "声望", "玩家", "经验值", "荣誉击杀", "崇拜", "崇敬", "npc" },

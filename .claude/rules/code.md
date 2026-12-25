@@ -22,7 +22,8 @@ paths:
 - A string the player reads comes from a pack (`FRP.L`, `FRP.tr`), also a pattern that recognizes the client's own sentences.
 - Whatever tells an old deed as news is a bug: a new source of facts or drafts needs its *baseline* (what was already so when the addon first
   looked). New deeds take a new `edition`.
-- A random text goes through what already avoids repeats (`any`, `FRP.framed`, `withMoment`, `FRP.markPieces`).
+- A random text goes through what already avoids repeats (`any`, `FRP.framed`, `withMoment`, `FRP.markPieces`) and through
+  `FRP.unsaid`, which remembers the last thousand (`FRP.addDraft` does it for the journal).
 - What strangers send (addon messages) is bounded, cleaned and only shown after consent.
 - Renaming something saved in `ForeverRPDB` or `ForeverRPCharDB` needs its conversion in `rename` (`Core.lua`) and a case in `test_saved.lua`.
 - `dev/stub.lua` is a strict client: add the function there as the game really behaves, secret and late answers included.

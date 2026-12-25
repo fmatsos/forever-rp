@@ -10,7 +10,7 @@ FRP.lang = LANGS[GetLocale()] or "en" -- English and Italian clients (the game h
 FRP.L = {} -- the interface, in the player's language: L.KEY
 -- By language: { fr = ..., en = ... }, or by key and then by language for the labels.
 for name in ([[PIECES VOICES ACCENTS ROLES GRAMMAR SALUTATIONS CHARACTER CHARACTER_FRAME ENEMY UNKNOWN_FACE TONE_LABELS EMOTE_LABELS
-    MOVE_WORDS READ_WORDS DRAFTS PLACES ALLUSIONS PEOPLE SPOTS SPOT_NAMES FEAST_DRAFTS MOMENTS DEATHS BOOKS GEAR FINE FRAMES SOLO SCENES WAY_TEXTS TRAIT_TEXTS]]):gmatch("%S+") do FRP[name] = {} end
+    MOVE_WORDS READ_WORDS DRAFTS PLACES ALLUSIONS PEOPLE SPOTS SPOT_NAMES FEAST_DRAFTS MOMENTS DEATHS BOOKS GEAR FINE FRAMES SHARED SOLO SCENES WAY_TEXTS TRAIT_TEXTS]]):gmatch("%S+") do FRP[name] = {} end
 
 -- The text of the player's language in { fr = ..., en = ... }.
 function FRP.tr(texts) return texts[FRP.lang] or texts.en end
@@ -94,7 +94,11 @@ function FRP.addLanguage(lang, T)
     whole(FRP.BOOKS, T.books)
     whole(FRP.GEAR, T.gear)
     whole(FRP.FINE, T.fine)
-    whole(FRP.FRAMES, T.frames)
+    for kind, texts in pairs(T.frames or {}) do -- from two files
+        FRP.FRAMES[lang] = FRP.FRAMES[lang] or {}
+        FRP.FRAMES[lang][kind] = texts
+    end
+    whole(FRP.SHARED, T.shared)
     whole(FRP.SPOT_NAMES, T.spotNames)
     whole(FRP.SOLO, T.solo)
     whole(FRP.SCENES, T.scenes)
@@ -139,6 +143,7 @@ end
 --   open, close, stop   around the speech, and what ends a line without one
 --   comma, voiced       between the act and a manner, and before a manner of speaking
 --   mannerFirst         the manner goes before the act (Korean, Chinese)
+--   last                last(manner): can it only stand right before the act, when there are several (Chinese)?
 --   echo                length of the beginning two words share when one hears a repetition; nil: not looked at
 --   pairs               without spaces (Chinese): two signs in a row are looked at instead
 --   common              words, or pairs of signs, that may be repeated

@@ -25,7 +25,8 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `Books.lua` | `books`: a thought after reading, by object id: `name` as the client shows it, then `{ rough, noble, mysterious, jovial }` or `{ rough, polite }`; `{title}` |
 | `GearTexts.lua` | `gear` by item id and `fine` by type: `note` for the journal, `say` to who wears it; and the witness's sentence of each famous piece; `{item}` |
 | `Solo.lua` | `solo`: what one does with nobody there, by tone and gesture (`weather rest look tend think`): acts, manners and speech as in `Pieces.lua`, never `{target}`. `scenes`: small scenes (`halt hearthside drink parting`), by tone: three steps, each a list of whole lines `{ text, needs, no }`, quotation marks included. A language without them offers neither |
-| `Frames.lua` | `frames`: short sentences that go before (`open`) or after (`close`) the texts of these three files |
+| `Frames.lua` | `frames`: short sentences that go before (`open`) or after (`close`) a text about gear, a book or a death |
+| `Shared.lua` | what makes a thousand draws unlike one another, added once the plain ones have been told: `shared`, by tone, manners that suit any gesture, any scene and anybody, alone or not (no condition, no `{target}`, one `uses`, five for each of `face hand eyes head body voice`, those of `voice` with `mute = true`, at most ten that open with the same word); `frames.page`, around any page of the journal; `frames.words`, around anything one says to anybody |
 | `People.lua` | `people`: what one says to the people everyone knows, by creature id: `{ rough, noble, mysterious, jovial }` or `{ rough, polite }` |
 | `Spots.lua` | `spots`: drafts for the places that have a name, by area id; `name` (and `region`) as the client shows them. `esMX/SpotNames.lua` gives the names that differ from `esES` |
 | `EmoteTexts.lua` | the client's own emote texts, written by `gen_emote_texts.py`; never by hand |

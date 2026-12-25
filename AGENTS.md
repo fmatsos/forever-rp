@@ -16,8 +16,9 @@ what is read must be **credible** in the world, and **varied**: texts are drawn 
 
 ## Commands
 
-    dev/.venv/bin/python dev/fast.py [locale [test]]     tests on Lua 5.1, 11 s for all (install: see its header)
+    dev/.venv/bin/python dev/fast.py [locale [test]]     tests on Lua 5.1, 40 s for all (install: see its header)
     node dev/check_texts.mjs                             no text in the code, no pack file missing
+    dev/.venv/bin/python dev/fast.py <locale> test_variety.lua     of 1000 draws, 950 unlike any other: after a change of the generator
     python3 -I dev/check_globals.py <ketho>              unknown globals        (its header says what to download)
     python3 -I dev/update/api.py <now> [next]            unknown or changed C_ functions and events, today's client and the test realm's
     node dev/sample.mjs 288 <seed> "" "" <locale>        lines as the players will read them

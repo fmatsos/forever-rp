@@ -64,10 +64,50 @@ FRP.identity().tone = "rough"
 local lines, last = {}, nil
 for _ = 1, 25 do
     local brenna = { name = "Brenna", sex = 3, race = "Dwarf", class = "PALADIN", guid = "new", full = "Brenna Ventegris" }
-    local line, pieces = FRP.chooseLine("greet", brenna)
-    FRP.sendGesture(brenna, { line = line, raw = pieces, text = line, channel = "EMOTE" })
+    local prepared = FRP.prepareGesture("greet", brenna)
+    local line, pieces = prepared.line, prepared.raw
+    FRP.sendGesture(brenna, prepared)
     assert(pieces[1] ~= last and not lines[line], line)
     lines[line], last = true, pieces[1]
+end
+
+-- What was told is remembered, a thousand at most; when nothing else is left, what was told least.
+do
+    local list, n = { "a", "b", "c" }, 0
+    local function turn() n = n % 3 + 1 return list[n] end
+    for _ = 1, 3 do FRP.remember("test", (FRP.unsaid("test", turn))) end
+    FRP.remember("test", "a")
+    FRP.remember("test", "b")
+    assert(FRP.unsaid("test", turn) == "c" and FRP.unsaid("test", function() end) == nil)
+    for i = 1, 1000 do FRP.remember("test", "other " .. i) end
+    assert(#ForeverRPCharDB.drawn.test == 1000 and FRP.unsaid("test", function() return "a" end) == "a")
+    n = 0
+    assert(FRP.unsaid("test", turn) == "a", "forgotten, it may be told again")
+    -- From one session to the next: what was saved under another kind is what a new session finds.
+    ForeverRPCharDB.drawn.later = { ForeverRPCharDB.drawn.test[1000] }
+    assert(FRP.wasTold("later", "other 1000") and not FRP.wasTold("later", "other 1"))
+    -- A sentence of short words echoes nothing: it is still not said twice in a row.
+    local frames = FRP.FRAMES.fr.page
+    local own = { "Un.", "Et." }
+    FRP.FRAMES.fr.page = { open = { rough = own, noble = own, mysterious = own, jovial = own }, close = { rough = own, noble = own, mysterious = own, jovial = own } }
+    for _ = 1, 30 do
+        local text = FRP.framed("page", "Bref.", 2)
+        assert(select(2, text:gsub("Un%.", "")) < 2 and select(2, text:gsub("Et%.", "")) < 2, text)
+    end
+    FRP.FRAMES.fr.page = frames
+end
+
+-- One who chose to say little does not say more once the short lines are used up.
+do
+    ForeverRPDB.settings = { speech = "few" }
+    local target, said, all = { name = "Brenna", full = "Brenna", sex = 3, race = "Dwarf", class = "MAGE", guid = "new" }, 0, 600
+    for _ = 1, all do
+        local prepared = FRP.prepareGesture("battle", target)
+        FRP.sendGesture(target, prepared)
+        if FRP.spokenPart(prepared.line) then said = said + 1 end
+    end
+    assert(said < all * 0.3, said .. " with words")
+    ForeverRPDB.settings = nil
 end
 
 -- The player's own lines come first.

@@ -4,7 +4,7 @@ local L = FRP.L
 -- Gestures (docs/design.md 3.4), without their buttons (GestureFrames.lua): identity and tone, the lines, the
 -- player's own gestures and replies, and the register of encounters.
 
-local NO_REPEAT = 30 * 60            -- the same line is not offered again to the same person within 30 minutes
+local NO_REPEAT = 30 * 60            -- the player's own line is not offered again to the same person within 30 minutes
 local KEEP_DAYS, MAX_ENCOUNTERS = 60, 500
 FRP.COMPANION_DAYS = 3
 FRP.CHAT_BYTES = 255 -- of a line said: a letter takes two in Russian, three in Korean and Chinese
@@ -116,9 +116,12 @@ local function justSaid(target, line)
     return last and time() - last <= NO_REPEAT
 end
 
--- A line for this gesture, and what it comes from: the player's own line, or the pieces the generator put together.
+-- A line for this gesture, and what it comes from: the player's own line, or the pieces the generator put together; then what must not
+-- come back (FRP.unsaid): the line, or its words when nothing else is written,
+-- before any name is put in it.
 -- Nothing for a gesture of the player's that lost its lines or was deleted while its button was shown.
--- aloud: something should be said in it. step: of a scene.
+-- aloud: something should be said in it. step: of a scene, which is new as a whole: its line is weighed with those already played.
+local played = "" -- the lines of the scene under way
 function FRP.chooseLine(gesture, target, aloud, step)
     local vars, own = variables(target), FRP.ownLines(gesture)
     if own then
@@ -131,14 +134,20 @@ function FRP.chooseLine(gesture, target, aloud, step)
         return FRP.cleanText(FRP.renderGesture(raw, target.sex, vars), FRP.CHAT_BYTES), raw
     end
     if not FRP.GESTURES[gesture] then return nil end
-    local flags, line, pieces = FRP.situation(gesture, target), nil, nil
-    for try = 1, 20 do -- a line already said to this person, or too long for the chat: another draw
-        if step then line, pieces = FRP.drawStep(gesture, step, flags) else line, pieces = FRP.generate(gesture, flags, aloud) end
-        if not line then return nil end
-        line = FRP.renderGesture(line, target.sex, vars)
-        if #line <= FRP.CHAT_BYTES and (try > 10 or not justSaid(target, line)) then break end
-    end
-    return line, pieces
+    local flags, before = FRP.situation(gesture, target), step and step > 1 and played or ""
+    local roll = math.random() -- once: whether one speaks is not drawn again until something new is found
+    local key, found = FRP.unsaid(gesture .. (step or ""), function(richer)
+        local line, pieces, source
+        for try = 1, 20 do -- too long for the chat: another draw, plain in the end
+            if try > 10 then richer = 0 end
+            if step then line, pieces = FRP.drawStep(gesture, step, flags, richer) else line, pieces = FRP.generate(gesture, flags, aloud, richer, roll) end
+            if not line then return nil end
+            source, line = line, FRP.renderGesture(line, target.sex, vars)
+            if #(aloud and FRP.spokenPart(line) or line) <= FRP.CHAT_BYTES then break end
+        end
+        return before .. (aloud and FRP.spokenPart(source) or source), { line, pieces } -- the names still marks: new, whoever it is for
+    end)
+    if found then return found[1], found[2], key end
 end
 
 -- The tongue of one's people, besides the one the whole side speaks: { its name, id }; nil when there is none (humans, orcs).
@@ -157,19 +166,28 @@ local function tongueFor(target)
 end
 
 -- What a click will do, chosen beforehand to be shown on hover: { line, raw, move = game emote, text = what is written, in
--- channel, tongue = in which language }. Another tongue only goes with what is said (/say), never with a line told (/e).
+-- channel, tongue = in which language, kind and key, said = to be remembered (FRP.remember) }. Another tongue only goes with what is said (/say), never with a line told (/e).
 -- Nothing when the gesture has no line any more.
 function FRP.prepareGesture(gesture, target, step)
     local how = FRP.telling(gesture)
     local tongue = tongueFor(target)
-    local line, raw = FRP.chooseLine(gesture, target, (how == "words" or tongue ~= nil) and not target.alone, step)
+    local line, raw, key = FRP.chooseLine(gesture, target, (how == "words" or tongue ~= nil) and not target.alone and not step, step)
     if not line then return nil end
     local scene = step and FRP.GESTURES[gesture] and FRP.GESTURES[gesture].scene -- none for a scene of the player's
     local move, words = how ~= "text" and FRP.moveFor(gesture, raw, scene and scene.moves[step]) or nil, FRP.spokenPart(line)
-    if tongue and words then return { line = line, raw = raw, move = move, text = words, channel = "SAY", tongue = tongue } end
+    local prepared = { line = line, raw = raw, move = move, text = words, channel = "SAY", kind = gesture .. (step or ""), key = key }
+    if tongue and words then
+        prepared.tongue = tongue
+        return prepared
+    end
     -- Alone, or in a scene, nothing makes sure that something is said: the line is then told, rather than a movement without a word.
-    if how == "words" and (words or move and not target.alone and not step) then return { line = line, raw = raw, move = move, text = words, channel = "SAY" } end
-    return { line = line, raw = raw, move = move, text = line, channel = "EMOTE" }
+    if how == "words" and (words or move and not target.alone and not step) then
+        if not (target.alone or step) or type(raw) ~= "table" then return prepared end
+        prepared.said = words -- words told already: the line around them is new, it is told whole
+        if not words or not FRP.wasTold("words", words) then return prepared end
+    end
+    prepared.text, prepared.channel = line, "EMOTE"
+    return prepared
 end
 
 -- A game emote aimed at someone, by name, without changing the target (PerformEmote's targetName). An NPC goes by the target
@@ -190,9 +208,12 @@ function FRP.sendGesture(target, prepared)
     if prepared.text then C_ChatInfo.SendChatMessage(prepared.text, prepared.channel, prepared.tongue and prepared.tongue[2]) end
     if type(raw) == "table" then -- generated: the pieces it is made of
         FRP.markPieces(raw)
-        raw = line
+        FRP.remember(prepared.kind, prepared.key)
+        if prepared.said then FRP.remember("words", prepared.said) end
+        played = prepared.key
+    else
+        saidAt[target.name .. "\n" .. raw] = time()
     end
-    saidAt[target.name .. "\n" .. raw] = time()
     FRP.meet(target.guid, target.full)
     FRP.visit(target.guid)
     FRP.greeted(target.guid)

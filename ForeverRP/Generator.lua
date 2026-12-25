@@ -271,6 +271,7 @@ for _, voices in pairs(FRP.VOICES) do
         for _, speech in pairs(voice.speech) do split(speech) end
     end
 end
+for _, tones in pairs(FRP.SHARED) do for _, list in pairs(tones) do split(list) end end
 local NO_VOICE = { speech = {}, manners = {} }
 local VOICE_SHARE = 0.5 -- of the speeches are those of one's own people
 
@@ -369,7 +370,9 @@ end
 local clock, said = 0, {}
 function FRP.markPieces(pieces)
     clock = clock + 1
-    for _, piece in ipairs(pieces) do said[piece] = clock end
+    for _, piece in ipairs(pieces) do
+        for _, part in ipairs(piece.parts or { piece }) do said[part] = clock end -- several manners made one
+    end
 end
 
 -- A piece that a trait likes comes twice as often.
@@ -378,9 +381,9 @@ local function weight(piece)
     return piece.w or 1
 end
 
-local function draw(pieces, flags, used, accept, more)
+local function draw(pieces, flags, used, accept, ...)
     local fitting = {}
-    for _, list in ipairs({ pieces, more }) do
+    for _, list in ipairs({ pieces, ... }) do
         for _, piece in ipairs(list) do
             if fits(piece, flags, used) and (not accept or accept(piece)) then fitting[#fitting + 1] = piece end
         end
@@ -404,10 +407,71 @@ function FRP.generatorPieces(gesture)
     return GREETINGS[gesture] and tone or tone.gestures[gesture]
 end
 
--- A step of a scene: one of its lines, whole, that is true here and now. The pieces it is made of: itself.
-function FRP.drawStep(scene, step, flags)
-    local piece = draw(FRP.SCENES[FRP.lang][scene][FRP.tone()][step], flags, {})
-    return piece and piece[1], { piece }
+-- The three texts in the order and between the signs of the language.
+local function assemble(act, manner, speech)
+    local grammar, line = FRP.grammar(), act[1]
+    if manner then
+        if manner.voiced then line = line .. grammar.voiced .. manner[1]
+        elseif grammar.mannerFirst then line = manner[1] .. grammar.comma .. line
+        else line = line .. grammar.comma .. manner[1] end
+    end
+    return speech and line .. grammar.open .. speech .. grammar.close or line .. grammar.stop
+end
+
+-- A manner that suits an act, whatever is said.
+local function goesWith(act, manner)
+    return not stutters(act[1], manner[1]) and not FRP.echoes(act[1], manner[1]) and (not manner.after or takes(act, manner.after))
+end
+
+-- Up to n manners as one, among these, those of one's people and those that suit any gesture (FRP.SHARED): none takes up, nor repeats, what another does.
+local function manners(own, race, flags, used, n, accept)
+    local whole
+    local last = FRP.grammar().last -- a form that can only stand right before the act
+    local shared = FRP.SHARED[FRP.lang] and FRP.SHARED[FRP.lang][FRP.tone()]
+    for _ = 1, n do
+        local one = draw(own, flags, used, function(piece)
+            return accept(piece) and not (whole and (piece.voiced or not goesWith(whole, piece) or last and last(whole[1]) and last(piece[1])))
+        end, race or {}, shared)
+        if not one then break end
+        if not whole and one.voiced then return one end
+        local before, after = whole and whole[1], one[1]
+        if before and last and last(before) then before, after = after, before end
+        local parts = whole and whole.parts or {}
+        parts[#parts + 1] = one
+        whole = { before and before .. FRP.grammar().comma .. after or after, uses = {}, parts = parts }
+    end
+    return whole
+end
+
+-- A step of a scene: one of its lines, whole, that is true here and now. The pieces it is made of: itself. Any of them but
+-- the one of the last time: what must not come back is the whole scene (FRP.chooseLine). richer: with as many manners, or one
+-- before what is said at its end.
+function FRP.drawStep(scene, step, flags, richer)
+    local fitting, latest, pool = {}, nil, {}
+    for _, piece in ipairs(FRP.SCENES[FRP.lang][scene][FRP.tone()][step]) do
+        if fits(piece, flags, {}) then
+            fitting[#fitting + 1] = piece
+            if said[piece] and (not latest or said[piece] > said[latest]) then latest = piece end
+        end
+    end
+    for _, piece in ipairs(fitting) do
+        if piece ~= latest or #fitting == 1 then for _ = 1, weight(piece) do pool[#pool + 1] = piece end end
+    end
+    local piece = pool[1] and pool[math.random(#pool)]
+    if not piece then return nil end
+    local line, grammar = piece[1], FRP.grammar()
+    local function ends(mark) return line:sub(-#mark) == mark end
+    local opens, spoken = line:find(grammar.open, 1, true)
+    local act, speech
+    local after = opens and ends(grammar.close .. grammar.stop) and grammar.stop or "" -- «...». in Russian
+    if after ~= "" then line = line:sub(1, -#after - 1) end
+    if opens and ends(grammar.close) then act, speech = { line:sub(1, opens - 1) }, line:sub(spoken + 1, -#grammar.close - 1)
+    elseif ends(grammar.stop) and not line:find(grammar.close:match("%S+"), 1, true) then act = { line:sub(1, -#grammar.stop - 1) } end
+    if richer == 0 or not act then return piece[1], { piece } end
+    local manner = manners({}, nil, flags, { voice = true }, speech and 1 or richer, function(one) -- its line may be silent, or not
+        return goesWith(act, one) and not (speech and (one.mute or FRP.echoes(speech, one[1])))
+    end)
+    return assemble(act, manner, speech) .. after, { piece }
 end
 
 -- A speech that is one question and nothing else.
@@ -425,17 +489,6 @@ function FRP.accent(race, tone, speech)
     speech = " " .. speech
     for _, rule in ipairs(accents.rules[bears == true and kind or bears]) do speech = speech:gsub(rule[1], rule[2], rule[3]) end
     return speech:sub(2)
-end
-
--- The three texts in the order and between the signs of the language.
-local function assemble(act, manner, speech)
-    local grammar, line = FRP.grammar(), act[1]
-    if manner then
-        if manner.voiced then line = line .. grammar.voiced .. manner[1]
-        elseif grammar.mannerFirst then line = manner[1] .. grammar.comma .. line
-        else line = line .. grammar.comma .. manner[1] end
-    end
-    return speech and line .. grammar.open .. speech .. grammar.close or line .. grammar.stop
 end
 
 -- What one's way and one's traits make one say, or do, alone or toward somebody.
@@ -456,31 +509,34 @@ local function ownActs(kind, gesture)
 end
 
 -- A line (markup still in it) and the pieces it is made of.
--- aloud: words are needed, unless the player wants none.
-function FRP.generate(gesture, flags, aloud)
+-- aloud: words are needed, unless the player wants none. richer: a manner in any case, of those shared too; one (1) or two (2), and one more
+-- when nothing is said; when only the words count (aloud), a sentence before or after them.
+-- roll: how much is said, when it is drawn beforehand.
+function FRP.generate(gesture, flags, aloud, richer, roll)
     local source, used = FRP.generatorPieces(gesture), {}
     local _, race = UnitRace("player")
     local voice = FRP.tr(FRP.VOICES)[race] or NO_VOICE
     local introducing = flags.present == true
-    local roll = math.random()
+    roll = roll or math.random()
     -- Restraint: act alone, act and manner, act and speech, seldom all three. An introduction gives a name.
     -- An NPC is mostly approached to talk.
     local quiet, silent = flags.npc and 0.2 or 0.3, flags.npc and 0.4 or 0.58
     local talk = FRP.setting("speech") -- how much one talks, as the player chose
     if talk == "few" then silent = 0.85 elseif talk == "many" then quiet, silent = 0.1, 0.2 elseif talk == "none" then silent = 1 end
     if flags.alone then quiet, silent = 0.45, math.max(silent, talk == "many" and 0.6 or 0.8) end -- one seldom talks to oneself
+    local onlyWords = aloud
     aloud = aloud and talk ~= "none"
     local personal = gesture == "npc" and FRP.wordsFor(flags.creature, FRP.tone()) -- someone everyone knows: one talks more
     local noticed = (gesture == "greet" or gesture == "friend") and flags.gear and FRP.gearTexts(flags.gear, "say")
     for i, text in ipairs(noticed or {}) do noticed[i] = FRP.spokenPiece(text) end
     if personal and talk ~= "none" then quiet, silent = quiet / 2, silent / 2 end
     local wantsSpeech = introducing or aloud or roll > silent
-    local wantsManner = introducing and roll > 0.7 or not introducing and (roll > quiet and roll <= silent or roll > 0.93)
+    local wantsManner = (richer or 0) > 0 or introducing and roll > 0.7 or not introducing and (roll > quiet and roll <= silent or roll > 0.93)
 
     local function opens(piece) return not ((introducing or aloud) and piece.mute) end
     -- Without words, an act that is no greeting by itself will not do, unless there is no other.
     local acts = ownActs(flags.alone and "alone" or "toward", gesture)
-    local act = talk == "none" and not introducing and draw(source.acts, flags, used, function(piece) return not piece.weak end, acts)
+    local act = (talk == "none" or (richer or 0) > 0 and not wantsSpeech) and not introducing and draw(source.acts, flags, used, function(piece) return not piece.weak end, acts)
         or draw(source.acts, flags, used, opens, acts)
     if not act then return nil end -- a pack that has none for this moment
     if act.weak then wantsSpeech = true end
@@ -498,16 +554,20 @@ function FRP.generate(gesture, flags, aloud)
     local calling = #mine > 0 and math.random() < OWN_LEAST + OWN_SHARE * #mine and draw(ownSpeech(mine), flags, used, answers)
     local speech = wantsSpeech and (named or remark or recalled or calling or own and math.random() < VOICE_SHARE and draw(own, flags, used, answers)
         or draw(source.speech, flags, used, answers)) or nil
-    local spoken = speech and FRP.accent(race, FRP.tone(), speech == remark and FRP.framed("say", speech[1]) or speech[1])
+    local spoken = speech and FRP.accent(race, FRP.tone(), speech == remark and FRP.framed("say", speech[1])
+        or onlyWords and (richer or 0) > 0 and FRP.framed("words", speech[1], richer) or speech[1])
 
     local function follows(piece) -- a manner that suits the act and the speech
-        if stutters(act[1], piece[1]) or FRP.echoes(act[1], piece[1]) or piece.after and not takes(act, piece.after) then return false end
+        if not goesWith(act, piece) then return false end
         if not speech then return not (piece.voiced or piece.loud or piece.asks) end
         local exclaims = spoken:find("!") or spoken:find("！", 1, true)
         return not (piece.mute or piece.loud and not exclaims or piece.quiet and exclaims
             or piece.asks and not asks(speech[1]) or FRP.echoes(speech[1], piece[1]))
     end
-    local manner = wantsManner and draw(source.manners, flags, used, follows, voice.manners) or nil
+    local manner = nil
+    if flags.alone and (richer or 0) > 0 then used.voice = true end -- some acts done alone are silent ones, or sung
+    if wantsManner and (richer or 0) > 0 then manner = manners(source.manners, voice.manners, flags, used, speech and richer or richer + 1, follows)
+    elseif wantsManner then manner = draw(source.manners, flags, used, follows, voice.manners) end
 
     local pieces = { act }
     pieces[#pieces + 1] = manner

@@ -7,6 +7,9 @@ FRP.addLanguage("pt", {
         noble = {
             weather = {
                 acts = {
+                    { "espera a tempestade de areia passar", "sand" },
+                    { "dá as costas ao vento de areia", "sand", nil, "body" },
+                    { "baixa a cabeça sob o vento de areia", "sand", nil, "head" },
                     { "puxa a gola para se guardar da chuva", "rain", nil, "body" },
                     { "deixa a chuva escorrer pelo rosto sem se queixar", "rain", nil, "face" },
                     { "enxuga a chuva da testa com as costas da mão", "rain", nil, "hand face" },

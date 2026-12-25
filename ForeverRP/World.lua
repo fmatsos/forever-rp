@@ -63,16 +63,61 @@ end
 
 ---------------------------------------------------------------- The same thing, never said twice alike
 
+-- The last thousand texts of each kind are remembered from one session to the next, and drawn again as long as another is found: of a
+-- thousand in a row, 950 at least are unlike any other (dev/test_variety.lua). ForeverRPCharDB.drawn[kind] = { hash, ... }, the latest last.
+-- The first tries are plain; the next ones may put more parts together, then more again: richer = 0, 1, 2.
+local REMEMBERED, TRIES, PLAIN, RICH = 1000, 40, 5, 15
+local function hash(text)
+    local sum = 0
+    for i = 1, #text do sum = (sum * 31 + text:byte(i)) % 2147483647 end
+    return sum
+end
+local times = {} -- kind -> hash -> how many of those remembered
+local function told(kind)
+    if not times[kind] then
+        times[kind] = {}
+        for _, key in ipairs(FRP.charTable("drawn")[kind] or {}) do times[kind][key] = (times[kind][key] or 0) + 1 end
+    end
+    return times[kind]
+end
+function FRP.wasTold(kind, text) return told(kind)[hash(text)] ~= nil end
+local worn = {} -- kind -> the last draw found nothing new among the plain ones: only one is tried first, the next time
+-- draw(richer) -> text, and what goes with it. The first text not told lately, else the one told least; nil when there is none.
+function FRP.unsaid(kind, draw)
+    local known, best, with, least = told(kind), nil, nil, nil
+    for try = worn[kind] and PLAIN or 1, TRIES do
+        worn[kind] = try > PLAIN
+        local text, more = draw(try <= PLAIN and 0 or try <= RICH and 1 or 2)
+        if not text then break end
+        local n = known[hash(text)] or 0
+        if not least or n < least then best, with, least = text, more, n end
+        if n == 0 then break end
+    end
+    return best, with
+end
+function FRP.remember(kind, text)
+    local known, drawn, key = told(kind), FRP.charTable("drawn"), hash(text)
+    drawn[kind] = drawn[kind] or {}
+    table.insert(drawn[kind], key)
+    known[key] = (known[key] or 0) + 1
+    if #drawn[kind] > REMEMBERED then
+        local oldest = table.remove(drawn[kind], 1)
+        known[oldest] = known[oldest] > 1 and known[oldest] - 1 or nil
+    end
+end
+
 -- FRP.FRAMES[lang][kind] = { open, close }, lists by tone: short sentences that go before or after any text of that kind ("say" to
--- someone who wears a fine piece, "gear", "book", "death" in the journal). One of them most of the time, both now and then, none that
+-- someone who wears a fine piece, "gear", "book", "death" in the journal, "page" around any draft already told: Journal.lua; "words" around what is said, when nothing else is written). One of them most of the time, both now and then, none that
 -- repeats a word, nor one heard lately.
 local ALONE, BOTH, ROOM = 0.15, 0.2, 200 -- shares of the draws; bytes the chat keeps for what is said, with its frame
 local heard, turn = {}, 0
-local function frame(list, text, kind)
+local SPOKEN = { say = true, words = true } -- the others are written in the journal
+local function frame(list, text, kind, anyOne)
     local best, oldest = {}, nil
     for _, sentence in ipairs(list) do
-        if (kind ~= "say" or #text + #sentence < ROOM) and not FRP.echoes(text, sentence) then
-            local last = heard[sentence] or 0
+        if (not SPOKEN[kind] or #text + #sentence < ROOM) and not FRP.echoes(text, sentence)
+            and not text:find(sentence, 1, true) then -- one of short words echoes nothing, not even itself
+            local last = anyOne and 0 or heard[sentence] or 0
             if not oldest or last < oldest then best, oldest = {}, last end
             if last == oldest then best[#best + 1] = sentence end
         end
@@ -81,20 +126,27 @@ local function frame(list, text, kind)
     if not drawn then return nil end
     turn = turn + 1
     heard[drawn] = turn
-    return kind == "say" and drawn or FRP.renderGesture(drawn, 2, {}) -- what is said is rendered with its line
+    return SPOKEN[kind] and drawn or FRP.renderGesture(drawn, 2, {}) -- what is said is rendered with its line
 end
-function FRP.framed(kind, text)
-    local frames, roll = FRP.FRAMES[FRP.lang] and FRP.FRAMES[FRP.lang][kind], math.random()
+-- richer: 1, one before and one after in any case; 2, up to two. Any of them then, heard lately or not. tone: another than one's own.
+function FRP.framed(kind, text, richer, tone)
+    local more = (richer or 0) > 0
+    local frames, roll = FRP.FRAMES[FRP.lang] and FRP.FRAMES[FRP.lang][kind], more and 1 or math.random()
     if not frames or roll < ALONE then return text end
-    local tone, space, side = FRP.tone(), FRP.space(), math.random(2)
-    local asks = kind == "say" and (text:find("%?$") or text:find("？", -3, true)) -- a question waits for its answer
+    local space, side = FRP.space(), math.random(2)
+    tone = tone or FRP.tone()
+    local asks = SPOKEN[kind] and (text:find("%?$") or text:find("？", -3, true)) -- a question waits for its answer
     if asks then side = 1 end
     if roll > 1 - BOTH or side == 1 then
-        local before = frame(frames.open[tone], text, kind)
+        local before = frame(frames.open[tone], text, kind, more)
+        text = before and before .. space .. text or text
+        before = richer == 2 and math.random(3) > 1 and frame(frames.open[tone], text, kind, true)
         text = before and before .. space .. text or text
     end
     if not asks and (roll > 1 - BOTH or side == 2) then
-        local after = frame(frames.close[tone], text, kind)
+        local after = frame(frames.close[tone], text, kind, more)
+        text = after and text .. space .. after or text
+        after = richer == 2 and math.random(3) > 1 and frame(frames.close[tone], text, kind, true)
         text = after and text .. space .. after or text
     end
     return text

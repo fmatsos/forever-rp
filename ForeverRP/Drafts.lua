@@ -161,9 +161,14 @@ local function lastPage(death)
     fell = nil
     local source = texts() and texts().last
     if not source or not wanted("Deaths", true) then return end
-    local how = write(any(source[death.cause or "unknown"]), { killer = death.killer })
-    local space = FRP.space()
-    FRP.addDraft(write(any(source.opening), {}) .. space .. how .. space .. write(any(source.closing), {}), death.moment, { kind = "last" })
+    local text = FRP.unsaid("last", function(richer)
+        local how = write(any(source[death.cause or "unknown"]), { killer = death.killer })
+        local parts = { write(any(source.opening), {}), how, write(any(source.closing), {}) }
+        local more = richer > 0 and write(any(source.closing), {})
+        if more and not FRP.echoes(parts[3], more) then parts[4] = more end -- told already: closed in two sentences
+        return table.concat(parts, FRP.space())
+    end)
+    FRP.addDraft(text, death.moment, { kind = "last" })
 end
 FRP.on("PLAYER_LOGOUT", function() -- gone before the second had passed
     if not fell or not FRP.hardcore() then return end

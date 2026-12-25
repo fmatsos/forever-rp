@@ -4,6 +4,7 @@ local day_ = "2026-11-21"
 function date(format, at) return format == "%Y-%m-%d" and day_ or "2026-12-21 12:00:00" end
 local function tones(text) local t = {} for _, tone in ipairs(FRP.TONES) do t[tone] = { text } end return t end
 local function act(text) return { text, needs = {}, no = {}, uses = {}, w = 1000 } end
+FRP.FRAMES.fr.page = nil -- the texts bare, even told twice
 FRP.WAY_TEXTS.fr = { taken = tones("Une voie."), changed = tones("Une autre voie.") }
 for _, way in ipairs({ "light", "aegis", "retribution" }) do
     FRP.WAY_TEXTS.fr[way] = { legend = { "{Il|Elle} suit " .. way .. "." }, note = { "Note " .. way .. "." }, say = { { "Dis " .. way .. ".", "Dites " .. way .. "." } },

@@ -19,7 +19,7 @@ if (locale === "frFR" && !process.argv[3]) {
     console.log("FAIL", problem);
   }
 }
-for (const test of readdirSync(here).filter((f) => /^test_.*\.lua$/.test(f) && (locale === "frFR" || f === "test_language.lua") && (!process.argv[3] || f === process.argv[3])).sort()) {
+for (const test of readdirSync(here).filter((f) => /^test_.*\.lua$/.test(f) && (locale === "frFR" || /^test_(language|variety)\.lua$/.test(f)) && (!process.argv[3] || f === process.argv[3])).sort()) {
   try {
     loadAddon(locale).runFile(test);
     console.log(locale, "ok  ", test);

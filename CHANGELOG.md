@@ -17,6 +17,12 @@ What changes for the player, version by version.
 - **Nineteen new facts in the legend**: the summit of each craft, the heroes of the Darkspear Islands, the high ranks of war. The day one reaches the
   summit of a craft or a high rank, the journal has a page for it.
 
+### Changed
+
+- **Hardly ever the same text twice**: of a thousand gestures, scenes or pages in the same circumstances, at least 950 are unlike any other. The
+  addon remembers what you have already said, from one session to the next, and once the usual lines are used up it combines them with new manners and
+  sentences, in the nine languages.
+
 ### Known limits
 
 - Nothing of this has been seen in game yet: neither the long stories, nor the way read from the talents, nor what the legacy suggests, nor the ranks of war,

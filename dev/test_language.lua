@@ -199,7 +199,7 @@ do
             for _, source in ipairs(list) do name(source, "item", what .. " " .. kind) end
         end end
     end
-    for _, kind in ipairs({ "say", "gear", "book", "death" }) do for _, side in ipairs({ "open", "close" }) do for _, tone in ipairs(FRP.TONES) do
+    for _, kind in ipairs({ "say", "gear", "book", "death", "page", "words" }) do for _, side in ipairs({ "open", "close" }) do for _, tone in ipairs(FRP.TONES) do
         local list = FRP.FRAMES[LANG][kind][side][tone]
         assert(#list >= 12, kind .. " " .. side .. " " .. tone .. ": " .. #list)
         for _, source in ipairs(list) do checkDraft(source, "frame " .. kind) end
@@ -397,6 +397,20 @@ for tone, source in pairs(FRP.PIECES[LANG]) do
     for gesture, own in pairs(source.gestures) do sources[tone .. " " .. gesture] = own end
 end
 for tone, gestures in pairs(FRP.SOLO[LANG] or {}) do for gesture, own in pairs(gestures) do sources["alone " .. tone .. " " .. gesture] = own end end
+-- The manners that suit any gesture, any scene and anybody: without condition, five for each thing they take up, and few that open alike.
+for _, tone in ipairs(FRP.TONES) do
+    local list, by, openings = FRP.SHARED[LANG][tone], {}, {}
+    sources["shared " .. tone] = { acts = {}, manners = list, speech = {} }
+    for _, piece in ipairs(list) do
+        local where, thing, opening = "shared " .. tone .. ": " .. piece[1], piece.uses[1], piece[1]:match("^[^%s']+")
+        assert(#piece.needs + #piece.no == 0 and #piece.uses == 1 and not piece[1]:find("{") and not piece.voiced and not piece.after, where)
+        assert((thing == "voice") == (piece.mute == true), "voice is mute: " .. where)
+        assert(#piece[1] <= (FRP.GRAMMAR[LANG].mannerFirst and 45 or LANG == "ru" and 60 or 40), "long: " .. where)
+        by[thing], openings[opening] = (by[thing] or 0) + 1, (openings[opening] or 0) + 1
+        assert(FRP.GRAMMAR[LANG].mannerFirst or openings[opening] <= 10, "opens like ten others: " .. where)
+    end
+    for _, thing in ipairs({ "face", "hand", "eyes", "head", "body", "voice" }) do assert((by[thing] or 0) >= 5, "shared " .. tone .. ": " .. (by[thing] or 0) .. " " .. thing) end
+end
 for race, voice in pairs(FRP.VOICES[LANG]) do -- the voices: same rules, no act
     for gesture, speech in pairs(voice.speech) do sources[race .. " " .. gesture] = { acts = {}, manners = {}, speech = speech } end
     sources[race] = { acts = {}, manners = voice.manners, speech = {} }

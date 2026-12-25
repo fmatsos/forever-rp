@@ -7,6 +7,8 @@ FRP.addLanguage("fr", {
         noble = {
             weather = {
                 acts = {
+                    { "reste droit[|e] dans la bourrasque de sable", "sand", nil, "body" },
+                    { "laisse passer la tempête de sable", "sand" },
                     { "offre un instant son visage à la pluie", "rain", nil, "face" },
                     { "essuie d'un revers de main l'eau qui lui coule dans les yeux", "rain", nil, "hand eyes" },
                     { "presse ses manches lourdes d'eau", "rain", nil, "hand" },
@@ -186,6 +188,8 @@ FRP.addLanguage("fr", {
         rough = {
             weather = {
                 acts = {
+                    { "courbe l'échine sous le vent de sable", "sand", nil, "body" },
+                    { "fait tomber le sable de ses frusques", "sand", nil, "hand" },
                     { "jure contre la flotte qui lui dégouline dans le cou", "rain", nil, "voice face", mute = true },
                     { "tord un pan de ses frusques pour en chasser l'eau", "rain", nil, "hand" },
                     { "s'ébroue comme un vieux clébard", "rain", nil, "body" },
@@ -364,6 +368,8 @@ FRP.addLanguage("fr", {
         mysterious = {
             weather = {
                 acts = {
+                    { "tourne le dos au vent de sable", "sand", nil, "body" },
+                    { "écoute crisser le sable", "sand", nil, "head" },
                     { "écoute ce que murmure la pluie", "rain", nil, "head" },
                     { "regarde l'eau effacer ses traces", "rain", nil, "eyes" },
                     { "laisse une goutte rouler au creux de sa main", "rain", nil, "hand" },

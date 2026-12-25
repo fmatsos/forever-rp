@@ -8,7 +8,7 @@ D.hearth, D.mount = tones("{place}. Foyer."), tones("En selle.")
 D.duel_won, D.duel_lost, D.duel_mortal, D.mourning = tones("{names}, vaincu."), tones("{names}, vainqueur."), tones("{names}, mort au duel."), tones("{names} n'est plus.")
 D.last = { opening = { "Une autre main." }, closing = { "Livre clos." }, creature = { "{killer}. Une bête." }, pack = { "{killer}. En nombre." }, player = { "Un ennemi." },
     fall = { "Une chute." }, drowning = { "L'eau." }, fire = { "Le feu." }, slime = { "La vase." }, fatigue = { "Le large." }, unknown = { "Nul ne sait." } }
-FRP.MOMENTS.fr = {}
+FRP.MOMENTS.fr, FRP.FRAMES.fr.page = {}, nil -- the texts bare, even told twice
 fire("ADDON_LOADED", "ForeverRP")
 fire("PLAYER_LOGIN")
 mounted = false
