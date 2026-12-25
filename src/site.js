@@ -164,7 +164,7 @@
     Object.values(cast).filter(a => beat.contains(a.el) && !a.f).forEach(a => a.play(a.rest));
   };
   const progress = () => html.style.setProperty("--xp", Math.min(1, scrollY / Math.max(1, $("main").offsetHeight - innerHeight)));
-  const ends = () => body.classList.toggle("at-end", $("footer").getBoundingClientRect().top < innerHeight * .8);
+  const ends = () => body.classList.toggle("at-end", $("footer").getBoundingClientRect().top < innerHeight * .97);
 
   if (walk) {
     let vw, vh, dwell, pace, wide, x = 0, at = 0, moving = false, stopped = 0, arrived = null, last = 0;
@@ -173,9 +173,16 @@
     const layout = () => { const y = at; vw = html.clientWidth; vh = innerHeight; dwell = vh * .5; pace = vh * 1.1; wide = vw + vh * .45; html.style.setProperty("--long", (beats.length - 1) * (dwell + pace) + dwell + vh + "px"); return y; };
     layout(); at = x = want(scrollY);
     addEventListener("resize", layout);
-    const go = (i, smooth = true) => scrollTo({ top: stop(i), behavior: smooth ? "smooth" : "instant" });
+    const world = $(".world");
+    let leaping = false;
+    const go = async (i, smooth = true) => { // to the next place on foot, further in the blink of an eye
+      if (!smooth || Math.abs(i - x) <= 1.3) { scrollTo({ top: stop(i), behavior: smooth ? "smooth" : "instant" }); return; }
+      leaping = true; world.classList.add("leap"); await wait(300);
+      scrollTo({ top: stop(i), behavior: "instant" }); x = want(scrollY); walker.play("stand"); walker.el.classList.remove("back"); place(); await wait(120);
+      world.classList.remove("leap"); leaping = false;
+    };
     const place = () => {
-      beats.forEach((b, i) => { b.style.transform = `translateX(${(i - x) * wide}px)`; });
+      beats.forEach((b, i) => { b.style.transform = `translateX(${(i - x) * wide}px)`; b.style.setProperty("--slip", (x - i) * vw * .035 + "px"); b.style.setProperty("--near", Math.max(0, Math.min(1, 1 - (Math.abs(i - x) - .1) * 3.4)).toFixed(3)); });
       const i = Math.floor(x), f = x - i, spot = n => parseFloat(LEFT[beats[Math.min(n, beats.length - 1)].id] ?? 0);
       walker.el.style.left = (spot(i) * (1 - f) + spot(i + 1) * f) + "px";
       walker.el.style.bottom = (FLOOR[beats[i].id] * (1 - f) + FLOOR[beats[Math.min(i + 1, beats.length - 1)].id] * f) + "px";
@@ -198,7 +205,12 @@
       if (!moving && arrived !== here && Math.abs(x - Math.round(x)) < .02) { arrived = here; arrive(here); }
       requestAnimationFrame(step);
     });
-    addEventListener("scroll", () => { progress(); ends(); }, { passive: true });
+    // nobody stays between two places: once the scroll rests, Borin walks on to the one he was heading for
+    let resting, touching = false, before = scrollY, heading = 1;
+    const rest = () => { clearTimeout(resting); resting = setTimeout(() => { const y = want(scrollY), f = y % 1; if (touching || leaping || f < .001) return; go(heading > 0 ? (f > .12 ? Math.ceil(y) : Math.floor(y)) : (f < .88 ? Math.floor(y) : Math.ceil(y))); }, 260); };
+    addEventListener("touchstart", () => { touching = true; }, { passive: true });
+    for (const e of ["touchend", "touchcancel"]) addEventListener(e, () => { touching = false; rest(); }, { passive: true });
+    addEventListener("scroll", () => { progress(); ends(); if (Math.abs(scrollY - before) > 1) heading = Math.sign(scrollY - before); before = scrollY; rest(); }, { passive: true });
     const byHash = (hash, smooth) => { const i = beats.findIndex(b => "#" + b.id === hash); if (i < 0) return false; go(i, smooth); return true; };
     addEventListener("click", e => { const a = e.target.closest("a[href^='#']"); if (a && byHash(a.hash, true)) { e.preventDefault(); history.replaceState(null, "", a.hash); } });
     addEventListener("focusin", e => { const i = beats.indexOf(e.target.closest(".beat")); if (i >= 0 && Math.abs(want(scrollY) - i) > .05) go(i, false); });
@@ -208,5 +220,7 @@
     beats.forEach(b => look.observe(b));
     addEventListener("scroll", () => { progress(); ends(); }, { passive: true });
   }
+  if (walk) ink.textContent = when.textContent = ""; // written once there
+  matchMedia("(max-height: 479px)").addEventListener("change", () => location.reload());
   progress(); ends();
 })();

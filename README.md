@@ -13,6 +13,10 @@ Without script, or with the animations off, the same scenes stand one under the 
 - The journal is the window of the addon, `ForeverRP/JournalFrame.lua`: same book, same buttons, same places.
 - `samples/`: real lines of the addon, each with the emote the addon gives it; Brenna's answers; a thousand greetings in a row.
 - `tools/assets.py` (with `cut.py`, `blpread.py`): how the images were cut from the textures of the client.
+- `tools/world/`: how the places were filmed, in Loch Modan as the client has it. `bundle.py <scene>` gathers the ground, the buildings and
+  what stands on them around a spot (`scenes.json`), `world.html` draws them, `plate.mjs` takes the picture (`plates.json`: camera and light),
+  `finish.py` adds the sky and blurs what is far.
+- `tools/review/`: `review.mjs URL` measures what covers what, in every scene at twelve sizes; `trans.mjs URL` takes frames of the walk.
 - `tools/film/`: how the actors were filmed. `view.html` draws a model of the client (`f/<file id>`, textures in `tex/`) in one of its own
   animations, `film.mjs <actor>` takes the frames, `pack.py` makes the sheets and `src/actors.json`. `actors.json`: who wears what.
 

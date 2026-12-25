@@ -23,7 +23,7 @@
 <script>
 /* the walk is for those who let things move; the others, and pages without script, get the same scenes one under the other */
 (() => { let m; try { m = localStorage.getItem("site-motion"); } catch (e) { /* private browsing */ }
-const moves = (m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on")) === "on";
+const moves = (m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on")) === "on" && !matchMedia("(max-height: 479px)").matches; // a phone lying down: no height for the walk
 document.documentElement.classList.add("js", moves ? "walk" : "still"); })();
 </script>
 </head>
@@ -44,14 +44,14 @@ document.documentElement.classList.add("js", moves ? "walk" : "still"); })();
 <div class="world">
 
 <section class="beat" id="road" data-name="[[The road||La route]]">
-<picture class="land"><source type="image/avif" srcset="{{root}}assets/road-1920.avif"><img src="{{root}}assets/road-1920.webp" alt="" width="1920" height="738" fetchpriority="high"></picture>
+<div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-road.avif"><img src="{{root}}assets/place-road.webp" alt="" width="1920" height="794" fetchpriority="high"></picture></div></div>
 <div class="title"><h1>{{f:Forever RP}}</h1><p>[[{{f:Your character has a story.}}<br>{{f:Give them a voice.}}||{{f:Votre personnage a une histoire.}}<br>{{f:Donnez-lui la parole.}}]]</p></div>
 {{actor:borin-wave:me}}
 <p class="hint js-only" aria-hidden="true">{{f:[[Scroll: Borin sets off||Défilez : Borin se met en route]]}}</p>
 </section>
 
-<section class="beat" id="tavern" data-name="[[The hall||La grande salle]]">
-<img class="land" src="{{root}}assets/hall-1920.webp" alt="" width="1920" height="737" loading="lazy">
+<section class="beat" id="tavern" data-name="[[The inn||L'auberge]]">
+<div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-tavern.avif"><img src="{{root}}assets/place-tavern.webp" alt="" width="1920" height="794" loading="lazy"></picture><i class="glow" style="left:56.3%;top:43.5%;width:17.0%"></i><i class="fire" style="left:55.552%;top:43.67%;width:2.8899999999999997%;animation-delay:-0.3s,-0.3s"></i><i class="fire" style="left:57.116%;top:43.602%;width:2.72%;animation-delay:-0.9s,-0.9s"></i><i class="fire" style="left:56.3%;top:43.16%;width:3.9099999999999997%;animation-delay:0s,0s"></i></div></div>
 <div class="title"><h2>{{f:[[One click: he acts, he speaks||Un clic : il joue, il parle]]}}</h2></div>
 {{actor:borin-stand:me}}
 {{actor:brenna-stand:them}}
@@ -63,7 +63,7 @@ document.documentElement.classList.add("js", moves ? "walk" : "still"); })();
 </section>
 
 <section class="beat" id="camp" data-name="[[The camp||Le bivouac]]">
-<picture class="land"><source type="image/avif" srcset="{{root}}assets/camp.avif"><img src="{{root}}assets/camp.webp" alt="" width="1355" height="968" loading="lazy"></picture>
+<div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-camp.avif"><img src="{{root}}assets/place-camp.webp" alt="" width="1920" height="794" loading="lazy"></picture><i class="glow" style="left:40.2%;top:89%;width:40%"></i><i class="fire" style="left:38.6%;top:89.4%;width:7.2%;animation-delay:-0.3s,-0.3s"></i><i class="fire" style="left:42.0%;top:89.2%;width:6.4%;animation-delay:-0.9s,-0.9s"></i><i class="fire" style="left:40.2%;top:87.8%;width:10.0%;animation-delay:0s,0s"></i></div></div>
 <div class="title"><h2>{{f:[[At night, his journal writes itself||Le soir, son journal s'écrit]]}}</h2></div>
 {{actor:borin-sit:me}}
 <div class="book" data-book>
@@ -77,7 +77,7 @@ document.documentElement.classList.add("js", moves ? "walk" : "still"); })();
 </section>
 
 <section class="beat" id="town" data-name="[[The town||La ville]]">
-<img class="land" src="{{root}}assets/dalaran-1920.webp" alt="" width="1920" height="738" loading="lazy">
+<div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-town.avif"><img src="{{root}}assets/place-town.webp" alt="" width="1920" height="794" loading="lazy"></picture></div></div>
 <div class="title"><h2>{{f:[[His deeds become rumours||Ses exploits deviennent des rumeurs]]}}</h2></div>
 {{actor:borin-stand:me}}
 {{actor:stout-talk:them near}}
@@ -91,7 +91,7 @@ document.documentElement.classList.add("js", moves ? "walk" : "still"); })();
 </section>
 
 <section class="beat" id="install" data-name="[[Your quest||Votre quête]]">
-<img class="land" src="{{root}}assets/coast-1920.webp" alt="" width="1920" height="737" loading="lazy">
+<div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-quest.avif"><img src="{{root}}assets/place-quest.webp" alt="" width="1920" height="794" loading="lazy"></picture></div></div>
 {{actor:borin-stand:me}}
 {{actor:captain-stand:them}}
 <img class="mark" src="{{root}}assets/mark.webp" alt="" width="99" height="380" loading="lazy">
