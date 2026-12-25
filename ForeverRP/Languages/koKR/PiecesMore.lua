@@ -83,7 +83,7 @@ add("noble", "farewell", "speech", {
     { "부르시면 언제든 다시 오겠습니다." },
     { "날이 찹니다. 옷깃을 단단히 여미십시오.", "cold", "undead", w = 2 },
     { "더위에 지치지 않도록 쉬어 가며 지내십시오.", "hot", "undead", w = 2 },
-    { "동족의 벗이여, 우리 고향에 늘 복이 깃들기를.", "samepeople", "npc", w = 3 },
+    { "동족이여, 우리 고향에 늘 복이 깃들기를.", "samepeople", "npc", w = 3 },
     { "낚싯대 끝에 늘 묵직한 손맛이 있기를.", "fisher", w = 3 },
 })
 
@@ -94,7 +94,7 @@ add("rough", "toast", "acts", {
     { "자기 잔을 {target}의 손에 떠안기고 술병째 치켜든다", nil, "mounted", "hand mug contact while" },
     { "이로 마개를 뽑은 술병을 {target}에게 먼저 내민다", nil, "selfundead", "hand mug face while" },
     { "{target}에게 눈짓하고 단숨에 잔을 털어 넣는다", nil, nil, "eyes mug while", mute = true },
-    { "도끼 자루로 바닥을 쿵 찧고 {target}에게 건배를 외친다", "axe", "mounted", "hand mug voice while", w = 3, mute = true },
+    { "도낏자루로 바닥을 쿵 찧고 {target}에게 건배를 외친다", "axe", "mounted", "hand mug voice while", w = 3, mute = true },
     { "장갑 낀 주먹으로 잔을 움켜쥐고 {target}에게 치켜든다", "gloves", nil, "hand mug while", w = 2 },
     { "안장 너머로 {target}에게 술병을 불쑥 내민다", "mounted", nil, "hand mug while", w = 3 },
     { "찬 손을 비비고는 {target}의 잔에 독한 술을 콸콸 붓는다", "cold", "mounted", "hand mug cold while", w = 2 },
@@ -125,7 +125,7 @@ add("rough", "victory", "speech", {
     { "네 몫까지 팰 뻔했다." },
     { "손발이 척척 맞더라." },
     { "드워프 주먹 맵다는 말, 진짜더라.", "dwarf", "selfdwarf", w = 3 },
-    { "꼬마야, 제법인데?", "younger", "npc", w = 2 },
+    { "풋내기치고는 제법인데?", "younger", "npc", w = 2 },
     { "이 추위에 몸 한번 잘 데웠네.", "cold", "selfundead", w = 2 },
     { "밤잠 설친 보람은 있네.", "night", "selfundead", w = 2 },
 })
@@ -164,7 +164,7 @@ add("rough", "farewell", "speech", {
     { "어디 가서 맞고 다니지 마." },
     { "질질 끄는 건 질색이야. 간다!" },
     { "밥은 챙겨 먹고 살아라.", nil, "undead selfundead" },
-    { "꼬마야, 겁 없이 나대지 마라.", "younger", "npc", w = 3 },
+    { "애송이, 겁 없이 나대지 마라.", "younger", "npc", w = 3 },
     { "동족끼리 또 보겠지. 잘 있어.", "samepeople", w = 2 },
     { "숲에서 길 잃고 징징대지 마.", "woods", "npc", w = 2 },
     { "아침부터 얼굴 봤으니 됐다. 간다.", "morning", w = 2 },

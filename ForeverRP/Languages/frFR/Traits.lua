@@ -20,7 +20,7 @@ FRP.addLanguage("fr", { traits = {
             { "Un bon ragoût, et me voilà d'aplomb pour la semaine.", "Peu de choses me réconfortent autant qu'un plat longuement mijoté." },
             { "Si ça manque de sel, je le dis. J'y peux rien.", "Je ne sais pas taire qu'un plat manque de sel. Pardonnez-le-moi." },
             { "La bonne cuisine, je la flaire de loin. Jamais raté mon coup.", "J'ai le nez fin pour les bonnes marmites, et j'en suis assez [fier|fière]." },
-            { "Dis-moi ce qu'on mange chez toi, et je t'écoute jusqu'au soir.", "Parlez-moi des plats de votre pays, et vous aurez toute mon attention." },
+            { "Dis-moi ce qu'on mange chez toi, et je t'écoute pendant des heures.", "Parlez-moi des plats de votre pays, et vous aurez toute mon attention." },
         },
         alone = {
             think = { { "se remémore en fermant à demi les yeux le goût d'un ragoût", nil, nil, "eyes" }, { "cherche l'épice qui manquait à une sauce d'autrefois", nil, nil, "head" } },
@@ -67,7 +67,7 @@ FRP.addLanguage("fr", { traits = {
             { "Trois jours au même endroit, et j'ai des fourmis dans les jambes.", "Je ne sais guère tenir en place plus de quelques jours." },
             { "Chez moi, c'est là où je pose mon sac.", "Je me sens chez moi partout où je pose mon bagage." },
             { "Si tu connais un chemin que personne prend, je suis [preneur|preneuse].", "Si vous connaissez un sentier oublié, je serais ravi[|e] de l'apprendre." },
-            { "Un bout de carte, et je suis content[|e] pour la soirée.", "Une carte me tient compagnie mieux que bien des livres." },
+            { "Un bout de carte, et je suis content[|e] pour des heures.", "Une carte me tient compagnie mieux que bien des livres." },
             { "Le retour ? J'y penserai quand j'aurai vu le bout.", "Je songe rarement au retour avant d'avoir vu le bout du chemin." },
         },
         alone = {
@@ -90,7 +90,7 @@ FRP.addLanguage("fr", { traits = {
         say = {
             { "Moi, je veux piger comment ça marche avant d'y toucher.", "J'aime comprendre une chose avant d'y porter la main." },
             { "Je retiens des tas de trucs qui servent à rien, et j'aime ça.", "Ma tête est pleine de savoirs inutiles, et je les chéris tous." },
-            { "Un mot que je connais pas, ça me gratte jusqu'au soir.", "Un mot inconnu me tourmente tant que je n'en sais pas le sens." },
+            { "Un mot que je connais pas, ça me gratte pendant des heures.", "Un mot inconnu me tourmente tant que je n'en sais pas le sens." },
             { "Ce que t'as dans le crâne, aucun voleur te le fauchera.", "Nul voleur ne peut emporter ce que l'on a appris." },
             { "Je me suis planté[|e] souvent. Chaque fois, j'ai appris un truc.", "Mes erreurs m'ont instruit[|e] bien davantage que mes succès." },
         },
@@ -232,7 +232,7 @@ FRP.addLanguage("fr", { traits = {
             "Quand je prête, je note à qui. La mémoire des emprunteurs est si courte.",
         },
         say = {
-            { "Le premier prix, je le paie jamais. Question de principe.", "Le prix annoncé n'est, à mes yeux, qu'une première proposition." },
+            { "Le prix qu'on m'annonce, je le paie jamais. Question de principe.", "Le prix annoncé n'est, à mes yeux, qu'une première proposition." },
             { "La tournée générale, c'est pas mon genre.", "Je laisse volontiers à d'autres l'honneur de régaler." },
             { "Mon sac, je l'ai rapiécé trois fois. Et j'en suis [fier|fière].", "Je fais durer mes affaires, et j'en tire quelque fierté." },
             { "Je jette rien. Même un clou tordu, ça se redresse.", "Je ne jette rien : tout finit par resservir un jour." },

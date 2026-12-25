@@ -60,7 +60,7 @@ add("noble", "thanks", "speech", {
     { "Permita-me dizer o quanto isso vale para mim." },
     { "Guardarei este gesto com carinho." },
     { "O mundo precisa de mais gente assim. [Grato|Grata]." },
-    { "Tão jovem e tão generos{o|a}. [Obrigado|Obrigada].", "younger", nil, w = 2 },
+    { "Mal começou a andar por aí e já ajuda assim. [Obrigado|Obrigada].", "younger", nil, w = 2 },
     { "Poder contar com os nossos é um tesouro. [Obrigado|Obrigada].", "guild", nil, w = 2 },
     { "Não se espera tanto de quem mal nos conhece. [Grato|Grata].", "stranger", nil, w = 2 },
     { "Sua mesa e seu teto acolhem como um lar. [Obrigado|Obrigada].", "innkeeper", nil, w = 3 },
@@ -104,7 +104,7 @@ add("rough", "toast", "speech", {
     { "Que amanhã a ressaca poupe a gente.", nil, "selfundead" },
     { "À poeira que você ainda vai engolir.", "younger", nil, w = 2 },
     { "Chega mais. Bebida não pergunta nome.", "stranger", nil, w = 2 },
-    { "Às botas, que já pisaram em muita porcaria.", "boots outdoors", nil, w = 2 },
+    { "Às botas, que já pisaram em muita porcaria.", "boots outdoors", "selftauren", w = 2 },
     { "Ao fole, à bigorna e a essa sede danada.", "smithing", nil, w = 2 },
 })
 add("rough", "victory", "acts", {
@@ -142,7 +142,7 @@ add("rough", "thanks", "speech", {
     { "Isso veio bem a calhar. Valeu." },
     { "Quando a coisa apertar pro seu lado, me chama.", nil, "npc" },
     { "Olha, essa foi grande. [Obrigado|Obrigada]." },
-    { "Mal saiu dos cueiros e já ajuda. Valeu.", "younger", nil, w = 2 },
+    { "Mal pegou a estrada e já ajuda. Valeu.", "younger", nil, w = 2 },
     { "Gente do nosso povo não se larga. Valeu.", "samepeople", nil, w = 2 },
     { "Dos nossos, eu não esperava menos. Valeu.", "guild", nil, w = 2 },
     { "Seu aço é dos bons, igual a você. Valeu.", "smith", nil, w = 3 },
@@ -289,7 +289,7 @@ add("jovial", "victory", "speech", {
     { "Somos o orgulho dos nossos! Alguém avise!", "guild", "mysterious", w = 2 },
     { "De novo você! Virou o meu talismã?", "companion", "mysterious", w = 2 },
     { "Ganhamos, e de quebra esquentei os ossos!", "cold", "selfundead mysterious", w = 2 },
-    { "Minhas botas exigem descanso depois dessa!", "boots afterfight", "mysterious", w = 2 },
+    { "Minhas botas exigem descanso depois dessa!", "boots afterfight", "mysterious selftauren", w = 2 },
 })
 add("jovial", "thanks", "acts", {
     { "finge desmaiar de gratidão nos braços de {target}", nil, "mounted outofreach npc stranger", "body contact" },

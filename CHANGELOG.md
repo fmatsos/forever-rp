@@ -35,6 +35,16 @@ What changes for the player, version by version.
 - **The addon has its own images**: an emblem, on the minimap and in the list of addons, and a flourish of ink under the titles of the journal.
 - **A new hand in the journal**, easier to read, in the languages of the Latin alphabet. Russian, Korean and Chinese keep the game's fonts.
 
+### Fixed
+
+- **Every text read again, in the nine languages**, beside what the game itself says, and more than a thousand corrected: spelling and agreement, above all
+  when your character is a woman; an hour, a crowd or a wound that nothing told; words that did not suit the people who said them.
+- In the journal, no more double full stop after a Spanish place name that ends with one, nor a missing comma in the German and Russian lists of deeds.
+- What is said of famous gear names people as the game does. Several names came from another version of World of Warcraft.
+- Some jokes about one's own death could be read as a death one had sought. They now only laugh at the return.
+- False facts: the orphan one takes under one's wing is a sprite darter, not a hippogryph; Dalaran still stands by its lake; one of the two bridges of Thandol still
+  crosses.
+
 ### Known limits
 
 - Nothing of this has been seen in game yet: neither the long stories, nor the way read from the talents, nor what the legacy suggests, nor the ranks of war,

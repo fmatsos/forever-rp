@@ -33,7 +33,7 @@ FRP.addLanguage("zh", { traits = {
         say = { { "咱这两条腿，坐不了多久就想迈步。", "我这双脚，停得久了便想上路。" }, { "哪里有路，咱就想往哪儿去看看。", "哪里有路，我便想去看一看。" }, { "地图画得再细，也不如自己走一趟。", "地图画得再细致，也不及亲身走过一遍。" }, { "老待在一处，再好的景也看腻了。", "久居一处，再好的景致也看得倦了。" }, { "山那头有啥，咱总想去瞧瞧。", "山的那一边有什么，我总想亲自去看看。" } },
         alone = {
             think = { { "低声念叨着几个还没去过的地名", nil, nil, "voice" }, { "眼神飘远半天没回过神来", nil, nil, "eyes head" } },
-            tend = { { "踮了踮脚跟又活动活动腿脚", nil, nil, "body" } },
+            tend = { { "把沾了尘土的行装仔细拍打一遍", nil, nil, "body" } },
             rest = { { "坐下来揉着小腿眼睛却还望着远处", nil, "mounted", "hand body eyes" } },
             look = { { "手搭凉棚望向远处的路口", nil, nil, "eyes head" } },
         },
@@ -79,7 +79,7 @@ FRP.addLanguage("zh", { traits = {
             think = { { "把胸前的小护符握在掌心闭着眼默念两句", nil, nil, "hand face" }, { "嘴里念念有词连呸了三声", nil, nil, "voice" } },
             tend = { { "把衣襟左右扯得端端正正", nil, nil, "hand body" } },
             rest = { { "先朝落座处吹了三口气才敢坐下", nil, "mounted", "eyes body" } },
-            look = { { "忽然屏住气朝身后望了一眼", nil, nil, "eyes head" } },
+            look = { { "忽然屏住气朝身后望了一眼", nil, "selfundead", "eyes head" } },
         },
     },
     boastful = {

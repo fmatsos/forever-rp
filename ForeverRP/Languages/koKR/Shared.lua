@@ -44,7 +44,7 @@ FRP.addLanguage("ko", {
             { "몸을 뒤로 빼고", nil, nil, "body" }, { "허리를 가볍게 틀며", nil, nil, "body" }, { "어깨를 움츠리고", nil, nil, "body" },
             { "등을 둥글게 말고", nil, nil, "body" }, { "기척을 죽이고", nil, nil, "body" },
             { "말없이", nil, nil, "voice", mute = true }, { "입을 닫고", nil, nil, "voice", mute = true },
-            { "한 마디도 흘리지 않고", nil, nil, "voice", mute = true }, { "잠잠히", nil, nil, "voice", mute = true },
+            { "한마디도 흘리지 않고", nil, nil, "voice", mute = true }, { "잠잠히", nil, nil, "voice", mute = true },
             { "입술을 한일자로 하고", nil, nil, "voice", mute = true },
         },
         jovial = {

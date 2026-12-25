@@ -37,8 +37,8 @@ FRP.addLanguage("es", { turns = {
         lands = {
             noble = {
                 "He conocido mundo: {places}.",
-                "Mis pasos han llegado hasta aquí: {places}.",
-                "Han visto mis ojos estas tierras: {places}.",
+                "Mis pasos me han llevado lejos: {places}.",
+                "Esto han visto mis ojos: {places}.",
                 "Del mundo he contemplado, por ahora, esto: {places}.",
                 "Por tierras que merecen recuerdo he pasado: {places}.",
             },
@@ -47,7 +47,7 @@ FRP.addLanguage("es", { turns = {
                 "Ya sé cómo es el suelo por ahí: {places}.",
                 "Si me preguntan por dónde he andado, ahí va: {places}.",
                 "De mapas sé poco, pero de gastar suela sé mucho: {places}.",
-                "Las botas no mienten, y han estado aquí: {places}.",
+                "Las piernas no mienten, y han estado aquí: {places}.",
             },
             mysterious = {
                 "No todo lo que pisé se deja contar: {places}.",

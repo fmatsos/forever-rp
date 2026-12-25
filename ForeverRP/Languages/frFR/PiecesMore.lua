@@ -288,7 +288,7 @@ add("jovial", "victory", "speech", {
     { "Si on m'avait dit qu'on était aussi doués !" },
     { "Vos sortilèges m'ont à peine roussi les sourcils !", "warlock", w = 2 },
     { "Gagner sous la pluie, ça manque de panache, mais pas d'eau !", "rain", w = 2 },
-    { "Ma botte gauche réclame une part de la gloire !", "boots", w = 2 },
+    { "Ma botte gauche réclame une part de la gloire !", "boots", "selftauren", w = 2 },
     { "Vous êtes {petit|petite}, mais quel raffut !", "short", "selfshort", w = 2 },
 })
 add("jovial", "thanks", "acts", {

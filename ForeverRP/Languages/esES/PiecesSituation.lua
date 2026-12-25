@@ -362,7 +362,7 @@ add("mysterious", "farewell", "speech", {
     { "La lluvia encubrirá mi partida.", "rain", nil, nil, w = 3 },
     { "No sigas mis huellas en la nieve.", "snow", nil, nil, w = 3 },
     { "Mañana la arena lo habrá olvidado todo.", "sand", nil, nil, w = 3 },
-    { "Si vuelvo a desaparecer, no me llores.", "returned", "npc", nil, w = 2 },
+    { "Si vuelvo a desaparecer, no me des por [perdido|perdida].", "returned", "npc", nil, w = 2 },
     { "Me cubro el rostro. Nunca estuve aquí.", "hood", nil, nil },
     { "Otros asuntos me esperan, menos ruidosos.", "afterfight", nil, nil, w = 2 },
     { "Mi capa y yo nos fundimos con la lluvia.", "rain cloak", nil, nil, w = 3 },

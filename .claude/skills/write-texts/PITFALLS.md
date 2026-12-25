@@ -13,11 +13,14 @@ For the writer, before handing in; for the proofreader, as the list to go throug
   bow: a blade needs `sword` or `dagger`. The flag `armored`, like the classes, tells of the person in front, never of oneself (`metal` does);
 - that the listener is hurt, afraid, a friend, or has asked something: what is said about oneself must stand without an answer.
 
+- the hour again, in a page on a book, a feat or a death: "this morning", "tonight", "today";
+
 ## Marks take any value
 
 `{place}`, `{killer}`, `{item}`, `{title}` may have an article, be plural, stay in English: they stand alone between two marks. `{names}` is a first
 name, or several. In Russian, `{names}` is not declined; in Korean, the particle comes in both forms, `{names}(이/가)`.
-`[m|f]` agrees with one's own character, `{m|f}` with the target: a third person agrees with neither.
+`[m|f]` agrees with one's own character, `{m|f}` with the target: a third person agrees with neither. Nothing agrees with `{killer}` nor `{item}`.
+A word that changes its ending is given whole: `[serio|seria]`, not `serio[|a]`.
 
 ## Who could not say or do this
 
@@ -34,11 +37,12 @@ stools; dwarves and gnomes do not reach a tall one's shoulder (`outofreach`). On
 
 - Calques, first of all: read aloud, as a native who has never seen the English.
 - One frame for a whole series ("They say {he|she}...", "I have learned that...", "Patience...") is one text; so is a polite version that only pads the rough one.
-- Agreement with oneself, `[m|f]`, forgotten in the first person: read each text as a woman.
+- Agreement with oneself, `[m|f]`, forgotten in the first person, most of all in set phrases ("faire le malin", "não, obrigado"): read each text as a woman.
+- In a legend, the hero mistaken for the man named beside them ("when he came back"): read it once as a man, once as a woman.
 - The tone's own level of address, kept from one text to the next.
 - No game term (`grammar.forbidden`), no modern word, no proverb of our world, no god of one people in a text for all.
 - A joke that falls flat costs more than a plain sentence. In grave kinds even the jovial tone is grave.
 - **One's own death**: the jovial tone may joke about the return ("back, and in a foul mood"), never about dying itself, and nothing in any
-  tone may read as a death that was chosen, wished for or practised: no farewell to the world, no "decided to stay down there", no set phrase
+  tone may read as a death that was chosen, wished for or practised: no farewell to the world, no "I meant to", "practice", "getting the hang of it", "missed again", no "decided to stay down there", no set phrase
   for suicide.
 - The same people does not bring its beer, its beard or its wind into every sentence.

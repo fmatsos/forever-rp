@@ -51,7 +51,7 @@ add("rough", MEET, "speech", {
     { "脚指头都冻木了。", "snow", "selfundead selftauren", nil, w = 3 }, { "这天就该窝着烤火喝酒。", "snow", nil, nil, w = 3 }, { "这雪一下，倒像回了老家。", "snow selfdwarf", nil, nil, w = 3 },
     { "牙缝里全是沙子。", "sand", nil, nil, w = 3 }, { "这破沙子，哪儿都钻。", "sand", nil, nil, w = 3 },
     { "身上味儿冲，刚打完一架，别介意。", "afterfight", nil, nil, w = 2 }, { "刚才这儿打得可热闹了。", "afterfight", nil, nil, w = 2 },
-    { "死神不收我。", "returned", "selfundead", nil, w = 2 }, { "刚从鬼门关爬回来。", "returned", "selfundead", nil, w = 2 },
+    { "胳膊腿还听使唤，挺好。", "returned", "selfundead", nil, w = 2 }, { "刚从鬼门关爬回来。", "returned", "selfundead", nil, w = 2 },
     { "那边我瞧过了，黑咕隆咚的。", "returned", "selfundead", nil, w = 2 }, { "又死了一回，熟门熟路了。", "returned selfundead", nil, nil, w = 3 },
 })
 add("rough", "toast", "speech", {
@@ -181,7 +181,7 @@ add("mysterious", "victory", "speech", {
 add("mysterious", "thanks", "speech", { { "谢了。死人可没这么周到。", "returned", "selfundead", nil, w = 2 } })
 add("mysterious", "farewell", "speech", {
     { "这场雨会掩护我离开。", "rain", nil, nil, w = 3 }, { "别跟着我的脚印走。", "snow", nil, nil, w = 3 }, { "到了明天，风沙会忘掉一切。", "sand", nil, nil, w = 3 },
-    { "若我再次消失，不必哀悼。", "returned", "npc", nil, w = 2 },
+    { "若我哪天又不见了，多半还会回来。", "returned", "npc", nil, w = 2 },
 })
 
 ---------------------------------------------------------------- Jovial
@@ -282,7 +282,7 @@ add("rough", "farewell", "speech", {
 
 ---------------------------------------------------------------- Noble, more
 add("noble", MEET, "acts", {
-    { "拭去面上的雨水向{target}欠身", "rain", nil, "hand body weather alone", w = 3 },
+    { "拭去面上的雨水向{target}欠身", "rain", "helmet headgear", "hand body weather alone", w = 3 },
     { "踏着积雪缓步迎向{target}", "snow", "mounted selftauren", "body weather alone", weak = true, w = 3 },
     { "背过风沙向{target}颔首", "sand", nil, "head weather", w = 3 },
     { "理好战后凌乱的衣衫向{target}致意", "afterfight", nil, "hand combat alone", w = 2 },
@@ -432,7 +432,7 @@ add("jovial", ALL, "manners", {
     { "喘着气还不忘咧嘴笑，", "afterfight", "selfundead", "voice face combat alone mourning", w = 2 },
     { "拍打着一身的土，", "afterfight", nil, "hand combat alone", w = 2 },
     { "摸摸自己的脸确认还在，", "returned", nil, "hand return alone", w = 2 },
-    { "重新做人似的伸了个大懒腰，", "returned", "mounted", "body return alone mourning", w = 2 },
+    { "重活了一回似的伸个大懒腰，", "returned", "mounted", "body return alone mourning", w = 2 },
     { "顶着一脑袋雪，", "snow", nil, "head weather alone", w = 3 },
 })
 

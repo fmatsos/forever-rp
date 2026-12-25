@@ -17,7 +17,7 @@ FRP.addLanguage("es", { turns = { thread = {
         rough = {
             "Una cosa sencilla, hecha sin rechistar: {start}. Y de ahí sale más.",
             "{start}. Pues ya estoy [metido|metida] en el ajo, y todo por un recado.",
-            "Eché una mano sin pensarlo mucho: {start}. La cosa no pinta de quedarse ahí.",
+            "Eché una mano sin pensarlo mucho: {start}. La cosa no tiene pinta de quedarse ahí.",
             "Fui a despachar un asunto y me llevo otro: {start}.",
             "Hice lo que tocaba, nada del otro mundo: {start}. Pero trae cola.",
             "{start}. Parecía cosa de nada. Pues no.",
@@ -106,7 +106,7 @@ FRP.addLanguage("es", { turns = { thread = {
             jovial = {
                 "Hace unos días de esto, y ya lo cuento como batallita: {start}.",
                 "Empecé el otro día y mira en lo que ha quedado: {start}.",
-                "Ya le estaba cogiendo cariño, después de estos días: {start}.",
+                "Ya le estaba tomando cariño, después de estos días: {start}.",
                 "Días atrás, casi de broma, empecé algo: {start}.",
                 "No hace tanto yo vivía tan [tranquilo|tranquila] sin saber nada de esto: {start}.",
                 "Unos días ha durado la función, que arrancó así: {start}.",
@@ -115,7 +115,7 @@ FRP.addLanguage("es", { turns = { thread = {
         long = {
             noble = {
                 "Hace mucho tiempo de aquel comienzo: {start}.",
-                "Lo empecé hace tanto que ya parecía de otra vida: {start}.",
+                "Lo empecé hace tanto que ya parece de otra vida: {start}.",
                 "Aquel primer paso quedó muy atrás: {start}.",
                 "Mucho camino he recorrido desde el principio: {start}.",
                 "Fue en un tiempo ya lejano, y lo recuerdo bien: {start}.",

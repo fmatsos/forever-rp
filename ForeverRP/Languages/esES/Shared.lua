@@ -6,7 +6,7 @@ FRP.addLanguage("es", {
     shared = {
         rough = {
             { "sin cambiar de cara", nil, nil, "face" }, { "medio sonriendo", nil, nil, "face" }, { "apretando la mandíbula", nil, nil, "face" },
-            { "frunciendo el ceño", nil, nil, "face" }, { "serio[|a] como una roca", nil, nil, "face" },
+            { "frunciendo el ceño", nil, nil, "face" }, { "[serio|seria] como una roca", nil, nil, "face" },
             { "dando un manotazo al aire", nil, nil, "hand" }, { "con la mano abierta", nil, nil, "hand" }, { "cerrando el puño", nil, nil, "hand" },
             { "tamborileando con los dedos", nil, nil, "hand" }, { "con un golpe de muñeca", nil, nil, "hand" },
             { "sin pestañear", nil, nil, "eyes" }, { "mirando de soslayo", nil, nil, "eyes" }, { "entornando los ojos", nil, nil, "eyes" },
@@ -64,7 +64,7 @@ FRP.addLanguage("es", {
             { "con un aspaviento teatral", nil, nil, "hand" }, { "haciendo florituras con la muñeca", nil, nil, "hand" },
             { "chasqueando los dedos", nil, nil, "hand" },
             { "guiñando un ojo", nil, nil, "eyes" }, { "bizqueando a propósito", nil, nil, "eyes" }, { "abriendo mucho los ojos", nil, nil, "eyes" },
-            { "aleteando las pestañas", nil, nil, "eyes" }, { "con los ojos chispeantes", nil, nil, "eyes" },
+            { "batiendo las pestañas", nil, nil, "eyes" }, { "con los ojos chispeantes", nil, nil, "eyes" },
             { "bamboleando la cabeza", nil, nil, "head" }, { "asintiendo como [un sabio|una sabia]", nil, nil, "head" },
             { "ladeando la cabeza como un cachorro", nil, nil, "head" }, { "irguiendo la barbilla con pompa", nil, nil, "head" },
             { "estirando el cuello con descaro", nil, nil, "head" },
@@ -84,7 +84,7 @@ FRP.addLanguage("es", {
                     "Antes de que se me escape, ahí va.", "Tomo la pluma y al grano.",
                     "Esto va al diario, sin más.", "A ver cómo lo cuento.",
                     "La memoria es floja; mejor anotar.", "No soy escriba, pero en fin.",
-                    "Abro el cuaderno y tiro millas.", "Unas líneas, y a correr.",
+                    "Abro el cuaderno y adelante.", "Unas líneas, y a correr.",
                 },
                 noble = {
                     "Dejo constancia, como corresponde.", "Conviene fijarlo sin tardanza.",
@@ -108,7 +108,7 @@ FRP.addLanguage("es", {
                     "Hoja en blanco, no me mires así.", "Hoy me las doy de cronista.",
                     "Por si algún día soy [famoso|famosa].", "Saco la lengua y me concentro.",
                     "¡Tintero, compórtate!", "Cuadernito mío, hazme un hueco.",
-                    "Aviso: la ortografía va por libre.", "Con ustedes, mi caligrafía.",
+                    "Aviso: la ortografía va por su cuenta.", "Con ustedes, mi caligrafía.",
                 },
             },
             close = {
@@ -150,7 +150,7 @@ FRP.addLanguage("es", {
             open = {
                 rough = {
                     "Oye, una cosa.", "A ver, escucha.",
-                    "Atiende un momento.", "Eh, presta oreja.",
+                    "Atiende un momento.", "Eh, abre bien las orejas.",
                     "Pues mira.", "Bueno, ahí va.",
                     "Te hablo sin rodeos.", "Déjame soltar esto.",
                     "Lo digo a mi manera.", "Venga, hablo yo.",

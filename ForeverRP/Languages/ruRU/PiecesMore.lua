@@ -244,7 +244,7 @@ add("mysterious", "thanks", "speech", {
 add("mysterious", "farewell", "acts", {
     { "на прощание дарит {target:2} загадочную полуулыбку и отворачивается", nil, "mounted", "face gone", mute = true },
     { "рисует пальцем прощальный знак перед {target:4}", nil, nil, "hand" },
-    { "роняет {target:2} тихое прощание и растворяется среди прохожих", "city", "mounted selftauren", "voice gone", w = 2, mute = true },
+    { "роняет {target:2} тихое прощание и растворяется в переулках", "city", "mounted selftauren", "voice gone", w = 2, mute = true },
     { "прощается с {target:4} одним лишь долгим взглядом", nil, nil, "eyes face", mute = true },
     { "на прощание прикладывает палец к губам и кивает {target:2}", nil, nil, "hand head", mute = true },
     { "прощается с {target:4} и тает в пелене дождя", "rain outdoors", "mounted", "gone", w = 2, mute = true },
@@ -312,7 +312,7 @@ add("jovial", "thanks", "acts", {
     { "складывает ладони рупором и громко славит {target:3}", nil, "npc", "hand voice" },
     { "картинно смахивает слезу благодарности перед {target:4}", nil, "selfundead", "hand face eyes" },
     { "благодарно выворачивает перед {target:4} пустые карманы", nil, "npc", "hand" },
-    { "на радостях подбрасывает шапку и благодарит {target:3}", "headgear", "hood mounted", "hand head", w = 2 },
+    { "на радостях подбрасывает шапку и благодарит {target:3}", "headgear", "helmet hood mounted", "hand head", w = 2 },
     { "подбоченивается и благодарно притопывает перед {target:4}", "outdoors", "mounted", "body", w = 2 },
     { "благодарно обмахивает для {target:1} лавку и кланяется", "inn", "mounted npc", "hand body", w = 2 },
 })

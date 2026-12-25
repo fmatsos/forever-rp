@@ -151,7 +151,7 @@ add("mysterious", "victory", "speech", {
     { "勝者不必多言。" },
     { "聽，安靜下來了。" },
     { "該贏的，終究贏了。" },
-    { "年紀不大，下手倒很老練。", "younger", "npc", w = 2 },
+    { "資歷不深，下手倒很老練。", "younger", "npc", w = 2 },
     { "影子裡看得清楚，你沒退縮。" },
     { "夜色會替我們收尾。", "night outdoors", w = 2 },
     { "這片土地記仇，快走。", "grim", "npc", w = 3 },
@@ -177,7 +177,7 @@ add("jovial", "victory", "speech", {
     { "淋成落湯雞的英雄，也是英雄！", "rain", nil, "weather shout", w = 2 },
     { "公會傳說又多一章！", "guild", nil, "shout", w = 2 },
     { "贏是贏了，誰先去生個火啊？", "cold", "selfundead undead", "cold", w = 2 },
-    { "小朋友很會嘛，要不要收我為徒？", "younger", "npc", w = 2 },
+    { "新來的很會嘛，要不要收我為徒？", "younger", "npc", w = 2 },
 })
 
 add("noble", "thanks", "acts", {
@@ -220,7 +220,7 @@ add("rough", "thanks", "speech", {
     { "回頭有好康的分你。" },
     { "牲口交給你我放心，謝啦。", "stables", nil, "laugh", w = 2 },
     { "聽你一說，魚都要上鉤了，謝啦。", "fisher", nil, "laugh", w = 2 },
-    { "小傢伙挺懂事嘛，謝了。", "younger", "npc", w = 2 },
+    { "新來的挺懂事嘛，謝了。", "younger", "npc", w = 2 },
     { "一大早就麻煩你，夠意思。", "morning", w = 2 },
 })
 
@@ -282,7 +282,7 @@ add("noble", "farewell", "acts", {
 add("noble", "farewell", "speech", {
     { "後會有日，請善自珍攝。" },
     { "能與您相聚片刻，是我的榮幸。" },
-    { "此別之後，盼聞您安康。" },
+    { "此別之後，盼聞您安康。", nil, "undead" },
     { "但願重逢之日不遠。" },
     { "寄存之物，有勞您費心。告辭。", "banker", w = 2 },
     { "同袍珍重，旗下再會。", "guild", w = 3 },

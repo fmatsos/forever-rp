@@ -13,7 +13,7 @@ add("noble", "greet", "acts", {
     { "冲{target}拱了拱手像见了老相识", "npc regular", nil, "hand", w = 3 },
     { "带着几分熟稔走到{target}跟前", "npc regular", "longgone mounted", "body", weak = true, w = 3 },
     { "对{target}微微颔首仿佛回到了熟悉的地方", "npc regular", nil, "head", w = 3 },
-    { "久违地对{target}郑重拱了拱手", "npc longgone", nil, "hand", w = 3 },
+    { "对久违的{target}郑重拱了拱手", "npc longgone", nil, "hand", w = 3 },
 })
 add("noble", "greet", "speech", {
     { "又来叨扰了，还望海涵。", "npc regular", "longgone", nil, w = 3 },
@@ -44,7 +44,7 @@ add("rough", "greet", "speech", {
     { "老地方老面孔，我又来了。", "npc regular", "longgone", nil, w = 3 },
     { "又来麻烦你，帮我瞧瞧这家伙什儿。", "npc regular smith", "longgone", nil, w = 3 },
     { "好久没来，我可不是走丢了啊。", "npc longgone", nil, nil, w = 3 },
-    { "外头跑远了，今儿才又踅摸回来。", "npc longgone", nil, nil, w = 3 },
+    { "外头跑远了，今儿才又晃荡回来。", "npc longgone", nil, nil, w = 3 },
     { "这一去好些日子，你这儿还好吧。", "npc longgone", nil, nil, w = 3 },
     { "跑了一大圈，总算又回到这儿了。", "npc longgone", nil, nil, w = 3 },
 })

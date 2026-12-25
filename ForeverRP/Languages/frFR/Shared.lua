@@ -308,7 +308,7 @@ FRP.addLanguage("fr", {
                     "Je m'éclaircis la voix et j'y vais !",
                     "Laissez-moi briller un instant !",
                     "Un éclair d'éloquence, profitez-en !",
-                    "Permettez que je joue à l'orateur !",
+                    "Permettez que je joue [à l'orateur|à l'oratrice] !",
                 },
             },
             close = {

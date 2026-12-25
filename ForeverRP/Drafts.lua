@@ -27,7 +27,8 @@ end
 local function write(source, vars)
     vars.me = FRP.filled(FRP.identity().name) or UnitName("player")
     if vars.deed then vars.Deed = FRP.sentence(vars.deed) end
-    return FRP.renderGesture(source, 2, vars)
+    -- A name may end with a full stop of its own ("Mina Ventura y Cía."): never two.
+    return (FRP.renderGesture(source, 2, vars):gsub("([^%.])%.%.%f[^%.]", "%1."))
 end
 
 -- A sentence drawn from the moment (FRP.MOMENTS: the rain, the hour, the inn, a feast, the company...), before or after most
@@ -78,7 +79,9 @@ end
 local function listed(names)
     if #names == 1 then return names[1] end
     local comma = FRP.grammar().list or ", "
-    return table.concat(names, comma, 1, #names - 1) .. (FRP.grammar()["and"] or comma) .. names[#names]
+    -- "the skunks, driven out without blood, and the search...": a clause opened by a comma is closed before "and", where the language wants it.
+    local close = FRP.grammar().closes and names[#names - 1]:find(",", 1, true) and "," or ""
+    return table.concat(names, comma, 1, #names - 1) .. close .. (FRP.grammar()["and"] or comma) .. names[#names]
 end
 
 -- topic: the setting of what it tells (Options > Journal).

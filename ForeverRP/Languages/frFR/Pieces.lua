@@ -233,7 +233,7 @@ speech = {
     { "Votre sang se souvient. Méfiez-vous de lui.", "orc", nil, nil, w = 2 }, { "Vos esprits me parlent aussi.", "troll", "selftroll", nil, w = 2 }, { "La terre m'avait annoncé vos pas.", "tauren", "selftauren", nil, w = 2 },
     { "Vous avez vu ce qu'il y a derrière. Ne dites rien.", "undead", "selfundead", nil, w = 2 }, { "Le vent m'a répété vos secrets.", "skyborne", nil, nil, w = 2 },
     { "Nous marchons dans les mêmes ombres.", "rogue", nil, nil, w = 3 }, { "La magie laisse une odeur. Vous la portez.", "mage", nil, nil, w = 3 }, { "Ce qui vous suit n'est pas qu'une ombre.", "warlock", nil, nil, w = 3 },
-    { "Votre lumière se voit de loin. Trop loin.", "healer", "druid", nil, w = 2 }, { "Votre bête m'a senti[|e] avant vous.", "hunter", nil, nil, w = 3 }, { "Combien de visages portez-vous ?", "druid", nil, nil, w = 3 },
+    { "Votre lumière se voit de loin. Trop loin.", "healer", "druid shaman", nil, w = 2 }, { "Votre bête m'a senti[|e] avant vous.", "hunter", nil, nil, w = 3 }, { "Combien de visages portez-vous ?", "druid", nil, nil, w = 3 },
     { "Le fer ne protège pas de tout.", "armored", nil, nil, w = 2 }, { "Vous ignorez encore ce qui vous attend.", "younger", "npc", nil, w = 2 }, { "Vos cicatrices racontent une longue histoire.", "seasoned", "npc", nil, w = 2 },
     { "Notre bannière cache plus qu'elle ne montre.", "guild", nil, nil, w = 2 },
     { "Une table au fond. Dos au mur.", "innkeeper", nil, nil, w = 4 }, { "Qui a dormi ici, cette nuit ?", "innkeeper", nil, nil, w = 3 }, { "Cette lame, vous l'avez forgée pour qui ?", "smith", nil, nil, w = 3 },
@@ -265,7 +265,7 @@ acts = {
 manners = {
     { "avec un large sourire", nil, nil, "face" }, { "en riant", nil, nil, "voice face" }, { "en fredonnant", nil, nil, "voice", mute = true }, { "sans pouvoir tenir en place", nil, "mounted inn selftauren selfundead", "body face" },
     { "en manquant de trébucher", nil, "mounted inn", "body" }, { "et lance d'un ton chantant", nil, "selftauren selfundead", "voice", voiced = true }, { "et s'exclame", nil, "selftauren selfundead", "voice", voiced = true, loud = true }, { "en s'étirant comme un chat", "morning", "mounted selfundead selfdwarf", "hand body", w = 2 }, { "et chuchote beaucoup trop fort", "night inn", nil, "voice", w = 2, voiced = true },
-    { "en soufflant sur ses doigts gelés", "cold", "selfundead", "hand cold voice", w = 2 }, { "en s'éventant de la main", "hot", nil, "hand hot", w = 2 }, { "en renversant un peu de bière", "inn", nil, "mug hand", w = 2 },
+    { "en soufflant sur ses doigts gelés", "cold", "selfundead", "hand cold voice", w = 2 }, { "en s'éventant de la main", "hot", "selfundead", "hand hot", w = 2 }, { "en renversant un peu de bière", "inn", nil, "mug hand", w = 2 },
     { "en jouant des coudes dans la foule", "city", "mounted counter", "body hand" }, { "en essuyant ses mains pleines de suie", "smithing", nil, "hand craft", w = 2 }, { "sans lâcher sa pioche", "mining outdoors", nil, "craft hand" },
     { "en brandissant sa canne à pêche", "fishing outdoors", nil, "craft hand", w = 2 }, { "du haut de sa selle", "mounted", nil, "body", w = 2 },
 },

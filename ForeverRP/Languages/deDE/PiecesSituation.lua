@@ -70,7 +70,7 @@ add("rough", MEET, "speech", {
     { "Der Tod wollte mich nicht behalten.", "returned", "selfundead", nil, w = 2 },
     { "Ich komm von weit her. Von sehr weit.", "returned", nil, nil, w = 2 },
     { "Ich hab die andere Seite gesehen. Schlecht beleuchtet.", "returned", "selfundead", nil, w = 2 },
-    { "Schon wieder gestorben. Man gewöhnt sich dran.", "returned selfundead", nil, nil, w = 3 },
+    { "Schon wieder zurück. Man gewöhnt sich dran.", "returned selfundead", nil, nil, w = 3 },
     { "Der Helm drückt, frag nicht.", "helmet", nil, nil, w = 2 },
     { "In den Stiefeln steht das Wasser.", "rain boots", "selftauren", nil, w = 3 },
     { "Mein Umhang stinkt wie ein nasses Schaf.", "rain cloak", nil, nil, w = 3 },
@@ -158,7 +158,7 @@ add("noble", ALL, "manners", {
     { "den Helm zurechtrückend", "helmet", nil, "hand" },
     { "die Hand am Gürtel", "belt", nil, "hand" },
     { "mit dem Ernst [eines|einer] Heimgekehrten", "returned", nil, "face", w = 2 },
-    { "mit dem Ernst derer, die von weit zurückkehren", "returned", nil, "face", w = 2 },
+    { "ruhig wie nach einer langen Reise", "returned", nil, "face", w = 2 },
 })
 add("noble", ALL, "manners", {
     { "die Glieder noch ein wenig steif", "returned", nil, "body", w = 2 },
@@ -316,7 +316,7 @@ add("mysterious", "farewell", "speech", {
     { "Der Regen wird mein Fortgehen decken.", "rain", nil, nil, w = 3 },
     { "Folgt meinen Spuren im Schnee lieber nicht.", "snow", nil, nil, w = 3 },
     { "Morgen hat der Sand alles vergessen.", "sand", nil, nil, w = 3 },
-    { "Sollte ich wieder verschwinden, weint nicht um mich.", "returned", "npc", nil, w = 2 },
+    { "Sollte ich wieder verschwinden: Ich finde zurück.", "returned", "npc", nil, w = 2 },
 })
 
 ---------------------------------------------------------------- Jovial (Ihr)
@@ -352,7 +352,7 @@ add("jovial", ALL, "manners", {
     { "den schiefen Helm geraderückend", "helmet", nil, "hand" },
     { "die Handschuhe ausschüttelnd", "gloves", nil, "hand" },
     { "mit dem Schwung [eines|einer] unerwartet Zurückgekehrten", "returned", nil, "face", w = 2 },
-    { "mit der Laune derer, die niemand zurückerwartet hat", "returned", nil, "face", w = 2 },
+    { "frisch wie nach einem langen Nickerchen", "returned", nil, "face", w = 2 },
 })
 add("jovial", MEET, "speech", {
     { "Herrliches Wetter für Frösche!", "rain", nil, nil, w = 3 },
@@ -428,7 +428,7 @@ add("noble", MEET, "speech", {
 })
 add("noble", "farewell", "speech", {
     { "Findet bald ein trockenes Dach.", "rain", "innkeeper", nil, w = 3 },
-    { "Mögt Ihr bald an einem warmen Feuer sitzen.", "snow", "undead", nil, w = 3 },
+    { "Möget Ihr bald an einem warmen Feuer sitzen.", "snow", "undead", nil, w = 3 },
     { "Nach diesem Kampf brauche ich Ruhe. Lebt wohl.", "afterfight", "npc", nil, w = 2 },
 })
 add("mysterious", MEET, "speech", {

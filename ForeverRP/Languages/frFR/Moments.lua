@@ -106,7 +106,7 @@ FRP.addLanguage("fr", { moments = {
             "Rôtir à point : voilà un talent que je ne me connaissais pas !" },
     },
     grim = {
-        rough = { "Coin lugubre. Je regarde par-dessus mon épaule.", "Tout est gris, tout sent le moisi.", "Même les arbres tirent la tronche.", "Faut avoir le cœur accroché dans des parages pareils." },
+        rough = { "Coin lugubre. Je regarde par-dessus mon épaule.", "Tout est gris, tout sent le moisi.", "Même les arbres tirent la tronche.", "Faut avoir le cœur bien accroché dans des parages pareils." },
         noble = { "Cette contrée porte un deuil qui ne s'achève pas.", "La désolation de ces terres serre le cœur.", "Je foule avec respect un pays si éprouvé.",
             "Ici, la tristesse elle-même a de la dignité." },
         mysterious = { "Cette terre se souvient, et ne pardonne pas vite.", "L'ombre, ici, a des intentions.", "On se sent observé, sans pouvoir dire d'où.",
@@ -164,7 +164,7 @@ FRP.addLanguage("fr", { moments = {
         rough = { "Ma cape traîne et ramasse toutes les saletés.", "Ma cape me sert de couverture, de torchon, de tout.", "Bonne vieille cape, elle en a bavé avec moi." },
         noble = { "Je resserre ma cape et reprends contenance.", "Ma cape a connu bien des lieues à mes côtés.", "Un pli de ma cape protège ces feuillets." },
         mysterious = { "Sous ma cape, il reste de la place pour un secret.", "La cape rabattue, on pose moins de questions.", "Le bord de ma cape a des taches dont je tairai l'histoire." },
-        jovial = { "Admirez le tourbillon de cape ! Personne ? Tant pis.", "J'ai coincé ma cape en m'asseyant. Très digne.", "Avec cette cape, j'ai au moins l'allure d'un héros." },
+        jovial = { "Admirez le tourbillon de cape ! Personne ? Tant pis.", "J'ai coincé ma cape en m'asseyant. Très digne.", "Avec cette cape, j'ai au moins l'allure [d'un héros|d'une héroïne]." },
     },
     group = {
         rough = { "Me voilà [embarqué|embarquée] avec des compagnons.", "Des compagnons, ça veut dire des oreilles qui traînent.", "À plusieurs, on cause, et la route raccourcit.",

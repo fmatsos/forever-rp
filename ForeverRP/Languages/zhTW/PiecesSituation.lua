@@ -77,7 +77,7 @@ add("rough", MEET, "speech", {
     { "牙縫裡全是沙，煩死了。", "sand", nil, nil, w = 3 }, { "這沙子沒有鑽不進去的地方。", "sand", nil, nil, w = 3 }, { "張嘴就吃飽了，省一頓。", "sand", nil, "laugh", w = 3 },
     { "身上味道重，多擔待。剛打完。", "afterfight", "npc", nil, w = 2 }, { "剛才打得可兇了。", "afterfight", nil, nil, w = 2 },
     { "手還在麻，剛幹完一架。", "afterfight", nil, nil, w = 2 },
-    { "那邊嫌我太吵，把我踢回來了。", "returned", "selfundead", "laugh", w = 2 }, { "我可是從鬼門關爬回來的。", "returned", "selfundead", nil, w = 2 },
+    { "才走開一下，回來嗓門照樣大。", "returned", "selfundead", "laugh", w = 2 }, { "我可是硬爬回來的。", "returned", "selfundead", nil, w = 2 },
     { "死過一回了，那邊沒酒。", "returned", nil, "laugh", w = 2 }, { "又死一次。熟門熟路了。", "returned selfundead", nil, "laugh", w = 3 },
     { "這身鐵穿起來像背了個爐子。", "afterfight metal", "selfundead rain snow", "hot", w = 2 },
     { "頭盔裡嗡嗡響到現在。", "helmet afterfight", nil, nil, w = 2 },
@@ -220,7 +220,7 @@ add("mysterious", "thanks", "speech", {
 })
 add("mysterious", "farewell", "speech", {
     { "這場雨會掩護我離開。", "rain", nil, nil, w = 3 }, { "別循著我在雪上的足跡。", "snow", nil, nil, w = 3 }, { "到了明天，沙子就什麼都忘了。", "sand", nil, nil, w = 3 },
-    { "如果我又消失了，別急著哀悼。", "returned", "npc", nil, w = 2 },
+    { "剛才消失了一下，別放在心上。", "returned", "npc", nil, w = 2 },
 })
 
 ---------------------------------------------------------------- Jovial
@@ -249,11 +249,11 @@ add("jovial", MEET, "speech", {
     { "是誰在天上拍枕頭？", "snow", nil, "laugh", w = 3 }, { "要不要來堆個雪人？", "snow", "npc", "laugh", w = 3 }, { "下雪耶！好想來碗熱湯！", "snow", "selfundead", "cold", w = 3 },
     { "我口袋裡的沙，夠蓋一座城堡！", "sand", nil, "laugh", w = 3 }, { "這風沙免費幫人磨臉皮耶。", "sand", nil, "laugh", w = 3 },
     { "剛剛那場，精彩到沒話說！", "afterfight", nil, nil, w = 2 }, { "剛打完一架，髮型還行吧？", "afterfight", "helmet hood", "laugh", w = 2 },
-    { "猜猜誰從鬼門關回來啦？", "returned", "selfundead", "laugh", w = 2 }, { "死神嫌我話多，把我退貨了！", "returned", nil, "laugh", w = 2 },
+    { "猜猜誰回來啦？", "returned", "selfundead", "laugh", w = 2 }, { "躺了一下，憋了一肚子話要說！", "returned", nil, "laugh", w = 2 },
     { "去那邊逛了一圈，沒什麼好買的。", "returned", nil, "laugh", w = 2 },
 })
 add("jovial", "toast", "speech", {
-    { "外面下雨，裡面下酒！", "rain", nil, "laugh", w = 3 }, { "一口下去，腦袋就解凍啦！", "snow", "selfundead", "cold", w = 3 },
+    { "天上下雨，杯裡下酒！", "rain", nil, "laugh", w = 3 }, { "一口下去，腦袋就解凍啦！", "snow", "selfundead", "cold", w = 3 },
     { "快喝，不然要加沙了！", "sand", nil, "laugh", w = 3 }, { "剛打完架，這杯特別好喝！", "afterfight", nil, nil, w = 2 },
     { "敬我重出江湖！", "returned", nil, "laugh", w = 2 },
 })

@@ -50,7 +50,7 @@ speech = {
     { "Voyons si les elfes tiennent la bière.", "elf", "selfelf", nil, w = 2 }, { "Elle est plus grosse que toi, cette chope.", "gnome", "selfshort", nil, w = 2 },
     { "Pas de tour de magie dans mon verre, hein.", "mage", nil, nil, w = 2 }, { "Y a rien de mieux contre le froid.", "cold", nil, "cold", w = 2 },
     { "Par cette chaleur, ça se refuse pas.", "hot", nil, "hot", w = 2 }, { "C'est la dernière. Enfin, l'avant-dernière.", "night" }, { "À nos couleurs !", "guild", nil, nil, w = 2 },
-    { "À ta santé, et à la mienne après." }, { "Vide-moi ça, qu'on recommence." }, { "À nos pieds, et au chemin qu'ils ont fait." }, { "À ceux qui paient leurs dettes." },
+    { "À ta santé, et à la mienne après.", nil, "undead selfundead" }, { "Vide-moi ça, qu'on recommence." }, { "À nos pieds, et au chemin qu'ils ont fait." }, { "À ceux qui paient leurs dettes." },
     { "Au toit, au feu et au fût.", "inn" }, { "À la tienne, et tant pis pour demain." }, { "Que ton gosier reste au frais." }, { "À ceux qui nous ont donné du fil à retordre." },
     { "Une pour la soif, une pour le plaisir." }, { "Trinque plus fort, je deviens sourd[|e]." }, { "Au premier qui roule sous la table.", "inn" }, { "À nos mères, qui regardent ailleurs." },
     { "Bois, avant que je le fasse pour toi." }, { "À la vie, tant qu'elle dure." }, { "T'as le coude souple, c'est bon signe." },
@@ -102,7 +102,7 @@ acts = {
     { "tape sur l'épaule de {target}", nil, "mounted outofreach npc", "hand contact", weak = true }, { "se gratte la nuque devant {target}", nil, nil, "hand", weak = true },
     { "marmonne un merci à {target}", nil, nil, "voice", mute = true }, { "hoche la tête pour remercier {target}", nil, nil, "head" }, { "remercie {target} d'un grognement", nil, nil, "voice", mute = true },
     { "serre la main de {target} un peu trop fort", nil, "mounted", "hand contact", weak = true }, { "remercie {target} d'une bourrade", nil, "npc mounted", "body contact" },
-    { "remercie {target} d'un geste de la main", nil, nil, "hand" }, { "regarde ses bottes devant {target}", "boots", "mounted", "eyes", weak = true },
+    { "remercie {target} d'un geste de la main", nil, nil, "hand" }, { "regarde ses bottes devant {target}", "boots", "mounted selftauren", "eyes", weak = true },
 },
 manners = {
     { "en évitant son regard", nil, nil, "eyes" }, { "d'un air gêné", nil, nil, "face" }, { "sans trouver ses mots", nil, nil, "voice", mute = true }, { "en se raclant la gorge", nil, nil, "voice" },
@@ -140,7 +140,7 @@ speech = {
     { "Bon, la route m'attend.", nil, "npc" }, { "Allez, prends soin de ta carcasse." }, { "Je m'en vais, avant de m'enraciner." }, { "À un de ces jours." },
     { "Si on te cherche des noises, dis que tu me connais." }, { "Salue les tiens de ma part." }, { "Bon. J'y vais, et sans me retourner." }, { "Mange un peu, tu vas t'envoler.", nil, "npc tauren orc dwarf" },
     { "On remet ça quand tu veux.", nil, "npc" }, { "Garde l'œil ouvert et le ventre plein." }, { "Allez, je file, j'ai de la route.", "outdoors", "npc" }, { "J'ai connu pire compagnie." },
-    { "Je te laisse, mes bottes s'impatientent.", "boots" }, { "Tiens-toi {droit|droite}, et cogne juste.", nil, "npc" }, { "À la prochaine, si les routes le veulent." },
+    { "Je te laisse, mes bottes s'impatientent.", "boots", "selftauren" }, { "Tiens-toi {droit|droite}, et cogne juste.", nil, "npc" }, { "À la prochaine, si les routes le veulent." },
 } },
 }
 
@@ -178,7 +178,7 @@ manners = {
     { "avec solennité", nil, nil, "face" }, { "en soutenant son regard", nil, nil, "eyes" }, { "en inclinant la tête", nil, nil, "head" }, { "avec un sourire discret", nil, nil, "face" },
 },
 speech = {
-    { "À votre santé, et à celle des vôtres." }, { "À ceux qui ne sont plus des nôtres." }, { "À la paix, quand elle viendra." }, { "Que votre maison ne manque jamais de rien." },
+    { "À votre santé, et à celle des vôtres.", nil, "undead" }, { "À ceux qui ne sont plus des nôtres." }, { "À la paix, quand elle viendra." }, { "Que votre maison ne manque jamais de rien." },
     { "À l'honneur, et à ceux qui le gardent." }, { "Buvons à cette rencontre." }, { "Que demain nous trouve debout." }, { "À la route qui nous a réunis." }, { "À votre courage." },
     { "Rien ne vaut une bière naine, dit-on.", "dwarf", "selfdwarf", nil, w = 2 }, { "À nos montagnes.", "dwarf selfdwarf", nil, nil, w = 3 }, { "À notre bannière.", "guild", nil, nil, w = 2 },
     { "À la Lumière, qui nous garde.", "paladin selfpaladin", nil, nil, w = 2 }, { "Voici de quoi oublier le froid.", "cold", nil, "cold", w = 2 }, { "Que cette soirée vous soit légère.", "evening" },
@@ -223,7 +223,7 @@ speech = {
     { "Sans vous, je ne serais plus debout.", "healer", nil, nil, w = 2 }, { "Votre maîtrise est admirable.", "mage", nil, nil, w = 2 }, { "Votre bras n'a pas faibli.", "warrior", nil, nil, w = 2 },
     { "Je ne vous ai pas {vu|vue} frapper. Eux non plus.", "rogue", nil, nil, w = 2 }, { "Votre compagnon s'est montré vaillant.", "hunter", nil, nil, w = 2 }, { "La Lumière a guidé nos coups.", "paladin selfpaladin", nil, nil, w = 2 },
     { "Vous avez fait vos preuves.", "younger", nil, nil, w = 2 }, { "J'ai beaucoup appris en vous regardant.", "seasoned", nil, nil, w = 2 }, { "Notre bannière peut être fière.", "guild", nil, nil, w = 2 },
-    { "L'épreuve est passée. Respirons." }, { "Vous avez tenu bon, et je vous admire." }, { "Que cette victoire serve la paix." }, { "Soyons dignes de cette victoire." },
+    { "L'épreuve est passée. Respirons.", nil, "selfundead" }, { "Vous avez tenu bon, et je vous admire." }, { "Que cette victoire serve la paix." }, { "Soyons dignes de cette victoire." },
     { "J'ai craint pour vous un instant." }, { "Voilà une journée dont on parlera.", nil, "night" }, { "Sans votre sang-froid, tout était perdu." }, { "Pas de gloire, mais le devoir accompli." },
     { "Rentrons, si vous le voulez bien." },
 } },
@@ -335,13 +335,13 @@ acts = {
     { "époussette sa manche sous le regard de {target}", nil, nil, "hand", mute = true },
 },
 manners = {
-    { "sans un mot", nil, nil, "voice", mute = true }, { "sans paraître [essoufflé|essoufflée]", nil, nil, "voice" }, { "en rajustant sa capuche", "hood", nil, "hand" }, { "comme si de rien n'était", nil, nil, "face" },
+    { "sans un mot", nil, nil, "voice", mute = true }, { "sans paraître [essoufflé|essoufflée]", nil, "selfundead", "voice" }, { "en rajustant sa capuche", "hood", nil, "hand" }, { "comme si de rien n'était", nil, nil, "face" },
 },
 speech = {
     { "Ne traînons pas. D'autres viendront." }, { "C'était trop facile." }, { "Personne ne doit savoir." }, { "Un nom de moins sur ma liste." }, { "Vous voyez. C'était écrit." }, { "Le silence est revenu. J'aime mieux." },
     { "Vous avez hésité. Cela passera.", nil, "seasoned" }, { "Quelqu'un les a envoyés." }, { "Retenez ce lieu. Nous y reviendrons." }, { "Je n'ai vu que votre ombre. Eux aussi.", "rogue", nil, nil, w = 2 },
     { "Vous n'avez pas tout montré, je crois.", "mage", nil, nil, w = 2 }, { "J'ai senti que vous veilliez sur moi.", "healer", nil, nil, w = 2 }, { "Votre démon a l'air rassasié.", "warlock", nil, nil, w = 2 },
-    { "Votre bête n'a pas tout dit.", "hunter", nil, nil, w = 2 }, { "Vous frappez sans haine. C'est plus inquiétant.", "warrior", nil, nil, w = 2 }, { "Vous dormirez mal, ce soir. C'est normal.", "younger", nil, nil, w = 2 },
+    { "Votre bête n'a pas tout dit.", "hunter", nil, nil, w = 2 }, { "Vous frappez sans haine. C'est plus inquiétant.", "warrior", nil, nil, w = 2 }, { "Vous dormirez mal, cette nuit. C'est normal.", "younger", nil, nil, w = 2 },
     { "Vous avez retenu vos coups. Pourquoi ?", "seasoned", nil, nil, w = 2 }, { "La nuit effacera le reste.", "night", nil, nil, w = 2 },
     { "Il manque quelqu'un à l'appel. Dans leur camp." }, { "Ne touchez à rien. Pas encore." }, { "Ils nous attendaient. Demandez-vous pourquoi." }, { "Voilà un témoin qui ne parlera plus." },
     { "Tout s'est passé comme prévu. C'est inquiétant." }, { "Gardez cela pour vous." }, { "J'avais vu cette fin en rêve." }, { "Partons. Ce lieu a trop d'yeux." },
@@ -407,7 +407,7 @@ speech = {
     { "J'ai failli ne pas vous voir, là en bas !", "short", "selfshort", nil, w = 2 }, { "Baissez-vous, que je vous embrasse !", "tall selfshort", nil, nil, w = 2 }, { "{Mon nain préféré|Ma naine préférée} !", "dwarf", nil, nil, w = 2 },
     { "Vous voyez, on ne m'a pas encore changé[|e] en grenouille !", "mage", nil, nil, w = 2 },
     { "Je le savais, mon petit doigt me l'avait dit !" }, { "Vite, une chaise et des nouvelles fraîches !", "inn", "mounted" }, { "Vous êtes le meilleur moment de ma journée !" }, { "J'ai gardé toutes mes blagues pour vous !" },
-    { "On reprend là où on en était ?" }, { "Ah, voilà enfin quelqu'un qui rit à mes histoires !" }, { "Mon cœur a fait un bond, et moi aussi !" }, { "C'est vous, c'est bien vous !" },
+    { "On reprend là où on en était ?" }, { "Ah, voilà enfin quelqu'un qui rit à mes histoires !" }, { "Mon cœur a fait un bond, et moi aussi !", nil, "selfundead selftauren" }, { "C'est vous, c'est bien vous !" },
     { "La fine équipe est de retour !" },
 } },
 toast = {
@@ -421,10 +421,10 @@ manners = {
 },
 speech = {
     { "À la vôtre, et à la prochaine tournée !" }, { "C'est moi qui régale !" }, { "À nos amours et à nos dettes !" }, { "Buvons, le reste attendra !" }, { "À vous, à moi, et à celui qui paie !" }, { "Le dernier à finir chante !" },
-    { "Cette chope n'allait pas se vider toute seule !" }, { "Aux amis, même ceux qu'on ne connaît pas encore !" }, { "Santé ! Et surtout, bonne humeur !" }, { "J'essaie de suivre un nain, souhaitez-moi bonne chance !", "dwarf", "selfdwarf", nil, w = 2 },
+    { "Cette chope n'allait pas se vider toute seule !" }, { "Aux amis, même ceux qu'on ne connaît pas encore !" }, { "Santé ! Et surtout, bonne humeur !", nil, "undead selfundead" }, { "J'essaie de suivre un nain, souhaitez-moi bonne chance !", "dwarf", "selfdwarf", nil, w = 2 },
     { "Montrons-leur comment on boit, chez nous !", "dwarf selfdwarf", nil, nil, w = 3 }, { "Ça vous changera de la rosée !", "elf", "selfelf", nil, w = 2 }, { "Un grand verre pour un petit gabarit !", "short", "selfshort", nil, w = 2 },
     { "Vous pourriez la rafraîchir d'un geste, non ?", "mage", nil, nil, w = 2 }, { "Vous la bénissez, ou on boit tout de suite ?", "priest", nil, nil, w = 2 }, { "Et pour l'ours, une deuxième chope ?", "druid", nil, nil, w = 2 },
-    { "Trop tôt ? C'est toujours l'heure quelque part !", "morning" }, { "Rien de tel pour se réchauffer le nez !", "cold", nil, "cold", w = 2 }, { "Enfin quelque chose de frais !", "hot", nil, "hot", w = 2 }, { "À nous, et à nos belles couleurs !", "guild", nil, nil, w = 2 },
+    { "Trop tôt ? La soif, elle, est déjà levée !", "morning" }, { "Rien de tel pour se réchauffer le nez !", "cold", nil, "cold", w = 2 }, { "Enfin quelque chose de frais !", "hot", nil, "hot", w = 2 }, { "À nous, et à nos belles couleurs !", "guild", nil, nil, w = 2 },
     { "À vos beaux yeux, et à la patience du tavernier !", "inn" }, { "À tout ce qui se mange et se boit !" }, { "À la bonne compagnie, donc à nous !" }, { "Je bois à tout, commencez la liste !" },
     { "À demain matin, qu'on regrettera !" }, { "À ma tante, qui m'a tout appris !" }, { "Au rire, le seul trésor qu'on garde !" }, { "À vos amours, et aux miennes perdues !" },
     { "Trinquons, avant que je me mette à chanter !" }, { "Aux verres pleins et aux soucis vides !" }, { "À celui qui trouvera le chemin du lit !", "inn" }, { "Aux jours de fête, et aux autres aussi !" },
@@ -447,7 +447,7 @@ speech = {
     { "Faites comme moi ! Enfin, en mieux !", "younger", nil, nil, w = 2 }, { "Je me mets derrière vous, pour mieux admirer !", "seasoned", nil, nil, w = 2 }, { "Passez-leur entre les jambes !", "short", "selfshort", nil, w = 2 },
     { "Souriez, ça les perturbe !" }, { "J'ai pris mon caillou porte-bonheur !" }, { "On leur demande gentiment d'abord ?" }, { "Celui qui rate son entrée fait la vaisselle !" },
     { "Je tremble, mais c'est d'impatience !" }, { "Je passe devant ! Enfin, juste derrière !" }, { "Que le spectacle commence !" }, { "Et n'oubliez pas de vous amuser !" },
-    { "Un pour tous, et tous à table ensuite !" },
+    { "On tape ensemble, on mange ensemble !" },
 } },
 victory = {
 acts = {

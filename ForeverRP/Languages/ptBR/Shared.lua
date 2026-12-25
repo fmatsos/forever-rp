@@ -45,7 +45,7 @@ FRP.addLanguage("pt", {
             { "com a nuca reta", nil, nil, "head" }, { "virando só o pescoço", nil, nil, "head" },
             { "com o peso para trás", nil, nil, "body" }, { "de ombros curvados", nil, nil, "body" }, { "sem se virar por inteiro", nil, nil, "body" },
             { "recolhendo os braços", nil, nil, "body" }, { "imóvel por um momento", nil, nil, "body" },
-            { "num murmúrio ininteligível", nil, nil, "voice", mute = true }, { "engolindo um suspiro", nil, nil, "voice", mute = true },
+            { "num murmúrio ininteligível", nil, nil, "voice", mute = true }, { "guardando um comentário", nil, nil, "voice", mute = true },
             { "com um ruído indecifrável", nil, nil, "voice", mute = true }, { "sem dizer o que pensa", nil, nil, "voice", mute = true },
             { "sem soltar um som", nil, nil, "voice", mute = true },
         },
@@ -119,7 +119,7 @@ FRP.addLanguage("pt", {
         words = {
             open = {
                 rough = {
-                    "Aqui, ó.", "Deixa eu falar, e tu escuta.", "Um dedo de prosa.", "Olha, é o seguinte.",
+                    "Aqui, ó.", "Deixa eu falar, e você escuta.", "Um dedo de prosa.", "Olha, é o seguinte.",
                     "Tá, lá vai.", "Escuta, que é rápido.", "Ô, uma palavra.", "Já que é pra falar, falo.",
                     "Ouve aí.", "Vou direto ao assunto.", "Abre o ouvido.", "Deixa eu soltar o verbo.",
                 },

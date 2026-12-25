@@ -148,7 +148,7 @@ speech = {
 } },
 victory = {
 acts = {
-    { "在{target}背上咚咚捶了两下", nil, "mounted outofreach", "hand contact" }, 
+    { "在{target}背上咚咚捶了两下", nil, "mounted outofreach", "hand contact mourning" }, 
     { "冲{target}竖起大拇指", nil, nil, "hand" }, { "喘着粗气冲{target}直乐", nil, "selfundead", "face voice alone mourning", weak = true },
     { "收起家伙朝{target}一点头", "weapon", nil, "hand head" }, { "跟{target}啪地击了一掌", nil, "mounted outofreach", "hand contact alone" },
     { "一屁股坐下冲{target}招手", nil, "mounted", "body hand alone" }, { "把水袋抛给{target}", nil, nil, "hand mug water" },
@@ -545,7 +545,7 @@ acts = {
     { "朝{target}点过头便拐进小巷", "city", "mounted", "head gone alone", mute = true }, { "向{target}一抬手便转身走远", nil, "mounted", "hand gone alone", mute = true },
     { "朝{target}抬了抬两指作别", nil, nil, "hand", weak = true },
     { "拉低兜帽向{target}告辞", "hood", nil, "hand head hush", weak = true }, { "向{target}颔首作别", nil, nil, "head" },
-    { "在{target}肩上轻轻一触", nil, "mounted outofreach npc", "hand contact hush" }, { "临行前深深望了{target}一眼", nil, nil, "eyes alone", weak = true },
+    { "在{target}肩上轻轻一触", nil, "mounted outofreach npc", "hand contact hush" }, { "深深望了{target}一眼作别", nil, nil, "eyes alone", weak = true },
     { "朝{target}欠了欠身便隐入阴影", "night", "mounted", "body gone alone hush", mute = true, w = 2 }, 
 },
 manners = {
@@ -556,7 +556,7 @@ speech = {
     { "路口左边那条，别走。", "outdoors", "npc" }, { "我该消失了。" }, { "愿影子护着你。" }, { "今天的话，出口即忘。" }, { "风会把消息带给我。" },
     { "后会有期，若命运应允。" }, { "别相信太早到来的好运。" }, { "夜里锁好门。", "inn" },
     { "愿艾露恩照看你的脚步。", "elf selfelf", nil, nil, w = 3 }, { "寒夜长，别睡在外头。", "cold night", "npc" },
-    { "货色留好，我还会来。", "merchant" }, { "守好这地方。今晚尤其。", "guard" }, { "账上别写我的名字。", "innkeeper" },
+    { "货色留好，我还会来。", "merchant" }, { "守好这地方。眼下尤其。", "guard" }, { "账上别写我的名字。", "innkeeper" },
     { "炉火别熄，我还会来的。", "smith" },
 } },
 } }
@@ -696,9 +696,9 @@ manners = {
 speech = {
     { "赢啦！我就没担心过。" }, { "哈哈，看见我那一下没有？" }, { "胳膊腿都在？清点完毕！", nil, nil, "hush" }, { "这一仗够我吹三年。" }, { "再来？不不不，说着玩的。" },
     { "打得好！主要是我好。" }, { "谁请客？反正别看我。" }, { "我刚才是故意摔的。" }, { "活着，还饿着，好极了。", nil, "selfundead" },
-    { "今晚的故事有着落了。" }, { "刚才闭眼打的，别告诉别人。" }, { "漂亮！给咱们鼓鼓掌。" },
+    { "赢了就好，细节以后慢慢编。" }, { "刚才闭眼打的，别告诉别人。" }, { "漂亮！给咱们鼓鼓掌。" },
     { "有你在，我摔了也不怕。", "healer", nil, nil, w = 2 }, { "法师大人，火候正好！", "mage", nil, "hush", w = 2 },
-    { "你一个人顶一堵墙啊。", "warrior", nil, nil, w = 2 }, { "给你家伙计记一大功！", "hunter", nil, "hush", w = 2 },
+    { "你一个人顶一堵墙啊。", "warrior", nil, nil, w = 2 }, { "你那位伙伴该记一大功！", "hunter", nil, "hush", w = 2 },
     { "你刚才躲哪儿去了？教教我。", "rogue", nil, nil, w = 2 }, { "个头小，战果大！", "short selfshort", nil, "hush", w = 3 },
     { "新人就这么能打，值得喝一个！", "younger", nil, "hush" }, { "跟着你混，果然有肉吃。", "seasoned" }, { "咱们公会，天下第一！", "guild", nil, "hush", w = 2 },
 } },
@@ -758,7 +758,7 @@ speech = {
         { "老伙计，你还硬朗着呢！", "rough man", "undead", "hush" }, { "好姑娘，可想死大伙了！", "rough woman", nil, "hush" } },
     toast = { { "为铁炉堡干杯！", nil, nil, "hush water flask" }, { "不见杯底不罢休！", nil, nil, "hush water flask" }, { "泡沫归胡子，酒归肚子！", "beard", nil, "hush water" }, { "敬山下的列祖列宗！", nil, nil, "hush" }, { "干了！嗝儿！", "rough", nil, "hush" } },
     battle = { { "为了铁炉堡！", nil, nil, "hush" }, { "锤子底下不留情！", nil, nil, "hush" }, { "像岩石一样站稳喽！", nil, nil, "hush" }, { "先祖的铁锤与我们同在！", nil, nil, "hush" }, { "敲碎他们的脑壳！", "rough", nil, "hush" } },
-    victory = { { "铁炉堡万岁！", nil, nil, "hush" }, { "这一仗，对得起祖宗！", nil, nil, "hush" }, { "今晚麦酒加倍！", nil, nil, "hush water" }, { "好家伙，这一仗够扎实！", nil, "noble", "hush" }, { "瞧见没？这就是矮人！", "rough", nil, "hush" } },
+    victory = { { "铁炉堡万岁！", nil, nil, "hush" }, { "这一仗，对得起祖宗！", nil, nil, "hush" }, { "回头麦酒加倍！", nil, nil, "hush water" }, { "好家伙，这一仗够扎实！", nil, "noble", "hush" }, { "瞧见没？这就是矮人！", "rough", nil, "hush" } },
     thanks = { { "您的情义，矮人记下了。", "noble" }, { "这份情义，值得刻在石头上！", nil, nil, "hush" }, { "愿府上的酒桶永远不空！", nil, nil, "hush" }, { "矮人欠的情，从不赖账！", nil, nil, "hush" }, { "这份情，一准还上！", nil, nil, "hush" },
         { "够朋友！这杯算我的。", "rough", nil, "water flask" } },
     farewell = { { "走啦，回头见！", "rough", nil, "hush" }, { "愿群山保佑！", nil, nil, "hush" }, { "愿炉火不熄。" }, { "多多保重，后会有期！", nil, nil, "hush" }, { "铁砧响处，再会！", nil, nil, "hush" }, },
@@ -788,7 +788,7 @@ speech = {
 
 V.NightElf = {
 manners = {
-    { "仰头望了望月色，", "night outdoors", nil, "eyes head alone" }, { "以古老的礼节抚胸，", nil, "rough", "hand alone" },
+    { "仰头望了望月色，", "night outdoors", "rain snow sand", "eyes head alone" }, { "以古老的礼节抚胸，", nil, "rough jovial", "hand alone" },
     { "用林风般轻柔的声音说道", nil, "rough jovial", "voice hush", voiced = true, quiet = true }, { "不紧不慢地说道", nil, nil, "voice", voiced = true, quiet = true },
 },
 speech = {
@@ -820,7 +820,7 @@ speech = {
     toast = { { "为了联盟！", nil, nil, "hush" }, { "敬暴风城！", nil, nil, "hush" }, { "愿圣光赐福。" }, { "敬国王陛下！", nil, nil, "hush" }, { "走一个！不喝是看不起人。", "rough", nil, "water flask" } },
     battle = { { "为了联盟！", nil, nil, "hush" }, { "愿圣光赐予我们力量！", nil, nil, "hush" }, { "为暴风城而战！", nil, nil, "hush" }, { "圣光与正义同在！", nil, nil, "hush" }, { "揍得他们亲娘都认不出！", "rough", nil, "hush" } },
     victory = { { "联盟万岁！", nil, nil, "hush" }, { "圣光保佑，胜了！", nil, nil, "hush" }, { "暴风城以我们为荣！", nil, nil, "hush" }, { "愿圣光安抚亡者。", nil, nil, "mourning" }, { "痛快！回去喝个够！", "rough", nil, "hush" } },
-    thanks = { { "愿圣光回报这份善行。" }, { "圣光在上，感激不尽！", nil, nil, "hush" }, { "好心必有好报。" }, { "这份恩情，不敢相忘。" }, { "仗义！改天请你喝一壶。", "rough" } },
+    thanks = { { "愿圣光回报这份善行。" }, { "圣光在上，感激不尽！", nil, nil, "hush" }, { "能遇上您这样的人，是我的运气。" }, { "这份恩情，不敢相忘。" }, { "仗义！改天请你喝一壶。", "rough" } },
     farewell = { { "愿圣光常伴您左右。", "noble" }, { "愿圣光护佑你。", nil, "noble" }, { "多多保重，圣光同在。" }, { "暴风城的大门永远敞开。", nil, "npc" }, { "愿圣光指引你。", nil, "noble" }, { "走啦，回头找你喝酒！", "rough", nil, "hush" } },
 },
 }
@@ -892,7 +892,7 @@ manners = {
     { "用空洞沙哑的声音说道", nil, nil, "voice", voiced = true },
 },
 speech = {
-    greet = { { "黑暗女王庇佑您。", "noble" }, { "又见面了。活人、死人，都行。" }, { "黑暗女王保佑。" }, { "还没烂光？很好。", "undead", "noble" }, { "活人的礼数，姑且用一用。" }, { "幽暗城向你致意。", nil, "noble" }, { "哟，又一个喘气的。", "rough", "undead" } },
+    greet = { { "黑暗女王庇佑您。", "noble" }, { "又见面了。是死是活，倒不打紧。" }, { "黑暗女王保佑。" }, { "还没烂光？很好。", "undead", "noble" }, { "活人的礼数，姑且用一用。" }, { "幽暗城向你致意。", nil, "noble" }, { "哟，又一个喘气的。", "rough", "undead" } },
     present = { { "幽暗城的{me}。" }, { "{me}，被遗忘者。" }, { "{me}。死过一次的那个。" }, { "墓碑上刻的是{me}。" },
         { "{me}。别问我多大岁数。", "rough" } },
     friend = { { "死亡都没把人分开，何况几里路。" }, { "腐烂的心，居然还会高兴。" }, { "你还在。难得。", nil, "noble" }, { "我的记忆千疮百孔，故人却还认得。" }, { "嘿，零件都没掉吧。", "rough undead" } },

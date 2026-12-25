@@ -32,7 +32,7 @@ add("rough", MEET, "acts", {
 
 -- winterveil, noble
 add("noble", MEET, "speech", {
-    { "冬幕节安康，愿您阖家和乐。", "winterveil", nil, nil, w = 4 },
+    { "冬幕节安康，愿您阖家和乐。", "winterveil", "undead", nil, w = 4 },
     { "值此冬幕佳节，向您问好。", "winterveil", nil, nil, w = 4 },
     { "街市张灯结彩，您也添了几分喜气吧？", "winterveil", nil, nil, w = 4 },
     { "愿冬幕节的欢喜，也有您的一份。", "winterveil", nil, nil, w = 4 },
@@ -357,7 +357,7 @@ add("jovial", "thanks", "speech", {
     { "谢谢你！我差点就当成表白了。", "love", nil, nil, w = 4 },
 })
 add("jovial", ALL, "manners", {
-    { "捧着脸笑得甜滋滋地，", "love", "selfundead", "hand face mourning alone", w = 4 },
+    { "捧着脸笑得甜滋滋的，", "love", "selfundead", "hand face mourning alone", w = 4 },
 })
 
 -- children, rough
@@ -445,7 +445,7 @@ add("jovial", "thanks", "speech", {
     { "谢啦！我要跟小家伙们说你是大英雄。", "children", nil, nil, w = 4 },
 })
 add("jovial", ALL, "manners", {
-    { "学着小孩子的样子摇头晃脑地，", "children", nil, "head mourning alone", w = 4 },
+    { "学着小孩子的样子摇头晃脑的，", "children", nil, "head mourning alone", w = 4 },
 })
 
 -- fireworks, rough
@@ -539,7 +539,7 @@ add("jovial", MEET, "acts", {
 -- noblegarden, rough
 add("rough", MEET, "speech", {
     { "复活节到了，草里藏的蛋找着没？", "noblegarden", nil, nil, w = 4 },
-    { "一把年纪了还扒草找蛋，你别笑。", "noblegarden", "younger", nil, w = 4 },
+    { "这么大个人了还扒草找蛋，你别笑。", "noblegarden", "younger", nil, w = 4 },
     { "彩蛋藏得够贼的。", "noblegarden", nil, nil, w = 4 },
     { "过节了，踩草地可得看着脚下。", "noblegarden", "tauren", nil, w = 4 },
 })
@@ -621,7 +621,7 @@ add("jovial", "thanks", "speech", {
     { "多谢！这份情值一篮子彩蛋。", "noblegarden", nil, nil, w = 4 },
 })
 add("jovial", ALL, "manners", {
-    { "晃着个空篮子乐呵呵地，", "noblegarden", nil, "hand mourning alone", w = 4 },
+    { "晃着个空篮子乐呵呵的，", "noblegarden", nil, "hand mourning alone", w = 4 },
 })
 
 -- lunar, rough
@@ -649,7 +649,7 @@ add("rough", ALL, "manners", {
 -- lunar, noble
 add("noble", MEET, "speech", {
     { "春节安康，愿您福泽绵长。", "lunar", "undead", nil, w = 4 },
-    { "值此佳节，愿先祖护佑您阖家。", "lunar", nil, nil, w = 4 },
+    { "值此佳节，愿先祖护佑您阖家。", "lunar", "undead", nil, w = 4 },
     { "恭祝节禧，万事顺遂。", "lunar", nil, nil, w = 4 },
     { "愿长者的恩泽，您我同沐。", "lunar", nil, nil, w = 4 },
 })
@@ -841,7 +841,7 @@ add("noble", "thanks", "speech", {
     { "多谢您，得此相助，实乃好运。", "darkmoon", nil, nil, w = 4 },
 })
 add("noble", MEET, "acts", {
-    { "向{target}扬手，邀其同赏马戏盛况", "darkmoon", nil, "hand", w = 4 },
+    { "扬手邀{target}同赏马戏盛况", "darkmoon", nil, "hand", w = 4 },
 })
 
 -- darkmoon, mysterious
@@ -885,5 +885,5 @@ add("jovial", "thanks", "speech", {
     { "多谢！好运分你一半，不许嫌少。", "darkmoon", nil, nil, w = 4 },
 })
 add("jovial", ALL, "manners", {
-    { "抛着个小彩球笑嘻嘻地，", "darkmoon", nil, "hand mourning alone", w = 4 },
+    { "抛着个小彩球笑嘻嘻的，", "darkmoon", nil, "hand mourning alone", w = 4 },
 })

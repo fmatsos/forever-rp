@@ -28,7 +28,7 @@ add("noble", "toast", "speech", {
 })
 add("noble", "victory", "acts", {
     { "stands aside so that {target} may claim the honors of victory", nil, "mounted", "body" },
-    { "stands tall and gives {target} a soldier's salute", nil, nil, "hand body" },
+    { "stands tall and gives {target} a soldier's salute", nil, "mounted", "hand body" },
     { "inclines [his|her] head to {target} as to an equal in arms", nil, nil, "head" },
     { "extends an open hand to {target} in comradeship", nil, "outofreach", "hand" },
     { "raises [his|her] blade upright before {target}", "sword", nil, "hand", w = 3 },
@@ -106,7 +106,7 @@ add("rough", "toast", "speech", {
     { "To the newest face I don't mind looking at.", "stranger", "npc", w = 2 },
     { "Never thought I'd drink with a dwarf and like it.", "dwarf selfelf", nil, w = 2 },
     { "To hammer, tongs, and a thumb that's still whole.", "smithing", nil, w = 2 },
-    { "Morning drink don't count. Everybody knows that.", "morning", nil, w = 2 },
+    { "Morning drinks don't count. Everybody knows that.", "morning", nil, w = 2 },
 })
 add("rough", "victory", "acts", {
     { "bumps [his|her] forehead against {target}'s with a growl", nil, "mounted outofreach npc", "head contact voice" },
@@ -132,7 +132,7 @@ add("rough", "thanks", "acts", {
     { "thumps a fist to [his|her] chest and points at {target}", nil, nil, "hand" },
     { "clears [his|her] throat and thanks {target} without looking up", nil, "selfundead", "voice eyes" },
     { "holds out [his|her] flask to {target} by way of thanks", nil, "outofreach", "hand mug" },
-    { "gives {target} the smallest bow [he|she] can get away with in thanks", nil, nil, "body" },
+    { "gives {target} the smallest bow [he|she] can get away with in thanks", nil, "mounted", "body" },
     { "tugs off [his|her] glove and offers {target} a callused hand", "gloves", "outofreach", "hand", w = 2 },
     { "shoves the best seat at the fire toward {target} by way of thanks", "inn", "mounted npc", "body", w = 2 },
     { "raps [his|her] own helmet with [his|her] knuckles and nods thanks to {target}", "helmet", nil, "hand head", w = 2 },

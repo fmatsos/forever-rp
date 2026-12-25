@@ -17,7 +17,7 @@ FRP.addLanguage("fr", { ways = {
     },
     arms = {
         legend = { "{Il|Elle} manie les armes avec une rigueur peu commune, sans un geste de trop.", "Qui {le|la} regarde s'exercer voit que rien, dans sa tenue, n'est laissé au hasard." },
-        note = { "Une arme négligée finit par trahir. Je ne laisse ce soin à personne.", "Je reprends le même geste jusqu'à ne plus avoir à y penser.", "La colère gâte la main. Je garde la mienne pour après.", "La distance, l'angle, l'instant : tout se mesure, même quand personne ne le voit." },
+        note = { "Une arme négligée finit par trahir. Je ne laisse ce soin à personne.", "Je reprends le même geste jusqu'à ne plus avoir à y penser.", "La colère gâte le geste. Je garde la mienne pour après.", "La distance, l'angle, l'instant : tout se mesure, même quand personne ne le voit." },
         say = { { "Une arme, ça s'entretient. Sinon, elle te lâche au pire moment.", "Une arme s'entretient, faute de quoi elle vous trahit au pire moment." }, { "La force sans la technique, ça fait surtout du bruit.", "La force sans la technique fait surtout du bruit." }, { "Le même geste, mille fois. Y a pas d'autre secret.", "Répéter le même geste, mille fois : il n'y a pas d'autre secret." } },
         alone = {
             think = { { "repasse en pensée chaque temps d'une passe d'armes", nil, nil, "head" }, { "trace du bout du pied un arc précis sur le sol", nil, nil, "body" } },
@@ -46,7 +46,7 @@ FRP.addLanguage("fr", { ways = {
         note = { "S'il faut que quelqu'un prenne le coup, autant que ce soit moi.", "Un mur ne fait pas de bruit quand il tient. On ne le remarque que s'il tombe.", "Reculer d'un pas, c'est offrir ce pas à ce qui menace les autres.", "Personne ne remercie un rempart. Cela ne me gêne pas." },
         say = { { "Vaut mieux que ça tape sur moi que sur un autre.", "Mieux vaut que les coups soient pour moi que pour un autre." }, { "Des épaules larges, ça sert à abriter du monde.", "De larges épaules servent à abriter les autres." }, { "Moi, reculer, je sais pas bien comment ça se fait.", "Reculer est un art que je n'ai jamais bien appris." } },
         alone = {
-            think = { { "vérifie d'un coup de talon que le sol tiendra ferme", nil, nil, "body" }, { "se campe bien d'aplomb les bras croisés et médite", nil, nil, "body" } },
+            think = { { "vérifie d'un coup de talon que le sol tiendra ferme", nil, "mounted selftauren", "body" }, { "se campe bien d'aplomb les bras croisés et médite", nil, "mounted", "body" } },
             tend = { { "défait une sangle d'épaulière et se masse l'épaule", "metal", nil, "hand body" } },
         },
         toward = {
@@ -134,7 +134,7 @@ FRP.addLanguage("fr", { ways = {
     },
     assassin = {
         legend = { "{Il|Elle} a la patience de ceux qui ne frappent qu'une fois.", "Qui connaît un peu ses fioles hésite à partager sa table." },
-        note = { "Une goutte de trop et tout se gâte. Je dose sans me presser.", "Je préfère attendre une heure plutôt que de gâcher une bonne occasion.", "La précipitation laisse des traces. Je n'aime pas en laisser.", "Je goûte peu ce qu'on me sert sans l'avoir d'abord senti." },
+        note = { "Une goutte de trop et tout se gâte. Je dose sans me presser.", "Je préfère attendre une heure plutôt que de gâcher une bonne occasion.", "La précipitation laisse des traces. Je n'aime pas en laisser.", "Je ne touche jamais à ce qu'on me sert sans l'avoir d'abord senti." },
         say = { { "J'ai le temps. Le bon moment, il finit toujours par arriver.", "J'ai tout mon temps : le bon moment finit toujours par venir." }, { "Une chose à la fois, et proprement.", "Une seule chose à la fois, et proprement." }, { "Tout est poison, faut juste savoir à quelle dose.", "Tout peut être poison : ce n'est qu'une question de dose." } },
         alone = {
             think = { { "compte en silence les gouttes d'un flacon", nil, nil, "hand eyes" }, { "repère par habitude les issues les plus discrètes", nil, nil, "eyes" } },
@@ -174,7 +174,7 @@ FRP.addLanguage("fr", { ways = {
     discipline = {
         legend = { "{Il|Elle} garde la tête froide quand tout s'effondre autour {de lui|d'elle}.", "On dit qu'{il|elle} ne s'emporte jamais, et que chacune de ses paroles est pesée." },
         note = { "Je range mes pensées chaque matin, comme on range une chambre.", "Ce qui me trouble, je le mets à part, pour le reprendre à tête reposée.", "Un bouclier posé à temps épargne bien des soins. J'essaie de voir venir.", "Ma première colère, je la laisse passer sans lui répondre." },
-        say = { { "La tête, ça se tient comme le reste. Sinon elle part partout.", "L'esprit se discipline comme le reste, sans quoi il s'égare." }, { "Avant de l'ouvrir, je tourne ma langue. Ça évite des ennuis.", "Je pèse mes mots avant de parler. Cela épargne des regrets." }, { "Paniquer, ça n'a jamais recousu personne.", "La panique n'a jamais refermé une plaie." } },
+        say = { { "La tête, ça se tient comme le reste. Sinon elle part partout.", "L'esprit se discipline comme le reste, sans quoi il s'égare." }, { "Avant de l'ouvrir, je tourne sept fois ma langue. Ça évite des ennuis.", "Je pèse mes mots avant de parler. Cela épargne des regrets." }, { "Paniquer, ça n'a jamais recousu personne.", "La panique n'a jamais refermé une plaie." } },
         alone = {
             think = { { "ferme les yeux un instant pour remettre ses idées en ordre", nil, nil, "eyes head" }, { "joint le bout des doigts et demeure ainsi un long moment", nil, nil, "hand" } },
             tend = { { "remet sa tenue en ordre pli après pli", nil, nil, "hand" } },

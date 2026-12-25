@@ -150,6 +150,7 @@ end
 --   guard               what a guard without a name is called, man and woman ("the guard"); absent: the name the game gives
 --   dayName(n)          "Twelfth day" in the journal; absent: L.JOURNAL_DAY
 --   and                 before the last of several names, ", " when absent
+--   closes              a comma before "and" when the name ahead of it holds one (German and Russian clauses)
 --   longAgo(text)       a deed of the legend, told as an old story; absent: the text as it is
 --   finish(line)        last touch once the names are in (elisions, particles)
 --   glued               no spaces around a name (Korean, Chinese)

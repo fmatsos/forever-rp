@@ -339,7 +339,7 @@ FRP.addLanguage("es", {
                     { "se recuesta en la mochila y deja pasar el rato", nil, nil, "body" },
                     { "se sienta en el suelo con la mirada en ninguna parte", nil, nil, "body eyes" },
                     { "se sienta sobre la tierra lejos de cualquier mirada", "outdoors", nil, "body" },
-                    { "toma asiento en el suelo del local en el rincón más oscuro", "inn", nil, "body" },
+                    { "toma asiento en el suelo del rincón más oscuro", "inn", nil, "body" },
                     { "se sienta en la plaza a la espera de algo", "city", nil, "body" },
                     { "se sienta en la oscuridad con la mochila entre las piernas", "outdoors night", nil, "body" },
                     { "se queda [sentado|sentada] en el suelo de la sala con la vista en la puerta", "inn", nil, "body face" },
@@ -488,7 +488,7 @@ FRP.addLanguage("es", {
                     { "se sienta en la tierra y tamborilea en las rodillas", "outdoors", nil, "body hand" },
                     { "se sienta en el suelo de la sala y saluda a las vigas", "inn", nil, "body" },
                     { "se sienta en la plaza y finge ser una estatua", "city", nil, "body" },
-                    { "se sienta en el suelo y felicita a sus pies por el esfuerzo", "outdoors", nil, "body voice" },
+                    { "se sienta en el suelo y felicita a sus pies por el esfuerzo", "outdoors", "selftauren", "body voice" },
                     { "se instala en el suelo del local con cara de triunfo", "inn", nil, "body face" },
                     { "se sienta al fresco de la noche y canturrea", "outdoors night", nil, "body voice" },
                 },
@@ -500,7 +500,7 @@ FRP.addLanguage("es", {
                 speech = {
                     { "¡Ah, qué gusto!" }, { "Esto sí que es vida." }, { "Me lo he ganado, lo juro." },
                     { "Que nadie me llame, que no estoy." }, { "¡Un momento de paz, por fin!" },
-                    { "Mis pies piden un monumento." },
+                    { "Mis pies piden un monumento.", nil, "selftauren" },
                 },
             },
             look = {
@@ -525,7 +525,7 @@ FRP.addLanguage("es", {
                     { "tarareando por lo bajo", nil, nil, "voice" }, { "dando botecitos de entusiasmo", nil, "selfundead selftauren", "body" },
                 },
                 speech = {
-                    { "¡Qué vista! Bueno, la que sea." }, { "Aquí no se aburre uno, ¿eh?" },
+                    { "¡Qué vista! Bueno, la que sea." }, { "Aquí no se aburre [uno|una], ¿eh?" },
                     { "Esto lo cuento yo luego, bien adornado." }, { "Esto es buen sitio, y que alguien me lo discuta." },
                     { "¡Cuántas estrellas! Y todas gratis.", "night outdoors", "rain snow" }, { "Ojo, que lo estoy mirando todo." },
                 },
@@ -658,7 +658,7 @@ FRP.addLanguage("es", {
                   { "se rasca la cabeza mirando al techo." },
                   { "estira las piernas a sus anchas." } },
                 { { "se levanta de golpe: «Buenas noches, que me caigo de sueño.»", nil, "selfundead" },
-                  { "se pone en pie con un resoplido: «Hasta mañana, pues.»" },
+                  { "se pone en pie: «Hasta mañana, pues.»" },
                   { "se echa la mochila al hombro y se retira." } },
             },
             mysterious = {

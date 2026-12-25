@@ -215,7 +215,7 @@ add("noble", MEET, "speech", {
     { "Te deseo un venturoso Festival de Invierno.", "winterveil", nil, nil, w = 4 },
     { "Que la temporada de la alegría colme tu casa de paz.", "winterveil", nil, nil, w = 4 },
     { "El Festival de Invierno nos recuerda el valor de dar sin esperar nada.", "winterveil", nil, nil, w = 4 },
-    { "Que el Gran Padre Invierno sea generoso contigo y con los tuyos.", "winterveil", nil, nil, w = 4 },
+    { "Que el Gran Padre Invierno sea generoso contigo y con los tuyos.", "winterveil", "undead", nil, w = 4 },
 })
 add("noble", "toast", "speech", {
     { "Por el Festival de Invierno y por quienes se sientan a nuestra mesa.", "winterveil", nil, nil, w = 4 },
@@ -282,7 +282,7 @@ add("noble", "toast", "speech", {
     { "Por quienes amamos, estén cerca o lejos.", "love", nil, nil, w = 4 },
 })
 add("noble", "farewell", "speech", {
-    { "Que el cariño de los tuyos te acompañe. Adiós.", "love", nil, nil, w = 4 },
+    { "Que el cariño de los tuyos te acompañe. Adiós.", "love", "undead", nil, w = 4 },
     { "Me despido deseándote afectos duraderos.", "love", nil, nil, w = 4 },
 })
 add("noble", "thanks", "speech", {
@@ -355,7 +355,7 @@ add("noble", MEET, "speech", {
     { "Que la sabiduría de tus ancestros te guíe en este Festival Lunar.", "lunar", nil, nil, w = 4 },
     { "Te deseo un Festival Lunar de paz y recuerdo.", "lunar", nil, nil, w = 4 },
     { "Honrar a quienes nos precedieron es honrarnos a nosotros mismos.", "lunar", nil, nil, w = 4 },
-    { "Que la luna vele por ti y por la memoria de los tuyos.", "lunar", nil, nil, w = 4 },
+    { "Que la luna vele por ti y por la memoria de los tuyos.", "lunar", "undead", nil, w = 4 },
 })
 add("noble", "toast", "speech", {
     { "Por los ancestros, cuya sabiduría aún nos sostiene.", "lunar", nil, nil, w = 4 },
@@ -374,7 +374,7 @@ add("noble", MEET, "acts", {
 add("noble", MEET, "speech", {
     { "Que el Festival de la Cosecha te traiga abundancia y memoria.", "harvest", nil, nil, w = 4 },
     { "Honremos a quienes dieron la vida por sus amigos y aliados.", "harvest", nil, nil, w = 4 },
-    { "Ningún banquete es completo sin recordar a los ausentes.", "harvest", nil, nil, w = 4 },
+    { "Ningún banquete está completo sin recordar a los ausentes.", "harvest", nil, nil, w = 4 },
     { "Cuanto ahora cosechamos lo debemos a quienes cayeron.", "harvest", nil, nil, w = 4 },
 })
 add("noble", "toast", "speech", {
@@ -697,7 +697,7 @@ add("jovial", MEET, "speech", {
     { "¡Semana de los Niños! Por fin alguien de mi madurez.", "children", nil, nil, w = 4 },
     { "¡Cuidado, vienen huérfanos con preguntas sin fin!", "children", nil, nil, w = 4 },
     { "¡Feliz semana! Me han pedido un helado y luego otro.", "children", nil, nil, w = 4 },
-    { "¡Si un niño pregunta, yo soy un héroe muy importante!", "children", nil, nil, w = 4 },
+    { "¡Si un niño pregunta, yo soy [un héroe|una heroína] muy importante!", "children", nil, nil, w = 4 },
 })
 add("jovial", "toast", "speech", {
     { "¡Por los pequeños, que mandan mucho más que nosotros!", "children", nil, nil, w = 4 },

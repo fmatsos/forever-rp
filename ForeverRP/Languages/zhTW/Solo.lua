@@ -16,7 +16,7 @@ FRP.addLanguage("tw", {
                     { "用布巾蓋住口鼻擋住黃沙", "sand", nil, "face" }, { "撣去衣上的沙塵", "sand", nil, "hand" },
                 },
                 manners = {
-                    { "微微皺眉", nil, nil, "face" }, { "屏息片刻", nil, nil, "voice" }, { "呵出一口白氣", "cold", "selfundead", "cold" },
+                    { "微微皺眉", nil, nil, "face" }, { "屏息片刻", nil, "selfundead", "voice" }, { "呵出一口白氣", "cold", "selfundead", "cold" },
                     { "靜靜吸了一口氣", nil, "selfundead", "voice" }, { "用袖子擦去睫毛上的雪水", "snow", nil, "face" }, { "喘了口氣嗓子乾得發緊", "hot", "selfundead", "voice" },
                 },
                 speech = {
@@ -53,7 +53,7 @@ FRP.addLanguage("tw", {
                 },
                 speech = {
                     { "這地方，看著還算安穩。" }, { "風向好像變了。" }, { "眼下並無要緊之事。" }, { "夜裡的街道比白天安靜。", "night city" },
-                    { "晨光正好，是趕路的時辰。", "morning outdoors" }, { "夜風涼，四下還算靜。", "night outdoors" },
+                    { "晨光正好，是趕路的時辰。", "morning outdoors", "rain snow sand" }, { "夜風涼，四下還算靜。", "night outdoors" },
                 },
             },
             tend = {
@@ -69,7 +69,7 @@ FRP.addLanguage("tw", {
                 },
                 speech = {
                     { "還好，都在。" }, { "東西少了可不行。" }, { "這一趟不能再丟東西了。" }, { "收拾好了就走。" },
-                    { "缺的那樣，等有空再補。" }, { "離開旅店前得把乾糧備足。", "inn" },
+                    { "若有短缺，得空再補。" }, { "離開旅店前得把乾糧備足。", "inn" },
                 },
             },
             think = {
@@ -218,7 +218,7 @@ FRP.addLanguage("tw", {
                     { "唇邊不漏半個字", nil, nil, "voice", mute = true }, { "像在數著什麼", nil, nil, "voice" }, { "輕輕皺眉又很快鬆開", nil, nil, "face" },
                 },
                 speech = {
-                    { "有些事，看見了也當沒看見。" }, { "一切都在該在的地方。" }, { "走慢些，反倒看得清楚。" }, { "夜還長，不急。", "night" }, { "日頭底下，影子最誠實。", "day outdoors" },
+                    { "有些事，看見了也當沒看見。" }, { "一切都在該在的地方。" }, { "走慢些，反倒看得清楚。" }, { "夜還長，不急。", "night" }, { "日頭底下，影子最誠實。", "day outdoors", "rain snow sand" },
                     { "早晨的風，總是帶著消息。", "morning outdoors" }, { "這屋子的牆，不會替人保密。", "inn" },
                 },
             },
@@ -292,7 +292,7 @@ FRP.addLanguage("tw", {
             look = {
                 acts = {
                     { "左看右看想找點樂子", nil, nil, "eyes" }, { "伸著脖子四處張望", nil, nil, "head eyes" }, { "把脖子扭得喀喀響", nil, nil, "head" },
-                    { "抬頭看看天順便低頭看看自己的鞋", "outdoors", nil, "head" }, { "手遮在眉上望著天邊吹口哨", "outdoors", nil, "eyes voice" },
+                    { "抬頭看看天順便低頭看看自己的鞋", "outdoors", "selftauren", "head" }, { "手遮在眉上望著天邊吹口哨", "outdoors", nil, "eyes voice" },
                     { "仰頭找了找星星找到幾顆就滿足了", "night outdoors", "rain snow", "head" }, { "原地轉一圈把城裡打量個夠", "city", nil, "body" },
                     { "伸長了脖子想看得遠一點", "city", nil, "head" }, { "朝窗外探頭又縮回來", "inn", nil, "head" },
                     { "把整間屋子看了一遍還點了點頭", "inn", nil, "eyes head" }, { "低頭確認一下自己還在", nil, nil, "body" }, { "煞有介事地左右查看", nil, nil, "head eyes" },
@@ -345,7 +345,7 @@ FRP.addLanguage("tw", {
             noble = {
                 { { "停下腳步，在地上緩緩坐下。" }, { "放下行囊，席地坐穩。" }, { "趁著夜色，停下來就地坐下。", "night" } },
                 { { "閉目聽了片刻風聲，覺得舒暢。" }, { "伸直雙腿，任由身子慢慢鬆下來。" }, { "覺得晨間這般清閒實在難得，心中一片寧靜。", "morning" } },
-                { { "稍稍歇夠了，便起身重新背起行囊上路。" }, { "拍了拍衣襬，起身往前走去。" }, { "趁著晨光正好，起身繼續趕路。", "morning" } },
+                { { "稍稍歇夠了，便起身重新背起行囊上路。" }, { "拍了拍衣襬，起身往前走去。" }, { "趁著晨光正好，起身繼續趕路。", "morning", "rain snow sand" } },
             },
             rough = {
                 { { "走到一半不走了，一屁股坐到地上。" }, { "把行囊往地上一丟，跟著坐下喘口氣。" }, { "冷得直縮脖子，可是腿更要緊，還是先坐下。", "cold" } },
@@ -409,7 +409,7 @@ FRP.addLanguage("tw", {
         },
         parting = {
             noble = {
-                { { "向{target}說道：「時候不早，就此別過吧。」" }, { "把行囊背上肩，對{target}說道：「我該上路了。」" }, { "輕聲向{target}說道：「同行至此，容我告辭。」", "companion" } },
+                { { "向{target}說道：「相聚有時，就此別過吧。」" }, { "把行囊背上肩，對{target}說道：「我該上路了。」" }, { "輕聲向{target}說道：「同行至此，容我告辭。」", "companion" } },
                 { { "誠心祝願：「願您一路平安，前路順遂。」" }, { "感慨道：「此番相會，十分難得。」" }, { "許下心願：「盼有朝一日，能再與您並肩同行。」", "companion" } },
                 { { "朝{target}揮了揮手，便轉身離去。" }, { "頷首作別，身影漸漸消失在路的盡頭。" }, { "最後回頭望了一眼，才邁步離開。" } },
             },

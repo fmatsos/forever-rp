@@ -59,7 +59,7 @@ add("mysterious", "greet", "speech", {
     { "여관 주인, 오늘도 한 잔 부탁하오.", "npc regular innkeeper", "longgone", nil, w = 3 },
     { "대장장이, 쇳소리를 따라 또 왔소.", "npc regular smith", "longgone", nil, w = 3 },
     { "오랜만이오. 그간 바람이 여러 번 바뀌었소.", "npc longgone", nil, nil, w = 3 },
-    { "한동안 발길이 끊겼었소. 그 사이 많은 길을 돌았지.", "npc longgone", nil, nil, w = 3 },
+    { "한동안 발길이 끊겼었소. 그사이 많은 길을 돌았지.", "npc longgone", nil, nil, w = 3 },
     { "다시 여기 섰소. 떠났던 자리는 아직 그대로구려.", "npc longgone", nil, nil, w = 3 },
     { "오래 걸렸소. 어디에 있었는지는 묻지 마시오.", "npc longgone", nil, nil, w = 3 },
 })

@@ -90,7 +90,7 @@ FRP.addLanguage("pt", { traits = {
             { "Começo a ler e esqueço até de dormir.", "Quando me ponho a ler, perco por completo a noção do tempo." },
             { "Quero saber o porquê de tudo, até do que não presta.", "Não me basta saber que é assim; desejo compreender por quê." },
             { "Quanto mais aprendo, mais vejo que não sei nada.", "Quanto mais estudo, mais vasta me parece a minha ignorância." },
-            { "Livro velho e cheio de pó é comigo mesmo.", "Um tomo antigo desperta em mim um respeito enorme." },
+            { "Livro velho e cheio de pó é comigo [mesmo|mesma].", "Um tomo antigo desperta em mim um respeito enorme." },
         },
         alone = {
             think = { { "repassa de cabeça uma regra difícil palavra por palavra", nil, nil, "head" }, { "franze a testa ao remoer uma dúvida teimosa", nil, nil, "face eyes" } },
@@ -231,7 +231,7 @@ FRP.addLanguage("pt", { traits = {
         },
         say = {
             { "Não jogo nada fora, um dia ainda serve.", "Custa-me descartar o que ainda pode ter serventia." },
-            { "Pra quê gastar se dá pra fazer com menos?", "Sempre busco um modo de fazer com menos." },
+            { "Pra que gastar se dá pra fazer com menos?", "Sempre busco um modo de fazer com menos." },
             { "Eu não boto a mão no bolso à toa, não.", "Não costumo desembolsar sem uma boa razão." },
             { "Dizem que economizo demais, e tudo bem.", "Chamam-me sovina; prefiro dizer que sou prudente." },
             { "Moeda guardada é moeda que não dá desgosto.", "Poucos sons me agradam tanto quanto o de moedas bem guardadas." },

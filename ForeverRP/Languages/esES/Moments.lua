@@ -116,7 +116,7 @@ FRP.addLanguage("es", { moments = {
     },
     day = {
         rough = {
-            "Pleno día. No hay excusa para hacer el vago.",
+            "Pleno día. No hay excusa para hacer [el vago|la vaga].",
             "Queda jornada por delante. A moverse.",
             "Sol arriba o sol tapado, sigo en la brecha.",
             "Lo garabateo rápido, que hay cosas que hacer.",
@@ -412,7 +412,7 @@ FRP.addLanguage("es", { moments = {
         jovial = {
             "¡De vuelta entre los que andan! Todo sigue en su sitio, creo.",
             "Acabo de resucitar y me pica justo donde no llego.",
-            "Acabo de volver y el cuerpo aún me queda holgado.",
+            "El cuerpo aún me queda holgado desde la vuelta.",
             "Me palpo por si me he dejado algo en el más allá.",
         },
     },
@@ -551,7 +551,7 @@ FRP.addLanguage("es", { moments = {
         noble = {
             "Que el Festival de Invierno traiga calor a todos los hogares.",
             "En estas fechas de invierno recuerdo con afecto a los ausentes.",
-            "La temporada invita a ser generoso, y quisiera estar a la altura.",
+            "La temporada invita a ser [generoso|generosa], y quisiera estar a la altura.",
         },
         mysterious = {
             "Hay un regalo que nadie reclama. Todavía.",

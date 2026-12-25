@@ -6,10 +6,10 @@ local add = FRP.addPieces("ru")
 
 -- noble: вы
 add("noble", "greet", "acts", {
-    { "почтительно кланяется {target:2}", "npc regular", "longgone", "head body", w = 3 },
-    { "вновь подходит к {target:2} как к {давнему знакомцу|давней знакомой}", "npc regular", "longgone", "body", w = 3 },
-    { "протягивает {target:2} руку", "npc regular", "longgone", "hand contact", w = 3 },
-    { "с нескрываемой радостью подходит к {target:2}", "npc longgone", nil, "body", w = 3 },
+    { "почтительно кланяется {target:2}", "npc regular", "longgone mounted", "head body", w = 3 },
+    { "вновь подходит к {target:2} как к {давнему знакомцу|давней знакомой}", "npc regular", "longgone mounted", "body", w = 3 },
+    { "протягивает {target:2} руку", "npc regular", "longgone mounted", "hand contact", w = 3 },
+    { "с нескрываемой радостью подходит к {target:2}", "npc longgone", "mounted", "body", w = 3 },
 })
 add("noble", "greet", "speech", {
     { "Вот я и снова здесь.", "npc regular", "longgone", w = 3 },
@@ -26,7 +26,7 @@ add("noble", "greet", "speech", {
 
 -- rough: ты
 add("rough", "greet", "acts", {
-    { "по-свойски хлопает {target:3} по плечу", "npc regular", "longgone outofreach", "hand contact", w = 3 },
+    { "по-свойски хлопает {target:3} по плечу", "npc regular", "longgone mounted outofreach", "hand contact", w = 3 },
     { "машет {target:2} в знак привета", "npc regular", "longgone", "hand", w = 3 },
     { "приветственно кивает {target:2}", "npc regular", "longgone", "head", w = 3 },
     { "расплывается в улыбке при виде {target:1}", "npc longgone", nil, "face", w = 3 },
@@ -35,7 +35,7 @@ add("rough", "greet", "speech", {
     { "Ну, опять я. Не прогонишь?", "npc regular", "longgone", w = 3 },
     { "Снова тут. Не скучаешь без меня?", "npc regular", "longgone", w = 3 },
     { "Куда ж я денусь. Как ты тут?", "npc regular", "longgone", w = 3 },
-    { "Здорово! Принимай гостя. Что нового?", "npc regular", "longgone", w = 3 },
+    { "Здорово! Принимай [гостя|гостью]. Что нового?", "npc regular", "longgone", w = 3 },
     { "Снова я у тебя, хозяин. Наливай.", "npc regular innkeeper", "longgone woman", w = 3 },
     { "Опять с железом к тебе, мастер. Глянешь?", "npc regular smith", "longgone", w = 3 },
     { "Ух ты, сто лет не виделись. {Живой|Живая}?", "npc longgone", nil, w = 3 },
@@ -66,10 +66,10 @@ add("mysterious", "greet", "speech", {
 
 -- jovial: вы
 add("jovial", "greet", "acts", {
-    { "торжественно раскланивается с {target:4}", "npc regular", "longgone", "body head", w = 3 },
-    { "дружески хлопает {target:3} по плечу", "npc regular", "longgone outofreach", "hand contact", w = 3 },
+    { "торжественно раскланивается с {target:4}", "npc regular", "longgone mounted", "body head", w = 3 },
+    { "дружески хлопает {target:3} по плечу", "npc regular", "longgone mounted outofreach", "hand contact", w = 3 },
     { "приветственно машет {target:2}", "npc regular", "longgone", "hand", w = 3 },
-    { "с широкой улыбкой кидается навстречу {target:2}", "npc longgone", nil, "body", w = 3 },
+    { "с широкой улыбкой кидается навстречу {target:2}", "npc longgone", "mounted", "body", w = 3 },
 })
 add("jovial", "greet", "speech", {
     { "Ага, вот и я опять! Вы, наверное, устали от меня?", "npc regular", "longgone", w = 3 },
@@ -77,7 +77,7 @@ add("jovial", "greet", "speech", {
     { "Кто тут нашумел? Пока никто, но я уже здесь!", "npc regular", "longgone", w = 3 },
     { "Гоните не гоните, а дорогу сюда я знаю!", "npc regular", "longgone", w = 3 },
     { "Найдется для меня местечко, хозяин? Я ненадолго!", "npc regular innkeeper", "longgone woman", w = 3 },
-    { "Ну как тут ваши копытные, по мне не скучали?", "npc regular stables", "longgone", w = 3 },
+    { "Ну как тут ваши питомцы, по мне не скучали?", "npc regular stables", "longgone", w = 3 },
     { "Ого, сколько воды утекло! Здравствуйте!", "npc longgone", nil, w = 3 },
     { "Месяц, а то и больше, меня не было видно. Вот и я!", "npc longgone", nil, w = 3 },
     { "А я, представьте, успел[|а] соскучиться!", "npc longgone", nil, w = 3 },

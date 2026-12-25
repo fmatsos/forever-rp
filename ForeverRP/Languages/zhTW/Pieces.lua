@@ -33,8 +33,8 @@ acts = {
 manners = {
     { "板著一張臉", nil, "companion", "face" }, { "咧嘴一笑", nil, nil, "face" }, { "一臉嫌麻煩的樣子", nil, "companion present", "face" },
     { "雙臂抱胸", nil, nil, "hand" }, { "揉了揉鼻子", nil, nil, "hand" }, { "瞇起眼睛", "stranger", nil, "eyes" },
-    { "掩不住滿臉高興", "companion", nil, "face", w = 2 }, { "呵出一口白氣", "cold", nil, "cold", w = 2 },
-    { "抹了把汗", "hot", nil, "hand hot", w = 2 }, { "硬吞下一個呵欠", "morning", nil, "voice", w = 2 },
+    { "掩不住滿臉高興", "companion", nil, "face", w = 2 }, { "呵出一口白氣", "cold", "selfundead", "cold", w = 2 },
+    { "抹了把汗", "hot", "selfundead", "hand hot", w = 2 }, { "硬吞下一個呵欠", "morning", "selfundead", "voice", w = 2 },
     { "搔了搔鬍子", "beard", nil, "hand", w = 2 }, { "揉著惺忪睡眼", "night", nil, "hand eyes", w = 2 },
     { "拍掉手上的煤灰", "smithing", nil, "hand craft", w = 2 }, { "鬆了鬆肩膀", nil, "mounted", "body" },
     { "粗聲粗氣地說", nil, nil, "voice", voiced = true },
@@ -44,7 +44,7 @@ manners = {
 speech = {
     { "喂，混得怎樣啊？" }, { "{salutation}。行了，客套話就這樣。", nil, "present" }, { "喲，還活著啊。", "known", "npc undead" },
     { "生面孔喔。從哪裡來的？", "stranger", "npc" }, { "迷路啦？一看就知道。", "stranger outdoors", "npc" },
-    { "杵在這裡發什麼呆？", nil, "npc" }, { "氣色不錯嘛。", "known", "npc" }, { "又是你。這孽緣還真夠韌。", "known" },
+    { "杵在這裡發什麼呆？", nil, "npc" }, { "氣色不錯嘛。", "known", "npc undead" }, { "又是你。這孽緣還真夠韌。", "known" },
     { "沒出什麼事吧？有事就講。", "known" }, { "來得好！坐啦，坐。", "companion inn", "npc mounted", nil, w = 2 },
     { "看到你這張臉，整個人都活過來了。", "companion", "selfundead" }, { "最近又跑去哪裡野了？", "known", "npc" },
     { "皮繃緊點，這地方可不好混。", "grim", nil, nil, w = 2 }, { "冷死了，骨頭都要結冰了。", "cold", nil, "cold", w = 2 },
@@ -65,7 +65,7 @@ speech = {
     { "忙你的，我不急。", "npc" }, { "這裡還是老樣子嘛。", "npc liked" }, { "問你件事，可以吧？", "npc" },
     { "忙成這副德性啊。", "npc" }, { "辛苦啦。", "npc" },
     { "麥酒一杯，泡沫少一點。", "innkeeper", nil, nil, w = 2 }, { "還有空房嗎？我得瞇一下。", "innkeeper", nil, nil, w = 2 },
-    { "幫我瞧瞧這傢伙，鈍得不像話。", "smith", nil, nil, w = 2 }, { "先講好，別坑我。", "merchant", nil, nil, w = 2 },
+    { "幫我瞧瞧這吃飯的傢伙。", "smith", nil, nil, w = 2 }, { "先講好，別坑我。", "merchant", nil, nil, w = 2 },
     { "有沒有看到什麼可疑的傢伙？", "guard", nil, nil, w = 2 }, { "幫我顧一下坐騎，手腳輕點。", "stables", nil, nil, w = 2 },
     { "教我兩招，我挨得住。", "trainer", nil, nil, w = 2 }, { "魚有上鉤嗎？", "fisher", nil, nil, w = 2 },
     { "我寄的家當都還在吧？", "banker", nil, nil, w = 2 },
@@ -137,12 +137,12 @@ speech = {
 victory = {
 acts = {
     { "往{target}背上重重一拍", nil, "mounted outofreach", "hand contact" }, { "跟{target}一起高舉武器", "weapon", nil, "hand" },
-    { "朝{target}豎起大拇指", nil, nil, "hand" }, { "喘著粗氣朝{target}點點頭", nil, nil, "head voice" },
+    { "朝{target}豎起大拇指", nil, nil, "hand" }, { "喘著粗氣朝{target}點點頭", nil, "selfundead", "head voice" },
     { "一屁股坐下朝{target}招手", nil, "mounted", "body hand", weak = true }, { "朝{target}咧開嘴笑", nil, nil, "face" },
     { "上下檢查{target}有沒有少塊肉", nil, "undead", "eyes", weak = true }, { "把水袋拋給{target}", nil, nil, "hand mug", weak = true },
 },
 manners = {
-    { "喘得像頭科多獸", nil, nil, "body voice" }, { "抹了一把臉", nil, nil, "hand face" }, { "一臉暢快", nil, nil, "face" },
+    { "喘得像頭科多獸", nil, "selfundead", "body voice" }, { "抹了一把臉", nil, nil, "hand face" }, { "一臉暢快", nil, nil, "face" },
     { "甩了甩發麻的手臂", nil, nil, "hand body" },
 },
 speech = {
@@ -184,7 +184,7 @@ manners = {
 speech = {
     { "走啦。" }, { "改天見。" }, { "別死啊。", nil, "undead" }, { "路上當心點。" }, { "下次輪你請。", nil, "npc" }, { "閃了，有事再喊。", nil, "npc" },
     { "後會有期啦。" }, { "別太想我。" }, { "自己保重，懶得收你的屍。", nil, "npc undead" }, { "改天再聊。" },
-    { "晚上眼睛放亮點。", "night" }, { "趁天色好，趕路去。", "morning outdoors" }, { "天熱，水囊灌滿再走。", "hot outdoors", "npc" },
+    { "晚上眼睛放亮點。", "night" }, { "趁時候還早，趕路去。", "morning outdoors" }, { "天熱，水囊灌滿再走。", "hot outdoors", "npc" },
     { "錢都讓你賺走了，走啦。", "merchant" }, { "爐火別熄啊。", "smith" }, { "床不錯，下回再來。", "innkeeper" },
     { "好好站你的崗。", "guard" }, { "練熟了再來找你。", "trainer" }, { "下次路過再來。", "npc" },
     { "保重啦，朋友。" },
@@ -217,7 +217,7 @@ manners = {
     { "不疾不徐", nil, nil, "face" }, { "神情肅穆", nil, "companion", "face" }, { "略顯拘謹", "stranger", nil, "face" },
     { "目光坦然", nil, "npc", "eyes" }, { "挺直了背脊", nil, "mounted", "body" }, { "面帶淺淺笑意", "known", nil, "face" },
     { "滿面欣喜", "companion", nil, "face", w = 2 }, { "攏了攏衣領", "cold", nil, "hand cold", w = 2 },
-    { "輕拭額上汗珠", "hot", nil, "hand hot", w = 2 }, { "強掩倦意", "evening", nil, "face" },
+    { "輕拭額上汗珠", "hot", "selfundead", "hand hot", w = 2 }, { "強掩倦意", "evening", nil, "face" },
     { "輕輕擱下酒杯", "inn", nil, "hand mug", w = 2 }, { "撢去袖上的煤灰", "smithing", nil, "hand craft", w = 2 },
     { "鬆鬆挽著韁繩", "mounted", nil, "hand", w = 2 }, { "迎著晨光瞇起雙眼", "morning outdoors", nil, "eyes", w = 2 },
     { "理了理衣襟", nil, nil, "hand" },
@@ -233,19 +233,19 @@ speech = {
     { "同在一個屋簷下，也是緣分。", "inn", "npc", nil, w = 2 }, { "竟能在城中與您重逢。", "city known", "npc", nil, w = 2 },
     { "身在此地，還請您多加提防。", "grim", nil, nil, w = 2 }, { "天寒，請您保重身子。", "cold", nil, "cold", w = 2 },
     { "日頭毒辣，請莫忘了飲水。", "hot", nil, "hot", w = 2 }, { "夜已深了，請您當心。", "night outdoors", "npc", nil, w = 2 },
-    { "願這個早晨為您帶來好運。", "morning", "npc" }, { "忙了一整天，您辛苦了。", "evening" },
+    { "願這個早晨為您帶來好運。", "morning", "npc" }, { "天色已晚，您辛苦了。", "evening" },
     { "特來向您問候。" }, { "願您前程光明。", nil, "npc" }, { "但願您諸事順遂。" },
     { "可否請教尊姓大名？", "stranger", "npc" }, { "幸會，堅毅的矮人朋友。", "dwarf", "selfdwarf npc", nil, w = 2 },
     { "久聞地精巧思過人。", "gnome", "selfgnome npc", nil, w = 2 }, { "謹向夜精靈的古老智慧致敬。", "elf", "selfelf npc", nil, w = 2 },
     { "謹向大地之母的子女致敬。", "tauren", "selftauren npc", nil, w = 2 }, { "得遇同胞，心裡踏實多了。", "samepeople", "npc", nil, w = 2 },
     { "願聖光常伴您左右。", "paladin", "npc", nil, w = 2 }, { "改日定要向您請教學問。", "mage", "npc", nil, w = 2 },
     { "幸會，自然之友。", "druid", "npc", nil, w = 2 }, { "您這身甲冑，令人安心。", "armored", "npc" },
-    { "有您這位醫者在側，眾人有福了。", "healer", "npc", nil, w = 2 }, { "年紀尚輕便遠行，令人佩服。", "younger", "npc", nil, w = 2 },
+    { "有您這位醫者在側，眾人有福了。", "healer", "npc", nil, w = 2 }, { "資歷尚淺便敢遠行，令人佩服。", "younger", "npc", nil, w = 2 },
     { "看得出您身經百戰。", "seasoned", "npc", nil, w = 2 }, { "同在一面旗幟下，實在有幸。", "guild", nil, nil, w = 2 },
     { "在下{me}。", "present" }, { "請喚我{me}。", "present" }, { "容我自我介紹，在下{me}。", "present" },
     { "我是{me}，很榮幸認識您。", "present" }, { "我的名字是{me}，還望您記得。", "present" }, { "在下{me}，敢問尊姓大名？", "present stranger" },
     { "願您生意興隆。", "merchant" }, { "可否耽擱您片刻？", "npc" }, { "百忙之中，打擾了。", "npc" },
-    { "承蒙您一如既往地款待。", "npc liked", nil, nil, w = 2 }, { "可否向您打聽此地的消息？", "npc" }, { "您辛苦了。", "npc" },
+    { "承蒙您一如既往地關照。", "npc liked", nil, nil, w = 2 }, { "可否向您打聽此地的消息？", "npc" }, { "您辛苦了。", "npc" },
     { "您的辛勞，我都看在眼裡。", "npc liked" }, { "若您得閒，想請您幫個忙。", "npc" },
     { "可否給我一間客房與一頓熱食？", "innkeeper", nil, nil, w = 2 }, { "能否請您看看我的裝備？", "smith", nil, nil, w = 2 },
     { "可否讓我看看貨品？", "merchant", nil, nil, w = 2 }, { "感謝您堅守崗位。", "guard", nil, nil, w = 2 },
@@ -276,7 +276,7 @@ toast = {
 acts = {
     { "向{target}高舉酒杯", nil, nil, "hand mug" }, { "與{target}輕輕碰杯", nil, "mounted", "hand mug" },
     { "起身為{target}舉杯", "inn", "mounted", "body hand mug", w = 2 }, { "朝{target}略傾酒杯致敬", nil, nil, "hand mug" },
-    { "親手為{target}斟滿酒杯", nil, "mounted", "hand mug" }, { "祝{target}安康後一飲而盡", nil, nil, "hand mug voice", mute = true },
+    { "親手為{target}斟滿酒杯", nil, "mounted", "hand mug" }, { "祝{target}安康後一飲而盡", nil, "undead", "hand mug voice", mute = true },
     { "默默向{target}遞上一杯", nil, nil, "hand mug", mute = true }, { "手撫胸口向{target}舉杯", nil, nil, "hand mug body" },
 },
 manners = {
@@ -299,7 +299,7 @@ acts = {
     { "為{target}默唸一段禱詞", nil, nil, "voice", mute = true }, { "舉手向{target}示意時候到了", nil, nil, "hand" },
 },
 manners = {
-    { "目光堅定", nil, nil, "eyes" }, { "調勻了氣息", nil, nil, "body" }, { "神色凜然", nil, nil, "face" }, { "直視著敵陣", nil, nil, "eyes" },
+    { "目光堅定", nil, nil, "eyes" }, { "調勻了氣息", nil, "selfundead", "body" }, { "神色凜然", nil, nil, "face" }, { "直視著敵陣", nil, nil, "eyes" },
 },
 speech = {
     { "我們一步也不退。" }, { "您的後背由我守護。", nil, "short" }, { "請鼓起勇氣。" }, { "並肩上吧。" },
@@ -317,7 +317,7 @@ acts = {
     { "恭敬地向{target}遞上水袋", nil, nil, "hand mug", weak = true }, { "與{target}一同舉起兵刃", "weapon", nil, "hand" },
 },
 manners = {
-    { "氣息未定", nil, nil, "body" }, { "整了整衣甲", nil, nil, "hand" }, { "如釋重負", nil, nil, "face" }, { "閉上眼又緩緩睜開", nil, nil, "eyes" },
+    { "氣息未定", nil, "selfundead", "body" }, { "整了整衣甲", nil, nil, "hand" }, { "如釋重負", nil, nil, "face" }, { "閉上眼又緩緩睜開", nil, nil, "eyes" },
 },
 speech = {
     { "打得漂亮。" }, { "您平安無事就好。" }, { "有您同行，令人安心。" }, { "今日之勝，我當銘記。" },
@@ -390,7 +390,7 @@ manners = {
     { "神色莫測", nil, nil, "face" }, { "嘴角微微一勾", nil, nil, "face" }, { "左右張望了一下", nil, nil, "eyes head" },
     { "把臉偏向暗處", nil, nil, "head" }, { "沉默了半晌", nil, nil, "voice" }, { "瞇起雙眼", "stranger", nil, "eyes" },
     { "像是早已料到一般", "known", nil, "face" }, { "卸下幾分戒心", "companion", nil, "face", w = 2 },
-    { "呵出一縷白霧", "cold", nil, "cold", w = 2 }, { "躲著毒辣的太陽", "hot outdoors", "mounted", "body hot", w = 2 },
+    { "呵出一縷白霧", "cold", "selfundead", "cold", w = 2 }, { "躲著毒辣的太陽", "hot outdoors", "mounted", "body hot", w = 2 },
     { "身影半沒在夜色中", "night outdoors", nil, "body", w = 2 }, { "指間轉著一株乾草藥", "herbs", "mounted", "hand craft", w = 2 },
     { "搓了搓指尖", nil, nil, "hand" },
     { "壓低了聲音", nil, nil, "voice", voiced = true, quiet = true },
@@ -412,16 +412,16 @@ speech = {
     { "地精的腦袋裡，藏著不少機關吧。", "gnome", "selfgnome npc", nil, w = 2 }, { "精靈記得的事太多了。", "elf", "selfelf npc", nil, w = 2 },
     { "你的族人聽得見大地低語吧。", "tauren", "selftauren npc", nil, w = 2 }, { "死過一回的人，看得比較清楚。", "undead", "npc", nil, w = 2 },
     { "法術會留下痕跡，你的也是。", "mage", "npc", nil, w = 2 }, { "你身邊跟著不止一道影子。", "warlock", "npc", nil, w = 2 },
-    { "腳步很輕。同行？", "rogue", "npc", nil, w = 2 }, { "聖光照不到的地方，你去過嗎？", "paladin", "npc", nil, w = 2 },
+    { "腳步很輕。練過的吧？", "rogue", "npc", nil, w = 2 }, { "聖光照不到的地方，你去過嗎？", "paladin", "npc", nil, w = 2 },
     { "風裡的消息，你聽得懂嗎？", "shaman", "npc", nil, w = 2 }, { "你聽得見樹的低語吧。", "druid", "npc", nil, w = 2 },
-    { "眼睛還很年輕，小心別被騙了。", "younger", "npc known companion", nil, w = 2 }, { "你身上有很多往事的味道。", "seasoned", "npc", nil, w = 2 },
+    { "眼力還嫩著呢，小心別被騙了。", "younger", "npc known companion", nil, w = 2 }, { "你身上有很多往事的味道。", "seasoned", "npc", nil, w = 2 },
     { "同一面旗下，也有各自的秘密。", "guild", nil, nil, w = 2 },
     { "叫我{me}。知道這些就夠了。", "present" }, { "{me}。忘了也無妨。", "present" }, { "你可以喚我{me}。", "present" },
     { "{me}。至少今天是這個名字。", "present" }, { "名字是{me}。別隨便對人提起。", "present" }, { "{me}。你的名字，我或許早已知道。", "present stranger" },
     { "最近可有不尋常的客人？", "npc" }, { "你這裡聽得到不少風聲吧。", "npc" }, { "借一步說話。", "npc" }, { "你認得我。最好裝作不認得。", "npc liked", nil, nil, w = 2 },
     { "老地方，老面孔。這樣很好。", "npc liked" }, { "不急。我有的是耐心。", "npc" }, { "有件事，想向你打聽。", "npc" },
     { "你什麼都看在眼裡，對吧？", "npc" },
-    { "一間角落的房，別問名字。", "innkeeper", nil, nil, w = 2 }, { "這刃口，別問它砍過什麼。", "smith", nil, nil, w = 2 },
+    { "一間角落的房，別問名字。", "innkeeper", nil, nil, w = 2 }, { "這東西經歷過什麼，別問。", "smith", nil, nil, w = 2 },
     { "有沒有不擺在檯面上的貨？", "merchant", nil, nil, w = 2 }, { "夜裡可曾聽見什麼動靜？", "guard", nil, nil, w = 2 },
     { "照看好牠，牠見過太多事。", "stables", nil, nil, w = 2 }, { "教我你沒教過別人的那一手。", "trainer", nil, nil, w = 2 },
     { "水底下，可有撈起過怪東西？", "fisher", nil, nil, w = 2 }, { "我寄存的東西，沒人問起吧？", "banker", nil, nil, w = 2 },
@@ -473,20 +473,20 @@ acts = {
     { "指了指前方讓{target}留意", nil, nil, "hand", weak = true }, { "悄悄移到{target}側翼", nil, "mounted", "body", weak = true },
 },
 manners = {
-    { "眼神驟然一冷", nil, nil, "eyes" }, { "屏住了氣息", nil, nil, "voice" }, { "面無表情", nil, nil, "face" }, { "側耳聽著風聲", nil, nil, "head" },
+    { "眼神驟然一冷", nil, nil, "eyes" }, { "屏住了氣息", nil, "selfundead", "voice" }, { "面無表情", nil, nil, "face" }, { "側耳聽著風聲", nil, nil, "head" },
 },
 speech = {
     { "別出聲。" }, { "今天不是你的死期。大概。", nil, "undead" }, { "看清楚再動手。" }, { "暗處的動靜，我看著。" },
     { "倒下的不會是我們。" }, { "敵人不只眼前這些。" }, { "信我，就跟緊。" }, { "一擊就夠了。" },
     { "讓他們先露出破綻。" }, { "該了結了。" }, { "恐懼是好事，它讓人清醒。" }, { "後面有我。", nil, "seasoned" },
     { "記住退路在哪裡。" }, { "影子站在我們這邊。" }, { "你的傷藥與禱詞，備著吧。", "healer", nil, nil, w = 2 },
-    { "法術留到最要緊的時候。", "mage", nil, nil, w = 2 }, { "別急著逞勇，年輕人。", "younger", nil, nil, w = 2 },
+    { "法術留到最要緊的時候。", "mage", nil, nil, w = 2 }, { "別急著逞勇，新來的。", "younger", nil, nil, w = 2 },
     { "你見過的場面多，你先請。", "seasoned", nil, nil, w = 2 },
 } },
 victory = {
 acts = {
     { "拭淨兵刃後看向{target}", "weapon", nil, "hand eyes", weak = true }, { "向{target}緩緩點了點頭", nil, nil, "head" },
-    { "默默檢視{target}的傷勢", nil, "undead", "eyes", weak = true }, { "在{target}身旁輕舉兵刃", "weapon", nil, "hand" },
+    { "默默查看{target}是否帶傷", nil, "undead", "eyes", weak = true }, { "在{target}身旁輕舉兵刃", "weapon", nil, "hand" },
     { "朝{target}露出淡淡笑意", nil, nil, "face" }, { "拍了拍{target}的手臂", nil, "mounted outofreach", "hand contact" },
     { "把水袋遞到{target}手邊", nil, nil, "hand mug", weak = true }, { "環顧四周後朝{target}一頷首", nil, nil, "head eyes" },
 },
@@ -567,7 +567,7 @@ manners = {
     { "滿臉堆笑", nil, nil, "face" }, { "樂呵呵的", nil, nil, "face" }, { "眼睛一亮", nil, nil, "eyes" },
     { "嘴裡還哼著歌", nil, "present", "voice" }, { "差點被自己絆倒", nil, "mounted", "body" }, { "搓著雙手", nil, nil, "hand" },
     { "高興得直跺腳", "companion", "mounted", "body", w = 2 }, { "凍得直打哆嗦", "cold", nil, "cold body", w = 2 },
-    { "熱得直搧風", "hot", nil, "hot hand", w = 2 }, { "打了個長長的呵欠", "morning", nil, "voice", w = 2 },
+    { "熱得直搧風", "hot", nil, "hot hand", w = 2 }, { "打了個長長的呵欠", "morning", "selfundead", "voice", w = 2 },
     { "伸個懶腰舒展痠痛的身子", "evening", "mounted", "body", w = 2 }, { "捻著鬍子直笑", "beard", nil, "hand face", w = 2 },
     { "肚子咕嚕叫了一聲", "inn", nil, "belly", w = 2 }, { "身上還帶著魚腥味", "fishing", nil, "craft", w = 2 },
     { "興高采烈地嚷道", nil, "selftauren selfundead", "voice", voiced = true, loud = true },
@@ -601,7 +601,7 @@ speech = {
     { "我又來煩你啦！", "npc liked", nil, nil, w = 2 }, { "每次來都有賓至如歸的感覺。", "npc liked" }, { "今天心情如何呀？", "npc" },
     { "辛苦啦！記得喘口氣。", "npc" }, { "不趕不趕，我陪你聊。", "npc" },
     { "老闆！最便宜的那種好酒！", "innkeeper", nil, nil, w = 2 }, { "有軟一點的床嗎？我的腰在抗議。", "innkeeper", nil, nil, w = 2 },
-    { "我的傢伙又撞出缺口了，嘿嘿。", "smith", nil, nil, w = 2 }, { "有沒有便宜又耐用的？", "merchant", nil, nil, w = 2 },
+    { "我的裝備又鬧脾氣了，嘿嘿。", "smith", nil, nil, w = 2 }, { "有沒有便宜又耐用的？", "merchant", nil, nil, w = 2 },
     { "站崗很悶吧？聽個笑話？", "guard", nil, nil, w = 2 }, { "我的坐騎就拜託你，牠挑食喔。", "stables", nil, nil, w = 2 },
     { "師父，今天能不能放水一點？", "trainer", nil, nil, w = 2 }, { "釣到大的沒？還是只釣到靴子？", "fisher", nil, nil, w = 2 },
     { "我的寶貝們沒有偷偷跑掉吧？", "banker", nil, nil, w = 2 },
@@ -661,7 +661,7 @@ manners = {
 speech = {
     { "衝啊！" }, { "打贏的請吃飯！" }, { "我負責帥氣，你負責打。" }, { "別怕，我也怕！" },
     { "要是我跑了，記得跟上。" }, { "看我的，看好喔！" }, { "加油加油！" }, { "輸的人洗碗！" },
-    { "我的幸運襪子穿好了，上吧！" }, { "讓他們見識見識！" }, { "受傷就喊，喊大聲一點。" }, { "打完再聊，別走喔！" },
+    { "我的幸運襪子穿好了，上吧！", nil, "selftauren" }, { "讓他們見識見識！" }, { "受傷就喊，喊大聲一點。" }, { "打完再聊，別走喔！" },
     { "這次我絕對不睡著。" }, { "一、二、三，上！" }, { "醫生大人，我的小命交給你啦。", "healer", nil, nil, w = 2 },
     { "法師，來點大場面！", "mage", nil, nil, w = 2 }, { "你塊頭大，我躲你後面！", "tall selfshort", nil, nil, w = 2 },
     { "前輩，罩我一下！", "seasoned", nil, nil, w = 2 }, { "新來的，跟緊大哥我！", "younger", "selfwoman", nil, w = 2 },
@@ -674,8 +674,8 @@ acts = {
     { "繞著{target}看有沒有缺手缺腳", nil, "mounted undead", "eyes body", weak = true }, { "把水壺塞到{target}手裡", nil, nil, "hand mug", weak = true },
 },
 manners = {
-    { "喘得話都講不清", nil, nil, "voice" }, { "笑得肚子痛", nil, nil, "belly face" }, { "滿臉得意", nil, nil, "face" },
-    { "抹著滿頭大汗", nil, nil, "hand" },
+    { "喘得話都講不清", nil, "selfundead", "voice" }, { "笑得肚子痛", nil, nil, "belly face" }, { "滿臉得意", nil, nil, "face" },
+    { "抹著滿頭大汗", nil, "selfundead", "hand" },
 },
 speech = {
     { "贏啦！" }, { "看到沒？看到沒！" }, { "我就說我們很強吧！" }, { "剛剛那招，我練了很久。騙你的。" },
@@ -683,7 +683,7 @@ speech = {
     { "這件事我要吹一輩子。" }, { "下次讓敵人排好隊。" }, { "沒受傷吧？有的話別嚇我。" }, { "默契滿分！" },
     { "我閉著眼都能贏。剛才就閉了。" }, { "讓我喘口氣啦。", nil, "selfundead" },
     { "神醫！受我一拜！", "healer", nil, nil, w = 2 }, { "法師好猛，下次烤肉找你。", "mage", nil, nil, w = 2 },
-    { "年紀輕輕膽子不小，讚喔！", "younger", nil, nil, w = 2 }, { "老手果然不一樣！", "seasoned", nil, nil, w = 2 },
+    { "剛出道就這麼有膽，讚喔！", "younger", nil, nil, w = 2 }, { "老手果然不一樣！", "seasoned", nil, nil, w = 2 },
 } },
 thanks = {
 acts = {
@@ -720,7 +720,7 @@ speech = {
     { "下次帶點心來找你。" }, { "後會有期，跑不掉的。" }, { "保重啊，吃飽睡好！" }, { "再會啦，好運黏著你！" },
     { "有空再聊，沒空也要聊。" }, { "一路順風，半路順酒！" }, { "好玩的事別先玩光喔。", nil, "npc" }, { "閃人啦！" },
     { "晚安，睡個好覺。", "night" }, { "今天才剛開始，衝啦！", "morning" },
-    { "下次算我便宜點喔！", "merchant" }, { "下回的缺口，還要麻煩你。", "smith" }, { "床很舒服，我差點不想走。", "innkeeper" },
+    { "下次算我便宜點喔！", "merchant" }, { "下回裝備出毛病，還要麻煩你。", "smith" }, { "床很舒服，我差點不想走。", "innkeeper" },
     { "好好站崗，別打瞌睡喔！", "guard" }, { "師父保重，作業下次交。", "trainer" }, { "走囉，改天再來叨擾！", "npc" },
 } },
 } }
@@ -798,8 +798,8 @@ speech = {
     friend = { { "聖光保佑，又見面了！" }, { "好久不見，老朋友。" }, { "看到熟面孔，心就定了。" }, { "好久好久，總算又見到面了。" },
         { "平安就是福，平安就好。" } },
     toast = { { "敬暴風城！" }, { "敬聯盟！" }, { "願聖光賜福這一杯。" }, { "敬家鄉的麵包與麥酒。" }, { "敬還在守夜的弟兄姊妹。" } },
-    battle = { { "為了聯盟！" }, { "聖光指引我們！" }, { "以聖光之名！" }, { "為了暴風城，舉起劍來！" }, { "守住陣線！" } },
-    victory = { { "聖光庇佑，贏了！" }, { "聯盟萬歲！" }, { "暴風城會以今日為榮。" }, { "讚美聖光，總算平安。" }, { "又能回家吃晚飯了。" } },
+    battle = { { "為了聯盟！" }, { "聖光指引我們！" }, { "以聖光之名！" }, { "為了暴風城，舉起武器來！" }, { "守住陣線！" } },
+    victory = { { "聖光庇佑，贏了！" }, { "聯盟萬歲！" }, { "暴風城會以今日為榮。" }, { "讚美聖光，總算平安。" }, { "又能回家吃飯了。" } },
     thanks = { { "願聖光回報這份善心。" }, { "聯盟有這樣的人，是福氣。" }, { "感激不盡，聖光見證。" }, { "這份恩情，定當奉還。" }, { "好人一定有好報。" } },
     farewell = { { "願聖光照亮前路。" }, { "一路平安，聖光保佑。" }, { "暴風城的大門永遠敞開。" }, { "保重，後會有期。" }, { "路上當心迪菲亞那幫人。" } },
 },
@@ -813,13 +813,13 @@ manners = {
 speech = {
     greet = { { "力量與榮耀！" }, { "為了部落！" }, { "願戰斧常利。" }, { "血與榮耀，幸會。" }, { "有話直說，部落不繞彎子。", nil, "noble" },
         { "願榮耀與您同行。", "noble" } },
-    present = { { "奧格瑪的{me}！" }, { "{me}，部落的戰士。" }, { "吾名{me}，記住了。" }, { "{me}，杜洛塔的紅土養大的。" },
+    present = { { "奧格瑪的{me}！" }, { "{me}，部落的戰士。" }, { "吾名{me}，記住了。" }, { "{me}，從杜洛塔的紅土上來。" },
         { "{me}。看戰績認識我，比聽我講快。" } },
     friend = { { "戰友！先祖讓我們再會！" }, { "這身傷疤又多了幾道吧？", nil, "noble" }, { "活著回來的，才是真戰士。" }, { "血盟之誼，不分遠近。" },
         { "好！又能並肩喝一場了！" } },
     toast = { { "敬部落！" }, { "敬大酋長！" }, { "敬倒下的戰士，先祖收留。" }, { "敬力量與榮耀！" }, { "大口喝，部落不養小鳥胃！", nil, "noble" } },
     battle = { { "血與雷霆！" }, { "為了部落！殺！" }, { "不勝利，毋寧死！" }, { "讓大地記住我們的戰吼！" }, { "砸爛他們！", nil, "noble" } },
-    victory = { { "部落勝利！" }, { "榮耀屬於部落！" }, { "先祖看見了這一戰。" }, { "敵人的血，敬大地。" }, { "戰歌今晚要唱到天亮！" } },
+    victory = { { "部落勝利！" }, { "榮耀屬於部落！" }, { "先祖看見了這一戰。" }, { "敵人的血，敬大地。" }, { "戰歌要唱個痛快！" } },
     thanks = { { "部落不忘恩情。" }, { "這份人情，以榮耀償還。" }, { "受人之助，獸人記一輩子。" }, { "夠義氣，謝了！", nil, "noble" }, { "這份情，我的斧頭記下了。", "axe" } },
     farewell = { { "力量與榮耀，再會！" }, { "願先祖看顧前路。" }, { "為了部落，活著回來。" }, { "願風沙不迷眼。" }, { "走吧，戰場上見！", nil, "npc" } },
 },
@@ -839,7 +839,7 @@ speech = {
         { "看到熟面孔，心情就好。" } },
     toast = { { "敬暗矛！" }, { "敬神靈，也敬肚皮啦！" }, { "喝，把煩惱丟進海裡！" }, { "敬回音群島的浪花。" }, { "乾啦，老兄！", "man", "noble" } },
     battle = { { "巫毒上身啦！" }, { "為了暗矛！" }, { "神靈餓了，餵飽祂們！" }, { "讓他們嚐嚐叢林的厲害！" }, { "別怕啦，有神靈罩著。" } },
-    victory = { { "嘿嘿，巫毒靈得很！" }, { "暗矛贏啦！" }, { "神靈今晚吃得飽飽的。" }, { "部落厲害啦！" }, { "打完囉，該跳舞啦！" } },
+    victory = { { "嘿嘿，巫毒靈得很！" }, { "暗矛贏啦！" }, { "神靈吃得飽飽的。" }, { "部落厲害啦！" }, { "打完囉，該跳舞啦！" } },
     thanks = { { "謝啦，老兄。", "man", "noble" }, { "這份情，神靈幫忙記著呢。" }, { "好心有好巫毒。" }, { "暗矛不忘朋友。" }, { "感謝啦，真的真的。" } },
     farewell = { { "神靈陪著走啦。", nil, "noble" }, { "慢慢走，別踩到迅猛龍啦。" }, { "再會啦，老兄。", "man", "noble" }, { "願好巫毒一路相隨。" }, { "暗矛的門開著，再來喔。" } },
 },
@@ -853,7 +853,7 @@ manners = {
 },
 speech = {
     greet = { { "願大地之母指引你。", nil, "noble" }, { "願大地之母指引您。", "noble" }, { "願風平，心也靜。" }, { "願先祖的智慧常在。" }, { "願蹄下的大地永遠堅實。" }, { "願今日如草原般安詳。" } },
-    present = { { "雷霆崖的{me}。" }, { "{me}，大地之母的孩子。" }, { "吾名{me}，莫高雷的草原養大的。" }, { "{me}。慢慢記，不急。" },
+    present = { { "雷霆崖的{me}。" }, { "{me}，大地之母的孩子。" }, { "吾名{me}，來自莫高雷的草原。" }, { "{me}。慢慢記，不急。" },
         { "{me}，血蹄的子民。" } },
     friend = { { "大地之母讓道路再度相合。" }, { "河流終究匯於大海。" }, { "季節輪轉，故友歸來。", nil, "rough" }, { "心中的戰鼓因重逢而響。", nil, "rough" }, { "見到故人，心頭一暖。" } },
     toast = { { "敬大地之母。" }, { "第一杯敬先祖。" }, { "願牧草常青。" }, { "敬營火旁的朋友。" }, { "敬風、敬水、敬大地。" } },
@@ -955,7 +955,7 @@ says("NightElf", "jovial", "thanks", "太感謝了，我記它個一千年！")
 says("NightElf", "jovial", "farewell", "走啦，貓頭鷹在催了！")
 
 says("Human", "noble", "greet", "暴風王國向您致意。")
-says("Human", "rough", "greet", "嘿，聯盟自己人，你好啊。")
+says("Human", "rough", "greet", "嘿，你好啊，人類可不怕生。")
 says("Human", "rough", "friend", "命還挺大嘛，老傢伙。")
 says("Human", "rough", "thanks", "這回算我欠你的。")
 says("Human", "rough", "farewell", "走了，還得討生活。")
@@ -966,7 +966,7 @@ says("Human", "mysterious", "farewell", "聖光照不到的路，我去走走。
 says("Human", "jovial", "greet", "嗨，路過的好人一個！")
 says("Human", "jovial", "friend", "我還說今天怎麼左眼直跳！")
 says("Human", "jovial", "thanks", "好人一個，聖光都給你鼓掌！")
-says("Human", "jovial", "farewell", "走啦，晚飯不等人！")
+says("Human", "jovial", "farewell", "走啦，飯菜不等人！")
 
 says("Orc", "noble", "greet", "部落的戰士向您致意。")
 says("Orc", "rough", "greet", "喂，獸人跟你打聲招呼。")
@@ -998,7 +998,7 @@ says("Troll", "jovial", "farewell", "走啦，鍋裡還燉著東西！")
 
 says("Tauren", "noble", "greet", "雷霆崖的子民向您致意。")
 says("Tauren", "rough", "greet", "嗯，你好。不急。")
-says("Tauren", "rough", "friend", "角還在，很好。")
+says("Tauren", "rough", "friend", "人還在，很好。")
 says("Tauren", "rough", "thanks", "謝了。牛頭人記得住。")
 says("Tauren", "rough", "farewell", "走了。草原在等。")
 says("Tauren", "mysterious", "greet", "大地早告訴我，你會來。")
@@ -1024,7 +1024,7 @@ says("Scourge", "jovial", "thanks", "謝謝，感動得肋骨直響。")
 says("Scourge", "jovial", "farewell", "走了，回去補個眼窩。")
 
 says("Skyborne", "noble", "greet", "天裔精靈向您致意。")
-says("Skyborne", "rough", "greet", "喂，地上的，你好。", "喂，路過，打聲招呼。")
+says("Skyborne", "rough", "greet", { "喂，地上的，你好。", nil, "skyborne" }, "喂，路過，打聲招呼。")
 says("Skyborne", "rough", "friend", "你還是老樣子。")
 says("Skyborne", "rough", "thanks", "欠你一次，我記得。")
 says("Skyborne", "rough", "farewell", "走了，各忙各的。")

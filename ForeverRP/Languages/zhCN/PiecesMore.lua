@@ -120,7 +120,7 @@ add("rough", "victory", "acts", {
     { "甩掉一把汗冲{target}嘿嘿直乐", "hot", "selfundead", "hand face hot mourning", w = 3 },
 })
 add("rough", "victory", "speech", {
-    { "就这？我还没使劲呢。" },
+    { "就这？我还没使劲呢。", nil, nil, "voice" },
     { "你手脚挺利索啊。" },
     { "干完收工！", nil, nil, "hush" },
     { "往后打架还叫上我。" },
@@ -154,7 +154,7 @@ add("rough", "farewell", "acts", {
     { "拿胳膊肘拱了拱{target}算是作别", nil, "mounted outofreach npc", "hand contact" },
     { "伸个懒腰冲{target}摆摆手开溜", nil, "mounted", "hand body gone alone", mute = true },
     { "拿大拇指往身后一指跟{target}示意要走", nil, nil, "hand alone" },
-    { "紧了紧靴带冲{target}挥手作别", "boots", "mounted", "hand body alone", w = 2 },
+    { "紧了紧靴带冲{target}挥手作别", "boots", "mounted selftauren", "hand body alone", w = 2 },
     { "冻得直跺脚还冲{target}摆手告别", "cold", "mounted selfundead", "hand body cold", w = 2 },
     { "把斧子别好冲{target}抬手作别", "axe", nil, "hand", w = 2 },
     { "拖着步子冲{target}有气无力地摆摆手走了", "afterfight", "mounted selfundead", "hand gone alone", mute = true, w = 3 },
@@ -238,7 +238,7 @@ add("mysterious", "farewell", "acts", {
     { "走出几步忽然回头朝{target}一颔首", nil, "mounted", "head body alone" },
     { "指指自己又指指远方向{target}示意就此别过", nil, nil, "hand alone" },
     { "朝{target}扬了扬斗篷一角便悄然走远", "cloak", "mounted", "hand body gone alone hush", mute = true, w = 2 },
-    { "临别时替{target}比了个辟邪的手势", "grim", nil, "hand hush", w = 2 },
+    { "替{target}比了个辟邪的手势作别", "grim", nil, "hand hush", w = 2 },
     { "一步步退进雨幕朝{target}抬手作别", "rain", "mounted", "hand body gone alone", mute = true, w = 2 },
     { "以法杖轻叩地面向{target}辞行", "staff", "mounted", "hand", w = 3 },
 })

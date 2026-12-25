@@ -125,7 +125,7 @@ speech = {
         { "Ishnu-alah." }, { "Elune-adore." }, { "Ishnu-dal-dieb." }, { "Elune-adore. Les étoiles sont claires.", "night outdoors", "grim rain snow sand", nil, w = 2 }, { "La forêt salue ceux qui marchent sans bruit.", "woods" }, { "Ishnu-alah. Le siècle a été long." },
         { "Qu'Elune soit avec vous.", nil, "rough" }, { "Qu'Elune soit avec toi.", "rough" }, { "Par les étoiles, une âme amie.", "known" },
         { "Que la paix règne ici." }, { "J'ai vu tomber des chênes plus jeunes que moi.", nil, "noble npc" }, { "Ishnu-alah. Les feuilles parlent de vous.", nil, "rough npc" },
-        { "Ishnu-alah. Rien ne presse sous les arbres.", "woods" }, { "De l'eau de lune, si la maison en a.", "innkeeper" }, { "Elune-adore. Le vent vient de la forêt.", "woods outdoors" },
+        { "Ishnu-alah. Rien ne presse sous les arbres.", "woods" }, { "Du jus de baie lunaire, si la maison en a.", "innkeeper" }, { "Elune-adore. Le vent vient de la forêt.", "woods outdoors" },
     },
     present = {
         { "Ishnu-alah. Je suis {me}." }, { "{me}, [fils|fille] des étoiles." }, { "{me}. Ce nom est plus vieux que bien des royaumes." }, { "{me}. Les miens marchent sous la lune." },
@@ -149,7 +149,7 @@ speech = {
     },
     victory = {
         { "L'équilibre est rétabli." }, { "Qu'Elune leur accorde le repos." }, { "La lune a tout vu.", "night" }, { "J'ai connu des siècles plus calmes." },
-        { "Que la forêt recouvre leurs traces.", "woods" }, { "Elune a veillé sur nous." }, { "Dix mille ans, et je n'aime toujours pas cela." },
+        { "Que la forêt recouvre leurs traces.", "woods" }, { "Elune a veillé sur nous." }, { "Dix mille ans, et je n'aime toujours pas cela.", nil, "jovial" },
         { "Le silence revient. La forêt l'attendait.", "woods" }, { "Une feuille de plus est tombée. L'arbre tient." },
     },
     thanks = {
@@ -202,7 +202,7 @@ speech = {
         { "Bon sang, on a réussi !", nil, "noble mysterious" }, { "On se compte, et on rentre au chaud." }, { "Ma mère n'en saura rien, c'est mieux ainsi.", nil, "noble" },
     },
     thanks = {
-        { "Que la Lumière vous le rende.", nil, "rough selfpaladin" }, { "Merci. Ma mère disait qu'un bienfait n'est jamais perdu." }, { "Par la Lumière, merci !" },
+        { "Que la Lumière vous le rende.", nil, "rough selfpaladin" }, { "Merci. Ma mère disait de ne jamais oublier un bienfait." }, { "Par la Lumière, merci !" },
         { "Merci. Une main tendue vaut dix épées." }, { "Merci. Il en faudrait plus, des gens comme ça." }, { "Merci. La Lumière voit ces choses-là." },
         { "Merci. Cela me rappelle les gens de chez moi." },
     },
@@ -227,7 +227,7 @@ speech = {
     },
     present = {
         { "Throm-Ka. Je suis {me}." }, { "{me}. Mes actes parleront pour moi." }, { "{me}. Mon clan, c'est la Horde." },
-        { "{me}. Mes pères ont connu les chaînes. Pas moi." }, { "{me}, de Durotar." }, { "Lok'tar. {me}." },
+        { "{me}. Les miens ont connu les chaînes. Plus jamais." }, { "{me}, de Durotar." }, { "Lok'tar. {me}." },
         { "{me}. Je ne plie pas, je ne fuis pas." },
     },
     friend = {
@@ -252,7 +252,7 @@ speech = {
     },
     thanks = {
         { "Merci. Sur mon honneur, je m'en souviendrai." }, { "Le clan n'oublie pas. Merci." }, { "Merci. C'est une dette d'honneur." },
-        { "Merci. Un orc ne le dit pas deux fois." }, { "Merci. C'était un geste d'honneur." }, { "Merci. Au prochain combat, on sera deux.", nil, "npc" },
+        { "Merci. Chez les orcs, ça ne se dit pas deux fois." }, { "Merci. C'était un geste d'honneur." }, { "Merci. Au prochain combat, on sera deux.", nil, "npc" },
         { "Merci. Les ancêtres ont vu." },
     },
     farewell = {
@@ -325,7 +325,7 @@ speech = {
         { "Une tisane, et un siège solide.", "innkeeper" }, { "Ces bêtes se sentent en confiance.", "stables" }, { "La Terre-mère nous a menés au même endroit." },
     },
     present = {
-        { "{me}. J'ai grandi sous le ciel de Mulgore." }, { "{me}. Les anciens ont choisi ce nom." }, { "On m'a nommé[|e] {me}, un jour de grand vent." },
+        { "{me}. Mon peuple vit sous le ciel de Mulgore." }, { "{me}. Les anciens ont choisi ce nom." }, { "On m'a nommé[|e] {me}, un jour de grand vent." },
         { "{me}, des plaines de Mulgore." }, { "Que la terre entende mon nom : {me}." }, { "{me}. Je parle peu, mais j'écoute." },
         { "{me}. Mon totem marche avec moi." },
     },
@@ -385,7 +385,7 @@ speech = {
     },
     toast = {
         { "Tout passe à travers, mais c'est l'intention qui compte." }, { "À la Dame noire." }, { "À ma santé, ce qu'il en reste." }, { "Aux vivants. Cela leur passera." },
-        { "À l'éternité. Elle est plus longue que prévu." }, { "À nos chers disparus. J'en suis." }, { "Mort ou vif, un verre reste un verre." },
+        { "À l'éternité. Elle est plus longue que prévu." }, { "À nos chers disparus. J'en suis." }, { "[Mort|Morte] ou [vif|vive], un verre reste un verre." },
         { "Je ne sens plus le goût, mais j'aime le geste." }, { "Aux Réprouvés." },
     },
     battle = {
@@ -418,13 +418,13 @@ manners = {
 speech = {
     greet = {
         { "Bon vent et ciel clair.", nil, "rain snow sand" }, { "L'air est bien lourd, ici-bas." }, { "Le vent m'avait parlé de cette rencontre.", "outdoors", "npc" }, { "Enfin quelqu'un qui garde les pieds sur terre.", nil, "mysterious" }, { "Je m'habitue doucement aux escaliers.", nil, "mysterious" }, { "On m'avait dit que les gens d'en bas étaient aimables.", nil, "mysterious" },
-        { "Le ciel est d'humeur changeante.", "outdoors" }, { "La marche, quelle drôle d'invention.", nil, "mysterious mounted" }, { "Les vents vous saluent.", nil, "rough" },
+        { "Le ciel est d'humeur changeante.", "outdoors" }, { "Les coutumes d'ici sont pleines de surprises.", nil, "mysterious mounted" }, { "Les vents vous saluent.", nil, "rough" },
         { "Le sol est dur, mais les gens sont doux.", nil, "npc mysterious" }, { "Une fenêtre ouverte, et tout ira bien.", "inn" },
-        { "Un lit près des toits, s'il en reste.", "innkeeper" }, { "Les esprits du vent soufflent dans le bon sens." },
+        { "Un lit près des toits, s'il en reste.", "innkeeper" }, { "Le vent souffle dans le bon sens." },
     },
     present = {
         { "{me}, de l'île de Zéphras." }, { "{me}. Je viens de plus haut que les nuages." }, { "{me}, du peuple du ciel." },
-        { "{me}. Le vent a porté ce nom jusqu'ici." }, { "{me}. J'apprends encore à marcher sur la terre ferme." }, { "{me}, de Zéphras. Il faut lever la tête pour voir mon île." },
+        { "{me}. Le vent a porté ce nom jusqu'ici." }, { "{me}. J'apprends encore les usages d'ici." }, { "{me}, de Zéphras. Mon île est loin d'ici, très loin." },
         { "{me}. Mes ancêtres ont signé un pacte avec le vent." },
     },
     friend = {
@@ -439,7 +439,7 @@ speech = {
     },
     battle = {
         { "Le vent se lève." }, { "Que la tempête parle pour nous." }, { "Frappons vite, comme l'éclair." }, { "Ils n'ont jamais vu le ciel se fâcher." },
-        { "L'orage ne prévient pas deux fois." }, { "Les esprits du vent sont avec nous." }, { "Pour Zéphras !", nil, "mysterious" },
+        { "L'orage ne prévient pas deux fois." }, { "Que le vent soit avec nous." }, { "Pour Zéphras !", nil, "mysterious" },
         { "Un souffle, et ils tomberont." }, { "Le tonnerre suit toujours l'éclair." },
     },
     victory = {
@@ -449,7 +449,7 @@ speech = {
     },
     thanks = {
         { "Les vents porteront ce geste loin. Merci." }, { "Merci. Mon cœur est plus léger." }, { "Merci. Le ciel a de la mémoire." },
-        { "Merci. Voilà qui vaut un vent favorable." }, { "Merci. Que les esprits du vent s'en souviennent." }, { "Merci. Ce geste élève celui qui le fait.", nil, "rough" },
+        { "Merci. Voilà qui vaut un vent favorable." }, { "Merci. Que les vents s'en souviennent." }, { "Merci. Ce geste élève celui qui le fait.", nil, "rough" },
         { "Merci. Un tel cœur mériterait des ailes." },
     },
     farewell = {

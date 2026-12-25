@@ -36,7 +36,7 @@ FRP.addLanguage("en", { turns = { thread = {
             "Nobody warned me a kindness could grow legs: {start}!",
             "Just a moment of my time, I thought: {start}. It has been a remarkably long moment.",
             "A quick word and a nod: {start}. The nod was the easy part.",
-            "Cheerfully said yes before asking how much there was to it: {start}. Classic me.",
+            "Cheerfully said yes before asking how much there was to it: {start}. Typical of me.",
             "One honest little favor, and now look: {start}. Favors breed, it turns out.",
             "Surely that would be the end of it, said I: {start}. It was the beginning of it." },
     },
@@ -60,7 +60,7 @@ FRP.addLanguage("en", { turns = { thread = {
             noble = { "It was only yesterday that this began: {start}.", "{start}. Yesterday I took it for a modest errand." },
             rough = { "Only got into this yesterday: {start}.", "{start}. Hadn't even heard of it the day before yesterday." },
             mysterious = { "Yesterday, a first thread: {start}. Already I hold its end.", "{start}. A single night lies between that beginning and today." },
-            jovial = { "And yesterday I thought it was a small favour: {start}!", "{start}. That was yesterday, and it already feels like ten pages." },
+            jovial = { "And yesterday I thought it was a small favor: {start}!", "{start}. That was yesterday, and it already feels like ten pages." },
         },
         days = {
             noble = {
@@ -70,7 +70,7 @@ FRP.addLanguage("en", { turns = { thread = {
             rough = {
                 "Kicked off the other day, this one: {start}.", "{start}. That's where it got its hooks in, before today.",
                 "Got tangled in it a little while back: {start}.", "Some days back, it was, that this got going: {start}.",
-                "Didn't start today, mind: {start}.", "Goes back further than this morning: {start}." },
+                "Didn't start today, mind: {start}.", "Goes back a few days, this one: {start}." },
             mysterious = {
                 "Some days ago, a small stirring: {start}.", "Not today, but not so far behind me: {start}.",
                 "I turn back a page or more, and there it starts: {start}.", "The thread was first pulled before today: {start}.",

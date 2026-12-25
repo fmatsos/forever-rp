@@ -75,14 +75,14 @@ FRP.addLanguage("es", { ways = {
         alone = {
             think = {
                 { "pasa despacio la piedra de afilar por el filo del arma", "weapon", nil, "hand eyes" },
-                { "corrige la postura de los pies y ensaya el mismo giro de muñeca", nil, nil, "body hand" },
+                { "corrige la postura de los pies y ensaya el mismo giro de muñeca", nil, "selftauren", "body hand" },
             },
             tend = { { "limpia el arma con un trapo sin dejar un rincón", "weapon", nil, "hand" } },
         },
         toward = {
             greet = {
                 { "endereza la espalda y saluda a {target} con la mano", nil, "mounted", "body hand" },
-                { "planta bien los pies y saluda a {target} con un cabeceo firme", nil, "mounted", "body head" },
+                { "planta bien los pies y saluda a {target} con un cabeceo firme", nil, "mounted selftauren", "body head" },
             },
             battle = {
                 { "estrecha con fuerza el antebrazo de {target} para darle ánimo", nil, "mounted outofreach", "hand contact" },
@@ -108,7 +108,7 @@ FRP.addLanguage("es", { ways = {
         alone = {
             think = {
                 { "aprieta los puños hasta que crujen los nudillos", nil, nil, "hand" },
-                { "descarga una patada contra el suelo y resopla entre dientes", nil, nil, "body face" },
+                { "descarga una patada contra el suelo y resopla entre dientes", nil, "selfundead", "body face" },
             },
             tend = { { "se aprieta las ataduras de la ropa a tirones", nil, nil, "hand body" } },
         },
@@ -141,7 +141,7 @@ FRP.addLanguage("es", { ways = {
         alone = {
             think = {
                 { "levanta el escudo y lo asienta delante del pecho", "shield", nil, "hand body" },
-                { "separa los pies y reparte el peso como para resistir un empujón", nil, nil, "body" },
+                { "separa los pies y reparte el peso como para resistir un empujón", nil, "selftauren", "body" },
             },
             tend = { { "ajusta una a una las correas del escudo", "shield", nil, "hand eyes" } },
         },
@@ -395,12 +395,12 @@ FRP.addLanguage("es", { ways = {
             "En plena pelea todo se vuelve sencillo. Es fuera de ella donde me enredo.",
             "Antes de meterme en una pelea miro dónde está la salida, por si acaso.",
             "El miedo aparece, claro. El truco está en moverme antes de que opine.",
-            "Una guardia descuidada se aprende a las malas. No quiero repetir la lección.",
+            "Lo de no bajar la guardia se aprende a las malas. No quiero repetir la lección.",
         },
         say = {
             { "Si hay jaleo, no me escondo.", "No acostumbro a rehuir una pelea cuando se presenta." },
             { "Manos rápidas y lengua suelta, no tengo más.", "Tengo las manos ágiles y, me temo, la lengua también." },
-            { "Quieto me aburro, y cuando me aburro la lío.", "La quietud no es lo mío; enseguida busco movimiento." },
+            { "[Quieto|Quieta] me aburro, y cuando me aburro la lío.", "La quietud no es lo mío; enseguida busco movimiento." },
         },
         alone = {
             think = {
@@ -576,7 +576,7 @@ FRP.addLanguage("es", { ways = {
         },
         toward = {
             greet = {
-                { "saluda a {target} con el brazo extendido y los pies bien asentados", nil, "mounted", "body hand" },
+                { "saluda a {target} con el brazo extendido y los pies bien asentados", nil, "mounted selftauren", "body hand" },
                 { "deja que una chispa salte entre dos dedos al saludar a {target}", nil, nil, "hand" },
             },
             battle = {
@@ -638,7 +638,7 @@ FRP.addLanguage("es", { ways = {
                 { "mece las manos despacio al compás de una marea imaginaria", nil, nil, "hand" },
                 { "tararea algo lento que suena a lluvia mansa", nil, nil, "voice" },
             },
-            tend = { { "se refresca la cara con un poco de agua y suspira", nil, nil, "hand face" } },
+            tend = { { "se refresca la cara con un poco de agua y suspira", nil, "selfundead", "hand face" } },
         },
         toward = {
             greet = {
@@ -685,7 +685,7 @@ FRP.addLanguage("es", { ways = {
     },
     fire = {
         legend = {
-            "Con la llama se impacienta: siempre quiere más calor, más luz y para ya.",
+            "Con la llama se impacienta: siempre quiere más calor, más luz, y cuanto antes.",
             "Se acalora por cualquier cosa, y cuando pasa conviene apartar los papeles.",
         },
         note = {
@@ -828,7 +828,7 @@ FRP.addLanguage("es", { ways = {
         },
         say = {
             { "Lo que estorba, a la hoguera.", "Lo que no tiene arreglo conviene destruirlo sin demora." },
-            { "Sutil no soy, pero eficaz un rato.", "La sutileza no es mi fuerte; la contundencia, sí." },
+            { "Sutil no soy, pero eficaz, vaya si lo soy.", "La sutileza no es mi fuerte; la contundencia, sí." },
             { "Donde pongo el ojo, pongo las cenizas.", "Cuando descargo mi poder, poco queda en pie." },
         },
         alone = {

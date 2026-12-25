@@ -13,7 +13,7 @@ FRP.addLanguage("zh", {
             { "直眨眼，", nil, nil, "eyes" }, { "眼神发亮，", nil, nil, "eyes" },
             { "脑袋一点，", nil, nil, "head" }, { "头往旁边一偏，", nil, nil, "head" }, { "脖子一伸，", nil, nil, "head" },
             { "把脑袋一低，", nil, nil, "head" }, { "把头往后仰了仰，", nil, nil, "head" },
-            { "肩膀一抖，", nil, nil, "body" }, { "胸脯一挺，", nil, nil, "body" }, { "腰杆子一直，", nil, nil, "body" },
+            { "肩膀一抖，", nil, nil, "body" }, { "胸脯一挺，", nil, nil, "body" }, { "腰板挺直，", nil, nil, "body" },
             { "筋骨一舒，", nil, nil, "body" }, { "晃了晃胳膊，", nil, nil, "body" },
             { "咂了咂嘴，", nil, nil, "voice", mute = true }, { "干咳一声，", nil, nil, "voice", mute = true }, { "闷声不响，", nil, nil, "voice", mute = true },
             { "鼻子里哼了一声，", nil, nil, "voice", mute = true }, { "喉咙里咕噜一下，", nil, nil, "voice", mute = true },
@@ -34,7 +34,7 @@ FRP.addLanguage("zh", {
         },
         mysterious = {
             { "神色不改，", nil, nil, "face" }, { "面上无甚表情，", nil, nil, "face" }, { "眉头一锁，", nil, nil, "face" },
-            { "嘴边似有深意，", nil, nil, "face" }, { "唇角转瞬即平，", nil, nil, "face" },
+            { "嘴边似有深意，", nil, nil, "face" }, { "唇角微动又平，", nil, nil, "face" },
             { "指尖轻转，", nil, nil, "hand" }, { "手掌虚拢，", nil, nil, "hand" }, { "手腕悄然翻转，", nil, nil, "hand" },
             { "拇指暗暗摩挲，", nil, nil, "hand" }, { "手心朝下，", nil, nil, "hand" },
             { "目光斜斜一掠，", nil, nil, "eyes" }, { "眼底藏着几分考量，", nil, nil, "eyes" }, { "眸子微微一闪，", nil, nil, "eyes" },
@@ -145,7 +145,7 @@ FRP.addLanguage("zh", {
                 mysterious = {
                     "就这些。", "说了，就算说过了。", "到此为止。", "信不信，随你。",
                     "听过就算。", "话说完了，别接。", "就这么个意思。", "多的，不说。",
-                    "余下的，你自己去悟。", "仅此而已。", "不再提了。", "余下的，不说了。",
+                    "余下的，你自己去悟。", "仅此而已。", "不再提了。", "话不必说尽。",
                 },
                 jovial = {
                     "说完啦，给自己鼓个掌！", "我这嘴，总算肯停了。", "嘿嘿，就这么多。", "没啦，真没啦！",

@@ -18,7 +18,7 @@ FRP.addLanguage("de", { ways = {
         jovial = { "Einmal alles umgekrempelt! Jetzt muss ich nur noch wissen, wo oben ist.", "Neuer Kniff, neues Glück. Meine alten Gewohnheiten schmollen noch.", "Ich hab's mir anders überlegt. Das darf man, ich hab nachgesehen.", "Eben noch alles gekonnt, jetzt wieder am Üben. Na, wenigstens wird's nicht langweilig." },
     },
     arms = {
-        legend = { "{Er|Sie} führt die Waffe ohne Hast, und jedem Hieb sieht man an, wie oft er geübt wurde.", "An {ihm|ihr} ist keine Bewegung zu viel, und gerade das macht den anderen Eindruck." },
+        legend = { "{Er|Sie} führt die Waffe ohne Hast, und jedem Hieb sieht man an, wie oft er geübt wurde.", "An {ihm|ihr} ist keine Bewegung zu viel, und gerade das beeindruckt die anderen." },
         note = {
             "Denselben Hieb zum hundertsten Mal, und erst dann gefällt er mir. Mit weniger gebe ich mich nicht zufrieden.",
             "Ein fester Stand hält länger als jeder Zorn. Darauf baue ich.",
@@ -91,7 +91,7 @@ FRP.addLanguage("de", { ways = {
         },
         say = {
             { "Mich wirft so schnell nichts um.", "So leicht wirft mich nichts um." },
-            { "Einer muss vorne stehen. Dann lieber ich.", "Jemand muss vorne stehen. So will ich es sein." },
+            { "Einer muss vorne stehen. Dann lieber ich.", "Jemand muss vorne stehen. Dann will ich es sein." },
             { "Ein blauer Fleck mehr oder weniger, was soll's.", "Eine Schramme mehr oder weniger, was macht das schon." },
         },
         alone = {
@@ -202,7 +202,7 @@ FRP.addLanguage("de", { ways = {
         toward = {
             greet = {
                 { "legt die Faust an die Brust und sieht {target} offen an", nil, nil, "hand eyes" },
-                { "verbeugt sich knapp und ernst vor {target}", nil, nil, "body head" },
+                { "verbeugt sich knapp und ernst vor {target}", nil, "mounted", "body head" },
             },
             battle = {
                 { "nickt {target} fest zu und strafft die Schultern", nil, nil, "head body" },
@@ -210,7 +210,7 @@ FRP.addLanguage("de", { ways = {
         },
     },
     beasts = {
-        legend = { "Selbst scheue Tiere halten still, wenn {er|sie} näher kommt.", "{Er|Sie} redet mit dem Vieh wie mit seinesgleichen, und es scheint zuzuhören." },
+        legend = { "Selbst scheue Tiere halten still, wenn {er|sie} näher kommt.", "{Er|Sie} redet mit dem Vieh wie mit {seinesgleichen|ihresgleichen}, und es scheint zuzuhören." },
         note = {
             "Ein Tier verstellt sich nicht. Vielleicht bin ich deshalb so gern unter Tieren.",
             "Vertrauen lässt sich nicht befehlen. Man muss es sich verdienen, jeden Tag aufs Neue.",
@@ -292,7 +292,7 @@ FRP.addLanguage("de", { ways = {
                 { "hält einen nassen Finger in die Luft und prüft den Wind", "outdoors", nil, "hand" },
             },
             tend = {
-                { "kratzt getrockneten Schlamm von den Stiefeln", "boots", "mounted", "hand" },
+                { "kratzt getrockneten Schlamm von den Stiefeln", "boots", "mounted selftauren", "hand" },
             },
         },
         toward = {
@@ -356,12 +356,12 @@ FRP.addLanguage("de", { ways = {
                 { "wippt auf den Fußballen und täuscht mit der Schulter einen Ausfall an", nil, "mounted selftauren", "body" },
             },
             tend = {
-                { "zieht die Stiefelriemen stramm und federt prüfend nach", "boots", "mounted", "hand body" },
+                { "zieht die Stiefelriemen stramm und federt prüfend nach", "boots", "mounted selftauren", "hand body" },
             },
         },
         toward = {
             greet = {
-                { "deutet vor {target} mit Schwung eine Verbeugung an", nil, nil, "body" },
+                { "deutet vor {target} mit Schwung eine Verbeugung an", nil, "mounted", "body" },
                 { "hebt die Hand und lächelt {target} verwegen zu", nil, nil, "face hand" },
             },
             battle = {
@@ -538,7 +538,7 @@ FRP.addLanguage("de", { ways = {
             "Die Kraft ist geliehen. Gut, dass mich die Elemente gelegentlich daran erinnern.",
         },
         say = {
-            { "Ich steh lieber dicht dran als weit hinten.", "Ich stehe lieber dicht daran als weit zurück." },
+            { "Ich steh lieber dicht dran als weit hinten.", "Ich stehe lieber nah am Geschehen als weit zurück." },
             { "Vorsicht beim Händeschütteln, manchmal funkt's.", "Gebt acht beim Händedruck, bisweilen springt ein Funke über." },
             { "Der Sturm sitzt mir in den Knochen. Will raus.", "Der Sturm sitzt mir in den Knochen und will hinaus." },
         },

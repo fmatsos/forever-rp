@@ -116,7 +116,7 @@ speech = {
     { "{me}. No hablo mucho, pero cumplo.", "present" }, { "Si te preguntan, has conocido a {me}.", "present" },
     { "{me}, de la fragua. Tú lo rompes y yo lo arreglo.", "present smithing", nil, "craft", w = 2 }, { "{me}. Pico piedra, doy golpes y bebo.", "present mining", nil, "craft", w = 2 },
     { "{me}. Siéntate, que de pie no hablo.", "present inn", "npc", "mug", w = 2 },
-    { "{me}. Con que hechizos, ¿eh? Ya veremos.", "present mage", nil, nil, w = 2 }, { "{me}. Sabes por dónde se agarra una espada. Buen comienzo.", "present warrior", nil, nil, w = 2 },
+    { "{me}. Conque hechizos, ¿eh? Ya veremos.", "present mage", nil, nil, w = 2 }, { "{me}. Sabes por dónde se agarra una espada. Buen comienzo.", "present warrior", nil, nil, w = 2 },
     { "{me}. Procura no olvidarlo.", "present" }, { "Soy {me}. Lo demás, con una cerveza delante.", "present" },
     { "{me}. Digo lo que pienso, y a quien no le guste, que no escuche.", "present" }, { "Llámame {me}. O pega un grito, también sirve.", "present" },
     { "{me}. Hablo alto, luego no digas que no avisé.", "present" },
@@ -136,7 +136,7 @@ manners = {
 },
 speech = {
     { "¡Ahí estás!" }, { "¿Aún sigues de una pieza?", nil, "undead" }, { "Sí que has tardado." }, { "Casi me preocupo y todo." }, { "Da gusto volver a verte la cara." },
-    { "Ya era hora." }, { "Me aposté el jornal a que volvías." }, { "Sin ti esto es un aburrimiento." }, { "A ver, ¿por dónde íbamos?" }, { "No has cambiado. Una lástima." },
+    { "Ya era hora." }, { "Habría apostado el jornal a que volvías." }, { "Sin ti esto es un aburrimiento." }, { "A ver, ¿por dónde íbamos?" }, { "No has cambiado. Una lástima." },
     { "Cuenta, cuenta. ¿A quién has zurrado?" }, { "Siéntate, que traes mala cara.", "inn", "mounted", nil, w = 2 },
     { "Sin crecer ni un dedo, por lo que veo.", "short", "selfshort", nil, w = 2 }, { "¿Has crecido otra vez o qué?", "tall selfshort", nil, nil, w = 2 },
     { "¿Aún no te han comido tus demonios?", "warlock", nil, nil, w = 2 }, { "¿Y esa bestia tuya, qué tal?", "hunter", nil, nil, w = 2 },
@@ -163,8 +163,8 @@ speech = {
     { "Se te ve con sed." }, { "Despacio, que no estás {hecho|hecha} a esto.", "younger" }, { "Por fin alguien que sabe beber.", "dwarf", nil, nil, w = 2 },
     { "A ver si los elfos aguantan la cerveza.", "elf", "selfelf", nil, w = 2 }, { "Ese trago es más grande que tú.", "gnome", "selfshort", nil, w = 2 },
     { "Nada de magia en mi trago, ¿eh?", "mage", nil, nil, w = 2 }, { "No hay nada mejor contra el frío.", "cold", nil, "cold", w = 2 },
-    { "Con este calor no se le hace ascos.", "hot", nil, "hot", w = 2 }, { "La última. Bueno, la penúltima.", "night" }, { "¡Por nuestros colores!", "guild", nil, nil, w = 2 },
-    { "A tu salud, y luego a la mía." }, { "Vacía eso, que hay que volver a llenar." }, { "Por nuestros pies y lo que llevan andado.", nil, "selftauren tauren" }, { "Por quien paga sus deudas." },
+    { "Con este calor no se le hacen ascos.", "hot", nil, "hot", w = 2 }, { "La última. Bueno, la penúltima.", "night" }, { "¡Por nuestros colores!", "guild", nil, nil, w = 2 },
+    { "A tu salud, y luego a la mía.", nil, "undead selfundead" }, { "Vacía eso, que hay que volver a llenar." }, { "Por nuestros pies y lo que llevan andado.", nil, "selftauren tauren" }, { "Por quien paga sus deudas." },
     { "Por el techo, el fuego y el barril.", "inn" }, { "Por ti, y que el mañana se las arregle solo." }, { "Que nunca se te seque el gaznate." }, { "Por todos los sitios de donde aún no nos han echado." },
     { "Una por la sed y otra por el gusto." }, { "Por el primero que ruede bajo la mesa.", "inn" }, { "Por nuestras madres, que no miran." },
     { "Bebe, antes de que lo haga yo por ti." }, { "Por la vida, mientras dure." }, { "Empinas bien el codo. Buena señal." },
@@ -206,7 +206,7 @@ speech = {
     { "No ha estado mal, ¿eh?" }, { "He visto cosas peores." }, { "Trabajo hecho." }, { "Sigues de una pieza, algo es algo." }, { "¿Queda alguno más?" }, { "Esto me ha dado sed." },
     { "Les has dado bien." }, { "Cuando quieras repetimos." }, { "Me duele todo. Buena señal.", nil, "selfundead" }, { "No lo cuentes, pero casi me resbalo." },
     { "Huele a chamusquina. Buen trabajo.", "mage", nil, nil, w = 2 }, { "Sin ti no lo cuento.", "healer", nil, nil, w = 2 }, { "Pegas como un árbol que se cae.", "warrior", nil, nil, w = 2 },
-    { "Esa fiera tuya se ha ganado un hueso.", "hunter", nil, nil, w = 2 }, { "Ni he visto moverse tu hoja.", "rogue", nil, nil, w = 2 }, { "Tu demonio ha arrimado el hombro.", "warlock", nil, nil, w = 2 },
+    { "Esa fiera tuya se ha ganado un hueso.", "hunter", nil, nil, w = 2 }, { "Ni he visto moverse tu arma.", "rogue", nil, nil, w = 2 }, { "Tu demonio ha arrimado el hombro.", "warlock", nil, nil, w = 2 },
     { "Has aguantado como se debe.", "younger", nil, nil, w = 2 }, { "Lo más difícil lo has hecho tú, lo reconozco.", "seasoned", nil, nil, w = 2 }, { "Esto habrá que enderezarlo a martillazos.", "smithing", nil, "craft" },
     { "¿Quién conserva todos los dientes?" }, { "Pues ya está." }, { "Qué pinta tenemos." }, { "He echado siestas más descansadas.", nil, "selfundead" },
     { "No has perdido la cabeza. Bien." }, { "Bueno, ¿se come o qué?" }, { "Así aprenderán." }, { "No puedo con mi alma, pero repetiría." },
@@ -362,7 +362,7 @@ manners = {
     { "{mirándolo|mirándola} a los ojos", nil, nil, "eyes" }, { "sin derramar ni una gota", nil, nil, "hand", after = "drunk" },
 },
 speech = {
-    { "A tu salud." }, { "Por los ausentes." }, { "Por los que nos precedieron." }, { "Que la fortuna te acompañe." }, { "Por la paz, mientras dure." },
+    { "A tu salud.", nil, "undead" }, { "Por los ausentes." }, { "Por los que nos precedieron." }, { "Que la fortuna te acompañe." }, { "Por la paz, mientras dure." },
     { "Por los días venideros." }, { "Por la amistad, que todo lo aguanta." }, { "Que nunca falte pan en tu mesa." }, { "Por un feliz regreso a casa." },
     { "Por los valientes." }, { "Que tu nombre se pronuncie siempre con cariño." }, { "Por el honor y por quienes lo guardan." }, { "Bebamos por este instante." },
     { "Por la palabra dada." }, { "Que este trago te temple el ánimo.", "cold", nil, "cold", w = 2 }, { "Por la sombra y el agua fresca.", "hot", nil, "hot", w = 2 },
@@ -578,7 +578,7 @@ acts = {
 },
 manners = {
     { "como si nada hubiera ocurrido", nil, nil, "face" }, { "sin alardes", nil, nil, "body" }, { "escrutando aún los alrededores", nil, nil, "eyes" },
-    { "con un suspiro casi imperceptible", nil, nil, "voice" },
+    { "con un suspiro casi imperceptible", nil, "selfundead", "voice" },
 },
 speech = {
     { "Estaba escrito." }, { "Algunos no esperaban este final." }, { "Has visto cosas. Guárdalas." }, { "Esto apenas comienza." }, { "La suerte tenía una deuda con nosotros." },
@@ -905,7 +905,7 @@ manners = {
 },
 speech = {
     greet = {
-        { "Ishnu-alah." }, { "Elune-adore." }, { "Ishnu-dal-dieb." }, { "Elune-adore. Cómo brillan las estrellas esta noche.", "night outdoors", "grim", nil, w = 2 },
+        { "Ishnu-alah." }, { "Elune-adore." }, { "Ishnu-dal-dieb." }, { "Elune-adore. Cómo brillan las estrellas esta noche.", "night outdoors", "grim rain snow", nil, w = 2 },
         { "El bosque acoge a quien pisa con cuidado.", "woods" }, { "Elune te bendiga." }, { "Que la paz habite este lugar." },
         { "He visto caer robles más jóvenes que yo.", nil, "noble npc" }, { "Ishnu-alah. Bajo las ramas nada corre prisa.", "woods" },
         { either("Zumo", "Jugo") .. " de bayas lunares, si la casa tiene.", "innkeeper" },
@@ -985,7 +985,7 @@ manners = {
 speech = {
     greet = {
         { "Throm'ka." }, { "¡Lok'tar!" }, { "Fuerza y honor." }, { "Que tus ancestros te honren." },
-        { "Tu hacha parece sedienta.", "warrior" }, { "¡Sangre y trueno!", nil, "noble mysterious" }, { "Te saludo." },
+        { "Tu arma parece sedienta.", "warrior" }, { "¡Sangre y trueno!", nil, "noble mysterious" }, { "Te saludo." },
     },
     present = {
         { "Soy {me}." }, { "{me}, de la Horda." }, { "{me}. Recuérdalo." }, { "Throm'ka. Soy {me}." }, { "Soy {me}, y cumplo mi palabra." },
@@ -1131,7 +1131,7 @@ speech = {
     greet = {
         { "Qué bien encontrar una cara amable." }, { "Todavía me asombra lo que veo aquí abajo." },
         { "Vientos amables para ti." }, { "El viento me ha traído hasta ti." }, { "Cielos despejados.", "outdoors day" }, { "Vientos favorables." }, { "Qué pesado es el aire aquí abajo." },
-        { "Buena brisa para conocer gente.", "outdoors" }, { "Las nubes andan inquietas hoy.", "outdoors day" }, { "Con alas o sin ellas, un saludo." }, { "Te saludan los espíritus del viento." },
+        { "Buena brisa para conocer gente.", "outdoors" }, { "Las nubes andan inquietas hoy.", "outdoors day" }, { "Con alas o sin ellas, un saludo." }, { "Buenos vientos te traen." },
     },
     present = {
         { "Me llamo {me}. Aún estoy aprendiendo las costumbres de aquí." }, { "{me}. Vengo de muy lejos." },
@@ -1148,7 +1148,7 @@ speech = {
     },
     battle = {
         { "Cuenta conmigo." }, { "Sin vacilar." },
-        { "Se levanta el viento." }, { "Que hable por nosotros la tormenta." }, { "Golpea como el rayo." }, { "No han visto el cielo enfadado." }, { "Los espíritus del viento están con nosotros." }, { "¡Por Zephras!", nil, "mysterious" },
+        { "Se levanta el viento." }, { "Que hable por nosotros la tormenta." }, { "Golpea como el rayo." }, { "No han visto el cielo enfadado." }, { "Que el viento esté con nosotros." }, { "¡Por Zephras!", nil, "mysterious" },
     },
     victory = {
         { "Lo hemos logrado." }, { "No esperaba salir tan bien de esta." },
@@ -1157,7 +1157,7 @@ speech = {
     thanks = {
         { "Gracias. No lo olvidaré." }, { "Gracias. Aquí abajo también hay buena gente." },
         { "Los vientos hablarán de tu bondad. Gracias." }, { "Gracias. Siento el corazón más ligero." }, { "Gracias. El cielo tiene larga memoria." },
-        { "Esto bien merece un viento favorable. Gracias." }, { "Gracias. Que los espíritus del viento lo recuerden." }, { "Un corazón así merece alas. Gracias." },
+        { "Esto bien merece un viento favorable. Gracias." }, { "Gracias. Que los vientos lo recuerden." }, { "Un corazón así merece alas. Gracias." },
     },
     farewell = {
         { "Me ha alegrado verte. Adiós." }, { "Hasta otra ocasión." },

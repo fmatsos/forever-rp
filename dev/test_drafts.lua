@@ -310,3 +310,11 @@ assert(share("greet") == 0)
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))
 -- A land with two names in the French client has one in the journal.
 assert(FRP.placeName("Marche de l'Ouest (Westfall)") == "Marche de l'Ouest" and FRP.placeName("Tanaris") == "Tanaris" and FRP.placeName(nil) == nil)
+
+-- A name with a full stop or a comma of its own.
+assert(FRP.drafting.write("J'ai vu {place}. {place}... Et {place}.", { place = "Mine Cie." }) == "J'ai vu Mine Cie. Mine Cie.... Et Mine Cie.")
+local grammar, names = FRP.grammar(), { "a", "b, dit c", "d" }
+assert(FRP.drafting.listed(names) == "a, b, dit c et d")
+grammar.closes = true
+assert(FRP.drafting.listed(names) == "a, b, dit c, et d" and FRP.drafting.listed({ "a", "d" }) == "a et d")
+grammar.closes = nil

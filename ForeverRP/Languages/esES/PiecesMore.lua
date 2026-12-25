@@ -103,7 +103,7 @@ add("rough", "toast", "speech", {
     { "Va por ti, que no se diga." },
     { "Lo que no se bebe hoy, se avinagra." },
     { "Adentro, {novato|novata}, sin respirar.", "younger", "selfundead", w = 2 },
-    { "Tú has visto más tabernas que yo. A tu salud.", "seasoned", nil, w = 2 },
+    { "Tú has visto más tabernas que yo. A tu salud.", "seasoned", "undead", w = 2 },
     { "¡Por los de siempre, que aún no se han cansado de mí!", "companion", nil, w = 3 },
     { "Un trago tempranero. No se lo cuentes a nadie.", "morning", nil, w = 2 },
 })
@@ -263,7 +263,7 @@ add("jovial", "toast", "acts", {
 })
 add("jovial", "toast", "speech", {
     { "¡Un brindis! El discurso se me quedó en la jarra anterior." },
-    { "¡A tu salud, y que te dure más que esta jarra!" },
+    { "¡A tu salud, y que te dure más que esta jarra!", nil, "undead" },
     { "¡Choca fuerte, que la jarra no muerde!" },
     { "¡Brindo por lo primero que se te ocurra!" },
     { "¡Por ti, que aún no conoces mis chistes malos!", "stranger", nil, w = 3 },

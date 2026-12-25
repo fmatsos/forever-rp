@@ -48,13 +48,13 @@ FRP.addLanguage("en", { feasts = {
     lunar = {
         rough = { "Lunar Festival. Everyone's being polite to the old-timers. Strange times.", "Fireworks, feasting, druids going on about wisdom. I'm here for two of those.", "Makes you think of the old folk you knew. Makes me, anyway." },
         noble = { "The Lunar Festival is here, and I think with gratitude of those who taught me.", "To honor one's elders is no small custom. I am glad to see it so well kept.", "They speak of Moonglade and its old triumph. Such things should be remembered." },
-        mysterious = { "The Lunar Festival. The elders say little, and every word has a second meaning.", "Coins of ancestry pass from old hands. What else is passed along with them?", "The moon over Moonglade has seen that ancient evil. It is not telling." },
+        mysterious = { "The Lunar Festival. The elders say little, and every word has a second meaning.", "Coins of ancestry pass from old hands. What else is passed along with them?", "The moon over Moonglade has seen an ancient evil. It is not telling." },
         jovial = { "Lunar Festival! Elders are wise, they say. Mine mostly told me to sit up.", "Feasts, fireworks and wise old folk. Two out of three suit me perfectly.", "Elders everywhere, and every one with a story. I'd best look attentive!" },
     },
     harvest = {
         rough = { "Harvest Festival. Got a few faces in my head that won't budge. Let them stay.", "Folk talk of the tables laid for the fallen. Seems the right way to do it.", "Everyone's a bit quieter between mouthfuls. I don't mind that." },
         noble = { "The Harvest Festival is here, and I hold in my thoughts those who fell for us.", "Tables are spread for fallen heroes. May we prove worthy of what they gave.", "There is gratitude and grief in equal measure about this season." },
-        mysterious = { "The Harvest Festival. A table for the absent. I wonder who takes their seat.", "Names are spoken low. Each one is a door that does not quite close.", "The living feast and the fallen are praised. Which of them listens more?" },
+        mysterious = { "The Harvest Festival. A table for the absent. I wonder who takes their seat.", "Names are spoken low. Each one is a door that does not quite close.", "The living feast, and the fallen are praised. Which of them listens more?" },
         jovial = { "Harvest Festival! I'm merry, then I think of old friends, then merry for them.", "All this feasting in honor of heroes. May we all be remembered so kindly.", "So much food talk, and a few quiet toasts. It's a fine mix." },
     },
     darkmoon = {

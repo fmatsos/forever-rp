@@ -97,7 +97,7 @@ solo.noble = {
             { "抬头望天辨认着天色", "outdoors", nil, "eyes head" },
             { "立在屋中目光缓缓落向门口", "inn", nil, "eyes head" },
             { "立在原地打量着城里的光景", "city", nil, "eyes head" },
-            { "仰头看向夜空数着几颗星", "night outdoors", "rain snow", "head eyes" },
+            { "仰头看向夜空数着几颗星", "night outdoors", "rain snow sand", "head eyes" },
         },
         manners = {
             { "神色平和，", nil, nil, "face" },
@@ -187,15 +187,15 @@ solo.noble = {
 solo.rough = {
     weather = {
         acts = {
-            { "把衣领往上一拽骂了句鬼天气", "rain", nil, "voice weather" },
+            { "把衣领往上一拽直皱眉", "rain", nil, "voice weather" },
             { "甩了甩袖子上的水嘟囔两句", "rain", nil, "hand voice weather" },
             { "顶着雨缩起肩膀眯着眼", "rain", nil, "eyes body weather" },
-            { "拿手抹了把脸上的雨", "rain", nil, "hand face weather" },
+            { "拿手抹了把脸上的雨", "rain", "helmet headgear", "hand face weather" },
             { "抖掉肩上的雪跺了跺脚", "snow", "selftauren", "body weather" },
             { "拿手扒拉开脸上的雪片子", "snow", nil, "hand face weather" },
             { "蹲下来拍掉鞋上的雪", "snow", "selftauren", "body weather" },
             { "把脖子缩进衣领哈着白气", "snow", "selfundead", "body weather" },
-            { "搓着冻红的手骂骂咧咧", "cold", "selfundead", "hand voice weather" },
+            { "搓着冻僵的手骂骂咧咧", "cold", "selfundead", "hand voice weather" },
             { "把手往嘴边凑了凑哈口热气", "cold", "selfundead", "hand weather" },
             { "使劲跺了跺脚震下一层霜", "cold", "selftauren", "body weather" },
             { "缩着脖子嘴里不停嘀咕", "cold", nil, "body voice weather" },
@@ -385,7 +385,7 @@ solo.mysterious = {
         },
         manners = {
             { "不动声色，", nil, nil, "face" },
-            { "声音低得像自言自语，", nil, nil, "voice" },
+            { "嘴里低声念叨着，", nil, nil, "voice" },
             { "雨声盖过了一切，", "rain", nil, "body weather" },
             { "寒意一丝丝渗进来，", "cold", nil, "body weather" },
             { "风沙把话都吹散了，", "sand", nil, "voice weather" },
@@ -410,7 +410,7 @@ solo.mysterious = {
             { "把背包推到身边一言不发地坐下", nil, nil, "hand body", mute = true },
             { "蹲下又坐下像在等什么", nil, nil, "body" },
             { "屈膝坐下手搭在膝上", nil, nil, "body hand" },
-            { "慢慢坐正闭上眼", nil, nil, "body eyes" },
+            { "坐正身子闭上眼", nil, nil, "body eyes" },
             { "敛起声息席地坐下", nil, nil, "body" },
             { "坐下后垂首藏起神色", nil, nil, "head face" },
             { "把斗篷一掀裹住膝盖坐下", "cloak", nil, "body cloak" },
@@ -542,7 +542,7 @@ solo.jovial = {
             { "张嘴接了口雨水咂咂嘴", "rain", nil, "face weather" },
             { "在雨里原地转了个圈溅起一身水", "rain", nil, "body weather" },
             { "张开双臂迎雨自己先笑出了声", "rain", nil, "hand voice weather" },
-            { "抹了把脸又抹了把越抹越湿", "rain", nil, "hand face weather" },
+            { "抹了把脸又抹了把越抹越湿", "rain", "helmet headgear", "hand face weather" },
             { "蹲下团了个雪球琢磨着往哪儿砸", "snow", "selftauren", "hand weather" },
             { "伸舌头接雪花活像个孩子", "snow", "selfundead", "face weather" },
             { "在雪地里原地跺出两个深坑", "snow", "selftauren", "body eyes weather" },
@@ -785,13 +785,13 @@ scenes.drink = {
 
 scenes.parting = {
     noble = {
-        { { "向{target}拱手：“该分路了，就此别过。”" }, { "向{target}躬身：“我要往别处去了。”" }, { "望着{target}轻声道：“到分手的时候了。”" }, { "收起行囊，对{target}道：“请容我就此告辞。”" } },
+        { { "向{target}拱手：“该分路了，就此别过。”" }, { "向{target}躬身：“我要往别处去了。”" }, { "望着{target}轻声道：“到分别的时候了。”" }, { "收起行囊，对{target}道：“请容我就此告辞。”" } },
         { { "微微颔首：“愿您一路平安，所求皆能如愿。”" }, { "轻声道：“与您同行一程，我会记在心里。”", "companion" }, { "正色道：“愿前路晴朗，少遇风波。”" }, { "低头一叹：“相逢一场，也是缘分。”" } },
         { { "转身离去，走出几步后回头挥了挥手。" }, { "转身走向远处的路，不再回望。" }, { "冲{target}挥了挥手，迈步而去。" }, { "抬手作别，然后不作停留地走了。" } },
     },
     rough = {
         { { "冲{target}摆摆手：“得了，该散了。”" }, { "跟{target}说：“咱俩得分道了。”" }, { "拍拍{target}的胳膊：“走了，有空再见。”", nil, "mounted outofreach" }, { "朝{target}一挥手：“回头见！”" } },
-        { { "咧嘴道：“这一路跟你同行，还真不赖。”", "companion" }, { "拍拍胸口：“这趟路有你作伴，没白走。”", "companion" }, { "拍着胸脯道：“下回碰上，我请你喝一碗。”" }, { "压低嗓门道：“往后当心点，别叫人占了便宜。”" } },
+        { { "咧嘴道：“这一路跟你同行，还真不赖。”", "companion" }, { "拍拍胸口：“这趟路有你作伴，没白走。”", "companion" }, { "一挑大拇指道：“下回碰上，我请你喝一碗。”" }, { "压低嗓门道：“往后当心点，别叫人占了便宜。”" } },
         { { "扛着包往前走，头也不回。" }, { "转身就走，回头朝{target}挥了一下手。" }, { "迈开步子，朝路那头走去了。" }, { "紧了紧背包，大步走了！" } },
     },
     mysterious = {

@@ -30,7 +30,7 @@ local places = {
 [1417] = {
   rough = { "Wind, Hügel, Wind. {place}. Man versteht sein eigenes Fluchen nicht.", "Raptoren. Die Viecher haben mehr Zähne, als nötig wäre." },
   noble = { "Die Steinkreise auf den grünen Höhen sind älter als unsere Gewissheiten. {place}.", "Stromgarde liegt in Trümmern. Selbst die stolzesten Mauern lehren am Ende Demut." },
-  mysterious = { "{place}. Der Thandol-Übergang ist geborsten. Nicht jede Verbindung reißt durch Zufall.", "Trolle leben hier. Sie haben ein längeres Gedächtnis als die Karten." },
+  mysterious = { "{place}. Am Thandol-Übergang ist eine der beiden Brücken geborsten. Nicht jede Verbindung reißt durch Zufall.", "Trolle leben hier. Sie haben ein längeres Gedächtnis als die Karten." },
   jovial = { "{place}! Der Wind frisiert hier umsonst. Über das Ergebnis reden wir nicht.", "Grüne Hügel, hübsche Steine, bissige Echsen. Zwei von drei, das lässt sich sehen!" },
 },
 [1418] = {
@@ -78,7 +78,7 @@ local places = {
 [1425] = {
   rough = { "Berge, Wald, Wasserfälle. {place}. Viel Kletterei.", "Eulenbestien. Halb Vogel, halb Bär, ganz schlecht gelaunt." },
   noble = { "{place}. In Aerie Peak züchten die Wildhammer ihre Greifen; eine edle Kunst.", "Hoch ragen die Klippen über das Meer. Vor solcher Größe wird man bescheiden." },
-  mysterious = { "Die Waldtrolle kennen jeden Pfad. Auch die, die man für geheim hält. {place}.", "Das Tosen der Wasserfälle schluckt jedes Wort. Ein guter Ort für heimliche Worte." },
+  mysterious = { "Die Waldtrolle kennen jeden Pfad. Auch die, die man für geheim hält. {place}.", "Das Tosen der Wasserfälle schluckt jedes Wort. Ein guter Ort für Geheimnisse." },
   jovial = { "{place}! Greifen! Ich winke, falls einer mich mitnehmen mag.", "Ein Wasserfall nach dem anderen. Hier muss man seine besten Witze brüllen." },
 },
 [1426] = {

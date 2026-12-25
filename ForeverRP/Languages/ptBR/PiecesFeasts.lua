@@ -9,7 +9,7 @@ local add = FRP.addPieces("pt")
 
 ---------------------------------------------------------------- rough, winterveil
 add("rough", MEET, "acts", {
-    { "imita a risada gorda do Papai Inverno para {target}", "winterveil", nil, "voice", w = 4 },
+    { "imita a gargalhada do Papai Inverno para {target}", "winterveil", nil, "voice", w = 4 },
 })
 add("rough", MEET, "speech", {
     { "Feliz Véu de Inverno, e nada de cara amarrada.", "winterveil", nil, nil, w = 4 },
@@ -589,7 +589,7 @@ add("mysterious", "toast", "speech", {
     { "À lua, testemunha paciente.", "lunar", nil, nil, w = 4 },
 })
 add("mysterious", "farewell", "speech", {
-    { "Que a lua não conte por onde anda.", "lunar", "npc", nil, w = 4 },
+    { "Que a lua não conte por onde você anda.", "lunar", "npc", nil, w = 4 },
     { "Os anciãos aguardam. Eu também tenho quem me aguarde.", "lunar", nil, nil, w = 4 },
 })
 add("mysterious", "thanks", "speech", {

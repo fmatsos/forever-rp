@@ -25,9 +25,9 @@ local places = {
     jovial = { "{place}. De la neige à perte de vue : j'ai très envie d'admirer tout ça depuis une cheminée.", "J'ai toujours su que je finirais dans un palais. J'aurais dû préciser : avec un toit." } },
 [1417] = { -- Arathi Highlands
     rough = { "{place}. Des collines vertes et du vent. Ça vous siffle dans les oreilles.", "Stromgarde, y reste que des murs cassés. Personne pour me demander l'octroi, au moins." },
-    noble = { "Des cercles de pierres dressées se tiennent sur ces collines. J'ignore qui les leva.", "{place}. Le viaduc de Thandol est rompu ; on mesure ce que coûte un lien brisé." },
+    noble = { "Des cercles de pierres dressées se tiennent sur ces collines. J'ignore qui les leva.", "{place}. L'un des deux ponts de Thandol est rompu ; l'autre porte seul la charge des deux." },
     mysterious = { "{place}. Les pierres sont rangées en rond. On ne range que ce qui doit servir.", "Des trolls hantent ces hauteurs. Nul ne sait depuis quand ils guettent." },
-    jovial = { "{place}. Des raptors dans les prés : voilà des poules qui ont mal tourné.", "Un pont coupé en deux ! Quelqu'un a oublié de finir, ou de commencer à réparer." } },
+    jovial = { "{place}. Des raptors dans les prés : voilà des poules qui ont mal tourné.", "Deux ponts côte à côte, et l'un s'arrête au milieu ! Quelqu'un a oublié de finir, ou de commencer à réparer." } },
 [1418] = { -- Badlands
     rough = { "{place}. Des cailloux rouges, des os, pas une cheminée. Charmant.", "Des coyotes dans tous les coins. Ma gamelle reste fermée." },
     noble = { "Uldaman garde en ces canyons la mémoire d'un âge oublié.", "{place}. Presque aucun toit : qui s'y égare ne doit compter que sur soi." },
@@ -257,7 +257,7 @@ home = {
         rough = { "Les arbres, l'eau qui bouge pas. Chez nous, on fiche la paix aux gens." }, noble = { "{place}. Parmi les miens, sous les arbres, chaque chose reprend sa juste mesure." },
         mysterious = { "{place}. Les miens se taisent fort bien. Nous avons de longues conversations." }, jovial = { "Parmi les miens ! Je promets de rester solennel[|le] au moins jusqu'au premier pont." } },
     [1454] = {
-        rough = { "Les tambours, la fumée, les miens. Rien à redire." }, noble = { "{place}. Les miens ont élevé ces palissades à force de bras ; j'en porte la fierté." },
+        rough = { "Les tambours, la fumée, les miens. Rien à redire." }, noble = { "{place}. Les miens vivent derrière ces palissades ; j'en porte la fierté." },
         mysterious = { "{place}. Chez nous, les tambours disent ce que les bouches taisent." }, jovial = { "L'arène, le cuir, les copains : chez les miens, même les câlins font mal !" } },
     [1456] = {
         rough = { "Les totems, le grand vent. Ici, mes sabots savent où aller." }, noble = { "{place}. Sur ces mesas, mon peuple se tient droit et ne plie devant aucun vent." },

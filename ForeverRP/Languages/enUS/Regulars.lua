@@ -6,7 +6,7 @@ local add = FRP.addPieces("en")
 -- The NPCs one goes back to: only one's own side is told. Regular: seen on three different days; longgone: not for a month.
 add("noble", "greet", "acts", {
     { "greets {target} with a familiar nod", "npc regular", "longgone", "head", w = 3 },
-    { "bows to {target} as to an old acquaintance", "npc regular", "longgone", "body", w = 3 },
+    { "bows to {target} as to an old acquaintance", "npc regular", "longgone mounted", "body", w = 3 },
     { "inclines [his|her] head to {target} once more", "npc regular", "longgone", "head", w = 3 },
     { "halts before {target} and is plainly glad to be back", "npc longgone", nil, "eyes face", w = 3 },
 })
@@ -39,7 +39,7 @@ add("rough", "greet", "speech", {
     { "Been a while. Don't ask where.", "npc longgone", w = 3 },
     { "Long time, eh? I'm still kicking.", "npc longgone", w = 3 },
     { "I know, I know. I vanished for ages.", "npc longgone", w = 3 },
-    { "Still breathing. Bit of a surprise, that.", "npc longgone", w = 3 },
+    { "Still breathing. Bit of a surprise, that.", "npc longgone", "undead selfundead", w = 3 },
 })
 
 add("mysterious", "greet", "acts", {

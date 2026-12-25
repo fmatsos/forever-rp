@@ -81,7 +81,7 @@ FRP.addLanguage("de", { traits = {
                 { "sagt sich lautlos die Namen ferner Länder vor", nil, nil, "voice head" },
             },
             tend = { { "wippt prüfend in den Stiefeln und zieht sie fester", "boots", "mounted selftauren", "body hand" } },
-            rest = { { "streckt die Beine aus und wippt schon wieder mit den Füßen", nil, "mounted", "body" } },
+            rest = { { "streckt die Beine aus und wippt schon wieder mit den Füßen", nil, "mounted selftauren", "body" } },
             look = { { "späht lange und sehnsüchtig zum Horizont", "outdoors", nil, "eyes" } },
         },
     },

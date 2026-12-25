@@ -503,7 +503,7 @@ group = {
     },
     mysterious = {
         "Ich reise in Gesellschaft. Jeder trägt etwas Ungesagtes.",
-        "Weggefährten auf Zeit. Die Zeit verrät niemand.",
+        "Weggefährten auf Zeit. Wie lange, verrät niemand.",
         "Mehrere Pfade laufen gerade nebeneinander.",
         "In der Gruppe fällt ein Schweigen weniger auf.",
         "Wir ziehen gemeinsam. Weshalb wirklich, weiß jeder für sich.",

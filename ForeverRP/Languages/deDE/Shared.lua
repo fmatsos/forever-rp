@@ -101,7 +101,7 @@ FRP.addLanguage("de", {
             { "unter kaum hörbarem Raunen", nil, nil, "voice", mute = true },
         },
         jovial = {
-            { "verschmitzt grinsend wie selten", nil, nil, "face" },
+            { "mit verschmitztem Grinsen", nil, nil, "face" },
             { "die Mundwinkel verräterisch nach oben", nil, nil, "face" },
             { "todernst und doch vergnügt", nil, nil, "face" },
             { "ohne jede Scham", nil, nil, "face" },

@@ -5,7 +5,7 @@ local _, FRP = ...
 ---------------------------------------------------------------- Grammar
 
 local grammar = {
-    open = ": „", close = "“", date = "%d.%m.%Y", stop = ".", comma = ", ", voiced = " ", echo = 4, ["and"] = " und ",
+    open = ": „", close = "“", date = "%d.%m.%Y", stop = ".", comma = ", ", voiced = " ", echo = 4, ["and"] = " und ", closes = true,
     inn = { "gasthaus", "gasthof", "taverne", "schenke", "herberge", "wirtshaus" },
     forbidden = { "stufe ", "quest", "dungeon", "instanz", "schlachtzug", "erfahrungspunkt", "ehrfürchtig", "punkte", "spieler", " nsc", "ehrenhafte siege", "ehrenhafte tötung", "ansehen:" },
     common = FRP.wordSet("eine einen einem einer eines ohne nicht noch auch euch eure eurem euren eurer deine deinen deinem deiner seine seinen seinem seiner ihre ihren ihrem ihrer dich mich sich sein habt habe seid sind wird dass denn doch dann aber etwa alle allem allen immer wenn weil heute hier dort mein meine meinen meiner unser unsere unseren unserer unter über nach beim kurz leicht target salutation"),

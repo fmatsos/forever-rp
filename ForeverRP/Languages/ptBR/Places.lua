@@ -29,9 +29,9 @@ local places = {
 },
 [1417] = {
     rough = { "Segura o chapéu, se tiver um. Essa ventania não brinca.", "{place}. Uns pedregulhos em roda. Alguém teve um trabalhão, vai saber pra quê." },
-    noble = { "{place}. Stromgarde, dizem, foi orgulhosa. Agora ensina quanto dura o orgulho.", "A Ponte Thandol está partida. Nem as maiores obras se sustentam sem cuidado." },
+    noble = { "{place}. Stromgarde, dizem, foi orgulhosa. Agora ensina quanto dura o orgulho.", "Um dos vãos da Ponte Thandol está partido. Nem as maiores obras se sustentam sem cuidado." },
     mysterious = { "Os círculos de pedra estão aqui há muito. Contam algo a quem sabe contar pedras.", "{place}. Trolls e raptores dividem as colinas. Os antigos donos não opinam." },
-    jovial = { "{place}. Se o vento me levar, que pelo menos me largue num canto abrigado.", "Uma ponte quebrada ao meio! Cada lado jura que a culpa foi do outro." },
+    jovial = { "{place}. Se o vento me levar, que pelo menos me largue num canto abrigado.", "Duas pontes lado a lado, e uma acaba no meio! Cada margem jura que a culpa foi da outra." },
 },
 [1418] = {
     rough = { "Quando sobra osso e falta casa, o recado tá dado.", "{place}. Engulo poeira até em pensamento." },
@@ -214,7 +214,7 @@ local places = {
     jovial = { "{place}. Que vista! Pena não ter ninguém a quem dizer \"que vista\".", "Folhas cor de fogo por todo lado. A floresta se arrumou toda para plateia nenhuma." },
 },
 [1448] = {
-    rough = { "Nem por aposta eu bebo dessa água verde.", "{place}. Bicho estragado e sátiro de conversa mole. Fica esperto." },
+    rough = { "Nem por aposta eu bebo dessa água verde.", "{place}. Bicho estragado e sátiro de conversa mole. Fica [esperto|esperta]." },
     noble = { "{place}. Uma floresta enferma. Dói ver o que já foi nobre assim corrompido.", "Os pelursos sofrem o mesmo mal que as árvores. Merecem piedade, mais que temor." },
     mysterious = { "O veneno não caiu do céu. Toda podridão tem um jardineiro.", "{place}. As gosmas se movem devagar, como um pensamento ruim." },
     jovial = { "{place}. Se a gosma acenar, devo acenar de volta? Prefiro não descobrir.", "Quem pôs água verde-limão nos rios? Devolvam a original, por favor!" },
