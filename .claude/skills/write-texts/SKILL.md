@@ -17,9 +17,9 @@ for 160 texts.
    counts, one check command. Point to `dev/LANGUAGES.md` and [PITFALLS.md](PITFALLS.md) instead of repeating them. Every agent may only touch the
    files of its language and runs no git command.
 5. **Tell the user the number of agents, of texts, and an estimate of the cost** before launching.
-6. **Launch the nine writers** (Haiku), then, as each ends, its **proofreader** (Sonnet): another agent, a fresh one, with a short brief: read BRIEF and
+6. **Launch the nine writers** (Sonnet, effort low), then, as each ends, its **proofreader** (Sonnet, effort medium): another agent, a fresh one, with a short brief: read BRIEF and
    PITFALLS, correct in the file, give the number of texts changed and the three worst problems.
 7. **Read the French or the English yourself**, whole. In the others, a third agent reads some 300 lines assembled as in the game, corrects, and
-   draws again: 6 wrong ones at most. What Haiku wrote had half of its texts rewritten, and a proofreader who rewrites half is an author.
+   draws again: 6 wrong ones at most. Haiku no longer writes: half of its texts had to be rewritten, and a proofreader who rewrites half is an author.
    Agents who work at the same time keep their scripts in folders of their own.
 8. Done when `dev/fast.py` is green, each language has been proofread by someone else, and the CHANGELOG tells it.

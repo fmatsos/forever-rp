@@ -13,6 +13,7 @@ an oath does not cross over. `enUS/` is the model for the layout, `frFR/` for th
 | `PiecesSituation.lua` | pieces added to these for the weather, the gear worn, a fight just over, a return from the dead |
 | `Journal.lua` | `drafts`, by event and tone, and `allusions` |
 | `Places.lua` | `places`: drafts that belong to a region or a capital, by map id |
+| `PiecesMore.lua` | more acts and speeches for `toast victory thanks farewell`: by tone, eight of each, four for any moment and four tied to one (weather, place, gear, who the other is) |
 | `PiecesFeasts.lua`, `Feasts.lua` | pieces and drafts for the feasts of the calendar (World.lua) |
 | `Moments.lua` | `moments`: the sentence of the moment added to a draft, by subject and tone: short, alone, true whenever the subject is (rain, inn, a feast...) |
 | `Deaths.lua` | `deaths`: how one died, by cause, by kind of creature and by tone; `{killer}` is the killer's name |

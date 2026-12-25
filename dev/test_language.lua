@@ -321,6 +321,14 @@ do
     end
     for _, flag in ipairs({ "cloak", "helmet", "sword", "axe", "mace", "dagger", "staff", "shield" }) do assert((count[flag] or 0) >= 2, flag .. ": " .. (count[flag] or 0)) end
 end
+-- The gestures that had the fewest acts (PiecesMore.lua).
+for _, tone in ipairs(FRP.TONES) do
+    for _, gesture in ipairs({ "toast", "victory", "thanks", "farewell" }) do
+        local source, free = FRP.PIECES[LANG][tone].gestures[gesture], 0
+        for _, act in ipairs(source.acts) do if #act.needs == 0 then free = free + 1 end end
+        assert(#source.acts >= 14 and free >= 8 and #source.speech >= 22, ("%s %s: %d acts, %d for any moment, %d speeches"):format(tone, gesture, #source.acts, free, #source.speech))
+    end
+end
 local sources = {}
 -- The ways of a class (Ways.lua): a language has the 27 or none. Their acts and speeches follow the rules of the others.
 if FRP.WAY_TEXTS[LANG] or COMPLETE[LANG] then

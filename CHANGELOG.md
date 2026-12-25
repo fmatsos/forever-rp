@@ -22,6 +22,9 @@ What changes for the player, version by version.
 - **Rate the players you met, and write a note about them**: click one in that list. From half a star to five, for your eyes only; you find both again
   in their tooltip. Whoever you have rated or written about is never taken off the list by itself.
 
+- **Raising a glass, winning, thanking and taking leave in many more ways**: twice as many gestures as before, and more to say, half of them for the moment one is
+  in: under the rain, at an inn, before a counter, to a companion.
+
 ### Changed
 
 - **Each character has met their own people**: the list was shared by the whole account. Nothing told who had met whom, so everyone starts

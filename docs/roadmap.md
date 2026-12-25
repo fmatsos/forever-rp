@@ -155,6 +155,11 @@ Decided on 2026-12-24. One version, three subjects, and the scenes written by th
   least two. The movement of each step comes from its words, as for any line.
 - **When**: alone, if no line names or agrees with a target; with the target, if the player ticks it. Never as a reply, nor while an NPC talks.
 
+### 5. Four gestures, richer (done, to be tried in the game)
+
+Decided on 2026-12-25. Farewell, toast, victory and thanks have 6 to 14 acts by tone, where a reunion has 25 to 40: 8 more acts and 8 more speeches for each
+gesture and tone, half of them for any moment, half tied to one (`PiecesMore.lua`, 256 texts in each language).
+
 ### Texts to write
 
 By language, about: long stories 150, ways 400 (some 15 for each of 27 trees), traits 220, challenges 30. **800**, some 7,200 for the nine languages.
@@ -164,7 +169,9 @@ By language, about: long stories 150, ways 400 (some 15 for each of 27 trees), t
 1. The probe (done, to be played on **two characters of one account**), the links and the mechanism of the long stories (done).
 2. Texts of the long stories (done: 152 in each language).
 3. Ways (done: some 520 texts in each language), then traits and challenges (done, some 240 texts in each language).
-4. The trial in the game, corrections, release.
+4. The four gestures, written while the trial goes on (done).
+5. The trial in the game, corrections, release. **Enough to release**: no error in the log, the probe read on two characters, the images and the font seen, each
+   novelty tried once. What takes days of play, or a second player, goes to the known limits. Nothing else is added to this version.
 
 ### Done when
 
@@ -173,15 +180,23 @@ By language, about: long stories 150, ways 400 (some 15 for each of 27 trees), t
 - [ ] A new set of talents changes what is said, and a mixed one says nothing.
 - [ ] No deed of another character of the account is told.
 
+## 0.7.0: where one comes from
+
+Decided on 2026-12-25. One choice, the **origin**: two dwarven paladins no longer speak alike.
+
+- **Four for each of the nine peoples**, in a closed list in the options; none by default. Any class may have any of them. That of the undead is their life before death.
+- **Sources**: Forever first, then Classic, then Chronicle, then the novels. When they disagree or leave a doubt, nothing is written. The present is that of Classic.
+- **Where it is heard**: the prologue, where it takes the place of the sentence on one's people; memories in the journal; what one does alone; now and then an
+  allusion toward others, as for the traits. Never in the legend, which only tells what was done in the game.
+- **Chosen after the prologue**: a memory is offered once, as a draft. Changing one's mind is free, and leaves the pages already written as they are.
+- **Images**: those of the workshop that serve (the seal on pages handed over, a bookmark or a quill in the book, the icon of scenes), once the client has shown it loads ours.
+- **Texts**: about 15 by origin, some 540 in each language.
+
 ## Later
 
 ### A past
 
-The traits come with 0.6.0; what follows is what remains of the idea.
-
-Identity holds a name, a title and a first sight. A few choices (origin, belief, flaw, fear) would weigh in the draw of the lines, the prologue
-and the drafts: two dwarven paladins would no longer speak alike. It touches the generator and every kind of text, hence a version of its own.
-To be decided: how many traits, and whether they add pieces or only change the weight of those that exist.
+A belief and a fear, chosen like the origin. The flaws are the business of the traits.
 
 ### Companions of hunters and warlocks
 
