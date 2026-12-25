@@ -120,12 +120,27 @@ flowchart LR
 ### Few repeats
 
 - Pieces already used stay out of the draw until half of those that fit have been heard.
-- The same line is not offered twice to the same person within 30 minutes, as long as another one can be found.
+- The last thousand texts of each kind are remembered, from one session to the next, even without the name of whom they were for: one
+  found there is drawn again.
+- Once the plain lines have been told, more pieces are put together: up to three manners, a sentence before or after a page of the
+  journal.
 - After each click, another line is ready.
 
-The library holds 2,400 to 2,900 pieces depending on the language, besides the words for well-known people. In a single
-situation (same place, same hour, same person), 2,000 greetings drawn in a row give about 550 to 750 different lines in French
-and in English, depending on the tone, and never fewer than 280 in the other languages.
+**Out of 1,000 texts drawn in a row in the very same circumstances, at least 950 are unlike any other.** Measured outside the game in 2,205
+situations (nine languages, four tones), the worst gave 969, and nearly all gave 1,000. The tests check it.
+
+The library holds 3,000 to 3,600 pieces depending on the language, besides the words for well-known people. For one character, in one
+place and at one hour, the rules let them make:
+
+| One text, in one tone | Usual number of different texts | In the poorest case |
+|---|---|---|
+| A gesture toward someone | 58,000 to 78,000 | 19,000 |
+| A gesture alone | 27,000 to 127,000 | 2,000, in a sandstorm |
+| A page of the journal, for one event | 100,000 to 190,000 | 30,000 |
+
+That is 6 to 9 million texts in each language, for nine gestures toward someone, five alone and five kinds of pages. Another people, hour, sky, gear or legend
+brings other pieces. Two texts count as different as soon as one word or the order of two pieces changes: most of these are
+variations, kept for when the plain lines have been used.
 
 > [!TIP]
 > The line you read on hover is exactly the one that will be said: chance plays before the click, never after.
@@ -271,6 +286,7 @@ Played by one person so far, in French.
 - [ ] Traits of character, and the ones the legacy suggests; ranks of war in the legend
 - [x] Full legend, allusions and journal drafts in every language
 - [x] Lines that suit the weather, the gear and the moment in every language
+- [ ] The memory of what was said, from one session to the next
 - [x] The journal as an open book
 - [x] The journal read aloud with /say, with its gestures
 - [ ] The journal read aloud to the group or the guild
