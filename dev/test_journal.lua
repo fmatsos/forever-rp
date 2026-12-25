@@ -36,12 +36,25 @@ local function button(label) -- the last one made with this text
 end
 local function click(b) b.scripts.OnClick(b) end
 
--- The book's own hand for the Latin alphabet only.
+-- The book's own font for the Latin alphabet only; the game's where it is of no use, or cannot be read.
 do
     local files = {}
     for _, member in ipairs(ForeverRPBookText.members) do files[member.alphabet] = member.file end
     assert(files.roman:find("Media\\Fonts\\texgyrepagella-regular.otf", 1, true))
     for _, alphabet in ipairs({ "korean", "simplifiedchinese", "traditionalchinese", "russian" }) do assert(files[alphabet] == "Fonts\\FRIZQT__.TTF") end
+    local function font() return FRP.bookFont("ForeverRPBookTest", "QuestFont", "texgyrepagella-regular.otf", 14) end
+    local locale = LOCALE
+    for _, other in ipairs({ "ruRU", "koKR", "zhCN", "zhTW" }) do
+        LOCALE = other
+        assert(font() == "QuestFont", other)
+    end
+    for _, latin in ipairs({ "enUS", "deDE", "esES", "esMX", "ptBR", locale }) do
+        LOCALE = latin
+        assert(font() == "ForeverRPBookTest", latin)
+    end
+    NO_FONT = true
+    assert(font() == "QuestFont")
+    NO_FONT = nil
 end
 
 -- An empty book, then a first entry.

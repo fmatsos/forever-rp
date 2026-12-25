@@ -20,9 +20,9 @@ local reading   -- { entries, steps = { { text, move, channel }, ... }, next, ch
 local picked = {} -- [entry] = true: ticked to be read, on any page
 local show, startReading
 
--- The book's own hand for the Latin alphabet, the game's font for the others: a name for CreateFontString. The game's for all if
+-- The book's own font for the Latin alphabet, the game's font for the others: a name for CreateFontString. The game's for all if
 -- the file cannot be read (SetFont raises an error then), and on the clients whose alphabet it does not have.
-local function hand(name, game, file, height)
+function FRP.bookFont(name, game, file, height)
     if ("ruRU koKR zhCN zhTW"):find(GetLocale(), 1, true) then return game end
     file = "Interface\\AddOns\\ForeverRP\\Media\\Fonts\\" .. file
     if not pcall(function() CreateFont(name .. "Try"):SetFont(file, height, "") end) then return game end
@@ -34,11 +34,11 @@ local function hand(name, game, file, height)
     CreateFontFamily(name, members)
     return name
 end
-local TEXT = hand("ForeverRPBookText", "QuestFont", "texgyrepagella-regular.otf", 14)
-local MOMENT = hand("ForeverRPBookMoment", "Fancy16Font", "texgyrepagella-italic.otf", 16)
-local SUBTITLE = hand("ForeverRPBookSubtitle", "Fancy16Font", "texgyrepagella-regular.otf", 16)
-local LINE = hand("ForeverRPBookLine", "Fancy18Font", "texgyrepagella-regular.otf", 18) -- the one being read aloud
-local TITLE = hand("ForeverRPBookTitle", "Fancy22Font", "texgyrepagella-regular.otf", 22)
+local TEXT = FRP.bookFont("ForeverRPBookText", "QuestFont", "texgyrepagella-regular.otf", 14)
+local MOMENT = FRP.bookFont("ForeverRPBookMoment", "Fancy16Font", "texgyrepagella-italic.otf", 16)
+local SUBTITLE = FRP.bookFont("ForeverRPBookSubtitle", "Fancy16Font", "texgyrepagella-regular.otf", 16)
+local LINE = FRP.bookFont("ForeverRPBookLine", "Fancy18Font", "texgyrepagella-regular.otf", 18) -- the one being read aloud
+local TITLE = FRP.bookFont("ForeverRPBookTitle", "Fancy22Font", "texgyrepagella-regular.otf", 22)
 
 local function ink(parent, colour, width, font) return FRP.text(parent, font or TEXT, width, colour) end
 
@@ -247,7 +247,7 @@ local function flow(day)
     for _, entry in ipairs(day and day.entries or {}) do
         local text, moment = entry.text, FRP.sentence(FRP.momentName(entry))
         while text do
-            local top = side % 2 == 0 and TOP or day.title and TOP + 72 or TOP + 42 -- under the name and the title of the day
+            local top = side % 2 == 0 and TOP or day.title and TOP + 72 or TOP + 56 -- under the name and the title of the day
             local above = moment and tall(book.measureMoment, moment) + 3 or 0
             local here, rest = cut(text, HEIGHT - BOTTOM - top - y - above)
             if not here and y == 0 then here = text end -- never: a side holds more than a line
@@ -361,7 +361,7 @@ local function buildPage()
     book.dayTitle:SetWordWrap(false)
     book.dayTitle:SetPoint("TOP", book.dayName, "BOTTOM", 0, -20)
     book.blank = ink(f, PALE, TEXT_WIDTH)
-    book.blank:SetPoint("TOPLEFT", LEFT, -TOP - 42)
+    book.blank:SetPoint("TOPLEFT", LEFT, -TOP - 56)
     book.blank:SetText(L.JOURNAL_BLANK)
     book.rows = {}
     -- Never seen, nor hidden: the client may not measure what is hidden.
@@ -691,7 +691,7 @@ local function buildReading()
     book.line = ink(f, INK, TEXT_WIDTH, LINE)
     book.line:SetPoint("TOPLEFT", RIGHT, -TOP)
     book.channel, book.keysHint = ink(f, PALE, TEXT_WIDTH), ink(f, PALE, TEXT_WIDTH)
-    book.channel:SetPoint("TOPLEFT", heading(f, L.JOURNAL), "BOTTOMLEFT", 0, -24)
+    book.channel:SetPoint("TOPLEFT", heading(f, L.JOURNAL), "BOTTOMLEFT", 0, -34)
     book.keysHint:SetPoint("TOPLEFT", book.channel, "BOTTOMLEFT", 0, -10)
     book.keysHint:SetText(L.JOURNAL_KEYS)
     book.say = button(f, 180, "", function() sayNext("click") end)
@@ -704,7 +704,7 @@ end
 local function buildCopy()
     local f = face("copy")
     local hint = ink(f, PALE, TEXT_WIDTH)
-    hint:SetPoint("TOPLEFT", heading(f, L.JOURNAL_COPY), "BOTTOMLEFT", 0, -24)
+    hint:SetPoint("TOPLEFT", heading(f, L.JOURNAL_COPY), "BOTTOMLEFT", 0, -34)
     hint:SetText(L.JOURNAL_COPY_HINT)
     book.all = textBox()
     scrolled(f, book.all)
