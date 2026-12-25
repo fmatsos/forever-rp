@@ -182,7 +182,7 @@ add("mysterious", "thanks", "speech", {
 })
 add("mysterious", "farewell", "speech", {
     { "A chuva vai encobrir minha partida.", "rain", nil, nil, w = 3 }, { "Não siga minhas pegadas na neve.", "snow", nil, nil, w = 3 }, { "Amanhã a areia terá esquecido tudo.", "sand", nil, nil, w = 3 },
-    { "Se eu sumir de novo, não chore por mim.", "returned", "npc", nil, w = 2 },
+    { "Se eu sumir de novo, guarde meu lugar, que eu volto.", "returned", "npc", nil, w = 2 },
 })
 
 ---------------------------------------------------------------- Jovial

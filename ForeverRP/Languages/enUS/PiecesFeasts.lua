@@ -35,7 +35,7 @@ add("rough", MEET, "speech", {
     { "Fireworks on the hour. Try hearing yourself think.", "fireworks", w = 4 }, { "Big bangs in the capitals. My kind of party.", "fireworks", w = 4 },
     { "Fireworks! All that powder and nobody to fight.", "fireworks", w = 4 }, { "Mind your head. What goes up comes down smoking.", "fireworks", w = 4 },
     { "Noblegarden. Found any eggs, or just stepped on 'em?", "noblegarden", "npc", w = 4 }, { "Eggs in the grass. Grown folk on their knees.", "noblegarden", w = 4 },
-    { "Happy Noblegarden. Finders keepers.", "noblegarden", w = 4 }, { "I'd fight a gnome for a good egg. Nearly.", "noblegarden", "selfgnome gnome", w = 4 },
+    { "Happy Noblegarden. Finders keepers.", "noblegarden", w = 4 }, { "I'd wrestle my own kin for a good egg. Nearly.", "noblegarden", "selfgnome gnome", w = 4 },
     { "Lunar Festival. Be nice to your elders, or else.", "lunar", w = 4 }, { "Them druids sure know how to throw a feast.", "lunar", w = 4 },
     { "Old folk get the honors this festival. About time.", "lunar", w = 4 }, { "Got your coins of ancestry? Don't flash 'em about.", "lunar", "npc", w = 4 },
     { "Harvest Festival. Spare a thought for the ones who fell.", "harvest", w = 4 }, { "Eat hearty. Better folk than us paid for it.", "harvest", "selfundead", w = 4 },
@@ -264,7 +264,7 @@ add("jovial", "farewell", "speech", {
     { "Bye! If a child asks, I'm the fun one.", "children", w = 4 }, { "Off you go, hero! Small folk are watching.", "children", w = 4 },
     { "Bye! Don't stand near anything with a fuse.", "fireworks", w = 4 }, { "Off you go! The next show won't wait.", "fireworks", "morning day", w = 4 },
     { "Bye! Good hunting, and mind the yolk.", "noblegarden", w = 4 }, { "Off you go! Leave one egg for me.", "noblegarden", w = 4 },
-    { "Bye! Hug an elder, gently.", "lunar", w = 4 }, { "Toddle along, youngster! Happy Lunar Festival.", "lunar", "selfelf npc seasoned elf undead", w = 4 },
+    { "Bye! Hug an elder, gently.", "lunar", w = 4 }, { "Off you trot! Happy Lunar Festival.", "lunar", "selfelf npc seasoned elf undead", w = 4 },
     { "Bye! Keep a seat for me at the harvest table.", "harvest", w = 4 }, { "Off you go, and do the fallen proud.", "harvest", w = 4 },
     { "Bye! Come home with a prize, or a good excuse.", "darkmoon", w = 4 }, { "Off you go! Don't let Sayge scare you.", "darkmoon", w = 4 },
 })

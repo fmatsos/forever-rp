@@ -72,7 +72,7 @@ add("rough", MEET, "speech", {
     { "Dunkelmond-Jahrmarkt. Komische Vögel, gute Buden.", "darkmoon", nil, nil, w = 4 },
 })
 add("rough", "toast", "speech", {
-    { "Auf Altvater Winter, den dicken Halunken!", "winterveil", nil, nil, w = 4 },
+    { "Auf Altvater Winter, den lieben Halunken!", "winterveil", nil, nil, w = 4 },
     { "Auf volle Säcke und volle Krüge!", "winterveil", nil, nil, w = 4 },
     { "Auf den längsten Tag und die kürzeste Reue!", "midsummer", "npc", nil, w = 4 },
     { "Auf die Feuer, und dass die Bärte heil bleiben!", "midsummer", nil, nil, w = 4 },
@@ -86,7 +86,7 @@ add("rough", "toast", "speech", {
     { "Trink, bevor die nächste Rakete dir in den Krug fliegt.", "fireworks outdoors", nil, nil, w = 4 },
     { "Auf das größte Ei im Gebüsch!", "noblegarden", nil, nil, w = 4 },
     { "Auf alle, die suchen und nichts finden. Also auf mich.", "noblegarden", nil, nil, w = 4 },
-    { "Auf die alten Knacker, denen wir alles verdanken!", "lunar", nil, "loud", w = 4 },
+    { "Auf die Alten, denen wir alles verdanken!", "lunar", nil, "loud", w = 4 },
     { "Auf den Mond und die, die vor uns da waren.", "lunar", nil, "loud", w = 4 },
     { "Auf die, die nicht mehr mittrinken.", "harvest", nil, "loud", w = 4 },
     { "Auf die Gefallenen. Ohne die stünden wir nicht hier.", "harvest", nil, "loud", w = 4 },

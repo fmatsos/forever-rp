@@ -79,7 +79,7 @@ add("jovial", MEET, "speech", {
     { "冬幕節快樂！禮物我先幫你搖過了，開玩笑的。", "winterveil", nil, "shout laugh", w = 4 },
     { "你也在等冬天爺爺嗎？排隊排隊！", "winterveil", nil, "shout", w = 4 },
     { "我跟雪人比誰笑得久，目前落後。", "winterveil", nil, nil, w = 4 },
-    { "燻木農場的禮盒一出現，我的定力就下班了。", "winterveil", nil, nil, w = 4 },
+    { "燻木牧場的禮盒一出現，我的定力就下班了。", "winterveil", nil, nil, w = 4 },
 })
 add("jovial", "toast", "speech", {
     { "敬冬天爺爺的肚子，願它永遠圓滾滾！", "winterveil", nil, "shout", w = 4 },
@@ -209,7 +209,7 @@ add("rough", MEET, "acts", {
 -- hallowsend, noble
 add("noble", MEET, "speech", {
     { "萬鬼節安好，願惡作劇對您手下留情。", "hallowsend", nil, nil, w = 4 },
-    { "此節紀念被遺忘者掙脫枷鎖，謹向您致意。", "hallowsend", nil, nil, w = 4 },
+    { "此節紀念掙脫枷鎖之日，謹向您致意。", "hallowsend", nil, nil, w = 4 },
     { "南瓜燈火搖曳，別有一番風情。", "hallowsend", nil, nil, w = 4 },
     { "旅店備了糖果，您可曾嚐過？", "hallowsend", "selfundead npc undead", nil, w = 4 },
 })
@@ -253,7 +253,7 @@ add("mysterious", MEET, "acts", {
 -- hallowsend, jovial
 add("jovial", MEET, "speech", {
     { "萬鬼節快樂！不給糖我就……再問一次！", "hallowsend", nil, "shout", w = 4 },
-    { "你那張臉是面具嗎？不是？當我沒問。", "hallowsend", "npc undead", nil, w = 4 },
+    { "這身打扮是過節用的嗎？好看喔！", "hallowsend", "npc undead", nil, w = 4 },
     { "我剛被一顆南瓜嚇到，它先瞪我的！", "hallowsend", nil, "shout", w = 4 },
     { "旅店老闆發糖耶！排隊了沒？", "hallowsend", "selfundead", "shout", w = 4 },
 })
@@ -561,7 +561,7 @@ add("rough", MEET, "acts", {
 -- noblegarden, noble
 add("noble", MEET, "speech", {
     { "貴族花園佳節，願您此行有所收穫。", "noblegarden", nil, nil, w = 4 },
-    { "貴族花園裡，今日正是各族同遊。", "noblegarden", nil, nil, w = 4 },
+    { "貴族花園裡，今日正是各族同遊。", "noblegarden", "night", nil, w = 4 },
     { "尋蛋之樂不分長幼，您可有興致？", "noblegarden", nil, nil, w = 4 },
     { "願您俯拾之間，皆是驚喜。", "noblegarden", nil, nil, w = 4 },
 })

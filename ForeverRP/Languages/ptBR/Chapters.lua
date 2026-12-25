@@ -141,7 +141,7 @@ FRP.addLanguage("pt", { turns = {
                 "Morri mais de uma vez. O que vi em cada ida, guardo comigo.",
             },
             jovial = {
-                "Já morri mais de uma vez, e continuo sem pegar o jeito.",
+                "Já morri mais de uma vez, e continuo achando uma péssima ideia.",
                 "A morte insiste em me convidar. Eu insisto em não ficar.",
                 "Morri outra vez, e outra vez voltei. Prometo tomar mais cuidado.",
                 "A morte já devia ter entendido que eu não fico. Expliquei mais de uma vez.",

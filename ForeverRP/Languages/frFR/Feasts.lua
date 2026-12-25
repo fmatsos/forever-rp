@@ -166,7 +166,7 @@ FRP.addLanguage("fr", {
             },
             noble = {
                 "La Fête lunaire nous rappelle ce que nous devons à nos aînés. Je m'incline devant leur mémoire.",
-                "Reflet-de-Lune célèbre une victoire sur un mal ancien. Que leur vigilance nous soit un exemple.",
+                "Reflet-de-Lune célèbre une victoire sur un mal ancien. Que la vigilance des anciens nous soit un exemple.",
                 "Au milieu du festin, je songe aux conseils des anciens, et me promets d'en être digne.",
             },
             mysterious = {

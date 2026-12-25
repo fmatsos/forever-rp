@@ -77,7 +77,7 @@ deaths = {
         "Hoy he muerto más de una vez. {place}. Algo debo corregir en mí.",
         "{place}. De nuevo he vuelto. La gratitud no disminuye, la confianza sí.",
         "Temo que la temeridad me haya acompañado todo el día. {place}.",
-        "{place}. Regreso otra vez, con menos orgullo que esta mañana.",
+        "{place}. Regreso otra vez, con menos orgullo que antes.",
         "Que conste, por honradez: no es mi primera muerte de hoy. {place}.",
         "{place}. La vida se me devuelve una y otra vez. ¿Hasta cuándo?",
         "Jornada aciaga, en la que la muerte ha insistido. {place}. Yo también.",
@@ -98,7 +98,7 @@ deaths = {
         "{place}. Morirse una vez, pase. Tomarle el gusto, no.",
         "Cuánto trajín: que si muero, que si vuelvo. {place}. No paro.",
         "{place}. Al final me van a guardar sitio en el más allá.",
-        "Mi especialidad del día es resucitar. {place}. Practico mucho.",
+        "Mi especialidad del día es resucitar. {place}. Menudo talento.",
         "{place}. He vuelto. Sí, soy yo otra vez, qué pesadez.",
         "La prudencia y yo hoy no nos hablamos. {place}. Se nota.",
     },
@@ -900,7 +900,7 @@ more(drafts.deed, {
         "Mi letra es un desastre, pero se entiende: {deed}.",
         "{Deed}. Así, a secas, que adornar no es lo mío.",
         "Sin prólogo ni pamplinas. {Deed}. Punto.",
-        "Me chupo el dedo, paso la hoja y escribo: {deed}.",
+        "Me mojo el dedo, paso la hoja y escribo: {deed}.",
         "{Deed}. El que quiera detalles, que me invite a algo.",
         "Antes de que se me vaya de la sesera: {deed}.",
         "{Deed}. Subrayo con tanta fuerza que casi rompo el papel.",
@@ -963,7 +963,7 @@ more(drafts.deed, {
         "¿Título para la hoja de hoy? Lo tengo clarísimo: {deed}.",
         "{Deed}. Pongo una florecita al lado y me quedo tan [contento|contenta].",
         "Mojo la pluma, me mancho la nariz y apunto: {deed}.",
-        "{Deed}. Fin del comunicado. Se admiten preguntas del gato." },
+        "{Deed}. Fin del comunicado. No se admiten preguntas." },
 })
 more(allusions.greet, {
     rough = {
@@ -1026,7 +1026,7 @@ more(allusions.toast, {
         "{Deed}. Ni una palabra antes y ninguna después.",
         "Lo que flota en esta copa solo lo veo yo: {deed}." },
     jovial = {
-        "¡Atención, que me subo al banco! ¡{Deed}!",
+        "¡Atención, que pido la palabra! ¡{Deed}!",
         "Se me había olvidado el brindis, pero improviso: ¡{deed}!",
         "¡{Deed}! ¡Y quien no levante el vaso, lo friega!",
         "Carraspeo, saco pecho, me tiro media bebida encima y proclamo: ¡{deed}!",

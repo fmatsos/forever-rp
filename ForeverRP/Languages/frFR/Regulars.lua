@@ -46,7 +46,7 @@ add("rough", "greet", "speech", {
     { "Ma bourse et moi, on revient fouiner chez toi.", "npc regular merchant", "longgone", nil, w = 3 },
     { "Ça fait un sacré bail.", "npc regular longgone", nil, nil, w = 3 },
     { "J'suis pas mort[|e], finalement. Me revoilà.", "npc regular longgone", "selfundead", nil, w = 3 },
-    { "Je me suis fait rare, hein.", "npc regular longgone", nil, nil, w = 3 },
+    { "Je me suis fait[|e] rare, hein.", "npc regular longgone", nil, nil, w = 3 },
     { "Ça faisait une paie que j'avais pas traîné par ici.", "npc regular longgone", nil, nil, w = 3 },
     { "J'ai pas oublié l'adresse, tu vois.", "npc regular longgone", nil, nil, w = 3 },
 })

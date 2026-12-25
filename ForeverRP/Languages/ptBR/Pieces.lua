@@ -79,17 +79,17 @@ P.rough.speech = {
     { "Se essa armadura começar a ranger, me procura.", "smithing known armored", nil, "craft", w = 2 },
     { "Viu algum veio bom por aí?", "mining outdoors", "npc", "craft" },
     -- The target's people
-    { "Nem te vi aí embaixo.", "short", "selfshort npc", nil, w = 3 },
+    { "Chegou de fininho, hein?", "short", "selfshort npc", nil, w = 3 },
     { "Abaixa um pouco, que eu quero ver essa cara.", "tall selfshort", "npc", nil, w = 2 },
     { "Bom ver uma barba de respeito.", "dwarf man selfdwarf", nil, nil, w = 3 },
-    { "Mulher dos clãs eu cumprimento com gosto.", "dwarf woman selfdwarf", nil, nil, w = 2 },
+    { "Gente dos clãs eu cumprimento com gosto.", "dwarf woman selfdwarf", nil, nil, w = 2 },
     { "Não mexe em nada que possa explodir, tá?", "gnome", "npc", nil, w = 2 },
     { "Tá longe das suas árvores, hein?", "elf outdoors", "npc woods", nil, w = 2 },
-    { "Até que você parece firme, pra um ser humano.", "human", "npc selfhuman" },
-    { "Você tem cara de quem bate primeiro e pergunta depois. Gostei.", "orc", "selforc npc", nil, w = 2 },
-    { "Como é que se dorme com essas presas?", "troll", "selftroll npc", nil, w = 2 },
+    { "Você tem jeito de quem não arreda o pé.", "human", "npc selfhuman" },
+    { "Você tem cara de quem não foge de uma boa briga. Gostei.", "orc", "selforc npc", nil, w = 2 },
+    { "Que presas bem cuidadas, hein? Capricho.", "troll", "selftroll npc", nil, w = 2 },
     { "Cuidado onde bota esses cascos.", "tauren", "selftauren npc", nil, w = 2 },
-    { "Parece que caiu um pedaço seu. Brincadeira.", "undead", "selfundead npc", nil, w = 2 },
+    { "Até que a morte te caiu bem, viu.", "undead", "selfundead npc", nil, w = 2 },
     { "Como é andar em chão firme?", "skyborne", "selfskyborne npc", nil, w = 2 },
     -- The target's class
     { "Bela pilha de ferro que você tá vestindo.", "armored", "npc" }, { "Você deve ter um soco pesado.", "warrior", nil, nil, w = 2 },
@@ -98,13 +98,13 @@ P.rough.speech = {
     { "Se eu tomar uma pancada feia, conto com você.", "healer", "younger", nil, w = 2 }, { "Essa sua fera morde?", "hunter", nil, nil, w = 2 },
     { "[Paladino|Paladina] cumprimenta {paladino|paladina}.", "paladin selfpaladin", nil, nil, w = 3 },
     { "Qual é a forma de hoje? Urso? Gato?", "druid known", nil, nil, w = 2 },
-    { "Meio {franzino|franzina} pra andar {solto|solta} aqui, não?", "younger outdoors", "npc" }, { "Me falaram pra não arrumar briga com gente do seu tipo.", "seasoned stranger", "npc" },
+    { "Pouca estrada pra andar por aqui {sozinho|sozinha}, não?", "younger outdoors", "npc" }, { "Me falaram pra não arrumar briga com gente do seu tipo.", "seasoned stranger", "npc" },
     { "Mesmas cores nas costas. A gente se ajuda.", "guild", nil, nil, w = 2 },
     -- What the NPC does
     { "Me serve uma coisa forte.", "innkeeper", nil, "mug", w = 4 }, { "Tem cama sobrando pra hoje à noite?", "innkeeper", "morning", nil, w = 3 },
     { "Bela bigorna essa sua.", "smith smithing", nil, "craft", w = 4 }, { "A forja tá quente?", "smith", nil, nil, w = 3 },
     { "Vamos ver o que tem aí pra vender.", "merchant", nil, nil, w = 4 }, { "Não vem me cobrar preço de forasteiro.", "merchant", "liked", nil, w = 3 },
-    { "Alguma coisa se mexendo por aí?", "guard", nil, nil, w = 4 }, { "Não congela, {parado|parada} aí o dia todo?", "guard cold", nil, "cold", w = 3 },
+    { "Alguma coisa se mexendo por aí?", "guard", nil, nil, w = 4 }, { "Não congela, {parado|parada} aí esse tempo todo?", "guard cold", nil, "cold", w = 3 },
     { "Os bichos já comeram?", "stables", nil, nil, w = 4 }, { "Ainda tenho uma coisa ou outra pra aprender.", "trainer", nil, nil, w = 3 },
     { "Os peixes tão mordendo hoje?", "fisher", nil, nil, w = 4 }, { "Meu dinheiro continua onde eu deixei?", "banker", nil, nil, w = 4 },
     { "E aí, o que manda?", "npc" }, { "Tem um minutinho?", "npc" }, { "Sempre bom ver essa cara.", "npc liked" },
@@ -141,9 +141,9 @@ manners = {
 },
 speech = {
     { "Olha você aí!" }, { "Ainda {vivo|viva}, é?", nil, "undead" }, { "Demorou, hein?" }, { "Quase que eu comecei a me preocupar." }, { "Bom ver essa cara feia de novo." },
-    { "Já não era sem tempo." }, { "Apostei dinheiro que você voltava." }, { "Sem você isso aqui fica um tédio só." }, { "Onde é que a gente tinha parado?" }, { "Você não mudou nada. Que pena." },
+    { "Já não era sem tempo." }, { "Nunca duvidei que você voltava." }, { "Sem você isso aqui fica um tédio só." }, { "Onde é que a gente tinha parado?" }, { "Você não mudou nada. Que pena." },
     { "Anda, conta: em quem andou batendo?" }, { "Senta, que você tá um bagaço.", "inn", "mounted", nil, w = 2 },
-    { "Pelo visto, não cresceu nada.", "short", "selfshort", nil, w = 2 }, { "Cresceu mais ainda, foi?", "tall selfshort", nil, nil, w = 2 },
+    { "Pelo visto, continua ligeiro como sempre.", "short", "selfshort", nil, w = 2 }, { "Cresceu mais ainda, foi?", "tall selfshort", nil, nil, w = 2 },
     { "Os demônios ainda não te comeram?", "warlock", nil, nil, w = 2 }, { "E essa sua fera, como vai?", "hunter", nil, nil, w = 2 },
     { "Devolve minha bolsa que eu te dou um abraço.", "rogue", nil, nil, w = 2 }, { "O clã andou perguntando por você.", "dwarf selfdwarf", nil, nil, w = 2 },
     { "Chega aqui, que eu tenho um causo pra te contar." }, { "Fiquei remoendo aquelas suas histórias." }, { "Cansou de bater perna?" }, { "A mesma cara de sempre. Ainda bem." },
@@ -159,13 +159,13 @@ acts = {
 },
 manners = {
     { "sem derramar uma gota", nil, nil, "body", after = "drunk" }, { "com um arroto satisfeito", nil, nil, "face", mute = true, after = "drunk" },
-    { "com um sorriso torto", nil, nil, "face" }, { "respingando bebida para todo lado", "inn", nil, "body" }, { "sem frescura", nil, nil, "face" },
+    { "com um sorriso torto", nil, nil, "face" }, { "respingando bebida para todo lado", "inn", nil, "body" }, { "sem firula", nil, nil, "face" },
 },
 speech = {
     { "Saúde!" }, { "Manda pra dentro, que esquenta.", nil, "hot" }, { "Vira, vira!" }, { "Aos que não tão mais aqui.", nil, "jovial" }, { "Aos nossos ossos velhos, enquanto aguentarem." },
     { "Se arde, é da boa." }, { "Primeiro bebe, depois fala." }, { "A próxima é por sua conta." }, { "À boa briga, e a quem sai dela andando." },
     { "Cê tá com cara de quem precisa." }, { "Vai devagar, que você não tem costume.", "younger" }, { "Até que enfim, alguém que sabe beber.", "dwarf", nil, nil, w = 2 },
-    { "Vamos ver se elfo aguenta cerveja.", "elf", "selfelf", nil, w = 2 }, { "Essa caneca é maior que você.", "gnome", "selfshort", nil, w = 2 },
+    { "Vamos ver se elfo aguenta cerveja.", "elf", "selfelf", nil, w = 2 }, { "Desliga as engrenagens um pouco e bebe!", "gnome", "selfshort", nil, w = 2 },
     { "Nada de truque mágico na minha bebida, ouviu?", "mage", nil, nil, w = 2 }, { "Não tem coisa melhor contra o frio.", "cold", "selfundead", "cold", w = 2 },
     { "Com um calor desses, não se recusa.", "hot", "selfundead", "hot", w = 2 }, { "A última. Bom, a penúltima.", "night" }, { "Às nossas cores!", "guild", nil, nil, w = 2 },
     { "À sua saúde, e depois à minha.", nil, "undead" }, { "Esvazia isso, pra gente começar de novo." }, { "Aos nossos pés, e a cada légua que aguentaram.", nil, "selftauren" }, { "A quem paga o que deve." },
@@ -190,7 +190,7 @@ speech = {
     { "Já vi coisa mais feia." }, { "Você solta os feitiços, eu faço o resto.", "mage", nil, nil, w = 2 }, { "Se a coisa feder, você me remenda, tá?", "healer", nil, nil, w = 2 },
     { "Você e eu, na linha de frente.", "warrior", nil, nil, w = 2 }, { "Eu e a sua fera vamos na frente.", "hunter", nil, nil, w = 2 }, { "Eu seguro os bichos, cê fura.", "rogue", nil, nil, w = 2 },
     { "Não deixa esse demônio me morder.", "warlock", nil, nil, w = 2 }, { "Vira urso em cima deles, que resolve.", "druid", nil, nil, w = 2 }, { "Olha e aprende.", "younger", nil, nil, w = 2 },
-    { "Vai na frente. É você que sabe como faz.", "seasoned", nil, nil, w = 2 }, { "Mira nos joelhos, que é a sua altura.", "gnome", "selfshort", nil, w = 2 }, { "Os joelhos são comigo.", "selfshort" },
+    { "Vai na frente. É você que sabe como faz.", "seasoned", nil, nil, w = 2 }, { "Usa essa cabeça de inventor e acha o ponto fraco.", "gnome", "selfshort", nil, w = 2 }, { "Os joelhos são comigo.", "selfshort" },
     { "Guarda o fôlego pra gritar depois." }, { "Fica de lado, que eu bato largo." }, { "Entra, quebra e sai." }, { "Minha mão tá coçando." },
     { "No sinal, a gente avança. O sinal sou eu." }, { "Fica na minha sombra, que o bicho é grande.", nil, "short selfshort" }, { "Me dá um espaço." }, { "Relaxa, eu tenho um plano. É bater." },
     { "Tá cheirando a pancadaria." },
@@ -210,7 +210,7 @@ speech = {
     { "Nada mau, hein?" }, { "Já passei por coisa pior." }, { "Serviço feito." }, { "Você tá {inteiro|inteira}, já é alguma coisa." }, { "Tem mais algum?" }, { "Isso me deu uma sede.", nil, "selfundead" },
     { "Você bateu bonito." }, { "Quando quiser, a gente repete." }, { "Tá doendo tudo. Bom sinal.", nil, "selfundead" }, { "Não conta pra ninguém, mas eu quase escorreguei." },
     { "Tá cheirando a chamuscado. Bom trabalho.", "mage", nil, nil, w = 2 }, { "Sem você eu tava [estirado|estirada] no chão.", "healer", nil, nil, w = 2 }, { "Você bate que nem árvore caindo.", "warrior", nil, nil, w = 2 },
-    { "Essa sua fera mereceu um osso.", "hunter", nil, nil, w = 2 }, { "Nem vi a sua lâmina se mexer.", "rogue", nil, nil, w = 2 }, { "O seu demônio fez a parte dele.", "warlock", nil, nil, w = 2 },
+    { "Essa sua fera mereceu um osso.", "hunter", nil, nil, w = 2 }, { "Nem vi a sua arma se mexer.", "rogue", nil, nil, w = 2 }, { "O seu demônio fez a parte dele.", "warlock", nil, nil, w = 2 },
     { "Até que você se virou bem.", "younger", nil, nil, w = 2 }, { "O pesado sobrou para você, tenho que admitir.", "seasoned", nil, nil, w = 2 }, { "Vai dar martelada pra desamassar isso tudo.", "smithing", nil, "craft" },
     { "Quem ainda tem todos os dentes?" }, { "Pronto, acabou." }, { "A gente tá uma beleza, hein?" }, { "Já tirei cochilo mais sossegado que isso.", nil, "selfundead" },
     { "Você não perdeu a cabeça. Boa." }, { "Certo. Vamos comer?", nil, "selfundead" }, { "Pra eles aprenderem." }, { "Tô [moído|moída], mas faria de novo.", nil, "selfundead" },
@@ -230,7 +230,7 @@ speech = {
     { "Valeu." }, { "Certo. Fico te devendo uma." }, { "Não esqueço esse tipo de coisa. Valeu." }, { "Não precisava. Mas valeu." }, { "Valeu. A próxima rodada é minha.", nil, "innkeeper" },
     { "Você é gente boa. [Obrigado|Obrigada]." }, { "Não sou bom de falar isso. [Obrigado|Obrigada].", "selfman" }, { "Não sou boa de falar isso. [Obrigado|Obrigada].", "selfwoman" },
     { "Valeu. Precisando de braço forte, sabe onde achar.", nil, "npc" }, { "Vou lembrar disso. [Obrigado|Obrigada]." },
-    { "[Agradecido|Agradecida]. Só não espalha." }, { "Valeu. O que precisar de conserto é por minha conta.", "smithing", "smith", "craft" }, { "Pode ser {baixinho|baixinha}, mas tem um coração enorme. Valeu.", "short", "selfshort", nil, w = 2 },
+    { "[Agradecido|Agradecida]. Só não espalha." }, { "Valeu. O que precisar de conserto é por minha conta.", "smithing", "smith", "craft" }, { "Que coração enorme, o seu. Valeu.", "short", "selfshort", nil, w = 2 },
     { "Valeu. É bom ficar debaixo do seu teto.", "innkeeper", nil, nil, w = 4 }, { "Valeu. Serviço de primeira.", "smith", nil, nil, w = 4 }, { "Valeu. Desta vez nem me roubou.", "merchant", nil, nil, w = 4 },
     { "Valeu por montar guarda. O povo dorme melhor.", "guard", nil, nil, w = 4 }, { "Valeu por cuidar dos bichos.", "stables", nil, nil, w = 4 }, { "Valeu pela lição.", "trainer", nil, nil, w = 4 },
     { "Valeu. Continua guardando aquilo tudo pra mim.", "banker", nil, nil, w = 4 }, { "Valeu. Guarda um dos gordos pra mim.", "fisher", nil, nil, w = 4 },
@@ -249,16 +249,16 @@ manners = {
     { "ajeitando o cinto", "belt", nil, "hand" }, { "sem cerimônia", nil, nil, "face" }, { "bocejando", "evening", "selfundead", "voice", mute = true }, { "sem olhar para trás", nil, nil, "eyes", mute = true, after = "gone" },
 },
 speech = {
-    { "Beleza, a gente se vê!" }, { "Não dá pra ficar aqui o dia todo. Fui." }, { "Se cuida." }, { "Vê se continua {vivo|viva}.", nil, "npc undead" }, { "A gente se esbarra por aí." }, { "Não vai morrer de bobeira.", nil, "npc undead" },
+    { "Beleza, a gente se vê!" }, { "Não dá pra ficar aqui pra sempre. Fui." }, { "Se cuida." }, { "Vê se continua {vivo|viva}.", nil, "npc undead" }, { "A gente se esbarra por aí." }, { "Não vai morrer de bobeira.", nil, "npc undead" },
     { "Bom, tô indo." }, { "Até a próxima. Você paga.", nil, "npc" }, { "Boa estrada!", nil, "npc" }, { "Vai dormir, que você tá {acabado|acabada}. Boa noite.", "night", "npc undead" }, { "Tá ficando tarde, vou pra dentro.", "evening" },
     { "Se agasalha, que o frio tá brabo. Falou.", "cold", nil, "cold", w = 2 }, { "Não fica dando sopa por aqui {sozinho|sozinha}.", "grim", "npc", nil, w = 3 }, { "Olha onde pisa lá fora.", "outdoors", "npc" },
-    { "Cuidado pra não te pisarem. Falou.", "short", "selfshort", nil, w = 2 }, { "E pega leve com o fogo. Até mais.", "mage", nil, nil, w = 2 }, { "Deixa essas mãos nos seus próprios bolsos. Fui.", "rogue", nil, nil, w = 2 },
+    { "Cuidado pelo caminho. Falou.", "short", "selfshort", nil, w = 2 }, { "E pega leve com o fogo. Até mais.", "mage", nil, nil, w = 2 }, { "Deixa essas mãos nos seus próprios bolsos. Fui.", "rogue", nil, nil, w = 2 },
     { "Dá comida boa pra essa fera. Até.", "hunter", nil, nil, w = 2 }, { "Que a sua caneca nunca seque.", "dwarf selfdwarf", nil, nil, w = 2 }, { "Honra essas cores. Até.", "guild", nil, nil, w = 2 },
     { "Guarda um barril gelado pra mim.", "innkeeper", nil, nil, w = 4 }, { "Boa guarda. Não vai cochilar.", "guard", nil, nil, w = 4 }, { "Não deixa essa forja esfriar.", "smith", nil, nil, w = 4 },
     { "Volto quando a bolsa tiver mais pesada.", "merchant", nil, nil, w = 4 }, { "Dá um agrado neles por mim. Falou.", "stables", nil, nil, w = 3 }, { "Vou praticar isso tudo. Até mais.", "trainer", nil, nil, w = 4 },
     { "Nada de botar a mão no meu dinheiro enquanto eu tô fora.", "banker", nil, nil, w = 4 }, { "Boa pescaria.", "fisher", nil, nil, w = 4 },
     { "Bom, a estrada tá esperando.", nil, "npc" }, { "Cuida desse couro aí." }, { "Vou antes que eu crie raiz." }, { "Qualquer dia desses eu apareço." },
-    { "Se alguém te encher, diz que me conhece. Falou." }, { "Manda um abraço pros seus. Até." }, { "Tô indo, e nada de choradeira." }, { "Come alguma coisa, senão o vento leva.", nil, "npc tauren orc dwarf undead" },
+    { "Se alguém te encher, diz que me conhece. Falou." }, { "Manda um abraço pros seus. Até." }, { "Tô indo, e nada de choradeira." }, { "Não pega estrada de barriga vazia, hein.", nil, "npc tauren orc dwarf undead" },
     { "Qualquer hora a gente repete.", nil, "npc" }, { "Olho aberto e bucho cheio. Fui." }, { "Tô indo, tem muito chão pela frente.", "outdoors", "npc" }, { "Já tive companhia pior. Até." },
     { "Minhas botas tão inquietas. Falou.", nil, "selftauren" }, { "Peito aberto e braço firme. Até.", nil, "npc" }, { "Até a estrada dizer o contrário." },
 } },
@@ -274,7 +274,7 @@ speech = {
     greet = {
         { "Bah, mas vejam só!", nil, "noble mysterious" }, { "Opa, tchê! Chega mais.", nil, "noble mysterious npc" },
         { "Pela minha barba, visita!", "beard", "npc mysterious" }, { "Uma saudação da montanha." }, { "Que a pedra seja firme sob os seus pés." },
-        { "Bah, que dia bonito!", "day", "noble mysterious grim cold hot" }, { "Firme como rocha, pelo jeito.", nil, "npc" }, { "Lugarzinho que dá uma sede, não?", nil, "noble" },
+        { "Bah, que dia bonito!", "day", "noble mysterious grim cold hot rain snow sand" }, { "Firme como rocha, pelo jeito.", nil, "npc" }, { "Lugarzinho que dá uma sede, não?", nil, "noble" },
         { "Boa pedra, bom fogo e boa companhia. Que mais se quer?", nil, "mysterious" },
         { "Saudade dos túneis. Das goteiras, não.", "outdoors" },
         { "Uma cerveja anã ou, na falta, uma cerveja.", "innkeeper" }, { "Esse ferro foi muito bem batido.", "smith" },
@@ -379,9 +379,9 @@ local TU = {
 -- Peoples that never cut their words short: the rough tone, in their mouth.
 local FORMAL = {
     { ", tá%?", ", certo?" }, { " pra gente", " para a gente" }, { " não tão ", " não estão " }, { " tiver com", " estiver com" }, { " tiver mais", " estiver mais" }, { " Mas valeu%.", " Mas [obrigado|obrigada]." }, { " Cê" .. END, " Você%1" }, { " cê" .. END, " você%1" }, { " Tá" .. END, " Está%1" }, { " tá" .. END, " está%1" },
-    { " Tão" .. END, " Estão%1" }, { "s tão" .. END, "s estão%1" }, { " Tô" .. END, " Estou%1" }, { " tô" .. END, " estou%1" },
+    { " Tão ([^ {%[%-]+[aei]ndo)", " Estão %1" }, { " tão ([^ {%[%-]+[aei]ndo)", " estão %1" }, { " [Ee]stão lindo", " tão lindo" }, { "s tão te ", "s estão te " }, { "s tão só ", "s estão só " }, { "s tão de olho", "s estão de olho" }, { "s tão no jeito", "s estão no jeito" }, { "s tão bem guardados", "s estão bem guardados" }, { "s tão inquietas", "s estão inquietas" }, { " Tô" .. END, " Estou%1" }, { " tô" .. END, " estou%1" },
     { " tava" .. END, " estava%1" }, { " Pra" .. END, " Para%1" }, { " pra" .. END, " para%1" }, { " pro" .. END, " para o%1" },
-    { " pros" .. END, " para os%1" }, { " né%?", " não é?" }, { " Bora acabar", " Vamos acabar" }, { " Fui%.", " Até." },
+    { " pros" .. END, " para os%1" }, { " pras" .. END, " para as%1" }, { " cês" .. END, " vocês%1" }, { " Valeu!", " [Obrigado|Obrigada]!" }, { " né%.", " não é." }, { " né%?", " não é?" }, { " Bora acabar", " Vamos acabar" }, { " Fui%.", " Até." },
     { " Valeu%.", " [Obrigado|Obrigada]." }, { " Valeu por", " [Obrigado|Obrigada] por" }, { " Valeu pela", " [Obrigado|Obrigada] pela" },
     { " Falou%.", " Adeus." },
 }
@@ -401,7 +401,7 @@ P.noble.acts = {
     { "avança ao encontro de {target}", nil, "mounted counter", "body", weak = true },
     { "saúda {target} com deferência", nil, nil, "face hand" },
     { "abre passagem para {target}", nil, "mounted present npc inn companion", "body" },
-    { "baixa a ponta da arma diante de {target}", "weapon", "present npc inn city", "hand" },
+    { "baixa a arma diante de {target}", "weapon", "present npc inn city", "hand" },
     { "aperta o antebraço de {target}", "known", "mounted", "hand contact" },
     { "pousa a mão no ombro de {target}", "companion", "mounted outofreach", "hand contact", w = 2 },
     { "se levanta da mesa à chegada de {target}", "inn", "npc mounted", "body mug", w = 2 },
@@ -505,7 +505,7 @@ speech = {
 } },
 battle = {
 acts = {
-    { "desembainha a arma e saúda {target}", "weapon", "mounted", "hand" }, { "toma posição ao lado de {target}", nil, nil, "body", weak = true },
+    { "saca a arma e saúda {target}", "weapon", "mounted", "hand" }, { "toma posição ao lado de {target}", nil, nil, "body", weak = true },
     { "pousa a mão no braço de {target}", nil, "mounted outofreach", "hand contact", weak = true }, { "troca um aceno solene com {target}", nil, nil, "head" },
     { "ergue a arma para {target} em juramento", "weapon", nil, "hand" }, { "se adianta para proteger {target}", nil, "mounted seasoned", "body" },
     { "fita {target} com firmeza", nil, nil, "eyes", weak = true }, { "traça sobre {target} um sinal de proteção", nil, "mounted", "hand face" },
@@ -526,7 +526,7 @@ speech = {
 victory = {
 acts = {
     { "saúda {target} com a arma", "weapon", nil, "hand" }, { "inclina a cabeça para {target}", nil, nil, "head" },
-    { "aperta o antebraço de {target}", nil, "mounted", "hand contact" }, { "embainha a arma e se volta para {target}", "weapon", nil, "hand", weak = true },
+    { "aperta o antebraço de {target}", nil, "mounted", "hand contact" }, { "guarda a arma e se volta para {target}", "weapon", nil, "hand", weak = true },
     { "recobra o fôlego junto de {target}", nil, "selfundead", "body", weak = true }, { "se curva em homenagem a {target}", nil, "mounted", "body" },
     { "procura em {target} algum sinal de ferimento", nil, nil, "eyes face", weak = true }, { "leva a mão ao peito diante de {target}", nil, nil, "hand", weak = true },
 },
@@ -537,7 +537,7 @@ speech = {
     { "Bela luta." }, { "Foi uma honra lutar ao seu lado." }, { "Você está bem?" }, { "Podemos nos orgulhar desta luta." }, { "Agradeço pela sua coragem." },
     { "Você não vacilou." }, { "Recupere o fôlego. Você merece.", nil, "undead" }, { "Acabou, por ora." }, { "Lembremos os que caíram." }, { "Um combate duro, vencido com honra." },
     { "Melhor companhia eu não poderia desejar." }, { "Sua perícia é digna de louvor." }, { "A Luz esteve conosco.", "paladin selfpaladin", nil, nil, w = 3 },
-    { "Eluna sorriu para nós.", "selfelf", nil, nil, w = 2 }, { "Sua cura nos manteve de pé.", "healer", nil, nil, w = 2 }, { "Sua lâmina não teve descanso.", "warrior", nil, nil, w = 2 },
+    { "Eluna sorriu para nós.", "selfelf", nil, nil, w = 2 }, { "Sua cura nos manteve de pé.", "healer", nil, nil, w = 2 }, { "Sua arma não teve descanso.", "warrior", nil, nil, w = 2 },
     { "Você se portou com nobreza.", "younger", nil, nil, w = 2 }, { "Aprendi muito observando você.", "seasoned", nil, nil, w = 2 }, { "Seu companheiro lutou com bravura.", "hunter", nil, nil, w = 2 },
     { "Suas artes nos serviram bem.", "mage", nil, nil, w = 2 }, { "Nada de vanglória. Sejamos apenas gratos." }, { "Este feito será lembrado." },
     { "Descanse agora. Eu fico de vigia." },
@@ -603,12 +603,12 @@ P.mysterious.manners = {
     { "e sussurra", nil, nil, "voice", voiced = true, quiet = true }, { "e murmura", nil, nil, "voice", voiced = true, quiet = true }, { "e diz bem baixo", nil, nil, "voice", voiced = true, quiet = true },
     { "contando as saídas", "inn", nil, "eyes", w = 2 }, { "girando uma moeda entre os dedos", nil, nil, "hand" },
     { "como se não sentisse o frio", "cold", nil, "cold face", w = 2 }, { "sem uma gota de suor apesar do calor", "hot", nil, "hot face", w = 2 },
-    { "se perdendo de novo na multidão", "city", "mounted counter present", "body", mute = true }, { "erguendo os olhos para as estrelas", "night outdoors", nil, "eyes", w = 2 },
+    { "se perdendo de novo na multidão", "city", "mounted counter present", "body", mute = true }, { "erguendo os olhos para as estrelas", "night outdoors", "rain snow", "eyes", w = 2 },
     { "amassando um raminho de erva entre os dedos", "herbs", nil, "hand craft", w = 2 },
     { "como quem partilha um segredo", "companion", nil, "face", w = 2 },
 }
 P.mysterious.speech = {
-    { "{salutation}. Fale baixo." }, { "Eu estava à sua espera.", nil, "present npc" }, { "Você não está aqui por acaso.", "stranger" }, { "Estamos sendo observados. Sorria.", nil, "counter" },
+    { "{salutation}. Fale baixo." }, { "Eu estava à sua espera.", nil, "present npc" }, { "Você não está aqui por acaso.", "stranger" }, { "Estamos sendo observados. Disfarce.", nil, "counter" },
     { "Já ouvi falar de você.", "stranger" }, { "Seus passos fazem mais barulho do que você imagina.", "stranger outdoors" }, { "Você outra vez. O destino insiste.", "known" },
     { "Eu sabia que nos veríamos de novo.", "known" }, { "Você mudou desde a última vez.", "known" },
     { "Com você eu baixo a guarda. Um pouco.", "companion", nil, nil, w = 2 }, { "Não esqueci o nosso segredo.", "companion", nil, nil, w = 2 },
@@ -617,14 +617,14 @@ P.mysterious.speech = {
     { "Não olhe para trás.", "outdoors", "present npc" }, { "Aprende-se tanto numa estalagem.", "inn", nil, nil, w = 2 }, { "A multidão é o melhor dos esconderijos.", "city", "counter" },
     { "A pedra se lembra. Você sabe disso melhor que eu.", "dwarf", "selfdwarf", nil, w = 2 }, { "Nossos pais selaram portas que não devem ser abertas.", "dwarf selfdwarf", nil, nil, w = 2 },
     { "Um dia suas engrenagens vão delatar você.", "gnome", nil, nil, w = 2 }, { "Você viu florestas crescerem. Eu vi segredos.", "elf", "selfelf", nil, w = 2 },
-    { "Os humanos esquecem depressa. Eu não.", "human", "selfhuman npc", nil, w = 2 }, { "Sua fúria fala antes de você.", "orc", "npc", nil, w = 2 },
-    { "Seus loas sussurram alto hoje.", "troll", "selftroll npc", nil, w = 2 }, { "Seu passo é pesado, mas nada lhe escapa.", "tauren", "selftauren npc", nil, w = 2 },
+    { "O tempo apaga muita coisa. Eu guardo.", "human", "selfhuman npc", nil, w = 2 }, { "Sua força fala antes de você.", "orc", "npc", nil, w = 2 },
+    { "Seus loas sussurram alto hoje.", "troll", "selftroll npc", nil, w = 2 }, { "Seu passo é calmo, e nada lhe escapa.", "tauren", "selftauren npc", nil, w = 2 },
     { "Você viu o outro lado. Precisamos conversar.", "undead", "selfundead npc", nil, w = 2 }, { "O vento me trouxe notícias suas.", "skyborne", "selfskyborne npc", nil, w = 2 },
     { "Você não é de fugir. Dá para ver.", "warrior", nil, nil, w = 2 }, { "Sua fé tem resposta para tudo?", "priest", nil, nil, w = 3 },
     { "O arcano deixa marcas em quem o toca.", "mage", nil, nil, w = 3 }, { "Sua sombra tem uma sombra própria.", "warlock", nil, nil, w = 3 },
     { "Somos do mesmo ofício, creio eu.", "rogue stranger", nil, nil, w = 2 }, { "Sua fera me notou.", "hunter", nil, nil, w = 3 },
-    { "Vi um grande pássaro ontem à noite. Era você?", "druid", "mounted", nil, w = 3 }, { "A Luz vê muito. Não tudo.", "paladin", "selfpaladin", nil, w = 2 },
-    { "Cure, mas lembre-se do que viu.", "healer known", nil, nil, w = 2 }, { "Um olhar desses, tão cedo na vida.", "younger", nil, nil, w = 2 },
+    { "Vi um grande gato rondando ontem à noite. Era você?", "druid", "mounted", nil, w = 3 }, { "A Luz vê muito. Não tudo.", "paladin", "selfpaladin", nil, w = 2 },
+    { "Cure, mas lembre-se do que viu.", "healer known", nil, nil, w = 2 }, { "Um olhar desses, tão cedo na estrada.", "younger", nil, nil, w = 2 },
     { "Você sabe coisas que não diz.", "seasoned", nil, nil, w = 2 }, { "Entre os nossos, podemos falar. Um pouco.", "guild", nil, nil, w = 2 },
     { "Você ouve de tudo. O que ouviu?", "innkeeper", nil, nil, w = 4 }, { "Uma boa lâmina não conta histórias. As suas são boas?", "smith", nil, nil, w = 4 },
     { "Tem alguma coisa que você não deixa à mostra?", "merchant", nil, nil, w = 4 }, { "Quem passou por aqui esta noite?", "guard night", nil, nil, w = 4 },
@@ -690,7 +690,7 @@ acts = {
     { "traça um sinal no ar na direção de {target}", nil, nil, "hand" }, { "partilha com {target} um sorriso discreto", nil, nil, "face" },
 },
 manners = {
-    { "puxando o capuz sobre os olhos", "hood", nil, "hand" }, { "sem sombra de medo", nil, nil, "face" }, { "de olhos na escuridão", nil, nil, "eyes" }, { "agachando-se de leve", nil, "mounted", "body" },
+    { "puxando o capuz sobre os olhos", "hood", nil, "hand" }, { "sem sombra de medo", nil, nil, "face" }, { "de olhos nas sombras", nil, nil, "eyes" }, { "agachando-se de leve", nil, "mounted", "body" },
 },
 speech = {
     { "Ainda não nos viram." }, { "Ataque quando eu me mover." }, { "Em silêncio. Depois, tudo de uma vez." }, { "Desconfie do que cair fácil demais." }, { "Já vi como isso termina. Quase tudo." },
@@ -711,11 +711,11 @@ manners = {
     { "nem sequer ofegante", nil, "selfundead", "voice face" }, { "com ar satisfeito", nil, nil, "face" }, { "e diz em voz baixa", nil, nil, "voice", voiced = true, quiet = true }, { "sacudindo o pó do manto", "cloak", nil, "hand" },
 },
 speech = {
-    { "Está feito." }, { "Nenhuma testemunha além de nós." }, { "Como eu previ. Quase." }, { "Você esconde bem os seus talentos." }, { "Não nos demoremos." },
+    { "Está feito." }, { "O que houve aqui fica entre nós." }, { "Como eu previ. Quase." }, { "Você esconde bem os seus talentos." }, { "Não nos demoremos." },
     { "Isso podia ter acabado de outro jeito." }, { "Você não viu nada de estranho? Ótimo." }, { "Esses não vão contar história." }, { "A sorte esteve do nosso lado." }, { "Vou me lembrar de como você luta." },
     { "Agora, silêncio. Foi bem merecido." }, { "Formamos uma boa dupla." }, { "Algo me diz que foi só o começo." }, { "Olhe as sombras antes de descansar." }, { "Você não fugiu. Anotei." },
     { "Com as suas artes não se brinca.", "mage", nil, nil, w = 2 }, { "Você manteve a morte longe de nós.", "healer", nil, nil, w = 2 }, { "Seu demônio gostou disso até demais.", "warlock", nil, nil, w = 2 },
-    { "Mais do que eu esperava de alguém tão jovem.", "younger", nil, nil, w = 2 }, { "Agora entendo por que falam de você.", "seasoned", nil, nil, w = 2 },
+    { "Mais do que eu esperava de quem começou há tão pouco.", "younger", nil, nil, w = 2 }, { "Agora entendo por que falam de você.", "seasoned", nil, nil, w = 2 },
 } },
 thanks = {
 acts = {
@@ -750,7 +750,7 @@ speech = {
     { "Ainda nos veremos." }, { "Até a estrada cruzar a nossa outra vez." }, { "Eu nunca estive aqui. Adeus." }, { "Cuidado com as costas. Adeus." }, { "Vá sem que vejam você." },
     { "Adeus. Ouvirei falar de você." }, { "Até a próxima. Sempre há uma próxima." }, { "Que seus segredos continuem guardados." }, { "Cuidado com quem você confia. Adeus." }, { "Preciso ir. Não pergunte para onde." },
     { "Durma um sono leve. Adeus.", "night", "npc undead" }, { "A noite me chama a outro lugar. Adeus.", "evening" }, { "Não fique {sozinho|sozinha} por aqui. Adeus.", "grim", "npc", nil, w = 3 },
-    { "Adeus. A neve há de cobrir meus rastros.", "cold outdoors", nil, "cold", w = 2 }, { "Que sua forja guarde seus segredos. Adeus.", "smith", nil, nil, w = 3 },
+    { "Adeus. A neve há de cobrir meus rastros.", "snow outdoors", nil, "cold", w = 2 }, { "Que sua forja guarde seus segredos. Adeus.", "smith", nil, nil, w = 3 },
     { "Se perguntarem, você não me viu. Adeus.", "npc" }, { "Boa vigília. Adeus.", "guard", nil, nil, w = 3 },
     { "Adeus. Pense no que eu disse, e no que não disse." }, { "Que as sombras protejam você. Adeus." }, { "Até breve, talvez. Adeus." }, { "Pise de leve. Adeus." }, { "Nosso assunto está encerrado. Por ora. Adeus." },
 } },
@@ -781,10 +781,10 @@ P.jovial.speech = {
     { "Ora, ora, olha quem apareceu!", "known", "mysterious" }, { "Bem na hora, eu já estava no tédio!", "known", "mysterious" }, { "E então, quais são as novidades?", "known" }, { "Ah, que saudade de você!", "companion", "mysterious", w = 2 }, { "Até que enfim! Pode ir contando tudo!", "companion", "mysterious", w = 2 },
     { "Já de pé? Achei que só eu fizesse isso!", "morning", "npc mysterious" }, { "As melhores histórias começam de noite!", "night", "mysterious" }, { "Já é quase hora do jantar, não é?", "evening", "inn" },
     { "Belo dia para ficar debaixo das cobertas!", "cold", "night mysterious", "cold", w = 2 }, { "Dá para fritar um ovo nessas pedras!", "hot day", "mysterious", "hot", w = 2 }, { "Lugar encantador. Meio morto, talvez?", "grim", nil, nil, w = 3 },
-    { "A primeira rodada é minha!", "inn", "npc mysterious", "mug", w = 2 }, { "Dia lindo para um passeio!", "outdoors day", "npc grim cold hot mysterious" }, { "Numa cidade dessas a gente se perde!", "city", "mysterious" },
+    { "A primeira rodada é minha!", "inn", "npc mysterious", "mug", w = 2 }, { "Dia lindo para um passeio!", "outdoors day", "npc grim cold hot mysterious rain snow sand" }, { "Numa cidade dessas a gente se perde!", "city", "mysterious" },
     { "Um anão! A noite está salva!", "dwarf man evening", "selfdwarf npc mysterious", w = 3 }, { "Nós, os barbudos, nos entendemos!", "dwarf man beard", "mysterious", w = 3 }, { "Diga que nada está para explodir!", "gnome", "mysterious", w = 3 },
-    { "Vocês não envelhecem nunca, não?", "elf", "selfelf npc", nil, w = 2 }, { "Ah, os humanos! Sempre com pressa!", "human", "selfhuman npc mysterious", w = 2 }, { "Vamos, um sorriso! Pequenininho!", "orc", "npc mysterious", w = 2 },
-    { "Adorei o que você fez no cabelo!", "troll", "npc mysterious", w = 2 }, { "Ao seu lado, a gente sempre fica na sombra!", "tauren", "selftauren npc mysterious", w = 2 }, { "Que aparência ótima! Não, sério, eu insisto!", "undead", "npc mysterious", w = 2 }, { "E aí, o tempo anda bom lá em cima?", "skyborne", "selfskyborne npc", nil, w = 2 },
+    { "Vocês não envelhecem nunca, não?", "elf", "selfelf npc", nil, w = 2 }, { "Ah, os humanos! Sempre com pressa!", "human", "selfhuman npc mysterious", w = 2 }, { "Aposto que essa cara séria esconde uma bela gargalhada!", "orc", "npc mysterious", w = 2 },
+    { "Adorei o que você fez no cabelo!", "troll", "npc mysterious", w = 2 }, { "Ao seu lado, a gente sempre fica na sombra!", "tauren", "selftauren npc mysterious", w = 2 }, { "Que disposição! Nem a morte te segura!", "undead", "npc mysterious", w = 2 }, { "E aí, o tempo anda bom lá em cima?", "skyborne", "selfskyborne npc", nil, w = 2 },
     { "Que ombros! Depois me lembre de ficar atrás de você!", "warrior", "short mysterious", w = 2 },
     { "Um truquezinho de mágica para a viagem?", "mage", nil, nil, w = 3 }, { "Por acaso você não viu minha bolsa de moedas?", "rogue", nil, nil, w = 3 }, { "Posso fazer carinho na sua fera?", "hunter", nil, nil, w = 3 },
     { "Seu demônio está emburrado ou é a cara dele mesmo?", "warlock", nil, nil, w = 3 }, { "Urso, gato... a gente nunca sabe com quem fala!", "druid", "mysterious", w = 3 }, { "Com você por perto, posso relaxar!", "healer", "druid mysterious", w = 2 },
@@ -793,7 +793,7 @@ P.jovial.speech = {
     { "Senti o cheiro da comida lá da rua!", "innkeeper", "mysterious", w = 4 }, { "A sua melhor cerveja, e a pior também!", "innkeeper", "mysterious", "mug", w = 3 }, { "Ah, a doce canção do martelo!", "smith", "mysterious", w = 4 },
     { "Pode me tentar, que hoje estou de bom humor!", "merchant", "mysterious", w = 4 }, { "Descansar, soldado!", "guard", "mysterious", w = 4 }, { "Tudo sossegado? Esplêndido!", "guard", "mysterious", w = 3 }, { "Que belezuras você tem aí!", "stables", "mysterious", w = 4 },
     { "Voltei! [Seu|Sua] pior aprendiz!", "trainer", "mysterious", w = 4 }, { "E aí, estão mordendo?", "fisher", nil, nil, w = 4 }, { "Vim ver se minhas moedas tiveram filhotes!", "banker", "mysterious", w = 4 },
-    { "Belo dia para um dedo de prosa, não?", "npc day" }, { "Minha manhã já melhorou!", "npc liked morning", "mysterious", w = 2 }, { "Sempre firme no seu posto!", "npc", "mysterious" },
+    { "Belo dia para um dedo de prosa, não?", "npc day", "rain snow sand" }, { "Minha manhã já melhorou!", "npc liked morning", "mysterious", w = 2 }, { "Sempre firme no seu posto!", "npc", "mysterious" },
     { "Ah, justo quem eu queria ver!", "known", "npc mysterious" }, { "Que alegria ver gente!", nil, "npc mysterious" }, { "Esse sorriso pega?", nil, "npc" }, { "Adivinhe quem está de ótimo humor!", nil, "npc mysterious" },
     { "Pode chegar, eu só mordo pão!", nil, "npc mysterious" }, { "Soube da última? Nem eu!", nil, "npc mysterious" }, { "Aposto que você ia mesmo dizer oi!", nil, "npc mysterious" }, { "Ora, é a minha estrela da sorte em pessoa!", nil, "npc mysterious" },
     { "E então, como vai a grande aventura?", "known" }, { "Eu reconheceria você no meio de mil!", "known", "mysterious" }, { "Preciso dos seus talentos, e de um pouco de paciência!", "npc", "mysterious" }, { "Tem cinco minutos? Digamos dez!", "npc", "mysterious" },
@@ -822,7 +822,7 @@ speech = {
     { "{salutation}! Há quanto tempo!", nil, "mysterious" }, { "Ah, o dia está melhorando!", nil, "night mysterious" }, { "Minha cara favorita no mundo todo!", nil, "mysterious" }, { "Eu estava justamente pensando em você!", nil, "mysterious" },
     { "Onde você andava se escondendo?" }, { "Você me deve umas cem histórias!", nil, "mysterious" }, { "Agora virou festa!", nil, "mysterious" }, { "Eu quase dei o seu lugar para outro!", nil, "mysterious" },
     { "Olha só, {inteiro|inteira}!", nil, "mysterious" }, { "Você não mudou nada! Que sorte!", nil, "mysterious" }, { "Chega aqui, sua peça rara!", nil, "mysterious" }, { "Que notícias traz da estrada?" },
-    { "Não vai me dizer que andou se comportando!", nil, "mysterious" }, { "Puxe uma cadeira, isso vai levar a noite toda!", "inn", "mounted mysterious", w = 2 }, { "Você cresceu ou eu que encolhi?", "tall selfshort", nil, nil, w = 2 },
+    { "Não vai me dizer que andou se comportando!", nil, "mysterious" }, { "Puxe uma cadeira, que isso vai longe!", "inn", "mounted mysterious", w = 2 }, { "Você cresceu ou eu que encolhi?", "tall selfshort", nil, nil, w = 2 },
     { "Sua fera ainda gosta de mim?", "hunter", nil, nil, w = 2 }, { "Depressa, escondam a prataria!", "rogue inn", "mysterious", w = 2 }, { "Ainda não se transformou em ovelha?", "mage", nil, nil, w = 2 },
     { "Gente da família! Alguém role um barril!", "dwarf selfdwarf inn", "mysterious", w = 2 }, { "A diversão pode recomeçar!", nil, "mysterious" }, { "Guardei minhas piores piadas para você!", nil, "mysterious" }, { "Alguém me belisque!", nil, "mysterious" },
     { "De volta, e mais {bonito|bonita} do que nunca!", nil, "mysterious" },
@@ -856,7 +856,7 @@ manners = {
     { "assobiando enquanto confere as correias", nil, nil, "voice hand", mute = true }, { "com um sorriso destemido", nil, nil, "face" }, { "pulando de um pé para o outro", nil, "mounted selftauren", "body" }, { "soltando os ombros", nil, nil, "body" },
 },
 speech = {
-    { "Quem cair primeiro paga a rodada!", nil, "mysterious" }, { "Vamos, é bom para esticar as pernas!", nil, "mysterious" }, { "Vê se deixa um ou dois para mim!", nil, "mysterious" }, { "Sorria, eles odeiam isso!", nil, "mysterious" }, { "O que poderia dar errado?" },
+    { "Quem cair primeiro paga a rodada!", nil, "mysterious" }, { "Vamos, é bom para esticar as pernas!", nil, "mysterious" }, { "Vê se deixa um ou dois para mim!", nil, "mysterious" }, { "Dá risada, que eles odeiam isso!", nil, "mysterious" }, { "O que poderia dar errado?" },
     { "Estou com um bom pressentimento!", nil, "mysterious" }, { "O último a chegar é um murloc!", nil, "mysterious" }, { "Vamos dar um espetáculo!", nil, "mysterious" }, { "Calma, já fiz isso pelo menos uma vez!", nil, "mysterious" }, { "Aposto corrida até o grandão!", nil, "mysterious" },
     { "Se eu gritar, é tática!", nil, "mysterious" }, { "Só não me deixem passar vergonha!", nil, "mysterious" }, { "Tem jantar depois, então nada de morrer!", nil, "selfundead mysterious" }, { "Feitiços a postos, e cuidado com minhas sobrancelhas!", "mage", "mysterious", w = 2 },
     { "Me remende sem estragar a minha beleza, sim?", "healer", nil, nil, w = 2 }, { "Você primeiro, que tem mais armadura!", "warrior", "mysterious", w = 2 }, { "Avise a sua fera que estou do lado dela!", "hunter", "mysterious", w = 2 },
@@ -965,7 +965,7 @@ manners = {
 },
 speech = {
     greet = {
-        { "Ishnu-alah." }, { "Que Eluna ilumine este encontro." }, { "As estrelas estão claras esta noite.", "night outdoors", "grim", nil, w = 2 }, { "A floresta acolhe quem pisa de leve.", "woods", "inn" },
+        { "Ishnu-alah." }, { "Que Eluna ilumine este encontro." }, { "As estrelas estão claras esta noite.", "night outdoors", "grim rain snow", nil, w = 2 }, { "A floresta acolhe quem pisa de leve.", "woods", "inn" },
         { "Que Eluna esteja com você." }, { "Pelas estrelas, uma alma amiga.", "known" }, { "Que a paz more aqui." }, { "Vi tombarem carvalhos mais jovens que eu.", nil, "noble npc" },
         { "Nada se apressa sob a copa das árvores.", "woods" }, { "Suco de Lunamora, se a casa tiver.", "innkeeper" }, { "O vento vem da floresta.", "woods outdoors" },
     },
@@ -981,10 +981,10 @@ speech = {
         { "A Eluna." }, { "A Teldrassil e a todos os seus ramos." }, { "Aos longos anos, e a quem os partilha." }, { "Que as estrelas velem por este brinde." }, { "Aos lugares selvagens." }, { "Aos que dormem no Sonho." },
     },
     battle = {
-        { "Que Eluna guie nossas flechas." }, { "Por Teldrassil!", nil, "mysterious" }, { "Os ermos não perdoarão essa gente." }, { "Agora, em silêncio, como o cair da noite." }, { "Que Eluna ilumine nosso caminho." }, { "Já sobrevivemos a coisa pior." },
+        { "Que Eluna guie nossos golpes." }, { "Por Teldrassil!", nil, "mysterious" }, { "Os ermos não perdoarão essa gente." }, { "Agora, em silêncio, como o cair da noite." }, { "Que Eluna ilumine nosso caminho." }, { "Já sobrevivemos a coisa pior." },
     },
     victory = {
-        { "Eluna estava olhando." }, { "O equilíbrio foi restaurado." }, { "A noite protege os seus." }, { "Que a floresta retome este lugar." }, { "Mais uma história para os longos anos." }, { "As estrelas viram." },
+        { "Eluna estava olhando." }, { "O equilíbrio foi restaurado." }, { "A noite protege os seus.", "night" }, { "Que a floresta retome este lugar." }, { "Mais uma história para os longos anos." }, { "As estrelas viram.", "night outdoors", "rain snow" },
     },
     thanks = {
         { "Que Eluna abençoe você. [Obrigado|Obrigada]." }, { "[Obrigado|Obrigada]. Vou lembrar disso por séculos." }, { "A floresta se lembra da bondade, e eu também. [Obrigado|Obrigada]." }, { "Minha gratidão, sob a lua e as estrelas." },
@@ -1003,7 +1003,7 @@ manners = {
 speech = {
     greet = {
         { "Que a Luz abençoe você." }, { "Bom encontrar você." }, { "Um bom dia, cidadão.", "day man", "mysterious rough" }, { "Que a Luz esteja com você." }, { "Salve, gente boa!", nil, "mysterious npc noble" },
-        { "Tomara que a estrada esteja livre de bandidos.", "outdoors", "npc noble" }, { "Longe de encrenca, espero." }, { "Um tempo abençoado pela Luz, não?", "day outdoors", "cold hot grim mysterious" },
+        { "Tomara que a estrada esteja livre de bandidos.", "outdoors", "npc noble" }, { "Longe de encrenca, espero." }, { "Um tempo abençoado pela Luz, não?", "day outdoors", "cold hot grim mysterious rain snow sand" },
         { "Ventobravo bem que podia ter mais gente assim.", "stranger", "mysterious" }, { "Que notícias traz?" },
     },
     present = {
@@ -1036,13 +1036,13 @@ manners = {
 speech = {
     greet = {
         { "Throm-Ka." }, { "Lok'tar!", nil, "mysterious" }, { "Força e honra." }, { "Fale." }, { "Fala logo.", "rough" }, { "Eu saúdo você.", nil, "rough" }, { "Que os ancestrais olhem por você." },
-        { "Seu machado parece com sede.", "warrior" }, { "Sangue e trovão!", nil, "noble mysterious" }, { "E então?", "npc" }, { "Aproxime-se." },
+        { "Sua arma parece com sede.", "warrior" }, { "Sangue e trovão!", nil, "noble mysterious" }, { "E então?", "npc" }, { "Aproxime-se." },
     },
     present = {
         { "Eu sou {me}." }, { "{me}, da Horda." }, { "{me}. Lembre-se." }, { "Throm-Ka. Sou {me}." }, { "Sou {me}, e cumpro minha palavra." },
     },
     friend = {
-        { "Lok'tar, {velho|velha} camarada!", nil, "mysterious" }, { "Ainda respira. Bom." }, { "Você vive. Os ancestrais são bons.", nil, "undead" }, { "Guardei o melhor pedaço para você." }, { "Demorou. Sente e fale." }, { "{O bom|A boa} camarada volta para casa." },
+        { "Lok'tar, {velho|velha} camarada!", nil, "mysterious" }, { "Ainda respira. Bom.", nil, "undead" }, { "Você vive. Os ancestrais são bons.", nil, "undead" }, { "Guardei o melhor pedaço para você." }, { "Demorou. Sente e fale." }, { "{O bom|A boa} camarada volta para casa." },
     },
     toast = {
         { "Pela Horda!", nil, "mysterious" }, { "Aos ancestrais." }, { "À força!", nil, "mysterious" }, { "Beba. Você mereceu." }, { "Aos caídos. Morreram bem.", nil, "jovial" }, { "Sangue e trovão!", nil, "noble mysterious" },
@@ -1067,7 +1067,7 @@ manners = {
 },
 speech = {
     greet = {
-        { "Que a Mãe Terra vele por você." }, { "A paz esteja com você." }, { "Caminhe em equilíbrio." }, { "Os ventos estão mansos hoje.", "outdoors day", "grim cold" }, { "Saudações. Não há pressa." },
+        { "Que a Mãe Terra vele por você." }, { "A paz esteja com você." }, { "Caminhe em equilíbrio." }, { "Os ventos estão mansos hoje.", "outdoors day", "grim cold rain snow sand" }, { "Saudações. Não há pressa." },
         { "Os espíritos sorriem para este encontro." }, { "Bom encontrar você, sangue novo.", "younger" }, { "Descanse os cascos um momento.", "tauren", "npc" }, { "A terra é boa com quem escuta.", "outdoors", "grim" }, { "Que bom que nossos caminhos se cruzam." },
     },
     present = {
@@ -1109,7 +1109,7 @@ speech = {
         { "Ainda não morreu? Que persistência.", nil, "undead" }, { "Achei que os vermes já tivessem levado você." }, { "Algo se mexe em mim. Alegria, acho." }, { "Você voltou. Poucos voltam. Eu voltei." }, { "Aí está você. Já começava a estranhar." }, { "Guardei seu lugar. Só mofou um pouco." },
     },
     toast = {
-        { "À Dama Sombria." }, { "Aos Renegados." }, { "À sua saúde. A minha não tem mais conserto." }, { "À cova. Ela que espere." }, { "Beba. Em mim passa direto." }, { "Aos que não se levantaram outra vez.", nil, "jovial" },
+        { "À Dama Sombria." }, { "Aos Renegados." }, { "À sua saúde. A minha não tem mais conserto.", nil, "undead" }, { "À cova. Ela que espere." }, { "Beba. Em mim passa direto." }, { "Aos que não se levantaram outra vez.", nil, "jovial" },
     },
     battle = {
         { "Pela Dama Sombria!", nil, "mysterious" }, { "Pelos Renegados." }, { "Já morri uma vez. Não é grande coisa." }, { "Que se juntem a nós." }, { "Morte aos inimigos." }, { "Vão invejar os mortos." },
@@ -1133,7 +1133,7 @@ manners = {
 speech = {
     greet = {
         { "Que os ventos guiem você." }, { "É bom encontrar você." }, { "Céu limpo para você." }, { "Bons ventos." }, { "O ar é pesado aqui embaixo." },
-        { "Saúdo você, gente do chão.", nil, "skyborne rough" }, { "Uma boa brisa para encontros.", "outdoors" }, { "As nuvens estão inquietas hoje.", "outdoors day" }, { "Com ou sem asas, você é bem-{vindo|vinda}." }, { "Há muito o que ver por aqui." },
+        { "Saúdo você, gente da terra firme.", nil, "skyborne rough" }, { "Uma boa brisa para encontros.", "outdoors" }, { "As nuvens estão inquietas hoje.", "outdoors day" }, { "Com ou sem asas, você é bem-{vindo|vinda}." }, { "Há muito o que ver por aqui." },
     },
     present = {
         { "Sou {me}, do povo celonato." }, { "{me}. O vento conhece o nome." }, { "Chamam-me {me}, e nasci acima das nuvens." }, { "{me}, da Ilha de Zefras." }, { "Sou {me}. Desci para ver o mundo." },
@@ -1146,14 +1146,14 @@ speech = {
         { "Aos ventos que nos levam." }, { "A Zefras, lá no alto." }, { "À tempestade que passa, e a quem fica." }, { "Aos que abrem as portas a quem chega." }, { "Às boas descobertas." }, { "A tudo o que ainda não vimos." },
     },
     battle = {
-        { "O vento está aumentando.", "outdoors" }, { "Lado a lado, até o fim." }, { "Fique {atento|atenta}, e não se afaste." }, { "Vamos mostrar quem somos." }, { "Os espíritos do vento estão conosco." }, { "Por Zefras!", nil, "mysterious" },
+        { "O vento está aumentando.", "outdoors" }, { "Lado a lado, até o fim." }, { "Fique {atento|atenta}, e não se afaste." }, { "Vamos mostrar quem somos." }, { "Que o vento esteja conosco." }, { "Por Zefras!", nil, "mysterious" },
     },
     victory = {
         { "A tempestade passou." }, { "Aprendi muito com esta luta." }, { "Lutamos bem." }, { "Todos de pé? Ótimo." }, { "O ar ficou mais leve." }, { "Zefras vai saber disso." },
     },
     thanks = {
         { "Os ventos levarão notícia da sua bondade. [Obrigado|Obrigada]." }, { "[Obrigado|Obrigada]. Meu coração ficou mais leve." }, { "[Obrigado|Obrigada]. Não vou esquecer." }, { "É muita gentileza sua. [Obrigado|Obrigada]." },
-        { "[Obrigado|Obrigada]. Que os espíritos do vento se lembrem." }, { "Ainda há muita bondade aqui embaixo. [Obrigado|Obrigada]." },
+        { "[Obrigado|Obrigada]. Que os ventos se lembrem." }, { "Ainda há muita bondade aqui embaixo. [Obrigado|Obrigada]." },
     },
     farewell = {
         { "Que os ventos guiem você. Adeus." }, { "Tenho muito o que conhecer ainda." }, { "Espero ver você de novo." }, { "Que nenhuma tempestade feche seu caminho.", nil, "npc" }, { "Bons ventos e nuvens altas." }, { "Cuide-se enquanto eu estiver longe." },

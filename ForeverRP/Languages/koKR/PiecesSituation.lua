@@ -72,7 +72,7 @@ add("rough", MEET, "speech", {
     { "죽음이 날 퇴짜 놓더라.", "returned", "selfundead", "death", w = 2 },
     { "멀리 갔다 왔어. 아주 멀리.", "returned", nil, "death", w = 2 },
     { "저쪽 구경해 봤는데, 더럽게 어두워.", "returned", "selfundead", "death", w = 2 },
-    { "또 한 번 죽었지 뭐. 이것도 늘더라.", "returned selfundead", nil, "death", w = 3 },
+    { "또 한 번 죽었지 뭐. 성가시게 말이야.", "returned selfundead", nil, "death", w = 3 },
 })
 add("rough", "toast", "speech", {
     { "이 비는 못 마셔도 술은 마시지.", "rain", nil, "rain", w = 3 },
@@ -272,7 +272,7 @@ add("mysterious", "farewell", "speech", {
     { "내 발소리는 빗소리가 덮어 줄 것이오.", "rain", nil, "rain", w = 3 },
     { "눈 위의 내 발자국은 쫓지 마시오.", "snow", nil, "snow eyes", w = 3 },
     { "내일이면 모래가 다 잊을 것이오.", "sand", nil, "sand", w = 3 },
-    { "내가 다시 사라져도 울지는 마시오.", "returned", "npc", "death", w = 2 },
+    { "애써 돌아온 길이니, 이번엔 조심하리다.", "returned", "npc", "death", w = 2 },
 })
 
 ---------------------------------------------------------------- Jovial
@@ -432,7 +432,7 @@ add("mysterious", MEET, "speech", {
 })
 add("mysterious", "battle", "speech", {
     { "빗소리에 맞춰 움직이시오.", "rain", nil, "rain", w = 3 },
-    { "눈밭에서는 입김도 멀리서 보이오. 숨을 낮추시오.", "snow", "selfundead", "snow", w = 3 },
+    { "눈밭에서는 입김도 멀리서 보이오. 숨을 죽이시오.", "snow", "undead selfundead", "snow", w = 3 },
 })
 add("mysterious", "toast", "speech", {
     { "젖은 밤의 비밀을 위하여.", "rain night", nil, nil, w = 3 },

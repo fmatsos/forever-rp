@@ -102,7 +102,7 @@ FRP.addLanguage("fr", { turns = {
             },
             rough = {
                 "J'ai cassé ma pipe. Et me revoilà quand même.",
-                "Une fois au tapis pour de bon, et revenu[|e] quand même.",
+                "Une fois au tapis pour de bon, puis revenu[|e] malgré tout.",
                 "La faucheuse m'a eu[|e], puis m'a recraché[|e]. Pas à son goût, faut croire.",
                 "J'y suis passé[|e]. Ça a pas duré, mais ça marque.",
             },
@@ -250,7 +250,7 @@ FRP.addLanguage("fr", { turns = {
     },
     dream_learn = {
         noble = {
-            "{craft}. J'aspire à en devenir maître, dussé-je y mettre des années.",
+            "{craft}. J'aspire à en devenir [maître|maîtresse], dussé-je y mettre des années.",
             "Je me fixe une ambition : {craft}. Que ma patience soit à la hauteur.",
             "Ce que j'ai commencé, je veux le porter à sa perfection. {craft}.",
             "Voici mon souhait : {craft}. Qu'un jour mon travail parle pour moi.",
@@ -327,7 +327,7 @@ FRP.addLanguage("fr", { turns = {
     dream_craft = {
         noble = {
             "{craft}. J'en ai la maîtrise, comme je l'avais souhaité.",
-            "Le vœu que j'avais formé s'accomplit : {craft}. J'en suis maître.",
+            "Le vœu que j'avais formé s'accomplit : {craft}. J'en suis [maître|maîtresse].",
             "La patience a porté son fruit, et je rends grâce à qui m'a instruit[|e]. {craft}.",
             "Ce qui fut une espérance est devenu un savoir : {craft}. Je le note avec joie.",
             "Je l'avais écrit avec humilité, je le confirme avec fierté : {craft}. La maîtrise est là.",

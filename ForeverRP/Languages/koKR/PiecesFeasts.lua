@@ -329,7 +329,7 @@ add("mysterious", "farewell", "speech", {
     { "추수절의 침묵이 그대를 지키기를.", "harvest", nil, "joy", w = 4 },
     { "그대의 뒤에 선 이들을 잊지 마시오.", "harvest", nil, "joy", w = 4 },
     { "점괘는 혼자만 간직하시오.", "darkmoon", "npc", nil, w = 4 },
-    { "어두운 달의 행운이 함께하기를.", "darkmoon", nil, nil, w = 4 },
+    { "다크문의 행운이 함께하기를.", "darkmoon", nil, nil, w = 4 },
 })
 add("mysterious", "thanks", "speech", {
     { "고맙소. 포장 없는 선물이구려.", "winterveil", nil, nil, w = 4 },

@@ -44,8 +44,8 @@ add("rough", MEET, "speech", {
     { "J'ai les orteils gelés.", "snow", "selfundead selftauren", nil, w = 3 }, { "Un temps à rester au comptoir.", "snow", nil, nil, w = 3 }, { "Ça me rappelle la maison.", "snow selfdwarf", nil, nil, w = 3 },
     { "J'en ai jusque dans les dents, de ce sable.", "sand", nil, nil, w = 3 }, { "Ce sable, ça rentre partout.", "sand", nil, nil, w = 3 },
     { "Excuse l'odeur, je sors d'une bagarre.", "afterfight", nil, nil, w = 2 }, { "Ça vient de cogner sec, par ici.", "afterfight", nil, nil, w = 2 },
-    { "La mort a pas voulu de moi.", "returned", "selfundead", nil, w = 2 }, { "Je reviens de loin. De très loin.", "returned", nil, nil, w = 2 },
-    { "J'ai vu l'autre côté. C'est mal éclairé.", "returned", "selfundead", nil, w = 2 }, { "Encore une mort. On s'y fait.", "returned selfundead", nil, nil, w = 3 },
+    { "La mort m'a recraché[|e].", "returned", "selfundead", nil, w = 2 }, { "Je reviens de loin. De très loin.", "returned", nil, nil, w = 2 },
+    { "J'ai vu l'autre côté. C'est mal éclairé.", "returned", "selfundead", nil, w = 2 }, { "Encore de retour. On s'y fait.", "returned selfundead", nil, nil, w = 3 },
 })
 add("rough", "toast", "speech", {
     { "Au moins, cette pluie-là se boit.", "rain", nil, nil, w = 3 }, { "Ça va nous dégeler le gosier.", "snow", nil, nil, w = 3 }, { "Contre le sable, y a que ça.", "sand", nil, nil, w = 3 },
@@ -136,7 +136,7 @@ add("mysterious", ALL, "manners", {
 })
 add("mysterious", "farewell", "manners", { { "sans un regard en arrière", "afterfight", nil, "eyes", w = 2 } })
 add("mysterious", MEET, "speech", {
-    { "La pluie efface les traces. C'est commode.", "rain", nil, nil, w = 3 }, { "Écoutez la pluie. Elle en sait long.", "rain", nil, nil, w = 3 },
+    { "La pluie efface les traces. Tant mieux pour certains.", "rain", nil, nil, w = 3 }, { "Écoutez la pluie. Elle en sait long.", "rain", nil, nil, w = 3 },
     { "La neige garde les empreintes. Prenez garde.", "snow", nil, nil, w = 3 }, { "Tout se tait, sous la neige.", "snow", nil, nil, w = 3 }, { "Ce sable cherche quelqu'un.", "sand", nil, nil, w = 3 },
     { "Il ne s'est rien passé ici. Retenez-le bien.", "afterfight", nil, nil, w = 2 }, { "De l'autre côté, on m'a parlé de vous.", "returned", nil, nil, w = 2 },
     { "Je reviens d'un endroit où l'on ne parle pas.", "returned", nil, nil, w = 2 },
@@ -155,14 +155,14 @@ add("mysterious", "victory", "speech", {
 add("mysterious", "thanks", "speech", { { "Merci. Les morts n'ont pas eu cette délicatesse.", "returned", "selfundead", nil, w = 2 } })
 add("mysterious", "farewell", "speech", {
     { "La pluie couvrira mon départ.", "rain", nil, nil, w = 3 }, { "Ne suivez pas mes traces dans la neige.", "snow", nil, nil, w = 3 }, { "Demain, le sable aura tout oublié.", "sand", nil, nil, w = 3 },
-    { "Si je disparais encore, ne me pleurez pas.", "returned", "npc", nil, w = 2 },
+    { "Si je disparais encore, attendez-moi.", "returned", "npc", nil, w = 2 },
 })
 
 ---------------------------------------------------------------- Jovial
 add("jovial", MEET, "acts", {
     { "tire la langue pour goûter la pluie et salue {target}", "rain", nil, "hand voice", w = 2 }, { "saute à pieds joints dans une flaque devant {target}", "rain", "mounted selftauren", "body hand", weak = true, w = 2 },
     { "lance une boule de neige aux pieds de {target}", "snow", "mounted npc", "hand", weak = true, w = 3 }, { "dessine un sourire dans la neige devant {target}", "snow", "mounted", "hand", weak = true, w = 3 },
-    { "vide ses bottes pleines de sable devant {target}", "sand boots", "mounted", "hand", weak = true, w = 3 }, { "lève les bras devant {target} comme après un beau spectacle", "afterfight", nil, "hand", weak = true },
+    { "vide ses bottes pleines de sable devant {target}", "sand boots", "mounted selftauren", "hand", weak = true, w = 3 }, { "lève les bras devant {target} comme après un beau spectacle", "afterfight", nil, "hand", weak = true },
     { "soulève son casque pour saluer {target}", "helmet", nil, "hand", w = 2 }, { "tambourine sur son bouclier en voyant {target}", "shield", nil, "hand eyes" },
     { "jongle avec sa dague devant {target}", "dagger", "mounted", "hand", weak = true }, { "fait voler sa cape et salue {target}", "cloak", nil, "hand" }, { "fait des moulinets avec son bâton devant {target}", "staff", nil, "hand", weak = true },
 })

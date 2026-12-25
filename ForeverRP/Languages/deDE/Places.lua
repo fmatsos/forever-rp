@@ -30,7 +30,7 @@ local places = {
 [1417] = {
   rough = { "Wind, Hügel, Wind. {place}. Man versteht sein eigenes Fluchen nicht.", "Raptoren. Die Viecher haben mehr Zähne, als nötig wäre." },
   noble = { "Die Steinkreise auf den grünen Höhen sind älter als unsere Gewissheiten. {place}.", "Stromgarde liegt in Trümmern. Selbst die stolzesten Mauern lehren am Ende Demut." },
-  mysterious = { "{place}. Der Thandol-Übergang ist geborsten. Nicht jede Verbindung reißt durch Zufall.", "Trolle leben hier. Sie haben ein längeres Gedächtnis als die Karten." },
+  mysterious = { "{place}. Am Thandol-Übergang ist eine der beiden Brücken geborsten. Nicht jede Verbindung reißt durch Zufall.", "Trolle leben hier. Sie haben ein längeres Gedächtnis als die Karten." },
   jovial = { "{place}! Der Wind frisiert hier umsonst. Über das Ergebnis reden wir nicht.", "Grüne Hügel, hübsche Steine, bissige Echsen. Zwei von drei, das lässt sich sehen!" },
 },
 [1418] = {
@@ -78,11 +78,11 @@ local places = {
 [1425] = {
   rough = { "Berge, Wald, Wasserfälle. {place}. Viel Kletterei.", "Eulenbestien. Halb Vogel, halb Bär, ganz schlecht gelaunt." },
   noble = { "{place}. In Aerie Peak züchten die Wildhammer ihre Greifen; eine edle Kunst.", "Hoch ragen die Klippen über das Meer. Vor solcher Größe wird man bescheiden." },
-  mysterious = { "Die Waldtrolle kennen jeden Pfad. Auch die, die man für geheim hält. {place}.", "Das Tosen der Wasserfälle schluckt jedes Wort. Ein guter Ort für heimliche Worte." },
+  mysterious = { "Die Waldtrolle kennen jeden Pfad. Auch die, die man für geheim hält. {place}.", "Das Tosen der Wasserfälle schluckt jedes Wort. Ein guter Ort für Geheimnisse." },
   jovial = { "{place}! Greifen! Ich winke, falls einer mich mitnehmen mag.", "Ein Wasserfall nach dem anderen. Hier muss man seine besten Witze brüllen." },
 },
 [1426] = {
-  rough = { "{place}. Schnee, Berge, Bier. Zwei davon sind brauchbar.", "Troggs buddeln sich überall raus. Wie Maulwürfe, nur hässlicher." },
+  rough = { "{place}. Schnee, Berge, Bier. Zwei davon sind brauchbar.", "Troggs buddeln sich überall raus. Wie Maulwürfe, nur lauter." },
   noble = { "Zwerge und Gnome trotzen gemeinsam diesem rauen Gebirge. Das verdient Achtung. {place}.", "Die Tore von Ironforge sind in den Fels selbst gehauen. Ein Werk für Jahrhunderte." },
   mysterious = { "{place}. Wendigos hinterlassen große Spuren. Bedenklich sind die Höhlen, vor denen keine sind.", "Ein Berg mit Toren hat auch ein Inneres, das nicht jeder sieht." },
   jovial = { "{place}! Hier braucht das Bier keinen Keller. Die Natur kühlt selbst.", "Schnee so weit man schaut. Gut für Wendigos im weißen Pelz, schlecht für meine Nerven." },
@@ -124,7 +124,7 @@ local places = {
   jovial = { "{place}. Kiefern, Wasser, Buddelgruben. Ich tippe: Hier hat jemand seinen Schlüssel verloren.", "Troggs und Zwerge streiten sich um Löcher im Boden. Na, wenn's Freude macht!" },
 },
 [1433] = {
-  rough = { "Rote Hügel, See in der Mitte. {place}. Ein bisschen Angeln ginge.", "Gnolle. Lachen blöd und stinken." },
+  rough = { "Rote Hügel, See in der Mitte. {place}. Ein bisschen Angeln ginge.", "Gnolle. Lachen laut und suchen Ärger." },
   noble = { "{place}. Seenhain liegt am Wasser, während Gnolle und Orcs die Hügel unsicher machen.", "Eine lange Brücke spannt sich über den See. Gute Brücken sind ein Werk des Vertrauens." },
   mysterious = { "Auf den Hügeln rings um den See sieht man jeden, der die Brücke betritt. {place}.", "Rote Erde, glattes Wasser. Eines von beiden verbirgt mehr." },
   jovial = { "{place}. So eine lange Brücke! Wer drüben ankommt, hat sicher vergessen, was er wollte.", "Gnolle kichern in den Hügeln. Wie nett, die lachen schon, bevor ich meinen Witz erzählt habe." },
@@ -190,7 +190,7 @@ local places = {
   jovial = { "{place}. Wer Farbe findet, darf sie behalten.", "Zentaurenklans im Dauerstreit. Dagegen ist jedes Familienfest ein Kuschelnachmittag." },
 },
 [1444] = {
-  rough = { "{place}. Bäume wie Türme. Da kriegt man Genickstarre.", "Oger in alten Elfenmauern. Gefegt wird da sicher nie." },
+  rough = { "{place}. Bäume wie Türme. Da kriegt man Genickstarre.", "Oger in alten Elfenmauern. Die Miete ist da sicher günstig." },
   noble = { "Wasserfälle rauschen durch den Regenwald, der die Ruinen der Elfen sanft umschlingt. {place}.", "Düsterbruch war einst ein Ort der Gelehrsamkeit, so heißt es. Heute hallen dort Ogerschritte." },
   mysterious = { "{place}. Die wilden Feen kichern aus dem Laub. Worüber, bleibt ihre Sache.", "Unter den Wurzeln liegen behauene Steine. Was sie einst sagten, ist verstummt." },
   jovial = { "{place}! Feen! Ich halte Taschen und Würde gut fest.", "Alles hier ist riesig: Bäume, Farne, Oger. Ich komme mir sehr handlich vor." },
@@ -205,7 +205,7 @@ local places = {
   rough = { "{place}. Sand. In jeder Ritze. Jetzt schon.", "Die Goblins von Gadgetzan verlangen Geld für alles. Luft wohl auch bald." },
   noble = { "Unter den Dünen schlummern Ruinen. Der Sand ist ein stummer Totengräber. {place}.", "An der Küste lauern Piraten, in den Weiten die Trolle. Wachsamkeit tut not." },
   mysterious = { "{place}. Was der Sand verschluckt, gibt er irgendwann zurück. Meist an die Falschen.", "Skorpide graben sich ein und warten. Sie beherrschen das besser als ich." },
-  jovial = { "{place}. Ein Sandkasten ohne Rand! Das Kind in mir verlangt trotzdem nach Schatten.", "Hier verkauft einem ein Goblin glatt den eigenen Sand zurück." },
+  jovial = { "{place}. Ein Sandkasten ohne Rand! Das Kind in mir verlangt trotzdem nach Schatten.", "Hier hat sogar der Sand seinen Preis." },
 },
 [1447] = {
   rough = { "Buntes Laub, Klippen, keiner da. {place}. Passt mir.", "Naga am Strand. Die will ich nicht näher kennenlernen." },
@@ -250,7 +250,7 @@ local places = {
     jovial = { "{place}. Ein Baum auf dem Gipfel! Wer hier das Laub fegt, hat mein ganzes Mitgefühl.", "Schimären! Zwei Köpfe pro Tier, und vermutlich grüßt keiner von beiden.", "{place}. Holderwild, das klingt nach einer Bank und etwas Warmem im Becher. Ich hoffe inständig.", "Da verspricht man mir einen heiligen Berg, und dann ist er voller Harpyien mit schlechtem Benehmen.", "Große Feuer hätte Dae'gun ja. Nur möchte ich bei dieser Gesellschaft keine Wurst darüber halten." },
 },
 [2652] = {
-    rough = { "{place}. Uraltes Elfengemäuer. Steht noch, aber anlehnen tu ich mich nicht.", "In den Verlorenen Gärten beißen die Blumen. Ich pflück da gar nix.", "{place}. Magram gegen Gelkis, Zentauren hauen sich. Nicht mein Bier.", "Ein Tal voller Knochen, wo die Toten aufstehen. Dabei war Liegenbleiben völlig in Ordnung.", "Stacheleber zanken sich im Rückzugsort der Borstennacken. Sollen sie grunzen." },
+    rough = { "{place}. Uraltes Elfengemäuer. Steht noch, aber anlehnen tu ich mich nicht.", "In den Verlorenen Gärten beißen die Blumen. Ich pflück da gar nix.", "{place}. Magram gegen Gelkis, Zentauren hauen sich. Nicht mein Bier.", "Ein Tal voller Knochen, wo die Toten aufstehen. Dabei war Liegenbleiben völlig in Ordnung.", "Stacheleber zanken sich im Rückzugsort der Borstennacken. Ich misch mich nicht ein." },
     noble = { "{place}. Ein Tempel der alten Elfen zwischen zwei mächtigen Kristallpylonen. Ich verneige mich.", "Wächter, vor langer Zeit erschaffen, versehen noch immer ihren Dienst. Welche Treue!", "{place}. Die Zentaurenklans liegen im Krieg. Traurig ist ein Volk, das sich selbst zerreißt.", "Geister sollen in diesem Land verweilen. Möge ihnen eines Tages Ruhe vergönnt sein.", "{place}. Die Manarisse sind unstet. So viel Macht hätte mehr Maß verlangt." },
     mysterious = { "{place}. Die Wächter wachen noch. Niemand hat ihnen gesagt, dass sie aufhören dürfen.", "Risse im Mana, die keine Ruhe geben. Etwas will hinaus. Oder hinein.", "{place}. Hier stehen die Toten wieder auf. Vielleicht ist noch eine Rechnung offen.", "Zwei Kristallpylonen flankieren den Tempel. So viel Kraft stellt niemand zur Zierde auf.", "Verlorene Gärten heißen sie. Was sich darin verliert, nährt wohl die Blumen." },
     jovial = { "{place}. Bissige Blumen! Den nächsten Blumenstrauß pflücke ich lieber anderswo.", "Tote, die einfach aufstehen! Und ich schaffe es kaum aus den Federn. Ich bin beleidigt.", "{place}. Zwei Riesenkristalle vor dem Tempel. Die alten Elfen lasen wohl ungern bei Kerzenschein.", "Zerstrittene Zentauren! Doppelt so viele Hufe, denen ich ausweichen darf. Welch ein Glück.", "Die Stacheleber streiten im Rückzugsort. Unter einem Rückzugsort hatte ich mir etwas Stilleres vorgestellt." },
@@ -262,7 +262,7 @@ local places = {
     jovial = { "{place}. Weinberge! Diese Höhenluft bekommt mir prächtig, vor allem in flüssiger Form.", "Fliegende Schiffe! Mir wird ja schon auf den schwimmenden schlecht.", "{place}. Singende Steine! Endlich jemand, der bei meinem Gesang nicht weglaufen kann.", "Der Thendalhain soll voller Getier sein. Ich halte vorsorglich meinen Proviant fest.", "Im Schattenwindwald wohnen Kreischlinge. Der Name verspricht keine ruhigen Nachbarn." },
 },
 [2548] = {
-    rough = { "{place}. Flach und voller Flüsse. Das gibt nasse Füße.", "Burg Farholde hier, Rog'mar da. Die zwei lassen sich nicht aus den Augen.", "{place}. Oger in Bolder'ok, mit eigener Arena. Sollen sie sich gegenseitig hauen.", "Krokilisken und Murlocs. Bevor ich da was reinhalte, guck ich zweimal.", "{place}. Gnolle in den Borstenhügeln. Kichern und klauen, die Sorte kenn ich." },
+    rough = { "{place}. Flach und voller Flüsse. Das gibt nasse Füße.", "Burg Farholde hier, Rog'mar da. Die zwei lassen sich nicht aus den Augen.", "{place}. Oger in Bolder'ok, mit eigener Arena. Zuschauen tu ich lieber von weit weg.", "Krokilisken und Murlocs. Bevor ich da was reinhalte, guck ich zweimal.", "{place}. Gnolle in den Borstenhügeln. Kichern und klauen, da pass ich auf." },
     noble = { "{place}. Zwei Festen stehen einander gegenüber. Möge die Besonnenheit über den Stolz siegen.", "Die Höfe von Wiesenbach nähren diese Ebenen. Solche Arbeit ist des Schutzes wert.", "{place}. Unter Sonnengrund sollen sich Anhänger des Twilight-Hammers verbergen. Ich will wachsam bleiben.", "An der Ostwindküste treiben Piraten ihr Unwesen. Auch das weite Meer wäscht solche Taten nicht rein.", "Löwen durchstreifen diese Weiten. Ihre Haltung gebietet Respekt, und gebührenden Abstand." },
     mysterious = { "{place}. Alle Flüsse ziehen zum Meer. Was sie dabei mitnehmen, steht auf einem anderen Blatt.", "Sonnengrund: ein heller Name für einen Ort, unter dem so finstere Höhlen liegen.", "{place}. Im Hafen von Powderfuse ist alles käuflich. Auch Schweigen, nehme ich an.", "Bei Turners Holzfällerlager fallen die Bäume. Irgendwann zeigt sich, was sie verdeckt haben.", "{place}. Die Kojoten streichen über die Ebene. Sie wissen, wo die Unvorsichtigen enden." },
     jovial = { "{place}. Oger mit Arena! Ich applaudiere dann aus sehr, sehr großer Entfernung.", "Weitschreiter: nichts als Beine und Hinterteil. Ich urteile nicht, ich staune nur.", "{place}. Ein Hafen voll Pulver und Händler. Merke: Pfeife aus, Beutel zu.", "Piraten und Murlocs an derselben Küste! Mein Fußbad ist hiermit verschoben.", "Ebenes Land, so weit man gucken kann. Endlich mal nichts zum Klettern!" },
@@ -337,10 +337,10 @@ enemy = {
     jovial = { "{place}. Zwischen all den Riesen übe ich, wie ein Totem auszusehen." },
   },
   [1458] = {
-    rough = { "Unter der Erde bei den Untoten. Nase zu." },
+    rough = { "Unter der Erde bei den Untoten. Kragen hoch." },
     noble = { "{place}. Unter gefallenen Mauern haust die Gegenseite. Grauen und Mitleid streiten in mir." },
     mysterious = { "Wer tot ist, hat es nicht eilig, Eindringlinge zu melden. Hoffe ich." },
-    jovial = { "{place}. Ich mime einen Untoten. Schlurfen kann ich schon ganz gut." },
+    jovial = { "{place}. Bei den Untoten. Ich benehme mich wie ein geladener Gast." },
   },
 },
 home = {

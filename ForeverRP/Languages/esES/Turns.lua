@@ -215,7 +215,7 @@ FRP.addLanguage("es", { turns = {
         },
         player = {
             "A quien escribía aquí le dio muerte alguien del otro bando.",
-            "[Lo|La] abatió un enemigo del bando opuesto. Ignoro quién fue.",
+            "Alguien del bando opuesto [lo|la] abatió. Ignoro quién fue.",
             "La guerra entre los dos bandos se llevó a quien contaba aquí sus días.",
             "[Lo|La] venció para siempre alguien que servía a la bandera contraria.",
         },

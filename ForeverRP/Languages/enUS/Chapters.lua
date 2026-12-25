@@ -21,7 +21,7 @@ FRP.addLanguage("en", { turns = {
         lands = {
             noble = { "I have walked some fine country: {places}.", "My journeys have led me here: {places}.", "Of the country I have seen, I note this: {places}.",
                 "Some part of the world has passed under my feet: {places}.", "Where I have set foot, I remember it: {places}." },
-            rough = { "Seen a bit of ground, I reckon: {places}.", "Where my legs have hauled me: {places}.", "Walked some leather off my soles: {places}.",
+            rough = { "Seen a bit of ground, I reckon: {places}.", "Where my legs have hauled me: {places}.", "Wandered further than I meant to: {places}.",
                 "Covered some miles, I'll say that: {places}.", "Ground I've tramped, for better or worse: {places}." },
             mysterious = { "The ground I have covered is this: {places}.", "My tracks lead through: {places}.", "Somewhere my shadow has fallen: {places}.",
                 "If anyone should ask where I have been: {places}.", "Not all of my road is secret: {places}." },
@@ -76,7 +76,7 @@ FRP.addLanguage("en", { turns = {
             mysterious = { "The story walks on, and the page turns.", "What follows has no words yet.", "I will leave the rest unsaid.",
                 "I shut the cover, and the dark keeps its own counsel.", "The hand lifts from the ink, and all is quiet for now." },
             jovial = { "Page turned! On I go, cheerfully. Probably.", "Snap goes the cover, and off I trot.", "That's enough of me. Adventure awaits, or at least lunch.",
-                "Done! Time to make a fresh mistake.", "Pen down, boots on, and away we go!" },
+                "Done! Time to make a fresh mistake.", "Pen down, pack on, and away we go!" },
         },
     },
     -- The wishes: written down, and told the day they come true.

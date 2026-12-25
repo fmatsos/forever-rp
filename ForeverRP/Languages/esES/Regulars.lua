@@ -36,7 +36,7 @@ add("rough", "greet", "speech", {
     { "Ya me tienes por aquí, ¿qué tal todo?", "npc regular", "longgone", nil, w = 3 },
     { "No escarmiento: aquí me tienes.", "npc regular", "longgone", nil, w = 3 },
     { "Otra vez de vuelta, que aquí se está bien.", "npc regular", "longgone", nil, w = 3 },
-    { "Uno tira siempre a lo conocido, ya ves.", "npc regular", "longgone", nil, w = 3 },
+    { "[Uno|Una] tira siempre a lo conocido, ya ves.", "npc regular", "longgone", nil, w = 3 },
     { "No te libras de mí tan fácilmente.", "npc regular", "longgone", nil, w = 3 },
     { "Vengo a dar la lata, como siempre.", "npc regular", "longgone", nil, w = 3 },
     { "Buena posada la tuya. Aquí vuelvo a caer.", "npc regular innkeeper", "longgone", nil, w = 3 },

@@ -173,11 +173,11 @@ FRP.addLanguage("pt", {
         rough = {
             weather = {
                 acts = {
-                    { "bate os pés no chão encharcado", "rain", nil, "body" },
+                    { "bate os pés no chão encharcado", "rain", "selftauren", "body" },
                     { "tira a água do rosto com o antebraço", "rain", nil, "face" },
                     { "encolhe os ombros debaixo da chuva", "rain", nil, "body" },
                     { "cospe a chuva que escorreu pra boca", "rain", nil, "face" },
-                    { "sacode a neve dos pés e xinga baixinho", "snow", nil, "body" },
+                    { "sacode a neve dos pés e xinga baixinho", "snow", "selftauren", "body" },
                     { "espana a neve da cabeça com a mão", "snow", nil, "head" },
                     { "esfrega as mãos geladas uma na outra", "snow", "selfundead", "hand" },
                     { "olha feio para a neve que não para", "snow", nil, "face" },
@@ -434,7 +434,7 @@ FRP.addLanguage("pt", {
                     { "O silêncio também diz alguma coisa." },
                     { "Melhor não ficar tão à vista." },
                     { "As portas sempre têm dois lados." },
-                    { "Falta uma estrela. Ou sobra.", "night outdoors" },
+                    { "Falta uma estrela. Ou sobra.", "night outdoors", "rain snow" },
                 },
             },
             tend = {
@@ -518,7 +518,7 @@ FRP.addLanguage("pt", {
                     { "esfrega as mãos com cara de quem sofre", "cold", nil, "hand" },
                     { "se abana com as duas mãos e não adianta", "hot", nil, "hand" },
                     { "procura um vento fresco e não acha nenhum", "hot", nil, "eyes" },
-                    { "sonha acordado com um balde de água fria", "hot", nil, "head" },
+                    { "sonha [acordado|acordada] com um balde de água fria", "hot", nil, "head" },
                     { "cospe areia e faz piada com o tempero", "sand", nil, "face" },
                     { "sacode a areia dos bolsos e reclama com alegria", "sand", nil, "hand" },
                 },
@@ -579,7 +579,7 @@ FRP.addLanguage("pt", {
                     { "gira no lugar para conferir tudo de novo", nil, nil, "body" },
                     { "estica o pescoço com curiosidade", nil, nil, "head" },
                     { "passa os olhos pelo lugar com um ar de quem sabe o caminho", nil, nil, "eyes" },
-                    { "protege os olhos e vasculha o horizonte com pose de desbravar o mundo", "outdoors", nil, "eyes" },
+                    { "protege os olhos e vasculha o horizonte com pose de quem vai desbravar o mundo", "outdoors", nil, "eyes" },
                     { "procura estrelas no céu e promete contar todas", "night outdoors", "rain snow", "head" },
                     { "espia pelas janelas da estalagem", "inn", nil, "eyes" },
                     { "olha a cidade toda de cima a baixo", "city", nil, "eyes" },
@@ -600,7 +600,7 @@ FRP.addLanguage("pt", {
                     { "Nada escapa dos meus olhos! Quase nada." },
                     { "Hm, será que esse canto tem história?" },
                     { "Se alguém me vir aqui, vai pensar que sou importante." },
-                    { "Olhar não paga nada. Ainda bem!" },
+                    { "Olhar não custa nada. Ainda bem!" },
                 },
             },
             tend = {

@@ -117,7 +117,7 @@ FRP.addLanguage("en", {
                     { "lets a sense of duty settle back into place" },
                 },
                 manners = {
-                    { "in silence" }, { "hands clasped behind [his|her] back" }, { "quite motionless" }, { "gravely" }, { "at some length" }, { "with composure and a slow nod" },
+                    { "in silence", mute = true }, { "hands clasped behind [his|her] back" }, { "quite motionless" }, { "gravely" }, { "at some length" }, { "with composure and a slow nod" },
                 },
                 speech = {
                     { "Some things are better remembered than repeated." }, { "I was not always this patient." },
@@ -251,7 +251,7 @@ FRP.addLanguage("en", {
                     { "stands while the snow gathers on [him|her]", "snow", nil, "body" },
                     { "listens to the hush of the falling snow", "snow", nil, "head" },
                     { "allows the snowflakes to settle on [his|her] sleeve and does not brush them off", "snow", nil, "hand" },
-                    { "draws [his|her] hands in close and keeps what warmth there is", "cold", nil, "hand" },
+                    { "draws [his|her] hands in close and keeps what warmth there is", "cold", "selfundead", "hand" },
                     { "greets the cold as an old acquaintance", "cold", nil, "body" },
                     { "notes which way the wind is blowing and says nothing", "cold", nil, "head" },
                     { "blinks slowly at the heat", "hot", nil, "eyes" },
@@ -262,8 +262,8 @@ FRP.addLanguage("en", {
                     { "studies the shapes the blown sand makes", "sand", nil, "eyes" },
                 },
                 manners = {
-                    { "giving nothing away" }, { "soundlessly" }, { "as if it had been expected" },
-                    { "eyes half shut against the rain", "rain", nil, "eyes" }, { "the snow melting on [his|her] lashes", "snow", nil, "face" },
+                    { "giving nothing away" }, { "soundlessly", mute = true }, { "as if it had been expected" },
+                    { "eyes half shut against the rain", "rain", nil, "eyes" }, { "the snow melting on [his|her] lashes", "snow", "selfundead", "face" },
                     { "teeth set against the chill", "cold", "selfundead", "face" }, { "eyes narrowed against the grit", "sand", nil, "eyes" },
                 },
                 speech = {
@@ -286,7 +286,7 @@ FRP.addLanguage("en", {
                     { "eases down and keeps one eye open", nil, nil, "eyes body" },
                 },
                 manners = {
-                    { "breathing slowly" }, { "as though by appointment" }, { "taking all the time there is" },
+                    { "breathing slowly", nil, "selfundead" }, { "as though by appointment" }, { "taking all the time there is" },
                     { "gaze veiled", nil, nil, "eyes" }, { "one hand resting on [his|her] knee", nil, nil, "hand" }, { "head tilted as if to listen", nil, nil, "head" },
                 },
                 speech = {
@@ -305,7 +305,7 @@ FRP.addLanguage("en", {
                     { "turns [his|her] head by a fraction and no more" }, { "keeps a patient watch" },
                 },
                 manners = {
-                    { "face unreadable", nil, nil, "face" }, { "eyes narrowed, faintly", nil, nil, "eyes" }, { "feet planted" }, { "lips moving as if counting" },
+                    { "face unreadable", nil, nil, "face" }, { "eyes barely narrowed", nil, nil, "eyes" }, { "feet planted" }, { "lips moving as if counting" },
                     { "shading [his|her] eyes with one hand", "day outdoors", nil, "hand eyes" }, { "listening, though nothing speaks" },
                 },
                 speech = {
@@ -346,7 +346,7 @@ FRP.addLanguage("en", {
                     { "remembers something [he|she] was not meant to" },
                 },
                 manners = {
-                    { "from very far off" }, { "absently" }, { "eyes unfocused", nil, nil, "eyes" }, { "lips sealed", nil, nil, "voice" }, { "for rather too long" }, { "frowning slightly" },
+                    { "from very far off" }, { "absently" }, { "eyes unfocused", nil, nil, "eyes" }, { "lips sealed", nil, nil, "voice", mute = true }, { "for rather too long" }, { "frowning slightly" },
                 },
                 speech = {
                     { "Strange how things come back." }, { "Long ago, that." }, { "It was not as simple as I told myself." },
@@ -461,7 +461,7 @@ FRP.addLanguage("en", {
                     { "frowns hard at a thought and the thought frowns back", nil, nil, "face" },
                 },
                 manners = {
-                    { "frowning enormously", nil, nil, "face" }, { "all dreamy" }, { "chuckling to [himself|herself]", nil, nil, "voice" }, { "eyes wide and empty" },
+                    { "frowning enormously", nil, nil, "face" }, { "all dreamy" }, { "chuckling to [himself|herself]", nil, nil, "voice" }, { "eyes on nothing at all" },
                     { "heaving a comical sigh" }, { "one finger on [his|her] chin" },
                 },
                 speech = {
@@ -491,7 +491,7 @@ FRP.addLanguage("en", {
             },
             jovial = {
                 { { "stops and sits with a happy thump.", nil, nil }, { "sits on [his|her] pack and declares a holiday.", nil, nil }, { "takes a seat and shakes out [his|her] legs.", nil, nil } },
-                { { "leans back and admires [his|her] own two feet.", nil, nil }, { "twiddles [his|her] thumbs with tremendous skill.", nil, nil }, { 'chuckles: "I am a marvel of a traveler when sitting."', nil, nil } },
+                { { "leans back and admires [his|her] own two feet.", nil, "selftauren" }, { "twiddles [his|her] thumbs with tremendous skill.", nil, nil }, { 'chuckles: "I am a marvel of a traveler when sitting."', nil, nil } },
                 { { "jumps up far too quickly, wobbles, and sets off.", nil, nil }, { "gets up with a groan and a grin, and marches on.", nil, nil }, { 'laughs: "Legs, we\'re leaving!"', nil, nil } },
             },
         },
@@ -520,7 +520,7 @@ FRP.addLanguage("en", {
         drink = {
             noble = {
                 { { "invites {target} to share a drink.", nil, nil }, { "sets a full mug before {target} by way of invitation.", nil, nil }, { 'says: "Will you join me, {target}?"', nil, nil } },
-                { { "lifts [his|her] mug, and drinks.", nil, nil }, { "raises [his|her] mug to {target} before drinking.", nil, nil }, { 'says: "To your good health."', nil, nil } },
+                { { "lifts [his|her] mug and drinks.", nil, nil }, { "raises [his|her] mug to {target} before drinking.", nil, nil }, { 'says: "To good fortune."', nil, nil } },
                 { { "sets the mug down and nods courteously to {target}.", nil, nil }, { "puts down the empty mug and lays a coin beside it.", nil, nil }, { 'sets down the mug: "I thank you for this moment."', nil, nil } },
             },
             rough = {
@@ -558,7 +558,7 @@ FRP.addLanguage("en", {
             jovial = {
                 { { "announces with enormous sorrow that it is time to part.", "companion", nil }, { 'says: "I must leave you, {target}! Be brave!"', nil, nil }, { 'says: "Off I must go. Do not weep too loudly."', nil, nil } },
                 { { "pretends to wipe a tear and fails to look sad.", "companion", nil }, { 'says: "Who will laugh at my jokes now?"', nil, nil }, { "wishes {target} dry boots and full pockets.", nil, nil } },
-                { { "waves a big cheerful wave and walks off.", nil, nil }, { "walks off backwards, waving with both hands.", nil, nil }, { 'shouts: "Farewell, {target}! Mind the mud!"', nil, nil } },
+                { { "gives a big cheerful wave and walks off.", nil, nil }, { "walks off backwards, waving with both hands.", nil, nil }, { 'shouts: "Farewell, {target}! Mind the mud!"', nil, nil } },
             },
         },
     },

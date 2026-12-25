@@ -6,7 +6,7 @@ FRP.addLanguage("pt", { turns = {
         rough = {
             "{place}. Agora é pra cá que eu volto. Tá decidido.",
             "Falei com quem cuida da estalagem e pronto. {place}. Minha casa, até segunda ordem.",
-            "{place}. Não sou de frescura, mas é bom ter pra onde voltar.",
+            "{place}. Não sou de cerimônia, mas é bom ter pra onde voltar.",
             "A Pedra de Regresso já sabe o caminho. {place}. Eu também.",
             "Chega de andar sem rumo certo. {place}. É aqui que eu largo a tralha.",
         },

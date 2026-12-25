@@ -62,7 +62,7 @@ add("mysterious", "greet", "speech", {
 })
 
 add("jovial", "greet", "acts", {
-    { "蹦蹦跳跳地跑到{target}面前", "npc regular", "longgone selftauren", "body", w = 3 },
+    { "蹦蹦跳跳地跑到{target}面前", "npc regular", "longgone selftauren mounted", "body", w = 3 },
     { "大聲朝{target}打招呼手舞足蹈", "npc regular", "longgone", "hand voice", w = 3 },
     { "一見到{target}就樂呵呵地笑出聲", "npc regular", "longgone", "face voice", w = 3 },
     { "睽違已久興沖沖地衝到{target}面前", "npc longgone", nil, "body", w = 3 },

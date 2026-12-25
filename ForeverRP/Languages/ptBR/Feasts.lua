@@ -41,7 +41,7 @@ FRP.addLanguage("pt", { feasts = {
             "Há algo antigo nesse costume do fogo. A cidade finge não saber.",
         },
         jovial = {
-            "Festival do Fogo! Já vi três pessoas de sobrancelha chamuscada.",
+            "Festival do Fogo! Por via das dúvidas, vou vigiar minhas sobrancelhas.",
             "A cidade anda em brasa. Eu só cuido para não virar lenha.",
             "Solstício e gente animada. Difícil ficar de cara fechada, e olha que tento!",
         },
@@ -53,7 +53,7 @@ FRP.addLanguage("pt", { feasts = {
             "Tem a história do cavaleiro sem cabeça. Que ele procure a dele bem longe de mim.",
         },
         noble = {
-            "Noturnália. A liberdade dos Renegados é lembrada, e a lembrança impõe respeito.",
+            "Noturnália. Lembram-se correntes que se partiram, e a lembrança impõe respeito.",
             "As abóboras sorriem nas ruas. Há festa, e por trás dela uma história grave.",
             "Vejo travessuras e risos, e penso em quanto vale não ter senhor.",
         },
@@ -65,7 +65,7 @@ FRP.addLanguage("pt", { feasts = {
         jovial = {
             "Noturnália! Tem abóbora com um sorriso mais bonito que o meu. Que afronta.",
             "Todo mundo se fantasiando. Ando sem saber quem é monstro e quem é vizinho!",
-            "Gostosuras e travessuras no ar. Torço pela primeira e temo a segunda.",
+            "Gostosuras e travessuras no ar. Torço pelas primeiras e temo as segundas.",
         },
     },
     love = {
@@ -182,7 +182,7 @@ FRP.addLanguage("pt", { feasts = {
         rough = {
             "Colheita. Todo mundo falando dos que caíram. Engulo em seco e fico na minha.",
             "Festa dos heróis. Gosto de ouvir os nomes, mesmo que doa um pouco.",
-            "Mesa posta pros caídos. Coisa bonita, sem frescura.",
+            "Mesa posta pros caídos. Coisa bonita, sem firula.",
         },
         noble = {
             "O Festival da Colheita impõe uma doce gravidade. Penso nos que se foram.",
@@ -195,7 +195,7 @@ FRP.addLanguage("pt", { feasts = {
             "Nomes antigos voltam às conversas. Certas histórias pedem um fim.",
         },
         jovial = {
-            "Colheita. Contam os feitos dos caídos, e juro que alguns cresceram bastante.",
+            "Colheita. Contam os feitos dos caídos, e eu escuto até o fim. Logo eu!",
             "Até eu fico [calado|calada] nestes dias. Dura pouco, mas é sincero.",
             "Banquete em memória dos bravos. Eles iam querer risada, e eu obedeço.",
         },

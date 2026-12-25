@@ -172,7 +172,7 @@ add("noble", "farewell", "speech", {
 
 ---------------------------------------------------------------- Mysterious
 add("mysterious", MEET, "acts", {
-    { "steps out of the rain before {target}", "rain", "mounted", "body face", weak = true, w = 3 },
+    { "comes through the rain toward {target}", "rain", "mounted", "body face", weak = true, w = 3 },
     { "lets the rain run down [his|her] face while watching {target}", "rain", "headgear", "face eyes", weak = true, w = 3 },
     { "halts in the falling snow a few paces from {target}", "snow", "mounted", "body", weak = true, w = 3 },
     { "lets a snowflake melt in [his|her] palm as [he|she] regards {target}", "snow", "selfundead gloves", "hand eyes", weak = true, w = 3 },
@@ -233,7 +233,7 @@ add("mysterious", "thanks", "speech", {
 })
 add("mysterious", "farewell", "speech", {
     { "The rain will cover my leaving.", "rain", w = 3 }, { "Do not follow my tracks in the snow.", "snow", w = 3 }, { "By tomorrow the sand will have forgotten.", "sand", w = 3 },
-    { "Should I vanish again, do not mourn me.", "returned", "npc", w = 2 },
+    { "Should I vanish again, wait for me.", "returned", "npc", w = 2 },
     { "If anyone asks about the fighting, you saw nothing.", "afterfight", w = 2 },
 })
 

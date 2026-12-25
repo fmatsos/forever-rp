@@ -19,7 +19,7 @@ FRP.addLanguage("pt", { moments = {
             "Nevando, e ainda assim cuido de firmar a letra.", "Quão leves são os flocos, e quão pouco o são meus pensamentos." },
         mysterious = { "A neve cobre. Não faz sumir nada.", "Cada floco abafa um pouco o mundo. E são milhares.", "As pegadas recém-feitas já vão sumindo.",
             "Tudo embranquece, e o branco guarda segredo.", "Neva sem som, como quem prepara alguma coisa." },
-        jovial = { "Neve! Botei a língua de fora para conferir. Gelada.", "Estou [polvilhado|polvilhada] feito um bolinho.", "Floco pra todo lado! Quem topa uma guerra de bolas?",
+        jovial = { "Neve! Botei a língua de fora para conferir. Gelada.", "Estou [polvilhado|polvilhada] feito um bolinho.", "Floco pra todo lado! Quem topa uma guerra de neve?",
             "Sem querer, ando virando um boneco de neve muito convincente.", "A neve cai tão macia que até meu resmungo sai fofo." },
     },
     sand = {
@@ -36,7 +36,7 @@ FRP.addLanguage("pt", { moments = {
         mysterious = { "As primeiras horas veem quem está voltando.", "Cedo. Rastro fresco fala melhor agora.", "Quem levanta tão cedo tem seus motivos.",
             "O dia ainda não escolheu que cara terá.", "Um resto de noite me segue. Não o enxoto." },
         jovial = { "Minhas ideias ainda se espreguiçam, e a pena junto.", "Bom dia, caderno! Sua cara está melhor que a minha.", "Primeira vitória da manhã: segurei a pena do lado certo.",
-            "Se eu cantar a esta hora, voa bota na minha cabeça.", "Novo em folha! Bom, folha meio amassada." },
+            "Se eu cantar a esta hora, voa bota na minha cabeça.", "[Novo|Nova] em folha! Bom, folha meio amassada." },
     },
     day = {
         rough = { "Hora de batente. Nada de fazer corpo mole.", "Essa hora é de suar, não de florear.", "Ainda tem muito chão e muita lida pela frente.", "Escrevo ligeiro, que as pernas tão coçando." },
@@ -55,7 +55,7 @@ FRP.addLanguage("pt", { moments = {
         mysterious = { "O anoitecer solta as línguas. Guardo a minha.", "É agora que alguns começam a sair.", "As sombras se esticam até dentro das ideias.",
             "Hora em que qualquer um vira silhueta. Eu inclusive.", "Começa o serão. As histórias verdadeiras também." },
         jovial = { "Anoiteceu! Preocupações, favor voltar amanhã.", "Chegou a hora em que minhas façanhas crescem a olhos vistos.", "Ensopado ou elogio, a esta altura não recuso nenhum.",
-            "Me deu vontade de contar uma lorota daquelas.", "Uma cantiga não me sai da cabeça desde cedo." },
+            "Me deu vontade de contar uma lorota daquelas.", "Uma cantiga não me sai da cabeça." },
     },
     night = {
         rough = { "Tá tarde, e minha letra virou garrancho.", "Qualquer estalo se acha valente a essa hora.", "Gente de juízo tá roncando. Eu não.",
@@ -149,7 +149,7 @@ FRP.addLanguage("pt", { moments = {
             "A montaria faz a força, e eu vou de carona." },
         noble = { "Do alto da montaria, o caminho parece menor.", "Sou [grato|grata] à montaria que leva os meus fardos.", "Na sela, esforço-me por manter algum garbo.",
             "Segue firme o passo de quem me carrega; nele confio." },
-        mysterious = { "A montaria ergue a cabeça antes de mim.", "Bem [montado|montada], passa-se antes de ser visto.", "Daqui de cima vê-se o que escapa a quem vai a pé.",
+        mysterious = { "A montaria ergue a cabeça antes de mim.", "Bem [montado|montada], passa-se antes de ser [visto|vista].", "Daqui de cima vê-se o que escapa a quem vai a pé.",
             "Deixo a montaria escolher. Parece saber de atalhos." },
         jovial = { "Eia! Estou prosa feito galo no poleiro.", "Eu e a montaria: duas cabeças, uma só boa ideia.", "Viajar sem gastar as próprias pernas, que invenção!",
             "Puxei conversa com a montaria. Ela se fez de desentendida." },
@@ -157,7 +157,7 @@ FRP.addLanguage("pt", { moments = {
     metal = {
         rough = { "Essa ferragem toda tá me moendo os ombros.", "Range nas juntas. Tá pedindo graxa.", "Coça debaixo do ferro, e não tem como alcançar." },
         noble = { "O peso do metal me recorda os meus deveres.", "Sob a armadura, empenho-me em manter o porte.", "Pesa-me o arnês, e o carrego sem queixa." },
-        mysterious = { "O metal guarda o frio por muito tempo.", "Difícil passar despercebido quando o ferro tagarela.", "Uma couraça também esconde hesitações." },
+        mysterious = { "O metal guarda o frio por muito tempo.", "Difícil passar [despercebido|despercebida] quando o ferro tagarela.", "Uma couraça também esconde hesitações." },
         jovial = { "Tilinto feito carroça cheia de panelas.", "Para sentar vai bem. Levantar é outra história.", "Reluzindo como caldeirão novo, ou quase!" },
     },
     cloak = {

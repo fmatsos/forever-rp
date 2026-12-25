@@ -25,9 +25,9 @@ local places = {
     jovial = { "{place}. De la neige à perte de vue : j'ai très envie d'admirer tout ça depuis une cheminée.", "J'ai toujours su que je finirais dans un palais. J'aurais dû préciser : avec un toit." } },
 [1417] = { -- Arathi Highlands
     rough = { "{place}. Des collines vertes et du vent. Ça vous siffle dans les oreilles.", "Stromgarde, y reste que des murs cassés. Personne pour me demander l'octroi, au moins." },
-    noble = { "Des cercles de pierres dressées se tiennent sur ces collines. J'ignore qui les leva.", "{place}. Le viaduc de Thandol est rompu ; on mesure ce que coûte un lien brisé." },
+    noble = { "Des cercles de pierres dressées se tiennent sur ces collines. J'ignore qui les leva.", "{place}. L'un des deux ponts de Thandol est rompu ; l'autre porte seul la charge des deux." },
     mysterious = { "{place}. Les pierres sont rangées en rond. On ne range que ce qui doit servir.", "Des trolls hantent ces hauteurs. Nul ne sait depuis quand ils guettent." },
-    jovial = { "{place}. Des raptors dans les prés : voilà des poules qui ont mal tourné.", "Un pont coupé en deux ! Quelqu'un a oublié de finir, ou de commencer à réparer." } },
+    jovial = { "{place}. Des raptors dans les prés : voilà des poules qui ont mal tourné.", "Deux ponts côte à côte, et l'un s'arrête au milieu ! Quelqu'un a oublié de finir, ou de commencer à réparer." } },
 [1418] = { -- Badlands
     rough = { "{place}. Des cailloux rouges, des os, pas une cheminée. Charmant.", "Des coyotes dans tous les coins. Ma gamelle reste fermée." },
     noble = { "Uldaman garde en ces canyons la mémoire d'un âge oublié.", "{place}. Presque aucun toit : qui s'y égare ne doit compter que sur soi." },
@@ -139,7 +139,7 @@ local places = {
     mysterious = { "{place}. La mer rend des monstres. On se demande ce qu'elle garde.", "Dans la brume, les grands arbres ont l'air de sentinelles sans relève." },
     jovial = { "{place}. La plage ! J'avais imaginé plus de soleil et moins de carcasses.", "Des arbres immenses, et moi [tout petit|toute petite] dessous à chercher des coquillages." } },
 [1440] = { -- Ashenvale
-    rough = { "{place}. Des haches d'un côté, des elfes de l'autre. Moi, au milieu, je baisse la tête.", "Des furbolgs dans les bois. Des ours qui causent, manquait plus que ça." },
+    rough = { "{place}. Des haches d'un côté, des elfes de l'autre. Moi, au milieu, je baisse la tête.", "Des furbolgs dans les bois. Je tousse avant d'entrer, par politesse." },
     noble = { "Cette forêt violette est fort ancienne. La hache devrait trembler d'y toucher.", "{place}. Des lacs paisibles au cœur d'une querelle ; la beauté n'arrête pas les armes." },
     mysterious = { "{place}. Des satyres rôdent sous ces arbres. Je n'écouterai que d'une oreille.", "Les vieux arbres se souviennent de chaque entaille. Je passe les mains vides." },
     jovial = { "{place}. Des lacs ravissants, des haches et des furbolgs : je pique-niquerai plus tard.", "Si un satyre me propose un marché, je répondrai que je ne lis rien sans mes lunettes." } },
@@ -210,7 +210,7 @@ local places = {
     jovial = { "{place}. Un arbre au sommet du monde : je plains la personne qui ramasse les feuilles.", "Des chimères ! Deux têtes chacune, et pas une pour me dire bonjour poliment.", "{place}. Sylvancienne : voilà un nom qui promet un banc et un bol de quelque chose.", "Des harpies ! On m'avait promis une montagne sacrée, pas une volière mal élevée.", "Des démons et de grands bûchers à Dae'gun. Ce n'est pas là que je ferai griller mon dîner." },
 },
 [2652] = {
-    rough = { "{place}. Du vieux bâti d'elfes. Ça tient encore, mais je m'appuie pas.", "Des fleurs qui attaquent, aux Jardins Lugubres. On aura tout vu. Je cueille rien.", "{place}. Magram contre Gelkis : des centaures qui se tapent dessus. Pas mes oignons.", "Une vallée pleine d'os où les morts se relèvent. Couché, c'était très bien.", "Des hurans à la Retraite des Dos-hirsute, et ça se chamaille. Je les laisse à leurs groins." },
+    rough = { "{place}. Du vieux bâti d'elfes. Ça tient encore, mais je m'appuie pas.", "Des fleurs qui attaquent, aux Jardins Lugubres. On aura tout vu. Je cueille rien.", "{place}. Magram contre Gelkis : des centaures qui se tapent dessus. Pas mes oignons.", "Une vallée pleine d'os où les morts se relèvent. Couché, c'était très bien.", "Des hurans à la Retraite des Dos-hirsute, et ça se chamaille. Je les laisse à leurs querelles." },
     noble = { "{place}. Un temple des anciens elfes, entre deux grands pylônes de cristal. Je m'incline.", "Des gardiens façonnés jadis veillent toujours. Quelle fidélité, quand les maîtres ont passé.", "{place}. Les clans Magram et Gelkis s'y déchirent ; triste chose qu'un peuple divisé.", "{place}. On dit que des esprits demeurent en ce pays. Puissent-ils un jour trouver le repos.", "Les failles de mana y sont instables. Le savoir des anciens réclamait plus de mesure." },
     mysterious = { "{place}. Les gardiens montent toujours la garde. Personne ne leur a dit d'arrêter, ou de quoi.", "Des failles de mana, qui ne tiennent pas en place. Quelque chose fuit, ou cherche à entrer.", "{place}. Dans la Vallée des Ossements, les morts se relèvent. Une affaire à finir, peut-être.", "{place}. Deux pylônes de cristal encadrent le temple. On n'enferme pas une telle force pour rien.", "Les Jardins Lugubres portent bien leur nom. Les fleurs, là-bas, ont de l'appétit." },
     jovial = { "{place}. Des fleurs qui mordent : pour le bouquet galant, j'irai voir ailleurs.", "Des squelettes qui se relèvent ! Moi qui ai tant de mal à sortir du lit, je suis vexé[|e].", "{place}. Deux cristaux géants devant un temple : les anciens elfes n'aimaient pas lire à la bougie.", "Des centaures fâchés entre eux. Deux fois plus de sabots à éviter, quelle aubaine.", "Les hurans se querellent à la Retraite des Dos-hirsute. Drôle de façon de prendre sa retraite." },
@@ -222,7 +222,7 @@ local places = {
     jovial = { "{place}. Des vignobles ! Voilà une altitude qui me convient parfaitement.", "Des pommiers à perte de verger. Si l'on me cherche, je serai sous les branches.", "{place}. Des cailloux qui chantent : enfin un public qui ne pourra pas se sauver.", "Des navires qui volent ! Et moi qui avais déjà le mal de mer sur l'eau.", "Au Bosquet de Thendal, on me promet des mouches. Je vais surveiller mon goûter de près." },
 },
 [2548] = {
-    rough = { "{place}. Du plat et des rivières. Je vais finir avec les pieds trempés.", "Fort-Lointain d'un côté, Rog'mar de l'autre. Ces deux-là se lâchent pas des yeux.", "{place}. Des ogres à Bolder'ok, avec une arène. Qu'ils cognent entre eux.", "Des crocilisques et des murlocs. Avant de tremper quoi que ce soit, je regarde.", "{place}. Des gnolls dans les Collines Hirsutes. Ça ricane, ça chaparde, je connais le genre." },
+    rough = { "{place}. Du plat et des rivières. Je vais finir avec les pieds trempés.", "Fort-Lointain d'un côté, Rog'mar de l'autre. Ces deux-là se lâchent pas des yeux.", "{place}. Des ogres à Bolder'ok, avec une arène. Qu'ils s'amusent entre eux.", "Des crocilisques et des murlocs. Avant de tremper quoi que ce soit, je regarde.", "{place}. Des gnolls dans les Collines Hirsutes. Je les entends ricaner d'ici, je reste sur mes gardes." },
     noble = { "{place}. Deux places fortes s'y font face. Puisse la prudence l'emporter sur l'orgueil.", "Les fermes de Ruissepré nourrissent ces plaines. Ce labeur mérite qu'on le protège.", "{place}. On murmure que le Marteau du crépuscule se terre sous Clairsoleil. Je resterai sur mes gardes.", "Des pirates tiennent leur place parmi les dangers du Rivage d'Estevent. La mer n'absout personne.", "Des lions vont par ces grandes étendues. Leur port impose le respect, et la distance." },
     mysterious = { "{place}. Les rivières vont toutes à la mer. Ce qu'elles emportent, c'est une autre affaire.", "Clairsoleil : un nom bien lumineux, pour un lieu dont les grottes abritent un culte.", "{place}. À Poudremèche, tout s'achète. Même le silence, j'imagine, au bon tarif.", "Les bûcherons de Turner abattent des arbres. Un jour, on verra ce que le bois cachait.", "{place}. Les coyotes rôdent sur la plaine. Ils savent où finissent les imprudents." },
     jovial = { "{place}. Une arène chez les ogres ! J'applaudirai de très, très loin.", "Des hauts-trotteurs : tout en pattes et en croupion. Je me garde de juger, par solidarité.", "{place}. Un port plein de poudre et de marchands. Je retiens : ni pipe, ni bonne affaire.", "Des murlocs et des pirates sur la même côte ! Le bain de pieds attendra.", "Du terrain plat à n'en plus finir : mes genoux envoient leurs remerciements." },
@@ -257,7 +257,7 @@ home = {
         rough = { "Les arbres, l'eau qui bouge pas. Chez nous, on fiche la paix aux gens." }, noble = { "{place}. Parmi les miens, sous les arbres, chaque chose reprend sa juste mesure." },
         mysterious = { "{place}. Les miens se taisent fort bien. Nous avons de longues conversations." }, jovial = { "Parmi les miens ! Je promets de rester solennel[|le] au moins jusqu'au premier pont." } },
     [1454] = {
-        rough = { "Les tambours, la fumée, les miens. Rien à redire." }, noble = { "{place}. Les miens ont élevé ces palissades à force de bras ; j'en porte la fierté." },
+        rough = { "Les tambours, la fumée, les miens. Rien à redire." }, noble = { "{place}. Les miens vivent derrière ces palissades ; j'en porte la fierté." },
         mysterious = { "{place}. Chez nous, les tambours disent ce que les bouches taisent." }, jovial = { "L'arène, le cuir, les copains : chez les miens, même les câlins font mal !" } },
     [1456] = {
         rough = { "Les totems, le grand vent. Ici, mes sabots savent où aller." }, noble = { "{place}. Sur ces mesas, mon peuple se tient droit et ne plie devant aucun vent." },
@@ -271,7 +271,7 @@ enemy = {
         mysterious = { "{place}. Leurs canaux passent sous bien des fenêtres. J'écoute." }, jovial = { "{place}. De la pierre blanche, et moi au milieu : pour la discrétion, c'est réussi." } },
     [1455] = {
         rough = { "{place}. Chez les nains, sous leur montagne. Si ça tourne mal, la sortie est loin." }, noble = { "Leur grande forge inspire le respect, quoi qu'il m'en coûte de l'avouer." },
-        mysterious = { "{place}. Le fracas des marteaux couvre mon pas. Aimable à eux." }, jovial = { "Me voilà chez les nains ! Je bombe le torse et je prends l'air d'un tonneau." } },
+        mysterious = { "{place}. Le fracas des marteaux couvre mon pas. Aimable à eux." }, jovial = { "Me voilà chez les nains ! Je bombe le torse et je prends l'air [d'un brasseur|d'une brasseuse]." } },
     [1457] = {
         rough = { "{place}. Leur ville est si calme que mes pas font scandale." }, noble = { "Leur temple est beau. Il faudra m'en souvenir quand viendra la colère." },
         mysterious = { "{place}. Ils se croient à l'abri au bord de leurs eaux immobiles." }, jovial = { "Des elfes partout, et moi qui tente de marcher avec grâce. Quel spectacle." } },
@@ -282,7 +282,7 @@ enemy = {
         rough = { "{place}. Me voilà perché[|e] chez eux, sur des cordes. Si on me pousse, c'est long." }, noble = { "Leurs hauts plateaux respirent la paix. L'ennemi a donc aussi ce visage." },
         mysterious = { "{place}. Du haut de leurs mesas, ils voient loin. Pas forcément de près." }, jovial = { "Moi chez les taurens ! Je lève tant la tête que j'en oublie d'avoir peur." } },
     [1458] = {
-        rough = { "{place}. Leur trou à eux. Ça dégouline, je touche à rien." }, noble = { "Sous Lordaeron vivent des morts qui ont gardé leur volonté. J'en demeure troublé[|e]." },
+        rough = { "{place}. Leur ville du dessous. Ça dégouline de partout." }, noble = { "Sous Lordaeron vivent des morts qui ont gardé leur volonté. J'en demeure troublé[|e]." },
         mysterious = { "{place}. Leurs ascenseurs descendent bien bas. Leurs intentions aussi, peut-être." }, jovial = { "{place}. Je retiens mon souffle pour avoir l'air d'ici. Ça ne tiendra pas." } } },
 }
 
