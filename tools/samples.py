@@ -31,18 +31,22 @@ lua51.LuaRuntime = keep
 counts = {}
 for locale in "enUS frFR deDE esES ptBR ruRU koKR zhCN zhTW".split():
     fast.load(locale)(HERE / "samples.lua")
-    data = {"me": "", "tones": {}, "gestures": {}, "lines": {}, "pages": {}}
+    data = {"me": "", "she": "", "replies": {}, "tones": {}, "gestures": {}, "lines": {}, "pages": {}}
     roll = []
     for row in made[-1].eval("OUTPUT").encode("latin-1").decode("utf-8").split("\n"):
         kind, *cells = row.split("\t")
         if kind == "name":
-            data["me"] = cells[1]
+            data[cells[0]] = cells[1]
         elif kind in ("tone", "gesture"):
             data[kind + "s"][cells[0]] = cells[1]
+        elif kind == "reply":
+            if not LEFT_OUT.search(cells[2]):
+                data["replies"].setdefault(cells[1], []).append([cells[2], cells[3]])
         elif kind in ("line", "page"):
             into = data[kind + "s"].setdefault(cells[0], {}).setdefault(cells[1], [])
-            if cells[2] not in into and not LEFT_OUT.search(cells[2]):
-                into.append(cells[2])
+            what = cells[2:] if kind == "line" else cells[2]  # a line goes with the emote the addon gives it
+            if what not in into and not LEFT_OUT.search(cells[2]):
+                into.append(what)
         elif kind == "roll":
             roll.append(cells[0])
         elif kind == "count":

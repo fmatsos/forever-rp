@@ -28,7 +28,7 @@ for _, tone in ipairs(FRP.TONES) do
                 ForeverRPCharDB.encounters.stranger = nil
                 local prepared = FRP.prepareGesture(gesture, target)
                 assert(FRP.sendGesture(target, prepared), gesture)
-                put("line", tone, gesture, prepared.line)
+                put("line", tone, gesture, prepared.line, prepared.move or "")
             end
         end
     end
@@ -49,6 +49,19 @@ local function label(gesture) return FRP.tr(FRP.GESTURES[gesture].label) end
 for _, list in ipairs({ FRP.GESTURE_ORDER, FRP.ALONE_ORDER, FRP.SCENE_ORDER }) do
     for _, gesture in ipairs(list) do put("gesture", gesture, label(gesture)) end
 end
+-- What Brenna answers: she speaks too, to a dwarf she has just met.
+playerRace, playerSex = "Human", 3
+FRP.identity().name, FRP.identity().tone = she, "jovial"
+for _, gesture in ipairs({ "present", "greet", "toast", "battle", "victory", "farewell" }) do
+    for _ = 1, 16 do
+        ForeverRPCharDB.encounters.stranger = nil
+        local borin = { name = me, full = me, sex = 2, race = "Dwarf", class = "PALADIN", level = 20, guid = "stranger" }
+        local prepared = FRP.prepareGesture(gesture, borin)
+        assert(FRP.sendGesture(borin, prepared), gesture)
+        put("reply", "-", gesture, prepared.line, prepared.move or "")
+    end
+end
+put("name", "she", she)
 -- How many pieces the language holds, each one once.
 local n, seen = 0, {}
 local function count(t)

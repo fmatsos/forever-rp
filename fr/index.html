@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="fr" data-motion="off">
+<html lang="fr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forever RP : l'addon roleplay de World of Warcraft: Forever</title>
-<meta name="description" content="Une légende vivante, des gestes et un journal pour votre personnage, en neuf langues. Presque jamais deux fois la même phrase.">
+<title>Forever RP : donnez la parole à votre personnage dans World of Warcraft: Forever</title>
+<meta name="description" content="Un addon roleplay gratuit : un clic, et votre personnage joue, parle, tient son journal, devient une légende. En neuf langues.">
 <link rel="canonical" href="https://fmatsos.github.io/forever-rp/fr/">
 <link rel="alternate" hreflang="en" href="https://fmatsos.github.io/forever-rp/">
 <link rel="alternate" hreflang="fr" href="https://fmatsos.github.io/forever-rp/fr/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Forever RP">
-<meta property="og:description" content="Votre personnage a une histoire. Elle se raconte enfin.">
+<meta property="og:description" content="Votre personnage a une histoire. Donnez-lui la parole.">
 <meta property="og:url" content="https://fmatsos.github.io/forever-rp/fr/">
 <meta property="og:image" content="https://fmatsos.github.io/forever-rp/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -22,630 +22,456 @@
 @font-face { font-family: Almendra; src: url(../fonts/Almendra-Bold.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: Pagella; src: url(../fonts/pagella-regular.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Pagella; src: url(../fonts/pagella-italic.woff2) format("woff2"); font-style: italic; font-display: swap; }
-:root { --gold: #ffd100; --text: #f3e8d2; --dim: #cbb994; --emote: #ff9a5c; --ink: #2a1809; --dark: #15100b; --bar: 92px; color-scheme: dark; }
+:root { --gold: #ffd100; --emote: #ff9c60; --ink: #2a1809; color-scheme: dark;
+  --u: calc(min(100vh, 150vw) / 840); --floor: 17vh; --me: 35vw; --them: 62vw; }
+@supports (height: 1svh) { :root { --u: calc(min(100svh, 150vw) / 840); --floor: 17svh; } }
 *, *::before, *::after { box-sizing: border-box; }
-html { background: var(--dark); scroll-behavior: smooth; scroll-padding: 90px 0 var(--bar); scrollbar-width: thin; scrollbar-color: #9a7440 transparent; }
-html[data-motion="off"] { scroll-behavior: auto; }
-body { margin: 0; color: var(--text); font: 1.0625rem/1.55 Marcellus, "Palatino Linotype", Georgia, serif; overflow-x: hidden; }
-img { max-width: 100%; height: auto; display: block; }
-h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
-ul, ol { list-style: none; }
-a { color: var(--gold); }
-button, select { font: inherit; color: inherit; cursor: pointer; }
-[hidden] { display: none !important; }
+html { background: #15100b; scrollbar-width: thin; scrollbar-color: #9a7440 transparent; }
+body { margin: 0; color: #f6ecd8; font: 1.125rem/1.45 Marcellus, "Palatino Linotype", Georgia, serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol { margin: 0; padding: 0; font-weight: 400; } ul, ol { list-style: none; }
+img { display: block; } a { color: var(--gold); } button, select { font: inherit; color: inherit; cursor: pointer; }
+[hidden], html:not(.js) .js-only, .js .plain { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip.red { position: fixed; left: 16px; top: -100px; z-index: 50; }
-.skip.red:focus { top: 12px; }
 :focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 6px #000; }
-main:focus { outline: none; box-shadow: none; }
 
-/* the land behind everything, one a section */
-.lands, .land { position: fixed; inset: 0; }
-.lands { z-index: -1; overflow: hidden; background: #2a1a10; }
-.lands::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(8, 5, 3, .7)), linear-gradient(transparent 70%, rgba(8, 5, 3, .75)); }
-.land { opacity: 0; transition: opacity 1s; background-position: center; background-size: cover; }
-.land.on { opacity: 1; }
-.land img { width: 100%; height: 100%; object-fit: cover; }
-[data-motion="on"] .land { scale: 1.08; translate: 0 calc(var(--drift, 0) * -3%); }
-[data-motion="off"] .land { transition: none; }
+/* red buttons of the game */
+.red { display: inline-block; min-width: 140px; height: 48px; line-height: 46px; padding: 0 26px; border: 0 solid transparent; background: none; color: var(--gold); text-align: center; text-decoration: none; white-space: nowrap; text-shadow: 1px 1px 2px #000;
+  border-image: url(../assets/button.webp) 0 292 0 114 fill / 0 108px 0 43px stretch; }
+.red:hover { color: #fff; filter: brightness(1.3); } .red:active { border-image-source: url(../assets/button-pressed.webp); }
+.red.big { height: 62px; line-height: 60px; min-width: 230px; font-size: 1.5rem; border-image-width: 0 140px 0 55px; }
+.skip.red { position: fixed; left: 16px; top: -100px; z-index: 60; } .skip.red:focus { top: 12px; }
 
-.land[data-land="road"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 9, 3, .82), rgba(20, 9, 3, .62) 45%, transparent 75%); }
+/* the scenes */
+.beat { position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; isolation: isolate; }
+.land { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; } img.land, .land img { object-fit: cover; width: 100%; height: 100%; }
+#camp .land { background: #0b0f20; } #camp .land img { object-position: 30% 40%; }
+.beat::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(10, 6, 3, .82), rgba(10, 6, 3, .45) 26%, transparent 46%, transparent 66%, rgba(10, 6, 3, .75)); }
+.title { position: absolute; z-index: 5; left: 0; right: 0; top: 9.5vh; padding: 0 20px; text-align: center; text-shadow: 0 0 4px #000, 0 2px 3px #000, 0 0 24px #000; }
+h1 { font-size: clamp(3.6rem, 11vw, 8.5rem); line-height: 1; color: var(--gold); }
+.title h2 { font-size: clamp(2rem, min(4.6vw, 6.4vh), 3.6rem); line-height: 1.1; color: var(--gold); }
+.title p { margin-top: 12px; font-size: clamp(1.4rem, 2.8vw, 2.2rem); line-height: 1.25; }
+#road { --me: 24vw; } #road .title { left: 34vw; top: 19vh; }
+.hint { position: absolute; left: 44vw; bottom: calc(var(--floor) + 6vh); padding: 8px 18px; background: rgba(9, 10, 22, .88); border: 1px solid #a98a55; border-radius: 6px; }
+.walk .hint { animation: nudge 1.6s ease-in-out infinite; } @keyframes nudge { 50% { translate: 14px 0; } }
 
-/* the player's and the minimap's frames */
-.hud { position: fixed; inset: 0 0 auto; z-index: 20; height: 0; }
-.unit { position: absolute; left: 14px; top: 12px; width: 238px; height: 85px; background: url(../assets/unit.webp) 0 0 / 100% 100%; text-decoration: none; color: var(--gold); font-size: .875rem; line-height: 1; text-shadow: 1px 1px 1px #000; }
-.unit > * { position: absolute; left: 88px; width: 145px; text-align: center; font-weight: 400; }
-.unit img { left: 8px; top: 7px; width: 66px; height: 66px; border-radius: 50%; z-index: -1; }
-.unit b { top: 16px; }
-.unit .bar { color: #fff; font-size: .75rem; background-size: 100% 100%; }
-.unit .health { top: 36px; height: 18px; padding-top: 3px; background-image: url(../assets/health.webp); }
-.unit .mana { top: 57px; height: 12px; background-image: url(../assets/mana.webp); }
-.mini { position: absolute; right: 16px; top: 12px; width: 176px; }
-.zone { height: 27px; line-height: 27px; text-align: center; font-size: .875rem; color: var(--gold); background: url(../assets/zonebar.webp) 0 0 / 100% 100%; }
-.map { position: relative; width: 168px; height: 168px; margin: 2px auto 0; }
-.map::after { content: ""; position: absolute; inset: 0; background: url(../assets/minimap.webp) 0 0 / 100% 100%; }
-.map div { position: absolute; inset: 14px 10px 6px; border-radius: 50%; background: #2a1a10 center / cover; transition: background-image .8s; }
-.sun, .tongue { position: absolute; }
-.sun { left: -4px; top: 136px; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 50%; background: url(../assets/cycle.webp) 0 0 / 100% 100%, url(../assets/moon.webp) center / 33px no-repeat; }
-.sun[aria-pressed="true"] { background-image: url(../assets/cycle.webp), url(../assets/sun.webp); }
-.tongue { right: 0; top: 178px; left: 0; margin: 6px auto 0; width: max-content; padding: 3px 14px; background: rgba(14, 10, 7, .85); border: 1px solid #7a5a30; border-radius: 4px; font-size: .9375rem; }
+/* the actors: drawn from their feet, at one scale */
+.actor { position: absolute; left: var(--me); bottom: var(--floor); width: 0; height: 0; z-index: 2; }
+.actor::before { content: ""; position: absolute; left: calc(-75 * var(--u)); top: calc(-16 * var(--u)); width: calc(150 * var(--u)); height: calc(32 * var(--u)); background: radial-gradient(closest-side, rgba(0, 0, 0, .6), transparent); }
+.actor img, .actor .sprite { position: absolute; max-width: none; left: calc(var(--x) * var(--u)); top: calc(var(--y) * -1 * var(--u)); width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); }
+.sprite { background-repeat: no-repeat; } .actor.back .sprite { transform: scaleX(-1); transform-origin: calc(var(--x) * -1 * var(--u)) 0; }
+.actor.them { left: var(--them); } .actor.near { left: 56vw; } .actor.far { left: 74vw; }
+#camp .me { left: 20vw; }
+.bubble { position: absolute; z-index: 6; bottom: calc(var(--tall) * var(--u) + 26px); left: 0; translate: -50% 0; width: max-content; max-width: min(340px, 64vw); padding: 12px 18px; text-align: center; font-size: 1.25rem; line-height: 1.3; color: #fff; background: rgba(20, 24, 29, .95); border: 3px solid #aeb2b5; border-radius: 16px; box-shadow: 0 0 0 2px #000, 0 6px 18px rgba(0, 0, 0, .6); }
+.bubble::after { content: ""; position: absolute; left: 50%; bottom: -13px; width: 18px; height: 18px; rotate: 45deg; margin-left: -9px; background: #14181d; border: solid #aeb2b5; border-width: 0 3px 3px 0; }
+.walk .bubble { animation: pop .25s cubic-bezier(.3, 1.6, .6, 1); } @keyframes pop { from { opacity: 0; scale: .6; } }
 
-/* red buttons */
-.red { display: inline-block; min-width: 150px; height: 46px; line-height: 44px; padding: 0 26px; border: 0 solid transparent; background: none; color: var(--gold); text-align: center; text-decoration: none; white-space: nowrap; text-shadow: 1px 1px 2px #000;
-  border-image: url(../assets/button.webp) 0 292 0 114 fill / 0 104px 0 41px stretch; }
-.red:hover { color: #fff; filter: brightness(1.25); }
-.red:active { border-image-source: url(../assets/button-pressed.webp); }
-.actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
+/* the walk: scenes side by side behind a window that stays, moved by the scroll (site.js) */
+.walk main { height: var(--long, 700vh); }
+.walk .world { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; overflow: clip; }
+.walk .beat { position: absolute; top: 0; left: 0; width: 100vw; height: 100%; overflow: visible; will-change: transform; }
+.walk .beat > .land, .walk .beat::before { left: -45vh; right: -50vh; width: auto; mask-image: linear-gradient(90deg, transparent, #000 45vh); } .walk .beat > .land { width: calc(100vw + 95vh); }
+.walk .beat .me { display: none; }
+.walk #road .land, .walk #road::before { mask-image: none; }
+#walker { z-index: 10; }
 
-/* sections */
-section { min-height: 100vh; min-height: 100svh; padding: 110px 20px calc(var(--bar) + 60px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 60px; }
-.hero { align-items: flex-start; justify-content: center; gap: 0; max-width: 1120px; margin: auto; text-shadow: 0 0 14px #000, 0 1px 3px #000; }
-h1 { font: 400 clamp(3.4rem, 9vw, 7rem)/1 Marcellus, "Palatino Linotype", serif; color: var(--gold); text-shadow: 0 0 3px #000, 0 3px 0 #5b2d00, 0 5px 14px #000; }
-.pitch { font-size: clamp(1.5rem, 3.2vw, 2.3rem); line-height: 1.25; margin: 14px 0; color: #fff; }
-.lead { max-width: 34em; font-size: 1.125rem; }
-.chat { background: rgba(8, 6, 4, .66); border-radius: 4px; padding: 10px 14px; text-shadow: 1px 1px 1px #000; }
-.chat li, .chat p { color: var(--emote); line-height: 1.45; }
-.window .chat p { margin: 0; }
-.chat .sys { color: #ffff66; }
-.hero .chat { margin-top: 36px; width: min(100%, 640px); height: 178px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; font-size: 1rem; mask-image: linear-gradient(transparent, #000 34px); }
+/* what is around the screen */
+.hud { position: fixed; z-index: 30; inset: 0 0 auto; height: 0; }
+.unit { position: absolute; left: 14px; top: 10px; width: 224px; height: 80px; background: url(../assets/unit.webp) 0 0 / 100% 100%; color: var(--gold); text-decoration: none; text-shadow: 1px 1px 1px #000; }
+.unit > * { position: absolute; left: 83px; width: 136px; } .unit img { left: 7px; top: 6px; width: 63px; height: 63px; border-radius: 50%; z-index: -1; }
+.unit b { top: 13px; font-weight: 400; font-size: .9375rem; line-height: 1; text-align: center; }
+.unit .health { top: 34px; height: 17px; background: url(../assets/health.webp) 0 0 / 100% 100%; } .unit .mana { top: 54px; height: 11px; background: url(../assets/mana.webp) 0 0 / 100% 100%; }
+.target { left: 252px; opacity: 0; transition: opacity .3s; } .js .at-tavern .target { opacity: 1; }
+.tools { position: absolute; right: 14px; top: 14px; display: flex; align-items: center; gap: 12px; }
+.tongue { padding: 6px 14px; background: rgba(14, 10, 7, .85); border: 1px solid #7a5a30; border-radius: 4px; }
+.round { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: url(../assets/cycle.webp) 0 0 / 100% 100%, url(../assets/sun.webp) center / 35px no-repeat; } .still .round { background-image: url(../assets/cycle.webp), url(../assets/moon.webp); }
+.steps { position: fixed; z-index: 25; left: 0; right: 0; bottom: 0; height: 18px; display: flex; background: #0a0705; border-top: 2px solid #7a5a30; }
+.xp { position: absolute; inset: 0; background: linear-gradient(#b46ae0, #6a1f96); transform: scaleX(var(--xp, 0)); transform-origin: left; }
+.steps a { position: relative; flex: 1; border-right: 2px solid #7a5a30; } .steps a::before { content: ""; position: absolute; inset: -14px 0 0; }
+.steps span { position: absolute; bottom: 26px; left: 50%; translate: -50% 0; padding: 4px 12px; color: #fff; white-space: nowrap; background: rgba(9, 10, 22, .96); border: 1px solid #a98a55; border-radius: 5px; opacity: 0; pointer-events: none; }
+.steps a:hover span, .steps a:focus-visible span { opacity: 1; } .steps a:last-child span { left: auto; right: 8px; translate: 0; } .steps a:nth-child(2) span { left: 8px; translate: 0; }
+.credit { position: fixed; z-index: 26; right: 10px; bottom: 22px; font-size: .8125rem; color: #efe3cb; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 2px #000; }
 
-.window { position: relative; width: min(100%, 820px); padding: 58px 30px 30px; }
-.window.wide { width: min(100%, 980px); }
-.window::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(12, 8, 5, .8), rgba(12, 8, 5, .86)), url(../assets/rock.webp); opacity: .93; border-radius: 6px; }
-.window::after { content: ""; position: absolute; inset: -13px -2px -7px -13px; pointer-events: none; border: solid transparent; border-width: 95px; border-image: url(../assets/window.webp) 190 190 200 190 stretch; }
-.window h2 { position: absolute; z-index: 1; left: 24px; right: 24px; top: 3px; height: 23px; font-size: 1.0625rem; line-height: 23px; font-weight: 400; text-align: center; color: var(--gold); text-shadow: 1px 1px 1px #000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.window > * + p, .window p + *, .window ul, .window ol { margin-top: 16px; }
-h3 { color: var(--gold); font-weight: 400; font-size: 1.1875rem; }
-.window h3 { margin-top: 26px; }
-.note { font-size: .9375rem; color: var(--dim); }
-.window .note { margin-top: 18px; }
+/* the chat window */
+.chat { position: fixed; z-index: 24; left: 14px; bottom: 30px; width: min(27vw, 410px); }
+.tab { width: max-content; padding: 2px 16px; font-size: .9375rem; color: var(--gold); background: rgba(12, 9, 7, .8); border-radius: 8px 8px 0 0; }
+.log { height: 168px; overflow-y: auto; padding: 8px 12px; background: rgba(6, 5, 4, .68); border-radius: 0 6px 0 0; scrollbar-width: thin; scrollbar-color: #9a7440 transparent; font-size: 1.0625rem; line-height: 1.32; text-shadow: 1px 1px 1px #000; }
+.log p { color: var(--emote); margin-bottom: 3px; } .log .say { color: #fff; } .log .sys { color: #ffff70; }
+.walk .log p { animation: said .3s; } @keyframes said { from { opacity: 0; translate: -12px 0; } }
+.speech { display: flex; align-items: center; gap: 8px; padding: 4px 12px; font-size: .9375rem; background: rgba(12, 9, 7, .85); border-radius: 0 0 6px 6px; }
+select { min-height: 28px; flex: 1; background: #1d140d; border: 1px solid #6d4f2a; border-radius: 4px; }
 
-.controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
-.tones { display: flex; flex-wrap: wrap; gap: 6px; }
-.tones button, select { min-height: 34px; padding: 2px 14px; background: #1d140d; border: 1px solid #6d4f2a; border-radius: 4px; color: var(--dim); }
-.tones button[aria-pressed="true"] { background: linear-gradient(#7c0f08, #4a0502); border-color: #d9a441; color: var(--gold); }
-.scene { margin-top: 18px; }
-.tip { min-height: 92px; padding: 10px 14px; background: rgba(9, 10, 22, .94); border: 1px solid #a98a55; border-radius: 6px; box-shadow: 0 0 0 1px #000; }
-.tip b { display: block; font-weight: 400; color: #fff; font-size: 1.125rem; }
-.tip span { color: var(--emote); }
-.gestures { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-.window .gestures { margin-top: 12px; }
-.slot { position: relative; display: block; width: 52px; height: 52px; padding: 4px; border: 0; background: #0b0806; border-radius: 7px; }
+/* the tavern: the action bar */
+.bar { position: absolute; z-index: 12; left: 50%; bottom: 30px; translate: -50% 0; }
+.bar ul { position: relative; display: flex; gap: 6px; padding: 8px 11px; background: rgba(12, 8, 5, .9); border: 2px solid #7a5a30; border-radius: 6px; box-shadow: 0 0 0 1px #000, 0 2px 14px #000; }
+.bar ul::before, .bar ul::after { content: ""; position: absolute; bottom: -4px; width: 146px; height: 85px; background: url(../assets/gryphon.webp) 0 0 / 100% 100%; pointer-events: none; } .bar ul::before { right: calc(100% - 12px); } .bar ul::after { left: calc(100% - 12px); scale: -1 1; }
+.slot { position: relative; display: block; width: 58px; height: 58px; padding: 4px; border: 0; background: #0b0806; border-radius: 7px; } .slot img { width: 100%; height: 100%; border-radius: 5px; }
 .slot::after { content: ""; position: absolute; inset: 0; background: url(../assets/slot.webp) 0 0 / 100% 100%; }
-.slot img { width: 100%; height: 100%; border-radius: 5px; }
-.slot:hover img, .slot:focus-visible img, .slot[aria-current] img { filter: brightness(1.35); }
-.slot:hover::after, .slot[aria-current]::after { filter: sepia(1) saturate(5) brightness(1.3); }
-.play .chat { margin-top: 14px; }
-[data-log] { height: 150px; overflow-y: auto; margin: 0 !important; scrollbar-width: thin; scrollbar-color: #9a7440 transparent; }
+.slot:hover, .slot:focus-visible { filter: brightness(1.35); } .slot:active { scale: .94; }
+.slot span { position: absolute; z-index: 3; bottom: calc(100% + 10px); left: 50%; translate: -50% 0; padding: 5px 14px; white-space: nowrap; color: #fff; background: rgba(9, 10, 22, .96); border: 1px solid #a98a55; border-radius: 5px; opacity: 0; pointer-events: none; } .slot:hover span, .slot:focus-visible span { opacity: 1; }
+.thousand b { font-weight: 400; font-size: .8125rem; color: var(--gold); }
+.walk .slot.call { animation: call 1.1s ease-in-out infinite; } @keyframes call { 50% { box-shadow: 0 0 16px 5px var(--gold); } }
+.tones { display: flex; justify-content: center; gap: 5px; margin-bottom: 8px; }
+.tones button { min-height: 34px; padding: 2px 14px; background: rgba(20, 14, 9, .92); border: 1px solid #6d4f2a; border-radius: 4px; color: #dccbaa; } .tones [aria-pressed="true"] { background: linear-gradient(#8c140b, #4a0502); border-color: #e0ab4a; color: var(--gold); }
+.plain { position: absolute; bottom: 5vh; left: 0; right: 0; text-align: center; color: var(--emote); font-size: 1.375rem; padding: 0 20px; }
 
-.pieces { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.pieces li { padding: 14px; background: url(../assets/parchment.webp) center / cover; color: var(--ink); border: 2px solid #4b2f14; border-radius: 4px; font: 1.0625rem/1.4 Pagella, Georgia, serif; }
-.pieces b { display: block; font: 700 1.375rem/1.2 Almendra, serif; }
-.pieces q { quotes: none; display: block; min-height: 3em; margin: 4px 0 6px; font-style: italic; }
-.reps { margin-top: 12px; display: grid; gap: 8px; }
-.reps div { display: grid; grid-template-columns: 11em 1fr; align-items: center; gap: 12px; }
-.reps dt { text-align: right; }
-.reps dd { position: relative; height: 24px; line-height: 23px; padding-left: 10px; background: #0a0705; border: 1px solid #6d4f2a; border-radius: 3px; color: #fff; text-shadow: 1px 1px 2px #000, 0 0 2px #000; isolation: isolate; }
-.reps dd::before { content: ""; position: absolute; inset: 0 auto 0 0; z-index: -1; width: calc(var(--v) * 1%); border-radius: 2px; background: url(../assets/health.webp) 0 0 / 100% 100%; transform-origin: left; }
+/* a thousand greetings */
+.flood { position: fixed; z-index: 40; inset: 0; background: rgba(6, 4, 2, .82); display: grid; place-content: center; justify-items: center; gap: 22px; text-align: center; }
+.flood canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.flood p { padding: 26px 50px; background: radial-gradient(closest-side, rgba(6, 4, 2, .96) 60%, transparent); font-size: clamp(1.4rem, 3vw, 2.2rem); } .flood b { display: block; font-weight: 400; font-size: clamp(5rem, 15vw, 11rem); line-height: 1; color: var(--gold); text-shadow: 0 4px 0 #5b2d00, 0 0 30px #000; }
 
-.rolls { display: grid; gap: 22px; }
-.rolls figcaption { margin-bottom: 6px; }
-.rolls b { font-weight: 400; font-size: 1.75rem; color: var(--gold); }
-.rolls figure + figure b { color: #cfc6b6; }
-.grid { position: relative; }
-.grid canvas { display: block; width: 100%; aspect-ratio: 100 / 10; background: #0a0705; border: 1px solid #6d4f2a; }
-.grid .tip { position: absolute; z-index: 3; width: min(360px, 90%); min-height: 0; pointer-events: none; }
-.one { min-height: 1.6em; color: var(--emote); }
-.ranges { display: grid; gap: 14px; }
-.ranges [role="row"] { display: grid; grid-template-columns: 13em 1fr 14em; align-items: center; gap: 16px; }
-.ranges small { display: block; color: var(--dim); font-size: .875rem; }
-.track { position: relative; height: 22px; background: #0a0705 repeating-linear-gradient(90deg, transparent 0 calc(25% - 1px), #3a2a18 calc(25% - 1px) 25%); border: 1px solid #6d4f2a; border-radius: 3px; }
-.track i, .key i { background: linear-gradient(#d08cf5, #8f35c4); border-radius: 3px; }
-.track i { position: absolute; top: 2px; bottom: 2px; left: calc(var(--a) / 2 * 1%); width: calc((var(--b) - var(--a)) / 2 * 1%); }
-.track u { position: absolute; top: -4px; bottom: -4px; width: 3px; background: #fff; left: calc(var(--p) / 2 * 1%); }
-.scale { display: flex; justify-content: space-between; margin: 0 calc(14em + 16px) 0 calc(13em + 16px); font-size: .875rem; color: var(--dim); }
-.window .ranges + .scale { margin-top: 4px; }
-.key { font-size: .9375rem; color: var(--dim); }
-.key i, .key u { display: inline-block; vertical-align: middle; width: 26px; height: 12px; }
-.key u { width: 3px; height: 18px; background: #fff; margin-left: 14px; }
-.deeds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.deeds li { display: grid; grid-template-columns: 58px 1fr; column-gap: 12px; align-items: center; padding: 10px; background: rgba(0, 0, 0, .45); border: 1px solid #6d4f2a; border-radius: 6px; line-height: 1.3; }
-.deeds img { grid-row: 1 / 3; border-radius: 6px; border: 2px solid #a98a55; }
-.deeds b { font-weight: 400; font-size: 1.3125rem; color: var(--gold); align-self: end; }
-.deeds span { font-size: .9375rem; align-self: start; }
+/* the journal */
+.leaf { position: absolute; z-index: 6; right: 7vw; top: 25vh; width: min(520px, 46vw); min-height: 400px; padding: 46px 56px 34px 46px; background: url(../assets/page-right.webp) 0 0 / 100% 100%; color: var(--ink); font-family: Pagella, Georgia, serif; filter: drop-shadow(0 18px 26px #000); display: flex; flex-direction: column; }
+.leaf h3 { font: 700 2rem/1.1 Almendra, serif; color: #3b1505; } .leaf p { flex: 1; min-height: 5.6em; margin: 18px 0; font-size: 1.625rem; line-height: 1.4; font-style: italic; }
+.choice { display: flex; gap: 8px; } .choice button { flex: 1; min-height: 44px; border: 2px solid #6e4a22; border-radius: 5px; background: rgba(255, 240, 200, .35); color: #3b1505; } .choice button:hover { background: #5a1a0c; color: #ffe9b8; }
+.seal { position: absolute; right: 44px; top: 26px; width: 104px; height: auto; opacity: 0; } .sealed .seal { opacity: 1; } .walk .sealed .seal { animation: stamp .35s cubic-bezier(.5, 0, .9, .6); } @keyframes stamp { from { opacity: 0; scale: 2.6; rotate: -30deg; } }
+.walk .tossed { animation: toss .7s ease-in; } @keyframes toss { 60%, 99% { translate: -30vw 60vh; rotate: -70deg; scale: .2; opacity: 0; } }
 
-.book { display: grid; grid-template-columns: 1fr 1fr; width: min(100%, 1000px); filter: drop-shadow(0 18px 30px #000); color: var(--ink); font: 1.125rem/1.5 Pagella, Georgia, serif; }
-.page { min-height: 540px; padding: 52px 44px 52px 58px; background: url(../assets/page-left.webp) 0 0 / 100% 100%; }
-.page.right { padding: 52px 58px 52px 44px; background-image: url(../assets/page-right.webp); }
-.page h2, .page h3, .quest h2, .quest h3 { font: 700 1.75rem/1.15 Almendra, "Palatino Linotype", serif; color: #3b1505; margin-bottom: 14px; }
-.page li { margin-top: 10px; padding-left: 20px; position: relative; }
-.page li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 8px; rotate: 45deg; background: #6e2413; }
-.page.left ul { margin-top: 14px; }
-.ink button { min-height: 28px; padding: 0 9px; background: none; border-color: #6e4a22; color: var(--ink); font-size: 1rem; }
-.ink button[aria-pressed="true"] { background: #5a1a0c; color: #ffe9b8; border-color: #5a1a0c; }
-.draft { margin-top: 16px; min-height: 230px; color: #3a2410; font-style: italic; }
-.draft p + p { margin-top: 14px; }
-.turn { border: 0; background: none; color: #5a1a0c; text-decoration: underline; min-height: 32px; padding: 0; }
+/* the rumours */
+.facts { position: absolute; z-index: 6; left: 0; right: 0; top: 24vh; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 16px; }
+.facts li, .facts button { display: flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; background: rgba(12, 8, 5, .88); border: 2px solid #7a5a30; border-radius: 8px; color: #f6ecd8; } html:not(.js) .facts { top: 19vh; flex-direction: column; align-items: center; gap: 4px; } html:not(.js) .facts img { width: 28px; height: 28px; }
+.js .facts li { padding: 0; border: 0; background: none; }
+.facts img { width: 44px; height: 44px; border-radius: 5px; } .facts b { font-weight: 400; }
+.facts button:hover, .facts [aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+html:not(.js) .facts li::after { content: "→ " attr(data-rumour); color: var(--gold); }
 
-.says { width: 100%; border-collapse: collapse; }
-.says th, .says td { padding: 9px 10px; text-align: left; border-bottom: 1px solid #4b371e; font-weight: 400; vertical-align: top; }
-.says thead th { color: var(--gold); }
-.says tbody th { color: #b9b2a6; width: 34%; }
-.says td { color: #fff; }
-.tooltip { width: max-content; max-width: 100%; padding: 10px 16px; background: rgba(9, 10, 22, .94); border: 1px solid #a98a55; border-radius: 6px; }
-.tooltip b { color: #7fb8ff; font-weight: 400; } .tooltip em { color: var(--gold); font-style: normal; }
+/* the quest */
+.mark { position: absolute; z-index: 3; left: var(--them); bottom: calc(var(--floor) + 445 * var(--u)); translate: -50% 0; width: calc(26 * var(--u)); height: auto; } .walk .mark { animation: bob 1.6s ease-in-out infinite; } @keyframes bob { 50% { translate: -50% -10px; } }
+#install { --me: 40vw; --them: 56vw; } #install .them .bubble { left: auto; right: calc(70 * var(--u)); translate: 0; bottom: calc(345 * var(--u)); } #install .them .bubble::after { display: none; }
+.quest { position: absolute; z-index: 6; right: 5vw; top: 13vh; width: min(440px, 88vw); padding: 38px 48px 32px 38px; background: url(../assets/quest.webp) 0 0 / 100% 100%; color: var(--ink); font: 1.25rem/1.4 Pagella, Georgia, serif; filter: drop-shadow(0 16px 26px #000); }
+.quest h2 { font: 700 2.1rem/1.1 Almendra, serif; color: #3b1505; margin-bottom: 10px; } .quest ol { margin: 16px 0 20px; } .quest li { padding-left: 32px; margin-bottom: 8px; background: url(../assets/nub.webp) 4px 7px / 17px no-repeat; } .quest li.done { background: url(../assets/check.webp) 2px 4px / 22px no-repeat; }
+.quest code { font: 1.0625rem/1.3 Consolas, monospace; color: #5a1406; } .quest .red { font-family: Marcellus, serif; } .small { margin-top: 16px; font-size: 1.0625rem; } .quest a:not(.red) { color: #5a1406; }
 
-.spells { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; }
-.spells li { display: grid; grid-template-columns: 76px 1fr; column-gap: 16px; }
-.spells img { grid-row: 1 / 3; border-radius: 8px; border: 3px solid #a06a3e; box-shadow: 0 0 0 1px #000, 0 3px 8px #000; }
-.window .spells h3, .window .spells p { margin: 0; }
-.soon { color: #1eff00; }
-.steps { display: grid; gap: 14px; }
-.steps b, .tracker .done { color: var(--gold); font-weight: 400; }
-.steps b { display: block; font-size: 1.25rem; }
+footer { position: relative; z-index: 20; padding: 60px 20px 110px; background: #120d09; font-size: 1.125rem; } footer > * { max-width: 780px; margin: 0 auto; }
+footer h2 { font-size: 2rem; color: var(--gold); } footer li { margin-top: 14px; } footer b { color: var(--gold); font-weight: 400; } footer p { margin-top: 34px; font-size: 1rem; color: #cbb994; }
+.at-end .chat { visibility: hidden; }
 
-.quest { width: min(100%, 560px); padding: 56px 56px 50px 44px; background: url(../assets/quest.webp) 0 0 / 100% 100%; color: var(--ink); font: 1.125rem/1.5 Pagella, Georgia, serif; filter: drop-shadow(0 14px 24px #000); }
-.quest h3 { font-size: 1.375rem; margin: 20px 0 6px; }
-.quest ol { list-style: decimal; padding-left: 1.3em; }
-.quest code { font: 1rem/1.4 Consolas, monospace; color: #4a1206; }
-.quest .actions { font-family: Marcellus, serif; }
-.tracker li { padding: 3px 0 3px 30px; background: url(../assets/nub.webp) 4px 9px / 16px no-repeat; }
-.tracker .done { background-image: url(../assets/check.webp); }
-
-footer { padding: 30px 20px calc(var(--bar) + 40px); background: rgba(8, 5, 3, .9); font-size: .9375rem; color: var(--dim); }
-footer p { max-width: 860px; margin: 0 auto 10px; }
-
-/* the action bar: where to go, and the experience gained on the way */
-.actionbar { position: fixed; z-index: 20; left: 50%; bottom: 0; translate: -50% 0; padding: 0 0 8px; }
-.actionbar ul { position: relative; display: flex; gap: 5px; padding: 7px 10px; background: rgba(12, 8, 5, .9); border: 2px solid #7a5a30; border-radius: 6px; box-shadow: 0 0 0 1px #000, 0 2px 14px #000; }
-.actionbar ul::before, .actionbar ul::after { content: ""; position: absolute; bottom: -10px; width: 156px; height: 91px; background: url(../assets/gryphon.webp) 0 0 / 100% 100%; pointer-events: none; }
-.actionbar ul::before { right: calc(100% - 14px); }
-.actionbar ul::after { left: calc(100% - 14px); scale: -1 1; }
-.actionbar .slot span { position: absolute; z-index: 2; bottom: calc(100% + 24px); left: 50%; translate: -50% 0; padding: 4px 12px; white-space: nowrap; color: #fff; font-size: .9375rem; background: rgba(9, 10, 22, .96); border: 1px solid #a98a55; border-radius: 5px; opacity: 0; pointer-events: none; }
-.actionbar .slot:hover span, .actionbar .slot:focus-visible span { opacity: 1; }
-.xp { height: 11px; margin-bottom: 3px; background: #0a0705; border: 1px solid #7a5a30; border-radius: 3px; overflow: hidden; }
-.xp i { display: block; height: 100%; background: url(../assets/xp-experience.webp) 0 0 / auto 100%, #7a1fa2; transform: scaleX(var(--xp, 0)); transform-origin: left; }
-
-.credit { position: fixed; z-index: 19; right: 12px; bottom: 8px; padding: 2px 8px; font-size: .8125rem; color: #e8dcc4; background: rgba(8, 5, 3, .72); border-radius: 3px; }
-.small { margin-top: 16px; font-size: 1rem; }
-
-/* motion */
-[data-motion="on"].ready .enter { transition: opacity .7s, translate .8s cubic-bezier(.2, .9, .3, 1.1); }
-[data-motion="on"].ready .enter:not(.seen) { opacity: 0; translate: 0 50px; }
-[data-motion="on"].ready .reps dd::before { transition: transform 1.2s .4s; }
-[data-motion="on"].ready .enter:not(.seen) .reps dd::before { transform: scaleX(0); }
-[data-motion="on"] .chat .new { animation: said .35s; }
-@keyframes said { from { opacity: 0; translate: -14px 0; } }
-
-@media (max-width: 1380px) { .hud { height: 100px; background: linear-gradient(rgba(8, 5, 3, .97) 80%, transparent); } .map, .zone { display: none; } .mini { width: auto; display: flex; align-items: center; gap: 10px; } .sun, .tongue { position: static; margin: 0; } }
-@media (max-width: 1200px) { .credit { left: 260px; right: 160px; bottom: auto; top: 8px; text-align: center; background: none; z-index: 21; pointer-events: none; } }
-@media (max-width: 760px) {
-  .land[data-land="road"]::after { background: rgba(20, 9, 3, .66); }
-  :root { --bar: 78px; }
-  .hud { height: 82px; background: rgba(12, 8, 5, .97); }
-  .credit { right: 0; left: 0; bottom: auto; top: 62px; text-align: center; font-size: .75rem; padding: 0; }
-  .unit { width: 168px; height: 60px; left: 6px; top: 1px; font-size: .75rem; }
-  .unit > * { left: 62px; width: 102px; } .unit img { left: 5px; top: 5px; width: 47px; height: 47px; } .unit b { top: 11px; }
-  .unit .bar { font-size: 0; } .unit .health { top: 26px; height: 12px; } .unit .mana { top: 40px; height: 8px; }
-  .mini { top: 10px; right: 10px; }
-  section { padding: 96px 14px calc(var(--bar) + 40px); }
-  .window { padding: 74px 16px 22px; }
-  .window h2 { white-space: normal; height: auto; top: 30px; left: 14px; right: 14px; line-height: 1.25; font-size: 1.1875rem; }
-  .pieces, .deeds, .spells, .book { grid-template-columns: 1fr; }
-  .reps div { grid-template-columns: 1fr; gap: 2px; } .reps dt { text-align: left; }
-  .ranges [role="row"] { grid-template-columns: 1fr; gap: 6px; }
-  .window .scale { margin-left: 0; margin-right: 0; }
-  .grid canvas { aspect-ratio: 40 / 25; }
-  .page { min-height: 0; padding: 40px 34px; } .quest { padding: 46px 34px 40px 28px; }
-  .says tbody th { width: 38%; } .says th, .says td { padding: 8px 5px; }
-  .actionbar ul { gap: 2px; padding: 4px 5px; } .actionbar ul::before, .actionbar ul::after { display: none; }
-  .actionbar .slot { width: clamp(38px, 12.4vw, 46px); height: clamp(38px, 12.4vw, 46px); }
+@media (max-width: 1180px) { #install { --me: 27vw; --them: 45vw; } .quest { right: 3vw; width: min(410px, 88vw); } .bar ul::before, .bar ul::after { display: none; } .at-tavern .bar { left: auto; right: 14px; translate: 0; } }
+@media (max-width: 860px) {
+  :root { --floor: 300px; --me: 24vw; --them: 70vw; --u: calc(min(100vh, 150vw) / 900); }
+  @supports (height: 1svh) { :root { --u: calc(min(100svh - 300px, 118vw) / 700); } }
+  .unit { width: 150px; height: 54px; left: 6px; top: 6px; } .unit > * { left: 56px; width: 91px; } .unit img { left: 5px; top: 4px; width: 42px; height: 42px; } .unit b { top: 8px; font-size: .8125rem; } .unit .health { top: 23px; height: 11px; } .unit .mana { top: 36px; height: 8px; } .target { display: none; }
+  .tools { right: 8px; top: 8px; gap: 6px; } .tools .red { min-width: 0; padding: 0 16px; height: 42px; line-height: 40px; border-image-width: 0 60px 0 26px; } .tongue { padding: 5px 8px; font-size: .9375rem; } .round { width: 38px; height: 38px; }
+  .title { top: 78px; } #road .title { left: 0; top: 96px; } .hint { left: 44vw; right: 8px; bottom: 330px; } #install .them .bubble { display: none; } .at-end .unit { visibility: hidden; }
+  .chat { left: 6px; right: 6px; width: auto; bottom: 24px; } .tab, .speech { display: none; } .log { height: 104px; border-radius: 6px; font-size: 1rem; }
+  .bar, .at-tavern .bar { left: 6px; right: 6px; bottom: 134px; } .bar ul { justify-content: center; flex-wrap: wrap; gap: 4px; padding: 5px; } .bar ul { flex-wrap: nowrap; } .slot { width: calc((100vw - 60px) / 8); height: calc((100vw - 60px) / 8); max-width: 54px; max-height: 54px; padding: 3px; } .thousand b { font-size: .6875rem; } .tones { margin-bottom: 5px; gap: 4px; } .tones button { padding: 0 9px; }
+  .bubble { font-size: 1.125rem; padding: 9px 13px; max-width: 58vw; } .them .bubble { translate: -68% 0; } .me .bubble, #walker .bubble { translate: -32% 0; } .them .bubble::after { left: 68%; } #walker .bubble::after, .me .bubble::after { left: 32%; }
+  .leaf { left: 12px; right: 12px; width: auto; top: 150px; min-height: 0; padding: 30px 40px 26px 28px; } .leaf p { font-size: 1.25rem; min-height: 5em; margin: 10px 0; } .seal { width: 74px; right: 34px; top: 14px; } #camp { --floor: 150px; } #camp .me { left: 22vw; }
+  .facts { top: 158px; gap: 6px; } .facts b { font-size: 1rem; } .facts img { width: 32px; height: 32px; } #town { --floor: 150px; } .actor.near { left: 52vw; } .actor.far { left: 82vw; }
+  .quest { right: 50%; translate: 50% 0; top: 74px; padding: 26px 40px 22px 28px; font-size: 1.125rem; } .quest h2 { font-size: 1.75rem; } .quest ol { margin: 10px 0 12px; } #install { --floor: 40px; --me: 22vw; --them: 72vw; } .at-install .chat { display: none; }
+  .credit { bottom: 20px; right: 0; left: 0; text-align: center; font-size: .75rem; z-index: 23; } .chat { bottom: 40px; } .bar, .at-tavern .bar { bottom: 150px; }
 }
-@media (min-width: 761px) and (max-width: 900px) { .actionbar ul::before, .actionbar ul::after { width: 100px; height: 58px; } }
 
 </style>
 <script>
-try { var m = localStorage.getItem("site-motion"); } catch (e) {}
-document.documentElement.dataset.motion = m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on");
+/* the walk is for those who let things move; the others, and pages without script, get the same scenes one under the other */
+(() => { let m; try { m = localStorage.getItem("site-motion"); } catch (e) { /* private browsing */ }
+const moves = (m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on")) === "on";
+document.documentElement.classList.add("js", moves ? "walk" : "still"); })();
 </script>
 </head>
 <body data-root="../">
-<a class="skip red" href="#main">Aller au contenu</a>
-
-<div class="lands" aria-hidden="true">
-<picture class="land on" data-land="road">
-<source type="image/avif" media="(max-width: 700px)" srcset="../assets/road-960.avif">
-<source type="image/avif" srcset="../assets/road-1920.avif">
-<img src="../assets/road-1920.webp" alt="" width="1920" height="738" fetchpriority="high">
-</picture>
-<div class="land" data-land="hall"></div><div class="land" data-land="world"></div><div class="land" data-land="barrow"></div><div class="land" data-land="isle"></div><div class="land" data-land="jungle"></div><div class="land" data-land="dalaran"></div><div class="land" data-land="coast"></div>
-</div>
-
-<p class="credit">Images du jeu © Blizzard Entertainment, Inc.</p>
+<a class="skip red" href="#install">Aller au téléchargement</a>
 
 <header class="hud">
-<a class="unit" href="#top"><img src="../assets/own-emblem.webp" alt="" width="192" height="192"><b>Forever RP</b><span class="bar health">Roleplay</span><span class="bar mana">9 langues</span></a>
-<div class="mini">
-<p class="zone" aria-hidden="true" data-zone>Forever RP</p>
-<div class="map" aria-hidden="true"><div data-map></div></div>
-<button type="button" class="sun" data-motion-toggle aria-pressed="true" hidden><span class="sr-only">Animations</span></button>
+<a class="unit" href="#road"><img src="../assets/borin-face.webp" alt="" width="160" height="160"><b>Borin</b><i class="health"></i><i class="mana"></i><span class="sr-only">, retour au début</span></a>
+<div class="unit target" aria-hidden="true"><img src="../assets/brenna-face.webp" alt="" width="160" height="160"><b>Brenna</b><i class="health"></i><i class="mana"></i></div>
+<div class="tools">
 <a class="tongue" href="../" lang="en" hreflang="en">English</a>
+<button type="button" class="round js-only" data-motion aria-pressed="true"><span class="sr-only">Animations</span></button>
+<a class="red" href="#install">Installer</a>
 </div>
 </header>
 
-<main id="main" tabindex="-1">
+<main id="main">
+<div class="world">
 
-<section id="top" data-part="road" data-name="Forever RP" class="hero">
-<h1>Forever RP</h1>
-<p class="pitch">Votre personnage a une histoire.<br>Elle se raconte enfin.</p>
-<p class="lead">Un addon roleplay pour World of Warcraft: Forever. Il tire une légende de ce que vous avez vraiment fait en jeu, et vous aide à jouer vos rencontres sans rien taper.</p>
-<p class="actions"><a class="red" href="https://github.com/fmatsos/forever-rp/releases/latest">Télécharger</a> <a class="red" href="#gestures">L'entendre parler</a></p>
-<div class="chat" role="group" aria-label="Des répliques de l'addon, dans ses neuf langues"><ul data-hero-chat>
-<li lang="en">Borin steps forward to meet Brenna: "Ho there, and a good day to you!"</li>
-<li lang="de">Borin hebt Brenna wortlos das Trinkhorn entgegen, mit schiefem Grinsen.</li>
-<li lang="es">Borin dibuja un círculo en el aire como despedida para Brenna.</li>
-<li lang="pt-BR">Borin faz uma dancinha ao ver Brenna.</li>
-<li lang="ru">Борин склоняет голову в знак приветствия и басит: «Борин, из Каз Модана. И тем горжусь».</li>
-<li lang="ko">보린 브렌나에게 손을 번쩍 들어 보인다. 그러고는 스스럼없이 말한다. “뭐 필요한 거 있으면 말해.”</li>
-<li lang="zh-Hans">博林以指尖蘸酒朝布伦娜虚画了一个记号。</li>
-<li lang="zh-Hant">博林裝模作樣地抹著淚向布倫娜道謝：「太夠意思啦，下一輪我的！」</li>
-<li lang="fr">Borin applaudit Brenna à tout rompre : « Vite, un barde, avant que j'oublie les détails ! »</li>
-</ul></div>
+<section class="beat" id="road" data-name="La route">
+<picture class="land"><source type="image/avif" srcset="../assets/road-1920.avif"><img src="../assets/road-1920.webp" alt="" width="1920" height="738" fetchpriority="high"></picture>
+<div class="title"><h1>Forever RP</h1><p>Votre personnage a une histoire.<br>Donnez-lui la parole.</p></div>
+<div class="actor me" data-actor="borin" aria-hidden="true"><img src="../assets/actors/still-borin-wave.webp" alt="" width="283" height="494" style="--x:-115;--y:475;--w:283;--h:494"></div>
+<p class="hint js-only" aria-hidden="true">Défilez : Borin se met en route</p>
 </section>
 
-<section id="gestures" data-part="hall" data-name="Gestes">
-<div class="window enter">
-<h2>Un clic, une réplique bien à vous</h2>
-<p>Ciblez quelqu'un : une petite barre propose ce qui convient au moment. Survolez pour lire la réplique, cliquez pour la jouer, avec une emote qui anime votre personnage. Rien n'est jamais dit sans votre demande.</p>
-<div class="play" data-play>
-<div class="controls">
-<div class="tones" role="group" aria-label="Ton du personnage"><button type="button" data-tone="noble" aria-pressed="true">Noble</button><button type="button" data-tone="rough" aria-pressed="false">Rustre</button><button type="button" data-tone="mysterious" aria-pressed="false">Mystérieux</button><button type="button" data-tone="jovial" aria-pressed="false">Jovial</button></div>
-<label>Langue <select data-locale><option value="enUS" lang="en">English</option><option value="frFR" lang="fr" selected>Français</option><option value="deDE" lang="de">Deutsch</option><option value="esES" lang="es">Español</option><option value="ptBR" lang="pt-BR">Português</option><option value="ruRU" lang="ru">Русский</option><option value="koKR" lang="ko">한국어</option><option value="zhCN" lang="zh-Hans">简体中文</option><option value="zhTW" lang="zh-Hant">繁體中文</option></select></label>
+<section class="beat" id="tavern" data-name="La grande salle">
+<img class="land" src="../assets/hall-1920.webp" alt="" width="1920" height="737" loading="lazy">
+<div class="title"><h2>Un clic : il joue, il parle</h2></div>
+<div class="actor me" data-actor="borin" aria-hidden="true"><img src="../assets/actors/still-borin-stand.webp" alt="" width="213" height="353" style="--x:-106;--y:334;--w:213;--h:353"></div>
+<div class="actor them" data-actor="brenna" aria-hidden="true"><img src="../assets/actors/still-brenna-stand.webp" alt="" width="122" height="417" style="--x:-66;--y:406;--w:122;--h:417"></div>
+<div class="bar js-only">
+<div class="tones" role="group" aria-label="Le ton de Borin"><button type="button" data-tone="noble" aria-pressed="true">Noble</button><button type="button" data-tone="rough" aria-pressed="false">Rustre</button><button type="button" data-tone="mysterious" aria-pressed="false">Mystérieux</button><button type="button" data-tone="jovial" aria-pressed="false">Jovial</button></div>
+<ul><li><button type="button" class="slot" data-gesture="greet"><img src="../assets/icon-greet.webp" alt="" width="64" height="64"><span>Saluer</span></button></li><li><button type="button" class="slot" data-gesture="present"><img src="../assets/icon-present.webp" alt="" width="64" height="64"><span>Se présenter</span></button></li><li><button type="button" class="slot" data-gesture="toast"><img src="../assets/icon-toast.webp" alt="" width="64" height="64"><span>Lever son verre</span></button></li><li><button type="button" class="slot" data-gesture="thanks"><img src="../assets/icon-thanks.webp" alt="" width="64" height="64"><span>Remercier</span></button></li><li><button type="button" class="slot" data-gesture="battle"><img src="../assets/icon-battle.webp" alt="" width="64" height="64"><span>Avant le combat</span></button></li><li><button type="button" class="slot" data-gesture="victory"><img src="../assets/icon-victory.webp" alt="" width="64" height="64"><span>Après le combat</span></button></li><li><button type="button" class="slot" data-gesture="farewell"><img src="../assets/icon-farewell.webp" alt="" width="64" height="64"><span>Prendre congé</span></button></li><li><button type="button" class="slot thousand" data-thousand><b>×1000</b><span>Mille saluts</span></button></li></ul>
 </div>
-<div class="scene">
-<div class="tip" data-tip><b data-tip-name>Choisissez un geste</b><span data-tip-line>Sa réplique s'affiche ici, puis part dans la discussion au clic.</span></div>
-<ul class="gestures"><li><button type="button" class="slot" data-gesture="present"><img src="../assets/icon-present.webp" alt="" width="64" height="64"><span class="sr-only">Se présenter</span></button></li><li><button type="button" class="slot" data-gesture="greet"><img src="../assets/icon-greet.webp" alt="" width="64" height="64"><span class="sr-only">Saluer</span></button></li><li><button type="button" class="slot" data-gesture="friend"><img src="../assets/icon-friend.webp" alt="" width="64" height="64"><span class="sr-only">Retrouvailles</span></button></li><li><button type="button" class="slot" data-gesture="toast"><img src="../assets/icon-toast.webp" alt="" width="64" height="64"><span class="sr-only">Lever son verre</span></button></li><li><button type="button" class="slot" data-gesture="battle"><img src="../assets/icon-battle.webp" alt="" width="64" height="64"><span class="sr-only">Avant le combat</span></button></li><li><button type="button" class="slot" data-gesture="victory"><img src="../assets/icon-victory.webp" alt="" width="64" height="64"><span class="sr-only">Après le combat</span></button></li><li><button type="button" class="slot" data-gesture="thanks"><img src="../assets/icon-thanks.webp" alt="" width="64" height="64"><span class="sr-only">Remercier</span></button></li><li><button type="button" class="slot" data-gesture="farewell"><img src="../assets/icon-farewell.webp" alt="" width="64" height="64"><span class="sr-only">Prendre congé</span></button></li><li><button type="button" class="slot" data-gesture="npc"><img src="../assets/icon-npc.webp" alt="" width="64" height="64"><span class="sr-only">Saluer</span></button></li><li><button type="button" class="slot" data-gesture="rest"><img src="../assets/icon-rest.webp" alt="" width="64" height="64"><span class="sr-only">Se reposer</span></button></li><li><button type="button" class="slot" data-gesture="look"><img src="../assets/icon-look.webp" alt="" width="64" height="64"><span class="sr-only">Regarder autour de soi</span></button></li><li><button type="button" class="slot" data-gesture="tend"><img src="../assets/icon-tend.webp" alt="" width="64" height="64"><span class="sr-only">Soigner son équipement</span></button></li><li><button type="button" class="slot" data-gesture="think"><img src="../assets/icon-think.webp" alt="" width="64" height="64"><span class="sr-only">Se perdre dans ses pensées</span></button></li></ul>
-</div>
-<div class="chat"><div role="log" aria-live="polite" aria-label="Discussion" data-log tabindex="0"><p class="sys">Borin, un nain, croise Brenna au Loch Modan, par un après-midi clair.</p></div></div>
-</div>
-<noscript><p>Cette démonstration a besoin de JavaScript.</p></noscript>
-<p class="note">De vraies répliques, tirées d'avance par l'addon lui-même et rejouées ici. En jeu, elles suivent aussi l'heure, le temps qu'il fait, votre équipement, votre classe et la personne en face.</p>
-</div>
-
-<div class="window enter">
-<h2>Trois morceaux, assemblés au hasard</h2>
-<p>Il n'y a pas de liste de phrases toutes faites. Chaque réplique se construit sur le moment.</p>
-<ol class="pieces">
-<li><b>Acte</b><q>s'arrête devant Aldric</q><span>Toujours là</span></li>
-<li><b>Manière</b><q>et dit en roulant les r</q><span>Comment il le fait</span></li>
-<li><b>Parole</b><q>« T'es pas du coin, toi. »</q><span>Ce qu'il dit</span></li>
-</ol>
-<h3>La retenue fait partie du tirage</h3>
-<dl class="reps">
-<div><dt>Acte et parole</dt><dd style="--v:35">35 %</dd></div>
-<div><dt>Acte seul</dt><dd style="--v:30">30 %</dd></div>
-<div><dt>Acte et manière</dt><dd style="--v:28">28 %</dd></div>
-<div><dt>Les trois</dt><dd style="--v:7">7 %</dd></div>
-</dl>
-<p class="note">Parts approximatives envers un autre joueur, avec les réglages de départ.</p>
-</div>
+<p class="plain">Borin lève la main en signe de paix vers Brenna : « Bonjour à vous. »</p>
 </section>
 
-<section id="variety" data-part="world" data-name="Variété">
-<div class="window wide enter">
-<h2>Mille salutations, pas une en double</h2>
-<p>Le même nain, la même Brenna, le même lieu, la même heure. Nous avons demandé à l'addon de la saluer 1 000 fois d'affilée. Chaque case est une de ces répliques, allumée quand elle ne ressemble à aucune des précédentes.</p>
-<div class="rolls">
-<figure>
-<figcaption><b><span data-count>1 000</span> / 1 000</b> répliques différentes avec Forever RP</figcaption>
-<div class="grid" data-grid><canvas role="img" aria-label="1 000 cases, toutes allumées : 1 000 répliques différentes"></canvas><div class="tip" data-grid-tip hidden></div></div>
-</figure>
-<figure>
-<figcaption><b>30 / 1 000</b> au mieux, avec une liste de 30 phrases toutes faites</figcaption>
-<div class="grid" data-grid-list><canvas role="img" aria-label="1 000 cases, dont 30 allumées"></canvas></div>
-</figure>
-</div>
-<p class="actions"><button type="button" class="red" data-reroll hidden>En lire une au hasard</button></p>
-<p class="one" role="status" data-one></p>
-<p class="note">Mesuré hors du jeu dans 3 321 situations (neuf langues, quatre tons) : 3 314 d'entre elles ont donné 1 000 textes différents sur 1 000, et la pire 963. Il s'agit de la version en développement : la 0.5.2 ne retient pas encore ce qui a déjà été dit.</p>
-</div>
-
-<div class="window wide enter">
-<h2>Jusqu'où va le hasard</h2>
-<p>Textes différents que les règles permettent, pour un personnage, dans un ton, en un lieu et à une heure.</p>
-<div class="ranges" role="table" aria-label="Textes différents par genre">
-<div role="row"><span role="rowheader">Un geste envers quelqu'un</span><span role="cell" class="track" style="--a:58;--b:78;--p:19"><i></i><u></u></span><span role="cell">58 000 à 78 000<small>cas le plus pauvre : 19 000</small></span></div>
-<div role="row"><span role="rowheader">Un geste sans personne</span><span role="cell" class="track" style="--a:27;--b:127;--p:2"><i></i><u></u></span><span role="cell">27 000 à 127 000<small>cas le plus pauvre : 2 000, sous une tempête de sable</small></span></div>
-<div role="row"><span role="rowheader">Une page du journal</span><span role="cell" class="track" style="--a:100;--b:190;--p:30"><i></i><u></u></span><span role="cell">100 000 à 190 000<small>cas le plus pauvre : 30 000</small></span></div>
-</div>
-<p class="scale" aria-hidden="true"><span>0</span><span>100 000</span><span>200 000</span></p>
-<p class="key" aria-hidden="true"><i></i> cas habituels <u></u> cas le plus pauvre</p>
-<ul class="deeds">
-<li><img src="../assets/own-emblem.webp" alt="" width="192" height="192" loading="lazy"><b>6 à 9 millions</b><span>de textes possibles par langue</span></li>
-<li><img src="../assets/own-writing.webp" alt="" width="192" height="192" loading="lazy"><b>Plus de 3 000</b><span>morceaux à tirer par langue</span></li>
-<li><img src="../assets/own-legend.webp" alt="" width="192" height="192" loading="lazy"><b>Environ 1 500</b><span>faits pour votre légende</span></li>
-<li><img src="../assets/own-encounters.webp" alt="" width="192" height="192" loading="lazy"><b>717</b><span>habitants du monde à qui l'on parle autrement</span></li>
-<li><img src="../assets/own-places.webp" alt="" width="192" height="192" loading="lazy"><b>Environ 600</b><span>lieux-dits que le journal sait raconter</span></li>
-<li><img src="../assets/own-identity.webp" alt="" width="192" height="192" loading="lazy"><b>285</b><span>pièces d'équipement célèbres, remarquées</span></li>
-</ul>
-<p class="note">Deux textes comptent comme différents dès qu'un mot ou l'ordre de deux morceaux change : la plupart sont des variations, gardées pour quand les répliques simples ont servi. Combinaisons comptées avant les derniers ajouts de textes ; chiffres de la version en développement.</p>
-</div>
-</section>
-
-<section id="journal" data-part="barrow" data-name="Journal">
-<div class="book enter">
-<div class="page left">
-<h2>Un journal qui s'écrit seul, puis vous attend</h2>
-<p>Une page par jour de jeu. L'addon note ce qu'il a vu arriver, à la première personne et dans le ton de votre personnage : une contrée nouvelle, une mort, une fête, une rencontre en chemin.</p>
-<ul>
-<li><b>Gardez</b>, <b>changez</b> ou <b>jetez</b> : rien n'est partagé avant cela.</li>
-<li><b>Lisez-le à voix haute</b>, avec les gestes qui conviennent.</li>
-<li><b>Confiez des pages</b> à un autre joueur, ou envoyez-les par lettre.</li>
-<li><b>Prochaine version :</b> quelque 350 longues histoires ont leur fil, du premier pas au dernier.</li>
-</ul>
-</div>
-<div class="page right">
+<section class="beat" id="camp" data-name="Le bivouac">
+<picture class="land"><source type="image/avif" srcset="../assets/camp.avif"><img src="../assets/camp.webp" alt="" width="1355" height="968" loading="lazy"></picture>
+<div class="title"><h2>Le soir, son journal s'écrit</h2></div>
+<div class="actor me" data-actor="borin" aria-hidden="true"><img src="../assets/actors/still-borin-sit.webp" alt="" width="257" height="227" style="--x:-65;--y:201;--w:257;--h:227"></div>
+<div class="leaf" data-leaf>
 <h3>Douzième jour</h3>
-<div class="tones ink" role="group" aria-label="Ton du journal" data-page-tones><button type="button" data-tone="noble" aria-pressed="true">Noble</button><button type="button" data-tone="rough" aria-pressed="false">Rustre</button><button type="button" data-tone="mysterious" aria-pressed="false">Mystérieux</button><button type="button" data-tone="jovial" aria-pressed="false">Jovial</button></div>
-<div class="draft" data-pages aria-live="polite"><p>Loch Modan. Me voici dans ces terres, et je tâche de les fouler avec égards.</p><p>J'ai échangé quelques politesses avec Brenna. Le monde en est un peu moins rude.</p><p>Loch Modan. La mort m'y a pris, puis rendu. Je n'en tire ni honte ni fierté.</p></div>
-<button type="button" class="turn" data-turn hidden>Une autre page</button>
-</div>
-</div>
-</section>
-
-<section id="legend" data-part="isle" data-name="Légende">
-<div class="window enter">
-<h2>Vos hauts faits, tels que le monde les raconte</h2>
-<p>Jamais « Forge 285 ». Ce que vous avez fait devient ce que l'on dit de vous, et <i>Pourquoi ?</i> montre d'où vient chaque ligne.</p>
-<table class="says">
-<thead><tr><th scope="col">Ce que le jeu sait</th><th scope="col">Ce que l'on raconte</th></tr></thead>
-<tbody>
-<tr><th scope="row">Forge 285</th><td>Ses lames se reconnaissent au premier coup d'œil.</td></tr>
-<tr><th scope="row">Pêche 225</th><td>On raconte ses prises dans les tavernes.</td></tr>
-<tr><th scope="row">Exalté, Forgefer</th><td>Les nains de Forgefer le comptent parmi les leurs.</td></tr>
-<tr><th scope="row">La Prison, nettoyée</th><td>On dit qu'il a remis de l'ordre dans la Prison de Hurlevent.</td></tr>
-<tr><th scope="row">Une quête de Dun Morogh</th><td>Il a rapporté le croc de Vagash, et les troupeaux de Dun Morogh dorment mieux.</td></tr>
-</tbody>
-</table>
-<p class="tooltip"><b>Borin</b> <em>le Maître forgeron</em><br>Nul ne doute qu'il soit droit et loyal.</p>
-<p class="note">Lignes données par l'addon pour un nain inventé, de niveau 48. Votre légende reste chez vous pour l'instant : les autres joueurs ne la voient pas encore.</p>
+<p data-ink aria-live="polite">J'ai échangé quelques politesses avec Brenna. Le monde en est un peu moins rude.</p>
+<img class="seal" src="../assets/seal.webp" alt="" width="256" height="256" loading="lazy">
+<div class="choice js-only"><button type="button" data-keep>Garder</button><button type="button" data-rewrite>Réécrire</button><button type="button" data-toss>Jeter</button></div>
 </div>
 </section>
 
-<section id="more" data-part="jungle" data-name="En chemin">
-<div class="window wide enter">
-<h2>Même quand personne d'autre ne l'a</h2>
-<ul class="spells">
-<li><img src="../assets/own-alone.webp" alt="" width="192" height="192" loading="lazy"><h3>Sans personne</h3><p>Arrêtez-vous : se reposer, regarder autour de soi, soigner son équipement, subir la pluie.</p></li>
-<li><img src="../assets/own-scenes.webp" alt="" width="192" height="192" loading="lazy"><h3>Petites scènes</h3><p>Trois temps, un clic chacun : une halte, une soirée à l'auberge, un verre partagé, un départ.</p></li>
-<li><img src="../assets/own-gestures.webp" alt="" width="192" height="192" loading="lazy"><h3>Réponses</h3><p>Quelqu'un vous adresse une emote : la barre propose de quoi répondre.</p></li>
-<li><img src="../assets/own-inn.webp" alt="" width="192" height="192" loading="lazy"><h3>Visages familiers</h3><p>Un aubergiste vu trois jours différents n'est plus salué comme un inconnu.</p></li>
-<li><img src="../assets/own-notes.webp" alt="" width="192" height="192" loading="lazy"><h3>Rencontres</h3><p>L'infobulle rappelle où et quand vous vous êtes vus. <span class="soon">Prochaine version</span> Notez les joueurs croisés, écrivez un mot sur eux.</p></li>
-<li><img src="../assets/own-identity.webp" alt="" width="192" height="192" loading="lazy"><h3>Identité</h3><p>Un nom, un titre, une première impression. <span class="soon">Prochaine version</span> La voie de votre classe et deux traits de caractère teintent chaque réplique.</p></li>
+<section class="beat" id="town" data-name="La ville">
+<img class="land" src="../assets/dalaran-1920.webp" alt="" width="1920" height="738" loading="lazy">
+<div class="title"><h2>Ses exploits deviennent des rumeurs</h2></div>
+<div class="actor me" data-actor="borin" aria-hidden="true"><img src="../assets/actors/still-borin-stand.webp" alt="" width="213" height="353" style="--x:-106;--y:334;--w:213;--h:353"></div>
+<div class="actor them near" data-actor="stout" aria-hidden="true"><img src="../assets/actors/still-stout-talk.webp" alt="" width="264" height="345" style="--x:-111;--y:327;--w:264;--h:345"></div>
+<div class="actor them far" data-actor="mira" aria-hidden="true"><img src="../assets/actors/still-mira-talk.webp" alt="" width="251" height="426" style="--x:-160;--y:414;--w:251;--h:426"></div>
+<ul class="facts">
+<li data-rumour="Ses lames se reconnaissent au premier coup d'œil."><img src="../assets/fact-forge.webp" alt="" width="64" height="64" loading="lazy"><b>Forge 285</b></li>
+<li data-rumour="On raconte ses prises dans les tavernes."><img src="../assets/fact-fish.webp" alt="" width="64" height="64" loading="lazy"><b>Pêche 225</b></li>
+<li data-rumour="On raconte qu'il était là quand VanCleef est tombé."><img src="../assets/fact-vancleef.webp" alt="" width="64" height="64" loading="lazy"><b>VanCleef, vaincu</b></li>
+<li data-rumour="On dit qu'il a remis de l'ordre dans la Prison de Hurlevent."><img src="../assets/fact-key.webp" alt="" width="64" height="64" loading="lazy"><b>La Prison, nettoyée</b></li>
 </ul>
-</div>
 </section>
 
-<section id="sources" data-part="dalaran" data-name="Sources">
-<div class="window enter">
-<h2>Écrit à partir du monde lui-même</h2>
-<ol class="steps">
-<li><b>Extraire</b> Les tables du jeu et des bases publiques disent qui, où et quoi : 5 636 quêtes triées une à une, 924 personnes, 920 lieux, 89 livres et plaques.</li>
-<li><b>Écrire</b> Des modèles d'IA écrivent chaque texte directement dans chaque langue, avec la voix du monde. Rien n'est traduit de l'anglais.</li>
-<li><b>Vérifier</b> Un autre modèle relit chaque texte face aux données. Des tests refusent un texte manquant, un terme de jeu ou une ligne trop longue pour la discussion.</li>
-</ol>
-<p>Rien n'est généré pendant que vous jouez : l'addon ne fait que tirer et assembler.</p>
-</div>
-</section>
-
-<section id="install" data-part="coast" data-name="Installer">
-<div class="quest enter">
+<section class="beat" id="install" data-name="Votre quête">
+<img class="land" src="../assets/coast-1920.webp" alt="" width="1920" height="737" loading="lazy">
+<div class="actor me" data-actor="borin" aria-hidden="true"><img src="../assets/actors/still-borin-stand.webp" alt="" width="213" height="353" style="--x:-106;--y:334;--w:213;--h:353"></div>
+<div class="actor them" data-actor="captain" aria-hidden="true"><img src="../assets/actors/still-captain-stand.webp" alt="" width="132" height="420" style="--x:-68;--y:408;--w:132;--h:420"></div>
+<img class="mark" src="../assets/mark.webp" alt="" width="99" height="380" loading="lazy">
+<div class="quest">
 <h2>Une histoire à soi</h2>
-<p>Vous, là ! Vous avez parcouru la moitié du monde, et qui le sait ? Prenez ce journal. Ses pages sont blanches, mais pas pour longtemps.</p>
-<h3>Objectifs</h3>
+<p>Vous, là ! Qui racontera votre histoire, sinon vous ?</p>
 <ol>
-<li>Téléchargez la dernière version.</li>
-<li>Extrayez-la dans <code>World of Warcraft/<wbr>_forever_/<wbr>Interface/<wbr>AddOns/</code></li>
-<li>Relancez le jeu, puis tapez <code>/frp</code></li>
+<li data-step>Téléchargez l'addon.</li>
+<li data-step>Décompressez-le dans <code>_forever_/<wbr>Interface/<wbr>AddOns</code>.</li>
+<li data-step>Relancez le jeu, tapez <code>/frp</code>.</li>
 </ol>
-<h3>Récompenses</h3>
-<p>Une légende, un journal, et toujours quelque chose à dire. Gratuit, sous licence EUPL 1.2.</p>
-<p class="actions"><a class="red" href="https://github.com/fmatsos/forever-rp/releases/latest">Accepter</a> <a class="red" href="https://github.com/fmatsos/forever-rp">Code source</a></p>
-<p class="small">La version publiée est la 0.5.2. Les répliques et les chiffres de cette page viennent de la prochaine, encore en développement.</p>
-</div>
-<div class="window enter">
-<h2>Où il en est</h2>
-<ul class="tracker">
-<li class="done">Essayé en jeu par une seule personne, en français</li>
-<li class="done">Le journal en livre ouvert, lu à voix haute avec ses gestes</li>
-<li>Mouvements, gestes sans personne et petites scènes : testés hors du jeu, à essayer en jeu</li>
-<li>Pages confiées entre joueurs, lettres : à essayer en jeu</li>
-<li>Textes des autres langues : aucun locuteur natif ne les a encore relus</li>
-</ul>
-<p>Les corrections sont les bienvenues, dans toutes les langues. <a href="https://github.com/fmatsos/forever-rp/issues">Écrivez-nous sur GitHub</a>.</p>
+<a class="red big" data-accept href="https://github.com/fmatsos/forever-rp/releases/download/v0.5.2/ForeverRP-0.5.2.zip">Accepter</a>
+<p class="small">Gratuit · 9 langues · utile même si personne d'autre ne l'a<br><a href="#about">À savoir, et version 0.5.2</a></p>
 </div>
 </section>
+
+</div>
 </main>
 
-<footer>
-<p>World of Warcraft, ses images, ses icônes, ses textures d'interface et ses noms : © Blizzard Entertainment, Inc. Tous droits réservés. Ils servent ici à présenter un addon gratuit fait par un joueur. Ce site et Forever RP ne sont ni affiliés à Blizzard Entertainment, ni approuvés par Blizzard Entertainment.</p>
-<p>Icônes des fonctions : faites pour l'addon avec un générateur d'images. Polices : Marcellus et Almendra (SIL OFL), TeX Gyre Pagella (GUST). <a href="https://github.com/fmatsos/forever-rp">GitHub</a> · <a href="https://github.com/fmatsos/forever-rp/blob/main/CHANGELOG.md">Nouveautés (en anglais)</a></p>
-</footer>
+<aside class="chat js-only" aria-label="Discussion">
+<p class="tab" aria-hidden="true">Général</p>
+<div class="log" role="log" aria-live="polite" tabindex="0" data-log></div>
+<label class="speech">Langue <select data-locale><option value="enUS" lang="en">English</option><option value="frFR" lang="fr" selected>Français</option><option value="deDE" lang="de">Deutsch</option><option value="esES" lang="es">Español</option><option value="ptBR" lang="pt-BR">Português</option><option value="ruRU" lang="ru">Русский</option><option value="koKR" lang="ko">한국어</option><option value="zhCN" lang="zh-Hans">简体中文</option><option value="zhTW" lang="zh-Hant">繁體中文</option></select></label>
+</aside>
 
-<nav class="actionbar" aria-label="Rubriques">
-<div class="xp" aria-hidden="true"><i data-xp></i></div>
-<ul>
-<li><a class="slot" href="#gestures"><img src="../assets/own-gestures.webp" alt="" width="192" height="192"><span>Gestes</span></a></li>
-<li><a class="slot" href="#variety"><img src="../assets/own-writing.webp" alt="" width="192" height="192"><span>Variété</span></a></li>
-<li><a class="slot" href="#journal"><img src="../assets/own-emblem.webp" alt="" width="192" height="192"><span>Journal</span></a></li>
-<li><a class="slot" href="#legend"><img src="../assets/own-legend.webp" alt="" width="192" height="192"><span>Légende</span></a></li>
-<li><a class="slot" href="#more"><img src="../assets/own-inn.webp" alt="" width="192" height="192"><span>En chemin</span></a></li>
-<li><a class="slot" href="#sources"><img src="../assets/own-places.webp" alt="" width="192" height="192"><span>Sources</span></a></li>
-<li><a class="slot" href="#install"><img src="../assets/own-letter.webp" alt="" width="192" height="192"><span>Installer</span></a></li>
-</ul>
+<nav class="steps js-only" aria-label="Le voyage"><i class="xp" aria-hidden="true"></i>
+<a href="#road"><span>La route</span></a><a href="#tavern"><span>Gestes</span></a><a href="#camp"><span>Journal</span></a><a href="#town"><span>Légende</span></a><a href="#install"><span>Installer</span></a>
 </nav>
+
+<div class="flood" data-flood hidden><canvas aria-hidden="true"></canvas><p role="status"><b data-count>0</b> <span data-verdict></span></p><button type="button" class="red" data-dry>Ouf</button></div>
+
+<footer id="about">
+<h2>À savoir</h2>
+<ul>
+<li><b>Les répliques</b> de cette page ont été tirées par l'addon lui-même. Des modèles d'IA ont écrit ses textes dans chaque langue, d'autres les ont vérifiés ; aucun locuteur natif ne les a encore relus.</li>
+<li><b>Mille fois :</b> hors du jeu, 3 315 situations sur 3 321 ont donné 1 000 textes différents sur 1 000 ; la pire en a donné 963.</li>
+<li><b>La version 0.5.2</b> est celle que vous téléchargez. Les répliques et chiffres montrés viennent de la prochaine, en développement, qui retient aussi ce qui a déjà été dit.</li>
+<li><b>Essayé en jeu</b> par une seule personne, en français. Les mouvements, les scènes et les pages confiées à d'autres joueurs restent à essayer. Les rumeurs ne s'affichent que chez vous.</li>
+<li><b>Rien n'est dit</b> sans votre clic. <a href="https://github.com/fmatsos/forever-rp">Code source et détails</a></li>
+</ul>
+<p>World of Warcraft © Blizzard Entertainment, Inc. Ses images, personnages, animations et éléments d'interface servent ici à présenter un addon gratuit fait par un joueur, ni affilié à Blizzard, ni approuvé par Blizzard. Addon : EUPL 1.2. Polices : Marcellus, Almendra (OFL), TeX Gyre Pagella (GUST).</p>
+</footer>
+<p class="credit">Images du jeu © Blizzard Entertainment, Inc.</p>
 <script>
 (() => {
-  const html = document.documentElement, root = document.body.dataset.root, fr = html.lang === "fr";
+  const html = document.documentElement, body = document.body, root = body.dataset.root, walk = html.classList.contains("walk");
   const $ = (s, el = document) => el.querySelector(s), $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const moving = () => html.dataset.motion === "on";
+  const FILMS = {"borin-bow":{"n":24,"ms":2000,"loop":false,"w":302,"h":353,"x":-190,"y":334},"borin-cheer":{"n":30,"ms":3000,"loop":false,"w":283,"h":445,"x":-136,"y":419},"borin-clap":{"n":30,"ms":2667,"loop":false,"w":256,"h":350,"x":-105,"y":331},"borin-dance":{"n":30,"ms":3000,"loop":true,"w":287,"h":407,"x":-99,"y":381},"borin-drink":{"n":24,"ms":2000,"loop":false,"w":214,"h":356,"x":-90,"y":337},"borin-kneel":{"n":30,"ms":3000,"loop":false,"w":264,"h":357,"x":-119,"y":331},"borin-laugh":{"n":30,"ms":3000,"loop":false,"w":252,"h":350,"x":-105,"y":331},"borin-nod":{"n":24,"ms":2000,"loop":false,"w":221,"h":351,"x":-114,"y":332},"borin-salute":{"n":20,"ms":1667,"loop":false,"w":237,"h":355,"x":-123,"y":336},"borin-sit":{"n":24,"ms":2000,"loop":true,"w":257,"h":227,"x":-65,"y":201},"borin-stand":{"n":20,"ms":3334,"loop":true,"w":213,"h":353,"x":-106,"y":334},"borin-talk":{"n":24,"ms":2000,"loop":true,"w":264,"h":352,"x":-111,"y":333},"borin-walk":{"n":12,"ms":800,"loop":true,"w":283,"h":346,"x":-141,"y":322},"borin-wave":{"n":24,"ms":2000,"loop":false,"w":283,"h":494,"x":-115,"y":475},"brenna-bow":{"n":30,"ms":2666,"loop":false,"w":207,"h":416,"x":-128,"y":405},"brenna-cheer":{"n":28,"ms":2334,"loop":false,"w":246,"h":620,"x":-135,"y":609},"brenna-clap":{"n":30,"ms":3734,"loop":false,"w":151,"h":418,"x":-85,"y":407},"brenna-drink":{"n":30,"ms":2600,"loop":false,"w":162,"h":420,"x":-98,"y":409},"brenna-laugh":{"n":30,"ms":3333,"loop":false,"w":231,"h":421,"x":-141,"y":410},"brenna-nod":{"n":24,"ms":2000,"loop":false,"w":153,"h":420,"x":-96,"y":409},"brenna-salute":{"n":24,"ms":2000,"loop":false,"w":234,"h":421,"x":-172,"y":409},"brenna-stand":{"n":30,"ms":6667,"loop":true,"w":122,"h":417,"x":-66,"y":406},"brenna-talk":{"n":30,"ms":2800,"loop":true,"w":251,"h":418,"x":-160,"y":407},"brenna-wave":{"n":30,"ms":2667,"loop":false,"w":214,"h":497,"x":-139,"y":486},"captain-salute":{"n":24,"ms":2000,"loop":false,"w":247,"h":424,"x":-176,"y":409},"captain-stand":{"n":30,"ms":6667,"loop":true,"w":132,"h":420,"x":-68,"y":408},"captain-talk":{"n":30,"ms":2800,"loop":true,"w":253,"h":420,"x":-160,"y":408},"mira-laugh":{"n":30,"ms":3333,"loop":false,"w":221,"h":426,"x":-141,"y":414},"mira-talk":{"n":30,"ms":2800,"loop":true,"w":251,"h":426,"x":-160,"y":414},"stout-laugh":{"n":30,"ms":3000,"loop":false,"w":253,"h":344,"x":-105,"y":326},"stout-talk":{"n":24,"ms":2000,"loop":true,"w":264,"h":345,"x":-111,"y":327}};
   const TAG = { enUS: "en", frFR: "fr", deDE: "de", esES: "es", ptBR: "pt-BR", ruRU: "ru", koKR: "ko", zhCN: "zh-Hans", zhTW: "zh-Hant" };
-  const mine = fr ? "frFR" : "enUS", loaded = {};
-  const get = name => loaded[name] ||= fetch(`${root}samples/${name}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { delete loaded[name]; throw e; });
-  const said = (data, line) => data.me + (/[\u4e00-\u9fff]/.test(data.me) ? "" : " ") + line;
-  const press = (buttons, on) => buttons.forEach(b => b.setAttribute("aria-pressed", String(b === on)));
+  const wait = ms => new Promise(r => setTimeout(r, ms)), pick = list => list[Math.floor(Math.random() * list.length)];
+  const loaded = {}, get = name => loaded[name] ||= fetch(`${root}samples/${name}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { delete loaded[name]; throw e; });
 
-  // every animation can be stopped, and the choice sticks
-  const sun = $("[data-motion-toggle]");
-  sun.hidden = false;
-  sun.setAttribute("aria-pressed", String(moving()));
-  sun.addEventListener("click", () => {
-    html.dataset.motion = moving() ? "off" : "on";
-    sun.setAttribute("aria-pressed", String(moving()));
-    try { localStorage.setItem("site-motion", html.dataset.motion); } catch (e) { /* private browsing */ }
-  });
+  $("[data-motion]").setAttribute("aria-pressed", String(walk));
+  $("[data-motion]").addEventListener("click", () => { try { localStorage.setItem("site-motion", walk ? "off" : "on"); } catch (e) { return; } location.reload(); });
 
-  // the land, the minimap, the action bar and the experience follow the scroll
-  const parts = $$("[data-part]"), lands = $$("[data-land]"), size = matchMedia("(max-width: 700px)").matches ? 960 : 1920;
-  const picture = name => `url(${root}assets/${name}-${size}.avif)`;
-  const paint = name => { const l = lands.find(x => x.dataset.land === name); if (l && l.localName === "div" && !l.style.backgroundImage) l.style.backgroundImage = picture(name); };
-  let now;
-  const follow = () => {
-    const middle = innerHeight / 2, end = html.scrollHeight - innerHeight;
-    html.style.setProperty("--xp", end > 0 ? scrollY / end : 0);
-    const part = parts.findLast(p => p.getBoundingClientRect().top <= middle) || parts[0], box = part.getBoundingClientRect();
-    html.style.setProperty("--drift", Math.max(-1, Math.min(1, (middle - box.top) / box.height * 2 - 1)));
-    if (part === now) return;
-    now = part;
-    const land = part.dataset.part;
-    paint(land);
-    paint(parts[parts.indexOf(part) + 1]?.dataset.part);
-    lands.forEach(l => l.classList.toggle("on", l.dataset.land === land));
-    $("[data-zone]").textContent = part.dataset.name;
-    $("[data-map]").style.backgroundImage = `url(${root}assets/${land}-960.avif)`;
-    $$(".actionbar a").forEach(a => a.hash === "#" + part.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
-  };
-  let asked = false;
-  const ask = () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; follow(); }); } };
-  addEventListener("scroll", ask, { passive: true });
-  addEventListener("resize", ask);
-  follow();
-  const seen = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
-  $$(".enter").forEach(e => seen.observe(e));
-
-  // the chat of the first screen goes on by itself
-  const hero = $("[data-hero-chat]");
-  setInterval(() => {
-    if (!moving() || document.hidden || now !== parts[0]) return;
-    const li = hero.firstElementChild;
-    hero.append(li);
-    li.classList.remove("new"); void li.offsetWidth; li.classList.add("new");
-  }, 3200);
-
-  // the gesture bar: what is read on hover is what the click says
-  const play = $("[data-play]"), tones = $$("[data-tone]", play), select = $("[data-locale]"), log = $("[data-log]"), next = {};
-  let tone = "noble", shown;
-  const failed = () => { $("[data-tip-line]").textContent = fr ? "Les répliques n'ont pas pu être chargées." : "The lines could not be loaded."; };
-  const line = (data, gesture) => {
-    const key = [select.value, tone, gesture].join(), list = data.lines[tone][gesture];
-    return [list[(next[key] || 0) % list.length], () => { next[key] = (next[key] || 0) + 1; }];
-  };
-  const show = async gesture => {
-    shown = gesture;
-    const data = await get(select.value);
-    if (shown !== gesture) return;
-    $("[data-tip]").lang = TAG[select.value];
-    $("[data-tip-name]").textContent = data.gestures[gesture];
-    $("[data-tip-line]").textContent = said(data, line(data, gesture)[0]);
-  };
-  $$("[data-gesture]").forEach(b => {
-    const gesture = b.dataset.gesture, preview = () => show(gesture).catch(failed);
-    b.addEventListener("pointerenter", preview);
-    b.addEventListener("focus", preview);
-    b.addEventListener("click", async () => {
-      try {
-        const data = await get(select.value), [text, used] = line(data, gesture), p = document.createElement("p");
-        p.textContent = said(data, text); p.lang = TAG[select.value]; p.className = "new";
-        log.append(p); used();
-        while (log.children.length > 60) log.firstElementChild.remove();
-        log.scrollTop = log.scrollHeight;
-        await show(gesture);
-      } catch (e) { failed(); }
-    });
-  });
-  tones.forEach(b => b.addEventListener("click", () => { tone = b.dataset.tone; press(tones, b); if (shown) show(shown).catch(failed); }));
-  select.addEventListener("change", async () => {
-    try {
-      const data = await get(select.value);
-      $$("[data-gesture]").forEach(b => { const s = $(".sr-only", b); s.textContent = data.gestures[b.dataset.gesture]; s.lang = TAG[select.value]; });
-      tones.forEach(b => { b.textContent = data.tones[b.dataset.tone]; b.lang = TAG[select.value]; });
-      if (shown) await show(shown);
-    } catch (e) { failed(); }
-  });
-
-  // the pages of the journal
-  const pages = $("[data-pages]"), inks = $$("[data-page-tones] button"), turn = $("[data-turn]");
-  let ink = "noble", leaf = 0;
-  const write = async () => {
-    const all = (await get(mine)).pages[ink];
-    pages.replaceChildren(...["travel", "met", "death"].map(kind => { const p = document.createElement("p"); p.textContent = all[kind][leaf % all[kind].length]; return p; }));
-  };
-  turn.hidden = false;
-  turn.addEventListener("click", () => { leaf++; write().catch(() => {}); });
-  inks.forEach(b => b.addEventListener("click", () => { ink = b.dataset.tone; press(inks, b); write().catch(() => {}); }));
-
-  // a thousand squares, a line each
-  const grid = $("[data-grid]"), list = $("[data-grid-list]"), tip = $("[data-grid-tip]"), count = $("[data-count]"), roll = $("[data-reroll]");
-  const columns = () => innerWidth <= 760 ? 40 : 100;
-  let rolls = [], fresh = [];
-  const draw = (box, lit, upTo = 1000, hot = -1) => {
-    const canvas = $("canvas", box), c = canvas.getContext("2d"), n = columns(), rows = 1000 / n, k = Math.min(2, devicePixelRatio || 1);
-    const w = canvas.width = canvas.clientWidth * k, h = canvas.height = canvas.clientHeight * k, a = w / n, b = h / rows;
-    for (let i = 0; i < upTo; i++) {
-      c.fillStyle = i === hot ? "#fff" : lit(i) ? "#e2ab2e" : "#3b342c";
-      c.fillRect((i % n) * a + k / 2, Math.floor(i / n) * b + k / 2, a - k, b - k);
+  /* ---- actors: the game's own emotes, filmed (tools/film) */
+  const films = {}, film = name => films[name] ||= (async () => { const i = new Image(); i.src = `${root}assets/actors/${name}.webp`; await i.decode(); return i; })().catch(e => { delete films[name]; throw e; });
+  class Actor {
+    constructor(el) { this.el = el; this.who = el.dataset.actor; this.sprite = document.createElement("div"); this.sprite.className = "sprite"; this.turn = 0; el.style.setProperty("--tall", this.who === "borin" || this.who === "stout" ? 300 : 425); }
+    get rest() { return FILMS[this.who + "-stand"] ? "stand" : "talk"; }
+    async play(what) { // resolves when a gesture is over; a loop goes on until something else is played
+      const turn = ++this.turn, name = `${this.who}-${what}`, f = FILMS[name];
+      try { await film(name); } catch (e) { return; }
+      if (turn !== this.turn) return;
+      if (this.sprite.parentNode !== this.el) { $("img", this.el)?.remove(); this.el.append(this.sprite); }
+      Object.assign(this, { what, f, from: performance.now(), shown: -1 });
+      const s = this.sprite.style, rows = Math.ceil(f.n / 6);
+      s.backgroundImage = `url(${root}assets/actors/${name}.webp)`; s.backgroundSize = `600% ${rows * 100}%`;
+      for (const k of ["x", "y", "w", "h"]) s.setProperty("--" + k, f[k]);
+      this.show(walk ? 0 : Math.floor(f.n * (f.loop ? 0 : .45)));
+      if (f.loop) return;
+      await wait(f.ms);
+      if (turn === this.turn) this.play(this.rest);
     }
-  };
-  const unlike = i => fresh.length ? fresh[i] : true;
-  const number = n => n.toLocaleString(html.lang);
-  const both = () => { draw(grid, unlike); draw(list, i => i < 30); };
-  const start = async () => {
-    try {
-      rolls = await get(`roll-${mine}`);
-      const before = new Set();
-      fresh = rolls.map(t => !before.has(t) && !!before.add(t));
-      roll.hidden = false;
-    } catch (e) { both(); return; }
-    if (!moving()) { both(); return; }
-    draw(list, i => i < 30);
-    const from = performance.now();
-    const step = t => {
-      const n = Math.max(0, Math.min(1000, Math.round((t - from) / 2.2)));
-      draw(grid, unlike, n);
-      count.textContent = number(fresh.slice(0, n).filter(Boolean).length);
-      if (n < 1000) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-  new IntersectionObserver((all, me) => { if (all.some(e => e.isIntersecting)) { me.disconnect(); start(); } }, { rootMargin: "0px 0px -20% 0px" }).observe(grid);
-  addEventListener("resize", () => { if (rolls.length) both(); });
-  grid.addEventListener("pointermove", e => {
-    if (!rolls.length) return;
-    const r = $("canvas", grid).getBoundingClientRect(), n = columns(), x = e.clientX - r.left, y = e.clientY - r.top;
-    const i = Math.floor(y / r.height * 1000 / n) * n + Math.floor(x / r.width * n);
-    if (!rolls[i]) return;
-    draw(grid, unlike, 1000, i);
-    tip.hidden = false;
-    tip.innerHTML = "<b></b><span></span>";
-    tip.firstChild.textContent = `${number(i + 1)} / ${number(1000)}`;
-    tip.lastChild.textContent = "Borin " + rolls[i];
-    tip.style.left = Math.max(0, Math.min(r.width - tip.offsetWidth, x - tip.offsetWidth / 2)) + "px";
-    tip.style.top = y + 18 + "px";
-  });
-  grid.addEventListener("pointerleave", () => { tip.hidden = true; if (rolls.length) draw(grid, unlike); });
-  roll.addEventListener("click", () => { const i = Math.floor(Math.random() * rolls.length); $("[data-one]").textContent = `${number(i + 1)} : Borin ${rolls[i]}`; draw(grid, unlike, 1000, i); });
+    show(i) { if (i === this.shown) return; this.shown = i; const rows = Math.ceil(this.f.n / 6); this.sprite.style.backgroundPosition = `${i % 6 * 20}% ${rows > 1 ? Math.floor(i / 6) / (rows - 1) * 100 : 0}%`; }
+    tick(t) { if (!this.f || !walk) return; const k = (t - this.from) / this.f.ms; this.show(this.f.loop ? Math.floor(k % 1 * this.f.n) : Math.min(this.f.n - 1, Math.floor(k * this.f.n))); }
+    say(text, lang) { // the bubble over the head
+      this.bubble?.remove(); clearTimeout(this.hush);
+      const b = this.bubble = document.createElement("div"); b.className = "bubble"; b.lang = lang || html.lang; b.textContent = text; this.el.append(b);
+      this.hush = setTimeout(() => b.remove(), 2600 + text.length * 45);
+    }
+  }
+  const beats = $$(".beat"), cast = {}, still = {};
+  $$(".actor").forEach(el => { const a = new Actor(el), beat = el.closest(".beat").id; if (a.who === "borin") still[beat] = a; else cast[a.who] = a; });
+  let here = beats[0], walker = null;
+  if (walk) { const el = document.createElement("div"); el.id = "walker"; el.className = "actor"; el.dataset.actor = "borin"; el.setAttribute("aria-hidden", "true"); el.append($("#road .actor img").cloneNode()); $(".world").append(el); walker = new Actor(el); }
+  const borin = () => walker || still[here.id];
+  const everyone = [...Object.values(cast), ...(walker ? [walker] : [])];
+  if (walk) requestAnimationFrame(function tick(t) { everyone.forEach(a => a.tick(t)); requestAnimationFrame(tick); });
 
-  html.classList.add("ready");
+  /* ---- the chat window: a line is written as the gesture begins */
+  const log = $("[data-log]");
+  const write = (text, kind = "", lang = html.lang) => { const p = document.createElement("p"); p.className = kind; p.lang = lang; p.textContent = text; log.append(p); while (log.children.length > 80) log.firstChild.remove(); log.scrollTop = log.scrollHeight; };
+  const spoken = line => (line.match(/[«"“「„](.+)[»"”」“]/) || [])[1]?.trim();
+  const emote = (actor, name, line, move, lang) => { write(name + (/[\u4e00-\u9fff]/.test(name) ? "" : " ") + line, "", lang); const words = spoken(line); if (words) actor.say(words, lang); else actor.bubble?.remove(); return actor.play(move); };
+  const says = (actor, name, text, move = "talk") => { write(`{n} dit : {t}`.replace("{n}", name).replace("{t}", text), "say"); actor.say(text); return actor.play(move); };
+
+  /* ---- the hall: one gesture, and Brenna answers */
+  // the emote the addon gives to the words, and what the game plays for it (its table Emotes)
+  const MOVES = { HAIL: "wave", WAVE: "wave", BYE: "wave", KISS: "wave", BOW: "bow", DRINK: "drink", VICTORY: "cheer", CHEER: "cheer", THANK: "talk", NOD: "nod", SALUTE: "salute", CLAP: "clap", PRAY: "kneel" };
+  const move = (who, token) => FILMS[`${who}-${MOVES[token]}`] ? MOVES[token] : "talk";
+  const answer = gesture => gesture === "thanks" ? "toast" : gesture;
+  const select = $("[data-locale]"), tones = $$(".tones [data-tone]"), used = {};
+  let tone = "noble", scene = 0, met = 0;
+  const next = (key, list) => list[(used[key] = (used[key] ?? -1) + 1) % list.length];
+  const act = async gesture => {
+    const mine = ++scene, code = select.value, lang = TAG[code];
+    let data;
+    try { data = await get(code); } catch (e) { write("Les répliques n'ont pas pu être chargées.", "sys"); return; }
+    if (mine !== scene) return;
+    met++;
+    cast.brenna.bubble?.remove();
+    const [line, token] = next(code + tone + gesture, data.lines[tone][gesture]), [back, reply] = next(code + answer(gesture), data.replies[answer(gesture)]);
+    film("brenna-" + move("brenna", reply)).catch(() => {});
+    emote(borin(), data.me, line, move("borin", token), lang);
+    await wait(walk ? 1900 : 900);
+    if (mine === scene) emote(cast.brenna, data.she, back, move("brenna", reply), lang);
+  };
+  $$("[data-gesture]").forEach(b => { b.addEventListener("click", () => { $(".slot.call")?.classList.remove("call"); act(b.dataset.gesture); }); });
+  tones.forEach(b => b.addEventListener("click", () => { tone = b.dataset.tone; tones.forEach(x => x.setAttribute("aria-pressed", String(x === b))); act("greet"); }));
+  select.addEventListener("change", () => { if (here.id === "tavern") act("greet"); });
+
+  /* ---- a thousand greetings, all over the screen */
+  const flood = $("[data-flood]"), canvas = $("canvas", flood), count = $("[data-count]"), verdict = $("[data-verdict]");
+  let pouring = 0;
+  $("[data-thousand]").addEventListener("click", async () => {
+    let lines;
+    try { lines = await get("roll-frFR"); } catch (e) { return; }
+    const mine = ++pouring, k = Math.min(2, devicePixelRatio || 1), c = canvas.getContext("2d"), seen = new Set();
+    flood.hidden = false; verdict.textContent = ""; $("[data-dry]").focus(); borin().play("dance"); cast.brenna.play("laugh");
+    const w = canvas.width = innerWidth * k, h = canvas.height = innerHeight * k, rows = Math.floor(h / (17 * k)), step = i => {
+      for (; seen.n < i; seen.n++) { const n = seen.n, line = "Borin " + lines[n]; seen.add(lines[n]); c.fillStyle = "rgba(6, 4, 2, .8)"; const size = (11 + Math.random() * 7) * k, x = (Math.random() * 1.25 - .25) * w, y = ((n * 37 % rows) + 1) * 17 * k; c.globalAlpha = 1; c.font = `${size}px Marcellus, serif`; c.fillRect(x - 6 * k, y - 13 * k, c.measureText(line).width + 12 * k, 17 * k); c.globalAlpha = .4 + Math.random() * .6; c.fillStyle = n % 7 ? "#ff9c60" : "#ffd100"; c.fillText(line, x, y); }
+      count.textContent = seen.size.toLocaleString(html.lang);
+    };
+    seen.n = 0;
+    const end = () => { step(1000); verdict.textContent = "saluts. Pas un en double."; };
+    if (!walk) { end(); return; }
+    const from = performance.now();
+    requestAnimationFrame(function pour(t) { if (mine !== pouring) return; const x = Math.min(1, Math.max(0, (t - from) / 5200)); if (x < 1) { step(Math.floor(1000 * x * x)); requestAnimationFrame(pour); } else end(); });
+  });
+  const dry = () => { if (flood.hidden) return; pouring++; flood.hidden = true; borin().play(borin().rest); $("[data-thousand]").focus(); };
+  $("[data-dry]").addEventListener("click", dry);
+  addEventListener("keydown", e => { if (e.key === "Escape") dry(); if (e.key === "Tab" && !flood.hidden) { e.preventDefault(); $("[data-dry]").focus(); } });
+
+  /* ---- the journal */
+  const leaf = $("[data-leaf]"), ink = $("[data-ink]"), KINDS = ["met", "travel", "death"];
+  let kind = -1, writing = 0;
+  const pen = async (again) => {
+    const mine = ++writing;
+    let pages;
+    try { pages = (await get("frFR")).pages[tone]; } catch (e) { return; }
+    if (!again) kind++;
+    const text = next("page" + tone + KINDS[kind % 3], pages[KINDS[kind % 3]]);
+    leaf.classList.remove("sealed");
+    if (!walk) { ink.textContent = text; return; }
+    ink.setAttribute("aria-live", "off"); ink.textContent = "";
+    for (let i = 1; i <= text.length; i++) { if (mine !== writing) return; ink.textContent = text.slice(0, i); await wait(24); }
+  };
+  $("[data-keep]").addEventListener("click", async () => { writing++; leaf.classList.add("sealed"); write("Une page s'ajoute au journal.", "sys"); await wait(1300); pen(); });
+  $("[data-rewrite]").addEventListener("click", () => pen(true));
+  $("[data-toss]").addEventListener("click", async () => { writing++; leaf.classList.add("tossed"); await wait(walk ? 650 : 0); ink.textContent = ""; leaf.classList.remove("tossed"); pen(); });
+
+  /* ---- the rumours */
+  const facts = $$(".facts li").map(li => { const b = document.createElement("button"); b.type = "button"; b.append(...li.childNodes); b.setAttribute("aria-pressed", "false"); li.append(b); b.addEventListener("click", () => rumour(b)); return b; });
+  let told = 0, gossip = 0;
+  const rumour = async b => {
+    const mine = ++gossip, [who, name, other] = told++ % 2 ? [cast.mira, "Mira", cast.stout] : [cast.stout, "Orik", cast.mira];
+    facts.forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    other.bubble?.remove(); other.play("laugh"); says(who, name, b.parentNode.dataset.rumour);
+    await wait(1500);
+    if (mine === gossip && here.id === "town") borin().play(told % 2 ? "laugh" : "bow");
+  };
+
+  /* ---- the quest */
+  $("[data-accept]").addEventListener("click", () => { $("[data-step]").classList.add("done"); write("Quête acceptée : Une histoire à soi", "sys"); borin().play("cheer"); says(cast.captain, "Capitaine Ulfa", "Allez-y. Le monde vous écoute.", "salute"); });
+
+  /* ---- arriving somewhere, for the first time or not */
+  const been = new Set();
+  const arrive = async beat => {
+    const first = !been.has(beat.id); been.add(beat.id);
+    if (beat.id === "camp") { borin().play("sit"); if (first) { pen(); get("frFR").then(d => emote(borin(), d.me, d.lines[tone].rest[0][0], "sit")).catch(() => {}); } return; }
+    if (!first) return;
+    if (beat.id === "road") { write("Bienvenue dans Forever RP.", "sys"); borin().play("wave"); borin().say("Vous venez ?"); }
+    if (beat.id === "tavern") { await wait(500); if (here !== beat) { been.delete(beat.id); return; } await act("greet"); if (met < 2) $("[data-gesture=toast]").classList.add("call"); }
+    if (beat.id === "town") rumour(facts[0]);
+    if (beat.id === "install") says(cast.captain, "Capitaine Ulfa", "J'ai une tâche pour vous.");
+  };
+  const enter = beat => {
+    here = beat;
+    beats.forEach(b => body.classList.toggle("at-" + b.id, b === beat));
+    $$(".steps a").forEach(a => a.hash === "#" + beat.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+    const after = beats[beats.indexOf(beat) + 1]; if (after) $$("img", after).forEach(i => { i.loading = "eager"; });
+    Object.values(cast).filter(a => beat.contains(a.el) && !a.f).forEach(a => a.play(a.rest));
+  };
+  const progress = () => html.style.setProperty("--xp", Math.min(1, scrollY / Math.max(1, $("main").offsetHeight - innerHeight)));
+  const ends = () => body.classList.toggle("at-end", $("footer").getBoundingClientRect().top < innerHeight * .8);
+
+  if (walk) {
+    let vw, vh, dwell, pace, wide, x = 0, at = 0, moving = false, stopped = 0, arrived = null, last = 0;
+    const stop = i => i * (dwell + pace) + (i ? dwell * .5 : 0);
+    const want = y => { const i = Math.min(beats.length - 1, Math.floor(y / (dwell + pace))), r = y - i * (dwell + pace); return i === beats.length - 1 || r < dwell ? i : i + (r - dwell) / pace; };
+    const layout = () => { const y = at; vw = html.clientWidth; vh = innerHeight; dwell = vh * .5; pace = vh * 1.1; wide = vw + vh * .45; html.style.setProperty("--long", (beats.length - 1) * (dwell + pace) + dwell + vh + "px"); return y; };
+    layout(); at = x = want(scrollY);
+    addEventListener("resize", layout);
+    const go = (i, smooth = true) => scrollTo({ top: stop(i), behavior: smooth ? "smooth" : "instant" });
+    const place = () => {
+      beats.forEach((b, i) => { b.style.transform = `translateX(${(i - x) * wide}px)`; });
+      const i = Math.floor(x), f = x - i, spot = n => parseFloat(LEFT[beats[Math.min(n, beats.length - 1)].id] ?? 0);
+      walker.el.style.left = (spot(i) * (1 - f) + spot(i + 1) * f) + "px";
+      walker.el.style.bottom = (FLOOR[beats[i].id] * (1 - f) + FLOOR[beats[Math.min(i + 1, beats.length - 1)].id] * f) + "px";
+    };
+    let LEFT = {}, FLOOR = {};
+    const measure = () => { Object.entries(still).forEach(([id, a]) => { a.el.style.display = "block"; const s = getComputedStyle(a.el); LEFT[id] = parseFloat(s.left); FLOOR[id] = parseFloat(s.bottom); a.el.style.display = ""; }); };
+    measure(); addEventListener("resize", measure);
+    const near = () => beats[Math.round(x)];
+    enter(near()); place();
+    requestAnimationFrame(function step(t) {
+      const dt = Math.min(50, t - last); last = t;
+      const y = want(scrollY), gap = y - x;
+      if (Math.abs(gap) > .0008) {
+        x += gap * (1 - Math.exp(-dt / 140)); if (Math.abs(y - x) < .0008) x = y;
+        place();
+        if (Math.abs(gap) > .004) { stopped = 0; if (!moving) { moving = true; walker.bubble?.remove(); arrived = null; } if (walker.what !== "walk") walker.play("walk"); walker.el.classList.toggle("back", gap < 0); }
+      }
+      if (moving && Math.abs(gap) <= .004 && (stopped += dt) > 90) { moving = false; walker.el.classList.remove("back"); walker.play("stand"); }
+      if (near() !== here) enter(near());
+      if (!moving && arrived !== here && Math.abs(x - Math.round(x)) < .02) { arrived = here; arrive(here); }
+      requestAnimationFrame(step);
+    });
+    addEventListener("scroll", () => { progress(); ends(); }, { passive: true });
+    const byHash = (hash, smooth) => { const i = beats.findIndex(b => "#" + b.id === hash); if (i < 0) return false; go(i, smooth); return true; };
+    addEventListener("click", e => { const a = e.target.closest("a[href^='#']"); if (a && byHash(a.hash, true)) { e.preventDefault(); history.replaceState(null, "", a.hash); } });
+    addEventListener("focusin", e => { const i = beats.indexOf(e.target.closest(".beat")); if (i >= 0 && Math.abs(want(scrollY) - i) > .05) go(i, false); });
+    if (location.hash) requestAnimationFrame(() => byHash(location.hash, false));
+  } else {
+    const look = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { enter(e.target); arrive(e.target); } }), { threshold: .55 });
+    beats.forEach(b => look.observe(b));
+    addEventListener("scroll", () => { progress(); ends(); }, { passive: true });
+  }
+  progress(); ends();
 })();
 
 </script>
