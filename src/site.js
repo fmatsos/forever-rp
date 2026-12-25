@@ -23,6 +23,7 @@
       const s = this.sprite.style, rows = Math.ceil(f.n / 6);
       s.backgroundImage = `url(${root}assets/actors/${name}.webp)`; s.backgroundSize = `600% ${rows * 100}%`;
       for (const k of ["x", "y", "w", "h"]) s.setProperty("--" + k, f[k]);
+      this.el.style.setProperty("--tall", what === "sit" ? 200 : this.who === "borin" || this.who === "stout" ? 300 : 425);
       this.show(walk ? 0 : Math.floor(f.n * (f.loop ? 0 : .45)));
       if (f.loop) return;
       await wait(f.ms);
@@ -78,6 +79,7 @@
 
   /* ---- a thousand greetings, all over the screen */
   const flood = $("[data-flood]"), canvas = $("canvas", flood), count = $("[data-count]"), verdict = $("[data-verdict]");
+  const digits = $$("[data-digits] .lt");
   let pouring = 0;
   $("[data-thousand]").addEventListener("click", async () => {
     let lines;
@@ -86,7 +88,7 @@
     flood.hidden = false; verdict.textContent = ""; $("[data-dry]").focus(); borin().play("dance"); cast.brenna.play("laugh");
     const w = canvas.width = innerWidth * k, h = canvas.height = innerHeight * k, rows = Math.floor(h / (17 * k)), step = i => {
       for (; seen.n < i; seen.n++) { const n = seen.n, line = "Borin " + lines[n]; seen.add(lines[n]); c.fillStyle = "rgba(6, 4, 2, .8)"; const size = (11 + Math.random() * 7) * k, x = (Math.random() * 1.25 - .25) * w, y = ((n * 37 % rows) + 1) * 17 * k; c.globalAlpha = 1; c.font = `${size}px Marcellus, serif`; c.fillRect(x - 6 * k, y - 13 * k, c.measureText(line).width + 12 * k, 17 * k); c.globalAlpha = .4 + Math.random() * .6; c.fillStyle = n % 7 ? "#ff9c60" : "#ffd100"; c.fillText(line, x, y); }
-      count.textContent = seen.size.toLocaleString(html.lang);
+      const n = String(seen.size); count.replaceChildren(...[...n].flatMap((c, k) => [...(k && (n.length - k) % 3 === 0 ? [document.createTextNode("\u2009")] : []), digits[c].cloneNode(true)])); count.setAttribute("aria-label", n);
     };
     seen.n = 0;
     const end = () => { step(1000); verdict.textContent = "[[greetings. Not one repeated.||saluts. Pas un en double.]]"; };
@@ -98,26 +100,39 @@
   $("[data-dry]").addEventListener("click", dry);
   addEventListener("keydown", e => { if (e.key === "Escape") dry(); if (e.key === "Tab" && !flood.hidden) { e.preventDefault(); $("[data-dry]").focus(); } });
 
-  /* ---- the journal */
-  const leaf = $("[data-leaf]"), ink = $("[data-ink]"), KINDS = ["met", "travel", "death"];
-  let kind = -1, writing = 0;
-  const pen = async (again) => {
-    const mine = ++writing;
-    let pages;
-    try { pages = (await get("[[enUS||frFR]]")).pages[tone]; } catch (e) { return; }
-    if (!again) kind++;
-    const text = next("page" + tone + KINDS[kind % 3], pages[KINDS[kind % 3]]);
-    leaf.classList.remove("sealed");
-    if (!walk) { ink.textContent = text; return; }
+  /* ---- the journal, as the addon shows it: what is kept is in ink, a draft in pale ink until one keeps it */
+  const DAYS = "[[Day 10,Day 11,Day 12,Day 13,Day 14,Day 15,Day 16||Dixième jour,Onzième jour,Douzième jour,Treizième jour,Quatorzième jour,Quinzième jour,Seizième jour]]".split(",");
+  const MOMENTS = { travel: "[[In the morning||Au matin]]", met: "[[In the daytime||En journée]]", death: "[[In the evening||Au soir]]" };
+  const kept = $("[data-kept]"), ink = $("[data-ink]"), when = $("[data-moment]"), foot = $("[data-book] .foot"), days = [];
+  let day = 2, writing = 0, aloud = 0;
+  const moment = kind => MOMENTS[kind] + ", Loch Modan";
+  const page = async kind => next("page" + tone + kind, (await get("[[enUS||frFR]]")).pages[tone][kind]);
+  const open = async (typed) => { // shows the day; typed: the draft is being written
+    const d = days[day] ||= { kept: [ ["travel", await page("travel")] ], draft: [day % 2 ? "death" : "met", await page(day % 2 ? "death" : "met")], done: day < 2 }, mine = ++writing;
+    $("[data-day]").textContent = DAYS[day];
+    kept.replaceChildren(...d.kept.flatMap(([kind, text]) => { const m = document.createElement("p"), p = document.createElement("p"); m.className = "moment"; m.textContent = moment(kind); p.textContent = text; return [m, p]; }));
+    when.textContent = moment(d.draft[0]); ink.classList.toggle("draft", !d.done); foot.hidden = d.done;
+    $("[data-turn='-1']").disabled = day === 0; $("[data-turn='1']").disabled = day === DAYS.length - 1 || !d.done;
+    const text = d.draft[1];
+    if (!walk || !typed) { ink.textContent = text; return; }
     ink.setAttribute("aria-live", "off"); ink.textContent = "";
     for (let i = 1; i <= text.length; i++) { if (mine !== writing) return; ink.textContent = text.slice(0, i); await wait(24); }
   };
-  $("[data-keep]").addEventListener("click", async () => { writing++; leaf.classList.add("sealed"); write("[[A page is added to the journal.||Une page s'ajoute au journal.]]", "sys"); await wait(1300); pen(); });
-  $("[data-rewrite]").addEventListener("click", () => pen(true));
-  $("[data-toss]").addEventListener("click", async () => { writing++; leaf.classList.add("tossed"); await wait(walk ? 650 : 0); ink.textContent = ""; leaf.classList.remove("tossed"); pen(); });
+  const pen = () => open(true).catch(() => {});
+  const hush = () => { aloud++; };
+  $("[data-keep]").addEventListener("click", async () => { hush(); const d = days[day]; if (!d) return; d.done = true; await open(false); write("[[Kept in the journal.||Gardé dans le journal.]]", "sys"); if (day === DAYS.length - 1) return; const mine = writing; await wait(1400); if (mine === writing) { day++; pen(); } });
+  $("[data-toss]").addEventListener("click", async () => { hush(); const d = days[day]; if (!d) return; d.draft = [d.draft[0], await page(d.draft[0])]; pen(); });
+  $$("[data-turn]").forEach(b => b.addEventListener("click", () => { hush(); day += +b.dataset.turn; open(!days[day] && day > 1).catch(() => {}); }));
+  $$("[data-tell]").forEach(b => b.addEventListener("click", () => write(b.dataset.tell, "sys")));
+  $("[data-read]").addEventListener("click", async () => { // aloud, for those around
+    const d = days[day], mine = ++aloud; if (!d) return;
+    write("Borin [[opens a notebook and reads aloud.||ouvre son carnet et lit à voix haute.]]");
+    for (const [, text] of [...d.kept, ...(d.done ? [d.draft] : [])]) { await wait(900); if (mine !== aloud || here.id !== "camp") break; says(borin(), "Borin", text); await wait(1600 + text.length * 45); }
+    if (mine === aloud && here.id === "camp") borin().play("sit");
+  });
 
   /* ---- the rumours */
-  const facts = $$(".facts li").map(li => { const b = document.createElement("button"); b.type = "button"; b.append(...li.childNodes); b.setAttribute("aria-pressed", "false"); li.append(b); b.addEventListener("click", () => rumour(b)); return b; });
+  const facts = $$(".facts li").map(li => { const b = document.createElement("button"); b.type = "button"; b.className = "bronze"; b.append(...li.childNodes); b.setAttribute("aria-pressed", "false"); li.append(b); b.addEventListener("click", () => rumour(b)); return b; });
   let told = 0, gossip = 0;
   const rumour = async b => {
     const mine = ++gossip, [who, name, other] = told++ % 2 ? [cast.mira, "Mira", cast.stout] : [cast.stout, "Orik", cast.mira];

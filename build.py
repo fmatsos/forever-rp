@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Builds index.html (English) and fr/index.html (French) from src/: python3 build.py
+"""Builds index.html (English) and fr/index.html (French) from src/: python3 build.py [FONTS]
 
 In src/page.html and src/site.js, [[English||French]] keeps one side; {{name}} is a value of values(); {{actor:name-pose:side}} is somebody
 standing in the scene, still until the script moves them. CSS and JS are inlined.
+{{f:words}} draws words that never change with the letters of the game, Friz Quadrata; {{m:words}} with Morpheus. These fonts belong to others
+and are not published: only the outlines of the words shown are, kept in src/letters.json. A new word needs FONTS, a folder with
+friz.ttf and morpheus.ttf (files 615960 and 615962 of the client), and fontTools.
 Fails on a placeholder left, a file or an anchor that does not exist.
 """
+import html
 import json
 import re
 import sys
@@ -28,9 +32,9 @@ def values(side):
     out = {
         "lang": ("en", "fr")[side], "root": root, "url": URL + ("", "fr/")[side], "site": URL, "actors": json.dumps(ACTORS, separators=(",", ":")),
         "locales": "".join(f'<option value="{c}" lang="{TAG[c]}"{" selected" if c == LOCALE[side] else ""}>{OWN[c]}</option>' for c in LOCALES),
-        "tones": "".join(f'<button type="button" data-tone="{t}" aria-pressed="{str(t == "noble").lower()}">{n}</button>' for t, n in mine["tones"].items()),
-        "gestures": "".join(f'<li><button type="button" class="slot" data-gesture="{g}"><img src="{root}assets/icon-{g}.webp" alt="" width="64" height="64"><span>{mine["gestures"][g]}</span></button></li>' for g in GESTURES),
-        "met": mine["pages"]["noble"]["met"][0],
+        "tones": "".join(f'<button type="button" class="bronze" data-tone="{t}" aria-pressed="{str(t == "noble").lower()}">{{{{f:{n}}}}}</button>' for t, n in mine["tones"].items()),
+        "gestures": "".join(f'<li><button type="button" class="slot" data-gesture="{g}"><img src="{root}assets/icon-{g}.webp" alt="" width="64" height="64"><span>{{{{f:{mine["gestures"][g]}}}}}</span></button></li>' for g in GESTURES),
+        "met": mine["pages"]["noble"]["met"][0], "travel": mine["pages"]["noble"]["travel"][0],
     }
     out.update({k: number(v) if isinstance(v, int) else v for k, v in STATS.items()})
     return out
@@ -43,6 +47,39 @@ def actor(root):
         return (f'<div class="actor {side}" data-actor="{pose.split("-")[0]}" aria-hidden="true"><img src="{root}assets/actors/still-{pose}.webp" alt="" width="{a["w"]}" height="{a["h"]}" '
                 f'style="--x:{a["x"]};--y:{a["y"]};--w:{a["w"]};--h:{a["h"]}"></div>')
     return one
+
+
+LETTERS = HERE / "src/letters.json"
+drawn = json.loads(LETTERS.read_text()) if LETTERS.exists() else {}
+fonts = {}
+
+
+def outline(font, word):
+    """[advance, SVG path] of a word, in thousandths of the size."""
+    key = f"{font}:{word}"
+    if key not in drawn:
+        if len(sys.argv) < 2:
+            sys.exit(f"the word {word!r} has not been drawn yet: python3 build.py FONTS")
+        from fontTools.pens.svgPathPen import SVGPathPen
+        from fontTools.pens.transformPen import TransformPen
+        from fontTools.ttLib import TTFont
+
+        t = fonts.setdefault(font, TTFont(Path(sys.argv[1]) / {"f": "friz.ttf", "m": "morpheus.ttf"}[font]))
+        k, glyphs, names = 1000 / t["head"].unitsPerEm, t.getGlyphSet(), [t.getBestCmap()[ord(c)] for c in word]
+        kern = t["kern"].kernTables[0].kernTable if "kern" in t else {}
+        pen, x = SVGPathPen(glyphs, ntos=lambda n: str(round(n))), 0
+        for i, name in enumerate(names):
+            x += kern.get((names[i - 1], name), 0) if i else 0
+            glyphs[name].draw(TransformPen(pen, (k, 0, 0, -k, x * k, 0)))
+            x += glyphs[name].width
+        drawn[key] = [round(x * k), pen.getCommands()]
+    return drawn[key]
+
+
+def letters(m):
+    words = html.unescape(m[2]).replace("'", "\u2019")
+    out = " ".join(f'<svg viewBox="0 -950 {w} 1250" style="width:{w / 1000:.3f}em"><path d="{d}"/></svg>' for w, d in (outline(m[1], word) for word in words.split()))
+    return f'<span class="lt" aria-hidden="true">{out}</span><span class="sr-only">{html.escape(words, quote=False)}</span>'
 
 
 def check(path, page):
@@ -71,8 +108,10 @@ for side, name in enumerate(("index.html", "fr/index.html")):
     page = re.sub(r"\{\{actor:([\w-]+):([\w ]+)\}\}", actor(("", "../")[side]), page)
     for key, value in values(side).items():
         page = page.replace("{{" + key + "}}", value)
+    page = re.sub(r"\{\{([fm]):([^{}]+)\}\}", letters, page)
     path = HERE / name
     path.parent.mkdir(exist_ok=True)
     path.write_text(page)
     check(path, page)
+LETTERS.write_text(json.dumps(drawn, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
 print("2 pages")
