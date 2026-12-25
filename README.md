@@ -4,6 +4,8 @@ A roleplay addon for **World of Warcraft: Forever**. It gives your character a l
 what you really did in game, and helps you act out your encounters without typing. Its texts are generated from the data extracted
 from the game itself: its quests, its people, its places, its feasts.
 
+**See it at work:** [fmatsos.github.io/forever-rp](https://fmatsos.github.io/forever-rp/), also [in French](https://fmatsos.github.io/forever-rp/fr/).
+
 **Languages:** English, French, German, Spanish, Portuguese, Russian, Korean, Simplified and Traditional Chinese.
 
 **Contents:** [What it does](#what-it-does) · [Where the texts come from](#where-the-texts-come-from) ·
@@ -127,7 +129,7 @@ flowchart LR
 - After each click, another line is ready.
 
 **Out of 1,000 texts drawn in a row in the very same circumstances, at least 950 are unlike any other.** Measured outside the game in 3,321
-situations (nine languages, four tones), the worst gave 977, and nearly all gave 1,000. The tests check it.
+situations (nine languages, four tones), the worst gave 963, and 3,315 of them gave 1,000. The tests check it.
 
 The library holds 3,000 to 3,600 pieces depending on the language, besides the words for well-known people. For one character, in one
 place and at one hour, the rules let them make:
