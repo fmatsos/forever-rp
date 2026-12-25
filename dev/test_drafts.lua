@@ -109,6 +109,12 @@ ForeverRPCharDB.encounters["Player-1-0021"] = { first = 1, last = 1, days = 5, l
 wave("Pim", "Player-1-0021")
 bow("Pim", "Player-1-0021")
 assert(count() == 8 and ForeverRPCharDB.encounters["Player-1-0021"].companion)
+-- Somebody else of the same first name has a page of their own.
+ForeverRPCharDB.encounters["Player-1-0022"] = { first = 1, last = 1, days = 5, lastDay = day_, name = "Pim Clairval" }
+wave("Pim Clairval", "Player-1-0022")
+bow("Pim Clairval", "Player-1-0022")
+assert(count() == 9 and last().draft.full == "Pim Clairval" and last().draft.names[1] == "Pim")
+FRP.removeEntry(FRP.journal()[#FRP.journal()], last())
 
 -- An insult makes no acquaintance: no draft, no name added to the day's.
 local rude = {}

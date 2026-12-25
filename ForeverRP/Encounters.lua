@@ -74,7 +74,7 @@ end
 ---------------------------------------------------------------- Groups, dungeons, raids
 
 -- In a dungeon or a raid the client may keep secret who the others are. Those of the group are known from before the door, by their place in
--- it ("party1"...), for as long as it does not change; and read again on the way out. A dungeon is only shared with those who were seen
+-- it ("party1"...), for as long as their number does not change (one replaced by another during the loading screen is not told apart); and read again on the way out. A dungeon is only shared with those who were seen
 -- inside, as it begins or in a fight: better nothing than somebody who had stayed in town.
 local KINDS = { party = "dungeon", raid = "raid" }
 local mates, shape = {}, nil -- unit -> guid; "party5", what the group was when they were read
@@ -99,7 +99,10 @@ end
 -- leaving: on the way out of the dungeon. Returns how many could be read, and how many could not.
 local function readGroup(leaving)
     local _, instance = IsInInstance()
-    if instance == "pvp" or instance == "arena" then return 0, 0 end
+    if instance == "pvp" or instance == "arena" then
+        mates, shape = {}, nil -- one's own group may change meanwhile, unseen
+        return 0, 0
+    end
     -- Put together by the game, for a battleground one is about to enter or has just left: not one's own.
     if IsInGroup(LE_PARTY_CATEGORY_INSTANCE) and not KINDS[instance] and not (leaving and inside) then return 0, 0 end
     local now, read, hidden = (IsInRaid() and "raid" or "party") .. GetNumGroupMembers(), 0, 0

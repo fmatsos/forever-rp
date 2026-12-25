@@ -4,7 +4,7 @@ local _, FRP = ...
 -- (FRP.DRAFTS and FRP.PLACES, from the language packs), on today's page, in pale ink until the player keeps or discards it.
 -- None out of character. A draft one has not touched may still change during the day (one more death, one more name); once
 -- kept, changed or discarded, it is the player's.
--- entry.draft = { kind, and what it is about, by id: names (of people), count (of the deaths), map (region), spot, book, feast, place (of
+-- entry.draft = { kind, and what it is about, by id: names (of people), full (the whole name of a companion), count (of the deaths), map (region), spot, book, feast, place (of
 -- an inn), fact (of the legend), item, notoriety (of the deed), n (of the chapter), skill (of a craft wished for), done (a wish that is
 -- over), step, start and named (of a long story, Threads.lua),
 -- way (Ways.lua) }. Those written up to 0.3.0 only have kind, names, count and notoriety.
@@ -324,11 +324,12 @@ for _, event in ipairs({ "PLAYER_ENTERING_WORLD", "ZONE_CHANGED", "ZONE_CHANGED_
 
 local gave, got, told = {}, {}, {} -- guid -> true, this session
 -- Is there a page already of the day they became a companion? One may have forgotten them since (Encounters.lua): no news a second time.
-local function toldCompanion(name)
+-- full: with the surname, two may have the same first name; the pages of before 0.6.0 do not tell it.
+local function toldCompanion(name, full)
     for _, day in ipairs(FRP.journal()) do
         for _, entry in ipairs(day.entries) do
             local about = entry.draft or entry.about
-            if about and about.kind == "companion" and about.names and about.names[1] == name then return true end
+            if about and about.kind == "companion" and (about.full or (about.names or {})[1]) == (about.full and full or name) then return true end
         end
     end
     return false
@@ -339,9 +340,10 @@ local function exchanged(guid, name)
     local e = FRP.encounter(guid)
     if not e then return end
     e.close = true
+    local full = name
     name = name:match("^(%S+)") or name
     if e.days >= FRP.COMPANION_DAYS then
-        if not e.companion and not toldCompanion(name) then draft("companion", { names = name }, nil, { names = { name } }) end
+        if not e.companion and not toldCompanion(name, full) then draft("companion", { names = name }, nil, { names = { name }, full = full }) end
         e.companion = true
         return
     end

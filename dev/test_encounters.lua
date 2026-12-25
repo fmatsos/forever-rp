@@ -151,6 +151,16 @@ assert(not known[ALDRIC].group)
 instanceGroup = false
 gather()
 
+-- From a dungeon to a battleground and back: who is in the group is not taken for granted any more.
+gather(ALDRIC)
+travel("party", "Ombrecroc")
+travel("pvp", "Goulet des Chanteguerres")
+known[ALDRIC].dungeon, party = nil, { CORA }
+travel("party", "Ombrecroc")
+assert(not known[ALDRIC].dungeon)
+travel("none", "Hurlevent")
+gather()
+
 -- A name the client does not know yet: the one known stays, a newcomer waits.
 local realName = UnitName
 b.note = "Fidèle."

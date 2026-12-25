@@ -477,6 +477,7 @@ local people = page(L.PEOPLE, function(p, f)
         forgetOne:SetText(L.PEOPLE_FORGET_ONE)
         about:SetText((FRP.aboutPerson(person)))
         note:SetText(person.note or "")
+        note:SetCursorPosition(0) -- else one would see its end
         noteScroll:SetVerticalScroll(0)
         showRating()
         scroll:Hide()
