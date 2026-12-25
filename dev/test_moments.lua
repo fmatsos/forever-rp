@@ -7,6 +7,7 @@ fire("PLAYER_LOGIN")
 fire("PLAYER_ENTERING_WORLD", true, false)
 runTimers()
 local function tones(text) local list = {} for _, tone in ipairs(FRP.TONES) do list[tone] = { text } end return list end
+FRP.FRAMES.fr.page = nil -- the texts bare, even told twice
 FRP.MOMENTS.fr = { rain = tones("Zorglub pluvieux."), group = tones("Zorglub accompagné."), returned = tones("Zorglub revenu."), snow = tones("Zorglub neigeux.") }
 local weather = { type = 1, intensity = 1 }
 C_Weather = { GetCurrentWeather = function() return weather end }
