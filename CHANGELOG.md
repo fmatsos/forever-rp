@@ -37,6 +37,9 @@ What changes for the player, version by version.
 
 ### Fixed
 
+- **Words that could insult people are gone, in the nine languages**: a slur for gay men in Brazil and another in Latin America, two sayings the Nazis used in German,
+  contempt for a people of the game, jokes on blindness, size, age, or women told to smile. Some 850 lines rewritten. The peoples keep their rivalries, their
+  beer and their teasing. A check now refuses such words, and the rules for writing say what never stands in a text.
 - **Every text read again, in the nine languages**, beside what the game itself says, and more than a thousand corrected: spelling and agreement, above all
   when your character is a woman; an hour, a crowd or a wound that nothing told; words that did not suit the people who said them.
 - In the journal, no more double full stop after a Spanish place name that ends with one, nor a missing comma in the German and Russian lists of deeds.

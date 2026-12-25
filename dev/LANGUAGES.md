@@ -73,7 +73,26 @@ The chunk is Lua 5.1 with at most 200 local variables: keep the tables literal, 
 - Legend (`catalog`): whole sentences told by a witness about the character, `{masculine|feminine}` for agreement,
   `{enemy}` for the other faction. `past` and `epithet` only where `enUS/Legend.lua` has one.
 - Nothing states what the addon cannot know: no wound, no loot, no reason for the thanks, no crowd, no weather beyond the
-  flags. Natural, sober, varied. No modern words, nothing sexual, no slur, no mocking spelling.
+  flags. Natural, sober, varied. No modern words, nothing sexual, no mocking spelling.
+
+## Respect
+
+Real people read this, of every origin, sex, body, faith and love. **No text insults, discriminates, or calls to hatred, in any tone, in any mouth, in
+any country where the language is spoken.** This comes before variety, wit and the colour of a character. A doubt is a no: write something else.
+
+- **Never**: a word used against people for their origin, colour, faith, sex, love, body, illness, disability, age or poverty, whatever was meant by it. A word
+  innocent in one country and an insult in another is an insult ("bichinha" is a small creature, and a slur in Brazil; so are "coger", "concha" coarse in America).
+- **Never**: a people of the game (its nine and all others that speak) held to be lesser, stupid, dirty, dishonest, savage, all violent or beasts; praise that
+  says it ("sturdy, for a human", "elves have some good after all"); a wish that a people, a faith or a side should suffer or disappear.
+  The test: **put the name of a real people in its place**. If one would be ashamed to say it, it does not stay.
+- **Never**: a woman told to smile, called a girl, praised for being one; a person reduced to blindness, madness, a limp, a belly, a size or an age, mocked for their
+  way of speaking. `younger` tells of experience.
+- **What remains, and must**: the war and its sides, a grudge for a deed, distrust of one enemy or one band (the Defias, the Scourge, the Burning Legion), the fel and
+  the undead plague feared; the lands, crafts, beer, loas, engines, hooves and tusks of the peoples, spoken of fondly; teasing between friends that the one teased would laugh at too;
+  being hard on oneself. Rough is gruff, not contemptuous. Foes are fought for what they do, not for what they are.
+- **The game's own words** stay in names (`name`, `region`, titles of books, items and quests), and only there.
+
+`dev/respect.json` holds, by language, words that never stand in a pack; `node dev/check_texts.mjs` fails on them. It knows words, not contempt: the reader does the rest.
 
 ## Pieces
 

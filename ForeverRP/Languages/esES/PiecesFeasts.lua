@@ -805,7 +805,7 @@ add("jovial", "toast", "speech", {
 })
 add("jovial", "farewell", "speech", {
     { "¡Me voy a perder con dignidad en la feria!", "darkmoon", nil, nil, w = 4 },
-    { "¡Que te toque el premio gordo y no sepas dónde meterlo!", "darkmoon", nil, nil, w = 4 },
+    { "¡Que te toque el premio gordo y no te quepa en la mochila!", "darkmoon", nil, nil, w = 4 },
 })
 add("jovial", "thanks", "speech", {
     { "¡Gracias! Te has ganado un premio imaginario.", "darkmoon", nil, nil, w = 4 },

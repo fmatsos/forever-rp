@@ -253,7 +253,7 @@ add("mysterious", MEET, "acts", {
 -- hallowsend, jovial
 add("jovial", MEET, "speech", {
     { "萬鬼節快樂！不給糖我就……再問一次！", "hallowsend", nil, "shout", w = 4 },
-    { "你那張臉是面具嗎？不是？當我沒問。", "hallowsend", "npc undead", nil, w = 4 },
+    { "這身打扮是過節用的嗎？好看喔！", "hallowsend", "npc undead", nil, w = 4 },
     { "我剛被一顆南瓜嚇到，它先瞪我的！", "hallowsend", nil, "shout", w = 4 },
     { "旅店老闆發糖耶！排隊了沒？", "hallowsend", "selfundead", "shout", w = 4 },
 })

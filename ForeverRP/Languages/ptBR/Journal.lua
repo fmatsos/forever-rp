@@ -298,7 +298,7 @@ met = {
         "Hoje teve {names}. O dia não foi de todo perdido.",
         "Não sou de gracinha, mas devolvi o gesto. Nome: {names}.",
         "{names}. Se precisar de uma mão, até penso no caso.",
-        "Por essas andanças apareceu {names}. Sem frescura, do jeito que eu gosto.",
+        "Por essas andanças apareceu {names}. Sem firula, do jeito que eu gosto.",
         "Anotei: {names}. Pra não passar vergonha da próxima vez.",
         "{names}. Dois gestos e tá feito o conhecimento.",
     },

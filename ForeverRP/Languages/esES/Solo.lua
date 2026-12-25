@@ -470,7 +470,7 @@ FRP.addLanguage("es", {
                     { "sin guardarle rencor al viento", "sand", nil, "face" },
                 },
                 speech = {
-                    { "¡Qué diluvio! Y el baño, gratis.", "rain" }, { "Ahora sí que parezco un pato.", "rain" },
+                    { "¡Qué diluvio! Y el baño, gratis.", "rain" }, { "Ahora sí que parezco una sopa.", "rain" },
                     { "¡Nieve! Que empiece la fiesta.", "snow" }, { "¡Qué frío! Hasta los dientes me castañetean.", "cold", "selfundead" },
                     { "¡Ay, que me derrito!", "hot", "selfundead" }, { "¡Arena hasta en las ideas!", "sand" },
                 },

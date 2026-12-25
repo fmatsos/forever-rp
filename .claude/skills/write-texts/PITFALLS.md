@@ -2,6 +2,19 @@
 
 For the writer, before handing in; for the proofreader, as the list to go through on every text.
 
+## Respect, first of all
+
+The rule is "Respect" in `dev/LANGUAGES.md`: no insult, no discrimination, no call to hatred, in any mouth. What was found, in texts read three times:
+
+- **a word its writer thought innocent**: a pet name for a snake that is a slur for gay men in Brazil. For each familiar word, pet name, animal used of a
+  person, ask what else it means, in every country and every slang of the language;
+- **praise that belittles**: "sturdy, for a human", "elves have some good after all"; a people summed up by a vice ("you look ready to hit first", to an orc);
+- **a person reduced to a body**: the blind man, the madwoman, the fat innkeeper; "smile!", "girl"; the beginner called a child;
+- **an old hatred told of a fantasy people**: goblins who poison the well, goblins who steal your purse; "a few dwarves fewer", "wipe them all out"; a proverb or a
+  motto the Nazis took ("Jedem das Seine", "Blut und Ehre"). No reader of one language saw the wells: they were in seven packs. So **the same idea is looked for in
+  the nine languages, by whoever sees them all**;
+- **double meanings** of a weapon, a shell, a stick, a slot.
+
 ## The addon cannot know
 
 - a weapon, a wound, loot, a witness, a crowd, a meal, a bet, why someone does something, how close two people are, how someone died unless told;

@@ -123,7 +123,7 @@ add("rough", "victory", "speech", {
     { "Ganhamos. O resto é conversa." },
     { "Deixa eu respirar antes da próxima.", nil, "undead selfundead" },
     { "Com esse couro grosso, você aguenta qualquer tranco.", "tauren", nil, w = 2 },
-    { "Baixinho e brabo. Do jeito que tem que ser.", "gnome man", "selfgnome", w = 2 },
+    { "Engenhoso e brabo. Do jeito que tem que ser.", "gnome man", "selfgnome", w = 2 },
     { "Essa ferragem toda aguentou bem, hein.", "armored", nil, w = 2 },
     { "Lugar desgraçado, mas hoje quem riu foi a gente.", "grim", nil, w = 2 },
 })
@@ -164,7 +164,7 @@ add("rough", "farewell", "speech", {
     { "Aparece de vez em quando, hein.", nil, "npc" },
     { "Vai pela sombra, que o sol tá de rachar.", "hot day", "npc inn", w = 2 },
     { "Cuidado com os mãos-leves da cidade.", "city", "npc", w = 2 },
-    { "Não baixa a guarda, guri{|a}.", "younger", "npc", w = 2 },
+    { "Não baixa a guarda, novat{o|a}.", "younger", "npc", w = 2 },
     { "Conta meus cobres direito. Até.", "banker", nil, w = 3 },
 })
 

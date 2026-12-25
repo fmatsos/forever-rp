@@ -182,7 +182,7 @@ FRP.addLanguage("pt", { feasts = {
         rough = {
             "Colheita. Todo mundo falando dos que caíram. Engulo em seco e fico na minha.",
             "Festa dos heróis. Gosto de ouvir os nomes, mesmo que doa um pouco.",
-            "Mesa posta pros caídos. Coisa bonita, sem frescura.",
+            "Mesa posta pros caídos. Coisa bonita, sem firula.",
         },
         noble = {
             "O Festival da Colheita impõe uma doce gravidade. Penso nos que se foram.",

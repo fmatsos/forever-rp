@@ -204,7 +204,7 @@ harvest = {
 darkmoon = {
     rough = {
         "Der Jahrmarkt ist da. Alle reden von Buden und Preisen. Geldfresserei.",
-        "Silas Dunkelmond und seine Truppe. Seltsames Pack. Passt mir irgendwie.",
+        "Silas Dunkelmond und seine Truppe. Seltsame Vögel. Passt mir irgendwie.",
         "Jahrmarktsfieber in jeder Ecke. Bin misstrauisch, aber neugierig.",
     },
     noble = {

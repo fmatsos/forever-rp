@@ -40,7 +40,7 @@ add("rough", "toast", "acts", {
 add("rough", "toast", "speech", {
     { "來，乾一個！", nil, nil, "shout" },
     { "別客氣，我這壺還滿著。" },
-    { "有酒不喝是傻子。" },
+    { "有酒不喝多可惜。" },
     { "這口算我請的。" },
     { "老闆的酒再爛，也得喝！", "inn", "innkeeper", "shout", w = 2 },
     { "上午就喝這麼烈的，你行不行？", "morning", w = 3 },
@@ -133,7 +133,7 @@ add("rough", "victory", "speech", {
     { "下回還找你打頭陣。", "companion", "npc", w = 2 },
     { "冷歸冷，身子倒打熱了。", "cold", "selfundead", "cold", w = 2 },
     { "這鬼地方也啃不動咱們。", "grim", w = 3 },
-    { "菜鳥沒尿褲子，不錯。", "younger", "npc undead", w = 2 },
+    { "菜鳥站得挺穩嘛，不錯。", "younger", "npc undead", w = 2 },
 })
 
 add("mysterious", "victory", "acts", {
@@ -265,7 +265,7 @@ add("jovial", "thanks", "speech", {
     { "你把牲口養得比我還胖，感恩！", "stables", "selfundead", "shout", w = 2 },
     { "魚兒見了你都自己跳上岸吧？謝啦！", "fisher", nil, "shout laugh", w = 2 },
     { "我的家當全靠你啦，大恩人！", "banker", nil, "shout laugh", w = 2 },
-    { "精靈也這麼熱心？大開眼界！", "elf", "selfelf", "shout", w = 2 },
+    { "精靈朋友這麼熱心，太感謝啦！", "elf", "selfelf", "shout", w = 2 },
 })
 
 add("noble", "farewell", "acts", {

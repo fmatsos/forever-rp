@@ -146,7 +146,7 @@ add("rough", "thanks", "speech", {
     { "嘴上不说，心里记着呢。" },
     { "大清早的就麻烦你，对不住啊。", "morning", nil, nil, w = 2 },
     { "道行不深倒挺仗义，好样的。", "younger", "npc", nil, w = 2 },
-    { "天这么冷还肯搭把手，够爷们。", "cold man", "npc", nil, w = 2 },
+    { "天这么冷还肯搭把手，够意思。", "cold man", "npc", nil, w = 2 },
     { "钱搁你这儿，我睡得着。", "banker", "selfundead", nil, w = 3 },
 })
 add("rough", "farewell", "acts", {

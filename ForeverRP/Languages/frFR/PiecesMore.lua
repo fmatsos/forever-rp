@@ -105,7 +105,7 @@ add("rough", "toast", "speech", {
     { "Aux marteaux qui tapent juste.", "smithing", w = 2 },
     { "Aux pioches qui trouvent autre chose que du caillou.", "mining", w = 2 },
     { "À ce qui mord au bout de la ligne.", "fishing", w = 2 },
-    { "Goûte ça, gamin. Et avale sans tousser.", "younger man", w = 2 },
+    { "Goûte ça, le bleu. Et avale sans tousser.", "younger man", w = 2 },
 })
 add("rough", "victory", "acts", {
     { "cogne son poing contre celui de {target} en signe de victoire", nil, "mounted outofreach", "hand contact" },
@@ -144,7 +144,7 @@ add("rough", "thanks", "speech", {
     { "Je te dois plus qu'un coup à boire." },
     { "Merci. T'as l'œil pour les bêtes, toi.", "stables", w = 2 },
     { "Merci. Avec toi, au moins, ça file droit.", "trainer", w = 2 },
-    { "Merci. Les elfes ont du bon, finalement.", "elf", "selfelf", w = 2 },
+    { "Merci. Un coup de main d'elfe, ça se retient.", "elf", "selfelf", w = 2 },
     { "Merci. Chez nous, on se serre les coudes.", "guild", w = 2 },
 })
 add("rough", "farewell", "acts", {
@@ -204,7 +204,7 @@ add("mysterious", "victory", "speech", {
     { "Le sort a choisi. Nous l'avons un peu aidé." },
     { "Comptez vos doigts, puis vos certitudes." },
     { "Bien. Voilà qui nous évitera de mentir." },
-    { "Votre fureur parle plus que vous. Je l'ai écoutée.", "orc", "selforc", w = 2 },
+    { "Votre bras d'orc a parlé pour vous. Je l'ai écouté.", "orc", "selforc", w = 2 },
     { "Les arbres ont tout vu. Ils sont discrets.", "woods", w = 2 },
     { "Une ville oublie vite. Aidons-la.", "city", w = 2 },
     { "Vos prières ont été entendues. Par qui ?", "priest", w = 2 },
@@ -289,7 +289,7 @@ add("jovial", "victory", "speech", {
     { "Vos sortilèges m'ont à peine roussi les sourcils !", "warlock", w = 2 },
     { "Gagner sous la pluie, ça manque de panache, mais pas d'eau !", "rain", w = 2 },
     { "Ma botte gauche réclame une part de la gloire !", "boots", "selftauren", w = 2 },
-    { "Vous êtes {petit|petite}, mais quel raffut !", "short", "selfshort", w = 2 },
+    { "Quel raffut vous faites ! J'adore !", "short", "selfshort", w = 2 },
 })
 add("jovial", "thanks", "acts", {
     { "mime à {target} un cœur qui déborde de gratitude", nil, nil, "hand face" },

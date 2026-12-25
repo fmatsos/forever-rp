@@ -121,7 +121,7 @@ add("rough", "victory", "speech", {
     { "¡Eso ha sido pegar de verdad!" },
     { "Menuda paliza les ha caído." },
     { "Yo ya contaba con ganar. Bueno, casi." },
-    { "Vaya casta tienes, sí señor." },
+    { "Vaya temple tienes, sí señor." },
     { "Con agua hasta las cejas y todavía en pie.", "rain outdoors", nil, w = 2 },
     { "Se me había quedado el frío en los huesos. Ya no.", "cold", "selfundead", w = 2 },
     { "Con este bochorno y todavía hemos podido con ellos.", "hot", "selfundead", w = 2 },
@@ -309,7 +309,7 @@ add("jovial", "thanks", "speech", {
     { "¡Un favor de alguien que acabo de conocer! ¡Qué lujo!", "stranger", nil, w = 3 },
     { "¡Tú, siempre con detalles! Me malacostumbras.", "companion", nil, w = 3 },
     { "¡Un detalle antes de abrir del todo los ojos! ¿Sigo soñando?", "morning", nil, w = 2 },
-    { "¡Vaya criatura tan servicial! Gracias.", "younger", "selforc selftauren", w = 2 },
+    { "¡Qué buena disposición la tuya! Gracias.", "younger", "selforc selftauren", w = 2 },
 })
 add("jovial", "farewell", "acts", {
     { "hace como que llora y agita un pañuelo invisible hacia {target}", nil, "selfundead", "hand face" },

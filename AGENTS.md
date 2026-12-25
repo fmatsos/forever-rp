@@ -7,6 +7,8 @@ what is read must be **credible** in the world, and **varied**: texts are drawn 
 
 - **Multilingual addon, English repository.** Identifiers, keys, flags, marks (`{target}`), comments, tests, documents, commits: English.
   Only what the player reads is in their language, in `ForeverRP/Languages/`.
+- **No text insults, discriminates or calls to hatred**, in any language, tone or mouth: "Respect" in [dev/LANGUAGES.md](dev/LANGUAGES.md). It comes before
+  variety, wit and fidelity to a character; a breach is corrected before anything else, and looked for in the eight other languages.
 - **A feature is done in the nine languages**, tested, and told in `CHANGELOG.md`.
 - **This repository is public.** No real character or player name, GUID, machine or address: invent one (Aldric, Brenna). No text extracted from
   the game either: `dev/update/cache/` stays out of git.
@@ -17,7 +19,7 @@ what is read must be **credible** in the world, and **varied**: texts are drawn 
 ## Commands
 
     dev/.venv/bin/python dev/fast.py [locale [test]]     tests on Lua 5.1, 40 s for all (install: see its header)
-    node dev/check_texts.mjs                             no text in the code, no pack file missing
+    node dev/check_texts.mjs                             no text in the code, no pack file missing, no insult (dev/respect.json)
     dev/.venv/bin/python dev/fast.py <locale> test_variety.lua     of 1000 draws, 950 unlike any other: after a change of the generator
     python3 -I dev/check_globals.py <ketho>              unknown globals        (its header says what to download)
     python3 -I dev/update/api.py <now> [next]            unknown or changed C_ functions and events, today's client and the test realm's

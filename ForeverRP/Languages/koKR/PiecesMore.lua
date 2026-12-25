@@ -24,7 +24,7 @@ add("noble", "toast", "speech", {
     { "이 도시의 평온이 오래 이어지기를.", "city", w = 2 },
     { "아침 첫 잔은 새로운 다짐에 바치겠습니다.", "morning", w = 2 },
     { "숲의 오랜 나무들처럼 강녕하시기를.", "woods", w = 2 },
-    { "그 젊음에 지혜가 더해지기를 빕니다.", "younger", w = 3 },
+    { "쌓이는 경험에 지혜가 더해지기를 빕니다.", "younger", w = 3 },
 })
 add("noble", "victory", "acts", {
     { "승리의 공을 돌리듯 손을 펴 {target}(을/를) 가리켜 보인다", nil, nil, "hand gesture while" },
@@ -64,7 +64,7 @@ add("noble", "thanks", "speech", {
     { "벗의 도움은 언제나 든든합니다.", "companion", w = 3 },
     { "맡긴 것을 살뜰히 지켜 주시니 감사합니다.", "banker", w = 3 },
     { "짐승을 돌보시는 손길이 참으로 정성스럽습니다. 감사합니다.", "stables", w = 2 },
-    { "젊은 분의 속이 참으로 깊습니다.", "younger", w = 2 },
+    { "벌써부터 속이 참으로 깊습니다.", "younger", w = 2 },
 })
 add("noble", "farewell", "acts", {
     { "{target}에게서 세 걸음 물러난 뒤에야 등을 돌린다", nil, "mounted", "body pace gone while", mute = true },
@@ -106,7 +106,7 @@ add("rough", "toast", "speech", {
     { "원수들 배나 아파라!" },
     { "숲 귀신도 한 모금 달라겠다.", "woods", w = 2 },
     { "아침 댓바람부터 마시는 맛, 너도 알지?", "morning", w = 3 },
-    { "타우렌 배를 채우려면 통째로 가져와야지.", "tauren", "selftauren", w = 3 },
+    { "타우렌 잔은 따로 큰 걸로 가져와야지.", "tauren", "selftauren", w = 3 },
     { "음침한 동네일수록 술은 독해야 해.", "grim", w = 2 },
 })
 add("rough", "victory", "acts", {
@@ -145,7 +145,7 @@ add("rough", "thanks", "speech", {
     { "내가 은혜를 모르진 않아." },
     { "솔직히 혼자선 어림없었어." },
     { "덕분에 월척 좀 낚겠다.", "fisher", w = 3 },
-    { "어린 게 속이 깊네. 고맙다.", "younger", "npc", w = 2 },
+    { "벌써 속이 깊네. 고맙다.", "younger", "npc", w = 2 },
     { "연륜은 못 속이는구먼. 고맙다.", "seasoned", "npc", w = 2 },
     { "손 시린데 수고했다. 고맙다.", "cold", w = 2 },
 })
@@ -164,7 +164,7 @@ add("rough", "farewell", "speech", {
     { "어디 가서 맞고 다니지 마." },
     { "질질 끄는 건 질색이야. 간다!" },
     { "밥은 챙겨 먹고 살아라.", nil, "undead selfundead" },
-    { "애송이, 겁 없이 나대지 마라.", "younger", "npc", w = 3 },
+    { "애송이, 겁 없이 덤비지 마라.", "younger", "npc", w = 3 },
     { "동족끼리 또 보겠지. 잘 있어.", "samepeople", w = 2 },
     { "숲에서 길 잃고 징징대지 마.", "woods", "npc", w = 2 },
     { "아침부터 얼굴 봤으니 됐다. 간다.", "morning", w = 2 },
@@ -291,7 +291,7 @@ add("jovial", "victory", "speech", {
     { "심장이 아직도 쿵쿵거려요!", nil, "selfundead" },
     { "그쪽 편이라 천만다행이에요!" },
     { "타우렌이 앞에 서니까 벽처럼 든든하네요!", "tauren", w = 3 },
-    { "작은 몸에서 그런 힘이 나오다니!", "short", "selfshort npc", w = 2 },
+    { "그런 힘을 대체 어디 숨겼어요!", "short", "selfshort npc", w = 2 },
     { "밤새도록 자랑해도 되겠죠?", "night", w = 2 },
     { "숲의 새들도 놀라 자빠졌겠어요!", "woods", w = 2 },
 })
@@ -312,7 +312,7 @@ add("jovial", "thanks", "speech", {
     { "믿을 구석이 있다는 게 이렇게 좋네요!" },
     { "역시 동족밖에 없네요!", "samepeople", w = 2 },
     { "오늘부터 스승님이라고 부를게요!", "seasoned", "npc night", w = 3 },
-    { "어린데 어쩜 이리 기특해요!", "younger", "npc", w = 2 },
+    { "벌써 이렇게 잘하다니 대단해요!", "younger", "npc", w = 2 },
     { "이 더위에 고생했어요, 고마워요!", "hot", w = 2 },
 })
 add("jovial", "farewell", "acts", {
@@ -332,6 +332,6 @@ add("jovial", "farewell", "speech", {
     { "뒤통수 따갑게 쳐다보지 마요!" },
     { "아침부터 헤어지다니, 해 지기도 전에 보고 싶겠어요!", "morning", "npc", w = 2 },
     { "좋은 저녁 보내요, 제 몫까지!", "evening", "undead", w = 2 },
-    { "어르신, 무릎 조심하세요!", "seasoned", "npc undead", w = 2 },
+    { "선배님, 가는 길 조심하세요!", "seasoned", "npc undead", w = 2 },
     { "빵빵한 지갑으로 다시 올게요, 꿈은 크게!", "merchant", w = 3 },
 })

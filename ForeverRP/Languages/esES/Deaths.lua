@@ -65,7 +65,7 @@ FRP.addLanguage("es", { deaths = {
     demon = {
         rough = { "{killer}. Un engendro del demonio, y nunca mejor dicho.", "Que se vuelva a su agujero infernal quien me ha matado: {killer}.", "{killer}. Condenados demonios. Me ha dado bien.", "Demonios, y yo metiendo las narices. Me despachó: {killer}.", "{killer}. Huele a azufre hasta el recuerdo." },
         noble = { "{killer}. Un ser venido de la sombra ha quebrado mi resistencia, no mi voluntad.", "El mal en persona me ha abatido hoy: {killer}.", "{killer}. Que las potencias demoníacas no crean haber ganado más que un asalto.", "Combatí a una criatura abominable y perecí ante ella: {killer}.", "{killer}. Mi alma sigue siendo mía, y eso no es poco." },
-        mysterious = { "{killer}. Juraría que todo aquello le divertía.", "No pertenece a este mundo, y aun así me encontró: {killer}.", "{killer}. Quería algo más que mi vida. Ignoro si lo obtuvo.", "Hay puertas que alguien dejó abiertas. Por una salió: {killer}.", "{killer}. Los de su calaña no se van del recuerdo cuando se les pide." },
+        mysterious = { "{killer}. Juraría que todo aquello le divertía.", "No pertenece a este mundo, y aun así me encontró: {killer}.", "{killer}. Quería algo más que mi vida. Ignoro si lo obtuvo.", "Hay puertas que alguien dejó abiertas. Por una salió: {killer}.", "{killer}. Alguien así no se va del recuerdo cuando se le pide." },
         jovial = { "{killer}. Le ofrecí mi amistad y quería mi alma. No hubo trato.", "El vecino más infernal que se puede tener: {killer}.", "{killer}. Demonio de compañía no es, lo confirmo.", "Me habían dicho que el mal tienta con dulces. A mí me atizó: {killer}.", "{killer}. No vuelvo a decir que me lleven los demonios." },
     },
     elemental = {

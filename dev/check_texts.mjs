@@ -1,5 +1,5 @@
 // No text in the code: what a player reads is in the language packs (ForeverRP/Languages/<locale>/). Fails on a string that
-// looks like one in any other file, on a pack that misses a file or is not loaded, and on an image or a font named but not there. Run by run.mjs; alone: node check_texts.mjs
+// looks like one in any other file, on a pack that misses a file or is not loaded, on a word that insults people (respect.json), and on an image or a font named but not there. Run by run.mjs; alone: node check_texts.mjs
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { here } from "./addon.mjs";
 
@@ -41,6 +41,19 @@ export function checkTexts() {
   for (const locale of readdirSync(addon + "Languages")) {
     for (const file of SHARED[locale] || FILES) if (!existsSync(`${addon}Languages/${locale}/${file}`)) problems.push(`${locale}: no ${file}`);
     for (const file of readdirSync(addon + "Languages/" + locale)) if (!toc.includes(`Languages\\${locale}\\${file}`)) problems.push(`${locale}/${file} is not in the .toc`);
+  }
+  // respect.json: { locale: [patterns] }, words that never stand in a pack (LANGUAGES.md, "Respect"). The names of the client and the comments are not ours.
+  const respect = JSON.parse(readFileSync(here + "respect.json", "utf8"));
+  for (const locale of readdirSync(addon + "Languages")) {
+    const words = new RegExp(respect[locale === "esMX" ? "esES" : locale].join("|"), "iu");
+    for (const file of readdirSync(addon + "Languages/" + locale).filter((f) => f !== "EmoteTexts.lua")) {
+      readFileSync(`${addon}Languages/${locale}/${file}`, "utf8").split("\n").forEach((line, i) => {
+        for (const text of strings(line.replace(/\b(name|region) = "[^"]*"/g, ""))) {
+          const found = text.match(words);
+          if (found) problems.push(`${locale}/${file}:${i + 1}: insults people: "${found[0]}" in "${text}"`);
+        }
+      });
+    }
   }
   return problems;
 }

@@ -6,7 +6,7 @@ FRP.addLanguage("pt", { turns = {
         rough = {
             "{place}. Agora é pra cá que eu volto. Tá decidido.",
             "Falei com quem cuida da estalagem e pronto. {place}. Minha casa, até segunda ordem.",
-            "{place}. Não sou de frescura, mas é bom ter pra onde voltar.",
+            "{place}. Não sou de cerimônia, mas é bom ter pra onde voltar.",
             "A Pedra de Regresso já sabe o caminho. {place}. Eu também.",
             "Chega de andar sem rumo certo. {place}. É aqui que eu largo a tralha.",
         },
@@ -184,7 +184,7 @@ FRP.addLanguage("pt", { turns = {
             "{craft}. Sei o que tinha pra saber. Quem quiser discutir que traga coisa melhor que conversa.",
             "Acabou o que aprender. {craft}. Esquisito, viu. Eu já tinha me acostumado a apanhar disso.",
             "Agora quem vier com dúvida pergunta pra mim. {craft}. Só não pergunte duas vezes.",
-            "Não tem mais pra onde subir. {craft}. Sou [mestre|mestra] nisso, e sem frescura.",
+            "Não tem mais pra onde subir. {craft}. Sou [mestre|mestra] nisso, e sem firula.",
             "Pronto. {craft}. Deu um orgulho danado, mas não espalhe.",
         },
         noble = {
