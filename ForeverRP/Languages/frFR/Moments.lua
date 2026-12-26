@@ -240,7 +240,7 @@ FRP.addLanguage("fr", { moments = {
         jovial = { "Vivent les moissons ! Ma ceinture demande un cran de plus.", "Je porte un toast aux héros, avec ce que j'ai : ma plume." },
     },
     darkmoon = {
-        rough = { "La foire de Sombrelune, piège à sous bien connu.", "Sombrelune est de retour. Cachez vos économies." },
+        rough = { "La foire de Sombrelune, piège à sous bien connu.", "Sombrelune est de retour. Adieu, mes économies." },
         noble = { "Cette foire de Sombrelune apporte une gaieté bienvenue.", "Que les forains de Sombrelune égaient les esprits las." },
         mysterious = { "La voyante de Sombrelune en sait-elle plus qu'elle ne vend ?", "Les forains de Sombrelune repartent toujours avec des secrets." },
         jovial = { "Sombrelune ! Je me vois déjà avec trois gros lots.", "Sombrelune m'aura jusqu'au dernier sou, et avec le sourire." },

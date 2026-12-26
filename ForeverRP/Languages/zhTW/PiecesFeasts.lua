@@ -364,7 +364,7 @@ add("jovial", MEET, "acts", {
 add("rough", MEET, "speech", {
     { "兒童週，嘴巴放乾淨點。", "children", "npc", nil, w = 4 },
     { "到處都是小鬼，走路看著腳下。", "children", nil, nil, w = 4 },
-    { "那些孤兒問題多得要命，比審犯人還難纏。", "children", nil, nil, w = 4 },
+    { "小傢伙的問題多得要命，考得我滿頭大汗。", "children", nil, nil, w = 4 },
     { "對小的好一點，又不會少塊肉。", "children", "selfundead", nil, w = 4 },
 })
 add("rough", "toast", "speech", {
@@ -445,7 +445,7 @@ add("jovial", "thanks", "speech", {
     { "謝啦！我要叫小朋友跟你學！", "children", nil, "shout laugh", w = 4 },
 })
 add("jovial", MEET, "acts", {
-    { "蹲低身子朝{target}扮了個鬼臉", "children", "mounted selftauren selfgnome selfdwarf", "face body mourning", w = 4 },
+    { "蹲低身子朝{target}扮了個鬼臉", "children", "mounted selftauren selfgnome selfdwarf short", "face body mourning", w = 4 },
 })
 
 -- fireworks, rough
@@ -709,7 +709,7 @@ add("jovial", "thanks", "speech", {
     { "謝啦！我要跟長者誇你三天！", "lunar", nil, "shout laugh", w = 4 },
 })
 add("jovial", MEET, "acts", {
-    { "學著長者拄杖的模樣朝{target}點頭", "lunar", nil, "body head mourning", w = 4 },
+    { "雙手抱拳朝{target}搖了三搖拜年", "lunar", nil, "body head mourning", w = 4 },
 })
 
 -- harvest, rough
@@ -802,7 +802,7 @@ add("jovial", MEET, "acts", {
 
 -- darkmoon, rough
 add("rough", MEET, "speech", {
-    { "馬戲團來了，錢袋捂緊。", "darkmoon", nil, nil, w = 4 },
+    { "馬戲團來了，我的銅板要保不住啦。", "darkmoon", nil, nil, w = 4 },
     { "那些遊戲八成有鬼，我敢打賭。", "darkmoon", nil, nil, w = 4 },
     { "去找占卜師沒？聽了別嚇哭。", "darkmoon", "npc", nil, w = 4 },
     { "希拉斯那傢伙又來撈錢了。", "darkmoon", nil, nil, w = 4 },

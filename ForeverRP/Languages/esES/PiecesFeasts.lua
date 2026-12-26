@@ -81,7 +81,7 @@ add("rough", "toast", "speech", {
     { "Trago por quien te aguanta. Que tiene mérito.", "love", nil, nil, w = 4 },
 })
 add("rough", "farewell", "speech", {
-    { "Que alguien te regale algo, a ver si sonríes.", "love", nil, nil, w = 4 },
+    { "Que alguien te regale algo que valga la pena.", "love", nil, nil, w = 4 },
     { "Me voy antes de que me perfumen.", "love", nil, nil, w = 4 },
 })
 add("rough", "thanks", "speech", {
@@ -91,7 +91,7 @@ add("rough", MEET, "acts", {
     { "alza la mano hacia {target} con la paciencia de quien pastorea críos", "children", nil, "hand", w = 4 },
 })
 add("rough", MEET, "speech", {
-    { "Semana de los Niños. Vigila tu bolsa y tus tobillos.", "children", nil, nil, w = 4 },
+    { "Semana de los Niños. Ojo, que corretean entre los tobillos.", "children", nil, nil, w = 4 },
     { "Los huérfanos andan de paseo. Cuidado con las palabrotas.", "children", nil, nil, w = 4 },
     { "Buena semana. Si ves a un crío con un globo, déjalo en paz.", "children", nil, nil, w = 4 },
     { "Hasta el más bruto se lleva de paseo a un huérfano estos días.", "children", nil, nil, w = 4 },
@@ -191,7 +191,7 @@ add("rough", MEET, "acts", {
     { "saluda a {target} con aire de feriante", "darkmoon", nil, "hand", w = 4 },
 })
 add("rough", MEET, "speech", {
-    { "Ha llegado la Feria de la Luna Negra. Vigila la bolsa.", "darkmoon", nil, nil, w = 4 },
+    { "Ha llegado la Feria de la Luna Negra. Habrá que verla.", "darkmoon", nil, nil, w = 4 },
     { "¿Vas a la feria? No te dejes desplumar en los juegos.", "darkmoon", nil, nil, w = 4 },
     { "Sayge anda echando la buenaventura. Que te diga algo decente.", "darkmoon", nil, nil, w = 4 },
     { "Ya está montada la feria. Hay de todo.", "darkmoon", nil, nil, w = 4 },
@@ -805,7 +805,7 @@ add("jovial", "toast", "speech", {
 })
 add("jovial", "farewell", "speech", {
     { "¡Me voy a perder con dignidad en la feria!", "darkmoon", nil, nil, w = 4 },
-    { "¡Que te toque el premio gordo y no te quepa en la mochila!", "darkmoon", nil, nil, w = 4 },
+    { "¡Que te toque el premio gordo y no sepas dónde meterlo!", "darkmoon", nil, nil, w = 4 },
 })
 add("jovial", "thanks", "speech", {
     { "¡Gracias! Te has ganado un premio imaginario.", "darkmoon", nil, nil, w = 4 },

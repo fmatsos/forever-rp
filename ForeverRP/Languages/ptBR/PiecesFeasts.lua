@@ -169,7 +169,7 @@ add("rough", "toast", "speech", {
     { "Ao Festival da Lua, e a quem chega à idade de ser honrado!", "lunar", nil, nil, w = 4 },
 })
 add("rough", "farewell", "speech", {
-    { "Vou ouvir conselho de velho. Se eu aguentar.", "lunar", nil, nil, w = 4 },
+    { "Vou ouvir os anciãos. Quem sabe eu aprendo.", "lunar", nil, nil, w = 4 },
     { "Bom Festival da Lua. Respeita os anciãos, hein.", "lunar", nil, nil, w = 4 },
 })
 add("rough", "thanks", "speech", {
@@ -201,7 +201,7 @@ add("rough", MEET, "acts", {
     { "finge ler a sorte na palma da própria mão diante de {target}", "darkmoon", nil, "hand eyes", w = 4 },
 })
 add("rough", MEET, "speech", {
-    { "A Feira de Negraluna chegou. Esconde as moedas.", "darkmoon", nil, nil, w = 4 },
+    { "A Feira de Negraluna chegou. Já separei as moedas pra perder.", "darkmoon", nil, nil, w = 4 },
     { "Já ouviu o que o Sayge anda prevendo? Eu nem quero saber.", "darkmoon", nil, nil, w = 4 },
     { "Feira na área: jogo, barulho e bolso vazio.", "darkmoon", nil, nil, w = 4 },
     { "Silas Negraluna sabe tirar dinheiro com um sorriso.", "darkmoon", nil, nil, w = 4 },
@@ -786,7 +786,7 @@ add("jovial", "thanks", "speech", {
 })
 ---------------------------------------------------------------- jovial, lunar
 add("jovial", MEET, "acts", {
-    { "imita um ancião de bengala ao saudar {target}", "lunar", nil, "body", w = 4 },
+    { "saúda {target} com a pose solene de um ancião", "lunar", nil, "body", w = 4 },
 })
 add("jovial", MEET, "speech", {
     { "Festival da Lua! Hora de bajular os anciãos!", "lunar", "npc", nil, w = 4 },
@@ -838,7 +838,7 @@ add("jovial", MEET, "speech", {
 })
 add("jovial", "toast", "speech", {
     { "À Feira, e ao prêmio que um dia sai!", "darkmoon", nil, nil, w = 4 },
-    { "Ao Silas, e à sua mão leve com o meu dinheiro!", "darkmoon", nil, nil, w = 4 },
+    { "Ao Silas, e aos jogos que eu quase ganho!", "darkmoon", nil, nil, w = 4 },
 })
 add("jovial", "farewell", "speech", {
     { "Vou à Feira perder com estilo. Até!", "darkmoon", nil, nil, w = 4 },

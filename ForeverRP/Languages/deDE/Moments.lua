@@ -710,8 +710,8 @@ harvest = {
 },
 darkmoon = {
     rough = {
-        "Dunkelmond-Jahrmarkt. Haltet euer Kleingeld fest.",
-        "Der Jahrmarkt läuft. Alles Nepp, und ich will hin.",
+        "Dunkelmond-Jahrmarkt. Mein Kleingeld ahnt schon Böses.",
+        "Der Jahrmarkt läuft. Teuer wird's, und ich will hin.",
     },
     noble = {
         "Der Dunkelmond-Jahrmarkt verheißt Zerstreuung. Ich gönne sie jedem.",

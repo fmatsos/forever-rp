@@ -2,6 +2,22 @@
 
 What changes for the player, version by version.
 
+## 0.5.4 - 2026-12-26
+
+Texts only: the addon works as in 0.5.2.
+
+### Fixed
+
+- **What only the whole sentence could hurt with**, in the nine languages, every text read whole: jokes on camps and slavery, old racist phrases without a bad word in them,
+  gestures and compliments a stranger would not want, blindness, weight or age laughed at.
+- **The black humour is back.** In 0.5.3 it had been smoothed away with the rest: ogres are dim again, the undead lose bits of themselves, one keeps a hand on
+  one's purse among the goblins.
+
+### Known limits
+
+- The corrected texts have not been seen in game yet.
+- Written by AI agents and read again by others; no native speaker has read the texts of the nine languages. If a text offends or sounds wrong, please tell us.
+
 ## 0.5.3 - 2026-12-25
 
 Texts only: the addon works as in 0.5.2.

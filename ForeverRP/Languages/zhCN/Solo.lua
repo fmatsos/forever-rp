@@ -624,7 +624,7 @@ solo.jovial = {
             { "望着远处盘算下一站", "outdoors", nil, "eyes" },
             { "抬头冲着天色评头论足一番", "outdoors", nil, "head voice" },
             { "伸着脖子把屋里上下瞅了个遍", "inn", nil, "body" },
-            { "在城里站定像个刚进城的乡下人", "city", nil, "body" },
+            { "在城里站定看得脖子都酸了", "city", nil, "body" },
             { "仰脖子看夜空觉得自己很渺小", "night outdoors", "rain snow", "head" },
         },
         manners = {

@@ -28,7 +28,7 @@ add("noble", "greet", "speech", {
 add("rough", "greet", "acts", {
     { "{target}에게 턱짓으로 알은체를 한다", "npc regular", "longgone", "head", w = 3 },
     { "{target}에게 손을 흔들어 보이고 씩 웃는다", "npc regular", "longgone", "hand face", w = 3 },
-    { "{target}에게 손가락을 까딱하며 눈을 찡긋한다", "npc regular", "longgone", "hand eyes", w = 3 },
+    { "{target}에게 손가락 두 개를 들어 보이며 씩 웃는다", "npc regular", "longgone", "hand eyes", w = 3 },
     { "{target}에게 오랜만이라는 듯 두 팔을 벌려 보인다", "npc longgone", nil, "hand body", w = 3 },
 })
 add("rough", "greet", "speech", {

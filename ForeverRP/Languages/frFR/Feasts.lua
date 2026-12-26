@@ -94,7 +94,7 @@ FRP.addLanguage("fr", {
         },
         children = {
             rough = {
-                "Semaine des enfants. Ça court entre les jambes et ça pose des questions. Je surveille mes poches.",
+                "Semaine des enfants. Ça court entre les jambes et ça pose des questions. Je surveille où je marche.",
                 "Les orphelins sont de sortie, les yeux ronds devant tout. Ça remue un peu, je l'avoue pas.",
                 "Des mioches partout, et des grands qui font semblant de pas être épuisés. Du beau spectacle.",
             },
@@ -176,7 +176,7 @@ FRP.addLanguage("fr", {
             },
             jovial = {
                 "Fête lunaire ! Des anciens pleins de sagesse, un festin plein de plats : le choix est vite fait.",
-                "Les fusées claquent, les aïeux radotent, et personne n'ose les interrompre. C'est beau.",
+                "Les fusées claquent, les aïeux n'en finissent plus de raconter, et personne n'ose les interrompre. C'est beau.",
                 "Devant tant de barbes et de cheveux blancs, je me sens d'une fraîcheur insolente.",
             },
         },
@@ -206,7 +206,7 @@ FRP.addLanguage("fr", {
             rough = {
                 "La foire de Sombrelune bat son plein, à ce qu'on dit. Mes sous tremblent d'avance.",
                 "Tout le monde cause jeux, lots et diseur de bonne aventure. Ça me démange.",
-                "Silas Sombrelune et sa troupe sont de retour. De fameux filous, et je les aime bien.",
+                "Silas Sombrelune et sa troupe sont de retour. De sacrés bateleurs, et je les aime bien.",
             },
             noble = {
                 "La foire de Sombrelune apporte avec elle un peu d'émerveillement. J'en goûte l'écho avec plaisir.",

@@ -22,7 +22,7 @@ local places = {
     jovial = { "Girafas! Aquele pescoço sabe das fofocas antes de todo mundo.", "{place}. As zevras são cavalos que resolveram se arrumar para a festa." },
 },
 [1416] = {
-    rough = { "Quem escolhe morar no gelo, perto de ogro, não bate bem.", "{place}. Sobrou um monte de parede caída de um reino. Rei nenhum veio varrer." },
+    rough = { "Morar no gelo, com ogro de vizinho: haja coragem.", "{place}. Sobrou um monte de parede caída de um reino. Rei nenhum veio varrer." },
     noble = { "{place}. Aqui jaz um reino caído. Caminho com respeito entre as suas ruínas.", "Perto daqui cintila a cúpula violeta de Dalaran, serena sobre tanta desolação." },
     mysterious = { "A Camarilha anda por estas montanhas. Gente que não assina o que faz.", "{place}. Reinos caem, mas os papéis e os rancores costumam sobreviver." },
     jovial = { "{place}. Subir penhasco nevado para apreciar ruína. Meu gosto anda refinado.", "Aquela bolha violeta lá de Dalaran é o maior abajur que já vi!" },
@@ -30,7 +30,7 @@ local places = {
 [1417] = {
     rough = { "Segura o chapéu, se tiver um. Essa ventania não brinca.", "{place}. Uns pedregulhos em roda. Alguém teve um trabalhão, vai saber pra quê." },
     noble = { "{place}. Stromgarde, dizem, foi orgulhosa. Agora ensina quanto dura o orgulho.", "Um dos vãos da Ponte Thandol está partido. Nem as maiores obras se sustentam sem cuidado." },
-    mysterious = { "Os círculos de pedra estão aqui há muito. Contam algo a quem sabe contar pedras.", "{place}. Trolls e raptores dividem as colinas. Os antigos donos não opinam." },
+    mysterious = { "Os círculos de pedra estão aqui há muito. Contam algo a quem sabe contar pedras.", "{place}. Há pedra mais velha que os reinos nestas colinas. Ela não opina sobre quem é o dono." },
     jovial = { "{place}. Se o vento me levar, que pelo menos me largue num canto abrigado.", "Duas pontes lado a lado, e uma acaba no meio! Cada margem jura que a culpa foi da outra." },
 },
 [1418] = {
@@ -82,7 +82,7 @@ local places = {
     jovial = { "{place}. Um urso com cara de coruja! A natureza estava com sono nesse dia.", "Grifos para lá, grifos para cá. Olho para cima e torço para nada cair." },
 },
 [1426] = {
-    rough = { "Aqui a neve manda e a cerveja consola. Tá certo assim.", "{place}. Trogg já chega batendo. Não quero nem saber." },
+    rough = { "Aqui a neve manda e a cerveja consola. Tá certo assim.", "{place}. Trogg é feio, burro e brigão. Não quero nem saber." },
     noble = { "{place}. Anões e gnomos fizeram lar entre estes cumes alvos. Tal constância merece respeito.", "Os portões de Altaforja se abrem na própria montanha, obra de mãos que não desistem." },
     mysterious = { "A neve engole os passos e os ruídos. Os wendigos agradecem.", "{place}. Os troggs vieram de baixo. O que mais estará esperando lá?" },
     jovial = { "{place}. Frio de lascar, mas a cerveja daqui, pela fama, esquenta até pensamento.", "Se um wendigo quiser me abraçar, vou alegar compromisso anterior." },
@@ -124,13 +124,13 @@ local places = {
     jovial = { "{place}. Represa imponente! Prometo não mexer em nenhuma alavanca.", "Os troggs apareceram sem convite nas escavações. Gente sem modos existe em todo buraco." },
 },
 [1433] = {
-    rough = { "Gnoll fazendo arruaça em volta de um lago bonito. Uma vista dessas desperdiçada em arruaça.", "{place}. Ponte comprida. Quem fez sabia o que tava fazendo." },
+    rough = { "Gnoll fazendo arruaça em volta de um lago bonito. Essa gente não merece a vista.", "{place}. Ponte comprida. Quem fez sabia o que tava fazendo." },
     noble = { "{place}. Vila Plácida repousa à beira do lago, malgrado o que ronda as colinas.", "Gnolls e orcs pressionam estas encostas. A gente daqui resiste com brio." },
     mysterious = { "Os gnolls riem nas colinas. Seria bom saber de quê.", "{place}. As águas refletem o vermelho dos montes. Nem tudo que é rubro é argila." },
     jovial = { "{place}. Atravessar uma ponte dessas merece até discurso.", "Gnoll e orc nas colinas, e o lago aí, na maior calma. Quero aprender com ele!" },
 },
 [1434] = {
-    rough = { "Não me peça pra relaxar num mato onde o tigre mora.", "{place}. Pirata pra um lado, troll pro outro. Guarda o dinheiro no fundo." },
+    rough = { "Não me peça pra relaxar num mato onde o tigre mora.", "{place}. Pirata pra um lado, tigre pro outro. Guarda o dinheiro no fundo." },
     noble = { "{place}. A selva recobre ruínas de um poder antigo, sem pressa e sem reverência.", "No extremo sul fica a Angra do Butim, onde, ao que dizem, tudo tem preço." },
     mysterious = { "Panteras não fazem barulho. Por isso me preocupa o silêncio.", "{place}. Sob as raízes há ruínas. A selva sabe o que se fazia nelas." },
     jovial = { "{place}. Com uma umidade dessas, logo brota cogumelo em mim.", "Piratas! Se perguntarem pelo meu tesouro, viro os bolsos do avesso e faço cara de pena." },
@@ -178,7 +178,7 @@ local places = {
     jovial = { "{place}. Elevador de corda e madeira! Entrego meu destino a um nó.", "Corrida no deserto de sal! Torço pelo que explodir com mais estilo." },
 },
 [1442] = {
-    rough = { "Serraria goblin derrubando pinheiro a rodo. Chamam de serviço. Que estrago.", "{place}. Um vale torrado e harpia em cima. Já vi convite melhor." },
+    rough = { "Goblin derruba pinheiro a rodo e chama de serviço. Serviço porco.", "{place}. Um vale torrado e harpia em cima. Já vi convite melhor." },
     noble = { "{place}. O maquinário goblin avança sobre a mata, e o que tomba não se repõe.", "Um vale calcinado entre os cumes. Que ao menos sirva de advertência." },
     mysterious = { "Mantícoras fazem ninho onde as máquinas ainda não chegaram. Por enquanto.", "{place}. Cada toco é uma pergunta. Duvido que os lenhadores saibam responder." },
     jovial = { "{place}. Sobe, desce, desvia de engenhoca. Meus joelhos pediram demissão.", "Os goblins chamam isso de progresso. Os pinheiros têm outra opinião!" },
@@ -262,7 +262,7 @@ local places = {
     jovial = { "{place}. Vinhedos! Eis uma altitude que combina muito comigo.", "Pomar que não acaba mais. Se me procurarem, estarei atrás de um tronco, de boca cheia.", "{place}. Pedras cantoras: enfim uma plateia que não pode fugir de mim.", "Navios voadores! E eu que já enjoava nos que ficam na água.", "Gente que venera tempestade! Eu já reclamo de garoa, então passo longe dessa reunião." },
 },
 [2548] = {
-    rough = { "{place}. Chão chato e um monte de rio. Vou acabar de pé encharcado.", "Bastilha de Ermoforte de um lado, Rog'mar do outro. Esses dois não tiram o olho um do outro.", "{place}. Ogro com arena, lá em Bolder'ok. Que se arrebentem entre eles.", "Crocolisco e murloc. Antes de botar a mão nessa água, eu olho bem.", "{place}. Gnoll nas Colinas Cerdosas. Ri alto e passa a mão no alheio, conheço o tipo." },
+    rough = { "{place}. Chão chato e um monte de rio. Vou acabar de pé encharcado.", "Bastilha de Ermoforte de um lado, Rog'mar do outro. Esses dois não tiram o olho um do outro.", "{place}. Ogro com arena, lá em Bolder'ok. Que se arrebentem entre eles.", "Crocolisco e murloc. Antes de botar a mão nessa água, eu olho bem.", "{place}. Gnoll nas Colinas Cerdosas. Quando a risada deles chega perto, eu aperto o passo." },
     noble = { "{place}. Duas fortalezas se encaram. Que a prudência vença o orgulho.", "As lavouras do Arroio dos Prados sustentam estas várzeas. Tal labuta merece amparo.", "{place}. Sussurra-se que o Martelo do Crepúsculo se oculta sob Solclaro. Ficarei [atento|atenta].", "Há piratas na Costa da Lestada. O mar lhes dá caminho, não absolvição.", "Leões percorrem estas vastidões. Seu porte impõe respeito e distância." },
     mysterious = { "{place}. Todo rio vai dar no mar. O que ele leva junto é outra história.", "Solclaro: nome luminoso para um lugar com um culto nas cavernas de baixo.", "{place}. Em Porto Detonapavio tudo tem preço. Até o silêncio, imagino.", "Na Madeireira dos Turner, árvore cai. Um dia se verá o que a mata escondia.", "{place}. Os coiotes rondam a planície. Sabem onde terminam os imprudentes." },
     jovial = { "{place}. Ogros com arena própria! Vou aplaudir de bem, bem longe.", "Moas: só perna e traseiro. Não julgo, por solidariedade.", "{place}. Porto cheio de pólvora e comerciantes. Anotado: nada de faísca nem de pechincha.", "Murlocs e piratas na mesma costa! Meu mergulho vai ter que esperar.", "Terreno plano a perder de vista. Meus joelhos mandam agradecimentos." },
@@ -312,7 +312,7 @@ enemy = {
     rough = { "{place}. Muro branco bonito, gente que não vai com a minha cara." }, noble = { "A catedral de Ventobravo é bela. A honra manda admiti-lo, mesmo aqui." },
     mysterious = { "Os canais deles refletem tudo. Ando longe da beirada." }, jovial = { "{place}. Se perguntarem, sou uma estátua nova. Muito nova e muito nervosa." } },
 [1455] = {
-    rough = { "{place}. Casa de anão. Quente, barulhenta e nada minha." }, noble = { "Altaforja é obra admirável de um povo adversário. Não diminuirei o mérito." },
+    rough = { "{place}. Toca de anão. Quente, barulhenta e nada minha." }, noble = { "Altaforja é obra admirável de um povo adversário. Não diminuirei o mérito." },
     mysterious = { "{place}. Com tanto martelo, ninguém ouve o que [um estranho|uma estranha] anota." }, jovial = { "Entrei na montanha alheia. Acho que me fingir de barril não vai colar!" } },
 [1457] = {
     rough = { "Cidade calada de elfo. Aqui até o passo denuncia." }, noble = { "{place}. Também os adversários têm templos. Pisarei neste com o respeito devido." },
