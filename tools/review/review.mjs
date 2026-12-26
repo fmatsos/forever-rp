@@ -1,6 +1,6 @@
-// review.mjs URL: every scene at every size; what overlaps what, what is cut, then frames of the walk between scenes
+// review.mjs URL [sizes|all] [on,off]: every scene at every size; what overlaps what, what is cut, with the animations and without, in both languages on phones; every rumour told
 import {chromium} from 'playwright'; import fs from 'fs';
-const U=process.argv[2],only=process.argv[3]?.split(','),SIZES=[[1920,1080],[1440,900],[1366,768],[1280,720],[1100,800],[1024,768],[820,1180],[768,1024],[430,932],[390,844],[360,640],[844,390]].filter(([w,h])=>!only||only.includes(w+'x'+h));
+const U=process.argv[2],only=process.argv[3]?.match(/\d+x\d+/g),SIZES=[[1920,1080],[1440,900],[1366,768],[1280,720],[1100,800],[1024,768],[820,1180],[768,1024],[430,932],[424,860],[424,796],[412,730],[411,763],[402,780],[390,844],[390,664],[360,640],[844,390]].filter(([w,h])=>!only||only.includes(w+'x'+h));
 fs.mkdirSync('rv',{recursive:true});
 const b=await chromium.launch(),all=[];
 const probe=()=>{ // pairs of things seen at once that cover each other
@@ -12,7 +12,16 @@ const probe=()=>{ // pairs of things seen at once that cover each other
   for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],c=B[j];if(skip.has(a.n+'|'+c.n)||skip.has(c.n+'|'+a.n))continue;const w=Math.min(a.r.right,c.r.right)-Math.max(a.r.left,c.r.left),h=Math.min(a.r.bottom,c.r.bottom)-Math.max(a.r.top,c.r.top);if(w>4&&h>4)out.push(`${a.n}/${c.n} ${Math.round(w)}x${Math.round(h)}`)}
   for(const{n,r}of B)if(!['Borin','PNJ','etapes'].includes(n)&&(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1))out.push(`${n} COUPE ${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.right-innerWidth)},${Math.round(r.bottom-innerHeight)}`);
   return [...new Set(out)]};
-await Promise.all([0,1,2,3].map(async lane=>{for(let k=lane;k<SIZES.length;k+=4){const[w,h]=SIZES[k],c=await b.newContext({viewport:{width:w,height:h}}),p=await c.newPage();p.on('pageerror',e=>all.push(`${w}x${h} ERREUR ${e.message}`));await p.goto(U);await p.waitForTimeout(1200);
-  for(const id of['road','tavern','camp','town','install']){if(id!=='road')await p.evaluate(id=>document.querySelector(`.steps a[href="#${id}"]`).click(),id);const seen=new Set();for(let t=0;t<(id==='road'?2:9);t++){await p.waitForTimeout(id==='road'?300:600);if(t>4||id==='road')(await p.evaluate(probe)).forEach(x=>seen.add(x))}
-   await p.screenshot({path:`rv/${w}x${h}-${id}.png`});if(seen.size)all.push(`${w}x${h} ${id}: ${[...seen].join(' ; ')}`)}await c.close()}}));
-console.log(all.sort().join('\n'));await b.close();
+const jobs=[];for(const mode of(process.argv[4]?.split(',')||['on','off']))for(const s of SIZES)for(const lang of[360,411,1440].includes(s[0])?['','fr/']:['fr/'])jobs.push([mode,...s,lang]);
+const total=jobs.length,nap=(p,t)=>p.waitForTimeout(t);
+const one=async([mode,w,h,lang])=>{const name=`${w}x${h} ${mode==='on'?'marche':'immobile'} ${lang?'fr':'en'}`,c=await b.newContext({viewport:{width:w,height:h},isMobile:w<900,hasTouch:w<900}),p=await c.newPage(),say=x=>all.push(`${name} ${x}`);p.on('pageerror',e=>say('ERREUR '+e.message));
+  await p.addInitScript(m=>localStorage.setItem('site-animations',m),mode);await p.goto(U+lang);await nap(p,700);
+  for(const id of['road','tavern','camp','town','install']){const seen=new Set(),look=async()=>(await p.evaluate(probe)).forEach(x=>seen.add(x)),click=s=>p.evaluate(s=>document.querySelector(s).click(),s);
+    if(id!=='road'){await click(`.steps a[href="#${id}"]`);await nap(p,mode==='on'?1500:500);if(mode==='on')await p.waitForFunction(id=>document.getElementById(id).style.transform==='translateX(0px)',id);await nap(p,mode==='on'?700:0)}await look();
+    if(id==='tavern')for(const g of['present','victory']){await click(`[data-gesture=${g}]`);await nap(p,mode==='on'?2200:1000);await look()}
+    if(id==='camp'){await click('[data-read]');await nap(p,1300);await look()}
+    if(id==='town')for(const n of[1,2,3,4,1]){await click(`.facts li:nth-child(${n}) button`);await nap(p,350);await look()}
+    await p.screenshot({path:`rv/${w}x${h}-${mode}${lang?'':'-en'}-${id}.png`});if(seen.size)say(`${id}: ${[...seen].join(' ; ')}`)}
+  await c.close()};
+await Promise.all(Array.from({length:+process.env.LANES||6},async()=>{for(let j;j=jobs.shift();)await one(j)}));
+console.log(all.sort().join('\n')||'rien',total+' pages vues');await b.close();

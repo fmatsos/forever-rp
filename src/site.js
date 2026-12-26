@@ -6,11 +6,16 @@
   const wait = ms => new Promise(r => setTimeout(r, ms)), pick = list => list[Math.floor(Math.random() * list.length)];
   const loaded = {}, get = name => loaded[name] ||= fetch(`${root}samples/${name}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).catch(e => { delete loaded[name]; throw e; });
 
-  $("[data-motion]").setAttribute("aria-pressed", String(walk));
-  $("[data-motion]").addEventListener("click", () => { try { localStorage.setItem("site-motion", walk ? "off" : "on"); } catch (e) { return; } location.reload(); });
+  const again = () => { history.scrollRestoration = "manual"; history.replaceState(null, "", "#" + here.id); location.reload(); }; // the pages of the two modes differ in height: back to the same place
+  addEventListener("load", () => setTimeout(() => { history.scrollRestoration = "auto"; }, 500));
+  $("[data-motion-name]").textContent = walk ? "[[Stop the animations||Arrêter les animations]]" : "[[Play the animations||Lancer les animations]]"; $("[data-motion]").title = $("[data-motion-name]").textContent;
+  $("[data-motion]").addEventListener("click", () => { try { localStorage.setItem("site-animations", walk ? "off" : "on"); } catch (e) { return; } again(); });
+  const sky = $("[data-night]"), dusk = () => sky.setAttribute("aria-pressed", String(html.classList.contains("night")));
+  sky.addEventListener("click", () => { const night = html.classList.toggle("night"); dusk(); try { localStorage.setItem("site-night", night ? "on" : "off"); } catch (e) { /* for this visit only */ } }); dusk();
 
   /* ---- actors: the game's own emotes, filmed (tools/film) */
   const films = {}, film = name => films[name] ||= (async () => { const i = new Image(); i.src = `${root}assets/actors/${name}.webp`; await i.decode(); return i; })().catch(e => { delete films[name]; throw e; });
+  const narrow = matchMedia("(max-width: 860px)"); // one bubble at a time there
   class Actor {
     constructor(el) { this.el = el; this.who = el.dataset.actor; this.sprite = document.createElement("div"); this.sprite.className = "sprite"; this.turn = 0; el.style.setProperty("--tall", this.who === "borin" || this.who === "stout" ? 300 : 425); }
     get rest() { return FILMS[this.who + "-stand"] ? "stand" : "talk"; }
@@ -32,7 +37,7 @@
     show(i) { if (i === this.shown) return; this.shown = i; const rows = Math.ceil(this.f.n / 6); this.sprite.style.backgroundPosition = `${i % 6 * 20}% ${rows > 1 ? Math.floor(i / 6) / (rows - 1) * 100 : 0}%`; }
     tick(t) { if (!this.f || !walk) return; const k = (t - this.from) / this.f.ms; this.show(this.f.loop ? Math.floor(k % 1 * this.f.n) : Math.min(this.f.n - 1, Math.floor(k * this.f.n))); }
     say(text, lang) { // the bubble over the head
-      this.bubble?.remove(); clearTimeout(this.hush);
+      (narrow.matches ? $$(".bubble") : [this.bubble]).forEach(b => b?.remove()); clearTimeout(this.hush);
       const b = this.bubble = document.createElement("div"); b.className = "bubble"; b.lang = lang || html.lang; b.textContent = text; this.el.append(b);
       this.hush = setTimeout(() => b.remove(), 2600 + text.length * 45);
     }
@@ -114,8 +119,8 @@
     when.textContent = moment(d.draft[0]); ink.classList.toggle("draft", !d.done); foot.hidden = d.done;
     $("[data-turn='-1']").disabled = day === 0; $("[data-turn='1']").disabled = day === DAYS.length - 1 || !d.done;
     const text = d.draft[1];
-    if (!walk || !typed) { ink.textContent = text; return; }
-    ink.setAttribute("aria-live", "off"); ink.textContent = "";
+    if (!walk || !typed) { ink.style.minHeight = ""; ink.textContent = text; return; }
+    ink.setAttribute("aria-live", "off"); ink.style.minHeight = ""; ink.textContent = text; ink.style.minHeight = ink.offsetHeight + "px"; ink.textContent = ""; // its room is kept: the book does not grow
     for (let i = 1; i <= text.length; i++) { if (mine !== writing) return; ink.textContent = text.slice(0, i); await wait(24); }
   };
   const pen = () => open(true).catch(() => {});
@@ -127,7 +132,7 @@
   $("[data-read]").addEventListener("click", async () => { // aloud, for those around
     const d = days[day], mine = ++aloud; if (!d) return;
     write("Borin [[opens a notebook and reads aloud.||ouvre son carnet et lit à voix haute.]]");
-    for (const [, text] of [...d.kept, ...(d.done ? [d.draft] : [])]) { await wait(900); if (mine !== aloud || here.id !== "camp") break; says(borin(), "Borin", text); await wait(1600 + text.length * 45); }
+    for (const [, text] of [...d.kept, ...(d.done ? [d.draft] : [])]) { await wait(900); if (mine !== aloud || here.id !== "camp") break; says(borin(), "Borin", text, "sit"); await wait(1600 + text.length * 45); }
     if (mine === aloud && here.id === "camp") borin().play("sit");
   });
 
@@ -151,7 +156,7 @@
     const first = !been.has(beat.id); been.add(beat.id);
     if (beat.id === "camp") { borin().play("sit"); if (first) { pen(); get("[[enUS||frFR]]").then(d => emote(borin(), d.me, d.lines[tone].rest[0][0], "sit")).catch(() => {}); } return; }
     if (!first) return;
-    if (beat.id === "road") { write("[[Welcome to Forever RP.||Bienvenue dans Forever RP.]]", "sys"); borin().play("wave"); borin().say("[[Come along?||Vous venez ?]]"); }
+    if (beat.id === "road") { write("[[Welcome to Forever RP.||Bienvenue dans Forever RP.]]", "sys"); borin().play("wave"); borin().say(COME); }
     if (beat.id === "tavern") { await wait(500); if (here !== beat) { been.delete(beat.id); return; } await act("greet"); if (met < 2) $("[data-gesture=toast]").classList.add("call"); }
     if (beat.id === "town") rumour(facts[0]);
     if (beat.id === "install") says(cast.captain, "[[Captain Ulfa||Capitaine Ulfa]]", "[[I have a task for you.||J'ai une tâche pour vous.]]");
@@ -166,11 +171,28 @@
   const progress = () => html.style.setProperty("--xp", Math.min(1, scrollY / Math.max(1, $("main").offsetHeight - innerHeight)));
   const ends = () => body.classList.toggle("at-end", $("footer").getBoundingClientRect().top < innerHeight * .97);
 
+  /* ---- how tall they stand: under what is written over their heads, and the rumour they tell */
+  const SIZE = {}, COME = "[[Come along?||Vous venez ?]]", RUMOURS = $$(".facts li").map(li => li.dataset.rumour);
+  const SCENES = [["road", ".title", ".me", 340, [COME]], ["tavern", ".title", ".them", 425, RUMOURS], ["camp", ".book", ".me", 200, []], ["town", ".facts", ".far", 425, RUMOURS], ["install", ".quest", ".them", 425, []]];
+  const fit = () => {
+    for (const [id, above, by, tall, lines] of SCENES) {
+      const beat = $("#" + id), me = still[id].el; beat.style.removeProperty("--u"); me.style.display = "block";
+      let u = parseFloat(getComputedStyle(me, "::before").width) / 150;
+      if (id === "town" || narrow.matches) {
+        const top = $(above, beat), who = $(by, beat), b = document.createElement("div"); b.className = "bubble"; who.append(b);
+        const bubble = Math.max(0, ...lines.map(line => { b.textContent = line; return b.offsetHeight + 26; })); b.remove();
+        u = Math.max(.15, Math.min(u, (beat.offsetHeight - parseFloat(getComputedStyle(who).bottom) - top.offsetTop - top.offsetHeight - bubble - 12) / tall)); beat.style.setProperty("--u", u + "px");
+      }
+      SIZE[id] = u; me.style.display = "";
+    }
+  };
+  fit(); addEventListener("resize", fit); document.fonts.ready.then(fit); new ResizeObserver(() => { if (narrow.matches) fit(); }).observe($(".book"));
+
   if (walk) {
     let vw, vh, dwell, pace, wide, x = 0, at = 0, moving = false, stopped = 0, arrived = null, last = 0;
     const stop = i => i * (dwell + pace) + (i ? dwell * .5 : 0);
     const want = y => { const i = Math.min(beats.length - 1, Math.floor(y / (dwell + pace))), r = y - i * (dwell + pace); return i === beats.length - 1 || r < dwell ? i : i + (r - dwell) / pace; };
-    const layout = () => { const y = at; vw = html.clientWidth; vh = innerHeight; dwell = vh * .5; pace = vh * 1.1; wide = vw + vh * .45; html.style.setProperty("--long", (beats.length - 1) * (dwell + pace) + dwell + vh + "px"); return y; };
+    const layout = () => { const y = at; vw = html.clientWidth; vh = beats[0].offsetHeight; dwell = vh * .5; pace = vh * 1.1; wide = vw + vh * .45; html.style.setProperty("--long", (beats.length - 1) * (dwell + pace) + dwell + $(".world").offsetHeight + "px"); return y; };
     layout(); at = x = want(scrollY);
     addEventListener("resize", layout);
     const world = $(".world");
@@ -185,11 +207,12 @@
       beats.forEach((b, i) => { b.style.transform = `translateX(${(i - x) * wide}px)`; b.style.setProperty("--slip", (x - i) * vw * .035 + "px"); b.style.setProperty("--near", Math.max(0, Math.min(1, 1 - (Math.abs(i - x) - .1) * 3.4)).toFixed(3)); });
       const i = Math.floor(x), f = x - i, spot = n => parseFloat(LEFT[beats[Math.min(n, beats.length - 1)].id] ?? 0);
       walker.el.style.left = (spot(i) * (1 - f) + spot(i + 1) * f) + "px";
-      walker.el.style.bottom = (FLOOR[beats[i].id] * (1 - f) + FLOOR[beats[Math.min(i + 1, beats.length - 1)].id] * f) + "px";
+      const size = n => SIZE[beats[Math.min(n, beats.length - 1)].id]; walker.el.style.setProperty("--u", size(i) * (1 - f) + size(i + 1) * f + "px");
+      walker.el.style.bottom = (FLOOR[beats[i].id] * (1 - f) + FLOOR[beats[Math.min(i + 1, beats.length - 1)].id] * f) + world.offsetHeight - beats[0].offsetHeight + "px";
     };
     let LEFT = {}, FLOOR = {};
     const measure = () => { Object.entries(still).forEach(([id, a]) => { a.el.style.display = "block"; const s = getComputedStyle(a.el); LEFT[id] = parseFloat(s.left); FLOOR[id] = parseFloat(s.bottom); a.el.style.display = ""; }); };
-    measure(); addEventListener("resize", measure);
+    measure(); addEventListener("resize", () => { measure(); place(); }); document.fonts.ready.then(() => place()); new ResizeObserver(() => place()).observe($(".book"));
     const near = () => beats[Math.round(x)];
     enter(near()); place();
     requestAnimationFrame(function step(t) {
@@ -218,9 +241,10 @@
   } else {
     const look = new IntersectionObserver(all => all.forEach(e => { if (e.isIntersecting) { enter(e.target); arrive(e.target); } }), { threshold: .55 });
     beats.forEach(b => look.observe(b));
+    if (location.hash) requestAnimationFrame(() => beats.find(b => "#" + b.id === location.hash)?.scrollIntoView());
     addEventListener("scroll", () => { progress(); ends(); }, { passive: true });
   }
   if (walk) ink.textContent = when.textContent = ""; // written once there
-  matchMedia("(max-height: 479px)").addEventListener("change", () => location.reload());
+  matchMedia("(max-height: 479px)").addEventListener("change", again);
   progress(); ends();
 })();

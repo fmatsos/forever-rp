@@ -22,9 +22,11 @@
 </style>
 <script>
 /* the walk is for those who let things move; the others, and pages without script, get the same scenes one under the other */
-(() => { let m; try { m = localStorage.getItem("site-motion"); } catch (e) { /* private browsing */ }
+(() => { let m; try { m = localStorage.getItem("site-animations"); } catch (e) { /* private browsing */ }
 const moves = (m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on")) === "on" && !matchMedia("(max-height: 479px)").matches; // a phone lying down: no height for the walk
-document.documentElement.classList.add("js", moves ? "walk" : "still"); })();
+document.documentElement.classList.add("js", moves ? "walk" : "still");
+let n; try { n = localStorage.getItem("site-night"); } catch (e) { /* private browsing */ }
+if ((n || (matchMedia("(prefers-color-scheme: dark)").matches ? "on" : "off")) === "on") document.documentElement.classList.add("night"); })();
 </script>
 </head>
 <body data-root="{{root}}">
@@ -34,8 +36,9 @@ document.documentElement.classList.add("js", moves ? "walk" : "still"); })();
 <a class="unit" href="#road"><img src="{{root}}assets/borin-face.webp" alt="" width="160" height="160"><b>{{f:Borin}}</b><i class="health"></i><i class="mana"></i><span class="sr-only">[[, back to the beginning||, retour au début]]</span></a>
 <div class="unit target" aria-hidden="true"><img src="{{root}}assets/brenna-face.webp" alt="" width="160" height="160"><b>{{f:Brenna}}</b><i class="health"></i><i class="mana"></i></div>
 <div class="tools">
-<a class="bronze tongue" href="[[fr/||../]]" lang="[[fr||en]]" hreflang="[[fr||en]]">{{f:[[Français||English]]}}</a>
-<button type="button" class="round js-only" data-motion aria-pressed="true"><span class="sr-only">Animations</span></button>
+<a class="bronze tongue" href="[[fr/||../]]" lang="[[fr||en]]" hreflang="[[fr||en]]" aria-label="[[Français||English]]"><span class="full">{{f:[[Français||English]]}}</span><span class="short">{{f:[[FR||EN]]}}</span></a>
+<button type="button" class="round sky js-only" data-night aria-pressed="false" title="[[Night||Nuit]]"><span class="sr-only">[[Night||Nuit]]</span></button>
+<button type="button" class="round pause js-only" data-motion title="[[Animations||Animations]]"><span class="sr-only" data-motion-name></span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="off" d="M8 4l12 8-12 8z"/></svg></button>
 <a class="red" href="#install">{{f:[[Install||Installer]]}}</a>
 </div>
 </header>
@@ -104,7 +107,7 @@ document.documentElement.classList.add("js", moves ? "walk" : "still"); })();
 <li data-step>[[Restart the game, type||Relancez le jeu, tapez]] <code>/frp</code>.</li>
 </ol>
 <a class="red big" data-accept href="https://github.com/fmatsos/forever-rp/releases/download/v{{release}}/ForeverRP-{{release}}.zip">{{f:[[Accept||Accepter]]}}</a>
-<p class="small">[[Free · 9 languages · works even if nobody else has it||Gratuit · 9 langues · utile même si personne d'autre ne l'a]]<br><a href="#about">[[Good to know, and version {{release}}||À savoir, et version {{release}}]]</a></p>
+<p class="small">[[Free · 9 languages · works even if nobody else has it||Gratuit · 9 langues · utile même si personne d'autre ne l'a]]<br>Version {{release}} · <a href="https://github.com/fmatsos/forever-rp">[[source code||code source]]</a></p>
 </div>
 </section>
 
@@ -124,16 +127,8 @@ document.documentElement.classList.add("js", moves ? "walk" : "still"); })();
 <div hidden data-digits>{{f:0}}{{f:1}}{{f:2}}{{f:3}}{{f:4}}{{f:5}}{{f:6}}{{f:7}}{{f:8}}{{f:9}}</div>
 <div class="flood" data-flood hidden><canvas aria-hidden="true"></canvas><p role="status"><b data-count></b> <span data-verdict></span></p><button type="button" class="red" data-dry>{{f:[[Phew||Ouf]]}}</button></div>
 
-<footer id="about">
-<h2>{{f:[[Good to know||À savoir]]}}</h2>
-<ul>
-<li>[[<b>The lines</b> of this page were drawn by the addon itself. AI models wrote its texts in each language, others checked them; no native speaker has proofread them yet.||<b>Les répliques</b> de cette page ont été tirées par l'addon lui-même. Des modèles d'IA ont écrit ses textes dans chaque langue, d'autres les ont vérifiés ; aucun locuteur natif ne les a encore relus.]]</li>
-<li>[[<b>A thousand times:</b> outside the game, {{full}} situations out of {{situations}} gave 1,000 different texts out of 1,000; the worst gave {{worst}}.||<b>Mille fois :</b> hors du jeu, {{full}} situations sur {{situations}} ont donné 1 000 textes différents sur 1 000 ; la pire en a donné {{worst}}.]]</li>
-<li>[[<b>Version {{release}}</b> is the one you download. The lines and figures shown come from the next one, in development, which also remembers what was already said.||<b>La version {{release}}</b> est celle que vous téléchargez. Les répliques et chiffres montrés viennent de la prochaine, en développement, qui retient aussi ce qui a déjà été dit.]]</li>
-<li>[[<b>Tried in game</b> by one person so far, in French. Movements, scenes and pages handed to other players still have to be. Rumours show in your own tooltip only.||<b>Essayé en jeu</b> par une seule personne, en français. Les mouvements, les scènes et les pages confiées à d'autres joueurs restent à essayer. Les rumeurs ne s'affichent que chez vous.]]</li>
-<li>[[<b>Nothing is said</b> without your click.||<b>Rien n'est dit</b> sans votre clic.]] <a href="https://github.com/fmatsos/forever-rp">[[Source code and details||Code source et détails]]</a></li>
-</ul>
-<p>World of Warcraft © Blizzard Entertainment, Inc. [[Its images, characters, animations and interface are shown here to present a free addon made by a player, neither affiliated with nor endorsed by Blizzard. Addon: EUPL 1.2. Titles and buttons are drawn from Friz Quadrata (© ITC) and Morpheus (© Kiwi Media). Fonts: Marcellus, Archivo Narrow (OFL), TeX Gyre Pagella (GUST).||Ses images, personnages, animations et éléments d'interface servent ici à présenter un addon gratuit fait par un joueur, ni affilié à Blizzard, ni approuvé par Blizzard. Addon : EUPL 1.2. Titres et boutons dessinés d'après Friz Quadrata (© ITC) et Morpheus (© Kiwi Media). Polices : Marcellus, Archivo Narrow (OFL), TeX Gyre Pagella (GUST).]]</p>
+<footer>
+<p>World of Warcraft © Blizzard Entertainment, Inc. [[Free addon made by a player, neither affiliated with nor endorsed by Blizzard.||Addon gratuit fait par un joueur, ni affilié à Blizzard, ni approuvé par Blizzard.]]</p>
 </footer>
 <p class="credit">[[Game images||Images du jeu]] © Blizzard Entertainment, Inc.</p>
 <script>
