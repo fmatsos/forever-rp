@@ -13,7 +13,7 @@ add("rough", MEET, "acts", {
     { "grüßt {target} mit zwei Fingern und strahlt wie ein Sonnwendfeuer", "midsummer", "selfundead", "hand face", w = 4 },
     { "schneidet {target} zum Gruß eine Kürbisfratze", "hallowsend", nil, "face", w = 4 },
     { "nickt {target} zu und verdreht wegen all der Herzchen die Augen", "love", nil, "head eyes", w = 4 },
-    { "zeigt {target} zum Gruß mit flacher Hand die Größe eines Waisenkindes", "children", nil, "hand", weak = true, w = 4 },
+    { "grüßt {target} und klimpert mit den Münzen für die Waisen", "children", nil, "hand", weak = true, w = 4 },
     { "ahmt vor {target} mit beiden Händen eine platzende Rakete nach", "fireworks", nil, "hand", w = 4 },
     { "lugt wie auf Eiersuche hinter {target} und nickt dann", "noblegarden", nil, "eyes head", w = 4 },
     { "reckt vor {target} zum Gruß die Faust zum Mond", "lunar night outdoors", nil, "hand", w = 4 },
@@ -41,7 +41,7 @@ add("rough", MEET, "speech", {
     { "Na, schon ein Liebespfand eingesackt?", "love", "npc", nil, w = 4 },
     { "Alle schenken sich Zeug und gucken dämlich.", "love", nil, nil, w = 4 },
 
-    { "Kinderwoche. Überall kleine Leute, die Fragen stellen.", "children", "selfgnome", nil, w = 4 },
+    { "Kinderwoche. Überall Kinder mit tausend Fragen.", "children", "selfgnome", nil, w = 4 },
     { "Die Waisen haben ihre Woche. Haben sie sich verdient.", "children", nil, nil, w = 4 },
     { "Fluch jetzt nicht, es laufen Kinder rum.", "children", nil, nil, w = 4 },
     { "So ein Knirps fragt einem Löcher in den Bauch. Ist auch mal schön.", "children", "selfundead", nil, w = 4 },
@@ -66,13 +66,13 @@ add("rough", MEET, "speech", {
     { "Die Tafel für die Gefallenen ist gedeckt. Gut so.", "harvest", nil, nil, w = 4 },
     { "Ein ruhiges Erntedankfest wünsch ich.", "harvest", nil, nil, w = 4 },
 
-    { "Der Jahrmarkt ist da. Halt deinen Beutel fest.", "darkmoon", nil, nil, w = 4 },
+    { "Der Jahrmarkt ist da. Mein Beutel zittert schon.", "darkmoon", nil, nil, w = 4 },
     { "Warst du bei Sayge? Mir hat der nichts Gescheites gesagt.", "darkmoon", "npc", nil, w = 4 },
-    { "Silas Dunkelmond nimmt dir das letzte Kupfer, wirst sehen.", "darkmoon", nil, nil, w = 4 },
+    { "Der Jahrmarkt holt mir noch das letzte Kupfer raus, wirst sehen.", "darkmoon", nil, nil, w = 4 },
     { "Dunkelmond-Jahrmarkt. Komische Vögel, gute Buden.", "darkmoon", nil, nil, w = 4 },
 })
 add("rough", "toast", "speech", {
-    { "Auf Altvater Winter, den lieben Halunken!", "winterveil", nil, nil, w = 4 },
+    { "Auf Altvater Winter, den dicken Halunken!", "winterveil", nil, nil, w = 4 },
     { "Auf volle Säcke und volle Krüge!", "winterveil", nil, nil, w = 4 },
     { "Auf den längsten Tag und die kürzeste Reue!", "midsummer", "npc", nil, w = 4 },
     { "Auf die Feuer, und dass die Bärte heil bleiben!", "midsummer", nil, nil, w = 4 },
@@ -86,12 +86,12 @@ add("rough", "toast", "speech", {
     { "Trink, bevor die nächste Rakete dir in den Krug fliegt.", "fireworks outdoors", nil, nil, w = 4 },
     { "Auf das größte Ei im Gebüsch!", "noblegarden", nil, nil, w = 4 },
     { "Auf alle, die suchen und nichts finden. Also auf mich.", "noblegarden", nil, nil, w = 4 },
-    { "Auf die Alten, denen wir alles verdanken!", "lunar", nil, "loud", w = 4 },
+    { "Auf die alten Knacker, denen wir alles verdanken!", "lunar", nil, "loud", w = 4 },
     { "Auf den Mond und die, die vor uns da waren.", "lunar", nil, "loud", w = 4 },
     { "Auf die, die nicht mehr mittrinken.", "harvest", nil, "loud", w = 4 },
     { "Auf die Gefallenen. Ohne die stünden wir nicht hier.", "harvest", nil, "loud", w = 4 },
     { "Auf den Jahrmarkt und alle, die da ihr Hemd verlieren!", "darkmoon", nil, nil, w = 4 },
-    { "Auf Silas, den größten Beutelschneider mit Zelt!", "darkmoon", "npc", nil, w = 4 },
+    { "Auf Silas, der mehr Zelte hat als ich Hemden!", "darkmoon", "npc", nil, w = 4 },
 })
 add("rough", "farewell", "speech", {
     { "Frohes Fest noch. Und friss nicht alle Plätzchen.", "winterveil", "selfundead npc", nil, w = 4 },
@@ -131,10 +131,10 @@ add("rough", "thanks", "speech", {
 ---------------------------------------------------------------- Noble (Ihr)
 add("noble", MEET, "acts", {
     { "entbietet {target} mit einer Verneigung den Winterhauchgruß", "winterveil", "mounted", "body head", w = 4 },
-    { "grüßt {target} mit offener Hand im Zeichen der Sonnenwende", "midsummer", nil, "hand", w = 4 },
+    { "legt zum Sonnwendgruß vor {target} die Hand aufs Herz", "midsummer", nil, "hand", w = 4 },
     { "verneigt sich vor {target} mit dem Ernst der Schlotternächte", "hallowsend", "mounted", "body head face", w = 4 },
     { "schenkt {target} ein artiges Lächeln wie ein Liebespfand", "love", "npc", "face", w = 4 },
-    { "grüßt {target} mit sanfter Stimme wie vor einem scheuen Kind", "children", nil, "voice face", w = 4 },
+    { "grüßt {target} mit gedämpfter Stimme aus Rücksicht auf die Kinder", "children", nil, "voice face", w = 4 },
     { "beschreibt zum Gruß vor {target} mit der Hand den Bogen einer Rakete", "fireworks", nil, "hand", w = 4 },
     { "grüßt {target} mit einer Geste wie beim Überreichen eines Schatzeies", "noblegarden", nil, "hand", w = 4 },
     { "verneigt sich vor {target} nach der Sitte des Mondfestes", "lunar", "mounted", "body head", w = 4 },
@@ -402,7 +402,7 @@ add("jovial", MEET, "speech", {
     { "Falls Ihr Pralinen loswerden müsst, ich opfere mich.", "love", "selfundead npc", nil, w = 4 },
     { "Alles rosa! Sogar die Wachen lächeln, das macht mir Sorgen.", "love", "guard", nil, w = 4 },
     { "Liebe liegt in der Luft. Ich muss davon niesen.", "love", "selfundead", nil, w = 4 },
-    { "Na, schon einen Verehrer abgewimmelt?", "love", "npc", nil, w = 4 },
+    { "Na, schon Pralinen abgestaubt?", "love", "npc", nil, w = 4 },
 
     { "Kinderwoche! Ich habe mich noch nie so erwachsen gefühlt.", "children", nil, nil, w = 4 },
     { "Falls ein Kind fragt: Ich bin [ein großer Held|eine große Heldin].", "children", "selfgnome", nil, w = 4 },

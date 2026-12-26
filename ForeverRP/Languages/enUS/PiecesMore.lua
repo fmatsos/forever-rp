@@ -23,7 +23,7 @@ add("noble", "toast", "speech", {
     { "To those who wait for us at home." },
     { "To a new face. May you always find a place at my table.", "stranger", "npc", w = 2 },
     { "To the years you have seen, and what they taught you.", "seasoned", nil, w = 2 },
-    { "Your eagerness gives me hope. I drink to it.", "younger", nil, w = 2 },
+    { "Your youth gives me hope. I drink to it.", "younger", nil, w = 2 },
     { "Here is to the morning, and to what we make of it.", "morning", nil, w = 2 },
 })
 add("noble", "victory", "acts", {
@@ -61,7 +61,7 @@ add("noble", "thanks", "speech", {
     { "You have done me a true service." },
     { "Words are a poor payment, yet they are sincerely meant." },
     { "May such kindness find its way back to you." },
-    { "That was nobly done, and so early on your road. Thank you.", "younger", nil, w = 2 },
+    { "That was nobly done by one so young. Thank you.", "younger", nil, w = 2 },
     { "I see that wisdom and kindness came to you together. Thank you.", "seasoned", nil, w = 2 },
     { "We had never met, and yet you did me this kindness. Thank you.", "stranger", "npc", w = 2 },
     { "You are as patient with me as with your beasts. Thank you.", "stables", nil, w = 3 },
@@ -91,7 +91,7 @@ add("noble", "farewell", "speech", {
 add("rough", "toast", "acts", {
     { "thumps [his|her] mug twice on [his|her] chest at {target}", nil, nil, "hand mug" },
     { "jerks [his|her] mug at {target} and takes a long swallow", nil, nil, "hand mug" },
-    { "throws an arm round {target}'s shoulders and raises a mug", nil, "mounted outofreach npc", "body contact mug" },
+    { "throws an arm round {target}'s shoulders and raises a mug", nil, "mounted outofreach npc stranger", "body contact mug" },
     { "wipes the rim on [his|her] sleeve and passes the drink to {target}", nil, "outofreach", "hand mug" },
     { "bites off a glove and grabs a mug to toast {target}", "gloves", nil, "hand voice mug", w = 2 },
     { "plants a boot on the bench and roars a toast to {target}", "inn boots", "mounted selftauren selftroll", "body voice mug", w = 2 },
@@ -104,7 +104,7 @@ add("rough", "toast", "speech", {
     { "May the bad days be short ones." },
     { "No fancy words. Drink." },
     { "To the newest face I don't mind looking at.", "stranger", "npc", w = 2 },
-    { "A dwarf's table is a fine place for an elf to be.", "dwarf selfelf", nil, w = 2 },
+    { "Never thought I'd drink with a dwarf and like it.", "dwarf selfelf", nil, w = 2 },
     { "To hammer, tongs, and a thumb that's still whole.", "smithing", nil, w = 2 },
     { "Morning drinks don't count. Everybody knows that.", "morning", nil, w = 2 },
 })
@@ -163,8 +163,8 @@ add("rough", "farewell", "speech", {
     { "Mind how you go." },
     { "Don't let the clever ones talk you into nothing." },
     { "That's me done. Ta-ra." },
-    { "Off you go, then. Mind yourself.", "younger", "npc", w = 2 },
-    { "Keep them old boots moving. So long.", "seasoned", "npc undead", w = 2 },
+    { "Run along, sprout. Mind yourself.", "younger", "npc", w = 2 },
+    { "Keep them old knees moving. So long.", "seasoned", "npc undead", w = 2 },
     { "Early start beats a late one. See ya.", "morning", "npc", w = 2 },
     { "Hook me something big next time.", "fisher", nil, w = 3 },
 })
@@ -238,7 +238,7 @@ add("mysterious", "farewell", "acts", {
     { "draws [his|her] cloak shut and murmurs farewell to {target}", "cloak", nil, "hand voice", w = 2 },
     { "lets [his|her] hood shadow [his|her] face as [he|she] takes leave of {target}", "hood", nil, "face", w = 2 },
     { "bids {target} goodbye and melts into the night before any answer comes", "night outdoors", "mounted", "voice body gone", w = 3, mute = true },
-    { "leans close to breathe a farewell in {target}'s ear", "companion", "mounted outofreach npc selfundead", "body voice", w = 2 },
+    { "leans close to murmur a farewell to {target}", "companion", "mounted outofreach npc selfundead", "body voice", w = 2 },
 })
 add("mysterious", "farewell", "speech", {
     { "Forget my face, if you can." },
@@ -263,7 +263,7 @@ add("jovial", "toast", "acts", {
     { "catches a snowflake in [his|her] mug and drinks it to {target}", "snow outdoors", nil, "mug snow", w = 3 },
 })
 add("jovial", "toast", "speech", {
-    { "To your wits! Sharp ones, if you ask me.", nil, "undead" },
+    { "To your nose! A fine one, if you ask me.", nil, "undead" },
     { "Quick, a toast, before I think of something sensible!" },
     { "May your boots be dry and your neighbors deaf!", nil, "selftauren selftroll tauren troll" },
     { "Raise it higher! No, that's far enough!" },
@@ -308,8 +308,8 @@ add("jovial", "thanks", "speech", {
     { "Hooray for you! Truly!" },
     { "How kind! Now I'll have to be nice to someone!" },
     { "Helped by a perfect stranger! Perfect indeed!", "stranger", "npc", w = 2 },
-    { "Thank you! New faces these days are marvelous!", "younger", nil, w = 2 },
-    { "Your inn, your ale, your lovely face! Thank you!", "innkeeper", nil, w = 3 },
+    { "Thank you! Young folk these days are marvelous!", "younger", nil, w = 2 },
+    { "Your inn, your ale, your lovely welcome! Thank you!", "innkeeper", nil, w = 3 },
     { "My head's so full it may leak! Thank you!", "trainer", nil, w = 2 },
 })
 add("jovial", "farewell", "acts", {
@@ -328,7 +328,7 @@ add("jovial", "farewell", "speech", {
     { "Keep smiling! It confuses people!" },
     { "Cheerio! Till we bump into each other again!" },
     { "Lovely meeting you! I'm keeping the memory!", "stranger", "npc", w = 2 },
-    { "Bye, old hand! Don't outrun me!", "seasoned", "npc", w = 2 },
+    { "Bye, old-timer! Don't outrun me!", "seasoned", "npc", w = 2 },
     { "Guard well! If anyone asks, I'm delightful!", "guard", nil, w = 3 },
     { "Morning's here and I'm off to meet it! Bye!", "morning", nil, w = 2 },
 })

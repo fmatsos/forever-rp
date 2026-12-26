@@ -78,18 +78,20 @@ The chunk is Lua 5.1 with at most 200 local variables: keep the tables literal, 
 ## Respect
 
 Real people read this, of every origin, sex, body, faith and love. **No text insults, discriminates, or calls to hatred, in any tone, in any mouth, in
-any country where the language is spoken.** This comes before variety, wit and the colour of a character. A doubt is a no: write something else.
+any country where the language is spoken.** This comes before variety, wit and the colour of a character. A doubt about a real person is a no: write something else.
 
 - **Never**: a word used against people for their origin, colour, faith, sex, love, body, illness, disability, age or poverty, whatever was meant by it. A word
   innocent in one country and an insult in another is an insult ("bichinha" is a small creature, and a slur in Brazil; so are "coger", "concha" coarse in America).
-- **Never**: a people of the game (its nine and all others that speak) held to be lesser, stupid, dirty, dishonest, savage, all violent or beasts; praise that
-  says it ("sturdy, for a human", "elves have some good after all"); a wish that a people, a faith or a side should suffer or disappear.
-  The test: **put the name of a real people in its place**. If one would be ashamed to say it, it does not stay.
-- **Never**: a woman told to smile, called a girl, praised for being one; a person reduced to blindness, madness, a limp, a belly, a size or an age, mocked for their
-  way of speaking. `younger` tells of experience.
-- **What remains, and must**: the war and its sides, a grudge for a deed, distrust of one enemy or one band (the Defias, the Scourge, the Burning Legion), the fel and
-  the undead plague feared; the lands, crafts, beer, loas, engines, hooves and tusks of the peoples, spoken of fondly; teasing between friends that the one teased would laugh at too;
-  being hard on oneself. Rough is gruff, not contemptuous. Foes are fought for what they do, not for what they are.
+- **Never**: an old hatred of our world under a fantasy name, or made a joke: camps and slavery (the internment camps of the orcs are grave), well-poisoners, usurers, thieving
+  fairground folk, "savages", the drunken native and his firewater (say brew), "go back where you came from", "noise and smells", what one hides under a turban, a people that should
+  "know its place" or disappear, a motto or a salute of the Nazis. No word of these is an insult: **only the whole sentence shows it**.
+- **Never**: what a real person would take for themselves: "sturdy, for a human", blindness, madness, a limp, a belly, a size or an age laughed at; `younger` tells of experience. A woman told to
+  smile, whistled at, followed, stared up and down, offered a drink "with nothing in it this time"; a familiar touch asks for `no = "stranger"`.
+- **What remains, and must: the black humour of Warcraft.** Death and its jokes, the undead who lose a bit of themselves, trophies, ears and bounties, a torturer's confessions, peons woken with a club,
+  **ogres too dim to count to three or to talk so well**, goblins who would sell the shade and one's hand on one's purse, stinking gnolls, "pig-men", beer, the war and its sides, a grudge for a deed, hard words for
+  a villain. It wounds nobody real. Decided by the author on 2026-12-26, when
+  3,000 corrections were sorted: two of three had only bleached the game.
+- **The test**: is there somebody, outside the game, who would feel it aimed at them? If yes, it goes. If the only one hurt is an ogre, it stays. A doubt on a real person is a no; a doubt on taste is a yes.
 - **The game's own words** stay in names (`name`, `region`, titles of books, items and quests), and only there.
 
 `dev/respect.json` holds, by language, words that never stand in a pack; `node dev/check_texts.mjs` fails on them. It knows words, not contempt: the reader does the rest.

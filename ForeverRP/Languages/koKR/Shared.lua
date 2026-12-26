@@ -5,7 +5,7 @@ local _, FRP = ...
 FRP.addLanguage("ko", {
     shared = {
         rough = {
-            { "무뚝뚝한 얼굴로", nil, nil, "face" }, { "한쪽 입꼬리를 씰룩이며", nil, nil, "face" }, { "콧등을 찡긋하며", nil, nil, "face" },
+            { "무뚝뚝한 얼굴로", nil, nil, "face" }, { "한쪽 입꼬리를 씰룩이며", nil, nil, "face" }, { "볼을 긁적이며", nil, nil, "face" },
             { "눈썹을 꿈틀거리며", nil, nil, "face" }, { "미간을 살짝 구기며", nil, nil, "face" },
             { "팔짱을 끼고", nil, nil, "hand" }, { "손가락을 툭툭 두드리며", nil, nil, "hand" }, { "손을 대충 휘저으며", nil, nil, "hand" },
             { "주먹을 가볍게 쥐고", nil, nil, "hand" }, { "엄지로 콧잔등을 문지르며", nil, nil, "hand" },

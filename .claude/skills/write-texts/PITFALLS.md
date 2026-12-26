@@ -4,16 +4,16 @@ For the writer, before handing in; for the proofreader, as the list to go throug
 
 ## Respect, first of all
 
-The rule is "Respect" in `dev/LANGUAGES.md`: no insult, no discrimination, no call to hatred, in any mouth. What was found, in texts read three times:
+The rule is "Respect" in `dev/LANGUAGES.md`. What was found, in texts read three times:
 
-- **a word its writer thought innocent**: a pet name for a snake that is a slur for gay men in Brazil. For each familiar word, pet name, animal used of a
-  person, ask what else it means, in every country and every slang of the language;
-- **praise that belittles**: "sturdy, for a human", "elves have some good after all"; a people summed up by a vice ("you look ready to hit first", to an orc);
-- **a person reduced to a body**: the blind man, the madwoman, the fat innkeeper; "smile!", "girl"; the beginner called a child;
-- **an old hatred told of a fantasy people**: goblins who poison the well, goblins who steal your purse; "a few dwarves fewer", "wipe them all out"; a proverb or a
-  motto the Nazis took ("Jedem das Seine", "Blut und Ehre"). No reader of one language saw the wells: they were in seven packs. So **the same idea is looked for in
-  the nine languages, by whoever sees them all**;
-- **double meanings** of a weapon, a shell, a stick, a slot.
+- **a word its writer thought innocent**: a pet name for a snake that is a slur for gay men in Brazil, "a fine piece of charcoal", a duck, a goat, a turban named by an old insult. For each
+  familiar word, pet name, animal used of a person, ask what else it means, in every country and every slang of the language;
+- **an old hatred with no bad word in it**: "my folk, the noise, the smells", "certain books belong in the fire", a slave pit joked about, "back to your country" said to a demon;
+- **a person reduced to a body**, a woman handled, whistled at, told to smile; gestures that mean something else elsewhere (a finger drawn in a palm, in Korea);
+- **the opposite fault, as frequent: bleaching.** An ogre's stupidity, a rotting joke, a goblin's greed are the game's voice. Do not "correct" them, do not replace a jab by a politeness, nor a joke by
+  "I have no heart to joke". Before a review that would change more than some fifty texts for respect, **sort and show them to the author first**: old, new, why, in classes (wounds a real
+  person / black humour of the game / mere caution);
+- the same idea is looked for in the nine languages, by whoever sees them all: no reader of one language sees a pattern.
 
 ## The addon cannot know
 

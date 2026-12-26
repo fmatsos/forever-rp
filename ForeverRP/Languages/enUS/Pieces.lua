@@ -61,11 +61,11 @@ P.rough.manners = {
 }
 P.rough.speech = {
     { "{salutation}." }, { "{salutation}, friend.", nil, "known npc" }, { "Do I know you?", "stranger" },
-    { "You ain't from around here.", "stranger outdoors", "samepeople" }, { "Don't just stand there gawking.", "stranger outdoors" },
+    { "New to these parts, are you?", "stranger outdoors", "samepeople" }, { "Don't just stand there gawking.", "stranger outdoors" },
     { "You again, eh?", "known", "companion" }, { "Still on your feet, then?", "known" }, { "What's the word?", "known" },
     { "Thought that was you.", "known", "companion" }, { "Life treating you all right?", "known" },
     { "Look what the road dragged back!", "companion" }, { "I was starting to miss you. Almost.", "companion" },
-    { "You ain't got any thinner.", "companion" },
+    { "You ain't got any quieter.", "companion" },
     { "Up already?", "morning", "npc" }, { "Still not in your bed?", "night", "npc" }, { "Long day, eh?", "evening" },
     { "Ain't exactly warm out here.", "cold", nil, "cold", w = 2 }, { "Blasted heat.", "hot", nil, "hot", w = 2 },
     { "Watch your step around these parts.", "outdoors", "npc" }, { "Don't like this place. Reeks of death.", "grim", nil, nil, w = 3 },
@@ -77,14 +77,14 @@ P.rough.speech = {
     { "Well, hello! Good to have company.", "short", "selfshort npc", nil, w = 3 },
     { "Stoop a bit, so I can see your face.", "tall selfshort", "npc", nil, w = 2 },
     { "Good to see a proper beard.", "dwarf man selfdwarf", nil, nil, w = 3 },
-    { "Kin of the clans gets a proper greeting.", "dwarf woman selfdwarf", nil, nil, w = 2 },
+    { "A lass of the clans gets a greeting.", "dwarf woman selfdwarf", nil, nil, w = 2 },
     { "Don't touch nothing that might blow up, all right?", "gnome", "npc", nil, w = 2 },
     { "Miss your woods yet? Good country, that.", "elf outdoors", "npc woods", nil, w = 2 },
     { "Humans, eh? Good folk to have at your back.", "human", "npc selfhuman" },
-    { "You look like good company in a scrap. Suits me.", "orc", "selforc npc", nil, w = 2 },
+    { "You look like you hit first and ask later. Suits me.", "orc", "selforc npc", nil, w = 2 },
     { "How d'you sleep with tusks like them?", "troll", "selftroll npc", nil, w = 2 },
     { "Watch where you put them hooves.", "tauren", "selftauren npc", nil, w = 2 },
-    { "Takes more than dying to stop you, eh? Good.", "undead", "selfundead npc", nil, w = 2 },
+    { "Looks like you dropped a bit of yourself. Only joking.", "undead", "selfundead npc", nil, w = 2 },
     { "What's it like, walking on solid ground?", "skyborne", "selfskyborne npc", nil, w = 2 },
     -- The target's class
     { "Nice heap of scrap you're wearing.", "armored", "npc" }, { "You look like you can throw a punch.", "warrior", nil, nil, w = 2 },
@@ -410,7 +410,7 @@ P.noble.manners = {
     { "setting down [his|her] cup", "inn", nil, "hand mug", w = 2 }, { "brushing a smear of soot from [his|her] sleeve", "smithing", nil, "hand craft", w = 2 },
     { "and says in a measured voice", nil, nil, "voice", voiced = true }, { "and asks courteously", nil, nil, "voice", voiced = true, asks = true },
     { "patting [his|her] mount's neck", "mounted", nil, "hand", w = 2 },
-    { "bending a little to see {him|her} better", "short", "selfshort npc mounted", "head body", w = 2 },
+    { "with every courtesy", "short", "selfshort npc mounted", "head body", w = 2 },
 }
 P.noble.speech = {
     { "{salutation} to you.", nil, "present" }, { "{salutation}. I hope I am not disturbing you." }, { "May your road be gentle.", "outdoors", "npc" },
@@ -606,14 +606,14 @@ P.mysterious.speech = {
     { "Do not look behind you.", "outdoors", "present npc" }, { "One learns so much at an inn.", "inn", nil, nil, w = 2 }, { "A crowd is the finest hiding place.", "city", "counter" },
     { "Stone remembers. You know that better than I.", "dwarf", "selfdwarf", nil, w = 2 }, { "Our fathers sealed doors that must not be opened.", "dwarf selfdwarf", nil, nil, w = 2 },
     { "Your clockwork will betray you one day.", "gnome", nil, nil, w = 2 }, { "You have watched forests grow. I have watched secrets.", "elf", "selfelf", nil, w = 2 },
-    { "Humans build in haste. I wait to see what stands.", "human", "selfhuman npc", nil, w = 2 }, { "Your silence says more than you think.", "orc", "npc", nil, w = 2 },
-    { "Your loa whisper loudly.", "troll", "selftroll npc", nil, w = 2 }, { "Your step is sure. Nothing gets past you.", "tauren", "selftauren npc", nil, w = 2 },
+    { "Humans forget quickly. I do not.", "human", "selfhuman npc", nil, w = 2 }, { "Your anger speaks before you do.", "orc", "npc", nil, w = 2 },
+    { "Your loa whisper loudly.", "troll", "selftroll npc", nil, w = 2 }, { "You walk heavy, and yet you miss nothing.", "tauren", "selftauren npc", nil, w = 2 },
     { "You have seen the other side. We should talk.", "undead", "selfundead npc", nil, w = 2 }, { "The wind brought me word of you.", "skyborne", "selfskyborne npc", nil, w = 2 },
     { "You are not one to flee. I can tell.", "warrior", nil, nil, w = 2 }, { "Does your faith tell you everything?", "priest", nil, nil, w = 3 },
     { "The arcane leaves marks on those who handle it.", "mage", nil, nil, w = 3 }, { "Your shadow has a shadow of its own.", "warlock", nil, nil, w = 3 },
     { "We are of one trade, I believe.", "rogue stranger", nil, nil, w = 2 }, { "Your beast has noticed me.", "hunter", nil, nil, w = 3 },
     { "I saw a great cat prowling last night. Was it you?", "druid", "mounted", nil, w = 3 }, { "The Light sees much. Not all.", "paladin", "selfpaladin", nil, w = 2 },
-    { "Mend, but remember what you have seen.", "healer known", nil, nil, w = 2 }, { "Such a gaze, so early on the road.", "younger", nil, nil, w = 2 },
+    { "Mend, but remember what you have seen.", "healer known", nil, nil, w = 2 }, { "You are young, to carry such a gaze.", "younger", nil, nil, w = 2 },
     { "You know things you do not say.", "seasoned", nil, nil, w = 2 }, { "Among our own, we may speak. A little.", "guild", nil, nil, w = 2 },
     { "You hear everything. What have you heard?", "innkeeper", nil, nil, w = 4 }, { "A good blade tells no tales. Are yours good?", "smith", nil, nil, w = 4 },
     { "Do you have anything you do not put on display?", "merchant", nil, nil, w = 4 }, { "Who has passed this way tonight?", "guard night", nil, nil, w = 4 },
@@ -704,7 +704,7 @@ speech = {
     { "That could have gone another way." }, { "You saw nothing unusual? Good." }, { "They will tell no tales.", nil, "selftauren" }, { "Fortune looked our way." }, { "I shall remember how you fight." },
     { "Silence, now. It is well earned." }, { "We make a fair pair." }, { "Something tells me this was only the beginning." }, { "Check the shadows before you rest." }, { "You did not run. I took note." },
     { "Your arts are not to be trifled with.", "mage", nil, nil, w = 2 }, { "You held death at arm's length for us.", "healer", nil, nil, w = 2 }, { "Your demon enjoyed that too much.", "warlock", nil, nil, w = 2 },
-    { "Better than I expected, so early on your road.", "younger", nil, nil, w = 2 }, { "Now I see why they speak of you.", "seasoned", nil, nil, w = 2 },
+    { "Better than I expected of one so young.", "younger", nil, nil, w = 2 }, { "Now I see why they speak of you.", "seasoned", nil, nil, w = 2 },
 } },
 thanks = {
 acts = {
@@ -772,7 +772,7 @@ P.jovial.speech = {
     { "First round's on me!", "inn", "npc", "mug", w = 2 }, { "Lovely day for a stroll!", "outdoors day", "npc grim rain snow sand" }, { "A person could get lost in a city like this!", "city" },
     { "A dwarf! The evening is saved!", "dwarf evening", "selfdwarf npc", nil, w = 3 }, { "We bearded folk understand each other!", "dwarf man beard", nil, nil, w = 3 }, { "Tell me nothing's about to explode!", "gnome", nil, nil, w = 3 },
     { "Don't your lot ever get any older?", "elf", "selfelf npc", nil, w = 2 }, { "Ah, humans! Always in a hurry!", "human", "selfhuman npc", nil, w = 2 }, { "Come on, one war story! Just a little one!", "orc", "npc", nil, w = 2 },
-    { "Love the tusks! Truly, splendid!", "troll", "npc selforc selftauren", nil, w = 2 }, { "Next to you, I'm always in the shade!", "tauren", "selftauren npc", nil, w = 2 }, { "What luck to run into you! No, truly!", "undead", "npc", nil, w = 2 }, { "So, nice weather up there?", "skyborne", "selfskyborne npc", nil, w = 2 },
+    { "I love what you've done with your hair!", "troll", "npc selforc selftauren", nil, w = 2 }, { "Next to you, I'm always in the shade!", "tauren", "selftauren npc", nil, w = 2 }, { "You look marvelous! No, truly, I insist!", "undead", "npc", nil, w = 2 }, { "So, nice weather up there?", "skyborne", "selfskyborne npc", nil, w = 2 },
     { "What shoulders! Remind me to stand behind you!", "warrior", "short", nil, w = 2 },
     { "A little magic trick for the road?", "mage", nil, nil, w = 3 }, { "You haven't seen my coin purse, by any chance?", "rogue", nil, nil, w = 3 }, { "May I pet your beast?", "hunter", "selforc selftauren", nil, w = 3 },
     { "Is your demon sulking, or is that its usual face?", "warlock", nil, nil, w = 3 }, { "A bear, a cat... you never know who you're talking to!", "druid", nil, nil, w = 3 }, { "With you about, I can relax!", "healer", "druid", nil, w = 2 },
@@ -813,7 +813,7 @@ speech = {
     { "Don't tell me you've behaved yourself!" }, { "Pull up a chair, this will take all night!", "inn", "mounted", nil, w = 2 }, { "Did you grow, or did I shrink?", "tall selfshort", nil, nil, w = 2 },
     { "Is that beast of yours still fond of me?", "hunter", nil, nil, w = 2 }, { "Quick, hide the silver!", "rogue", nil, nil, w = 2 }, { "Still not turned yourself into a sheep?", "mage", nil, nil, w = 2 },
     { "Kinsfolk! Somebody roll out a keg!", "dwarf selfdwarf", nil, nil, w = 2 }, { "The fun can start again!" }, { "I've been saving my worst jokes for you!" }, { "Somebody pinch me!" },
-    { "Back again, and prettier than ever!" },
+    { "Back again, and merrier than ever!" },
 } },
 toast = {
 acts = {
@@ -1039,7 +1039,7 @@ speech = {
         { "Lok'tar ogar!" }, { "For the Horde!" }, { "Victory or death!" }, { "Crush them." }, { "No mercy." }, { "The ancestors are watching. Fight well." },
     },
     victory = {
-        { "The Horde stands." }, { "A good fight." }, { "Lok'tar!" }, { "They fell." }, { "The ancestors saw it." }, { "Victory." },
+        { "The Horde stands." }, { "A good fight." }, { "Lok'tar!" }, { "They were weak." }, { "The ancestors saw it." }, { "Victory." },
     },
     thanks = {
         { "Thank you. My strength is yours." }, { "You have honor. Thank you." }, { "My thanks. I do not forget." }, { "Thank you, friend of the Horde." }, { "A debt is a debt. Thank you." }, { "Good. Thank you." },
@@ -1056,7 +1056,7 @@ manners = {
 speech = {
     greet = {
         { "May the Earth Mother watch over you." }, { "Peace be with you." }, { "Walk in balance." }, { "The winds are gentle today.", "outdoors day", "grim cold rain snow sand" }, { "Greetings. There is no need to hurry." },
-        { "The spirits smile on this meeting." }, { "Well met, new friend.", "younger" }, { "Rest your hooves a moment.", "tauren", "npc" }, { "The land is good to those who listen.", "outdoors", "grim" }, { "I am glad our paths cross." },
+        { "The spirits smile on this meeting." }, { "Well met, young one.", "younger" }, { "Rest your hooves a moment.", "tauren", "npc" }, { "The land is good to those who listen.", "outdoors", "grim" }, { "I am glad our paths cross." },
     },
     present = {
         { "I am {me}." }, { "I am called {me}, child of the Earth Mother." }, { "I am {me}, of Mulgore." }, { "My mother named me {me}." }, { "{me}. May our meeting be a good one." },

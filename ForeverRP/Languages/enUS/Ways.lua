@@ -160,7 +160,7 @@ FRP.addLanguage("en", { ways = {
         toward = { greet = { { "gives {target} a cool measured nod", nil, nil, "head" }, { "gives {target} a single cool and courteous blink and dips the chin", nil, nil, "eyes head" } }, battle = { { "stands square and calm at {target}'s side", nil, "mounted", "body" } } },
     },
     affliction = {
-        legend = { "{He|She} is slow to anger and slower still to forgive, and nothing will hurry {him|her} in either.", "{He|She} remembers every small debt with the patience of a moneylender, and collects each one in the end." },
+        legend = { "{He|She} is slow to anger and slower still to forgive, and nothing will hurry {him|her} in either.", "{He|She} remembers every small debt with the patience of creeping ivy, and collects each one in the end." },
         note = { "A curse once laid does its own work. The hard part is waiting.", "Rot teaches me more than a sudden break, for it shows each step.", "Some ills work for years before anyone thinks to look for them.", "I can nurse a grudge a very long time. I am not always sure which of us is feeding the other." },
         say = { { "Things take their time, and so do I.", "All things take their time, and so do I." }, { "I don't forget much. Just so you know.", "I am afraid I forget very little." }, { "What creeps gets there all the same.", "What moves slowly arrives nonetheless, I find." } },
         alone = { think = { { "pulls a loose thread and winds it slowly around one finger", nil, nil, "hand" }, { "counts something over under the breath and smiles thinly", nil, nil, "voice face" } }, tend = { { "picks the dirt from under each nail with great patience", nil, nil, "hand" } } },

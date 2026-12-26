@@ -96,7 +96,7 @@ FRP.addLanguage("es", {
             rough = {
                 "Semana de los Niños. Hay críos por todas partes, y preguntan sin parar.",
                 "Veo a los huérfanos de paseo, con los ojos como platos. Bueno, se lo merecen.",
-                "Los críos arman jaleo. No pienso admitir que me hace gracia.",
+                "Los mocosos arman jaleo. No pienso admitir que me hace gracia.",
             },
             noble = {
                 "Los huérfanos van de paseo de la mano de sus héroes. Me enternece verlo.",

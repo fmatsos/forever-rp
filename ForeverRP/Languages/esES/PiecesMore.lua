@@ -46,7 +46,7 @@ add("noble", "victory", "speech", {
     { "Has honrado nuestro estandarte.", "guild", nil, w = 3 },
 })
 add("noble", "thanks", "acts", {
-    { "toma la mano de {target} y apoya en ella la frente en señal de gratitud", nil, "mounted outofreach", "hand head contact" },
+    { "toma la mano de {target} y apoya en ella la frente en señal de gratitud", nil, "mounted outofreach stranger", "hand head contact" },
     { "abre los brazos ante {target} en un gesto de sincero agradecimiento", nil, nil, "hand body" },
     { "pronuncia despacio el nombre de {target} como quien no quiere olvidar un favor", nil, nil, "voice" },
     { "lleva la mano a la frente y la tiende abierta hacia {target} en señal de gratitud", nil, nil, "hand head" },
@@ -68,7 +68,7 @@ add("noble", "thanks", "speech", {
 add("noble", "farewell", "acts", {
     { "recita para {target} una antigua fórmula de despedida", nil, nil, "voice" },
     { "despide a {target} con gravedad y da media vuelta con paso solemne", nil, "mounted selftauren", "head body gone", mute = true },
-    { "toma entre las suyas las manos de {target} antes de partir", nil, "mounted outofreach npc", "hand contact" },
+    { "toma entre las suyas las manos de {target} antes de partir", nil, "mounted outofreach npc stranger", "hand contact" },
     { "alza la palma desde lejos para decir adiós a {target}", nil, "inn", "hand gone", mute = true },
     { "se ciñe la capa para marchar y ofrece a {target} un último saludo", "cloak", nil, "hand body", w = 2 },
     { "se lleva al rostro la empuñadura de la espada para saludar a {target} en la partida", "sword", nil, "hand", w = 2 },
@@ -90,7 +90,7 @@ add("noble", "farewell", "speech", {
 add("rough", "toast", "acts", {
     { "da un pisotón y brama un brindis por {target}", nil, "mounted", "body voice mug" },
     { "sopla la espuma de su jarra y bebe por {target}", nil, nil, "voice mug" },
-    { "engancha su brazo en el de {target} para beber a la vez", nil, "mounted outofreach npc", "hand contact mug" },
+    { "engancha su brazo en el de {target} para beber a la vez", nil, "mounted outofreach npc stranger", "hand contact mug" },
     { "señala a {target} con la jarra y echa un buen trago", nil, nil, "hand mug" },
     { "descorcha una botella con los dientes y la levanta por {target}", "outdoors", nil, "voice hand mug", w = 2 },
     { "se quita un guante y agarra bien la jarra para brindar por {target}", "gloves", nil, "hand mug", w = 2 },
@@ -121,7 +121,7 @@ add("rough", "victory", "speech", {
     { "¡Eso ha sido pegar de verdad!" },
     { "Menuda paliza les ha caído." },
     { "Yo ya contaba con ganar. Bueno, casi." },
-    { "Vaya temple tienes, sí señor." },
+    { "Vaya casta tienes, sí señor." },
     { "Con agua hasta las cejas y todavía en pie.", "rain outdoors", nil, w = 2 },
     { "Se me había quedado el frío en los huesos. Ya no.", "cold", "selfundead", w = 2 },
     { "Con este bochorno y todavía hemos podido con ellos.", "hot", "selfundead", w = 2 },
@@ -129,7 +129,7 @@ add("rough", "victory", "speech", {
 })
 add("rough", "thanks", "acts", {
     { "se da dos golpes en el pecho y señala [agradecido|agradecida] a {target}", nil, nil, "hand" },
-    { "agarra a {target} por los hombros y asiente con gratitud", nil, "mounted outofreach npc", "hand head contact" },
+    { "agarra a {target} por los hombros y asiente con gratitud", nil, "mounted outofreach npc stranger", "hand head contact" },
     { "levanta el pulgar hacia {target} y articula un gracias sin voz", nil, nil, "hand voice", mute = true },
     { "ensaya ante {target} una torpe reverencia como quien no suele dar las gracias", nil, "mounted", "body" },
     { "da un toque con los nudillos en su propio casco y masculla las gracias a {target}", "helmet", nil, "hand head voice", w = 2 },
@@ -151,7 +151,7 @@ add("rough", "farewell", "acts", {
     { "alza dos dedos hacia {target} a modo de adiós", nil, nil, "hand" },
     { "suelta un silbido de despedida a {target}", nil, nil, "voice" },
     { "se marcha agitando la mano sobre la cabeza sin volverse hacia {target}", nil, "inn", "hand gone", mute = true },
-    { "choca su frente contra la de {target} en una ruda despedida", nil, "mounted outofreach short npc", "head contact" },
+    { "choca su frente contra la de {target} en una ruda despedida", nil, "mounted outofreach short npc stranger", "head contact" },
     { "se ajusta el cinturón y lanza un hasta otra a {target}", "belt", nil, "hand voice", mute = true, w = 2 },
     { "se sube el cuello de la capa y dice adiós a {target} con la mano", "cloak cold", nil, "hand body", w = 3 },
     { "levanta apenas el hacha a modo de adiós hacia {target}", "axe", nil, "hand", w = 2 },
@@ -197,7 +197,7 @@ add("mysterious", "victory", "acts", {
     { "echa atrás la capucha para saludar la victoria de {target}", "hood", nil, "hand head", w = 3 },
     { "hace destellar la daga para saludar el triunfo de {target}", "dagger", nil, "hand", w = 2 },
     { "recoge un puñado de nieve y lo ofrece como trofeo a {target}", "snow outdoors", "mounted", "hand", w = 3 },
-    { "celebra la victoria con un susurro al oído de {target}", "afterfight", "mounted outofreach npc", "voice", w = 2 },
+    { "celebra la victoria con un susurro al oído de {target}", "afterfight", "mounted outofreach npc stranger", "voice", w = 2 },
 })
 add("mysterious", "victory", "speech", {
     { "El final ya lo conocía. Los detalles, no." },
@@ -213,7 +213,7 @@ add("mysterious", "thanks", "acts", {
     { "posa dos dedos sobre el corazón y mira [agradecido|agradecida] a {target}", nil, nil, "hand eyes" },
     { "cierra los ojos un instante ante {target} con honda gratitud", nil, nil, "eyes" },
     { "junta las yemas de los dedos e inclina las manos hacia {target} como quien da las gracias", nil, nil, "hand" },
-    { "traza con un dedo un signo en la palma de {target} y le cierra la mano para que guarde su gratitud", nil, "mounted outofreach npc", "hand contact" },
+    { "traza con un dedo un signo en la palma de {target} y le cierra la mano para que guarde su gratitud", nil, "mounted outofreach npc stranger", "hand contact" },
     { "inclina el rostro bajo la capucha como quien reconoce una deuda con {target}", "hood", nil, "head", w = 3 },
     { "desliza una moneda por la mesa hacia {target} en señal de gratitud", "inn", "mounted", "hand", w = 2 },
     { "entreabre la capa y se inclina [agradecido|agradecida] ante {target}", "cloak", "mounted", "body", w = 2 },
@@ -309,7 +309,7 @@ add("jovial", "thanks", "speech", {
     { "¡Un favor de alguien que acabo de conocer! ¡Qué lujo!", "stranger", nil, w = 3 },
     { "¡Tú, siempre con detalles! Me malacostumbras.", "companion", nil, w = 3 },
     { "¡Un detalle antes de abrir del todo los ojos! ¿Sigo soñando?", "morning", nil, w = 2 },
-    { "¡Qué buena disposición la tuya! Gracias.", "younger", "selforc selftauren", w = 2 },
+    { "¡Vaya criatura tan servicial! Gracias.", "younger", "selforc selftauren", w = 2 },
 })
 add("jovial", "farewell", "acts", {
     { "hace como que llora y agita un pañuelo invisible hacia {target}", nil, "selfundead", "hand face" },

@@ -92,7 +92,7 @@ add("noble", "farewell", "speech", {
 add("rough", "toast", "acts", {
     { "用牙咬掉瓶塞冲{target}晃了晃酒瓶", nil, nil, "hand mug flask alone" },
     { "拿袖子蹭蹭瓶口把酒递给{target}", nil, nil, "hand mug flask" },
-    { "搂住{target}的肩膀非要一块儿干一杯", nil, "mounted outofreach npc", "hand mug contact alone" },
+    { "搂住{target}的肩膀非要一块儿干一杯", nil, "mounted outofreach npc stranger", "hand mug contact alone" },
     { "对着壶嘴灌了一口又把酒壶塞给{target}", nil, nil, "hand mug flask drunk alone" },
     { "连手套都懒得摘就抄起酒杯朝{target}一亮", "gloves", nil, "hand mug flask", w = 2 },
     { "抹掉胡子上的酒沫冲{target}亮出杯底", "beard", nil, "hand mug drunk", w = 2 },
@@ -112,7 +112,7 @@ add("rough", "toast", "speech", {
 add("rough", "victory", "acts", {
     { "举拳朝天冲{target}吼了声痛快", nil, nil, "hand voice mourning alone", mute = true },
     { "双手叉腰冲{target}放声大笑", nil, nil, "hand voice mourning alone", mute = true },
-    { "勾住{target}的脖子使劲晃了晃", nil, "mounted outofreach npc", "hand contact mourning" },
+    { "勾住{target}的脖子使劲晃了晃", nil, "mounted outofreach npc stranger", "hand contact mourning" },
     { "伸拳跟{target}对撞了一记", nil, "mounted outofreach", "hand contact" },
     { "把斧子往肩上一扛冲{target}挤挤眼", "axe", nil, "hand face", w = 2 },
     { "拿锤头在靴底磕了两下朝{target}咧嘴", "mace", "mounted selftauren selftroll", "hand face alone", w = 2 },
@@ -146,7 +146,7 @@ add("rough", "thanks", "speech", {
     { "嘴上不说，心里记着呢。" },
     { "大清早的就麻烦你，对不住啊。", "morning", nil, nil, w = 2 },
     { "道行不深倒挺仗义，好样的。", "younger", "npc", nil, w = 2 },
-    { "天这么冷还肯搭把手，够意思。", "cold man", "npc", nil, w = 2 },
+    { "天这么冷还肯搭把手，够爷们。", "cold man", "npc", nil, w = 2 },
     { "钱搁你这儿，我睡得着。", "banker", "selfundead", nil, w = 3 },
 })
 add("rough", "farewell", "acts", {
@@ -317,7 +317,7 @@ add("jovial", "thanks", "speech", {
 })
 add("jovial", "farewell", "acts", {
     { "一步三回头地冲{target}挥手作别", nil, "mounted", "hand head gone alone", mute = true },
-    { "揪着{target}的衣角装作依依不舍又松开", nil, "mounted outofreach npc", "hand contact alone" },
+    { "揪着{target}的衣角装作依依不舍又松开", nil, "mounted outofreach npc stranger", "hand contact alone" },
     { "扮个苦瓜脸冲{target}挥手道别", nil, nil, "hand face" },
     { "抡圆了胳膊冲{target}划了个大圈告别", nil, nil, "hand alone" },
     { "从盾牌后面探出脑袋冲{target}挥手告辞", "shield", "mounted", "hand head alone", w = 2 },

@@ -40,7 +40,7 @@ add("rough", "toast", "acts", {
 add("rough", "toast", "speech", {
     { "來，乾一個！", nil, nil, "shout" },
     { "別客氣，我這壺還滿著。" },
-    { "有酒不喝多可惜。" },
+    { "有酒不喝是傻子。" },
     { "這口算我請的。" },
     { "老闆的酒再爛，也得喝！", "inn", "innkeeper", "shout", w = 2 },
     { "上午就喝這麼烈的，你行不行？", "morning", w = 3 },
@@ -52,7 +52,7 @@ add("mysterious", "toast", "acts", {
     { "將杯柄轉向{target}再緩緩舉杯", nil, nil, "hand mug" },
     { "先抿一口再把同一個杯子遞給{target}", nil, nil, "hand mug" },
     { "用指甲輕彈杯緣讓清響傳向{target}", nil, nil, "hand mug" },
-    { "背過身斟好兩杯才將一杯交給{target}", nil, "mounted", "hand mug body" },
+    { "當著面斟好兩杯再將一杯交給{target}", nil, "mounted", "hand mug body" },
     { "把兩只酒杯在桌面併攏後敬{target}", "inn", "mounted", "hand mug", w = 2 },
     { "掀起兜帽一角向{target}舉杯", "hood", nil, "hand mug head", w = 2 },
     { "以匕首尖挑開壺塞後敬{target}", "dagger", nil, "hand mug", w = 3 },
@@ -121,7 +121,7 @@ add("rough", "victory", "acts", {
     { "朝{target}振臂大吼一聲", nil, nil, "hand voice mourning" },
     { "扯下手套朝{target}比出得勝的手勢", "gloves", nil, "hand mourning", w = 2 },
     { "把斧頭往肩上一扛朝{target}昂首大笑", "axe", nil, "hand face mourning", w = 3 },
-    { "蹲低身子朝{target}肩頭搥一記慶功", "dwarf", "selfdwarf selfgnome mounted", "hand contact body mourning", w = 2 },
+    { "往{target}肩頭結實搥了一記慶功", "dwarf", "selfdwarf selfgnome mounted", "hand contact body mourning", w = 2 },
     { "跺掉靴上的泥朝{target}嘿嘿笑著慶功", "rain boots", "mounted selftauren selftroll", "face body weather mourning", w = 2 },
 })
 
@@ -133,7 +133,7 @@ add("rough", "victory", "speech", {
     { "下回還找你打頭陣。", "companion", "npc", w = 2 },
     { "冷歸冷，身子倒打熱了。", "cold", "selfundead", "cold", w = 2 },
     { "這鬼地方也啃不動咱們。", "grim", w = 3 },
-    { "菜鳥站得挺穩嘛，不錯。", "younger", "npc undead", w = 2 },
+    { "菜鳥沒尿褲子，不錯。", "younger", "npc undead", w = 2 },
 })
 
 add("mysterious", "victory", "acts", {
@@ -160,7 +160,7 @@ add("mysterious", "victory", "speech", {
 
 add("jovial", "victory", "acts", {
     { "比手畫腳地向{target}重演剛才的招式", nil, nil, "hand body mourning" },
-    { "假裝被勝利沖昏頭往{target}身上一倒", nil, "mounted outofreach npc", "body contact mourning" },
+    { "假裝被勝利沖昏頭往{target}身上一倒", "companion", "mounted outofreach npc", "body contact mourning" },
     { "朝{target}吹了聲凱旋的口哨", nil, nil, "voice mourning" },
     { "扳著手指向{target}吹噓自己的戰功", nil, nil, "hand voice body mourning" },
     { "把盾牌敲得咚咚響向{target}慶功", "shield", nil, "hand mourning", w = 3 },
@@ -227,7 +227,7 @@ add("rough", "thanks", "speech", {
 add("mysterious", "thanks", "acts", {
     { "指尖輕點眉心再指向{target}道謝", nil, nil, "hand head" },
     { "在掌心虛寫一字亮給{target}致謝", nil, nil, "hand" },
-    { "湊近{target}耳邊道了聲謝", nil, "mounted outofreach npc", "voice head" },
+    { "湊近{target}耳邊道了聲謝", "known", "mounted outofreach npc", "voice head" },
     { "對著{target}緩緩閉眼致謝", nil, nil, "eyes" },
     { "將一小束乾藥草塞進{target}手中致謝", "herbs", "mounted npc", "hand contact craft", w = 3 },
     { "以法杖輕點兩下向{target}致謝", "staff", nil, "hand", w = 3 },
@@ -253,7 +253,7 @@ add("jovial", "thanks", "acts", {
     { "裝模作樣地抹著淚向{target}道謝", nil, "selfundead", "hand face voice eyes" },
     { "喀地併攏靴跟向{target}道謝", "boots", "mounted selftauren", "body", w = 2 },
     { "脫下頭盔扣在胸前向{target}道謝", "helmet", nil, "hand head", w = 2 },
-    { "拉開椅子硬把{target}按下要請客答謝", "inn", "mounted npc outofreach", "hand contact", w = 3 },
+    { "拉開椅子硬把{target}按下要請客答謝", "inn known", "mounted npc outofreach", "hand contact", w = 3 },
     { "在鞍上手舞足蹈地向{target}道謝", "mounted", "selftauren", "body hand mourning", w = 2 },
 })
 
@@ -265,7 +265,7 @@ add("jovial", "thanks", "speech", {
     { "你把牲口養得比我還胖，感恩！", "stables", "selfundead", "shout", w = 2 },
     { "魚兒見了你都自己跳上岸吧？謝啦！", "fisher", nil, "shout laugh", w = 2 },
     { "我的家當全靠你啦，大恩人！", "banker", nil, "shout laugh", w = 2 },
-    { "精靈朋友這麼熱心，太感謝啦！", "elf", "selfelf", "shout", w = 2 },
+    { "精靈朋友出手相助，太感謝啦！", "elf", "selfelf", "shout", w = 2 },
 })
 
 add("noble", "farewell", "acts", {
@@ -335,7 +335,7 @@ add("mysterious", "farewell", "speech", {
 })
 
 add("jovial", "farewell", "acts", {
-    { "學著{target}的腔調道了聲再見", nil, nil, "voice" },
+    { "學著說書人的腔調朝{target}道了聲再見", nil, nil, "voice" },
     { "單腳轉了個圈跟{target}道別", nil, "mounted selftauren", "body" },
     { "裝作被人拖走般跟{target}依依道別", nil, "mounted", "body voice" },
     { "朝{target}敬了個歪歪扭扭的軍禮道別", nil, nil, "hand" },

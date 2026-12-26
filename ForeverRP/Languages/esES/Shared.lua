@@ -63,7 +63,7 @@ FRP.addLanguage("es", {
             { "con el pulgar en alto", nil, nil, "hand" }, { "moviendo los deditos", nil, nil, "hand" },
             { "con un aspaviento teatral", nil, nil, "hand" }, { "haciendo florituras con la muñeca", nil, nil, "hand" },
             { "chasqueando los dedos", nil, nil, "hand" },
-            { "guiñando un ojo", nil, nil, "eyes" }, { "bizqueando a propósito", nil, nil, "eyes" }, { "abriendo mucho los ojos", nil, nil, "eyes" },
+            { "guiñando un ojo", nil, nil, "eyes" }, { "haciendo muecas", nil, nil, "eyes" }, { "abriendo mucho los ojos", nil, nil, "eyes" },
             { "batiendo las pestañas", nil, nil, "eyes" }, { "con los ojos chispeantes", nil, nil, "eyes" },
             { "bamboleando la cabeza", nil, nil, "head" }, { "asintiendo como [un sabio|una sabia]", nil, nil, "head" },
             { "ladeando la cabeza como un cachorro", nil, nil, "head" }, { "irguiendo la barbilla con pompa", nil, nil, "head" },

@@ -710,8 +710,8 @@ FRP.addLanguage("es", { moments = {
     },
     darkmoon = {
         rough = {
-            "La Feria de la Luna Negra anda por ahí. Ojo con la bolsa.",
-            "Con la Feria abierta, todo huele a fritanga y a engaño.",
+            "La Feria de la Luna Negra anda por ahí. Mi bolsa ya está temblando.",
+            "Con la Feria abierta, todo huele a fritanga. Y yo, sin poder resistirme.",
         },
         noble = {
             "La gran Feria de la Luna Negra despliega sus prodigios estos días.",

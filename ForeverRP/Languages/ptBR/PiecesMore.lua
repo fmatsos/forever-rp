@@ -123,7 +123,7 @@ add("rough", "victory", "speech", {
     { "Ganhamos. O resto é conversa." },
     { "Deixa eu respirar antes da próxima.", nil, "undead selfundead" },
     { "Com esse couro grosso, você aguenta qualquer tranco.", "tauren", nil, w = 2 },
-    { "Engenhoso e brabo. Do jeito que tem que ser.", "gnome man", "selfgnome", w = 2 },
+    { "Baixinho e brabo. Do jeito que tem que ser.", "gnome man", "selfgnome", w = 2 },
     { "Essa ferragem toda aguentou bem, hein.", "armored", nil, w = 2 },
     { "Lugar desgraçado, mas hoje quem riu foi a gente.", "grim", nil, w = 2 },
 })
@@ -148,7 +148,7 @@ add("rough", "thanks", "speech", {
     { "Seu aço é dos bons, igual a você. Valeu.", "smith", nil, w = 3 },
 })
 add("rough", "farewell", "acts", {
-    { "dá um assobio comprido de despedida para {target}", nil, "selfundead", "voice face" },
+    { "acena de longe e arrasta um até mais para {target}", nil, "selfundead", "voice face" },
     { "berra um adeus para {target} por cima do ombro e dá o fora", nil, "mounted", "voice body gone", mute = true },
     { "bate a poeira da própria roupa e avisa {target} de que já vai", nil, nil, "hand voice" },
     { "bate uma palma na outra e se despede de {target}", nil, nil, "hand voice" },
@@ -164,7 +164,7 @@ add("rough", "farewell", "speech", {
     { "Aparece de vez em quando, hein.", nil, "npc" },
     { "Vai pela sombra, que o sol tá de rachar.", "hot day", "npc inn", w = 2 },
     { "Cuidado com os mãos-leves da cidade.", "city", "npc", w = 2 },
-    { "Não baixa a guarda, novat{o|a}.", "younger", "npc", w = 2 },
+    { "Não baixa a guarda, guri{|a}.", "younger", "npc", w = 2 },
     { "Conta meus cobres direito. Até.", "banker", nil, w = 3 },
 })
 
@@ -192,7 +192,7 @@ add("mysterious", "toast", "speech", {
 add("mysterious", "victory", "acts", {
     { "leva um dedo aos lábios e faz a {target} um aceno de triunfo", nil, nil, "hand head" },
     { "descreve com a mão um arco triunfal diante de {target}", nil, nil, "hand" },
-    { "sussurra ao ouvido de {target} que a vitória é dos dois", nil, "mounted outofreach npc", "voice contact", mute = true },
+    { "sussurra ao ouvido de {target} que a vitória é dos dois", nil, "mounted outofreach npc stranger", "voice contact", mute = true },
     { "cruza os braços e saboreia a vitória ao lado de {target}", nil, nil, "body" },
     { "puxa o capuz para trás e encara {target} com ar de triunfo", "hood", nil, "head eyes", w = 2 },
     { "faz o cajado tocar o chão uma única vez em honra de {target}", "staff", "mounted", "hand", w = 3 },

@@ -105,7 +105,7 @@ add("rough", "toast", "speech", {
     { "Aux marteaux qui tapent juste.", "smithing", w = 2 },
     { "Aux pioches qui trouvent autre chose que du caillou.", "mining", w = 2 },
     { "À ce qui mord au bout de la ligne.", "fishing", w = 2 },
-    { "Goûte ça, le bleu. Et avale sans tousser.", "younger man", w = 2 },
+    { "Goûte ça, gamin. Et avale sans tousser.", "younger man", w = 2 },
 })
 add("rough", "victory", "acts", {
     { "cogne son poing contre celui de {target} en signe de victoire", nil, "mounted outofreach", "hand contact" },
@@ -204,7 +204,7 @@ add("mysterious", "victory", "speech", {
     { "Le sort a choisi. Nous l'avons un peu aidé." },
     { "Comptez vos doigts, puis vos certitudes." },
     { "Bien. Voilà qui nous évitera de mentir." },
-    { "Votre bras d'orc a parlé pour vous. Je l'ai écouté.", "orc", "selforc", w = 2 },
+    { "Votre fureur parle plus que vous. Je l'ai écoutée.", "orc", "selforc", w = 2 },
     { "Les arbres ont tout vu. Ils sont discrets.", "woods", w = 2 },
     { "Une ville oublie vite. Aidons-la.", "city", w = 2 },
     { "Vos prières ont été entendues. Par qui ?", "priest", w = 2 },
@@ -230,7 +230,7 @@ add("mysterious", "thanks", "speech", {
     { "Merci. Les âmes comme la vôtre sont rares ici.", "grim", w = 2 },
 })
 add("mysterious", "farewell", "acts", {
-    { "effleure du bout des doigts le bras de {target} avant de s'éclipser", nil, "mounted outofreach", "hand contact gone", mute = true },
+    { "effleure du bout des doigts le bras de {target} avant de s'éclipser", nil, "mounted outofreach stranger", "hand contact gone", mute = true },
     { "incline à peine le menton vers {target} et se détourne", nil, "mounted", "head gone", mute = true },
     { "pose une main à plat sur son cœur puis la referme en quittant {target}", nil, nil, "hand" },
     { "dessine un adieu du bout du doigt à l'adresse de {target}", nil, nil, "hand" },

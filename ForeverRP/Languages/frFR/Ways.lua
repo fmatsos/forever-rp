@@ -316,7 +316,7 @@ FRP.addLanguage("fr", { ways = {
     },
     destruction = {
         legend = { "{Il|Elle} ne fait pas dans la demi-mesure : ce qui lui barre la route finit en cendres.", "On raconte qu'une lueur inquiétante passe dans ses yeux quand {il|elle} s'emporte." },
-        note = { "Ce qui est trop fragile pour tenir doit tomber. Je n'y vois aucune cruauté.", "La puissance me démange. La retenir me demande plus d'effort que la lâcher.", "Devant un beau mur, je cherche malgré moi par où il céderait.", "La ruine va vite, bâtir est long. Je sais de quel côté je suis." },
+        note = { "Un mur trop fragile pour tenir doit tomber. Je n'y vois aucune cruauté.", "La puissance me démange. La retenir me demande plus d'effort que la lâcher.", "Devant un beau mur, je cherche malgré moi par où il céderait.", "La ruine va vite, bâtir est long. Je sais de quel côté je suis." },
         say = { { "Ce qui me gêne, je le réduis en cendres. Simple.", "Ce qui me gêne finit en cendres. C'est fort simple." }, { "Rien tient pour toujours, pas même les murailles.", "Rien ne tient éternellement, pas même les murailles." }, { "Ombre et feu, ça fait pas dans la dentelle.", "L'ombre et le feu ne font guère dans la délicatesse." } },
         alone = {
             think = { { "jauge du regard les alentours comme pour y trouver une faille", nil, nil, "eyes" }, { "fait craquer ses doigts avec un air sombre", nil, nil, "hand" } },

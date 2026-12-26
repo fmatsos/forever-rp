@@ -6,7 +6,7 @@ FRP.addLanguage("tw", {
     shared = {
         rough = {
             { "嘴角往上扯了扯", nil, nil, "face" }, { "臉色緩和了些", nil, nil, "face" }, { "一副嘴硬心軟的樣子", nil, nil, "face" },
-            { "挑起一邊眉毛", nil, nil, "face" }, { "鼻子皺了一下", nil, nil, "face" },
+            { "挑起一邊眉毛", nil, nil, "face" }, { "摸了摸下巴", nil, nil, "face" },
             { "單手往腰上一叉", nil, nil, "hand" }, { "騰出手胡亂比了兩下", nil, nil, "hand" }, { "手指在腿側敲了兩下", nil, nil, "hand" },
             { "一手抓了抓後頸", nil, nil, "hand" }, { "手掌在空中隨意一揮", nil, nil, "hand" },
             { "視線往下一掃", nil, nil, "eyes" }, { "斜眼瞟了一下", nil, nil, "eyes" }, { "瞇起一隻眼", nil, nil, "eyes" },
@@ -49,7 +49,7 @@ FRP.addLanguage("tw", {
         jovial = {
             { "眉飛色舞", nil, nil, "face" }, { "笑意爬了滿臉", nil, nil, "face" }, { "一臉自鳴得意", nil, nil, "face" },
             { "擠出一個鬼臉", nil, nil, "face" }, { "鼻頭一皺裝模作樣", nil, nil, "face" },
-            { "小指翹得老高", nil, nil, "hand" }, { "兩手一攤裝無辜", nil, nil, "hand" }, { "抬手朝自己指了指", nil, nil, "hand" },
+            { "大拇指翹得老高", nil, nil, "hand" }, { "兩手一攤裝無辜", nil, nil, "hand" }, { "抬手朝自己指了指", nil, nil, "hand" },
             { "拍拍自己的胸口", nil, nil, "hand" }, { "手在半空畫了個圈", nil, nil, "hand" },
             { "眼睛瞇成一條縫", nil, nil, "eyes" }, { "眼珠子滴溜溜亂轉", nil, nil, "eyes" }, { "眨了眨眼", nil, nil, "eyes" },
             { "眼裡閃著促狹的光", nil, nil, "eyes" }, { "眼神忽然亮了一下", nil, nil, "eyes" },

@@ -64,7 +64,7 @@ add("rough", ALL, "manners", {
 add("rough", MEET, "speech", {
     { "Qué tiempo de perros, ¿eh?", "rain", nil, nil, w = 3 },
     { "Estoy [calado|calada] hasta los huesos.", "rain", nil, nil, w = 3 },
-    { "Las únicas contentas son las ranas.", "rain", nil, nil, w = 3 },
+    { "Los únicos contentos son los patos.", "rain", nil, nil, w = 3 },
     { "Mi barba pesa el doble.", "rain beard", nil, nil, w = 3 },
     { "Todo esto se va a oxidar, ya verás.", "rain metal", nil, nil, w = 3 },
     { "Tengo los dedos de los pies tiesos.", "snow", "selfundead selftauren", nil, w = 3 },

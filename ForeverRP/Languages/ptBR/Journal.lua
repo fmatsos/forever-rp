@@ -260,8 +260,8 @@ enemy = {
         "{place}. Tô no quintal deles. Que ninguém repare.",
         "Entrei na toca do outro lado. {place}. Coragem ou burrice, escolhe.",
         "{place}. Então é aqui que eles moram. Hum.",
-        "Cuspir no chão eu não vou. {place}. Vontade não falta.",
-        "{place}. Cidade arrumadinha, pra um bando daqueles.",
+        "Assobiar de admiração eu não vou. {place}. Nem que me dê vontade.",
+        "{place}. Cidade arrumadinha, isso eu tenho que admitir.",
         "Aqui eu sou visita que ninguém chamou. {place}.",
     },
     noble = {

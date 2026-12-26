@@ -7,7 +7,8 @@ paths:
 
 `dev/LANGUAGES.md` gives the format and the rules; `.claude/skills/write-texts/PITFALLS.md` what every proofreading has found again.
 
-- **No insult, no discrimination, no call to hatred**, in any tone, any mouth, any country of the language: "Respect" in `dev/LANGUAGES.md`. A doubt is a no. The
+- **No insult, no discrimination, no call to hatred**, in any tone, any mouth, any country of the language: "Respect" in `dev/LANGUAGES.md`. A doubt about a real person is a no; the
+  black humour of the game stays (ogres, undead, goblins, trophies). The
   words that never stand here are in `dev/respect.json` (`node dev/check_texts.mjs`).
 - Written in the language, never translated. Names of places, peoples, people and items are those of the client in that language, looked up and
   not remembered, even when it leaves them in English.

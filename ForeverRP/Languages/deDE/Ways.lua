@@ -731,7 +731,7 @@ FRP.addLanguage("de", { ways = {
         },
         say = {
             { "Ich les jeden Vertrag zweimal. Auch die ganz kleine Schrift.", "Ich lese jeden Vertrag zweimal, auch die kleinste Zeile." },
-            { "Wer bei mir dient, muckt nur einmal auf.", "Wer mir dient, begehrt nur ein einziges Mal auf." },
+            { "Mein Dämon muckt nur einmal auf.", "Mein Dämon begehrt nur ein einziges Mal auf." },
             { "Schlechte Gesellschaft? Kann sein. Aber sie pariert.", "Schlechte Gesellschaft? Mag sein. Doch sie gehorcht." },
         },
         alone = {

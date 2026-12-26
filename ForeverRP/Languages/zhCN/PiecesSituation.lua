@@ -243,7 +243,7 @@ add("rough", MEET, "acts", {
     { "抖了抖衣领里的沙子瞅着{target}", "sand", nil, "hand eyes weather alone", weak = true, w = 3 },
     { "甩着震麻的手冲{target}扬了扬下巴", "afterfight", nil, "hand head combat alone", w = 2 },
     { "扯下手套向{target}伸出手", "gloves", "mounted npc", "hand contact alone" },
-    { "扯了扯腰带上下打量{target}", "belt", "npc", "hand eyes alone", weak = true },
+    { "扯了扯腰带冲{target}一扬下巴", "belt", "npc", "hand eyes alone", weak = true },
 })
 add("rough", "battle", "acts", {
     { "活动着脖子朝{target}咧嘴", "afterfight", nil, "head face combat alone", weak = true, w = 2 },

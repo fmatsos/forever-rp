@@ -20,16 +20,16 @@ add("rough", MEET, "acts", {
     { "salue {target} en agitant un billet de la foire", "darkmoon", nil, "hand", w = 4 },
 })
 add("rough", MEET, "speech", {
-    { "Joyeux Voile d'hiver, et profite un peu.", "winterveil", nil, nil, w = 4 }, { "Le Grand-père Hiver a encore mangé tous les biscuits, je parie.", "winterveil", nil, nil, w = 4 }, { "Le Voile d'hiver, ça me met de bonne humeur. Profites-en.", "winterveil", nil, nil, w = 4 }, { "Si on t'offre des friandises Fumebois, fonce.", "winterveil", "selfundead", nil, w = 4 },
+    { "Joyeux Voile d'hiver, et souris un peu.", "winterveil", nil, nil, w = 4 }, { "Le Grand-père Hiver a encore mangé tous les biscuits, je parie.", "winterveil", nil, nil, w = 4 }, { "Le Voile d'hiver, ça me met de bonne humeur. Profites-en.", "winterveil", nil, nil, w = 4 }, { "Si on t'offre des friandises Fumebois, fonce.", "winterveil", "selfundead", nil, w = 4 },
     { "Bonne fête du Feu. Gare à tes sourcils.", "midsummer", nil, nil, w = 4 }, { "La fête du Feu, moi, ça me va. Ça flambe et ça trinque.", "midsummer", nil, nil, w = 4 }, { "Paraît qu'il y en a qui sautent par-dessus les brasiers. Des malins.", "midsummer", nil, nil, w = 4 }, { "Ça sent le bois brûlé partout. C'est la fête du Feu.", "midsummer", "selfundead", nil, w = 4 },
     { "Bonne Sanssaint. Bonbon ou blague, choisis vite.", "hallowsend", nil, nil, w = 4 }, { "À la Sanssaint, je me méfie même des citrouilles.", "hallowsend", nil, nil, w = 4 }, { "L'Homme d'osier va flamber. Ça, c'est une fête.", "hallowsend", nil, nil, w = 4 }, { "Paraît que le Cavalier sans tête rôde. Tiens bien la tienne.", "hallowsend", nil, nil, w = 4 },
     { "Y a de l'amour dans l'air. Fais gaffe à ce que tu respires.", "love", "selfundead", nil, w = 4 }, { "Même les gardes s'offrent des cadeaux. J'aurai tout vu.", "love", nil, nil, w = 4 }, { "De l'amour dans l'air, qu'ils disent. Moi, je sens surtout le parfum.", "love", "selfundead", nil, w = 4 }, { "Tout le monde roucoule, par ici. Moi, non. Enfin, pas tout haut.", "love", nil, nil, w = 4 },
-    { "C'est la Semaine des enfants. Planque tes affaires.", "children", nil, nil, w = 4 }, { "Les orphelins sont de sortie. Surveille ton langage.", "children", nil, nil, w = 4 }, { "Un môme en balade, ça pose cent questions à l'heure. Courage.", "children", nil, nil, w = 4 }, { "Semaine des enfants. Même moi, je fais un effort.", "children", nil, nil, w = 4 },
+    { "C'est la Semaine des enfants. Planque ce qui casse.", "children", nil, nil, w = 4 }, { "Les orphelins sont de sortie. Surveille ton langage.", "children", nil, nil, w = 4 }, { "Un môme en balade, ça pose cent questions à l'heure. Courage.", "children", nil, nil, w = 4 }, { "Semaine des enfants. Même moi, je fais un effort.", "children", nil, nil, w = 4 },
     { "Fêtes des artifices. Ça pète toutes les heures, accroche-toi.", "fireworks", nil, nil, w = 4 }, { "J'aime quand ça tonne et que ça cogne personne.", "fireworks", nil, nil, w = 4 }, { "Des fusées partout. Quelqu'un va y laisser ses sourcils.", "fireworks", nil, nil, w = 4 }, { "Attends la prochaine salve, ça vaut le coup.", "fireworks", nil, nil, w = 4 },
     { "Des œufs cachés partout. Regarde où tu marches.", "noblegarden", nil, nil, w = 4 }, { "Le Jardin des nobles. Moi, noble, t'imagines ?", "noblegarden", nil, nil, w = 4 }, { "Tout le monde à quatre pattes pour un œuf. Belle allure.", "noblegarden", nil, nil, w = 4 }, { "T'as pas un œuf en trop ? Juste un, ça restera entre nous.", "noblegarden", nil, nil, w = 4 },
     { "Fête lunaire. Va saluer les anciens, ça réchauffe leurs vieux os.", "lunar", nil, nil, w = 4 }, { "Les anciens donnent des pièces et des conseils. Prends les pièces.", "lunar", nil, nil, w = 4 }, { "Reflet-de-Lune fête sa vieille victoire. Ça s'arrose.", "lunar", nil, nil, w = 4 }, { "Des fusées et un festin pour la Fête lunaire. Je dis oui.", "lunar", nil, nil, w = 4 },
     { "La Fête des moissons. On mange, et on pense aux copains.", "harvest", nil, nil, w = 4 }, { "Y a une place à table pour ceux qui reviendront pas.", "harvest", nil, nil, w = 4 }, { "Moissons. J'ai une pensée pour les gars tombés.", "harvest", nil, nil, w = 4 }, { "Le festin des héros est servi à Forgefer et à Orgrimmar. Ça se respecte.", "harvest", nil, nil, w = 4 },
-    { "La foire de Sombrelune est là. Planque ta bourse.", "darkmoon", nil, nil, w = 4 }, { "Sayge dit la bonne aventure. La mienne, je la connais : des ennuis.", "darkmoon", nil, nil, w = 4 }, { "Les jeux de la foire sont truqués. J'y retourne quand même.", "darkmoon", nil, nil, w = 4 }, { "Silas Sombrelune sait y faire pour vider les poches.", "darkmoon", nil, nil, w = 4 },
+    { "La foire de Sombrelune est là. Ta bourse va maigrir.", "darkmoon", nil, nil, w = 4 }, { "Sayge dit la bonne aventure. La mienne, je la connais : des ennuis.", "darkmoon", nil, nil, w = 4 }, { "Les jeux de la foire sont truqués. J'y retourne quand même.", "darkmoon", nil, nil, w = 4 }, { "Silas Sombrelune sait y faire pour vider les poches.", "darkmoon", nil, nil, w = 4 },
 })
 add("rough", "toast", "speech", {
     { "Au Voile d'hiver, et à la barbe du Grand-père !", "winterveil", nil, nil, w = 4 }, { "Au Grand-père Hiver. Qu'il me garde une part.", "winterveil", nil, nil, w = 4 },
@@ -194,14 +194,14 @@ add("mysterious", "thanks", "speech", {
 
 ---------------------------------------------------------------- Jovial
 add("jovial", MEET, "acts", {
-    { "salue {target} en mimant la grosse bedaine du Grand-père Hiver", "winterveil", nil, "hand body", w = 4 },
+    { "salue {target} en mimant le gros rire du Grand-père Hiver", "winterveil", nil, "hand body", w = 4 },
     { "salue {target} en esquissant une ronde de la fête du Feu", "midsummer", "mounted selftauren", "hand body", w = 4 },
     { "salue {target} en faisant mine de perdre sa tête", "hallowsend", nil, "hand head", w = 4 },
     { "salue {target} en envoyant un baiser à la cantonade", "love", nil, "hand", w = 4 },
     { "salue {target} avec une grimace à faire pouffer un orphelin", "children", nil, "face hand", w = 4 },
     { "salue {target} en mimant une fusée qui éclate", "fireworks", nil, "hand", w = 4 },
     { "salue {target} en sortant un œuf peint de derrière sa propre oreille", "noblegarden", nil, "hand", w = 4 },
-    { "salue {target} en imitant un ancien au dos voûté", "lunar", "mounted", "hand body", w = 4 },
+    { "salue {target} d'une profonde révérence à la mode des anciens", "lunar", "mounted", "hand body", w = 4 },
     { "salue {target} en levant une miche de pain en l'honneur des braves", "harvest", nil, "hand", w = 4 },
     { "salue {target} en jonglant avec des balles de la foire", "darkmoon", nil, "hand", w = 4 },
 })
@@ -249,7 +249,7 @@ add("jovial", "thanks", "speech", {
     { "Merci ! Un gros merci, comme on m'a appris à le dire petit[|e].", "children", nil, nil, w = 4 },
     { "Merci ! Vous méritez au moins le bouquet final !", "fireworks", nil, nil, w = 4 },
     { "Merci ! Je vous devrai un œuf, un entier.", "noblegarden", nil, nil, w = 4 },
-    { "Merci ! Sage comme un ancien, et bien plus alerte.", "lunar", nil, nil, w = 4 },
+    { "Merci ! Sage comme un ancien, et {généreux|généreuse} avec ça.", "lunar", nil, nil, w = 4 },
     { "Merci ! Les braves auraient levé leur verre à ça.", "harvest", nil, nil, w = 4 },
     { "Merci ! Je n'ai pas gagné mieux à la foire.", "darkmoon", nil, nil, w = 4 },
 })

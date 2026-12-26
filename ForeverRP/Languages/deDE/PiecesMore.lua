@@ -195,7 +195,7 @@ add("mysterious", "toast", "speech", {
 add("mysterious", "victory", "acts", {
     { "bedenkt {target} mit einem langen stummen Siegerlächeln", nil, nil, "hand face voice", mute = true },
     { "hält {target} drei Finger als geheimes Siegeszeichen hin", nil, nil, "hand" },
-    { "umrundet {target} langsam und nickt anerkennend", nil, "mounted", "body head" },
+    { "umrundet {target} langsam und nickt anerkennend", nil, "mounted woman", "body head" },
     { "wirft den Kopf zurück und lacht lautlos zu {target} hinüber", nil, nil, "head face voice", mute = true },
     { "lässt den Dolch verschwinden und nickt {target} vielsagend zu", "dagger", nil, "hand eyes", w = 2 },
     { "stößt mit dem Stab triumphierend auf den Boden und grüßt {target}", "staff", "mounted", "hand", w = 2 },
@@ -297,7 +297,7 @@ add("jovial", "victory", "speech", {
 })
 add("jovial", "thanks", "acts", {
     { "überreicht {target} einen unsichtbaren Orden als Dank", nil, "mounted", "hand" },
-    { "drückt {target} dankbar an sich", nil, "mounted outofreach npc", "hand contact body" },
+    { "drückt {target} dankbar an sich", nil, "mounted outofreach npc stranger", "hand contact body" },
     { "wirft beide Arme hoch und ruft {target} ein Danke zu", nil, nil, "hand voice", mute = true },
     { "macht vor {target} einen übertriebenen Hofknicks zum Dank", nil, "mounted selftauren", "body" },
     { "zieht gerührt den Umhang vors Gesicht und winkt {target} ein Danke zu", "cloak", "mounted", "hand face", w = 2 },

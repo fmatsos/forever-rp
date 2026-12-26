@@ -335,7 +335,7 @@ add("mysterious", "thanks", "speech", {
     { "谢了。这份好意，我不告诉别人。", "love", nil, nil, w = 4 },
 })
 add("mysterious", MEET, "acts", {
-    { "朝{target}意味深长地挤了挤眼", "love", nil, "eyes face alone", w = 4 },
+    { "朝{target}意味深长地挤了挤眼", "love", "stranger", "eyes face alone", w = 4 },
 })
 
 -- love, jovial
@@ -362,9 +362,9 @@ add("jovial", ALL, "manners", {
 
 -- children, rough
 add("rough", MEET, "speech", {
-    { "儿童周了，到处是小崽子乱窜。", "children", nil, nil, w = 4 },
+    { "儿童周了，到处是娃娃在跑。", "children", nil, nil, w = 4 },
     { "带娃的活儿可不比打架轻松。", "children", nil, nil, w = 4 },
-    { "孤儿院的小家伙们放风了，热闹得很。", "children", nil, nil, w = 4 },
+    { "孤儿院的小家伙们出来玩了，热闹得很。", "children", nil, nil, w = 4 },
     { "走路看着点，别踢着小娃娃。", "children", "tauren", nil, w = 4 },
 })
 add("rough", "toast", "speech", {
@@ -373,7 +373,7 @@ add("rough", "toast", "speech", {
 })
 add("rough", "farewell", "speech", {
     { "走了，见着哪个孩子迷路给搭把手。", "children", nil, nil, w = 4 },
-    { "回见，别让小鬼把你兜里掏空了。", "children", nil, nil, w = 4 },
+    { "回见，给小鬼们买糖可别把兜掏空了。", "children", nil, nil, w = 4 },
 })
 add("rough", "thanks", "speech", {
     { "谢了，够意思，回头让小鬼们也学学你。", "children", nil, nil, w = 4 },
@@ -611,7 +611,7 @@ add("jovial", MEET, "speech", {
 })
 add("jovial", "toast", "speech", {
     { "敬彩蛋，敬我空空的篮子！", "noblegarden", nil, "water flask", w = 4 },
-    { "干杯！祝大家的蛋都别碎在兜里。", "noblegarden", nil, "water flask", w = 4 },
+    { "干杯！祝大家捡的彩蛋一个都别磕破。", "noblegarden", nil, "water flask", w = 4 },
 })
 add("jovial", "farewell", "speech", {
     { "走啦，再不去蛋都被小年轻捡光了。", "noblegarden", "younger", nil, w = 4 },
