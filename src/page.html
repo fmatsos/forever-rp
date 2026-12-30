@@ -69,6 +69,11 @@ if (on("site-night", "(prefers-color-scheme: dark)")) document.documentElement.c
 <h2>{{f:[[You meet someone||Vous croisez quelqu'un]]}}</h2>
 <p>[[Target a player or an NPC: a small bar offers what suits the moment. One click, and your character makes the gesture and finds the words.||Ciblez un joueur ou un PNJ : une petite barre propose ce qui convient. Un clic, et votre personnage fait le geste et trouve les mots.]]</p>
 </div>
+<ul class="cases wide">
+<li><img src="{{root}}assets/icon-present.webp" alt="" width="64" height="64" loading="lazy"><h3>[[A stranger on the road||Un inconnu sur la route]]</h3><p class="line">Borin {{line:noble:present:2}}</p></li>
+<li><img src="{{root}}assets/icon-friend.webp" alt="" width="64" height="64" loading="lazy"><h3>[[A companion is back||Un compagnon revient]]</h3><p class="line">Borin {{line:rough:friend:[[10||4]]}}</p></li>
+<li><img src="{{root}}assets/icon-npc.webp" alt="" width="64" height="64" loading="lazy"><h3>[[At the innkeeper's counter||Au comptoir de l'aubergiste]]</h3><p class="line">Borin {{line:noble:npc:[[9||12]]}}</p></li>
+</ul>
 <div class="panel">
 <div class="log" role="log" aria-label="[[Chat||Discussion]]" tabindex="0" data-log><p>Borin {{line:noble:greet:0}}</p></div>
 <ul class="bar js-only" aria-label="[[Gestures||Gestes]]">{{gestures}}</ul>
@@ -112,6 +117,10 @@ if (on("site-night", "(prefers-color-scheme: dark)")) document.documentElement.c
 <h2>{{f:[[Nobody around||Personne en vue]]}}</h2>
 <p>[[Stand still for a moment: your character rests, looks around, tends their gear. Or plays a whole scene, one click a step.||Arrêtez-vous un instant : votre personnage se repose, observe, soigne ses affaires. Ou joue toute une scène, un clic par étape.]]</p>
 </div>
+<ul class="cases wide">
+<li><img src="{{root}}assets/icon-look.webp" alt="" width="64" height="64" loading="lazy"><h3>[[A new horizon||Un nouvel horizon]]</h3><p class="line">Borin {{line:noble:look:[[8||11]]}}</p></li>
+<li><img src="{{root}}assets/icon-toast.webp" alt="" width="64" height="64" loading="lazy"><h3>[[An evening at the inn, in three clicks||Une soirée à l'auberge, en trois clics]]</h3><ol class="line"><li>Borin [[takes a seat at a small table.||dépose son fardeau et prend place.]]</li><li>Borin [[passes a while in quiet contentment.||commande une coupe et la savoure à petites gorgées.]]</li><li>Borin [[rises, leaves a coin, and retires.||se lève et s'en va prendre un repos bien gagné.]]</li></ol></li>
+</ul>
 <div class="panel">
 <div class="log" role="log" aria-label="[[Chat||Discussion]]" tabindex="0" data-log><p>Borin {{line:noble:rest:[[11||12]]}}</p></div>
 <div class="solo js-only">{{solo}}
@@ -151,6 +160,11 @@ if (on("site-night", "(prefers-color-scheme: dark)")) document.documentElement.c
 <h2>{{f:[[People talk||Les gens parlent]]}}</h2>
 <p>[[Your crafts, deeds and reputations become what people would say of you, never a score. You read it on your character's sheet.||Vos métiers, vos exploits et vos réputations deviennent ce qu'on dirait de vous, jamais un score. Vous le lisez sur la fiche de votre personnage.]]</p>
 </div>
+<ul class="cases wide">
+<li><img src="{{root}}assets/own-notes.webp" alt="" width="64" height="64" loading="lazy"><h3>[[It grows with you||Elle grandit avec vous]]</h3><p>[[Modest for a newcomer; an epithet and a character come with time.||Modeste pour un nouveau venu ; une épithète et un caractère viennent avec le temps.]]</p></li>
+<li><img src="{{root}}assets/own-quill.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Why do they say that?||Pourquoi dit-on cela ?]]</h3><p>[[Each line shows where it comes from. Hide those you would rather not hear.||Chaque ligne montre d'où elle vient. Cachez celles que vous préférez taire.]]</p></li>
+<li><img src="{{root}}assets/icon-greet.webp" alt="" width="64" height="64" loading="lazy"><h3>[[It slips into your greetings||Elle se glisse dans vos saluts]]</h3><p>[[Now and then, your character alludes to what you really did.||De temps en temps, votre personnage évoque ce que vous avez vraiment fait.]]</p></li>
+</ul>
 <ul class="panel cases rumours">
 <li><img src="{{root}}assets/fact-forge.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Blacksmithing 285||Forge 285]]</h3><p>[[His blades are known at a glance.||Ses lames se reconnaissent au premier coup d'œil.]]</p></li>
 <li><img src="{{root}}assets/fact-fish.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Fishing 225||Pêche 225]]</h3><p>[[Taverns tell tales of his catches.||On raconte ses prises dans les tavernes.]]</p></li>
@@ -182,6 +196,11 @@ if (on("site-night", "(prefers-color-scheme: dark)")) document.documentElement.c
 <h2>{{f:[[Set it your way||Réglez-le à votre main]]}}</h2>
 <p>[[Nothing to set to begin with. Then nine pages of options, with||Rien à régler pour commencer. Ensuite, neuf pages d'options, avec]] <code>/frp options</code>[[. Leaf through them here.||. Feuilletez-les ici.]]</p>
 </div>
+<ul class="cases wide">
+<li><img src="{{root}}assets/own-encounters.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Where you want it||Là où vous voulez]]</h3><p>[[Above your bars, by the chat, on the target, or a wheel on a key.||Au-dessus de vos barres, contre la discussion, sur la cible, ou en roue sous une touche.]]</p></li>
+<li><img src="{{root}}assets/own-settings.webp" alt="" width="64" height="64" loading="lazy"><h3>[[At your fingertips||Au bout des doigts]]</h3><p>[[A key for the wheel, for six gestures or replies, for the sheet and for the journal.||Une touche pour la roue, pour six gestes ou réponses, pour la fiche et pour le journal.]]</p></li>
+<li><img src="{{root}}assets/own-writing.webp" alt="" width="64" height="64" loading="lazy"><h3>[[In your own words||Avec vos mots]]</h3><p>[[Your lines and your gestures, beside those of the addon.||Vos phrases et vos gestes, à côté de ceux de l'addon.]]</p></li>
+</ul>
 <!-- the pages of the addon's options, with their own words and what is chosen at first: Options.lua, OptionsPages.lua, Languages/*/Interface.lua -->
 <div class="panel options" role="group" aria-label="[[A look at the options: nothing here changes your game||Aperçu des options : rien ici ne modifie votre jeu]]">
 <div class="leaves js-only"><button type="button" class="leaf" data-leaf="0" aria-pressed="false">Forever RP</button><button type="button" class="leaf" data-leaf="1" aria-pressed="false">[[Identity||Identité]]</button><button type="button" class="leaf" data-leaf="2" aria-pressed="true">[[Gestures||Gestes]]</button><button type="button" class="leaf" data-leaf="3" aria-pressed="false">[[Lines||Phrases]]</button><button type="button" class="leaf" data-leaf="4" aria-pressed="false">[[Movements||Mouvements]]</button><button type="button" class="leaf" data-leaf="5" aria-pressed="false">[[Replies||Réponses]]</button><button type="button" class="leaf" data-leaf="6" aria-pressed="false">[[Legend||Légende]]</button><button type="button" class="leaf" data-leaf="7" aria-pressed="false">[[Tooltips||Infobulles]]</button><button type="button" class="leaf" data-leaf="8" aria-pressed="false">Journal</button></div>

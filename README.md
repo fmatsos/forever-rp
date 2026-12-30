@@ -10,7 +10,8 @@ journal, what people say, one's own rules, the settings, the download. It only s
 Behind each part stands a place of the game. With the animations the places lie one on the other: the scroll fades one into the next and moves the
 camera forward, as the wheel does in the game (`--part`, a view timeline; `site.js` moves the same keyframes where the browser has none).
 Without the animations or without script, each place simply stays behind its part.
-It is written for a phone first, with the tabs under the thumb; from 900px on, the tabs go to the top and the parts have two columns.
+It is written for a phone first, with the tabs under the thumb; from 900px on, the tabs go to the top and the parts have two columns, with more
+examples; on large screens what is written grows with them (`--z`) and the places are sharper (`place-*-big`, `K=1.5 compose.py`).
 The CSS rests on what every browser has had since May 2024; the scroll timelines are newer and have their fallback.
 The sun and moon button brings the night on the places (`html.night`; the device decides at first); the other one stops the animations
 (`html.motion`, `html.still`).
@@ -24,9 +25,12 @@ The sun and moon button brings the night on the places (`html.night`; the device
   buildings and what stands on them around a spot (`scenes.json`); `world.html` draws them, with the characters in one of their own animations, at their
   size, under the same light, with their shadow. `scenes-final.json` says who stands where and what the camera sees; `try.mjs` makes a contact sheet,
   `render.mjs` the passes, `compose.py OUT` the pictures: `place-*` wide, `tall-*` upright, `pose-*` the people of the inn, and `src/poses.json`.
+  On large screens those people move, and others with them: `film.mjs clips.json` films each clip at 60 frames a second over the empty places
+  (`EMPTY=1 compose.py .`), as `assets/<clip>.webm`; the page lays them on the picture (`.film`), one part at a time, never on a phone, nor on a computer that
+  skips too many images (`html.slow`).
   It needs, beside these files, `b/` and `t/` (bundle.py), `f/<file id>` (get.sh: models, skins and animations of `actors.json` and `anims.txt`), `tex/`
   (their textures as PNG, `blpread.py`), and a server on port 8933.
-- `tools/review/`: `review.mjs URL` tries every part at ten sizes, in both languages, with and without the animations, and tells what is cut, covered or too small; `toggles.mjs URL`: the two buttons, and the page without script.
+- `tools/review/`: `review.mjs URL` tries every part at thirteen sizes, up to 3072 wide, in both languages, with and without the animations, and tells what is cut, covered or too small; `toggles.mjs URL`: the two buttons, and the page without script.
 
 World of Warcraft, its images, characters, animations, icons, interface textures and names are © Blizzard Entertainment, Inc., Friz Quadrata © ITC, Morpheus © Kiwi Media; the EUPL of the addon does not
 cover them. `assets/own-*` were made for the addon with an AI image generator. Fonts: see `fonts/`.

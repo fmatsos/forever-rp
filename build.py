@@ -21,6 +21,7 @@ POSES = json.loads((HERE / "src/poses.json").read_text())
 LOCALES = "enUS frFR deDE esES ptBR ruRU koKR zhCN zhTW".split()
 TAG = dict(zip(LOCALES, "en fr de es pt-BR ru ko zh-Hans zh-Hant".split()))
 OWN = dict(zip(LOCALES, "English,Français,Deutsch,Español,Português,Русский,한국어,简体中文,繁體中文".split(",")))
+CLIPS = json.loads((HERE / "tools/world/clips.json").read_text())  # who moves where, on large screens
 GESTURES = "greet present friend toast thanks battle victory farewell".split()
 SOLO = "rest look tend think".split()
 LOCALE = ("enUS", "frFR")
@@ -39,7 +40,7 @@ def values(side):
     number = lambda n: f"{n:,}".replace(",", (",", "\u202f")[side])
     mine = json.loads((HERE / f"samples/{LOCALE[side]}.json").read_text())
     out = {
-        "lang": ("en", "fr")[side], "root": root, "url": URL + ("", "fr/")[side], "site": URL, "poses": json.dumps(POSES, separators=(",", ":")),
+        "lang": ("en", "fr")[side], "root": root, "url": URL + ("", "fr/")[side], "site": URL, "poses": json.dumps(POSES, separators=(",", ":")), "inn": json.dumps({who: CLIPS[f"inn-{who}-stand"]["box"] for who in ("borin", "brenna")}),
         "locales": "".join(f'<option value="{c}" lang="{TAG[c]}"{" selected" if c == LOCALE[side] else ""}>{OWN[c]}</option>' for c in LOCALES),
         "tones": "".join(f'<option value="{t}">{n}</option>' for t, n in mine["tones"].items()),
         "gestures": "".join(f'<li><button type="button" class="slot" data-gesture="{g}"><i><img src="{root}assets/icon-{g}.webp" alt="" width="64" height="64" loading="lazy"></i><span>{{{{f:{mine["gestures"][g]}}}}}</span></button></li>' for g in GESTURES),
@@ -49,7 +50,7 @@ def values(side):
     act, manner, words = CUT.match(mine["lines"]["noble"]["present"][12][0]).groups()  # one line that has the three pieces
     out.update({"cut:0": "Borin " + act, "cut:1": manner, "cut:2": tied(words)})
     said = [line[0] for tone in mine["lines"].values() for g in GESTURES for line in tone[g] if len(line[0]) > 40]
-    out["wall"] = "".join("<p>" + "".join(f"<span>Borin {html.escape(tied(line), quote=False)}</span>" for line in said[i::37][:7]) + "</p>" for i in range(7))
+    out["wall"] = "".join("<p>" + "".join(f"<span>Borin {html.escape(tied(line), quote=False)}</span>" for line in said[i::37][:12]) + "</p>" for i in range(7))
     out.update({f"line:{t}:{g}:{i}": tied(html.escape(line[0], quote=False)) for t, gestures in mine["lines"].items() for g, lines in gestures.items() for i, line in enumerate(lines)})
     out.update({f"reply:{g}:{i}": tied(html.escape(line[0], quote=False)) for g, lines in mine["replies"].items() for i, line in enumerate(lines)})
     return out
@@ -60,14 +61,21 @@ def pose(root, name):
     return f'<img class="pose" data-who="{name.split("-")[0]}" src="{root}assets/pose-{name}.webp" alt="" width="{p["px"]}" height="{p["py"]}" loading="lazy" style="left:{p["x"]}%;top:{p["y"]}%;width:{p["w"]}%;height:{p["h"]}%">'
 
 
+def box(c):
+    return 'style="left:{}%;top:{}%;width:{}%;height:{}%"'.format(*c["box"])
+
+
 def place(root):
     def one(m):
         name = m[1]
-        people = f'<div class="map">{pose(root, "borin-stand")}{pose(root, "brenna-stand")}</div>' if name == "tavern" else ""  # the others stand in the picture
+        people = pose(root, "borin-stand") + pose(root, "brenna-stand") if name == "tavern" else ""  # the others stand in the picture
+        for clip, c in CLIPS.items():
+            if c["scene"] == name and (not clip.startswith("inn") or clip.endswith("stand")):
+                people += f'<video class="film" data-film="{clip}" {box(c)} muted loop playsinline preload="none" tabindex="-1"></video>'
         hurry = 'fetchpriority="high"' if name == "road" else 'loading="lazy"'
         upright = 'media="(max-aspect-ratio: 3/4)"'
         return (f'<div class="view" aria-hidden="true"><div class="world"><picture><source {upright} type="image/avif" srcset="{root}assets/tall-{name}.avif"><source {upright} srcset="{root}assets/tall-{name}.webp">'
-                f'<source type="image/avif" srcset="{root}assets/place-{name}.avif"><img src="{root}assets/place-{name}.webp" alt="" width="1920" height="960" {hurry}></picture>{people}</div></div>')
+                f'<source media="(min-width: 2000px)" type="image/avif" srcset="{root}assets/place-{name}-big.avif"><source type="image/avif" srcset="{root}assets/place-{name}.avif"><img src="{root}assets/place-{name}.webp" alt="" width="1920" height="960" {hurry}></picture>' + (f'<div class="map">{people}</div>' if people else "") + '</div></div>')
     return one
 
 
@@ -122,6 +130,8 @@ def check(path, page):
         sys.exit(f"{path}: {left[0]} left")
 
 
+for name in CLIPS:
+    assert (HERE / f"assets/{name}.webm").exists(), name
 for name in POSES:
     assert (HERE / f"assets/pose-{name}.webp").exists(), name
 for side, name in enumerate(("index.html", "fr/index.html")):

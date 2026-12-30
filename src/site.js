@@ -26,12 +26,28 @@
   const tabs = $$("nav a"); let here = parts[0];
   const spy = new IntersectionObserver(all => all.forEach(e => { if (!e.isIntersecting) return; here = e.target; const id = "#" + (here.dataset.tab || here.id); tabs.forEach(a => a.hash === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); if (here.id === "variety") tally(); }), { rootMargin: "-45% 0px -54%" });
   parts.forEach(p => spy.observe(p));
-  const fit = () => parts.forEach(p => { const c = $(".content", p); c.classList.toggle("pin", c.offsetHeight <= innerHeight + 2); }); // a part that does not fit the screen is not held
+  const fit = () => parts.forEach(p => { const c = $(".content", p); c.classList.toggle("pin", c.getBoundingClientRect().height <= innerHeight + 2); }); // a part that does not fit the screen is not held
   new ResizeObserver(fit).observe(document.body); fit();
   if (!CSS.supports("animation-timeline: view()")) { // the same animations, moved by hand
     const move = () => { for (const p of parts) { const r = p.getBoundingClientRect(), y = innerHeight - r.top; p.style.setProperty("--e", Math.min(1, Math.max(0, y / innerHeight)).toFixed(3)); p.style.setProperty("--d", Math.min(1, Math.max(0, -r.top / r.height)).toFixed(4)); p.style.setProperty("--c", Math.min(1, Math.max(0, y / (innerHeight + r.height))).toFixed(4)); } html.style.setProperty("--xp", (scrollY / Math.max(1, html.scrollHeight - innerHeight)).toFixed(4)); };
     addEventListener("scroll", move, { passive: true }); addEventListener("resize", move); move();
   }
+
+  /* ---- the films of the places: large screens only, with the animations, one part at a time (tools/world/film.mjs) */
+  const cinema = matchMedia("(min-width: 900px) and (min-aspect-ratio: 3/4)"), roomy = () => cinema.matches && moves() && !html.classList.contains("slow") && !navigator.connection?.saveData;
+  const load = v => { if (!v.src) { v.addEventListener("playing", () => v.classList.add("rolling")); v.preload = "auto"; v.src = root + "assets/" + v.dataset.film + ".webm"; } };
+  const roll = () => parts.forEach(p => $$(".film[loop]", p).forEach(v => { if (roomy() && p.classList.contains("near")) load(v); if (roomy() && p.classList.contains("seen")) v.play().catch(() => {}); else if (v.src) v.pause(); }));
+  // as fluid as the game, or not at all: a computer that skips one image in four goes back to the pictures
+  const count = v => { const q = v.getVideoPlaybackQuality?.(); return q ? [q.totalVideoFrames, q.droppedVideoFrames] : [0, 0]; };
+  const watch = setInterval(() => {
+    let shown = 0, missed = 0; const on = $$(".film[loop].rolling").filter(v => !v.paused);
+    on.forEach(v => { const [a, b] = count(v), [x, y] = v.was || [a, b]; v.was = [a, b]; shown += a - x; missed += b - y; });
+    if (shown < 60) return; slow = missed / shown > .25 ? slow + 1 : 0;
+    if (slow > 1) { clearInterval(watch); html.classList.add("slow"); roll(); $$(".film").forEach(v => v.classList.remove("rolling")); }
+  }, 2000);
+  let slow = 0;
+  const seen = new IntersectionObserver(all => { all.forEach(e => e.target.classList.toggle("seen", e.isIntersecting)); roll(); }, { rootMargin: "-3% 0px" });
+  parts.forEach(p => seen.observe(p)); cinema.addEventListener("change", roll); pause.addEventListener("click", roll);
 
   /* ---- what floats in the air: embers by a fire, fireflies in the evening, motes in the sun */
   const sheet = $("[data-air-canvas]"), c = sheet.getContext("2d"), AIR = { embers: ["255, 150, 60", 34, -.045], fireflies: ["215, 255, 140", 26, -.006], motes: ["255, 244, 205", 30, -.01] };
@@ -59,11 +75,19 @@
   const failed = log => write(log, "[[The lines could not be loaded.||Les répliques n'ont pas pu être chargées.]]", "", html.lang);
 
   /* ---- you meet someone: they stand in the inn, drawn there in each pose (tools/world); a gesture shows its own, then they stand again */
-  const map = $(".map"), log = $("#meet .log"), turns = {};
+  const map = $("#meet .map"), log = $("#meet .log"), turns = {};
   // the emote the addon gives to the words, and what the game plays for it (its table Emotes)
   const MOVES = { HAIL: "wave", WAVE: "wave", HELLO: "wave", BYE: "wave", KISS: "wave", BOW: "bow", DRINK: "drink", VICTORY: "cheer", CHEER: "cheer", THANK: "talk", NOD: "nod", SALUTE: "salute", CLAP: "clap", PRAY: "kneel" };
   const move = (who, token) => POSES[who + "-" + MOVES[token]] ? MOVES[token] : "talk";
+  const INN = {{inn}};
+  const act60 = (who, what) => new Promise((done, fail) => { // the gesture as the game plays it, over the one who stands
+    const [x, y, w, h] = INN[who], v = document.createElement("video"), end = () => { v.classList.remove("rolling"); setTimeout(() => v.remove(), 300); done(); };
+    Object.assign(v, { className: "film", muted: true, playsInline: true, src: root + "assets/inn-" + who + "-" + what + ".webm" }); v.dataset.gestureOf = who; Object.assign(v.style, { left: x + "%", top: y + "%", width: w + "%", height: h + "%" });
+    v.addEventListener("playing", () => { $$("[data-gesture-of=" + who + "]", map).forEach(o => { if (o !== v) { o.classList.remove("rolling"); setTimeout(() => o.remove(), 300); } }); v.classList.add("rolling"); });
+    v.addEventListener("ended", end); v.addEventListener("error", () => { v.remove(); fail(); }); map.append(v); v.play().catch(() => { v.remove(); fail(); });
+  });
   const show = async (who, what) => {
+    if (roomy() && what !== "stand") { try { await act60(who, what); return; } catch (e) { /* no film: the picture of the gesture */ } }
     const turn = turns[who] = (turns[who] || 0) + 1, f = POSES[who + "-" + what], i = new Image(f.px, f.py);
     i.src = root + "assets/pose-" + who + "-" + what + ".webp"; i.alt = ""; i.className = "pose new"; i.dataset.who = who;
     Object.assign(i.style, { left: f.x + "%", top: f.y + "%", width: f.w + "%", height: f.h + "%" });
