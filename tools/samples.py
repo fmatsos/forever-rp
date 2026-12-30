@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draws the lines the site shows, with the addon itself, into samples/<locale>.json.
 
-    REPO/dev/.venv/bin/python tools/samples.py REPO [WORDS]     # a checkout of main, with dev/.venv (see dev/fast.py)
+    REPO/dev/.venv/bin/python tools/samples.py ADDON [WORDS]    # REPO: a checkout of main with dev/.venv (see dev/fast.py); ADDON: the released version, unpacked
 
 WORDS: a file of regular expressions, one a line; the lines of the demonstration that match one are left out.
 """
@@ -32,7 +32,6 @@ counts = {}
 for locale in "enUS frFR deDE esES ptBR ruRU koKR zhCN zhTW".split():
     fast.load(locale)(HERE / "samples.lua")
     data = {"me": "", "she": "", "replies": {}, "tones": {}, "gestures": {}, "lines": {}, "pages": {}}
-    roll = []
     for row in made[-1].eval("OUTPUT").encode("latin-1").decode("utf-8").split("\n"):
         kind, *cells = row.split("\t")
         if kind == "name":
@@ -47,15 +46,10 @@ for locale in "enUS frFR deDE esES ptBR ruRU koKR zhCN zhTW".split():
             what = cells[2:] if kind == "line" else cells[2]  # a line goes with the emote the addon gives it
             if what not in into and not LEFT_OUT.search(cells[2]):
                 into.append(what)
-        elif kind == "roll":
-            roll.append(cells[0])
         elif kind == "count":
             counts.setdefault(cells[0], {})[locale] = int(cells[1])
     for tone in data["lines"].values():
         assert all(len(lines) >= 12 for lines in tone.values()), locale
     out = HERE.parent / "samples" / f"{locale}.json"
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    if locale in ("enUS", "frFR"):
-        (HERE.parent / "samples" / f"roll-{locale}.json").write_text(json.dumps(roll, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        print(locale, len(set(roll)), "different greetings out of", len(roll))
 print(json.dumps(counts, indent=1))

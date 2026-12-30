@@ -72,14 +72,5 @@ end
 for _, source in pairs(FRP.PIECES[FRP.lang]) do count(source) for _, g in pairs(source.gestures) do count(g) end end
 put("count", "pieces", tostring(n))
 put("count", "facts", tostring(#FRP.CATALOG))
--- A thousand greetings in a row, the very same circumstances (roll-<locale>.json).
-FRP.identity().tone = "jovial"
-for _ = 1, 1000 do
-    local target = { name = she, full = she, sex = 3, race = "Human", class = "MAGE", level = 20, guid = "stranger" }
-    ForeverRPCharDB.encounters.stranger = nil
-    local prepared = FRP.prepareGesture("greet", target)
-    assert(FRP.sendGesture(target, prepared))
-    put("roll", prepared.line)
-end
 OUTPUT = table.concat(out, "\n")
 assert(#FRP.errors == 0, table.concat(FRP.errors, "\n"))

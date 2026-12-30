@@ -2,7 +2,7 @@
 """Builds index.html (English) and fr/index.html (French) from src/: python3 build.py [FONTS]
 
 In src/page.html and src/site.js, [[English||French]] keeps one side; {{name}} is a value of values(); {{actor:name-pose:side}} is somebody
-standing in the scene, still until the script moves them. CSS and JS are inlined.
+standing in the scene, still until the script moves them. {{line:tone:gesture:n}} and {{reply:gesture:n}} are lines the addon drew (samples/). CSS and JS are inlined.
 {{f:words}} draws words that never change with the letters of the game, Friz Quadrata; {{m:words}} with Morpheus. These fonts belong to others
 and are not published: only the outlines of the words shown are, kept in src/letters.json. A new word needs FONTS, a folder with
 friz.ttf and morpheus.ttf (files 615960 and 615962 of the client), and fontTools.
@@ -22,21 +22,28 @@ LOCALES = "enUS frFR deDE esES ptBR ruRU koKR zhCN zhTW".split()
 TAG = dict(zip(LOCALES, "en fr de es pt-BR ru ko zh-Hans zh-Hant".split()))
 OWN = dict(zip(LOCALES, "English,Français,Deutsch,Español,Português,Русский,한국어,简体中文,繁體中文".split(",")))
 GESTURES = "greet present toast thanks battle victory farewell".split()
+SOLO = "rest look tend think".split()
 LOCALE = ("enUS", "frFR")
+
+
+def tied(text):
+    """No line begins with a sign, in French."""
+    return re.sub(" (?=[»:;!?])", "\u00a0", text).replace("« ", "«\u00a0")
 
 
 def values(side):
     root = ("", "../")[side]
     mine = json.loads((HERE / f"samples/{LOCALE[side]}.json").read_text())
-    number = lambda n: f"{n:,}".replace(",", (",", "\u202f")[side])
     out = {
         "lang": ("en", "fr")[side], "root": root, "url": URL + ("", "fr/")[side], "site": URL, "actors": json.dumps(ACTORS, separators=(",", ":")),
         "locales": "".join(f'<option value="{c}" lang="{TAG[c]}"{" selected" if c == LOCALE[side] else ""}>{OWN[c]}</option>' for c in LOCALES),
         "tones": "".join(f'<button type="button" class="bronze" data-tone="{t}" aria-pressed="{str(t == "noble").lower()}">{{{{f:{n}}}}}</button>' for t, n in mine["tones"].items()),
-        "gestures": "".join(f'<li><button type="button" class="slot" data-gesture="{g}"><img src="{root}assets/icon-{g}.webp" alt="" width="64" height="64"><span>{{{{f:{mine["gestures"][g]}}}}}</span></button></li>' for g in GESTURES),
-        "met": mine["pages"]["noble"]["met"][0], "travel": mine["pages"]["noble"]["travel"][0],
+        "gestures": "".join(f'<li><button type="button" class="slot" data-gesture="{g}"><i><img src="{root}assets/icon-{g}.webp" alt="" width="64" height="64" loading="lazy"></i><span>{{{{f:{mine["gestures"][g]}}}}}</span></button></li>' for g in GESTURES),
+        "solo": "".join(f'<button type="button" class="bronze" data-solo="{g}">{{{{f:{mine["gestures"][g]}}}}}</button>' for g in SOLO),
+        "travel": tied(mine["pages"]["noble"]["travel"][0]), "release": STATS["release"],
     }
-    out.update({k: number(v) if isinstance(v, int) else v for k, v in STATS.items()})
+    out.update({f"line:{t}:{g}:{i}": tied(html.escape(line[0], quote=False)) for t, gestures in mine["lines"].items() for g, lines in gestures.items() for i, line in enumerate(lines)})
+    out.update({f"reply:{g}:{i}": tied(html.escape(line[0], quote=False)) for g, lines in mine["replies"].items() for i, line in enumerate(lines)})
     return out
 
 
@@ -51,7 +58,7 @@ def actor(root):
 
 LETTERS = HERE / "src/letters.json"
 drawn = json.loads(LETTERS.read_text()) if LETTERS.exists() else {}
-fonts = {}
+fonts, shown = {}, {}
 
 
 def outline(font, word):
@@ -73,6 +80,7 @@ def outline(font, word):
             glyphs[name].draw(TransformPen(pen, (k, 0, 0, -k, x * k, 0)))
             x += glyphs[name].width
         drawn[key] = [round(x * k), pen.getCommands()]
+    shown[key] = drawn[key]
     return drawn[key]
 
 
@@ -85,7 +93,7 @@ def letters(m):
 def check(path, page):
     ids = set(re.findall(r' id="([^"]+)"', page))
     refs = re.findall(r'(?:href|src)="([^"]+)"', page) + re.findall(r'srcset="([^" ]+)"', page)
-    refs += [r for r in re.findall(r"url\(([^)]+)\)", page) if "${" not in r]  # the script writes its own
+    refs += [r for r in re.findall(r"url\(([^)]+)\)", page) if '"' not in r]  # the script writes its own
     for ref in refs:
         if ref.startswith("#"):
             if ref[1:] not in ids:
@@ -104,7 +112,7 @@ for pose in ACTORS:
 for side, name in enumerate(("index.html", "fr/index.html")):
     page = (HERE / "src/page.html").read_text()
     page = page.replace("{{css}}", (HERE / "src/site.css").read_text()).replace("{{js}}", (HERE / "src/site.js").read_text())
-    page = re.sub(r"\[\[(.*?)\|\|(.*?)\]\]", lambda m: m[side + 1], page, flags=re.S)
+    page = re.sub(r"\[\[(.*?)\|\|(.*?)\]\]", lambda m: tied(m[2]) if side else m[1], page, flags=re.S)
     page = re.sub(r"\{\{actor:([\w-]+):([\w ]+)\}\}", actor(("", "../")[side]), page)
     for key, value in values(side).items():
         page = page.replace("{{" + key + "}}", value)
@@ -113,5 +121,5 @@ for side, name in enumerate(("index.html", "fr/index.html")):
     path.parent.mkdir(exist_ok=True)
     path.write_text(page)
     check(path, page)
-LETTERS.write_text(json.dumps(drawn, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
+LETTERS.write_text(json.dumps(shown, ensure_ascii=False, sort_keys=True, separators=(",", ":")))
 print("2 pages")

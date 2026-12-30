@@ -2,7 +2,7 @@
 <html lang="{{lang}}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>[[Forever RP: give your character a voice in World of Warcraft: Forever||Forever RP : donnez la parole à votre personnage dans World of Warcraft: Forever]]</title>
 <meta name="description" content="[[A free roleplay addon: one click and your character acts and speaks, keeps a journal, becomes a legend. In nine languages.||Un addon roleplay gratuit : un clic, et votre personnage joue, parle, tient son journal, devient une légende. En neuf langues.]]">
 <link rel="canonical" href="{{url}}">
@@ -21,116 +21,161 @@
 {{css}}
 </style>
 <script>
-/* the walk is for those who let things move; the others, and pages without script, get the same scenes one under the other */
-(() => { let m; try { m = localStorage.getItem("site-animations"); } catch (e) { /* private browsing */ }
-const moves = (m || (matchMedia("(prefers-reduced-motion: reduce)").matches ? "off" : "on")) === "on" && !matchMedia("(max-height: 479px)").matches; // a phone lying down: no height for the walk
-document.documentElement.classList.add("js", moves ? "walk" : "still");
-let n; try { n = localStorage.getItem("site-night"); } catch (e) { /* private browsing */ }
-if ((n || (matchMedia("(prefers-color-scheme: dark)").matches ? "on" : "off")) === "on") document.documentElement.classList.add("night"); })();
+/* before the first paint: do things move, and is it night? */
+(() => { const kept = k => { try { return localStorage.getItem(k); } catch (e) { return null; /* private browsing */ } }, on = (k, query) => (kept(k) || (matchMedia(query).matches ? "on" : "off")) === "on";
+document.documentElement.classList.add("js", on("site-animations", "(prefers-reduced-motion: no-preference)") ? "motion" : "still");
+if (on("site-night", "(prefers-color-scheme: dark)")) document.documentElement.classList.add("night"); })();
 </script>
 </head>
 <body data-root="{{root}}">
 <a class="skip red" href="#install">[[Skip to the download||Aller au téléchargement]]</a>
 
-<header class="hud">
-<a class="unit" href="#road"><img src="{{root}}assets/borin-face.webp" alt="" width="160" height="160"><b>{{f:Borin}}</b><i class="health"></i><i class="mana"></i><span class="sr-only">[[, back to the beginning||, retour au début]]</span></a>
-<div class="unit target" aria-hidden="true"><img src="{{root}}assets/brenna-face.webp" alt="" width="160" height="160"><b>{{f:Brenna}}</b><i class="health"></i><i class="mana"></i></div>
+<header class="top">
+<a class="brand" href="#top"><img src="{{root}}assets/own-emblem.webp" alt="" width="64" height="64"><b>{{f:Forever RP}}</b></a>
+<nav aria-label="[[Sections||Rubriques]]"><ul>
+<li><a href="#meet"><img src="{{root}}assets/own-encounters.webp" alt="" width="64" height="64"><span>{{f:[[Meeting||Rencontre]]}}</span></a></li>
+<li><a href="#alone"><img src="{{root}}assets/own-alone.webp" alt="" width="64" height="64"><span>{{f:[[Alone||Solo]]}}</span></a></li>
+<li><a href="#journal"><img src="{{root}}assets/own-writing.webp" alt="" width="64" height="64"><span>{{f:Journal}}</span></a></li>
+<li><a href="#legend"><img src="{{root}}assets/own-legend.webp" alt="" width="64" height="64"><span>{{f:[[Legend||Légende]]}}</span></a></li>
+<li><a href="#install" class="get"><img src="{{root}}assets/mark.webp" alt="" width="100" height="380"><span>{{f:[[Install||Installer]]}}</span></a></li>
+</ul></nav>
 <div class="tools">
-<a class="bronze tongue" href="[[fr/||../]]" lang="[[fr||en]]" hreflang="[[fr||en]]" aria-label="[[Français||English]]"><span class="full">{{f:[[Français||English]]}}</span><span class="short">{{f:[[FR||EN]]}}</span></a>
+<a class="round tongue" href="[[fr/||../]]" lang="[[fr||en]]" hreflang="[[fr||en]]" aria-label="[[Français||English]]">{{f:[[FR||EN]]}}</a>
 <button type="button" class="round sky js-only" data-night aria-pressed="false" title="[[Night||Nuit]]"><span class="sr-only">[[Night||Nuit]]</span></button>
-<button type="button" class="round pause js-only" data-motion title="[[Animations||Animations]]"><span class="sr-only" data-motion-name></span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="off" d="M8 4l12 8-12 8z"/></svg></button>
-<a class="red" href="#install">{{f:[[Install||Installer]]}}</a>
+<button type="button" class="round pause js-only" data-motion><span class="sr-only" data-motion-name></span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="on" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="off" d="M8 4l12 8-12 8z"/></svg></button>
 </div>
 </header>
 
-<main id="main">
-<div class="world">
-
-<section class="beat" id="road" data-name="[[The road||La route]]">
-<div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-road.avif"><img src="{{root}}assets/place-road.webp" alt="" width="1920" height="794" fetchpriority="high"></picture></div></div>
-<div class="title"><h1>{{f:Forever RP}}</h1><p>[[{{f:Your character has a story.}}<br>{{f:Give them a voice.}}||{{f:Votre personnage a une histoire.}}<br>{{f:Donnez-lui la parole.}}]]</p></div>
+<main>
+<section class="hero" id="top">
+<div class="stage" data-stage="road"><div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-road.avif"><img src="{{root}}assets/place-road.webp" alt="" width="1920" height="794" fetchpriority="high"></picture></div></div>
 {{actor:borin-wave:me}}
-<p class="hint js-only" aria-hidden="true">{{f:[[Scroll: Borin sets off||Défilez : Borin se met en route]]}}</p>
+</div>
+<div class="say">
+<h1>{{f:Forever RP}}</h1>
+<p class="lead">[[The roleplay addon for World of Warcraft: Forever. You click, your character acts and speaks. Their journal and their reputation follow.||L'addon de roleplay pour World of Warcraft: Forever. Vous cliquez, votre personnage joue et parle. Son journal et sa réputation suivent.]]</p>
+<p class="go"><a class="red big" href="#install">{{f:[[Install||Installer]]}}</a> <a class="more" href="#meet">[[See what it does||Voir ce qu'il fait]]</a></p>
+<ul class="trust"><li>[[Nothing is said without your click||Rien n'est dit sans votre clic]]</li><li>[[Works even if nobody else has it||Utile même si personne d'autre ne l'a]]</li><li>[[Free, in nine languages||Gratuit, en neuf langues]]</li></ul>
+</div>
 </section>
 
-<section class="beat" id="tavern" data-name="[[The inn||L'auberge]]">
-<div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-tavern.avif"><img src="{{root}}assets/place-tavern.webp" alt="" width="1920" height="794" loading="lazy"></picture><i class="glow" style="left:56.3%;top:43.5%;width:17.0%"></i><i class="fire" style="left:55.552%;top:43.67%;width:2.8899999999999997%;animation-delay:-0.3s,-0.3s"></i><i class="fire" style="left:57.116%;top:43.602%;width:2.72%;animation-delay:-0.9s,-0.9s"></i><i class="fire" style="left:56.3%;top:43.16%;width:3.9099999999999997%;animation-delay:0s,0s"></i></div></div>
-<div class="title"><h2>{{f:[[One click: he acts, he speaks||Un clic : il joue, il parle]]}}</h2></div>
+<section class="part" id="meet">
+<div class="intro">
+<h2>{{f:[[You meet someone||Vous croisez quelqu'un]]}}</h2>
+<p>[[Target a player or an NPC: a small bar offers what suits the moment. One click, and your character makes the gesture and finds the words.||Ciblez un joueur ou un PNJ : une petite barre propose ce qui convient au moment. Un clic, et votre personnage fait le geste et trouve les mots.]]</p>
+</div>
+<div class="demo">
+<div class="stage" data-stage="tavern"><div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-tavern.avif"><img src="{{root}}assets/place-tavern.webp" alt="" width="1920" height="794" loading="lazy"></picture><i class="glow" style="left:56.3%;top:43.5%;width:17.0%"></i><i class="fire" style="left:55.552%;top:43.67%;width:2.8899999999999997%;animation-delay:-0.3s,-0.3s"></i><i class="fire" style="left:57.116%;top:43.602%;width:2.72%;animation-delay:-0.9s,-0.9s"></i><i class="fire" style="left:56.3%;top:43.16%;width:3.9099999999999997%;animation-delay:0s,0s"></i></div></div>
 {{actor:borin-stand:me}}
 {{actor:brenna-stand:them}}
-<div class="bar js-only">
+</div>
+<div class="log" role="log" aria-label="[[Chat||Discussion]]" tabindex="0" data-log><p>Borin {{line:noble:greet:0}}</p><p>Brenna {{reply:greet:[[1||8]]}}</p></div>
+<div class="controls js-only">
+<p class="try" id="try-meet">[[Your turn: pick a gesture. Click again, the words change.||À vous : choisissez un geste. Recliquez, les mots changent.]]</p>
+<ul class="bar" aria-labelledby="try-meet">{{gestures}}</ul>
 <div class="tones" role="group" aria-label="[[Borin's tone||Le ton de Borin]]">{{tones}}</div>
-<ul>{{gestures}}<li><button type="button" class="slot thousand" data-thousand><b>{{f:×1000}}</b><span>{{f:[[A thousand greetings||Mille saluts]]}}</span></button></li></ul>
+<label class="speech"><span>[[Language of the lines||Langue des répliques]]</span> <span class="pick"><select data-locale>{{locales}}</select></span></label>
 </div>
-<p class="plain">[[Borin raises a hand to Brenna in peace: "Good day to you."||Borin lève la main en signe de paix vers Brenna : « Bonjour à vous. »]]</p>
-</section>
-
-<section class="beat" id="camp" data-name="[[The camp||Le bivouac]]">
-<div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-camp.avif"><img src="{{root}}assets/place-camp.webp" alt="" width="1920" height="794" loading="lazy"></picture><i class="glow" style="left:40.2%;top:89%;width:40%"></i><i class="fire" style="left:38.6%;top:89.4%;width:7.2%;animation-delay:-0.3s,-0.3s"></i><i class="fire" style="left:42.0%;top:89.2%;width:6.4%;animation-delay:-0.9s,-0.9s"></i><i class="fire" style="left:40.2%;top:87.8%;width:10.0%;animation-delay:0s,0s"></i></div></div>
-<div class="title"><h2>{{f:[[At night, his journal writes itself||Le soir, son journal s'écrit]]}}</h2></div>
-{{actor:borin-sit:me}}
-<div class="book" data-book>
-<img class="close" src="{{root}}assets/close.webp" alt="" width="128" height="128" loading="lazy">
-<div class="band js-only"><button type="button" class="bronze" data-tell="[[Write: pages of your own, by hand.||Écrire : vos propres pages, à la main.]]">{{f:[[Write||Écrire]]}}</button><button type="button" class="bronze" data-tell="[[Copy: the whole journal as plain text.||Copier : tout le journal, en texte simple.]]">{{f:[[Copy||Copier]]}}</button><button type="button" class="bronze" data-tell="[[Share: hand pages to a player, or send them by letter.||Partager : confiez des pages à un joueur, ou envoyez-les par lettre.]]">{{f:[[Share||Partager]]}}</button><button type="button" class="bronze read" data-read>{{f:[[Read the page||Lire la page]]}}</button></div>
-<div class="side left"><img class="glass" src="{{root}}assets/glass.webp" alt="" width="24" height="24" loading="lazy"><h3 data-day>[[Day 12||Douzième jour]]</h3><p class="flourish" aria-hidden="true"><img src="{{root}}assets/flourish.webp" alt="" width="256" height="64" loading="lazy"></p><div data-kept><p class="moment">[[In the morning, Loch Modan||Au matin, Loch Modan]]</p><p>{{travel}}</p></div></div>
-<div class="side right"><p class="moment" data-moment>[[In the daytime, Loch Modan||En journée, Loch Modan]]</p><p class="draft" data-ink aria-live="polite">{{met}}</p>
-<div class="foot js-only"><button type="button" class="bronze" data-toss>{{f:[[Discard||Jeter]]}}</button><button type="button" class="bronze" data-keep>{{f:[[Keep||Garder]]}}</button></div></div>
-<button type="button" class="corner prev js-only" data-turn="-1"><img src="{{root}}assets/prev.webp" alt="[[Previous page||Page précédente]]" width="32" height="32" loading="lazy"></button><button type="button" class="corner next js-only" data-turn="1"><img src="{{root}}assets/next.webp" alt="[[Next page||Page suivante]]" width="32" height="32" loading="lazy"></button>
 </div>
-</section>
-
-<section class="beat" id="town" data-name="[[The town||La ville]]">
-<div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-town.avif"><img src="{{root}}assets/place-town.webp" alt="" width="1920" height="794" loading="lazy"></picture></div></div>
-<div class="title"><h2>{{f:[[His deeds become rumours||Ses exploits deviennent des rumeurs]]}}</h2></div>
-{{actor:borin-stand:me}}
-{{actor:stout-talk:them near}}
-{{actor:mira-talk:them far}}
-<ul class="facts">
-<li data-rumour="[[His blades are known at a glance.||Ses lames se reconnaissent au premier coup d'œil.]]"><img src="{{root}}assets/fact-forge.webp" alt="" width="64" height="64" loading="lazy"><b>{{f:[[Blacksmithing 285||Forge 285]]}}</b></li>
-<li data-rumour="[[Taverns tell tales of his catches.||On raconte ses prises dans les tavernes.]]"><img src="{{root}}assets/fact-fish.webp" alt="" width="64" height="64" loading="lazy"><b>{{f:[[Fishing 225||Pêche 225]]}}</b></li>
-<li data-rumour="[[They say he was there when VanCleef fell.||On raconte qu'il était là quand VanCleef est tombé.]]"><img src="{{root}}assets/fact-vancleef.webp" alt="" width="64" height="64" loading="lazy"><b>{{f:[[VanCleef, defeated||VanCleef, vaincu]]}}</b></li>
-<li data-rumour="[[Somebody restored order in the Stockade of Stormwind, and it was him.||On dit qu'il a remis de l'ordre dans la Prison de Hurlevent.]]"><img src="{{root}}assets/fact-key.webp" alt="" width="64" height="64" loading="lazy"><b>{{f:[[The Stockade, cleared||La Prison, nettoyée]]}}</b></li>
+<ul class="cases">
+<li><img src="{{root}}assets/icon-present.webp" alt="" width="64" height="64" loading="lazy"><h3>[[A stranger on the road||Un inconnu sur la route]]</h3><p class="line">Borin {{line:noble:present:2}}</p></li>
+<li><img src="{{root}}assets/icon-friend.webp" alt="" width="64" height="64" loading="lazy"><h3>[[A companion is back||Un compagnon revient]]</h3><p class="line">Borin {{line:rough:friend:[[10||4]]}}</p></li>
+<li><img src="{{root}}assets/icon-npc.webp" alt="" width="64" height="64" loading="lazy"><h3>[[At the innkeeper's counter||Au comptoir de l'aubergiste]]</h3><p class="line">Borin {{line:noble:npc:[[9||12]]}}</p></li>
 </ul>
 </section>
 
-<section class="beat" id="install" data-name="[[Your quest||Votre quête]]">
-<div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-quest.avif"><img src="{{root}}assets/place-quest.webp" alt="" width="1920" height="794" loading="lazy"></picture></div></div>
-{{actor:borin-stand:me}}
-{{actor:captain-stand:them}}
-<img class="mark" src="{{root}}assets/mark.webp" alt="" width="99" height="380" loading="lazy">
+<section class="part" id="alone">
+<div class="intro">
+<h2>{{f:[[Nobody around||Personne en vue]]}}</h2>
+<p>[[Stand still for a moment: your character rests, looks around, tends their gear. The bar goes away as soon as you walk.||Arrêtez-vous un instant : votre personnage se repose, observe, soigne ses affaires. La barre s'efface dès que vous marchez.]]</p>
+</div>
+<div class="demo">
+<div class="stage" data-stage="camp"><div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-camp.avif"><img src="{{root}}assets/place-camp.webp" alt="" width="1920" height="794" loading="lazy"></picture><i class="glow" style="left:40.2%;top:89%;width:40%"></i><i class="fire" style="left:38.6%;top:89.4%;width:7.2%;animation-delay:-0.3s,-0.3s"></i><i class="fire" style="left:42.0%;top:89.2%;width:6.4%;animation-delay:-0.9s,-0.9s"></i><i class="fire" style="left:40.2%;top:87.8%;width:10.0%;animation-delay:0s,0s"></i></div></div>
+{{actor:borin-sit:me}}
+</div>
+<div class="log" role="log" aria-label="[[Chat||Discussion]]" tabindex="0" data-log><p>Borin {{line:noble:rest:[[11||12]]}}</p></div>
+<div class="controls js-only"><div class="tones solo" role="group" aria-label="[[What Borin does||Ce que fait Borin]]">{{solo}}</div></div>
+</div>
+<ul class="cases">
+<li><img src="{{root}}assets/icon-look.webp" alt="" width="64" height="64" loading="lazy"><h3>[[A new horizon||Un nouvel horizon]]</h3><p class="line">Borin {{line:noble:look:[[8||11]]}}</p></li>
+<!-- a scene of the addon, hearthside, from its Solo.lua -->
+<li><img src="{{root}}assets/icon-toast.webp" alt="" width="64" height="64" loading="lazy"><h3>[[An evening at the inn, in three clicks||Une soirée à l'auberge, en trois clics]]</h3><ol class="line"><li>Borin [[takes a seat at a small table.||dépose son fardeau et prend place.]]</li><li>Borin [[passes a while in quiet contentment.||commande une coupe et la savoure à petites gorgées.]]</li><li>Borin [[rises, leaves a coin, and retires.||se lève et s'en va prendre un repos bien gagné.]]</li></ol></li>
+</ul>
+</section>
+
+<section class="part" id="journal">
+<div class="intro">
+<h2>{{f:[[The day becomes a page||La journée devient une page]]}}</h2>
+<p>[[The addon notes what happens to you, in your character's voice. Each draft waits for you: keep it, change it or discard it. And write your own.||L'addon note ce qui vous arrive, avec la voix de votre personnage. Chaque brouillon vous attend : gardez, modifiez ou jetez. Et écrivez les vôtres.]]</p>
+</div>
+<div class="demo book" data-book>
+<div class="band js-only" role="group" aria-label="[[What happened||Ce qui est arrivé]]"><button type="button" class="bronze" data-kind="travel" aria-pressed="true">{{f:[[A new land||Une contrée]]}}</button><button type="button" class="bronze" data-kind="met" aria-pressed="false">{{f:[[An encounter||Une rencontre]]}}</button><button type="button" class="bronze" data-kind="death" aria-pressed="false">{{f:[[A death||Une mort]]}}</button></div>
+<h3>[[Day 12||Douzième jour]]</h3>
+<p class="flourish" aria-hidden="true"><img src="{{root}}assets/flourish.webp" alt="" width="256" height="64" loading="lazy"></p>
+<p class="moment">[[In the evening, Loch Modan||Au soir, Loch Modan]]</p>
+<p class="draft" data-ink aria-live="polite">{{travel}}</p>
+<div class="foot js-only"><button type="button" class="bronze" data-toss>{{f:[[Discard||Jeter]]}}</button><button type="button" class="bronze" data-keep>{{f:[[Keep||Garder]]}}</button><p data-kept role="status"></p></div>
+</div>
+<ul class="cases">
+<li><img src="{{root}}assets/own-reading.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Aloud, by the fire||À voix haute, près du feu]]</h3><p>[[Read a page to those around you, with the gestures that suit it.||Lisez une page à ceux qui vous entourent, avec les gestes qui vont avec.]]</p></li>
+<li><img src="{{root}}assets/own-sharing.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Into other hands||Entre d'autres mains]]</h3><p>[[Offer pages to a player who has the addon: they open in their own book.||Confiez des pages à un joueur qui a l'addon : elles s'ouvrent dans son propre livre.]]</p></li>
+<li><img src="{{root}}assets/own-letter.webp" alt="" width="64" height="64" loading="lazy"><h3>[[By letter||Par lettre]]</h3><p>[[Send a page through the game's mail. No addon is needed to read it.||Envoyez une page par le courrier du jeu. Nul besoin de l'addon pour la lire.]]</p></li>
+</ul>
+</section>
+
+<section class="part" id="legend">
+<div class="intro">
+<h2>{{f:[[People talk||Les gens parlent]]}}</h2>
+<p>[[Your crafts, deeds and reputations become what people would say of you, never a score. You read it on your character's sheet.||Vos métiers, vos exploits et vos réputations deviennent ce qu'on dirait de vous, jamais un score. Vous le lisez sur la fiche de votre personnage.]]</p>
+</div>
+<div class="demo">
+<div class="stage" data-stage="town"><div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-town.avif"><img src="{{root}}assets/place-town.webp" alt="" width="1920" height="794" loading="lazy"></picture></div></div>
+{{actor:stout-talk:me}}
+{{actor:mira-talk:them}}
+</div>
+</div>
+<ul class="cases">
+<li><img src="{{root}}assets/fact-forge.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Blacksmithing 285||Forge 285]]</h3><p class="rumour">[[His blades are known at a glance.||Ses lames se reconnaissent au premier coup d'œil.]]</p></li>
+<li><img src="{{root}}assets/fact-fish.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Fishing 225||Pêche 225]]</h3><p class="rumour">[[Taverns tell tales of his catches.||On raconte ses prises dans les tavernes.]]</p></li>
+<li><img src="{{root}}assets/fact-vancleef.webp" alt="" width="64" height="64" loading="lazy"><h3>[[VanCleef, defeated||VanCleef, vaincu]]</h3><p class="rumour">[[They say he was there when VanCleef fell.||On raconte qu'il était là quand VanCleef est tombé.]]</p></li>
+<li><img src="{{root}}assets/fact-key.webp" alt="" width="64" height="64" loading="lazy"><h3>[[The Stockade, cleared||La Prison, nettoyée]]</h3><p class="rumour">[[Somebody restored order in the Stockade of Stormwind, and it was him.||On dit qu'il a remis de l'ordre dans la Prison de Hurlevent.]]</p></li>
+</ul>
+</section>
+
+<section class="also" id="also">
+<h2>{{f:[[Your character, your rules||Votre personnage, vos règles]]}}</h2>
+<ul class="cases">
+<li><img src="{{root}}assets/own-identity.webp" alt="" width="64" height="64" loading="lazy"><h3>[[A tone of their own||Un ton bien à lui]]</h3><p>[[Noble, rough, mysterious or jovial. Each people has its own way of speaking.||Noble, rustre, mystérieux ou jovial. Chaque peuple a sa façon de parler.]]</p></li>
+<li><img src="{{root}}assets/own-quill.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Your own words||Vos propres mots]]</h3><p>[[Write your own lines and gestures: the addon plays yours.||Écrivez vos répliques et vos gestes : l'addon joue les vôtres.]]</p></li>
+<li><img src="{{root}}assets/own-farewell.webp" alt="" width="64" height="64" loading="lazy"><h3>[[The right moment||Le bon moment]]</h3><p>[[Rain, night, an inn, a feast, the gear you wear: the lines follow.||La pluie, la nuit, une auberge, une fête, votre équipement : les répliques suivent.]]</p></li>
+<li><img src="{{root}}assets/icon-greet.webp" alt="" width="64" height="64" loading="lazy"><h3>[[An answer ready||De quoi répondre]]</h3><p>[[Someone waves at you? The bar offers fitting replies.||On vous fait signe ? La barre propose des réponses.]]</p></li>
+<li><img src="{{root}}assets/own-notes.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Faces remembered||La mémoire des visages]]</h3><p>[[A player's tooltip recalls where and when you last met.||L'infobulle d'un joueur rappelle où et quand vous l'avez croisé.]]</p></li>
+<li><img src="{{root}}assets/own-settings.webp" alt="" width="64" height="64" loading="lazy"><h3>[[Out of character||Hors personnage]]</h3><p>[[One status turns all suggestions off.||Un statut suffit à couper toutes les suggestions.]]</p></li>
+</ul>
+</section>
+
+<section class="part" id="install">
 <div class="quest">
 <h2>{{m:[[A Story of Your Own||Une histoire à soi]]}}</h2>
 <p>[[You there! Who will tell your story, if not you?||Vous, là ! Qui racontera votre histoire, sinon vous ?]]</p>
 <ol>
 <li data-step>[[Download the addon.||Téléchargez l'addon.]]</li>
-<li data-step>[[Unzip it into||Décompressez-le dans]] <code>_forever_/<wbr>Interface/<wbr>AddOns</code>.</li>
-<li data-step>[[Restart the game, type||Relancez le jeu, tapez]] <code>/frp</code>.</li>
+<li>[[Unzip it into||Décompressez-le dans]] <code>World of Warcraft/<wbr>_forever_/<wbr>Interface/<wbr>AddOns</code>.</li>
+<li>[[Restart the game, type||Relancez le jeu, tapez]] <code>/frp</code>.</li>
 </ol>
-<a class="red big" data-accept href="https://github.com/fmatsos/forever-rp/releases/download/v{{release}}/ForeverRP-{{release}}.zip">{{f:[[Accept||Accepter]]}}</a>
-<p class="small">[[Free · 9 languages · works even if nobody else has it||Gratuit · 9 langues · utile même si personne d'autre ne l'a]]<br>Version {{release}} · <a href="https://github.com/fmatsos/forever-rp">[[source code||code source]]</a></p>
+<a class="red big" data-accept href="https://github.com/fmatsos/forever-rp/releases/download/v{{release}}/ForeverRP-{{release}}.zip">{{f:[[Download||Télécharger]]}}</a>
+<p class="small">Version {{release}} · <a href="https://github.com/fmatsos/forever-rp">[[source code||code source]]</a></p>
+</div>
+<div class="stage" data-stage="quest"><div class="land" aria-hidden="true"><div class="plate"><picture><source type="image/avif" srcset="{{root}}assets/place-quest.avif"><img src="{{root}}assets/place-quest.webp" alt="" width="1920" height="794" loading="lazy"></picture></div></div>
+{{actor:captain-stand:them}}
+<img class="mark" src="{{root}}assets/mark.webp" alt="" width="100" height="380" loading="lazy">
 </div>
 </section>
-
-</div>
 </main>
 
-<aside class="chat js-only" aria-label="[[Chat||Discussion]]">
-<p class="tab" aria-hidden="true">{{f:[[General||Général]]}}</p>
-<div class="log" role="log" aria-live="polite" tabindex="0" data-log></div>
-<label class="speech">[[Language||Langue]] <select data-locale>{{locales}}</select></label>
-</aside>
-
-<nav class="steps js-only" aria-label="[[The journey||Le voyage]]"><i class="xp" aria-hidden="true"></i>
-<a href="#road"><span>{{f:[[The road||La route]]}}</span></a><a href="#tavern"><span>{{f:[[Gestures||Gestes]]}}</span></a><a href="#camp"><span>{{f:Journal}}</span></a><a href="#town"><span>{{f:[[Legend||Légende]]}}</span></a><a href="#install"><span>{{f:[[Install||Installer]]}}</span></a>
-</nav>
-
-<div hidden data-digits>{{f:0}}{{f:1}}{{f:2}}{{f:3}}{{f:4}}{{f:5}}{{f:6}}{{f:7}}{{f:8}}{{f:9}}</div>
-<div class="flood" data-flood hidden><canvas aria-hidden="true"></canvas><p role="status"><b data-count></b> <span data-verdict></span></p><button type="button" class="red" data-dry>{{f:[[Phew||Ouf]]}}</button></div>
-
 <footer>
-<p>World of Warcraft © Blizzard Entertainment, Inc. [[Free addon made by a player, neither affiliated with nor endorsed by Blizzard.||Addon gratuit fait par un joueur, ni affilié à Blizzard, ni approuvé par Blizzard.]]</p>
+<p>[[World of Warcraft and the images of the game||World of Warcraft et les images du jeu]] © Blizzard Entertainment, Inc. [[Free addon made by a player, neither affiliated with nor endorsed by Blizzard.||Addon gratuit fait par un joueur, ni affilié à Blizzard, ni approuvé par Blizzard.]]</p>
 </footer>
-<p class="credit">[[Game images||Images du jeu]] © Blizzard Entertainment, Inc.</p>
 <script>
 {{js}}
 </script>
