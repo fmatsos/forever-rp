@@ -5,24 +5,28 @@ Served at <https://fmatsos.github.io/forever-rp/> from this branch, `gh-pages`, 
     python3 build.py                                    # src/ -> index.html (English) and fr/index.html (French)
     REPO/dev/.venv/bin/python tools/samples.py ADDON    # draws the lines again, with the released version of the addon: git archive v0.5.4
 
-One page, read from top to bottom: what the addon is, then one part for each situation of the game (somebody met, nobody around, the journal, what people
-say), each with the thing itself to try and real examples, then the download. It only shows what the released version does.
+One page, read from top to bottom, each part as large as the screen: what the addon is, somebody met, the variety of the lines, nobody around, the
+journal, what people say, one's own rules, the download. It only shows what the released version does.
+Behind each part stands a place of the game. With the animations the places lie one on the other: the scroll fades one into the next and moves the
+camera forward, as the wheel does in the game (`--part`, a view timeline; `site.js` moves the same keyframes where the browser has none).
+Without the animations or without script, each place simply stays behind its part.
 It is written for a phone first, with the tabs under the thumb; from 900px on, the tabs go to the top and the parts have two columns.
-The CSS rests on what every browser has had since May 2024; what came later is behind `@supports` and only adds.
-Without script, everything is there but the buttons. The sun and moon button brings the night on the places (`html.night`; the device decides at first);
-the other one stops the animations (`html.motion`, `html.still`).
+The CSS rests on what every browser has had since May 2024; the scroll timelines are newer and have their fallback.
+The sun and moon button brings the night on the places (`html.night`; the device decides at first); the other one stops the animations
+(`html.motion`, `html.still`).
 
-- `src/page.html`, `src/site.js`: both languages, `[[English||French]]`. `stats.json`: the release to download.
+- `src/page.html`, `src/site.js`: both languages, `[[English||French]]`. `stats.json`: the release to download and the figures of the variety: `lines` and `drawn` come from `tools/variety.py`, the others from the README of that release.
 - `src/letters.json`: the words that never change, drawn from the game's fonts, which belong to others and are not published (see `build.py`).
 - The journal is a page of the addon's book, `ForeverRP/JournalFrame.lua`. The scene of the inn is copied from `Languages/*/Solo.lua`.
 - `samples/`: real lines of the addon, each with the emote the addon gives it; Brenna's answers. The examples of the page are taken there by number (`{{line:tone:gesture:n}}`): read them again after drawing new ones.
 - `tools/assets.py` (with `cut.py`, `blpread.py`): how the images were cut from the textures of the client.
-- `tools/world/`: how the places were filmed, in Loch Modan as the client has it. `bundle.py <scene>` gathers the ground, the buildings and
-  what stands on them around a spot (`scenes.json`), `world.html` draws them, `plate.mjs` takes the picture (`plates.json`: camera and light),
-  `finish.py` adds the sky and blurs what is far.
+- `tools/world/`: how the places and those who stand in them were drawn, in Loch Modan as the client has it. `bundle.py <scene>` gathers the ground, the
+  buildings and what stands on them around a spot (`scenes.json`); `world.html` draws them, with the characters in one of their own animations, at their
+  size, under the same light, with their shadow. `scenes-final.json` says who stands where and what the camera sees; `try.mjs` makes a contact sheet,
+  `render.mjs` the passes, `compose.py OUT` the pictures: `place-*` wide, `tall-*` upright, `pose-*` the people of the inn, and `src/poses.json`.
+  It needs, beside these files, `b/` and `t/` (bundle.py), `f/<file id>` (get.sh: models, skins and animations of `actors.json` and `anims.txt`), `tex/`
+  (their textures as PNG, `blpread.py`), and a server on port 8933.
 - `tools/review/`: `review.mjs URL` tries every part at ten sizes, in both languages, with and without the animations, and tells what is cut, covered or too small; `toggles.mjs URL`: the two buttons, and the page without script.
-- `tools/film/`: how the actors were filmed. `view.html` draws a model of the client (`f/<file id>`, textures in `tex/`) in one of its own
-  animations, `film.mjs <actor>` takes the frames, `pack.py` makes the sheets and `src/actors.json`. `actors.json`: who wears what.
 
 World of Warcraft, its images, characters, animations, icons, interface textures and names are © Blizzard Entertainment, Inc., Friz Quadrata © ITC, Morpheus © Kiwi Media; the EUPL of the addon does not
 cover them. `assets/own-*` were made for the addon with an AI image generator. Fonts: see `fonts/`.

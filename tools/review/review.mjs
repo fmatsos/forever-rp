@@ -7,8 +7,8 @@ const b = await chromium.launch({executablePath: process.env.CH || undefined});
 const probe = () => {
   const out = [], W = document.documentElement.clientWidth, name = e => e.id || e.className.baseVal || e.className || e.tagName;
   if (document.documentElement.scrollWidth > W) out.push('page wider than the screen: ' + document.documentElement.scrollWidth);
-  for (const e of document.querySelectorAll('.lt svg, h3, p, button, .cases li, .bubble')) { const r = e.getBoundingClientRect(); if (r.width > 1 && (r.left < -1 || r.right > W + 1)) out.push('cut: ' + name(e) + ' ' + e.textContent.slice(0, 30)); }
-  for (const e of document.querySelectorAll('.bubble')) { const r = e.getBoundingClientRect(), s = e.closest('.stage').getBoundingClientRect(); if (r.top < s.top || r.left < s.left || r.right > s.right) out.push('bubble out of its place: ' + e.textContent); }
+  for (const e of document.querySelectorAll('.lt svg, h3, .content p, button, .cases li, .bubble')) { if (e.closest('.wall') || e.closest('h2') && Math.abs(e.closest('section').getBoundingClientRect().top) > 40) continue; const r = e.getBoundingClientRect(); if (r.width > 1 && (r.left < -1 || r.right > W + 1)) out.push('cut: ' + name(e) + ' ' + e.textContent.slice(0, 30)); }
+  for (const e of document.querySelectorAll('.bubble')) { if (!e.getClientRects().length) continue; const r = e.getBoundingClientRect(), h = document.querySelector('#meet h2').getBoundingClientRect(); if (r.top < 0 || r.top < h.bottom && r.left < h.right && r.bottom > h.top) out.push('bubble over the title: ' + e.textContent); }
   for (const e of document.querySelectorAll('.bronze')) if (e.getClientRects().length && e.scrollWidth > e.clientWidth + 1) out.push('words wider than the button: ' + e.textContent.trim());
   for (const e of document.querySelectorAll('button, nav a, .red:not(.skip), select')) { const r = e.getBoundingClientRect(); if (r.width && (r.width < 40 || r.height < 40)) out.push('small target: ' + name(e) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
   return out;
@@ -19,16 +19,16 @@ const one = async ([w, h, lang, mode]) => {
   p.on('pageerror', e => say('ERROR ' + e.message)); p.on('response', r => { if (r.status() >= 400) say(r.status() + ' ' + r.url()); });
   await p.addInitScript(m => localStorage.setItem('site-animations', m), mode);
   await p.goto(U + lang); await p.waitForTimeout(400); await look(); await p.screenshot({path: `rv/${w}x${h}-${lang ? 'fr' : 'en'}-${mode}-first.png`});
-  for (const id of ['meet', 'alone', 'journal', 'legend', 'install']) {
-    await p.click(`nav a[href="#${id}"]`); await p.waitForTimeout(mode === 'on' ? 1100 : 150);
-    const s = await p.evaluate(id => ({top: document.querySelector('#' + id + ' h2').getBoundingClientRect().top, bar: getComputedStyle(document.querySelector('.top')).position === 'sticky' ? 68 : 0, tab: document.querySelector('nav [aria-current]')?.hash, end: scrollY + innerHeight > document.documentElement.scrollHeight - 2}), id);
-    if (s.top < s.bar || (s.top > h && !s.end)) say(id + ' arrives at ' + s.top); if (s.tab !== '#' + id && !s.end) say(id + ' lights ' + s.tab);
+  for (const id of ['meet', 'variety', 'alone', 'journal', 'legend', 'also', 'install']) {
+    await p.evaluate(id => { const a = document.querySelector(`nav a[href="#${id}"]`); if (a) a.click(); else document.getElementById(id).scrollIntoView(); }, id); await p.waitForTimeout(mode === 'on' ? 1100 : 150);
+    const s = await p.evaluate(id => ({top: document.querySelector('#' + id + ' h2').getBoundingClientRect().top, bar: getComputedStyle(document.querySelector('.top')).position === 'fixed' ? 68 : 0, tab: document.querySelector('nav [aria-current]')?.hash, end: scrollY + innerHeight > document.documentElement.scrollHeight - 2}), id);
+    if (s.top < s.bar || (s.top > h && !s.end)) say(id + ' arrives at ' + s.top); if (s.tab !== '#' + ({variety: 'meet', also: 'legend'}[id] || id) && !s.end) say(id + ' lights ' + s.tab);
     if (id === 'meet') for (const [code, g] of [['frFR', 'present'], ['deDE', 'battle'], ['ruRU', 'farewell'], ['koKR', 'greet']]) { await p.selectOption('[data-locale]', code); await p.click(`[data-gesture=${g}]`); await p.waitForTimeout(500); await look(); await p.waitForTimeout(2300); await look(); }
+    if (id === 'variety') { await p.click('[data-again]'); await p.waitForTimeout(100); await look(); }
     if (id === 'alone') for (const g of ['rest', 'think', 'look']) { await p.click(`[data-solo=${g}]`); await p.waitForTimeout(200); await look(); }
     if (id === 'journal') { const text = () => p.textContent('[data-ink]'), before = await text(); await p.click('[data-toss]'); await p.waitForTimeout(150); if (await text() === before) say('the draft did not change'); await p.click('[data-kind=death]'); await p.waitForTimeout(150); await p.click('[data-keep]'); if (await p.isVisible('[data-toss]')) say('kept, yet still a draft'); await look(); }
     await p.screenshot({path: `rv/${w}x${h}-${lang ? 'fr' : 'en'}-${mode}-${id}.png`});
   }
-  await p.evaluate(() => { document.documentElement.classList.replace('motion', 'still'); }); await p.screenshot({path: `rv/${w}x${h}-${lang ? 'fr' : 'en'}-${mode}-all.png`, fullPage: true});
   await c.close();
 };
 await Promise.all(Array.from({length: +process.env.LANES || 8}, async () => { for (let j; j = jobs.shift();) await one(j); }));
