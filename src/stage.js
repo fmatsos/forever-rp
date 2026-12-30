@@ -52,18 +52,23 @@ void main() { if (kind == 0) { vec2 e = smoothstep(vec2(0), vec2(.04), V) * smoo
       gl.enableVertexAttribArray(4); gl.vertexAttribIPointer(4, 4, gl.UNSIGNED_BYTE, 24, 20); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint8Array(b, m.nv * 24, (m.n1 + m.n6) * 2), gl.STATIC_DRAW); gl.bindVertexArray(null);
       return { ...m, vao, skin, hair };
     });
-    const moves = (who, name) => own(who + "-" + name, async () => { const m = DATA.models[who], b = await bytes(base + who + "-" + name + ".gz"), t = texture(gl.CLAMP_TO_EDGE, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, m.bones * 3, m.a[name].n + 1, 0, gl.RGBA, gl.HALF_FLOAT, new Uint16Array(b)); return { t, ...m.a[name] }; });
+    const moves = (who, name) => own(DATA.models[who].kin + "-" + name, async () => { const kin = DATA.models[who].kin, m = DATA.kin[kin], b = await bytes(base + kin + "-" + name + ".gz"), t = texture(gl.CLAMP_TO_EDGE, gl.NEAREST); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, m.bones * 3, m.a[name].n + 1, 0, gl.RGBA, gl.HALF_FLOAT, new Uint16Array(b)); return { t, ...m.a[name] }; });
     const square = gl.createVertexArray(); gl.bindVertexArray(square); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0); gl.bindVertexArray(null);
     const small = [0, 1].map(() => ({ t: texture(gl.CLAMP_TO_EDGE), f: gl.createFramebuffer() }));
 
     let place = null, actors = [], quality = 1;
     const enter = async name => { // everything is there before anybody shows
       const S = DATA.scenes[name], x0 = Math.min(...S.clips.map(c => c.box[0])), y0 = Math.min(...S.clips.map(c => c.box[1])), x1 = Math.max(...S.clips.map(c => c.box[0] + c.box[2])), y1 = Math.max(...S.clips.map(c => c.box[1] + c.box[3]));
-      const next = { S, name, box: [x0, y0, x1 - x0, y1 - y0], grounds: [], fires: [] }, cast = [];
+      const next = { S, name, box: [x0, y0, x1 - x0, y1 - y0], grounds: [], fires: [], chats: [] }, cast = [];
       await Promise.all(S.clips.map(async c => {
         if (GROUNDS.has(c.name)) next.grounds.push([c.box, await image(base + c.name + ".webp")]);
         if (c.fires.length) next.fires.push(...c.fires); if (c.fires.length) next.flame = await image(base + "fire.webp");
-        for (const w of c.who) { const a = { who: w.who, w, b: await body(w.who), m: {} }; a.len = 0; for (const g of w.segs) { g.from = a.len; a.len += g.len; a.m[g.a] = await moves(w.who, g.a); } cast.push(a); }
+        for (const w of c.who) { const a = { who: w.who, w, b: await body(w.who), m: {} }, kin = DATA.kin[DATA.models[w.who].kin].a; cast.push(a);
+          if (w.segs) { a.len = 0; for (const g of w.segs) { g.from = a.len; a.len += g.len; a.m[g.a] = await moves(w.who, g.a); } continue; }
+          const more = name => moves(w.who, name).then(m => { a.m[name] = m; }); // what one needs to be there, then what makes it less alike from one time to the next
+          await Promise.all([w.base, ...w.intro || []].map(more)); a.base = w.base; a.queue = [...w.intro || []]; a.idle = Object.keys(kin).filter(n => n.replace(/\d$/, "") === w.base);
+          [...a.idle, ...w.now || [], ...w.acts || []].filter(n => !a.m[n]).reduce((p, n) => p.then(() => more(n)).catch(() => {}), new Promise(r => setTimeout(r, 400))); }
+        if (c.chat) next.chats.push(c.who.map(w => cast.find(a => a.w === w)));
       }));
       const f = norm(S.dir), r = norm([f[1], -f[0], 0]), u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]], t = 1 / Math.tan(S.fov * Math.PI / 360), [x, y, w, h] = next.box, sx = w / 100, sy = h / 100, cx = (x + w / 2) / 50 - 1, cy = 1 - (y + h / 2) / 50, n = .2, F = 3000;
       const V = [r[0], u[0], -f[0], 0, r[1], u[1], -f[1], 0, r[2], u[2], -f[2], 0, 0, 0, 0, 1], M = [t * .5 / sx, 0, 0, 0, 0, t / sy, 0, 0, cx / sx, cy / sy, (F + n) / (n - F), -1, 0, 0, 2 * F * n / (n - F), 0];
@@ -75,15 +80,24 @@ void main() { if (kind == 0) { vec2 e = smoothstep(vec2(0), vec2(.04), V) * smoo
     const paint = (kind, box, tex, uv = [0, 0, 1, 1]) => { gl.uniform1i(flat.u("kind"), kind); gl.uniform4fv(flat.u("box"), box); gl.uniform4fv(flat.u("uv"), uv); if (tex) gl.bindTexture(gl.TEXTURE_2D, tex); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
     const frame = (m, s) => { const x = m.loop ? (s / m.dur % 1 + 1) % 1 * m.n : Math.min(m.n, Math.max(0, s / m.dur * m.n)); return [x, Math.min(m.n, Math.floor(x) + 1)]; };
 
+    const any = list => list[Math.floor(Math.random() * list.length)];
+    const begin = (a, name, t) => { const m = a.m[name]; a.old = a.cur && { m: a.cur.m, s: t - a.cur.from }; a.cur = { name, m, from: t, len: m.dur }; };
+    const idle = a => { const l = a.idle.filter(n => a.m[n] && n.replace(/\d$/, "") === a.base); let r = Math.random() * l.reduce((s, n) => s + a.m[n].f, 0); return l.find(n => (r -= a.m[n].f) <= 0) || a.base; };
+    const ask = (a, names, t) => { a.queue = names.filter(n => a.m[n]); if (a.queue.length) begin(a, a.queue.shift(), t); };
+    // two who talk: one speaks, with a gesture or two, the other listens and sometimes answers; never the same gesture twice running
+    const SPEAK = ["talk", "talk", "exclaim", "question", "point", "talk", "no", "flex", "shy"], HEAR = ["nod", "nod", "no", "laugh", "question", "clap", "drink"];
+    const chat = (two, t) => { if (t < (two.next ??= t + .4)) return; const [s, h] = two.turn ? two : [two[1], two[0]], draw = (a, list) => any(list.filter(n => a.m[n] && n !== a.last)) || a.base;
+      const said = [draw(s, SPEAK)]; s.last = said[0]; if (Math.random() < .45) said.push(s.last = draw(s, SPEAK)); ask(s, said, t); const long = said.reduce((x, n) => x + s.m[n].dur, 0);
+      if (Math.random() < .6) { const n = h.last = draw(h, HEAR); two.answer = { h, n, at: t + long * (.45 + Math.random() * .4) }; } two.next = t + long + .3 + Math.random() * 1.8; if (Math.random() < .75) two.turn = !two.turn; };
+
     const pose = (a, t) => { // which movement, how far, blended with the one before; where, and turned which way
       const { w } = a, B = .28; let i, g, s, prev, e;
-      if (a.act) { // a gesture asked for
-        const k = t - a.act.from, m = a.act.m; if (k >= a.act.len) { a.back = { m, from: t, len: a.act.len }; a.act = null; } else { a.p = { m, f: frame(m, k), o: a.act.was.m, g: frame(a.act.was.m, a.act.was.s + k), k: smooth(Math.min(1, k / B)) }; }
+      if (!w.segs) { // what is asked for, one after the other, then one of the ways of standing or sitting, drawn as often as the game draws it
+        if (!a.cur || t - a.cur.from >= a.cur.len) { let n = a.queue.shift(); while (n && !a.m[n]) n = a.queue.shift(); if (!n && w.now && t > (a.next ??= t + 9 + Math.random() * 9)) { n = w.now[Math.floor(Math.random() * w.now.length)]; a.next = t + 12 + Math.random() * 14; if (!a.m[n]) n = null; } begin(a, n || idle(a), t); }
+        const c = a.cur, k = t - c.from, o = a.old; a.p = { m: c.m, f: frame(c.m, k), k: o ? smooth(Math.min(1, k / B)) : 1, o: o ? o.m : c.m, g: o ? frame(o.m, o.s + k) : [0, 0] }; a.at = w.at; a.yaw = w.yaw; return;
       }
-      if (!a.act) { s = t % a.len; i = w.segs.findIndex(g => s < g.from + g.len); g = w.segs[i < 0 ? i = w.segs.length - 1 : i]; e = s - g.from; prev = w.segs[(i + w.segs.length - 1) % w.segs.length]; const m = a.m[g.a];
-        a.p = { m, f: frame(m, e * g.rate), k: 1, o: m, g: [0, 0] }; if (w.segs.length > 1 && e < B && t > B) { const o = a.m[prev.a]; a.p.o = o; a.p.g = frame(o, (prev.len + e) * prev.rate); a.p.k = smooth(e / B); }
-        if (a.back) { const k = t - a.back.from; if (k < B) { a.p.o = a.back.m; a.p.g = frame(a.back.m, a.back.len + k); a.p.k = smooth(k / B); } else a.back = null; } a.now = { m, s: e * g.rate }; }
-      if (w.at) { a.at = w.at; a.yaw = w.yaw; return; }
+      s = t % a.len; i = w.segs.findIndex(g => s < g.from + g.len); g = w.segs[i < 0 ? i = w.segs.length - 1 : i]; e = s - g.from; prev = w.segs[(i + w.segs.length - 1) % w.segs.length]; const m = a.m[g.a];
+      a.p = { m, f: frame(m, e * g.rate), k: 1, o: m, g: [0, 0] }; if (w.segs.length > 1 && e < B && t > B) { const o = a.m[prev.a]; a.p.o = o; a.p.g = frame(o, (prev.len + e) * prev.rate); a.p.k = smooth(e / B); }
       const back = k => { for (let j = 0; ; j++) { const q = w.segs[(k - j + w.segs.length * 2) % w.segs.length]; if (q.path) return q; } }, q = back(i), F = (g.path ? e / g.len : 1) * 16, j = Math.min(15, Math.floor(F)), [A, C] = [q.path[j], q.path[j + 1]]; a.at = A.map((x, c) => x + (C[c] - x) * (F - j)); a.yaw = q.yaw;
       const nx = w.segs[(i + 1) % w.segs.length]; if (!g.path && nx.path) { const d = Math.atan2(Math.sin(nx.yaw - a.yaw), Math.cos(nx.yaw - a.yaw)); a.yaw += d * smooth(Math.min(1, Math.max(0, (e - g.len + .7) / .7))); }
     };
@@ -97,7 +111,8 @@ void main() { if (kind == 0) { vec2 e = smoothstep(vec2(0), vec2(.04), V) * smoo
       const r = canvas.offsetWidth, k = Math.min(devicePixelRatio || 1, 2) * quality, fit = Math.min(1, Math.sqrt(2.6e6 / Math.max(1, r * k * canvas.offsetHeight * k))), w = Math.max(2, Math.round(r * k * fit)), h = Math.max(2, Math.round(canvas.offsetHeight * k * fit));
       if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } const S = place.S, U = people.u, qw = Math.ceil(w / 4), qh = Math.ceil(h / 4);
       if (small.w !== qw || small.h !== qh) { small.w = qw; small.h = qh; for (const s of small) { gl.bindTexture(gl.TEXTURE_2D, s.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, qw, qh, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, s.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, s.t, 0); } }
-      actors.forEach(a => pose(a, t));
+      place.chats.forEach(c => { chat(c, t); if (c.answer && t > c.answer.at) { ask(c.answer.h, [c.answer.n], t); c.answer = null; } });
+      actors.forEach(a => { if (a.home && a.base !== a.home && t > a.until && !a.queue.length) { a.base = a.home; ask(a, ["sitdown"], t); } pose(a, t); });
       gl.useProgram(people.p); gl.uniform1i(U("skin"), 0); gl.uniform1i(U("A"), 1); gl.uniform1i(U("B"), 2);
       gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
       if (actors.length) { // the shadows, small, then blurred: cast in red, under the feet in green
@@ -115,8 +130,11 @@ void main() { if (kind == 0) { vec2 e = smoothstep(vec2(0), vec2(.04), V) * smoo
       gl.bindVertexArray(null);
     };
     return { enter, draw, lost: () => gl.isContextLost(), get place() { return place?.name; }, set quality(q) { quality = q; }, get quality() { return quality; },
-      ready: who => Promise.all(Object.keys(DATA.models[who].a).map(n => moves(who, n))),
-      play: async (who, name, t) => { const a = actors.find(a => a.who === who); if (!a) return; const m = await moves(who, name), now = t(); a.act = { m, from: now, len: m.dur, was: a.act ? { m: a.act.m, s: now - a.act.from } : a.now || { m, s: 0 } }; a.back = null; } };
+      play: async (who, name, t) => { const a = actors.find(a => a.who === who); if (!a) return; a.m[name] ||= await moves(who, name); ask(a, [name], t()); },
+      // by the fire: one sits to rest, and gets up for the rest
+      alone: (who, what, t) => { const a = actors.find(a => a.who === who); if (!a) return; a.home = "sit"; const up = a.base === "sit" || a.cur?.name === "sitdown" ? ["situp"] : [];
+        const DO = { rest: up.length ? ["sit1"] : ["sitdown"], look: [...up, any(["stand1", "stand2"]), "point"], tend: [...up, "use", "kneeldown", "kneeling", "kneelup"], think: [...up, "question"], leave: [...up, "talk"], nod: [...up, "nod"], wave: [...up, "wave"] }[what];
+        for (const n of ["stand", "stand1", "stand2", "stand3", "sit", "sit1"]) if (!a.idle.includes(n)) a.idle.push(n); a.base = what === "rest" ? "sit" : "stand"; ask(a, DO, t()); a.until = t() + DO.reduce((s, n) => s + (a.m[n]?.dur || 0), 0) + 9; } };
   };
 })();
 export default STAGE;

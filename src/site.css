@@ -142,7 +142,7 @@ footer { position: relative; z-index: 2; padding: 18px 20px calc(var(--tabs) + 2
   .content > .cases:not(.panel) { display: grid; grid-area: 3 / 1; padding: 0; gap: 20px 16px; } .cases .line { font-size: 1.1875rem; } .cases { & > li > img { width: 48px; height: 48px; } & h3 { font-size: 1.1875rem; } & p { font-size: 1.125rem; } }
   .book { width: 100%; align-self: center; min-height: 460px; padding: 8px 60px 30px; font-size: 1.4375rem; & h3 { font-size: 1.875rem; } & .bronze { padding: 0 18px; } } .band { margin: 0 -50px; }
   #variety { & .intro { grid-area: 1 / 1; } & .content { grid-template: auto auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr); } & .tally { grid-area: 2 / 1; padding: 0; } & .panel { grid-area: 1 / 2 / 3 / 3; align-self: center; } & .figures { grid-area: 3 / 1 / 4 / 3; } & .wall { grid-area: 4 / 1 / 5 / 3; align-self: center; margin-inline: calc(var(--side) * -1); gap: 10px; padding: 12px 0; font-size: 1.1875rem; & p:nth-child(-n+5) { display: flex; } } } .figures { grid-template-columns: repeat(6, 1fr); gap: 24px; padding: 0; font-size: 1rem; & b { font-size: 2.25rem; } } .made dd { font-size: 1.25rem; }
-  #also { & .intro { grid-area: 1 / 1; } & .content { grid-template: auto auto / 1fr; align-content: center; gap: 36px; } & .panel { grid-area: 2 / 1; align-self: center; max-width: none; padding: 26px; } } .rules { grid-template-columns: repeat(3, auto 1fr); gap: 30px 16px; & > li { grid-column: span 2; } }
+  #also { & .intro { grid-area: 1 / 1; } & .content { grid-template: auto auto / 1fr; align-content: end; gap: 26px; } & .panel { grid-area: 2 / 1; align-self: center; max-width: none; padding: 26px; } } .rules { grid-template-columns: repeat(3, auto 1fr); gap: 30px 16px; & > li { grid-column: span 2; } }
   #settings { & .content { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); } & .options { align-self: center; max-width: 740px; display: grid; grid-template-columns: 190px 1fr; gap: 20px; padding: 18px; } } .leaves { grid-template-columns: 1fr; align-content: start; margin: 0; } .leaf { text-align: left; padding: 0 12px; } .sheet { gap: 6px; & h3 { font-size: 1.5rem; margin-bottom: 4px; } } .row, .tick { font-size: 1.0625rem; }
   .quest { grid-area: 1 / 1 / 5 / 2; align-self: center; margin: 0; padding: 40px 52px 36px 42px; font-size: 1.3125rem; } #install .view::after { background: linear-gradient(90deg, rgb(14 10 7 / .5), transparent 50%); }
 }
@@ -179,3 +179,25 @@ footer { position: relative; z-index: 2; padding: 18px 20px calc(var(--tabs) + 2
   & :is(section:not(.hero) > .view, .world, h2, .wall p) { animation-play-state: paused !important; }
   & section:not(.hero) > .view { animation-delay: calc((.1 - var(--e, 1)) / .7 * 1s); } & section:not(.hero) h2 { animation-delay: calc((.45 - var(--e, 1)) / .5 * 1s); }
   & .world { animation-delay: calc(var(--d, 0) * -1s); } & .wall p { animation-delay: calc(var(--c, 0) * -1s) !important; } & .xp::before { animation: none; } } }
+
+/* the interface answers, as the game's does: a little light, a little give, and the shade that turns on what one has just used. Only transforms and
+   opacity move, and only for a moment */
+@property --left { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.slot i { transition: transform .18s ease-out; &::before { content: ""; position: absolute; z-index: 1; inset: 4px; border-radius: 5px; opacity: 0; background: conic-gradient(transparent var(--left), rgb(0 0 0 / .72) 0); } }
+.red, .bronze, .leaf, .round, .cases > li > img, nav a img, .tick input { transition: transform .18s ease-out, filter .18s, opacity .18s; }
+.red { position: relative; overflow: hidden; &::after { content: ""; position: absolute; inset: 8% auto 8% 0; width: 34%; background: linear-gradient(100deg, transparent, rgb(255 226 150 / .42), transparent); transform: translateX(-130%); pointer-events: none; } }
+.motion {
+  & .slot { &:hover i { transform: translateY(-3px) scale(1.07); } &:active i { transform: scale(.93); } &.used i::before { animation: cooldown 1.4s linear; } &.used i { animation: spent .35s ease-out 1.35s; } }
+  & .red { &:hover::after { transform: translateX(330%); transition: transform .7s ease-out; } &:active { transform: translateY(2px); } &.big::after { animation: gleam 7s ease-in-out 2s infinite; } }
+  & :is(.bronze, .leaf):active { transform: translateY(1px) scale(.98); }
+  & .round:active { transform: scale(.9); } & .sky.turned { animation: turn .6s cubic-bezier(.3, 1.4, .5, 1); }
+  & .cases > li:hover > img { transform: scale(1.12) rotate(-3deg); filter: brightness(1.2); }
+  & .log p { animation: line .25s ease-out; } & [data-ink].new { animation: written .7s ease-out; } & .made dd.new { animation: line .3s ease-out both; } & .made div:nth-child(2) dd.new { animation-delay: .12s; } & .made div:nth-child(3) dd.new { animation-delay: .24s; }
+  & .tick input:checked { animation: tick .25s ease-out; }
+  & nav a[aria-current] { &::before { animation: under .3s ease-out; } & img { animation: hop .4s ease-out; } }
+  & nav .get img { animation: call 5s ease-in-out infinite; }
+}
+@keyframes cooldown { from { opacity: 1; --left: 0deg; } 99% { opacity: 1; } to { opacity: 0; --left: 360deg; } } @keyframes spent { 40% { filter: brightness(1.9); transform: scale(1.08); } }
+@keyframes gleam { 0%, 78% { transform: translateX(-130%); } 100% { transform: translateX(330%); } } @keyframes turn { from { transform: rotate(-120deg) scale(.8); } }
+@keyframes line { from { opacity: 0; transform: translateX(-10px); } } @keyframes written { from { opacity: 0; } } @keyframes tick { from { transform: scale(.7); } 60% { transform: scale(1.15); } }
+@keyframes under { from { transform: scaleX(0); } } @keyframes hop { 40% { transform: translateY(-4px); } } @keyframes call { 0%, 88%, 100% { transform: none; } 92% { transform: translateY(-4px); } 96% { transform: translateY(1px); } }

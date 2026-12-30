@@ -26,7 +26,9 @@ The sun and moon button brings the night on the places (`html.night`; the device
   size, under the same light, with their shadow. `scenes-final.json` says who stands where and what the camera sees; `try.mjs` makes a contact sheet,
   `render.mjs` the passes, `compose.py OUT` the pictures: `place-*` wide, `tall-*` upright, `pose-*` the people of the inn, and `src/poses.json`.
   On large screens those people move, and others with them, drawn live over the picture by `src/stage.js` (WebGL 2). `clips.json` says who, where and in which
-  movements; `export.mjs OUT` writes `assets/gl`: of each model, only the vertices one sees and the bones they follow, as gzip. `patch.py EMPTY OUT` cuts the
+  movements; `export.mjs OUT` writes `assets/gl`: of each model, only the vertices one sees and the bones they follow, as gzip; those of one
+  model share their movements. Who stands has a `base`, what he does on arriving (`intro`), now and then (`now`) or when asked (`acts`); two in a `chat` talk by
+  themselves, drawn at random. `patch.py EMPTY OUT` cuts the
   empty ground (`EMPTY=1 K=1.5 compose.py EMPTY`) behind those whom the pictures already show. Never on a phone. A computer that does not follow gets fewer
   pixels, then the pictures (`html.slow`). `?mesure` after the address shows what it manages.
   It needs, beside these files, `b/` and `t/` (bundle.py), `f/<file id>` (get.sh: models, skins and animations of `actors.json` and `anims.txt`), `tex/`

@@ -9,10 +9,12 @@
   const used = {}, next = (key, list) => list[(used[key] = (used[key] ?? -1) + 1) % list.length];
   const parts = $$("main > section");
 
+  const again = (el, name) => { el.classList.remove(name); void el.offsetWidth; el.classList.add(name); }; // the same little animation, once more
+
   /* ---- the two buttons */
   const sky = $("[data-night]"), pause = $("[data-motion]");
   const label = () => { sky.setAttribute("aria-pressed", String(html.classList.contains("night"))); pause.title = $("[data-motion-name]").textContent = moves() ? "[[Stop the animations||Arrêter les animations]]" : "[[Play the animations||Lancer les animations]]"; };
-  sky.addEventListener("click", () => { keep("site-night", html.classList.toggle("night")); label(); });
+  sky.addEventListener("click", () => { again(sky, "turned"); keep("site-night", html.classList.toggle("night")); label(); });
   pause.addEventListener("click", () => { // the parts are longer with the animations: the one being read stays where it was
     const part = parts.findLast(p => p.getBoundingClientRect().top <= innerHeight / 2) || parts[0], was = part.getBoundingClientRect().top;
     const on = html.classList.toggle("motion"); html.classList.toggle("still", !on); keep("site-animations", on); label(); fit();
@@ -59,7 +61,7 @@
     if (gauge) { gauge.beats = (gauge.beats || []).filter(x => t - x < 1000); gauge.beats.push(t); gauge.textContent = gauge.beats.length + " [[images a second||images par seconde]] · " + on.map(s => s.canvas.width + "x" + s.canvas.height).join(" + ") + " · " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio; }
     if (pace.length > 90 || pace.length > 5 && pace.reduce((a, b) => a + b) > 2500) { // as fluid as the game: fewer pixels first, then the pictures
       const ms = pace.sort((a, b) => a - b)[Math.floor(pace.length * .66)]; pace = [];
-      if (ms > 24) { const q = on[0].live.quality; if (q > .45) stages.forEach(s => { if (s.live) s.live.quality = q * .75; }); else if (ms > 60) { html.classList.add("slow"); stages.forEach(s => { s.shown = false; s.canvas.classList.remove("on"); }); calm(); } }
+      if (ms > 24) { const q = on[0].live.quality; if (q > .45) stages.forEach(s => { if (s.live) s.live.quality = q * .75; }); else if (ms > 60 && !gauge) { html.classList.add("slow"); stages.forEach(s => { s.shown = false; s.canvas.classList.remove("on"); }); calm(); } }
     }
     requestAnimationFrame(tick);
   };
@@ -112,7 +114,7 @@
     await wait(2300);
     if (mine === scene) emote("brenna", data.she, back, reply, lang);
   };
-  $$("[data-gesture]").forEach(b => b.addEventListener("click", () => act(b.dataset.gesture)));
+  $$("[data-gesture]").forEach(b => b.addEventListener("click", () => { again(b, "used"); act(b.dataset.gesture); }));
   tone.addEventListener("change", () => act(last)); select.addEventListener("change", () => act(last));
 
   /* ---- the variety: the count runs once; a line is taken to pieces */
@@ -125,20 +127,21 @@
   let pieces;
   $("[data-again]").addEventListener("click", async () => {
     try { pieces ||= await get(HERE).then(d => Object.values(d.lines).flatMap(t => ["greet", "present", "friend", "toast", "battle", "victory", "thanks", "farewell"].flatMap(g => t[g])).map(([line]) => line.match(/^([^,:«"]+), ([^:«"]+?) ?: ([«"].+)$/)).filter(Boolean).sort(() => Math.random() - .5)); } catch (e) { return; }
-    const [, a, m, w] = next("pieces", pieces); $("[data-act]").textContent = "Borin " + a; $("[data-manner]").textContent = m; $("[data-words]").textContent = tied(w);
+    const [, a, m, w] = next("pieces", pieces); $("[data-act]").textContent = "Borin " + a; $("[data-manner]").textContent = m; $("[data-words]").textContent = tied(w); $$(".made dd").forEach(d => again(d, "new"));
   });
 
   /* ---- nobody around: a gesture, or a scene, one click a step */
   const quiet = $("#alone .log"), stage = $("[data-scene]"), steps = stage.dataset.scene.split("|");
   let step = 0;
-  $$("[data-solo]").forEach(b => b.addEventListener("click", async () => { try { const d = await get(HERE); write(quiet, d.me, tied(next("solo" + b.dataset.solo, d.lines.noble[b.dataset.solo])[0]), html.lang); } catch (e) { failed(quiet); } }));
-  stage.addEventListener("click", () => { write(quiet, "Borin", tied(steps[step]), html.lang); step = (step + 1) % steps.length; $("[data-step-of]").textContent = step + 1 + "/" + steps.length; });
+  const camp = what => { const s = stageOf($("#alone")); if (roomy() && s?.shown && s.name === "camp") s.live.alone("borin", what, () => clock() - s.since); }; // he does what the line says
+  $$("[data-solo]").forEach(b => b.addEventListener("click", async () => { try { const d = await get(HERE), [line, token] = next("solo" + b.dataset.solo, d.lines.noble[b.dataset.solo]); write(quiet, d.me, tied(line), html.lang); camp({ NOD: "nod", WAVE: "wave" }[token] || b.dataset.solo); } catch (e) { failed(quiet); } }));
+  stage.addEventListener("click", () => { camp(["rest", "rest", "leave"][step]); write(quiet, "Borin", tied(steps[step]), html.lang); step = (step + 1) % steps.length; $("[data-step-of]").textContent = step + 1 + "/" + steps.length; });
 
   /* ---- the journal: a draft in pale ink until one keeps it */
   const ink = $("[data-ink]"), kinds = $$("[data-kind]"), kept = $("[data-kept]"), choice = $$("[data-toss], [data-keep]");
   let kind = "travel";
   used["page" + kind] = 0; // the first one is already on the page
-  const draft = async () => { try { ink.textContent = tied(next("page" + kind, (await get(HERE)).pages.noble[kind])); } catch (e) { return; } ink.className = "draft"; kept.textContent = ""; choice.forEach(b => { b.hidden = false; }); };
+  const draft = async () => { try { ink.textContent = tied(next("page" + kind, (await get(HERE)).pages.noble[kind])); } catch (e) { return; } ink.className = "draft"; again(ink, "new"); kept.textContent = ""; choice.forEach(b => { b.hidden = false; }); };
   kinds.forEach(b => b.addEventListener("click", () => { kind = b.dataset.kind; kinds.forEach(x => x.setAttribute("aria-pressed", String(x === b))); draft(); }));
   $("[data-toss]").addEventListener("click", draft);
   $("[data-keep]").addEventListener("click", () => { ink.className = ""; choice.forEach(b => { b.hidden = true; }); kept.textContent = "[[Kept. The addon will not touch it again.||Gardé. L'addon n'y touchera plus.]]"; $("[data-kind='" + kind + "']").focus({ preventScroll: true }); });
