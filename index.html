@@ -68,7 +68,7 @@ section { position: relative; display: grid; overflow-x: clip; view-timeline: --
 .view, .content { grid-area: 1 / 1; min-width: 0; }
 .view { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; container-type: size; background: var(--ground); }
 .world { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: max(100cqw, 62cqh); aspect-ratio: .62; transform-origin: 50% 52%; & picture > img { width: 100%; height: 100%; } }
-.world::after { content: ""; position: absolute; inset: 0; background: #56689f; mix-blend-mode: multiply; opacity: 0; } .night .world::after { opacity: 1; } .night :is(#meet, #journal, #alone, #also) .world::after { opacity: .5; }
+.night .world::after { content: ""; position: absolute; inset: 0; background: rgb(12 20 62 / .5); } .night :is(#meet, #journal, #alone, #also, #settings) .world::after { background: rgb(12 16 46 / .3); }
 .view::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(14 10 7 / .9), rgb(14 10 7 / .72) 18%, transparent 36%, transparent 60%, rgb(14 10 7 / .75)); }
 /* the wide picture, laid over the tall one: the poses are measured on it */
 .map { position: absolute; width: 184.33%; height: 57.143%; left: -53.23%; top: 23.07%; } .pose { position: absolute; }
@@ -95,7 +95,7 @@ select { appearance: none; width: 100%; height: 44px; padding: 0 36px 0 12px; bo
 .bubble { position: absolute; z-index: 2; left: var(--mid); bottom: calc(101.5% - var(--top)); translate: -50% 0; width: max-content; max-width: min(250px, 44cqw); padding: 7px 12px; text-align: center; font-size: 1rem; line-height: 1.3; color: #fff; background: #14181df2; border: 2px solid #aeb2b5; border-radius: 12px; box-shadow: 0 0 0 1px #000;
   &::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px; rotate: 45deg; margin-left: -6px; background: #14181d; border: solid #aeb2b5; border-width: 0 2px 2px 0; } }
 /* on large screens those who stand there move, and others with them: films laid on the picture, where it is the same */
-.film { position: absolute; opacity: 0; transition: opacity .25s; mask-image: linear-gradient(90deg, transparent, #000 5% 95%, transparent), linear-gradient(transparent, #000 4% 96%, transparent); mask-composite: intersect; &.rolling { opacity: 1; } }
+.film { position: absolute; opacity: 0; transition: opacity .25s; &.rolling { opacity: 1; } }
 @media (max-width: 899px), (max-aspect-ratio: 3/4) { .film { display: none; } }
 .motion :is(.bubble, .pose.new) { animation: appear .22s ease-out; } @keyframes appear { from { opacity: 0; } }
 
@@ -139,7 +139,10 @@ select { appearance: none; width: 100%; height: 44px; padding: 0 36px 0 12px; bo
   & code { font: 1rem/1.3 Consolas, monospace; color: #5a1406; } & .small { margin-top: 12px; font-size: 1rem; } & a:not(.red) { color: #5a1406; } & .red .lt { filter: drop-shadow(1px 1px 0 #000); } }
 #install .view::after { background: linear-gradient(transparent 60%, rgb(14 10 7 / .7)); }
 footer { position: relative; z-index: 2; padding: 18px 20px calc(var(--tabs) + 24px); background: #0f0b07; font-size: .9375rem; line-height: 1.5; color: #cbb994; text-align: center; border-top: 1px solid #33271a; } body { padding-bottom: 0 !important; }
-.air { position: fixed; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; } .still .air { display: none; }
+/* small things that move by themselves: nothing as large as the screen is drawn again at each image, which is what makes films skip */
+.air { position: fixed; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; --glow: 255 150 60; &[data-air="fireflies"] { --glow: 205 255 130; } &[data-air="motes"] { --glow: 255 244 205; }
+  & i { position: absolute; left: var(--x); top: 100%; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(closest-side, rgb(var(--glow)) 22%, rgb(var(--glow) / .28) 34%, transparent); animation: float var(--t) linear var(--d) infinite, glint 2.6s ease-in-out var(--d) infinite; } } .still .air { display: none; }
+@keyframes float { 25% { transform: translate(var(--w), -28vh); } 50% { transform: translate(0, -56vh); } 75% { transform: translate(calc(var(--w) * -1), -84vh); } to { transform: translate(0, -112vh); } } @keyframes glint { 0%, 100% { opacity: .2; } 50% { opacity: .85; } }
 
 .world { top: var(--up, 50%); } :is(#meet, #alone, #legend) { --up: 42.5%; } /* the panel hides the ground they stand on */
 @media (min-aspect-ratio: 3/4) { .world { --w: max(var(--least, 100cqw), 200cqh); top: 50%; width: var(--w); aspect-ratio: 2; left: clamp(100cqw - var(--w), var(--focus, 50cqw) - .56 * var(--w), 0px); translate: 0 -50%; transform-origin: 56% 50%; } .map { inset: 0; width: 100%; height: 100%; } }
@@ -412,7 +415,7 @@ if (on("site-night", "(prefers-color-scheme: dark)")) document.documentElement.c
 </div>
 </section>
 </main>
-<canvas class="air js-only" data-air-canvas aria-hidden="true"></canvas>
+<div class="air js-only" data-air="motes" aria-hidden="true"></div>
 
 <footer>
 <p>World of Warcraft and the images of the game © Blizzard Entertainment, Inc. Free addon made by a player, neither affiliated with nor endorsed by Blizzard.</p>
@@ -436,15 +439,15 @@ if (on("site-night", "(prefers-color-scheme: dark)")) document.documentElement.c
   pause.addEventListener("click", () => { // the parts are longer with the animations: the one being read stays where it was
     const part = parts.findLast(p => p.getBoundingClientRect().top <= innerHeight / 2) || parts[0], was = part.getBoundingClientRect().top;
     const on = html.classList.toggle("motion"); html.classList.toggle("still", !on); keep("site-animations", on); label(); fit();
-    scrollBy({ top: part.getBoundingClientRect().top - Math.max(was, -innerHeight * .2), behavior: "instant" }); if (on) requestAnimationFrame(air);
+    scrollBy({ top: part.getBoundingClientRect().top - Math.max(was, -innerHeight * .2), behavior: "instant" });
   });
   label();
 
   /* ---- what is on the screen, and what is about to be */
-  const near = new IntersectionObserver(all => all.forEach(e => e.target.classList.toggle("near", e.isIntersecting)), { rootMargin: "60% 0px" });
+  const near = new IntersectionObserver(all => all.forEach(e => e.target.classList.toggle("near", e.isIntersecting)) || roll(), { rootMargin: "60% 0px" });
   parts.forEach(p => near.observe(p));
-  const tabs = $$("nav a"); let here = parts[0];
-  const spy = new IntersectionObserver(all => all.forEach(e => { if (!e.isIntersecting) return; here = e.target; const id = "#" + (here.dataset.tab || here.id); tabs.forEach(a => a.hash === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); if (here.id === "variety") tally(); }), { rootMargin: "-45% 0px -54%" });
+  const air = $(".air"), tabs = $$("nav a"); let here = parts[0];
+  const spy = new IntersectionObserver(all => all.forEach(e => { if (!e.isIntersecting) return; here = e.target; const id = "#" + (here.dataset.tab || here.id); tabs.forEach(a => a.hash === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); air.dataset.air = here.dataset.air; calm(); if (here.id === "variety") tally(); }), { rootMargin: "-45% 0px -54%" });
   parts.forEach(p => spy.observe(p));
   const fit = () => parts.forEach(p => { const c = $(".content", p); c.classList.toggle("pin", c.getBoundingClientRect().height <= innerHeight + 2); }); // a part that does not fit the screen is not held
   new ResizeObserver(fit).observe(document.body); fit();
@@ -456,37 +459,23 @@ if (on("site-night", "(prefers-color-scheme: dark)")) document.documentElement.c
   /* ---- the films of the places: large screens only, with the animations, one part at a time (tools/world/film.mjs) */
   const cinema = matchMedia("(min-width: 900px) and (min-aspect-ratio: 3/4)"), roomy = () => cinema.matches && moves() && !html.classList.contains("slow") && !navigator.connection?.saveData;
   const load = v => { if (!v.src) { v.addEventListener("playing", () => v.classList.add("rolling")); v.preload = "auto"; v.src = root + "assets/" + v.dataset.film + ".webm"; } };
-  const roll = () => parts.forEach(p => $$(".film[loop]", p).forEach(v => { if (roomy() && p.classList.contains("near")) load(v); if (roomy() && p.classList.contains("seen")) v.play().catch(() => {}); else if (v.src) v.pause(); }));
-  // as fluid as the game, or not at all: a computer that skips one image in four goes back to the pictures
+  const calm = () => { air.hidden = roomy() && !!$(".film[loop]", here); }; // where a film plays, nothing else moves: the rest of the screen is not drawn again
+  const roll = () => parts.forEach(p => $$(".film[loop]", p).forEach(v => { if (roomy() && (p.classList.contains("near") || p.classList.contains("seen"))) load(v); if (roomy() && p.classList.contains("seen")) v.play().catch(() => {}); else if (v.src) v.pause(); }));
+  // as fluid as the game, or not at all: a computer that skips more than half of them goes back to the pictures
   const count = v => { const q = v.getVideoPlaybackQuality?.(); return q ? [q.totalVideoFrames, q.droppedVideoFrames] : [0, 0]; };
   const watch = setInterval(() => {
     let shown = 0, missed = 0; const on = $$(".film[loop].rolling").filter(v => !v.paused);
     on.forEach(v => { const [a, b] = count(v), [x, y] = v.was || [a, b]; v.was = [a, b]; shown += a - x; missed += b - y; });
-    if (shown < 60) return; slow = missed / shown > .25 ? slow + 1 : 0;
-    if (slow > 1) { clearInterval(watch); html.classList.add("slow"); roll(); $$(".film").forEach(v => v.classList.remove("rolling")); }
+    if (shown < 60) return; slow = missed / shown > .55 ? slow + 1 : 0;
+    if (slow > 2) { clearInterval(watch); html.classList.add("slow"); roll(); calm(); $$(".film").forEach(v => v.classList.remove("rolling")); }
   }, 2000);
   let slow = 0;
   const seen = new IntersectionObserver(all => { all.forEach(e => e.target.classList.toggle("seen", e.isIntersecting)); roll(); }, { rootMargin: "-3% 0px" });
-  parts.forEach(p => seen.observe(p)); cinema.addEventListener("change", roll); pause.addEventListener("click", roll);
+  parts.forEach(p => seen.observe(p)); cinema.addEventListener("change", () => { roll(); calm(); }); pause.addEventListener("click", roll);
 
   /* ---- what floats in the air: embers by a fire, fireflies in the evening, motes in the sun */
-  const sheet = $("[data-air-canvas]"), c = sheet.getContext("2d"), AIR = { embers: ["255, 150, 60", 34, -.045], fireflies: ["215, 255, 140", 26, -.006], motes: ["255, 244, 205", 30, -.01] };
-  const bits = Array.from({ length: 34 }, () => ({ x: Math.random(), y: Math.random(), s: .5 + Math.random(), p: Math.random() * 7 }));
-  let then = 0;
-  function air(t) {
-    if (!moves()) return;
-    const w = innerWidth, h = innerHeight, d = Math.min(50, t - then) / 1000; then = t;
-    if (sheet.width !== w || sheet.height !== h) { sheet.width = w; sheet.height = h; }
-    c.clearRect(0, 0, w, h);
-    const [colour, count, rise] = AIR[here.dataset.air];
-    for (const b of bits.slice(0, count)) {
-      b.y += rise * b.s * d; b.x += Math.sin(t / 1900 * b.s + b.p) * .012 * d; if (b.y < -.02) { b.y = 1.02; b.x = Math.random(); }
-      const a = (.35 + .65 * Math.abs(Math.sin(t / 900 * b.s + b.p))) * Math.min(1, b.y * 3) * .75, x = b.x * w, y = b.y * h, r = 1.1 + b.s * 1.1;
-      c.fillStyle = "rgba(" + colour + ", " + a * .22 + ")"; c.beginPath(); c.arc(x, y, r * 3.2, 0, 7); c.fill(); c.fillStyle = "rgba(" + colour + ", " + a + ")"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
-    }
-    requestAnimationFrame(air);
-  }
-  requestAnimationFrame(air);
+  const some = (a, b) => a + Math.random() * (b - a);
+  air.append(...Array.from({ length: 22 }, () => { const i = document.createElement("i"); i.style.cssText = "--x:" + some(0, 100) + "%;--s:" + some(8, 16) + "px;--w:" + some(-40, 40) + "px;--t:" + some(18, 40) + "s;--d:" + some(-40, 0) + "s"; return i; }));
 
   /* ---- the chat window */
   const write = (log, name, line, lang) => { const p = document.createElement("p"); p.lang = lang; p.textContent = name + (/[\u4e00-\u9fff]/.test(name) ? "" : " ") + line; log.append(p); while (log.children.length > 40) log.firstElementChild.remove(); log.scrollTop = log.scrollHeight; };

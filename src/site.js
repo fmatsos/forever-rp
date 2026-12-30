@@ -16,15 +16,15 @@
   pause.addEventListener("click", () => { // the parts are longer with the animations: the one being read stays where it was
     const part = parts.findLast(p => p.getBoundingClientRect().top <= innerHeight / 2) || parts[0], was = part.getBoundingClientRect().top;
     const on = html.classList.toggle("motion"); html.classList.toggle("still", !on); keep("site-animations", on); label(); fit();
-    scrollBy({ top: part.getBoundingClientRect().top - Math.max(was, -innerHeight * .2), behavior: "instant" }); if (on) requestAnimationFrame(air);
+    scrollBy({ top: part.getBoundingClientRect().top - Math.max(was, -innerHeight * .2), behavior: "instant" });
   });
   label();
 
   /* ---- what is on the screen, and what is about to be */
-  const near = new IntersectionObserver(all => all.forEach(e => e.target.classList.toggle("near", e.isIntersecting)), { rootMargin: "60% 0px" });
+  const near = new IntersectionObserver(all => all.forEach(e => e.target.classList.toggle("near", e.isIntersecting)) || roll(), { rootMargin: "60% 0px" });
   parts.forEach(p => near.observe(p));
-  const tabs = $$("nav a"); let here = parts[0];
-  const spy = new IntersectionObserver(all => all.forEach(e => { if (!e.isIntersecting) return; here = e.target; const id = "#" + (here.dataset.tab || here.id); tabs.forEach(a => a.hash === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); if (here.id === "variety") tally(); }), { rootMargin: "-45% 0px -54%" });
+  const air = $(".air"), tabs = $$("nav a"); let here = parts[0];
+  const spy = new IntersectionObserver(all => all.forEach(e => { if (!e.isIntersecting) return; here = e.target; const id = "#" + (here.dataset.tab || here.id); tabs.forEach(a => a.hash === id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")); air.dataset.air = here.dataset.air; calm(); if (here.id === "variety") tally(); }), { rootMargin: "-45% 0px -54%" });
   parts.forEach(p => spy.observe(p));
   const fit = () => parts.forEach(p => { const c = $(".content", p); c.classList.toggle("pin", c.getBoundingClientRect().height <= innerHeight + 2); }); // a part that does not fit the screen is not held
   new ResizeObserver(fit).observe(document.body); fit();
@@ -36,37 +36,23 @@
   /* ---- the films of the places: large screens only, with the animations, one part at a time (tools/world/film.mjs) */
   const cinema = matchMedia("(min-width: 900px) and (min-aspect-ratio: 3/4)"), roomy = () => cinema.matches && moves() && !html.classList.contains("slow") && !navigator.connection?.saveData;
   const load = v => { if (!v.src) { v.addEventListener("playing", () => v.classList.add("rolling")); v.preload = "auto"; v.src = root + "assets/" + v.dataset.film + ".webm"; } };
-  const roll = () => parts.forEach(p => $$(".film[loop]", p).forEach(v => { if (roomy() && p.classList.contains("near")) load(v); if (roomy() && p.classList.contains("seen")) v.play().catch(() => {}); else if (v.src) v.pause(); }));
-  // as fluid as the game, or not at all: a computer that skips one image in four goes back to the pictures
+  const calm = () => { air.hidden = roomy() && !!$(".film[loop]", here); }; // where a film plays, nothing else moves: the rest of the screen is not drawn again
+  const roll = () => parts.forEach(p => $$(".film[loop]", p).forEach(v => { if (roomy() && (p.classList.contains("near") || p.classList.contains("seen"))) load(v); if (roomy() && p.classList.contains("seen")) v.play().catch(() => {}); else if (v.src) v.pause(); }));
+  // as fluid as the game, or not at all: a computer that skips more than half of them goes back to the pictures
   const count = v => { const q = v.getVideoPlaybackQuality?.(); return q ? [q.totalVideoFrames, q.droppedVideoFrames] : [0, 0]; };
   const watch = setInterval(() => {
     let shown = 0, missed = 0; const on = $$(".film[loop].rolling").filter(v => !v.paused);
     on.forEach(v => { const [a, b] = count(v), [x, y] = v.was || [a, b]; v.was = [a, b]; shown += a - x; missed += b - y; });
-    if (shown < 60) return; slow = missed / shown > .25 ? slow + 1 : 0;
-    if (slow > 1) { clearInterval(watch); html.classList.add("slow"); roll(); $$(".film").forEach(v => v.classList.remove("rolling")); }
+    if (shown < 60) return; slow = missed / shown > .55 ? slow + 1 : 0;
+    if (slow > 2) { clearInterval(watch); html.classList.add("slow"); roll(); calm(); $$(".film").forEach(v => v.classList.remove("rolling")); }
   }, 2000);
   let slow = 0;
   const seen = new IntersectionObserver(all => { all.forEach(e => e.target.classList.toggle("seen", e.isIntersecting)); roll(); }, { rootMargin: "-3% 0px" });
-  parts.forEach(p => seen.observe(p)); cinema.addEventListener("change", roll); pause.addEventListener("click", roll);
+  parts.forEach(p => seen.observe(p)); cinema.addEventListener("change", () => { roll(); calm(); }); pause.addEventListener("click", roll);
 
   /* ---- what floats in the air: embers by a fire, fireflies in the evening, motes in the sun */
-  const sheet = $("[data-air-canvas]"), c = sheet.getContext("2d"), AIR = { embers: ["255, 150, 60", 34, -.045], fireflies: ["215, 255, 140", 26, -.006], motes: ["255, 244, 205", 30, -.01] };
-  const bits = Array.from({ length: 34 }, () => ({ x: Math.random(), y: Math.random(), s: .5 + Math.random(), p: Math.random() * 7 }));
-  let then = 0;
-  function air(t) {
-    if (!moves()) return;
-    const w = innerWidth, h = innerHeight, d = Math.min(50, t - then) / 1000; then = t;
-    if (sheet.width !== w || sheet.height !== h) { sheet.width = w; sheet.height = h; }
-    c.clearRect(0, 0, w, h);
-    const [colour, count, rise] = AIR[here.dataset.air];
-    for (const b of bits.slice(0, count)) {
-      b.y += rise * b.s * d; b.x += Math.sin(t / 1900 * b.s + b.p) * .012 * d; if (b.y < -.02) { b.y = 1.02; b.x = Math.random(); }
-      const a = (.35 + .65 * Math.abs(Math.sin(t / 900 * b.s + b.p))) * Math.min(1, b.y * 3) * .75, x = b.x * w, y = b.y * h, r = 1.1 + b.s * 1.1;
-      c.fillStyle = "rgba(" + colour + ", " + a * .22 + ")"; c.beginPath(); c.arc(x, y, r * 3.2, 0, 7); c.fill(); c.fillStyle = "rgba(" + colour + ", " + a + ")"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
-    }
-    requestAnimationFrame(air);
-  }
-  requestAnimationFrame(air);
+  const some = (a, b) => a + Math.random() * (b - a);
+  air.append(...Array.from({ length: 22 }, () => { const i = document.createElement("i"); i.style.cssText = "--x:" + some(0, 100) + "%;--s:" + some(8, 16) + "px;--w:" + some(-40, 40) + "px;--t:" + some(18, 40) + "s;--d:" + some(-40, 0) + "s"; return i; }));
 
   /* ---- the chat window */
   const write = (log, name, line, lang) => { const p = document.createElement("p"); p.lang = lang; p.textContent = name + (/[\u4e00-\u9fff]/.test(name) ? "" : " ") + line; log.append(p); while (log.children.length > 40) log.firstElementChild.remove(); log.scrollTop = log.scrollHeight; };
