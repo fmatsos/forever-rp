@@ -74,9 +74,9 @@ h1 { font-size: clamp(3.25rem, 15vw, 7rem); line-height: 1.05; color: var(--gold
 select { appearance: none; width: 100%; height: 44px; padding: 0 36px 0 12px; border: 0 solid transparent; border-image: url({{root}}assets/bronze.webp) 32 fill / 16px stretch; background: none; text-overflow: ellipsis; } option { background: #1d140d; }
 .bubble { position: absolute; z-index: 2; left: var(--mid); bottom: calc(101.5% - var(--top)); translate: -50% 0; width: max-content; max-width: min(250px, 44cqw); padding: 7px 12px; text-align: center; font-size: 1rem; line-height: 1.3; color: #fff; background: #14181df2; border: 2px solid #aeb2b5; border-radius: 12px; box-shadow: 0 0 0 1px #000;
   &::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px; rotate: 45deg; margin-left: -6px; background: #14181d; border: solid #aeb2b5; border-width: 0 2px 2px 0; } }
-/* on large screens those who stand there move, and others with them: films laid on the picture, where it is the same */
-.film { position: absolute; opacity: 0; transition: opacity .25s; &.rolling { opacity: 1; } }
-@media (max-width: 899px), (max-aspect-ratio: 3/4) { .film { display: none; } }
+/* on large screens those who stand there are drawn live over the picture (src/stage.js), and others with them */
+.live { position: absolute; opacity: 0; transition: opacity .3s; &.on { opacity: 1; } } .map:has(.live.on) .pose { visibility: hidden; }
+.gauge { position: fixed; z-index: 50; left: 12px; bottom: 12px; padding: 8px 14px; background: #000c; color: #7f7; font: 18px/1.3 monospace; }
 .motion :is(.bubble, .pose.new) { animation: appear .22s ease-out; } @keyframes appear { from { opacity: 0; } }
 
 /* the variety: the figures, and real lines that drift under them with the scroll */

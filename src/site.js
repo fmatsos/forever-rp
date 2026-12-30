@@ -33,22 +33,39 @@
     addEventListener("scroll", move, { passive: true }); addEventListener("resize", move); move();
   }
 
-  /* ---- the films of the places: large screens only, with the animations, one part at a time (tools/world/film.mjs) */
+  /* ---- the people of the places, drawn live: large screens only, with the animations (src/stage.js). Two canvases go from part to part */
   const cinema = matchMedia("(min-width: 900px) and (min-aspect-ratio: 3/4)"), roomy = () => cinema.matches && moves() && !html.classList.contains("slow") && !navigator.connection?.saveData;
-  const load = v => { if (!v.src) { v.addEventListener("playing", () => v.classList.add("rolling")); v.preload = "auto"; v.src = root + "assets/" + v.dataset.film + ".webm"; } };
-  const calm = () => { air.hidden = roomy() && !!$(".film[loop]", here); }; // where a film plays, nothing else moves: the rest of the screen is not drawn again
-  const roll = () => parts.forEach(p => $$(".film[loop]", p).forEach(v => { if (roomy() && (p.classList.contains("near") || p.classList.contains("seen"))) load(v); if (roomy() && p.classList.contains("seen")) v.play().catch(() => {}); else if (v.src) v.pause(); }));
-  // as fluid as the game, or not at all: a computer that skips more than half of them goes back to the pictures
-  const count = v => { const q = v.getVideoPlaybackQuality?.(); return q ? [q.totalVideoFrames, q.droppedVideoFrames] : [0, 0]; };
-  const watch = setInterval(() => {
-    let shown = 0, missed = 0; const on = $$(".film[loop].rolling").filter(v => !v.paused);
-    on.forEach(v => { const [a, b] = count(v), [x, y] = v.was || [a, b]; v.was = [a, b]; shown += a - x; missed += b - y; });
-    if (shown < 60) return; slow = missed / shown > .55 ? slow + 1 : 0;
-    if (slow > 2) { clearInterval(watch); html.classList.add("slow"); roll(); calm(); $$(".film").forEach(v => v.classList.remove("rolling")); }
-  }, 2000);
-  let slow = 0;
+  const lives = parts.filter(p => $("[data-live]", p)), stages = [], clock = () => performance.now() / 1000;
+  const stageOf = p => stages[lives.indexOf(p) % 2];
+  const calm = () => { air.hidden = roomy() && !!$(".live.on", here); }; // where somebody moves, nothing else does: the rest of the screen is not drawn again
+  const enter = async p => { // the canvas of this part comes, and those of the place with it
+    const i = lives.indexOf(p) % 2, s = stages[i] ||= { canvas: Object.assign(document.createElement("canvas"), { className: "live" }) }, name = $("[data-live]", p).dataset.live;
+    if (s.name === name) return; s.name = name; s.shown = false; s.canvas.classList.remove("on");
+    try {
+      s.stage ||= (await import(new URL(root + "assets/gl/stage.js", location.href))).default(s.canvas, new URL(root + "assets/gl/", location.href).href);
+      const stage = await s.stage; if (s.name !== name) return;
+      s.canvas.remove(); await stage.enter(name); if (s.name !== name) return;
+      $("[data-live]", p).append(s.canvas); s.live = stage; s.part = p; s.since = clock(); s.shown = true; stage.draw(0); s.canvas.classList.add("on"); calm(); go();
+    } catch (e) { console.warn(e); s.name = null; if (!s.live) html.classList.add("slow"); }
+  };
+  const gauge = location.search.includes("mesure") && document.body.appendChild(Object.assign(document.createElement("p"), { className: "gauge" })); // ?mesure: what this computer manages
+  let going = false, before = 0, pace = [];
+  const go = () => { if (!going) { going = true; before = 0; pace = []; requestAnimationFrame(tick); } };
+  const tick = t => {
+    const on = roomy() && !document.hidden ? stages.filter(s => s.shown && s.part.classList.contains("seen")) : [];
+    if (!on.length) { going = false; return; }
+    on.forEach(s => s.live.draw(clock() - s.since));
+    if (before) pace.push(t - before); before = t;
+    if (gauge) { gauge.beats = (gauge.beats || []).filter(x => t - x < 1000); gauge.beats.push(t); gauge.textContent = gauge.beats.length + " [[images a second||images par seconde]] · " + on.map(s => s.canvas.width + "x" + s.canvas.height).join(" + ") + " · " + innerWidth + "x" + innerHeight + " @" + devicePixelRatio; }
+    if (pace.length > 90 || pace.length > 5 && pace.reduce((a, b) => a + b) > 2500) { // as fluid as the game: fewer pixels first, then the pictures
+      const ms = pace.sort((a, b) => a - b)[Math.floor(pace.length * .66)]; pace = [];
+      if (ms > 24) { const q = on[0].live.quality; if (q > .45) stages.forEach(s => { if (s.live) s.live.quality = q * .75; }); else if (ms > 60) { html.classList.add("slow"); stages.forEach(s => { s.shown = false; s.canvas.classList.remove("on"); }); calm(); } }
+    }
+    requestAnimationFrame(tick);
+  };
+  const roll = () => { if (roomy()) { const want = lives.filter(p => p.classList.contains("seen")); want.push(...lives.filter(p => p.classList.contains("near") && !want.some(q => lives.indexOf(q) % 2 === lives.indexOf(p) % 2))); want.slice(0, 2).forEach(enter); } calm(); go(); };
   const seen = new IntersectionObserver(all => { all.forEach(e => e.target.classList.toggle("seen", e.isIntersecting)); roll(); }, { rootMargin: "-3% 0px" });
-  parts.forEach(p => seen.observe(p)); cinema.addEventListener("change", () => { roll(); calm(); }); pause.addEventListener("click", roll);
+  parts.forEach(p => seen.observe(p)); cinema.addEventListener("change", roll); pause.addEventListener("click", roll); document.addEventListener("visibilitychange", roll);
 
   /* ---- what floats in the air: embers by a fire, fireflies in the evening, motes in the sun */
   const some = (a, b) => a + Math.random() * (b - a);
@@ -65,15 +82,8 @@
   // the emote the addon gives to the words, and what the game plays for it (its table Emotes)
   const MOVES = { HAIL: "wave", WAVE: "wave", HELLO: "wave", BYE: "wave", KISS: "wave", BOW: "bow", DRINK: "drink", VICTORY: "cheer", CHEER: "cheer", THANK: "talk", NOD: "nod", SALUTE: "salute", CLAP: "clap", PRAY: "kneel" };
   const move = (who, token) => POSES[who + "-" + MOVES[token]] ? MOVES[token] : "talk";
-  const INN = {{inn}};
-  const act60 = (who, what) => new Promise((done, fail) => { // the gesture as the game plays it, over the one who stands
-    const [x, y, w, h] = INN[who], v = document.createElement("video"), end = () => { v.classList.remove("rolling"); setTimeout(() => v.remove(), 300); done(); };
-    Object.assign(v, { className: "film", muted: true, playsInline: true, src: root + "assets/inn-" + who + "-" + what + ".webm" }); v.dataset.gestureOf = who; Object.assign(v.style, { left: x + "%", top: y + "%", width: w + "%", height: h + "%" });
-    v.addEventListener("playing", () => { $$("[data-gesture-of=" + who + "]", map).forEach(o => { if (o !== v) { o.classList.remove("rolling"); setTimeout(() => o.remove(), 300); } }); v.classList.add("rolling"); });
-    v.addEventListener("ended", end); v.addEventListener("error", () => { v.remove(); fail(); }); map.append(v); v.play().catch(() => { v.remove(); fail(); });
-  });
   const show = async (who, what) => {
-    if (roomy() && what !== "stand") { try { await act60(who, what); return; } catch (e) { /* no film: the picture of the gesture */ } }
+    const inn = stageOf($("#meet")); if (roomy() && inn?.shown && inn.name === "tavern") { if (what !== "stand") inn.live.play(who, what, () => clock() - inn.since); return; } // she turns to it from the pose she is in
     const turn = turns[who] = (turns[who] || 0) + 1, f = POSES[who + "-" + what], i = new Image(f.px, f.py);
     i.src = root + "assets/pose-" + who + "-" + what + ".webp"; i.alt = ""; i.className = "pose new"; i.dataset.who = who;
     Object.assign(i.style, { left: f.x + "%", top: f.y + "%", width: f.w + "%", height: f.h + "%" });

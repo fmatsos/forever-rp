@@ -24,18 +24,18 @@ def flame(im,x,y,h,k=5):
     f=FIRE.crop((k%4*fw,k//4*fh,k%4*fw+fw,k//4*fh+fh)); w=int(h*fw/fh); f=f.resize((w,h),Image.LANCZOS); a=np.asarray(im,float).copy(); q=np.asarray(f,float); x0,y0=int(x-w/2),int(y-h*.86); s=a[y0:y0+h,x0:x0+w]; e=q[...,:3]*q[...,3:]/255*1.25; a[y0:y0+h,x0:x0+w]=255-(255-s)*(255-np.clip(e,0,255))/255; return Image.fromarray(np.clip(a,0,255).astype('u1'))
 def out(im,n,q=54):
     im.save(f'{O}/place-{n}.avif',quality=q,speed=4); im.resize((1920,960),Image.LANCZOS).save(f'{O}/place-{n}.webp',quality=76,method=6); print(n,os.path.getsize(f'{O}/place-{n}.avif')//1024,os.path.getsize(f'{O}/place-{n}.webp')//1024,'KB')
-EMPTY=os.environ.get('EMPTY') # the places without anybody nor fire, lossless: the ground of film.mjs
+EMPTY=os.environ.get('EMPTY') # the places without anybody nor fire, lossless: for patch.py
 for n,s in F['scenes'].items():
     o={**P[s['plate']],**s}; im=sky(o,SZ).convert('RGBA'); im.alpha_composite(L(n+'-far')); im=im.convert('RGB').filter(ImageFilter.GaussianBlur((1.6 if n!='table' else 3)*K)).convert('RGBA'); im.alpha_composite(L(n+'-near'))
-    if EMPTY: grade(im.convert('RGB')).save(f'{O}/empty-{n}.png'); continue
-    if s.get('who'): im.alpha_composite(shade(n)); im.alpha_composite(L(n+'-actors'))
+    if s.get('who') and not EMPTY: im.alpha_composite(shade(n)); im.alpha_composite(L(n+'-actors'))
     im=im.convert('RGB'); pt=PT.get(n,{}).get('fire')
     if pt:
         x,y=pt[0]/100*SZ[0],pt[1]/100*SZ[1]
         if n=='camp':
             im=glow(im,x,y-60*K,560*K,(150,72,20))
-            for dx,h,k in ((-34,190,2),(30,170,9),(0,250,5)): im=flame(im,x+dx*K,y,int(h*K),k)
+            for dx,h,k in () if EMPTY else ((-34,190,2),(30,170,9),(0,250,5)): im=flame(im,x+dx*K,y,int(h*K),k)
         elif n=='tavern': im=glow(im,x,y,420*K,(110,55,14))
+    if EMPTY: grade(im).save(f'{O}/empty-{n}.png'); continue
     if K>1: grade(im).save(f'{O}/place-{n}-big.avif',quality=50,speed=4); print(n,'big',os.path.getsize(f'{O}/place-{n}-big.avif')//1024,'KB'); continue
     out(grade(im),n)
     # the same place for a phone held upright: the same camera, a taller window on it
