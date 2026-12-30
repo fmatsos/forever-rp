@@ -6,7 +6,7 @@ Served at <https://fmatsos.github.io/forever-rp/> from this branch, `gh-pages`, 
     REPO/dev/.venv/bin/python tools/samples.py ADDON    # draws the lines again, with the released version of the addon: git archive v0.5.4
 
 One page, read from top to bottom, each part as large as the screen: what the addon is, somebody met, the variety of the lines, nobody around, the
-journal, what people say, one's own rules, the download. It only shows what the released version does.
+journal, what people say, one's own rules, the settings, the download. It only shows what the released version does.
 Behind each part stands a place of the game. With the animations the places lie one on the other: the scroll fades one into the next and moves the
 camera forward, as the wheel does in the game (`--part`, a view timeline; `site.js` moves the same keyframes where the browser has none).
 Without the animations or without script, each place simply stays behind its part.

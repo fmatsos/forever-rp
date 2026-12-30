@@ -123,5 +123,9 @@
   $("[data-toss]").addEventListener("click", draft);
   $("[data-keep]").addEventListener("click", () => { ink.className = ""; choice.forEach(b => { b.hidden = true; }); kept.textContent = "[[Kept. The addon will not touch it again.||Gardé. L'addon n'y touchera plus.]]"; $("[data-kind='" + kind + "']").focus({ preventScroll: true }); });
 
+  /* ---- the settings: one page at a time */
+  const leaves = $$("[data-leaf]"), sheets = $$(".sheet");
+  leaves.forEach((b, i) => b.addEventListener("click", () => { leaves.forEach(x => x.setAttribute("aria-pressed", String(x === b))); sheets.forEach((s, k) => s.classList.toggle("shown", k === i)); }));
+
   $("[data-accept]").addEventListener("click", () => $("[data-step]").classList.add("done"));
 })();
